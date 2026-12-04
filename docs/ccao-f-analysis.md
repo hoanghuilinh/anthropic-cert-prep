@@ -1,6 +1,6 @@
 # Phân tích đề CCAO-F (Claude Certified Associate – Foundations)
 
-Bản phân tích tự thực hiện trên một bộ 810 câu tham khảo, ngày 2026-12-04. Bộ câu gốc không công bố và **không** nằm trong repo; tài liệu này chỉ ghi lại thống kê, chủ đề và kiểu bẫy rút ra từ đó. Mọi câu hỏi trong app là câu viết mới.
+Bản phân tích trên bộ 810 câu của team, ngày 2026-12-04. Cập nhật cùng ngày: bộ câu này là của team tác giả và đã được phép công bố, nay nằm trong repo tại `data/source/ccao-f-810.json` và đang được đưa vào app với đúng số gốc (xem `docs/NUMBERING.md`).
 
 ## Cách phân loại
 

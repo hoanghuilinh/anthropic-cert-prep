@@ -28,7 +28,8 @@ Cần Node 22.6 trở lên (script kiểm tra dữ liệu chạy thẳng file `.
 
 - `src/lib/types.ts`: schema câu hỏi (`Question`), danh sách kiểu bẫy (`TRAP_TAGS`).
 - `src/data/certs.ts`: 5 chứng chỉ và domain (CCAO-F đã chốt 7 domain; 4 chứng chỉ còn lại là bản tạm).
-- `src/data/questions/ccao-f/<domain>.json`: câu hỏi CCAO-F, mỗi domain một file. Chứng chỉ khác: `src/data/questions/<cert>.json`.
+- `src/data/questions/ccao-f/team/<từ>-<đến>.json`: câu team đã làm giàu (giữ số gốc). `src/data/questions/ccao-f/ai/<domain>.json`: câu Claude tự viết. Chứng chỉ khác: `src/data/questions/<cert>.json`.
+- `data/source/`: dữ liệu gốc 810 câu của team. `scripts/enrich/`: script chuẩn bị lô và theo dõi tiến độ.
 - `src/data/lessons/`: nội dung bài học CCAO-F (mỗi domain một file).
 - `docs/ccao-f-analysis.md`: phân tích domain, tỷ lệ, dạng câu và kiểu bẫy của CCAO-F.
 - `src/data/glossary.ts`: thuật ngữ, dùng cho tooltip định nghĩa tiếng Việt.
@@ -38,7 +39,9 @@ Cần Node 22.6 trở lên (script kiểm tra dữ liệu chạy thẳng file `.
 
 ## Quy tắc nội dung
 
-Repo này công khai. Chỉ đưa vào câu hỏi **tự viết**. Câu tham khảo từ nơi khác chỉ dùng để rút ra domain, khái niệm và kiểu bẫy, không chép nguyên văn đề thi, không dựng lại tình huống của một câu cụ thể. Dữ liệu tham khảo để ngoài repo và không commit.
+- **Câu của team** (`data/source/ccao-f-810.json`, 810 câu): bộ câu do team tác giả viết, đã được phép công bố miễn phí. Đưa vào app với **đúng số gốc** sau khi làm giàu (bản dịch, giải thích tiếng Việt...); giữ nguyên nghĩa và đáp án. Quy trình: `docs/ENRICHMENT.md`, tiến độ: `docs/ENRICHMENT-PROGRESS.md`.
+- **Câu Claude tự viết** (`ccao-f-ai-…`): viết mới hoàn toàn.
+- Cách đánh số: `docs/NUMBERING.md`. Hướng dẫn cho Claude Code: `CLAUDE.md`, bàn giao: `docs/HANDOFF.md`.
 
 ## Tiến độ
 

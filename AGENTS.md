@@ -1,3 +1,7 @@
+# Agents
+
+Project instructions for coding agents are in `CLAUDE.md` (Vietnamese). Read it first, then `docs/HANDOFF.md`.
+
 <!-- BEGIN:nextjs-agent-rules -->
 
 ## This is NOT the Next.js you know

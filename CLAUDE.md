@@ -1,0 +1,66 @@
+# CLAUDE.md: hướng dẫn cho Claude Code
+
+Đọc file này trước khi làm. Sau đó đọc `docs/HANDOFF.md` (trạng thái và việc tiếp theo). Ghi chú riêng về Next.js nằm trong `AGENTS.md` (do `next dev` tự sinh): phiên bản Next.js này mới, đọc tài liệu trong `node_modules/next/dist/docs/` trước khi dùng API lạ.
+
+## Dự án
+
+Website miễn phí giúp người Việt luyện thi các chứng chỉ Claude của Anthropic (không chính thức, không liên kết với Anthropic). Đang làm **CCAO-F** (Claude Certified Associate – Foundations); 4 chứng chỉ khác (CCDV-F, CCDV-P, CCAR-F, CCAR-P) để "Sắp có".
+
+- Web: https://anthropic-cert-prep.vercel.app/ (Vercel tự deploy mỗi khi push lên `main`; không có biến môi trường).
+- Repo: https://github.com/hoanghuilinh/anthropic-cert-prep (public).
+
+## Người dùng
+
+Người dùng là người Việt (Linh). **Luôn trả lời bằng tiếng Việt**, giọng tự nhiên, giữ thuật ngữ tiếng Anh (Project, Skill, prompt, connector...). Tóm tắt ngắn sau mỗi lượt: đã làm gì, commit nào, đã push chưa, có gì cần người dùng quyết định.
+
+Linh làm ở **hai máy** (máy công ty, máy nhà): luôn `git pull` trước khi làm, commit và push khi xong từng phần.
+
+## Stack
+
+Next.js 16 (App Router, Turbopack) + React 19 + TypeScript, CSS thuần (`src/app/globals.css`), không có backend: tiến độ học lưu ở localStorage (`src/lib/kv.ts`). Node 22.6+ (validator chạy file `.ts` bằng `--experimental-strip-types`).
+
+```bash
+npm install
+npm run dev              # http://localhost:3000
+npm run validate         # kiểm tra câu hỏi, bài học (chạy tự động trong build)
+npm run build
+npm run enrich:prepare -- 21 45   # tạo nháp một lô câu team
+npm run enrich:progress           # cập nhật docs/ENRICHMENT-PROGRESS.md
+```
+
+## Cấu trúc
+
+- `src/app/`: các trang. `/practice`, `/exam`, `/review` (ôn câu sai), `/flashcards`, `/lessons`, `/glossary`, `/stats`, mỗi trang theo `[cert]`.
+- `src/components/`: `QuestionCard` (một câu, giải thích, từ khoá), `Practice`, `Exam`, `Review`, `Flashcards`, `Glossary`, `Stats`, `LessonRead`, `RichText` (tooltip thuật ngữ, gạch chân từ khoá), `DueCount` (huy hiệu).
+- `src/lib/`: `types.ts` (schema `Question`, `TRAP_TAGS`), `kv.ts` (localStorage + chuyển đổi dữ liệu cũ), `storage.ts`, `review.ts` (lặp lại ngắt quãng 1/3/7 ngày dùng chung cho Ôn câu sai và Flashcard), `exam.ts`, `stats.ts`.
+- `src/data/certs.ts`: chứng chỉ và 7 domain CCAO-F.
+- `src/data/questions/ccao-f/team/`: câu của team (giữ số gốc), theo lô `0001-0020.json`…, liệt kê trong `team/index.ts`.
+- `src/data/questions/ccao-f/ai/`: câu Claude tự viết, mỗi domain một file.
+- `src/data/glossary.ts`: 52 thuật ngữ. `src/data/lessons/`: 29 bài học (+ `depth/`).
+- `data/source/ccao-f-810.json`: 810 câu gốc của team (dữ liệu thô, xem `data/source/README.md`).
+- `data/drafts/`: nháp lô đang làm giàu (không vào app).
+- `scripts/validate-questions.ts`, `scripts/enrich/`.
+- `docs/`: `HANDOFF.md`, `NUMBERING.md`, `ENRICHMENT.md`, `ENRICHMENT-PROGRESS.md`, `ccao-f-analysis.md`.
+
+## Schema câu hỏi (rút gọn, xem `src/lib/types.ts`)
+
+`id`, `source` ("team" | "ai"), `original` (chỉ câu team: `n`, `explanationEn`, `notes`), `cert`, `domain`, `type` ("single" | "multi"), `stem {en, vi}`, `steps?` (câu sắp xếp thứ tự), `options [{key, en, vi, why}]` (4–5 đáp án), `answer`, `keywords [{stem, option}]`, `tip`, `asks`, `lessonRef`, `trapTags`, `sources?`.
+
+## Đánh số (chi tiết: `docs/NUMBERING.md`)
+
+- Câu team: `ccao-f-001` … `ccao-f-810` đúng số gốc; câu team thêm sau từ `ccao-f-811`.
+- Câu tự viết: `ccao-f-ai-001` … (100 câu hiện có, mục tiêu khoảng 300).
+- Không đánh số lại, không dùng lại số.
+
+## Chuẩn chất lượng
+
+- Câu team: giữ nguyên nghĩa, đáp án và chữ tiếng Anh gốc; chỉ sửa lỗi hiển thị rõ ràng và ghi vào `original.notes`. Quy trình và chuẩn từng trường: `docs/ENRICHMENT.md`.
+- Câu tự viết: viết mới hoàn toàn, có bản dịch, từ khoá tín hiệu, giải thích cho mọi đáp án, mẹo nhớ, link tài liệu chính thức; chia đều đáp án đúng A/B/C/D; giữ tỷ lệ domain theo `docs/ccao-f-analysis.md`.
+- Bài học: đọc 3–5 phút, có đủ các phần đào sâu (validator kiểm tra).
+- Mọi thay đổi dữ liệu phải qua `npm run validate` và `npm run build` trước khi commit.
+
+## Commit và push
+
+- Làm trên `main`, commit nhỏ theo từng phần (mỗi lô câu hỏi một commit), push ngay sau khi build sạch.
+- Không commit file bí mật; repo là public.
+- Sau khi push, Vercel tự deploy; kiểm tra nhanh trên https://anthropic-cert-prep.vercel.app/ nếu thay đổi giao diện.
