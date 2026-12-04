@@ -1,0 +1,58 @@
+import Link from "next/link";
+import { CERTS, certSlug } from "@/data/certs.ts";
+import { QUESTIONS } from "@/data/questions/index.ts";
+
+const MODES = [
+  { name: "Luyện tập", desc: "Kiểm tra ngay sau mỗi câu, xem giải thích cả 4 đáp án.", ready: true },
+  { name: "Thi thử", desc: "Có đồng hồ, chỉ xem đáp án khi nộp bài.", ready: false },
+  { name: "Ôn câu sai", desc: "Lặp lại ngắt quãng sau 1, 3, 7 ngày.", ready: false },
+  { name: "Theo domain", desc: "Luyện riêng từng nhóm kiến thức.", ready: false },
+];
+
+export default function Home() {
+  return (
+    <div className="home">
+      <section className="hero">
+        <h1>Ôn thi chứng chỉ Claude, song ngữ Anh – Việt</h1>
+        <p>
+          Đề tiếng Anh kèm bản dịch, gạch chân từ khoá tín hiệu, giải thích vì sao đúng và vì sao sai cho từng đáp
+          án.
+        </p>
+      </section>
+
+      <section>
+        <h2>Chọn chứng chỉ để luyện tập</h2>
+        <ul className="cert-grid">
+          {CERTS.map((c) => (
+            <li key={c.code}>
+              <Link href={`/practice/${certSlug(c.code)}`} className="cert-card">
+                <span className={`badge badge-${c.level.toLowerCase()}`} aria-hidden>
+                  {c.code.split("-")[0].slice(2)}
+                  <small>{c.tier === "Professional" ? "P" : "F"}</small>
+                </span>
+                <span className="picker-text">
+                  <strong>{c.code}</strong>
+                  <span>{c.name}</span>
+                </span>
+                <span className="picker-count">{QUESTIONS[c.code].length} câu</span>
+              </Link>
+            </li>
+          ))}
+        </ul>
+      </section>
+
+      <section>
+        <h2>Chế độ học</h2>
+        <ul className="mode-grid">
+          {MODES.map((m) => (
+            <li key={m.name} className={`mode-card${m.ready ? "" : " is-soon"}`}>
+              <strong>{m.name}</strong>
+              <span>{m.desc}</span>
+              {!m.ready && <em>Sắp có</em>}
+            </li>
+          ))}
+        </ul>
+      </section>
+    </div>
+  );
+}

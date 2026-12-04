@@ -1,0 +1,47 @@
+[
+  {
+    "id": "ccar-f-001",
+    "cert": "CCAR-F",
+    "domain": "context",
+    "type": "single",
+    "stem": {
+      "en": "An architect designs a document Q&A system over 20,000 internal pages. The pages far exceed what fits in a single context window, and the content changes weekly. Which design is most appropriate?",
+      "vi": "Một kiến trúc sư thiết kế hệ thống hỏi đáp trên 20.000 trang tài liệu nội bộ. Số trang vượt xa sức chứa của một context window, và nội dung thay đổi hằng tuần. Thiết kế nào phù hợp nhất?"
+    },
+    "options": [
+      {
+        "key": "A",
+        "en": "Paste as many pages as possible into every prompt and drop the rest.",
+        "vi": "Dán càng nhiều trang càng tốt vào mỗi prompt và bỏ phần còn lại.",
+        "why": "Sai. Phần bị bỏ có thể chứa câu trả lời, và mỗi yêu cầu rất tốn kém."
+      },
+      {
+        "key": "B",
+        "en": "Fine-tune a model on the pages once and never update it.",
+        "vi": "Fine-tune model trên các trang một lần và không bao giờ cập nhật.",
+        "why": "Sai. Nội dung đổi hằng tuần nên kiến thức sẽ nhanh chóng lỗi thời; \"never update\" là bẫy từ tuyệt đối."
+      },
+      {
+        "key": "C",
+        "en": "Retrieve the most relevant passages for each question and include only those in the prompt.",
+        "vi": "Truy xuất những đoạn liên quan nhất cho từng câu hỏi và chỉ đưa các đoạn đó vào prompt.",
+        "why": "Đúng. Retrieval (RAG) giữ prompt gọn trong context window và cập nhật được khi tài liệu thay đổi."
+      },
+      {
+        "key": "D",
+        "en": "Ask users to find the right page themselves before asking.",
+        "vi": "Yêu cầu người dùng tự tìm đúng trang trước khi hỏi.",
+        "why": "Sai. Việc này đẩy bài toán về phía người dùng, không phải một thiết kế hệ thống."
+      }
+    ],
+    "answer": ["C"],
+    "keywords": [
+      { "stem": "far exceed what fits in a single context window", "option": "Retrieve the most relevant passages" },
+      { "stem": "changes weekly", "option": "for each question" }
+    ],
+    "tip": "Đề có \"tài liệu quá lớn so với context + hay thay đổi\" thì chọn \"retrieval: chỉ đưa đoạn liên quan vào prompt\".",
+    "asks": "Thiết kế phù hợp cho hỏi đáp trên kho tài liệu lớn, thay đổi thường xuyên.",
+    "lessonRef": "context/retrieval",
+    "trapTags": ["absolute-wording", "partial-fix", "misread-constraint"]
+  }
+]

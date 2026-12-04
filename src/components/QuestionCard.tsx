@@ -1,0 +1,172 @@
+"use client";
+
+import Link from "next/link";
+import { useState } from "react";
+import { TRAP_TAGS, type Domain, type OptionKey, type Question } from "@/lib/types.ts";
+import { RichText, type Mark } from "./RichText.tsx";
+
+const REPO = "https://github.com/hoanghuilinh/anthropic-cert-prep";
+
+function reportUrl(q: Question) {
+  const title = `Báo lỗi câu ${q.id}`;
+  const body = `Câu hỏi: ${q.id} (${q.cert})\n\nMô tả lỗi (đề, bản dịch, đáp án hay giải thích?):\n`;
+  return `${REPO}/issues/new?title=${encodeURIComponent(title)}&body=${encodeURIComponent(body)}`;
+}
+
+export function QuestionCard({
+  q,
+  domain,
+  showViGlobal,
+  onAnswered,
+}: {
+  q: Question;
+  domain?: Domain;
+  showViGlobal: boolean;
+  onAnswered: (correct: boolean, picked: OptionKey[]) => void;
+}) {
+  const [picked, setPicked] = useState<OptionKey[]>([]);
+  const [checked, setChecked] = useState(false);
+  const [hint, setHint] = useState(false);
+  /** null = theo thiết lập chung; true/false = bật/tắt riêng cho câu này. */
+  const [viOverride, setViOverride] = useState<boolean | null>(null);
+  const showVi = viOverride ?? showViGlobal;
+
+  const isMulti = q.type === "multi";
+  const correct = picked.length === q.answer.length && q.answer.every((k) => picked.includes(k));
+
+  const check = (keys: OptionKey[]) => {
+    setChecked(true);
+    const ok = keys.length === q.answer.length && q.answer.every((k) => keys.includes(k));
+    onAnswered(ok, keys);
+  };
+
+  const choose = (key: OptionKey) => {
+    if (checked) return;
+    if (isMulti) {
+      setPicked((p) => (p.includes(key) ? p.filter((k) => k !== key) : [...p, key]));
+    } else {
+      setPicked([key]);
+      check([key]);
+    }
+  };
+
+  const stemMarks: Mark[] = checked || hint ? q.keywords.map((k, i) => ({ phrase: k.stem, n: i + 1 })) : [];
+  const optionMarks: Mark[] = checked ? q.keywords.map((k, i) => ({ phrase: k.option, n: i + 1 })) : [];
+
+  return (
+    <article className="qcard">
+      <header className="qcard-head">
+        <span className="chip">{domain ? domain.name.vi : q.domain}</span>
+        <span className="chip chip-soft">{isMulti ? `Chọn ${q.answer.length} đáp án` : "Chọn 1 đáp án"}</span>
+        <span className="qcard-id">{q.id}</span>
+        <button type="button" className="link-btn" onClick={() => setViOverride(!showVi)}>
+          {showVi ? "Ẩn bản dịch" : "Hiện bản dịch"}
+        </button>
+      </header>
+
+      <div className="stem">
+        <p className="en">
+          <RichText text={q.stem.en} marks={stemMarks} />
+        </p>
+        {showVi && <p className="vi">{q.stem.vi}</p>}
+      </div>
+
+      {!checked && q.keywords.length > 0 && (
+        <button type="button" className="link-btn hint-btn" onClick={() => setHint((h) => !h)}>
+          {hint ? "Ẩn gợi ý từ khoá" : "Gợi ý: gạch chân từ khoá trong đề"}
+        </button>
+      )}
+
+      <ul className="options">
+        {q.options.map((o) => {
+          const isPicked = picked.includes(o.key);
+          const isAnswer = q.answer.includes(o.key);
+          const state = checked ? (isAnswer ? "is-correct" : isPicked ? "is-wrong" : "is-dim") : isPicked ? "is-picked" : "";
+          return (
+            <li key={o.key}>
+              <button
+                type="button"
+                className={`option ${state}`}
+                onClick={() => choose(o.key)}
+                aria-pressed={isPicked}
+                disabled={checked}
+              >
+                <span className={`option-key${isMulti ? " is-square" : ""}`}>{o.key}</span>
+                <span className="option-body">
+                  <span className="en">
+                    <RichText text={o.en} marks={isAnswer ? optionMarks : []} />
+                  </span>
+                  {showVi && <span className="vi">{o.vi}</span>}
+                  {checked && (
+                    <span className="why">
+                      <strong>{isAnswer ? "Vì sao đúng: " : "Vì sao sai: "}</strong>
+                      {o.why.replace(/^(Đúng|Sai)\.\s*/, "")}
+                    </span>
+                  )}
+                </span>
+              </button>
+            </li>
+          );
+        })}
+      </ul>
+
+      {isMulti && !checked && (
+        <button type="button" className="btn" disabled={picked.length === 0} onClick={() => check(picked)}>
+          Kiểm tra
+        </button>
+      )}
+
+      {checked && (
+        <section className={`result ${correct ? "is-correct" : "is-wrong"}`} aria-live="polite">
+          <p className="result-title">{correct ? "Chính xác!" : `Chưa đúng. Đáp án: ${q.answer.join(", ")}`}</p>
+
+          <dl className="result-grid">
+            <dt>Đề hỏi gì</dt>
+            <dd>{q.asks}</dd>
+
+            {q.keywords.length > 0 && (
+              <>
+                <dt>Từ khoá tín hiệu</dt>
+                <dd>
+                  <ul className="kw-pairs">
+                    {q.keywords.map((k, i) => (
+                      <li key={i}>
+                        <span className="kw-n-dot">{i + 1}</span>
+                        <em>{k.stem}</em> <span aria-hidden>→</span> <em>{k.option}</em>
+                      </li>
+                    ))}
+                  </ul>
+                </dd>
+              </>
+            )}
+
+            {q.trapTags.length > 0 && (
+              <>
+                <dt>Kiểu bẫy</dt>
+                <dd className="traps">
+                  {q.trapTags.map((t) => (
+                    <span key={t} className="chip chip-warn">
+                      {TRAP_TAGS[t]}
+                    </span>
+                  ))}
+                </dd>
+              </>
+            )}
+          </dl>
+
+          <div className="tip">
+            <strong>Mẹo nhớ</strong>
+            <p>{q.tip}</p>
+          </div>
+
+          <div className="result-links">
+            <Link href={`/lessons/${q.lessonRef}`}>Học lại bài: {q.lessonRef}</Link>
+            <a href={reportUrl(q)} target="_blank" rel="noreferrer">
+              Báo lỗi câu này
+            </a>
+          </div>
+        </section>
+      )}
+    </article>
+  );
+}
