@@ -55,6 +55,8 @@ Mỗi câu gốc có kèm link tới tài liệu chính thức của Anthropic. 
 
 ## Phân bổ câu viết mới
 
+Lô 3 (45 câu, ccao-f-056…100) nâng ngân hàng lên 100 câu, khớp tỷ lệ domain của bộ tham khảo (20/18/18/17/11/9/7), 20 câu chọn 2 đáp án, 6 câu sắp xếp thứ tự, đáp án đúng của câu chọn 1 chia đều 20/20/20/20, và mọi thuật ngữ trong bảng thuật ngữ đều có ít nhất một câu liên kết.
+
 Lô 2 (20 câu, ccao-f-036…055) thêm 3 câu sắp xếp thứ tự (dạng `steps`) và 4 câu chọn 2 đáp án; tổng hiện có 55 câu, đáp án đúng của câu chọn 1 được cân đều A/B/C/D.
 
 Lô đầu (35 câu, gồm 5 câu mẫu cũ) viết theo tỷ lệ trên, làm tròn: 4 domain lớn mỗi domain 6 câu, sử dụng có trách nhiệm 5 câu, model và AI Fluency mỗi domain 3 câu; khoảng 1/5 là câu chọn 2 đáp án.

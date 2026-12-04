@@ -228,5 +228,177 @@
         "url": "https://www.anthropic.com/ai-fluency/discernment"
       }
     ]
+  },
+  {
+    "id": "ccao-f-098",
+    "cert": "CCAO-F",
+    "domain": "ai-fluency",
+    "type": "single",
+    "stem": {
+      "en": "A university research office used Claude to help draft a public report. Which action best demonstrates the AI Fluency competency of Diligence?",
+      "vi": "Phòng nghiên cứu của một trường đại học đã dùng Claude hỗ trợ soạn một báo cáo công khai. Hành động nào thể hiện rõ nhất năng lực Diligence trong AI Fluency?"
+    },
+    "options": [
+      {
+        "key": "A",
+        "en": "Adding a short statement of how AI was used and who reviewed and is accountable for the content.",
+        "vi": "Thêm một đoạn ngắn nêu AI đã được dùng thế nào và ai đã xem lại, chịu trách nhiệm về nội dung.",
+        "why": "Đúng. Diligence là dùng AI có trách nhiệm: minh bạch và có người chịu trách nhiệm."
+      },
+      {
+        "key": "B",
+        "en": "Writing a detailed prompt with the report's audience and format.",
+        "vi": "Viết prompt chi tiết với người đọc và định dạng của báo cáo.",
+        "why": "Sai. Đó là Description."
+      },
+      {
+        "key": "C",
+        "en": "Deciding which sections Claude should draft.",
+        "vi": "Quyết định phần nào Claude nên soạn.",
+        "why": "Sai. Đó là Delegation."
+      },
+      {
+        "key": "D",
+        "en": "Checking whether Claude's conclusions follow from the data.",
+        "vi": "Kiểm tra kết luận của Claude có suy ra từ dữ liệu không.",
+        "why": "Sai. Đó là Discernment."
+      }
+    ],
+    "answer": [
+      "A"
+    ],
+    "keywords": [
+      {
+        "stem": "Diligence",
+        "option": "who reviewed and is accountable"
+      }
+    ],
+    "tip": "Diligence = trách nhiệm và minh bạch (khai báo dùng AI, có người chịu trách nhiệm).",
+    "asks": "Nhận diện hành động thuộc năng lực Diligence.",
+    "lessonRef": "ai-fluency/four-ds",
+    "trapTags": [
+      "plausible-but-unrelated"
+    ],
+    "sources": [
+      {
+        "title": "Writing an AI diligence statement",
+        "url": "https://academy.claude.com/tutorials/writing-an-ai-diligence-statement"
+      }
+    ]
+  },
+  {
+    "id": "ccao-f-099",
+    "cert": "CCAO-F",
+    "domain": "ai-fluency",
+    "type": "single",
+    "stem": {
+      "en": "A customer success team handles 400 renewal emails a month; a few involve contract disputes. Applying Delegation, which split of work is most sensible?",
+      "vi": "Một nhóm chăm sóc khách hàng xử lý 400 email gia hạn mỗi tháng; một vài email liên quan tới tranh chấp hợp đồng. Áp dụng Delegation, cách chia việc nào hợp lý nhất?"
+    },
+    "options": [
+      {
+        "key": "A",
+        "en": "Let Claude send every reply, including dispute responses, without review.",
+        "vi": "Để Claude gửi mọi thư trả lời, kể cả thư về tranh chấp, không cần xem lại.",
+        "why": "Sai. Tranh chấp hợp đồng cần phán đoán và trách nhiệm của con người."
+      },
+      {
+        "key": "B",
+        "en": "Stop using Claude because some emails are sensitive.",
+        "vi": "Ngừng dùng Claude vì một số email nhạy cảm.",
+        "why": "Sai. Bỏ lợi ích ở phần lớn email thường ngày."
+      },
+      {
+        "key": "C",
+        "en": "Have staff write every routine renewal email by hand.",
+        "vi": "Để nhân viên tự viết tay mọi email gia hạn thông thường.",
+        "why": "Sai. Lãng phí ở phần việc lặp lại, rủi ro thấp."
+      },
+      {
+        "key": "D",
+        "en": "Have Claude draft routine renewal replies for quick checks, and route dispute emails to an account manager to handle.",
+        "vi": "Để Claude soạn thư gia hạn thông thường cho nhân viên kiểm tra nhanh, và chuyển email tranh chấp cho quản lý tài khoản xử lý.",
+        "why": "Đúng. Giao việc lặp lại, rủi ro thấp cho AI; giữ việc cần phán đoán, có hệ quả cho con người."
+      }
+    ],
+    "answer": [
+      "D"
+    ],
+    "keywords": [
+      {
+        "stem": "a few involve contract disputes",
+        "option": "route dispute emails to an account manager"
+      }
+    ],
+    "tip": "Delegation: việc lặp lại, rủi ro thấp cho AI; việc cần phán đoán hoặc có hệ quả cho con người.",
+    "asks": "Chia việc hợp lý giữa AI và con người theo mức rủi ro.",
+    "lessonRef": "ai-fluency/delegation",
+    "trapTags": [
+      "remove-human-review",
+      "excessive-review"
+    ],
+    "sources": [
+      {
+        "title": "The 4 Ds of AI Fluency",
+        "url": "https://academy.claude.com/tutorials/the-4-ds-of-ai-fluency-behavioral-indicators"
+      }
+    ]
+  },
+  {
+    "id": "ccao-f-100",
+    "cert": "CCAO-F",
+    "domain": "ai-fluency",
+    "type": "single",
+    "stem": {
+      "en": "Reading Claude's summary of a project review, a team lead notices that the summary leaves out the biggest risk raised in the meeting notes and flags it before the summary is shared. Which AI Fluency competency is she showing?",
+      "vi": "Khi đọc bản tóm tắt buổi đánh giá dự án do Claude viết, một trưởng nhóm nhận ra bản tóm tắt bỏ sót rủi ro lớn nhất được nêu trong biên bản và chỉ ra điều đó trước khi chia sẻ. Cô đang thể hiện năng lực AI Fluency nào?"
+    },
+    "options": [
+      {
+        "key": "A",
+        "en": "Delegation.",
+        "vi": "Delegation.",
+        "why": "Sai. Delegation là quyết định chia việc giữa người và AI."
+      },
+      {
+        "key": "B",
+        "en": "Discernment.",
+        "vi": "Discernment.",
+        "why": "Đúng. Đánh giá đầu ra của AI, phát hiện thiếu sót trước khi dùng là Discernment."
+      },
+      {
+        "key": "C",
+        "en": "Description.",
+        "vi": "Description.",
+        "why": "Sai. Description là mô tả yêu cầu cho AI."
+      },
+      {
+        "key": "D",
+        "en": "Data minimization.",
+        "vi": "Data minimization.",
+        "why": "Sai. Đó là nguyên tắc dữ liệu, không thuộc khung 4D."
+      }
+    ],
+    "answer": [
+      "B"
+    ],
+    "keywords": [
+      {
+        "stem": "leaves out the biggest risk",
+        "option": "Discernment"
+      }
+    ],
+    "tip": "Phát hiện đầu ra AI sai, thiếu, thiếu căn cứ = Discernment.",
+    "asks": "Nhận diện năng lực Discernment.",
+    "lessonRef": "ai-fluency/four-ds",
+    "trapTags": [
+      "plausible-but-unrelated"
+    ],
+    "sources": [
+      {
+        "title": "AI Fluency: Discernment",
+        "url": "https://www.anthropic.com/ai-fluency/discernment"
+      }
+    ]
   }
 ]

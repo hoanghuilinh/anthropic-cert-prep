@@ -319,5 +319,250 @@
         "url": "https://platform.claude.com/docs/en/about-claude/models"
       }
     ]
+  },
+  {
+    "id": "ccao-f-094",
+    "cert": "CCAO-F",
+    "domain": "models-context",
+    "type": "single",
+    "stem": {
+      "en": "A strategy director needs a one-time, in-depth analysis of three acquisition options, weighing financial, legal, and staffing evidence for a board vote. Speed matters less than depth. Which model choice fits best?",
+      "vi": "Một giám đốc chiến lược cần một phân tích chuyên sâu, làm một lần, về ba phương án mua lại, cân nhắc bằng chứng tài chính, pháp lý và nhân sự cho một cuộc biểu quyết của hội đồng quản trị. Độ sâu quan trọng hơn tốc độ. Lựa chọn model nào phù hợp nhất?"
+    },
+    "options": [
+      {
+        "key": "A",
+        "en": "Haiku, because it is the fastest.",
+        "vi": "Haiku, vì nhanh nhất.",
+        "why": "Sai. Tốc độ không phải ưu tiên; việc này cần suy luận sâu."
+      },
+      {
+        "key": "B",
+        "en": "Any model; the choice never matters.",
+        "vi": "Model nào cũng được; lựa chọn không bao giờ quan trọng.",
+        "why": "Sai. \"Never\" là bẫy; model khác nhau hợp với việc khác nhau."
+      },
+      {
+        "key": "C",
+        "en": "Haiku at the lowest effort, to save usage.",
+        "vi": "Haiku với effort thấp nhất, để tiết kiệm hạn mức.",
+        "why": "Sai. Ngược với yêu cầu phân tích sâu, quan trọng."
+      },
+      {
+        "key": "D",
+        "en": "Opus, because the task is complex, high-stakes, and one-off.",
+        "vi": "Opus, vì việc phức tạp, quan trọng và chỉ làm một lần.",
+        "why": "Đúng. Việc khó, hệ quả lớn, khối lượng ít: hợp với model mạnh nhất."
+      }
+    ],
+    "answer": [
+      "D"
+    ],
+    "keywords": [
+      {
+        "stem": "Speed matters less than depth",
+        "option": "Opus"
+      }
+    ],
+    "tip": "Phức tạp + quan trọng + làm ít lần thì chọn Opus.",
+    "asks": "Chọn model cho một phân tích quan trọng, phức tạp.",
+    "lessonRef": "models-context/choosing-a-model",
+    "trapTags": [
+      "model-mismatch",
+      "absolute-wording"
+    ],
+    "sources": [
+      {
+        "title": "Choosing the right Claude model",
+        "url": "https://academy.claude.com/tutorials/choosing-the-right-claude-model"
+      }
+    ]
+  },
+  {
+    "id": "ccao-f-095",
+    "cert": "CCAO-F",
+    "domain": "models-context",
+    "type": "single",
+    "stem": {
+      "en": "A trainee notices that chats where she attaches a 200-page manual use up her usage limit much faster than chats about short emails. What is the best explanation?",
+      "vi": "Một học viên nhận thấy các cuộc chat có đính kèm sổ tay 200 trang tiêu tốn hạn mức nhanh hơn nhiều so với chat về email ngắn. Giải thích nào hợp lý nhất?"
+    },
+    "options": [
+      {
+        "key": "A",
+        "en": "Manuals are charged as images.",
+        "vi": "Sổ tay bị tính như hình ảnh.",
+        "why": "Sai. Không phải lý do chính; vấn đề là lượng nội dung."
+      },
+      {
+        "key": "B",
+        "en": "Claude reads long files more slowly on purpose.",
+        "vi": "Claude cố tình đọc file dài chậm hơn.",
+        "why": "Sai. Không có cơ chế như vậy."
+      },
+      {
+        "key": "C",
+        "en": "Longer content means more tokens to process, and that content stays in the conversation for later messages too.",
+        "vi": "Nội dung dài hơn nghĩa là nhiều token cần xử lý hơn, và nội dung đó còn nằm trong cuộc chat cho các tin nhắn sau.",
+        "why": "Đúng. Hạn mức và context window tính theo token; tài liệu dài tốn nhiều token và được xử lý lại trong các lượt tiếp theo."
+      },
+      {
+        "key": "D",
+        "en": "Emails are processed for free.",
+        "vi": "Email được xử lý miễn phí.",
+        "why": "Sai. Mọi nội dung đều tính token, chỉ là email ngắn hơn."
+      }
+    ],
+    "answer": [
+      "C"
+    ],
+    "keywords": [
+      {
+        "stem": "a 200-page manual",
+        "option": "more tokens to process"
+      }
+    ],
+    "tip": "Nội dung dài = nhiều token = tốn hạn mức và chiếm context window nhiều hơn.",
+    "asks": "Hiểu vì sao tài liệu dài tốn hạn mức hơn.",
+    "lessonRef": "models-context/long-conversations",
+    "trapTags": [
+      "plausible-but-unrelated"
+    ],
+    "sources": [
+      {
+        "title": "Usage limit best practices",
+        "url": "https://support.claude.com/en/articles/9797557-usage-limit-best-practices"
+      },
+      {
+        "title": "Context windows",
+        "url": "https://platform.claude.com/docs/en/build-with-claude/context-windows"
+      }
+    ]
+  },
+  {
+    "id": "ccao-f-096",
+    "cert": "CCAO-F",
+    "domain": "models-context",
+    "type": "multi",
+    "stem": {
+      "en": "A grant writer's single chat now holds dozens of drafts and attachments, and Claude warns that the conversation is approaching the context window. Which TWO actions handle this best? (Choose two.)",
+      "vi": "Cuộc chat duy nhất của một người viết hồ sơ tài trợ giờ chứa hàng chục bản nháp và tệp đính kèm, và Claude cảnh báo cuộc trò chuyện sắp chạm context window. HAI hành động nào xử lý tốt nhất? (Chọn hai.)"
+    },
+    "options": [
+      {
+        "key": "A",
+        "en": "Have Claude write a recap of the current draft and open decisions, review the recap, then start a fresh conversation from it.",
+        "vi": "Nhờ Claude viết bản tổng kết bản nháp hiện tại và các điểm còn mở, xem lại bản tổng kết, rồi bắt đầu cuộc trò chuyện mới từ đó.",
+        "why": "Đúng. Mang theo phần quan trọng, bỏ phần cũ, giữ context gọn."
+      },
+      {
+        "key": "B",
+        "en": "Re-upload every old draft in the new chat.",
+        "vi": "Tải lại mọi bản nháp cũ trong chat mới.",
+        "why": "Sai. Mang cả vấn đề sang chat mới."
+      },
+      {
+        "key": "C",
+        "en": "Ignore the warning and keep going.",
+        "vi": "Bỏ qua cảnh báo và cứ tiếp tục.",
+        "why": "Sai. Chất lượng và khả năng tiếp tục sẽ bị ảnh hưởng."
+      },
+      {
+        "key": "D",
+        "en": "In the new chat, attach only the latest draft and the funder's guidelines.",
+        "vi": "Trong chat mới, chỉ đính kèm bản nháp mới nhất và hướng dẫn của bên tài trợ.",
+        "why": "Đúng. Chỉ đưa tài liệu còn cần thiết."
+      },
+      {
+        "key": "E",
+        "en": "Paste the entire old conversation into the new chat.",
+        "vi": "Dán toàn bộ cuộc trò chuyện cũ vào chat mới.",
+        "why": "Sai. Context lại đầy ngay."
+      }
+    ],
+    "answer": [
+      "A",
+      "D"
+    ],
+    "keywords": [
+      {
+        "stem": "approaching the context window",
+        "option": "start a fresh conversation from it"
+      },
+      {
+        "stem": "dozens of drafts and attachments",
+        "option": "attach only the latest draft"
+      }
+    ],
+    "tip": "Sắp đầy context: tóm tắt → chat mới, và chỉ mang tài liệu còn cần.",
+    "asks": "Hai cách xử lý khi cuộc chat sắp chạm giới hạn context.",
+    "lessonRef": "models-context/long-conversations",
+    "trapTags": [
+      "partial-fix"
+    ],
+    "sources": [
+      {
+        "title": "Context windows",
+        "url": "https://platform.claude.com/docs/en/build-with-claude/context-windows"
+      }
+    ]
+  },
+  {
+    "id": "ccao-f-097",
+    "cert": "CCAO-F",
+    "domain": "models-context",
+    "type": "single",
+    "stem": {
+      "en": "Which request is most likely to benefit from turning on extended thinking?",
+      "vi": "Yêu cầu nào nhiều khả năng được lợi nhất khi bật extended thinking?"
+    },
+    "options": [
+      {
+        "key": "A",
+        "en": "Fix the spelling in a two-line message.",
+        "vi": "Sửa chính tả một tin nhắn hai dòng.",
+        "why": "Sai. Việc đơn giản, không cần suy nghĩ thêm."
+      },
+      {
+        "key": "B",
+        "en": "Plan a relocation timeline for three teams with shared equipment, lease dates, and staff leave constraints.",
+        "vi": "Lập tiến độ chuyển văn phòng cho ba nhóm có chung thiết bị, ngày hợp đồng thuê và ràng buộc nghỉ phép của nhân viên.",
+        "why": "Đúng. Nhiều ràng buộc đan xen cần suy luận nhiều bước."
+      },
+      {
+        "key": "C",
+        "en": "Translate \"thank you\" into French.",
+        "vi": "Dịch \"cảm ơn\" sang tiếng Pháp.",
+        "why": "Sai. Rất đơn giản."
+      },
+      {
+        "key": "D",
+        "en": "Find today's weather.",
+        "vi": "Xem thời tiết hôm nay.",
+        "why": "Sai. Cần web search, không cần suy nghĩ sâu."
+      }
+    ],
+    "answer": [
+      "B"
+    ],
+    "keywords": [
+      {
+        "stem": "extended thinking",
+        "option": "shared equipment, lease dates, and staff leave constraints"
+      }
+    ],
+    "tip": "Extended thinking dành cho bài toán nhiều ràng buộc, nhiều bước. Việc đơn giản hay cần tin mới thì không.",
+    "asks": "Nhận diện yêu cầu nên bật extended thinking.",
+    "lessonRef": "models-context/effort-and-thinking",
+    "trapTags": [
+      "wrong-feature",
+      "overengineering"
+    ],
+    "sources": [
+      {
+        "title": "When should I use web search, extended thinking, and Research?",
+        "url": "https://support.claude.com/en/articles/11095361-when-should-i-use-web-search-extended-thinking-and-research"
+      }
+    ]
   }
 ]
