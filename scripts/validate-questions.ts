@@ -10,9 +10,23 @@ const errors: string[] = [];
 const ids = new Set<string>();
 let total = 0;
 
-for (const file of readdirSync(dir).filter((f) => f.endsWith(".json"))) {
+// <cert>.json hoặc <cert>/<domain>.json
+const files: { file: string; certSlug: string; domain?: string }[] = [];
+for (const entry of readdirSync(dir, { withFileTypes: true })) {
+  if (entry.isFile() && entry.name.endsWith(".json")) {
+    files.push({ file: entry.name, certSlug: entry.name.replace(/\.json$/, "") });
+  } else if (entry.isDirectory()) {
+    for (const f of readdirSync(join(dir, entry.name)).filter((f) => f.endsWith(".json"))) {
+      files.push({ file: `${entry.name}/${f}`, certSlug: entry.name, domain: f.replace(/\.json$/, "") });
+    }
+  }
+}
+
+const perCert: Record<string, number> = {};
+for (const { file, certSlug, domain: fileDomain } of files) {
   const list = JSON.parse(readFileSync(join(dir, file), "utf8")) as Question[];
-  const expectedCert = file.replace(/\.json$/, "").toUpperCase();
+  const expectedCert = certSlug.toUpperCase();
+  perCert[expectedCert] = (perCert[expectedCert] ?? 0) + list.length;
   const cert = CERTS.find((c) => c.code === expectedCert);
   if (!cert) errors.push(`${file}: không có chứng chỉ ${expectedCert} trong certs.ts`);
 
@@ -26,6 +40,8 @@ for (const file of readdirSync(dir).filter((f) => f.endsWith(".json"))) {
     else ids.add(q.id);
     if (q.cert !== expectedCert) err(`cert là ${q.cert}, nhưng file thuộc ${expectedCert}`);
     if (cert && !cert.domains.some((d) => d.id === q.domain)) err(`domain "${q.domain}" chưa khai báo cho ${expectedCert}`);
+    if (fileDomain && q.domain !== fileDomain) err(`domain là "${q.domain}" nhưng nằm trong file ${fileDomain}.json`);
+    for (const s of q.sources ?? []) if (!s.title || !/^https:\/\//.test(s.url)) err(`source không hợp lệ: ${s.url}`);
     if (!q.stem?.en || !q.stem?.vi) err("stem thiếu en hoặc vi");
 
     const keys = new Set<string>();
@@ -43,6 +59,8 @@ for (const file of readdirSync(dir).filter((f) => f.endsWith(".json"))) {
     if (q.type === "multi" && answer.length < 2) err("multi phải có từ 2 đáp án đúng");
 
     const correctText = q.options.filter((o) => answer.includes(o.key)).map((o) => o.en.toLowerCase());
+    const stems = (q.keywords ?? []).map((k) => k.stem.toLowerCase());
+    if (new Set(stems).size !== stems.length) err("hai cặp từ khoá dùng trùng cụm trong đề (chỉ hiện được một số)");
     for (const k of q.keywords ?? []) {
       if (!q.stem.en.toLowerCase().includes(k.stem.toLowerCase())) err(`từ khoá "${k.stem}" không có trong stem.en`);
       if (!correctText.some((t) => t.includes(k.option.toLowerCase()))) err(`từ khoá "${k.option}" không có trong đáp án đúng`);
@@ -56,4 +74,4 @@ if (errors.length) {
   console.error(`Dữ liệu câu hỏi có ${errors.length} lỗi:\n- ` + errors.join("\n- "));
   process.exit(1);
 }
-console.log(`OK: ${total} câu hỏi hợp lệ.`);
+console.log(`OK: ${total} câu hỏi hợp lệ.`, perCert);

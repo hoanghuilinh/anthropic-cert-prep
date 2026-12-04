@@ -1,0 +1,364 @@
+[
+  {
+    "id": "ccao-f-002",
+    "cert": "CCAO-F",
+    "domain": "reliability",
+    "type": "single",
+    "stem": {
+      "en": "An HR team uploads its leave policy and asks Claude questions about it. Sometimes Claude gives answers that are not in the policy. The team wants answers based only on the document. Which instruction best reduces this problem?",
+      "vi": "Một nhóm nhân sự tải lên chính sách nghỉ phép và hỏi Claude về nó. Đôi khi Claude trả lời những điều không có trong chính sách. Nhóm muốn câu trả lời chỉ dựa trên tài liệu. Chỉ dẫn nào giảm vấn đề này tốt nhất?"
+    },
+    "options": [
+      {
+        "key": "A",
+        "en": "Tell Claude to never make any mistakes.",
+        "vi": "Bảo Claude không bao giờ được mắc lỗi.",
+        "why": "Sai. Đây là lời yêu cầu tuyệt đối nhưng không cho Claude cách nào để làm được; nó không thay đổi cách Claude dùng tài liệu."
+      },
+      {
+        "key": "B",
+        "en": "Ask Claude to answer from general HR knowledge to fill any gaps.",
+        "vi": "Yêu cầu Claude dùng kiến thức nhân sự chung để lấp các chỗ trống.",
+        "why": "Sai. Việc này khuyến khích chính hành vi cần tránh: trả lời bằng thông tin ngoài tài liệu."
+      },
+      {
+        "key": "C",
+        "en": "Instruct Claude to quote the relevant section and to say it doesn't know if the answer is not in the document.",
+        "vi": "Hướng dẫn Claude trích dẫn đoạn liên quan và nói rằng không biết nếu câu trả lời không có trong tài liệu.",
+        "why": "Đúng. Bắt trích dẫn buộc câu trả lời bám vào nguồn, và cho phép nói \"không biết\" giúp giảm hallucination."
+      },
+      {
+        "key": "D",
+        "en": "Upload the policy several times so Claude pays more attention to it.",
+        "vi": "Tải chính sách lên nhiều lần để Claude chú ý đến nó hơn.",
+        "why": "Sai. Lặp lại tài liệu không đặt ra quy tắc nào về việc chỉ dùng tài liệu, chỉ tốn thêm context."
+      }
+    ],
+    "answer": [
+      "C"
+    ],
+    "keywords": [
+      {
+        "stem": "based only on the document",
+        "option": "quote the relevant section"
+      },
+      {
+        "stem": "not in the policy",
+        "option": "say it doesn't know"
+      }
+    ],
+    "tip": "Đề có \"chỉ dựa trên tài liệu\" thì chọn \"trích dẫn nguồn + cho phép nói không biết\".",
+    "asks": "Chỉ dẫn nào giữ câu trả lời trong phạm vi tài liệu được cung cấp.",
+    "lessonRef": "reliability/reducing-hallucinations",
+    "trapTags": [
+      "absolute-wording",
+      "plausible-but-unrelated"
+    ],
+    "sources": [
+      {
+        "title": "Claude is providing incorrect or misleading responses",
+        "url": "https://support.claude.com/en/articles/8525154-claude-is-providing-incorrect-or-misleading-responses-what-s-going-on"
+      }
+    ]
+  },
+  {
+    "id": "ccao-f-018",
+    "cert": "CCAO-F",
+    "domain": "reliability",
+    "type": "multi",
+    "stem": {
+      "en": "A museum educator is checking a Claude-written exhibit label before it is printed. Which TWO observations are the strongest warning signs that the label may include invented facts? (Choose two.)",
+      "vi": "Một nhân viên giáo dục của bảo tàng đang kiểm tra nhãn trưng bày do Claude viết trước khi in. HAI quan sát nào là dấu hiệu cảnh báo mạnh nhất rằng nhãn có thể chứa thông tin bịa? (Chọn hai.)"
+    },
+    "options": [
+      {
+        "key": "A",
+        "en": "The label is written in an engaging, confident style.",
+        "vi": "Nhãn được viết hấp dẫn, giọng tự tin.",
+        "why": "Sai. Giọng tự tin không chứng minh đúng hay sai; Claude có thể sai mà vẫn viết rất tự tin."
+      },
+      {
+        "key": "B",
+        "en": "A quotation is credited to a historian, but the educator cannot find it in any published work.",
+        "vi": "Một câu trích được ghi là của một nhà sử học, nhưng không tìm thấy trong bất kỳ ấn phẩm nào.",
+        "why": "Đúng. Trích dẫn không truy được nguồn là dấu hiệu điển hình của hallucination."
+      },
+      {
+        "key": "C",
+        "en": "The label stays within the museum's word count.",
+        "vi": "Nhãn nằm trong giới hạn số chữ của bảo tàng.",
+        "why": "Sai. Đây là yêu cầu về hình thức, không liên quan đến thông tin bịa."
+      },
+      {
+        "key": "D",
+        "en": "The label gives two different dates for when the same object was made.",
+        "vi": "Nhãn đưa ra hai năm khác nhau cho thời điểm cùng một hiện vật được làm ra.",
+        "why": "Đúng. Mâu thuẫn ngay trong văn bản cho thấy ít nhất một chi tiết không có căn cứ."
+      },
+      {
+        "key": "E",
+        "en": "The label uses simple vocabulary for young visitors.",
+        "vi": "Nhãn dùng từ ngữ đơn giản cho khách nhỏ tuổi.",
+        "why": "Sai. Cách dùng từ không phải dấu hiệu nội dung bịa."
+      }
+    ],
+    "answer": [
+      "B",
+      "D"
+    ],
+    "keywords": [
+      {
+        "stem": "invented facts",
+        "option": "cannot find it in any published work"
+      },
+      {
+        "stem": "warning signs",
+        "option": "two different dates"
+      }
+    ],
+    "tip": "Dấu hiệu hallucination: nguồn không tồn tại, số liệu tự mâu thuẫn. Giọng tự tin hay cấu trúc đẹp KHÔNG phải dấu hiệu.",
+    "asks": "Hai dấu hiệu đáng tin nhất cho thấy nội dung có thể bị bịa.",
+    "lessonRef": "reliability/reducing-hallucinations",
+    "trapTags": [
+      "plausible-but-unrelated"
+    ],
+    "sources": [
+      {
+        "title": "Claude is providing incorrect or misleading responses",
+        "url": "https://support.claude.com/en/articles/8525154-claude-is-providing-incorrect-or-misleading-responses-what-s-going-on"
+      }
+    ]
+  },
+  {
+    "id": "ccao-f-019",
+    "cert": "CCAO-F",
+    "domain": "reliability",
+    "type": "single",
+    "stem": {
+      "en": "A product owner types: \"Explain why customers love our new pricing page,\" and attaches 60 pieces of customer feedback. Claude lists many reasons customers like it. The owner must report honestly to leadership. What is the best follow-up?",
+      "vi": "Một product owner gõ: \"Giải thích vì sao khách hàng thích trang bảng giá mới của chúng ta\", kèm 60 phản hồi của khách hàng. Claude liệt kê nhiều lý do khách thích nó. Product owner phải báo cáo trung thực với lãnh đạo. Bước tiếp theo tốt nhất là gì?"
+    },
+    "options": [
+      {
+        "key": "A",
+        "en": "Present Claude's list as the customer verdict.",
+        "vi": "Trình danh sách của Claude như kết luận của khách hàng.",
+        "why": "Sai. Câu hỏi đã giả định sẵn kết luận, nên câu trả lời nghiêng về một phía."
+      },
+      {
+        "key": "B",
+        "en": "Ask Claude to add more reasons customers love the page.",
+        "vi": "Nhờ Claude thêm lý do khách thích trang.",
+        "why": "Sai. Càng làm kết quả thiên lệch hơn."
+      },
+      {
+        "key": "C",
+        "en": "Ask Claude if it was being too positive and accept whatever it says.",
+        "vi": "Hỏi Claude có quá tích cực không rồi chấp nhận mọi câu trả lời.",
+        "why": "Sai. Để Claude tự xác nhận không thay được một câu hỏi trung lập dựa trên dữ liệu."
+      },
+      {
+        "key": "D",
+        "en": "Ask what the feedback says about the page, both positive and negative, with how often each theme appears.",
+        "vi": "Hỏi phản hồi nói gì về trang, cả tích cực lẫn tiêu cực, kèm mức độ xuất hiện của từng chủ đề.",
+        "why": "Đúng. Câu hỏi trung lập, bám vào dữ liệu và yêu cầu cả hai phía giúp tránh việc Claude chiều theo giả định của người hỏi."
+      }
+    ],
+    "answer": [
+      "D"
+    ],
+    "keywords": [
+      {
+        "stem": "Explain why customers love our new pricing page",
+        "option": "both positive and negative"
+      }
+    ],
+    "tip": "Đề có \"câu hỏi đã giả định sẵn kết luận\" thì chọn \"hỏi lại trung lập, bám dữ liệu, xét cả hai phía\".",
+    "asks": "Cách lấy kết quả khách quan khi câu hỏi ban đầu đã dẫn dắt.",
+    "lessonRef": "reliability/leading-questions",
+    "trapTags": [
+      "ai-self-check",
+      "plausible-but-unrelated"
+    ],
+    "sources": [
+      {
+        "title": "Claude is providing incorrect or misleading responses",
+        "url": "https://support.claude.com/en/articles/8525154-claude-is-providing-incorrect-or-misleading-responses-what-s-going-on"
+      }
+    ]
+  },
+  {
+    "id": "ccao-f-020",
+    "cert": "CCAO-F",
+    "domain": "reliability",
+    "type": "single",
+    "stem": {
+      "en": "Claude summarized a 40-page safety standard into an operating procedure. A supervisor noticed one mandatory inspection step was missing and suspects other required items may be absent too. What is the most reliable way to check the procedure?",
+      "vi": "Claude đã tóm tắt một tiêu chuẩn an toàn 40 trang thành quy trình vận hành. Một giám sát viên phát hiện thiếu một bước kiểm tra bắt buộc và nghi rằng còn thiếu các mục bắt buộc khác. Cách kiểm tra quy trình đáng tin cậy nhất là gì?"
+    },
+    "options": [
+      {
+        "key": "A",
+        "en": "Build a checklist of every mandatory item from the standard and compare the procedure against it item by item.",
+        "vi": "Lập checklist mọi mục bắt buộc từ tiêu chuẩn và đối chiếu quy trình với nó từng mục một.",
+        "why": "Đúng. Checklist rút từ tài liệu gốc cho phép phát hiện có hệ thống mọi mục còn thiếu."
+      },
+      {
+        "key": "B",
+        "en": "Add the one missing step and approve the procedure.",
+        "vi": "Thêm bước bị thiếu đó rồi duyệt quy trình.",
+        "why": "Sai. Chỉ sửa lỗi đã thấy, bỏ qua nghi ngờ hợp lý rằng còn lỗi khác."
+      },
+      {
+        "key": "C",
+        "en": "Ask Claude to confirm that nothing else is missing.",
+        "vi": "Hỏi Claude xác nhận rằng không còn thiếu gì.",
+        "why": "Sai. Claude đã bỏ sót một lần; lời xác nhận của chính nó không phải bằng chứng."
+      },
+      {
+        "key": "D",
+        "en": "Ask Claude to rewrite the procedure in more formal language.",
+        "vi": "Nhờ Claude viết lại quy trình bằng văn phong trang trọng hơn.",
+        "why": "Sai. Văn phong không liên quan đến việc thiếu nội dung."
+      }
+    ],
+    "answer": [
+      "A"
+    ],
+    "keywords": [
+      {
+        "stem": "other required items may be absent",
+        "option": "checklist of every mandatory item from the standard"
+      }
+    ],
+    "tip": "Đề có \"nghi còn thiếu mục bắt buộc\" thì chọn \"lập checklist từ tài liệu gốc, đối chiếu từng mục\".",
+    "asks": "Cách kiểm tra có hệ thống xem bản tóm tắt có bỏ sót mục bắt buộc không.",
+    "lessonRef": "reliability/verify-against-source",
+    "trapTags": [
+      "partial-fix",
+      "ai-self-check"
+    ],
+    "sources": [
+      {
+        "title": "Develop tests",
+        "url": "https://platform.claude.com/docs/en/test-and-evaluate/develop-tests"
+      }
+    ]
+  },
+  {
+    "id": "ccao-f-021",
+    "cert": "CCAO-F",
+    "domain": "reliability",
+    "type": "single",
+    "stem": {
+      "en": "A recruiter asks Claude for a competitor's current salary bands for data analysts. Claude gives precise ranges for three seniority levels but cites no sources, and no search tool was used. How should the recruiter use these figures?",
+      "vi": "Một nhân viên tuyển dụng hỏi Claude khung lương hiện tại của một đối thủ cho vị trí chuyên viên phân tích dữ liệu. Claude đưa ra khoảng lương chính xác cho ba cấp bậc nhưng không dẫn nguồn, và không dùng công cụ tìm kiếm nào. Nhân viên nên dùng các con số này thế nào?"
+    },
+    "options": [
+      {
+        "key": "A",
+        "en": "Use them in the offer letter, since precise numbers suggest reliable data.",
+        "vi": "Dùng luôn trong thư mời làm việc, vì số liệu chính xác cho thấy dữ liệu đáng tin.",
+        "why": "Sai. Độ chi tiết không chứng minh tính đúng; không có nguồn hiện tại thì con số có thể bịa hoặc lỗi thời."
+      },
+      {
+        "key": "B",
+        "en": "Consider them unverified and find a current, citable source before relying on them.",
+        "vi": "Coi chúng là chưa kiểm chứng và tìm một nguồn hiện tại, dẫn được trước khi dựa vào.",
+        "why": "Đúng. Thông tin nội bộ, thay đổi theo thời gian, không có nguồn: phải xác minh bằng nguồn đáng tin trước khi dùng."
+      },
+      {
+        "key": "C",
+        "en": "Ask the same question twice and use the figures if both answers match.",
+        "vi": "Hỏi lại hai lần và dùng nếu hai câu trả lời giống nhau.",
+        "why": "Sai. Hai câu trả lời giống nhau vẫn có thể cùng sai; đây là tự kiểm tra, không phải đối chiếu nguồn."
+      },
+      {
+        "key": "D",
+        "en": "Keep the senior band and discard the others.",
+        "vi": "Giữ khung lương cấp cao và bỏ các khung khác.",
+        "why": "Sai. Khung còn lại cũng không có nguồn, giữ lại vẫn có rủi ro."
+      }
+    ],
+    "answer": [
+      "B"
+    ],
+    "keywords": [
+      {
+        "stem": "cites no sources, and no search tool was used",
+        "option": "find a current, citable source"
+      }
+    ],
+    "tip": "Đề có \"con số rất cụ thể + không có nguồn + thông tin hay thay đổi\" thì chọn \"coi là chưa kiểm chứng, tìm nguồn đáng tin\".",
+    "asks": "Cách đánh giá số liệu cụ thể mà Claude đưa ra không kèm nguồn.",
+    "lessonRef": "reliability/reducing-hallucinations",
+    "trapTags": [
+      "ai-self-check",
+      "partial-fix"
+    ],
+    "sources": [
+      {
+        "title": "Claude is providing incorrect or misleading responses",
+        "url": "https://support.claude.com/en/articles/8525154-claude-is-providing-incorrect-or-misleading-responses-what-s-going-on"
+      }
+    ]
+  },
+  {
+    "id": "ccao-f-022",
+    "cert": "CCAO-F",
+    "domain": "reliability",
+    "type": "single",
+    "stem": {
+      "en": "A technical writer uses Claude to translate a 12-section equipment manual from approved English source text. A reviewer notices that one translated section adds a maintenance interval that does not exist in the original; the other sections are faithful. What is the best response?",
+      "vi": "Một người viết tài liệu kỹ thuật dùng Claude dịch sổ tay thiết bị 12 phần từ bản tiếng Anh đã duyệt. Người duyệt phát hiện một phần bản dịch thêm vào một chu kỳ bảo trì không có trong bản gốc; các phần khác đều sát nghĩa. Cách xử lý tốt nhất là gì?"
+    },
+    "options": [
+      {
+        "key": "A",
+        "en": "Discard the whole translation and start again by hand.",
+        "vi": "Bỏ toàn bộ bản dịch và dịch tay lại từ đầu.",
+        "why": "Sai. Phản ứng quá mức; 11 phần đã sát nghĩa và bước duyệt đã bắt được lỗi."
+      },
+      {
+        "key": "B",
+        "en": "Ship the manual now and correct the interval in the next edition.",
+        "vi": "Phát hành sổ tay ngay và sửa chu kỳ bảo trì ở lần tái bản sau.",
+        "why": "Sai. Hướng dẫn bảo trì sai có thể gây hỏng thiết bị hoặc mất an toàn."
+      },
+      {
+        "key": "C",
+        "en": "Correct that section against the source, and let the faithful sections continue through normal review.",
+        "vi": "Sửa phần đó theo bản gốc, và để các phần sát nghĩa tiếp tục qua quy trình duyệt bình thường.",
+        "why": "Đúng. Xử lý đúng chỗ sai lệch so với nguồn, giữ nhịp cho phần còn lại."
+      },
+      {
+        "key": "D",
+        "en": "Ask Claude to phrase the extra interval as a suggestion instead.",
+        "vi": "Nhờ Claude viết chu kỳ thừa đó thành dạng gợi ý.",
+        "why": "Sai. Đổi câu chữ không làm một thông tin không có trong nguồn trở nên có căn cứ."
+      }
+    ],
+    "answer": [
+      "C"
+    ],
+    "keywords": [
+      {
+        "stem": "does not exist in the original",
+        "option": "Correct that section against the source"
+      }
+    ],
+    "tip": "Đề có \"một chỗ vượt ra ngoài nguồn, phần còn lại ổn\" thì chọn \"sửa đúng chỗ đó theo nguồn, phần khác đi tiếp\".",
+    "asks": "Cách xử lý tương xứng khi một bản nháp có nhận định không có trong nguồn.",
+    "lessonRef": "reliability/verify-against-source",
+    "trapTags": [
+      "excessive-review",
+      "remove-human-review"
+    ],
+    "sources": [
+      {
+        "title": "Strengthen guardrails: reduce hallucinations",
+        "url": "https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails"
+      }
+    ]
+  }
+]

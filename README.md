@@ -18,8 +18,9 @@ Cần Node 24 trở lên (script kiểm tra dữ liệu chạy thẳng file `.ts
 ## Cấu trúc
 
 - `src/lib/types.ts`: schema câu hỏi (`Question`), danh sách kiểu bẫy (`TRAP_TAGS`).
-- `src/data/certs.ts`: 5 chứng chỉ và domain (bản tạm).
-- `src/data/questions/<cert>.json`: câu hỏi theo từng chứng chỉ.
+- `src/data/certs.ts`: 5 chứng chỉ và domain (CCAO-F đã chốt 7 domain; 4 chứng chỉ còn lại là bản tạm).
+- `src/data/questions/ccao-f/<domain>.json`: câu hỏi CCAO-F, mỗi domain một file. Chứng chỉ khác: `src/data/questions/<cert>.json`.
+- `docs/ccao-f-analysis.md`: phân tích domain, tỷ lệ, dạng câu và kiểu bẫy của CCAO-F.
 - `src/data/glossary.ts`: thuật ngữ, dùng cho tooltip định nghĩa tiếng Việt.
 - `src/components/`: `Practice` (màn Luyện tập), `QuestionCard`, `CertPicker`, `RichText`.
 - `src/lib/storage.ts`: thiết lập và lịch sử trả lời lưu ở localStorage.
@@ -27,7 +28,7 @@ Cần Node 24 trở lên (script kiểm tra dữ liệu chạy thẳng file `.ts
 
 ## Quy tắc nội dung
 
-Repo này công khai. Chỉ đưa vào câu hỏi **tự viết**. Câu tham khảo từ nơi khác chỉ dùng để rút ra domain, khái niệm và kiểu bẫy, không chép nguyên văn đề thi.
+Repo này công khai. Chỉ đưa vào câu hỏi **tự viết**. Câu tham khảo từ nơi khác chỉ dùng để rút ra domain, khái niệm và kiểu bẫy, không chép nguyên văn đề thi, không dựng lại tình huống của một câu cụ thể. Dữ liệu tham khảo để ngoài repo và không commit.
 
 ## Tiến độ
 

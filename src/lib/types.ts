@@ -51,6 +51,8 @@ export interface Question {
   lessonRef: string;
   /** Kiểu bẫy của các đáp án sai, khớp với TRAP_TAGS. */
   trapTags: TrapTag[];
+  /** Tài liệu chính thức của Anthropic để đọc thêm. */
+  sources?: { title: string; url: string }[];
 }
 
 export const TRAP_TAGS = {
@@ -61,6 +63,13 @@ export const TRAP_TAGS = {
   "partial-fix": "Chỉ giải quyết một phần vấn đề",
   "misread-constraint": "Bỏ qua ràng buộc trong đề (chi phí, độ trễ, bảo mật...)",
   "outdated-practice": "Cách làm cũ hoặc không còn khuyến nghị",
+  "ai-self-check": "Để Claude tự xác nhận thay vì đối chiếu nguồn gốc",
+  "remove-human-review": "Bỏ bước con người kiểm tra ở việc có hệ quả lớn",
+  "excessive-review": "Kiểm tra thủ công quá mức với việc rủi ro thấp, dễ sửa",
+  "wrong-feature": "Chọn sai tính năng (Project, Skill, Research, connector...)",
+  "model-mismatch": "Model quá mạnh hoặc quá yếu so với công việc",
+  "change-everything": "Sửa nhiều thứ cùng lúc thay vì một thay đổi có mục tiêu",
+  "skip-governance": "Bỏ qua chính sách hoặc quy trình phê duyệt của tổ chức",
 } as const;
 
 export type TrapTag = keyof typeof TRAP_TAGS;

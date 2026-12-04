@@ -1,0 +1,175 @@
+[
+  {
+    "id": "ccao-f-033",
+    "cert": "CCAO-F",
+    "domain": "ai-fluency",
+    "type": "single",
+    "stem": {
+      "en": "A librarian wants better reading lists from Claude. Which of her actions is an example of the AI Fluency competency called Description?",
+      "vi": "Một thủ thư muốn Claude tạo danh sách sách đọc tốt hơn. Hành động nào của cô là ví dụ cho năng lực Description trong AI Fluency?"
+    },
+    "options": [
+      {
+        "key": "A",
+        "en": "Deciding that staff, not Claude, will choose the final titles.",
+        "vi": "Quyết định rằng nhân viên, không phải Claude, sẽ chọn đầu sách cuối cùng.",
+        "why": "Sai. Đó là Delegation: chia việc giữa người và AI."
+      },
+      {
+        "key": "B",
+        "en": "Checking whether every suggested book actually exists.",
+        "vi": "Kiểm tra xem mọi cuốn sách được gợi ý có thật hay không.",
+        "why": "Sai. Đó là Discernment: đánh giá đầu ra."
+      },
+      {
+        "key": "C",
+        "en": "Specifying the readers' age group, reading level, themes, list length, and the details to show for each book.",
+        "vi": "Nêu rõ độ tuổi người đọc, trình độ đọc, chủ đề, độ dài danh sách và thông tin cần hiển thị cho mỗi cuốn.",
+        "why": "Đúng. Description là mô tả rõ cho AI cần làm gì, cho ai, theo cách nào."
+      },
+      {
+        "key": "D",
+        "en": "Noting on the list that it was prepared with AI assistance.",
+        "vi": "Ghi chú trên danh sách rằng nó được chuẩn bị với sự hỗ trợ của AI.",
+        "why": "Sai. Đó là Diligence: minh bạch và chịu trách nhiệm khi dùng AI."
+      }
+    ],
+    "answer": [
+      "C"
+    ],
+    "keywords": [
+      {
+        "stem": "Description",
+        "option": "Specifying the readers' age group"
+      }
+    ],
+    "tip": "4D: Delegation = chia việc; Description = mô tả rõ yêu cầu; Discernment = đánh giá đầu ra; Diligence = trách nhiệm, minh bạch.",
+    "asks": "Nhận diện hành động thuộc năng lực Description trong khung 4D.",
+    "lessonRef": "ai-fluency/four-ds",
+    "trapTags": [
+      "plausible-but-unrelated"
+    ],
+    "sources": [
+      {
+        "title": "The 4 Ds of AI Fluency: behavioral indicators",
+        "url": "https://academy.claude.com/tutorials/the-4-ds-of-ai-fluency-behavioral-indicators"
+      }
+    ]
+  },
+  {
+    "id": "ccao-f-034",
+    "cert": "CCAO-F",
+    "domain": "ai-fluency",
+    "type": "single",
+    "stem": {
+      "en": "A facilities team has a supervisor approve every category Claude assigns to internal maintenance requests before they reach technicians. A wrong category only delays a request slightly and is easy to reassign. The approvals take six hours a week. What is the most sensible change?",
+      "vi": "Một nhóm cơ sở vật chất để một giám sát viên duyệt từng loại mà Claude gán cho các yêu cầu bảo trì nội bộ trước khi chuyển tới kỹ thuật viên. Gán sai chỉ làm chậm yêu cầu một chút và dễ chuyển lại. Việc duyệt tốn sáu giờ mỗi tuần. Thay đổi hợp lý nhất là gì?"
+    },
+    "options": [
+      {
+        "key": "A",
+        "en": "Let Claude's categories go straight to technicians, fix mistakes as they surface, and audit a sample each month.",
+        "vi": "Để loại do Claude gán chuyển thẳng tới kỹ thuật viên, sửa lỗi khi phát hiện, và kiểm tra một mẫu mỗi tháng.",
+        "why": "Đúng. Mức giám sát nên tương xứng rủi ro: việc nội bộ, dễ sửa thì không cần duyệt từng mục."
+      },
+      {
+        "key": "B",
+        "en": "Add a second supervisor to double-check each approval.",
+        "vi": "Thêm giám sát viên thứ hai để kiểm tra lại từng lần duyệt.",
+        "why": "Sai. Tăng gấp đôi chi phí cho một việc rủi ro thấp."
+      },
+      {
+        "key": "C",
+        "en": "Stop using Claude and categorize requests by hand.",
+        "vi": "Ngừng dùng Claude và tự phân loại yêu cầu bằng tay.",
+        "why": "Sai. Bỏ một cách làm hiệu quả vì một rủi ro nhỏ, dễ kiểm soát."
+      },
+      {
+        "key": "D",
+        "en": "Keep approving each category, because AI output must always be checked item by item.",
+        "vi": "Tiếp tục duyệt từng loại, vì đầu ra AI lúc nào cũng phải kiểm tra từng mục.",
+        "why": "Sai. \"Always\" là bẫy; giám sát từng mục chỉ cần khi sai sót có hệ quả lớn."
+      }
+    ],
+    "answer": [
+      "A"
+    ],
+    "keywords": [
+      {
+        "stem": "easy to reassign",
+        "option": "fix mistakes as they surface"
+      }
+    ],
+    "tip": "Đề có \"việc nội bộ, rủi ro thấp, dễ sửa\" mà đang duyệt thủ công từng mục thì chọn \"giảm giám sát cho tương xứng, kiểm tra ngẫu nhiên\".",
+    "asks": "Mức giám sát phù hợp cho một bước AI có rủi ro thấp.",
+    "lessonRef": "ai-fluency/delegation",
+    "trapTags": [
+      "excessive-review",
+      "absolute-wording"
+    ],
+    "sources": [
+      {
+        "title": "AI Fluency: Delegation",
+        "url": "https://www.anthropic.com/ai-fluency/ai-fluency-delegation"
+      }
+    ]
+  },
+  {
+    "id": "ccao-f-035",
+    "cert": "CCAO-F",
+    "domain": "ai-fluency",
+    "type": "single",
+    "stem": {
+      "en": "A city transit office uses Claude's code-executed analysis to calculate ridership and operating cost for 60 bus routes and to draft a list of routes whose service could be reduced. Which division of work best reflects Delegation?",
+      "vi": "Văn phòng giao thông công cộng của một thành phố dùng phân tích bằng code execution của Claude để tính lượng hành khách và chi phí vận hành của 60 tuyến xe buýt, và soạn danh sách các tuyến có thể giảm chuyến. Cách chia việc nào thể hiện rõ nhất Delegation?"
+    },
+    "options": [
+      {
+        "key": "A",
+        "en": "Let Claude publish the reduced timetable directly.",
+        "vi": "Để Claude trực tiếp công bố lịch chạy đã giảm.",
+        "why": "Sai. Giảm chuyến ảnh hưởng tới người dân phụ thuộc vào xe buýt; quyết định cần người chịu trách nhiệm."
+      },
+      {
+        "key": "B",
+        "en": "Have Claude handle the calculations and draft list, while the transit manager weighs community impact and makes the final call.",
+        "vi": "Để Claude làm phần tính toán và danh sách nháp, còn quản lý giao thông cân nhắc tác động tới cộng đồng và ra quyết định cuối cùng.",
+        "why": "Đúng. Giao cho AI phần nó làm tốt (tính toán, tổng hợp), giữ cho con người phần cần phán đoán và trách nhiệm."
+      },
+      {
+        "key": "C",
+        "en": "Have the manager recompute every figure by hand.",
+        "vi": "Để quản lý tự tính lại mọi con số bằng tay.",
+        "why": "Sai. Lãng phí phần việc AI làm tốt; nên kiểm tra mẫu thay vì làm lại hết."
+      },
+      {
+        "key": "D",
+        "en": "Ask Claude to decide which community needs matter most.",
+        "vi": "Nhờ Claude quyết định nhu cầu cộng đồng nào quan trọng nhất.",
+        "why": "Sai. Cân nhắc giá trị và ưu tiên là việc của con người có trách nhiệm."
+      }
+    ],
+    "answer": [
+      "B"
+    ],
+    "keywords": [
+      {
+        "stem": "draft a list of routes whose service could be reduced",
+        "option": "makes the final call"
+      }
+    ],
+    "tip": "Delegation: AI làm phần tính toán, tổng hợp, soạn nháp; con người giữ phán đoán và quyết định có hệ quả.",
+    "asks": "Cách chia việc hợp lý giữa Claude và con người trong một quyết định quan trọng.",
+    "lessonRef": "ai-fluency/delegation",
+    "trapTags": [
+      "remove-human-review",
+      "excessive-review"
+    ],
+    "sources": [
+      {
+        "title": "AI Fluency: Framework & Foundations",
+        "url": "https://academy.claude.com/courses/ai-fluency-framework-foundations"
+      }
+    ]
+  }
+]

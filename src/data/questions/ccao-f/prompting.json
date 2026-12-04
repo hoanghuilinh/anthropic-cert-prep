@@ -1,0 +1,361 @@
+[
+  {
+    "id": "ccao-f-001",
+    "cert": "CCAO-F",
+    "domain": "prompting",
+    "type": "single",
+    "stem": {
+      "en": "A marketing analyst asks Claude for weekly campaign summaries, but each summary comes back in a different structure. The analyst needs every summary to follow the same layout so it can be pasted into a report template. What is the most effective change to the prompt?",
+      "vi": "Một chuyên viên phân tích marketing nhờ Claude tóm tắt chiến dịch hằng tuần, nhưng mỗi bản tóm tắt lại có cấu trúc khác nhau. Người này cần mọi bản tóm tắt theo cùng một bố cục để dán vào mẫu báo cáo. Thay đổi nào trong prompt hiệu quả nhất?"
+    },
+    "options": [
+      {
+        "key": "A",
+        "en": "Ask Claude to be more consistent next time.",
+        "vi": "Yêu cầu Claude lần sau hãy nhất quán hơn.",
+        "why": "Sai. Lời nhắc chung chung không cho Claude biết bố cục cụ thể cần theo, nên kết quả vẫn dao động."
+      },
+      {
+        "key": "B",
+        "en": "Include an example of the desired output and describe each required section.",
+        "vi": "Đưa vào một ví dụ về kết quả mong muốn và mô tả từng phần bắt buộc.",
+        "why": "Đúng. Ví dụ mẫu (few-shot) cộng với mô tả rõ các phần giúp Claude bám sát cùng một định dạng mỗi lần."
+      },
+      {
+        "key": "C",
+        "en": "Shorten the prompt so Claude has fewer instructions to follow.",
+        "vi": "Rút ngắn prompt để Claude có ít chỉ dẫn phải làm theo hơn.",
+        "why": "Sai. Prompt ngắn hơn thường thiếu thông tin về định dạng, khiến đầu ra càng khó đoán."
+      },
+      {
+        "key": "D",
+        "en": "Switch to a different Claude model for every new summary.",
+        "vi": "Mỗi bản tóm tắt mới thì chuyển sang một model Claude khác.",
+        "why": "Sai. Vấn đề nằm ở prompt thiếu đặc tả, đổi model là sửa sai tầng và còn làm kết quả kém nhất quán hơn."
+      }
+    ],
+    "answer": [
+      "B"
+    ],
+    "keywords": [
+      {
+        "stem": "follow the same layout",
+        "option": "example of the desired output"
+      }
+    ],
+    "tip": "Đề cần \"cùng định dạng / cùng bố cục\" thì chọn \"đưa ví dụ mẫu + mô tả cấu trúc\".",
+    "asks": "Cách sửa prompt để đầu ra luôn có cùng cấu trúc.",
+    "lessonRef": "prompting/few-shot-examples",
+    "trapTags": [
+      "plausible-but-unrelated",
+      "wrong-layer"
+    ],
+    "sources": [
+      {
+        "title": "My prompt isn't giving me a helpful answer",
+        "url": "https://support.claude.com/en/articles/7996857-my-prompt-isn-t-giving-me-a-helpful-answer"
+      }
+    ]
+  },
+  {
+    "id": "ccao-f-003",
+    "cert": "CCAO-F",
+    "domain": "prompting",
+    "type": "single",
+    "stem": {
+      "en": "A project manager wants Claude to read a long meeting transcript, extract action items, and then draft a follow-up email for each owner. A single prompt for all three steps gives inconsistent results. What approach is recommended?",
+      "vi": "Một quản lý dự án muốn Claude đọc biên bản họp dài, rút ra các đầu việc, rồi soạn email nhắc việc cho từng người phụ trách. Dùng một prompt duy nhất cho cả ba bước cho kết quả không ổn định. Cách làm nào được khuyến nghị?"
+    },
+    "options": [
+      {
+        "key": "A",
+        "en": "Break the task into separate prompts, passing the output of each step into the next.",
+        "vi": "Tách nhiệm vụ thành các prompt riêng, chuyển kết quả của bước trước vào bước sau.",
+        "why": "Đúng. Đây là prompt chaining: mỗi bước đơn giản hơn, dễ kiểm tra hơn, và kết quả ổn định hơn."
+      },
+      {
+        "key": "B",
+        "en": "Add the word \"carefully\" to the single prompt.",
+        "vi": "Thêm chữ \"cẩn thận\" vào prompt duy nhất đó.",
+        "why": "Sai. Một từ nhấn mạnh không giải quyết việc một prompt phải gánh quá nhiều bước khác nhau."
+      },
+      {
+        "key": "C",
+        "en": "Remove the transcript and describe the meeting from memory instead.",
+        "vi": "Bỏ biên bản và tự mô tả cuộc họp theo trí nhớ.",
+        "why": "Sai. Bỏ dữ liệu gốc làm mất thông tin, kết quả kém chính xác hơn."
+      },
+      {
+        "key": "D",
+        "en": "Ask Claude to complete all three steps faster.",
+        "vi": "Yêu cầu Claude làm cả ba bước nhanh hơn.",
+        "why": "Sai. Tốc độ không phải vấn đề; vấn đề là một prompt gộp nhiều nhiệm vụ."
+      }
+    ],
+    "answer": [
+      "A"
+    ],
+    "keywords": [
+      {
+        "stem": "A single prompt for all three steps",
+        "option": "Break the task into separate prompts"
+      }
+    ],
+    "tip": "Đề có \"nhiều bước trong một prompt, kết quả không ổn định\" thì chọn \"tách bước, nối kết quả (prompt chaining)\".",
+    "asks": "Cách tổ chức một nhiệm vụ nhiều bước để kết quả ổn định.",
+    "lessonRef": "workflows/prompt-chaining",
+    "trapTags": [
+      "plausible-but-unrelated",
+      "partial-fix"
+    ],
+    "sources": [
+      {
+        "title": "Prompt engineering overview",
+        "url": "https://platform.claude.com/docs/en/build-with-claude/prompt-engineering"
+      }
+    ]
+  },
+  {
+    "id": "ccao-f-005",
+    "cert": "CCAO-F",
+    "domain": "prompting",
+    "type": "single",
+    "stem": {
+      "en": "A teacher asks Claude to \"explain photosynthesis\" and gets an answer that is too advanced for her 10-year-old students. What change to the prompt would most likely fix this?",
+      "vi": "Một giáo viên yêu cầu Claude \"giải thích quá trình quang hợp\" và nhận được câu trả lời quá khó so với học sinh 10 tuổi của cô. Thay đổi nào trong prompt nhiều khả năng khắc phục được?"
+    },
+    "options": [
+      {
+        "key": "A",
+        "en": "Repeat the same request until a simpler answer appears.",
+        "vi": "Lặp lại cùng yêu cầu cho đến khi ra câu trả lời đơn giản hơn.",
+        "why": "Sai. Prompt không đổi thì Claude vẫn không biết người đọc là ai; kết quả chỉ ngẫu nhiên thay đổi."
+      },
+      {
+        "key": "B",
+        "en": "State the audience and purpose: explain it for 10-year-olds in a short lesson, using everyday examples.",
+        "vi": "Nêu rõ người đọc và mục đích: giải thích cho trẻ 10 tuổi trong một bài học ngắn, dùng ví dụ đời thường.",
+        "why": "Đúng. Cho Claude biết người đọc, mục đích và cách trình bày giúp câu trả lời đúng mức độ."
+      },
+      {
+        "key": "C",
+        "en": "Ask for a longer, more detailed explanation.",
+        "vi": "Yêu cầu giải thích dài và chi tiết hơn.",
+        "why": "Sai. Dài và chi tiết hơn thường càng khó với trẻ nhỏ, ngược với nhu cầu."
+      },
+      {
+        "key": "D",
+        "en": "Add \"please\" and \"thank you\" to the prompt.",
+        "vi": "Thêm \"làm ơn\" và \"cảm ơn\" vào prompt.",
+        "why": "Sai. Lịch sự không cung cấp thông tin về người đọc, nên không giải quyết được mức độ khó."
+      }
+    ],
+    "answer": [
+      "B"
+    ],
+    "keywords": [
+      {
+        "stem": "too advanced for her 10-year-old students",
+        "option": "explain it for 10-year-olds"
+      }
+    ],
+    "tip": "Đề có \"kết quả không hợp người đọc\" thì chọn \"nêu rõ đối tượng, mục đích và cách trình bày trong prompt\".",
+    "asks": "Cách điều chỉnh prompt để câu trả lời hợp với người đọc.",
+    "lessonRef": "prompting/audience-and-context",
+    "trapTags": [
+      "plausible-but-unrelated",
+      "misread-constraint"
+    ],
+    "sources": [
+      {
+        "title": "Introduction to prompt design",
+        "url": "https://support.claude.com/en/articles/7996853-introduction-to-prompt-design"
+      }
+    ]
+  },
+  {
+    "id": "ccao-f-023",
+    "cert": "CCAO-F",
+    "domain": "prompting",
+    "type": "multi",
+    "stem": {
+      "en": "An HR coordinator asks Claude to prepare \"a welcome email, a first-week schedule, and a list of accounts to set up\" for a new hire. Claude writes only the welcome email. Which TWO prompt changes are most likely to get all three deliverables? (Choose two.)",
+      "vi": "Một điều phối viên nhân sự nhờ Claude chuẩn bị \"email chào mừng, lịch tuần đầu và danh sách tài khoản cần tạo\" cho nhân viên mới. Claude chỉ viết email chào mừng. HAI thay đổi nào trong prompt nhiều khả năng giúp nhận đủ cả ba phần nhất? (Chọn hai.)"
+    },
+    "options": [
+      {
+        "key": "A",
+        "en": "Write each deliverable as its own numbered request with a heading to use in the reply.",
+        "vi": "Viết mỗi phần thành một yêu cầu đánh số riêng, kèm tiêu đề dùng trong câu trả lời.",
+        "why": "Đúng. Tách từng yêu cầu rõ ràng giúp Claude không bỏ sót phần nào."
+      },
+      {
+        "key": "B",
+        "en": "Add \"please be complete\" at the end.",
+        "vi": "Thêm \"hãy làm đầy đủ\" ở cuối.",
+        "why": "Sai. Lời nhắc chung chung không chỉ ra phần nào cần có."
+      },
+      {
+        "key": "C",
+        "en": "Show an outline of the expected reply with all three parts in order.",
+        "vi": "Đưa dàn ý của câu trả lời mong muốn với đủ ba phần theo thứ tự.",
+        "why": "Đúng. Dàn ý mẫu cho Claude thấy chính xác cấu trúc cần trả về."
+      },
+      {
+        "key": "D",
+        "en": "Leave out the new hire's role so the prompt is shorter.",
+        "vi": "Bỏ thông tin vị trí của nhân viên mới cho prompt ngắn hơn.",
+        "why": "Sai. Thiếu bối cảnh làm lịch và danh sách tài khoản kém chính xác."
+      },
+      {
+        "key": "E",
+        "en": "Paste the same prompt into a new chat.",
+        "vi": "Dán đúng prompt đó vào chat mới.",
+        "why": "Sai. Prompt không đổi thì vấn đề vẫn còn."
+      }
+    ],
+    "answer": [
+      "A",
+      "C"
+    ],
+    "keywords": [
+      {
+        "stem": "writes only the welcome email",
+        "option": "its own numbered request"
+      },
+      {
+        "stem": "all three deliverables",
+        "option": "all three parts in order"
+      }
+    ],
+    "tip": "Đề có \"yêu cầu nhiều phần nhưng Claude bỏ sót\" thì chọn \"tách từng phần có đánh số / đưa dàn ý mẫu\".",
+    "asks": "Cách viết prompt để Claude trả đủ mọi phần được yêu cầu.",
+    "lessonRef": "prompting/structure-and-format",
+    "trapTags": [
+      "plausible-but-unrelated",
+      "partial-fix"
+    ],
+    "sources": [
+      {
+        "title": "My prompt isn't giving me a helpful answer",
+        "url": "https://support.claude.com/en/articles/7996857-my-prompt-isn-t-giving-me-a-helpful-answer"
+      }
+    ]
+  },
+  {
+    "id": "ccao-f-024",
+    "cert": "CCAO-F",
+    "domain": "prompting",
+    "type": "single",
+    "stem": {
+      "en": "Over several turns, a support specialist has polished a product FAQ with Claude. The style is now exactly right, but the latest version no longer includes the legal disclaimer she required in her first message. What should she do next?",
+      "vi": "Qua nhiều lượt, một chuyên viên hỗ trợ đã cùng Claude trau chuốt bản FAQ sản phẩm. Văn phong giờ đã đúng ý, nhưng phiên bản mới nhất không còn câu miễn trừ trách nhiệm pháp lý mà cô yêu cầu từ tin nhắn đầu tiên. Cô nên làm gì tiếp theo?"
+    },
+    "options": [
+      {
+        "key": "A",
+        "en": "Begin a brand-new prompt that ignores the style work done so far.",
+        "vi": "Viết một prompt hoàn toàn mới, bỏ qua phần văn phong đã chỉnh.",
+        "why": "Sai. Mất thành quả đã đạt; đây là sửa mọi thứ cùng lúc."
+      },
+      {
+        "key": "B",
+        "en": "Repeat the disclaimer requirement together with the style decisions already agreed, in a single message.",
+        "vi": "Nhắc lại yêu cầu về câu miễn trừ cùng các quyết định văn phong đã thống nhất, trong một tin nhắn.",
+        "why": "Đúng. Yêu cầu từ đầu một cuộc chat dài có thể bị lấn át; nhắc lại cùng lúc giữ được thành quả và bổ sung phần thiếu."
+      },
+      {
+        "key": "C",
+        "en": "Paste the disclaimer in herself after publishing.",
+        "vi": "Tự dán câu miễn trừ vào sau khi đăng.",
+        "why": "Sai. Bản đã đăng thiếu nội dung bắt buộc, dù chỉ trong thời gian ngắn."
+      },
+      {
+        "key": "D",
+        "en": "Skip the disclaimer, since the style matters more.",
+        "vi": "Bỏ câu miễn trừ vì văn phong quan trọng hơn.",
+        "why": "Sai. Bỏ qua một yêu cầu bắt buộc của chính nhiệm vụ."
+      }
+    ],
+    "answer": [
+      "B"
+    ],
+    "keywords": [
+      {
+        "stem": "she required in her first message",
+        "option": "Repeat the disclaimer requirement"
+      }
+    ],
+    "tip": "Đề có \"chat dài, yêu cầu ban đầu bị rơi mất\" thì chọn \"nhắc lại yêu cầu đó cùng những gì đã đạt, trong một tin\".",
+    "asks": "Cách khôi phục ràng buộc ban đầu mà không mất phần đã chỉnh tốt.",
+    "lessonRef": "prompting/iterative-refinement",
+    "trapTags": [
+      "change-everything",
+      "partial-fix"
+    ],
+    "sources": [
+      {
+        "title": "Best practices for prompt engineering",
+        "url": "https://claude.com/resources/articles/best-practices-for-prompt-engineering"
+      }
+    ]
+  },
+  {
+    "id": "ccao-f-025",
+    "cert": "CCAO-F",
+    "domain": "prompting",
+    "type": "single",
+    "stem": {
+      "en": "An HR lead asks Claude to compare four employee-benefits providers on monthly premium, coverage, clinic network, and support hours. Claude's answer mixes all of this into prose, so comparing providers on any one factor takes a long time. What should she request?",
+      "vi": "Một trưởng nhóm nhân sự nhờ Claude so sánh bốn nhà cung cấp phúc lợi nhân viên về phí hằng tháng, phạm vi bảo hiểm, mạng lưới phòng khám và giờ hỗ trợ. Câu trả lời của Claude trộn tất cả vào văn xuôi, nên so sánh theo từng yếu tố mất nhiều thời gian. Cô nên yêu cầu gì?"
+    },
+    "options": [
+      {
+        "key": "A",
+        "en": "More detail about each provider's history.",
+        "vi": "Thêm chi tiết về lịch sử của từng nhà cung cấp.",
+        "why": "Sai. Thêm chữ càng khó so sánh."
+      },
+      {
+        "key": "B",
+        "en": "Just the name of the single best provider.",
+        "vi": "Chỉ tên nhà cung cấp tốt nhất.",
+        "why": "Sai. Mất thông tin để cô tự cân nhắc theo từng yếu tố."
+      },
+      {
+        "key": "C",
+        "en": "A bullet list of each provider's advertising slogans.",
+        "vi": "Danh sách gạch đầu dòng khẩu hiệu quảng cáo của từng nhà cung cấp.",
+        "why": "Sai. Không sắp theo yếu tố, và khẩu hiệu không phải dữ kiện để so sánh."
+      },
+      {
+        "key": "D",
+        "en": "A comparison grid with one row per provider and one column per factor.",
+        "vi": "Một bảng so sánh với mỗi nhà cung cấp một hàng và mỗi yếu tố một cột.",
+        "why": "Đúng. Bảng giúp so sánh nhiều đối tượng theo cùng tiêu chí chỉ trong một cái nhìn."
+      }
+    ],
+    "answer": [
+      "D"
+    ],
+    "keywords": [
+      {
+        "stem": "comparing providers on any one factor",
+        "option": "one row per provider and one column per factor"
+      }
+    ],
+    "tip": "Đề có \"so sánh nhiều đối tượng theo nhiều tiêu chí\" thì chọn \"bảng: đối tượng là hàng, tiêu chí là cột\".",
+    "asks": "Định dạng đầu ra giúp so sánh nhiều lựa chọn theo nhiều tiêu chí.",
+    "lessonRef": "prompting/structure-and-format",
+    "trapTags": [
+      "plausible-but-unrelated",
+      "misread-constraint"
+    ],
+    "sources": [
+      {
+        "title": "Prompt engineering overview",
+        "url": "https://platform.claude.com/docs/en/build-with-claude/prompt-engineering"
+      }
+    ]
+  }
+]

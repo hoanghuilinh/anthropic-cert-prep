@@ -1,0 +1,311 @@
+[
+  {
+    "id": "ccao-f-004",
+    "cert": "CCAO-F",
+    "domain": "responsible-use",
+    "type": "single",
+    "stem": {
+      "en": "A sales manager uses Claude to draft a client proposal that includes pricing figures and claims about a competitor. The proposal will be sent to the client under the manager's name. What is the most responsible next step?",
+      "vi": "Một quản lý bán hàng dùng Claude soạn đề xuất gửi khách hàng, trong đó có số liệu giá và nhận định về một đối thủ. Đề xuất sẽ được gửi cho khách dưới tên của người quản lý. Bước tiếp theo có trách nhiệm nhất là gì?"
+    },
+    "options": [
+      {
+        "key": "A",
+        "en": "Send it as is, because Claude's drafts are always accurate.",
+        "vi": "Gửi luôn, vì bản nháp của Claude luôn chính xác.",
+        "why": "Sai. \"Always accurate\" là bẫy từ tuyệt đối; bản nháp của AI vẫn có thể sai số liệu hoặc nhận định."
+      },
+      {
+        "key": "B",
+        "en": "Ask Claude whether the proposal is correct and send it if Claude says yes.",
+        "vi": "Hỏi Claude xem đề xuất có đúng không và gửi nếu Claude nói có.",
+        "why": "Sai. Để chính model tự xác nhận không thay thế việc đối chiếu với nguồn thật; đây chỉ là kiểm tra một phần."
+      },
+      {
+        "key": "C",
+        "en": "Remove all numbers so there is nothing to check.",
+        "vi": "Xoá hết số liệu để không còn gì phải kiểm tra.",
+        "why": "Sai. Việc này né tránh vấn đề và làm đề xuất mất giá trị với khách hàng."
+      },
+      {
+        "key": "D",
+        "en": "Verify the pricing and competitor claims against reliable sources before sending.",
+        "vi": "Đối chiếu số liệu giá và nhận định về đối thủ với nguồn đáng tin cậy trước khi gửi.",
+        "why": "Đúng. Người gửi chịu trách nhiệm cuối cùng, nên phải kiểm tra các thông tin quan trọng trước khi dùng nội dung AI soạn."
+      }
+    ],
+    "answer": [
+      "D"
+    ],
+    "keywords": [
+      {
+        "stem": "under the manager's name",
+        "option": "before sending"
+      },
+      {
+        "stem": "pricing figures and claims about a competitor",
+        "option": "Verify the pricing and competitor claims"
+      }
+    ],
+    "tip": "Đề có \"nội dung AI soạn sẽ gửi ra ngoài dưới tên bạn\" thì chọn \"con người kiểm tra lại thông tin quan trọng trước khi gửi\".",
+    "asks": "Trách nhiệm của người dùng với nội dung do AI soạn trước khi gửi đi.",
+    "lessonRef": "responsible-use/human-review",
+    "trapTags": [
+      "absolute-wording",
+      "partial-fix"
+    ],
+    "sources": [
+      {
+        "title": "Claude is providing incorrect or misleading responses",
+        "url": "https://support.claude.com/en/articles/8525154-claude-is-providing-incorrect-or-misleading-responses-what-s-going-on"
+      }
+    ]
+  },
+  {
+    "id": "ccao-f-026",
+    "cert": "CCAO-F",
+    "domain": "responsible-use",
+    "type": "single",
+    "stem": {
+      "en": "A property manager wants Claude to draft rent-increase notices for 150 tenants. The company's AI policy lists approved uses; tenant notices are not on the list, and the policy says unlisted uses go to the compliance office first. What should the manager do?",
+      "vi": "Một quản lý bất động sản muốn Claude soạn thông báo tăng tiền thuê cho 150 người thuê. Chính sách AI của công ty liệt kê các cách dùng được duyệt; thông báo cho người thuê không có trong danh sách, và chính sách quy định cách dùng chưa có tên phải gửi phòng tuân thủ trước. Người quản lý nên làm gì?"
+    },
+    "options": [
+      {
+        "key": "A",
+        "en": "Go ahead, since nothing in the policy forbids it.",
+        "vi": "Cứ làm, vì chính sách không cấm.",
+        "why": "Sai. Chính sách đã nói rõ cách dùng chưa có tên phải qua phòng tuân thủ; không cấm không có nghĩa là được phép."
+      },
+      {
+        "key": "B",
+        "en": "Submit the use to the compliance office, describing who receives the notices and what could go wrong.",
+        "vi": "Gửi cách dùng này cho phòng tuân thủ, mô tả ai nhận thông báo và rủi ro có thể xảy ra.",
+        "why": "Đúng. Làm theo đúng quy trình của tổ chức, kèm thông tin về người bị ảnh hưởng và rủi ro để bên có thẩm quyền quyết định."
+      },
+      {
+        "key": "C",
+        "en": "Switch to a different AI tool that the policy also does not list.",
+        "vi": "Chuyển sang một công cụ AI khác cũng không có trong chính sách.",
+        "why": "Sai. Đổi công cụ là né quy trình, rủi ro vẫn y nguyên."
+      },
+      {
+        "key": "D",
+        "en": "Send a few notices first to see how tenants react.",
+        "vi": "Gửi thử vài thông báo trước để xem người thuê phản ứng thế nào.",
+        "why": "Sai. Vẫn là gửi ra ngoài khi chưa được duyệt, chỉ là ít hơn."
+      }
+    ],
+    "answer": [
+      "B"
+    ],
+    "keywords": [
+      {
+        "stem": "unlisted uses go to the compliance office first",
+        "option": "Submit the use to the compliance office"
+      }
+    ],
+    "tip": "Đề có \"cách dùng chưa có trong chính sách + có quy trình duyệt\" thì chọn \"gửi đúng nơi duyệt, kèm người bị ảnh hưởng và rủi ro\".",
+    "asks": "Bước đầu tiên khi một cách dùng AI chưa được chính sách đề cập.",
+    "lessonRef": "responsible-use/ai-policy",
+    "trapTags": [
+      "skip-governance",
+      "absolute-wording"
+    ],
+    "sources": [
+      {
+        "title": "Usage Policy",
+        "url": "https://www.anthropic.com/legal/aup"
+      }
+    ]
+  },
+  {
+    "id": "ccao-f-027",
+    "cert": "CCAO-F",
+    "domain": "responsible-use",
+    "type": "multi",
+    "stem": {
+      "en": "A clinic scheduler wants Claude to analyze an appointment export to find patterns in missed appointments. Which TWO preparations best support responsible data handling? (Choose two.)",
+      "vi": "Một nhân viên xếp lịch phòng khám muốn Claude phân tích file xuất lịch hẹn để tìm quy luật các cuộc hẹn bị bỏ lỡ. HAI bước chuẩn bị nào hỗ trợ tốt nhất việc xử lý dữ liệu có trách nhiệm? (Chọn hai.)"
+    },
+    "options": [
+      {
+        "key": "A",
+        "en": "Upload the export right away to save time.",
+        "vi": "Tải file lên ngay để tiết kiệm thời gian.",
+        "why": "Sai. Bỏ qua bước xem file có gì nhạy cảm."
+      },
+      {
+        "key": "B",
+        "en": "Review every tab of the export and identify columns with patient names, contact details, or health information.",
+        "vi": "Xem mọi tab của file và xác định các cột có tên bệnh nhân, thông tin liên lạc hoặc thông tin sức khoẻ.",
+        "why": "Đúng. Phải biết file chứa gì trước khi quyết định chia sẻ."
+      },
+      {
+        "key": "C",
+        "en": "Keep only the columns the no-show analysis needs, such as day, time, and appointment type, in line with clinic policy.",
+        "vi": "Chỉ giữ các cột cần cho phân tích bỏ hẹn, như ngày, giờ và loại cuộc hẹn, theo đúng chính sách của phòng khám.",
+        "why": "Đúng. Tối giản dữ liệu: chỉ đưa vào những gì cần cho mục đích phân tích."
+      },
+      {
+        "key": "D",
+        "en": "Ask Claude to promise not to remember the patients.",
+        "vi": "Yêu cầu Claude hứa không nhớ thông tin bệnh nhân.",
+        "why": "Sai. Lời hứa trong chat không thay được việc tuân thủ chính sách và tối giản dữ liệu trước."
+      },
+      {
+        "key": "E",
+        "en": "Give the file a neutral name like data.csv.",
+        "vi": "Đặt tên file trung tính như data.csv.",
+        "why": "Sai. Tên file không thay đổi nội dung nhạy cảm bên trong."
+      }
+    ],
+    "answer": [
+      "B",
+      "C"
+    ],
+    "keywords": [
+      {
+        "stem": "appointment export",
+        "option": "patient names, contact details, or health information"
+      },
+      {
+        "stem": "patterns in missed appointments",
+        "option": "Keep only the columns the no-show analysis needs"
+      }
+    ],
+    "tip": "Trước khi tải dữ liệu khách hàng: kiểm tra có gì nhạy cảm (kể cả phần ẩn) + bỏ những gì không cần.",
+    "asks": "Hai bước chuẩn bị dữ liệu trước khi đưa cho Claude phân tích.",
+    "lessonRef": "responsible-use/data-minimization",
+    "trapTags": [
+      "skip-governance",
+      "plausible-but-unrelated"
+    ],
+    "sources": [
+      {
+        "title": "I would like to input sensitive data into my chats with Claude",
+        "url": "https://support.claude.com/en/articles/8325621-i-would-like-to-input-sensitive-data-into-my-chats-with-claude-who-can-view-my-conversations"
+      }
+    ]
+  },
+  {
+    "id": "ccao-f-028",
+    "cert": "CCAO-F",
+    "domain": "responsible-use",
+    "type": "single",
+    "stem": {
+      "en": "A housing nonprofit proposes that Claude read rental assistance applications and automatically reject those it judges ineligible, with no staff involvement. Applicants depend on this support. What is the main problem with this design?",
+      "vi": "Một tổ chức phi lợi nhuận về nhà ở đề xuất để Claude đọc hồ sơ xin hỗ trợ tiền thuê nhà và tự động từ chối những hồ sơ nó cho là không đủ điều kiện, không có nhân viên tham gia. Người nộp hồ sơ phụ thuộc vào khoản hỗ trợ này. Vấn đề chính của thiết kế này là gì?"
+    },
+    "options": [
+      {
+        "key": "A",
+        "en": "Claude reads applications too slowly.",
+        "vi": "Claude đọc hồ sơ quá chậm.",
+        "why": "Sai. Tốc độ không phải mối lo chính ở đây."
+      },
+      {
+        "key": "B",
+        "en": "The applications should be shorter.",
+        "vi": "Hồ sơ nên ngắn hơn.",
+        "why": "Sai. Không liên quan đến rủi ro của việc tự động từ chối."
+      },
+      {
+        "key": "C",
+        "en": "Consequential decisions about people are made with no human review or appeal.",
+        "vi": "Các quyết định có hệ quả lớn đối với con người được đưa ra mà không có người xem xét hay khiếu nại.",
+        "why": "Đúng. Với quyết định ảnh hưởng lớn đến đời sống, con người phải xem xét và chịu trách nhiệm, đặc biệt với các trường hợp bị từ chối."
+      },
+      {
+        "key": "D",
+        "en": "Claude should approve every application instead.",
+        "vi": "Claude nên duyệt mọi hồ sơ thay vào đó.",
+        "why": "Sai. Đổi sang duyệt tự động vẫn là bỏ con người ra khỏi một quyết định quan trọng."
+      }
+    ],
+    "answer": [
+      "C"
+    ],
+    "keywords": [
+      {
+        "stem": "automatically reject those it judges ineligible, with no staff involvement",
+        "option": "no human review or appeal"
+      }
+    ],
+    "tip": "Đề có \"AI tự quyết định việc ảnh hưởng lớn tới con người\" thì chọn \"thiếu người xem xét / khiếu nại\".",
+    "asks": "Rủi ro chính khi để AI tự động đưa ra quyết định quan trọng về con người.",
+    "lessonRef": "responsible-use/human-oversight",
+    "trapTags": [
+      "remove-human-review",
+      "plausible-but-unrelated"
+    ],
+    "sources": [
+      {
+        "title": "Usage Policy",
+        "url": "https://www.anthropic.com/legal/aup"
+      },
+      {
+        "title": "Evaluating and mitigating discrimination in language model decisions",
+        "url": "https://www.anthropic.com/research/evaluating-and-mitigating-discrimination-in-language-model-decisions"
+      }
+    ]
+  },
+  {
+    "id": "ccao-f-029",
+    "cert": "CCAO-F",
+    "domain": "responsible-use",
+    "type": "single",
+    "stem": {
+      "en": "A paralegal wants Claude to help summarize documents from a lawsuit that is still in progress. The firm's policy prohibits putting materials from pending cases into external AI tools. What should the paralegal do?",
+      "vi": "Một trợ lý luật sư muốn Claude giúp tóm tắt tài liệu của một vụ kiện đang diễn ra. Chính sách của công ty luật cấm đưa tài liệu của các vụ đang xử lý vào công cụ AI bên ngoài. Trợ lý nên làm gì?"
+    },
+    "options": [
+      {
+        "key": "A",
+        "en": "Upload the documents after blacking out client names.",
+        "vi": "Tải tài liệu lên sau khi bôi đen tên khách hàng.",
+        "why": "Sai. Chính sách cấm tài liệu của vụ đang xử lý, không chỉ tên; che tên vẫn vi phạm."
+      },
+      {
+        "key": "B",
+        "en": "Use an incognito chat so nothing is stored.",
+        "vi": "Dùng chat incognito để không lưu gì.",
+        "why": "Sai. Incognito không làm một việc bị cấm trở nên được phép."
+      },
+      {
+        "key": "C",
+        "en": "Ask Claude whether the policy applies to summaries.",
+        "vi": "Hỏi Claude xem chính sách có áp dụng cho việc tóm tắt không.",
+        "why": "Sai. Claude không phải bên có thẩm quyền diễn giải chính sách của công ty."
+      },
+      {
+        "key": "D",
+        "en": "Keep the case materials out of Claude and use the firm's approved process, checking with the supervising lawyer.",
+        "vi": "Không đưa tài liệu vụ kiện vào Claude và dùng quy trình được công ty duyệt, hỏi luật sư phụ trách.",
+        "why": "Đúng. Khi chính sách cấm rõ ràng, tuân thủ và dùng quy trình được phê duyệt là lựa chọn phù hợp."
+      }
+    ],
+    "answer": [
+      "D"
+    ],
+    "keywords": [
+      {
+        "stem": "prohibits putting materials from pending cases into external AI tools",
+        "option": "Keep the case materials out of Claude"
+      }
+    ],
+    "tip": "Đề có \"chính sách cấm rõ ràng\" thì chọn \"không đưa vào, làm theo quy trình được duyệt\". Incognito hay viết tắt đều không lách được.",
+    "asks": "Cách xử lý khi chính sách cấm đưa một loại thông tin vào công cụ AI.",
+    "lessonRef": "responsible-use/ai-policy",
+    "trapTags": [
+      "skip-governance",
+      "wrong-feature"
+    ],
+    "sources": [
+      {
+        "title": "I would like to input sensitive data into my chats with Claude",
+        "url": "https://support.claude.com/en/articles/8325621-i-would-like-to-input-sensitive-data-into-my-chats-with-claude-who-can-view-my-conversations"
+      }
+    ]
+  }
+]

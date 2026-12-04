@@ -159,6 +159,21 @@ export function QuestionCard({
             <p>{q.tip}</p>
           </div>
 
+          {q.sources && q.sources.length > 0 && (
+            <div className="sources">
+              <strong>Tài liệu chính thức</strong>
+              <ul>
+                {q.sources.map((s) => (
+                  <li key={s.url}>
+                    <a href={s.url} target="_blank" rel="noreferrer">
+                      {s.title}
+                    </a>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          )}
+
           <div className="result-links">
             <Link href={`/lessons/${q.lessonRef}`}>Học lại bài: {q.lessonRef}</Link>
             <a href={reportUrl(q)} target="_blank" rel="noreferrer">

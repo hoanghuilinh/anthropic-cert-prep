@@ -1,0 +1,58 @@
+# Phân tích đề CCAO-F (Claude Certified Associate – Foundations)
+
+Bản phân tích tự thực hiện trên một bộ 810 câu tham khảo, ngày 2026-12-04. Bộ câu gốc không công bố và **không** nằm trong repo; tài liệu này chỉ ghi lại thống kê, chủ đề và kiểu bẫy rút ra từ đó. Mọi câu hỏi trong app là câu viết mới.
+
+## Cách phân loại
+
+Mỗi câu gốc có kèm link tới tài liệu chính thức của Anthropic. Câu được xếp vào domain theo nhóm link xuất hiện nhiều nhất trong câu đó; 65 câu không có link thì xếp theo từ khoá trong đề. 33 câu vẫn chưa rõ domain (nhóm "Khác"), phần lớn là câu tổng hợp nhiều chủ đề. Tỷ lệ dưới đây vì vậy là **ước lượng**.
+
+## Domain và tỷ lệ
+
+| # | Domain (id trong app) | Số câu | Tỷ lệ | Nội dung chính |
+|---|---|---|---|---|
+| 1 | Project, Skill và ghi nhớ (`projects-skills`) | 153 | 18,9% | Instructions và tài liệu của Project, cập nhật khi quy định đổi, Skill cho quy trình lặp lại, Memory, Incognito, quản lý phiên bản mẫu dùng chung |
+| 2 | Kiểm chứng và độ tin cậy (`reliability`) | 140 | 17,3% | Dấu hiệu hallucination, đối chiếu trích dẫn với nguồn, dùng code execution cho phép tính, câu hỏi dẫn dắt (Claude chiều theo người hỏi), checklist so với tài liệu gốc, kiểm thử |
+| 3 | Tính năng và công cụ (`features`) | 137 | 16,9% | Research, web search, connector (Google Drive...), tạo và sửa file, artifact, upload file, chọn tính năng đúng cho việc |
+| 4 | Viết prompt và trình bày kết quả (`prompting`) | 130 | 16,0% | Nêu rõ cấu trúc, ví dụ mẫu, người đọc, giới hạn độ dài, bảng so sánh, chia nhỏ nhiệm vụ vừa phải, sửa lặp từng bước, brainstorm |
+| 5 | Sử dụng có trách nhiệm và dữ liệu (`responsible-use`) | 90 | 11,1% | Chính sách AI của tổ chức, phân loại và tối giản dữ liệu nhạy cảm, chuyển lên nhóm quản trị khi chưa rõ, con người quyết định việc có hệ quả, Usage Policy |
+| 6 | Chọn model và quản lý context (`models-context`) | 67 | 8,3% | Haiku / Sonnet / Opus, thiết lập effort và extended thinking, cuộc trò chuyện dài (tóm tắt rồi mở chat mới), context window, giới hạn sử dụng |
+| 7 | AI Fluency – 4D (`ai-fluency`) | 60 | 7,4% | Delegation, Description, Discernment, Diligence; chia việc giữa người và Claude, mức giám sát tương xứng rủi ro |
+| – | Khác | 33 | 4,1% | Câu tổng hợp |
+
+## Dạng câu hỏi
+
+- 81% chọn 1 trong 4 đáp án; 19% chọn 2 đáp án (phần lớn có 5 lựa chọn).
+- 90% là tình huống công việc cụ thể (đề dài trung bình ~340 ký tự, đáp án ~110 ký tự), nhân vật là nhân viên văn phòng ở nhiều ngành.
+- Khoảng 62 câu (8%) hỏi **thứ tự các bước**, đáp án dạng "2, 4, 1, 5, 3".
+- Khoảng 120 câu (15%) hỏi **bước đầu tiên / bước tiếp theo**.
+- Chủ đề lặp nhiều nhất trong cả đề và đáp án: con người xem lại / phê duyệt (47% số câu), kiểm tra với nguồn (47%), chính sách và quản trị (20%), effort / extended thinking (19%), Research (10%), Memory (9%).
+
+## Kiểu bẫy hay gặp
+
+1. **Từ tuyệt đối**: always, never, only, guarantee... xuất hiện ở 22% đáp án sai, so với 14% đáp án đúng.
+2. **Độ dài không phải gợi ý**: với câu chọn 1, đáp án dài nhất chỉ đúng 20% (thấp hơn mức ngẫu nhiên 25%). Đừng chọn theo độ dài.
+3. **Để Claude tự xác nhận**: hỏi lại Claude "có đúng không" thay vì đối chiếu tài liệu gốc.
+4. **Bỏ bước con người kiểm tra** ở nội dung có hệ quả (gửi khách hàng, tài chính, tuyển dụng, sức khoẻ).
+5. **Kiểm tra quá mức** ở việc rủi ro thấp, dễ sửa (ví dụ gắn nhãn nội bộ): đáp án đúng là giám sát tương xứng, không phải lúc nào cũng thêm người duyệt.
+6. **Chọn sai tính năng**: web search khi cần Research nhiều nguồn có trích dẫn; dán lại quy trình mỗi lần thay vì Skill hoặc Project; sửa đầu ra thay vì sửa instructions đã lỗi thời.
+7. **Model không hợp việc**: Opus cho việc phân loại hàng loạt đơn giản, Haiku cho phân tích nhiều bước quan trọng.
+8. **Sửa nhiều thứ cùng lúc**: viết lại toàn bộ prompt thay vì một thay đổi có mục tiêu rồi so sánh kết quả.
+9. **Bỏ qua chính sách** vì nhanh hơn hoặc vì chính sách không nhắc tới trường hợp đó (đáp án đúng: ghi lại rủi ro và hỏi nhóm quản trị).
+10. **Viết lại prompt để sửa phép tính**: nên dùng code execution trên file thay vì nhờ Claude tính nhẩm.
+
+## Tài liệu chính thức được dẫn nhiều nhất
+
+- Projects: [How can I create and manage projects?](https://support.claude.com/en/articles/9519177-how-can-i-create-and-manage-projects), [What are projects?](https://support.claude.com/en/articles/9517075-what-are-projects)
+- Độ tin cậy: [Claude is providing incorrect or misleading responses](https://support.claude.com/en/articles/8525154-claude-is-providing-incorrect-or-misleading-responses-what-s-going-on)
+- Prompt: [My prompt isn't giving me a helpful answer](https://support.claude.com/en/articles/7996857-my-prompt-isn-t-giving-me-a-helpful-answer), [Prompt engineering overview](https://platform.claude.com/docs/en/build-with-claude/prompt-engineering)
+- Kiểm thử: [Develop tests](https://platform.claude.com/docs/en/test-and-evaluate/develop-tests), [Strengthen guardrails](https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails)
+- Chính sách: [Usage Policy](https://www.anthropic.com/legal/aup)
+- AI Fluency: [The 4 Ds of AI Fluency](https://academy.claude.com/tutorials/the-4-ds-of-ai-fluency-behavioral-indicators), [AI Fluency: Framework & Foundations](https://academy.claude.com/courses/ai-fluency-framework-foundations)
+- Tính năng: [Research](https://support.claude.com/en/articles/11088861-use-research-on-claude), [Web search](https://support.claude.com/en/articles/10684626-enable-and-use-web-search), [Connectors](https://support.claude.com/en/articles/11176164-use-connectors-to-extend-claude-s-capabilities), [Skills](https://support.claude.com/en/articles/12512176-what-are-skills), [Create and edit files](https://support.claude.com/en/articles/12111783-create-and-edit-files-with-claude)
+- Ghi nhớ: [Chat search and memory](https://support.claude.com/en/articles/11817273-use-claude-s-chat-search-and-memory-to-build-on-previous-context), [Incognito chats](https://support.claude.com/en/articles/12260368-use-incognito-chats)
+- Model: [Choosing the right Claude model](https://academy.claude.com/tutorials/choosing-the-right-claude-model), [Model, effort and thinking settings](https://support.claude.com/en/articles/8664678-change-the-model-effort-and-thinking-settings)
+- Dữ liệu: [Sensitive data in chats](https://support.claude.com/en/articles/8325621-i-would-like-to-input-sensitive-data-into-my-chats-with-claude-who-can-view-my-conversations)
+
+## Phân bổ câu viết mới
+
+Lô đầu (35 câu, gồm 5 câu mẫu cũ) viết theo tỷ lệ trên, làm tròn: 4 domain lớn mỗi domain 6 câu, sử dụng có trách nhiệm 5 câu, model và AI Fluency mỗi domain 3 câu; khoảng 1/5 là câu chọn 2 đáp án.

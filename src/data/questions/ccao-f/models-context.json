@@ -1,0 +1,199 @@
+[
+  {
+    "id": "ccao-f-030",
+    "cert": "CCAO-F",
+    "domain": "models-context",
+    "type": "single",
+    "stem": {
+      "en": "A public library must assign 12,000 catalog records to one of ten genre codes. The coding rules are straightforward, and a rare mistake can be fixed when spotted. The library wants the job done quickly and cheaply. Which model tier fits best?",
+      "vi": "Một thư viện công cộng cần gán 12.000 bản ghi danh mục vào một trong mười mã thể loại. Quy tắc gán mã đơn giản, thỉnh thoảng sai cũng sửa được khi phát hiện. Thư viện muốn làm nhanh và tiết kiệm. Dòng model nào phù hợp nhất?"
+    },
+    "options": [
+      {
+        "key": "A",
+        "en": "Haiku: the job is large, repetitive, and simple per record.",
+        "vi": "Haiku: việc khối lượng lớn, lặp lại và đơn giản ở từng bản ghi.",
+        "why": "Đúng. Haiku nhanh và tiết kiệm, hợp với việc lặp lại đơn giản, khối lượng lớn, sai sót dễ sửa."
+      },
+      {
+        "key": "B",
+        "en": "Opus, since the strongest model should be used for every task.",
+        "vi": "Opus, vì nên dùng model mạnh nhất cho mọi việc.",
+        "why": "Sai. \"Every task\" là bẫy tuyệt đối; dùng model mạnh nhất cho việc đơn giản hàng loạt tốn thời gian và chi phí không cần thiết."
+      },
+      {
+        "key": "C",
+        "en": "Opus at maximum effort for each record.",
+        "vi": "Opus với effort tối đa cho từng bản ghi.",
+        "why": "Sai. Quá mức cần thiết, đi ngược yêu cầu về tốc độ và chi phí."
+      },
+      {
+        "key": "D",
+        "en": "Avoid AI and have staff code every record manually.",
+        "vi": "Không dùng AI, để nhân viên gán mã thủ công từng bản ghi.",
+        "why": "Sai. Đây đúng là kiểu việc Claude làm tốt; làm tay 12.000 bản ghi không hợp lý."
+      }
+    ],
+    "answer": [
+      "A"
+    ],
+    "keywords": [
+      {
+        "stem": "quickly and cheaply",
+        "option": "Haiku"
+      },
+      {
+        "stem": "The coding rules are straightforward",
+        "option": "simple per record"
+      }
+    ],
+    "tip": "Đề có \"khối lượng lớn + đơn giản + cần nhanh, rẻ\" thì chọn Haiku. \"Quan trọng, nhiều bước suy luận\" thì chọn Opus. Còn lại mặc định Sonnet.",
+    "asks": "Dòng model phù hợp cho việc phân loại hàng loạt, đơn giản.",
+    "lessonRef": "models-context/choosing-a-model",
+    "trapTags": [
+      "model-mismatch",
+      "absolute-wording"
+    ],
+    "sources": [
+      {
+        "title": "Choosing the right Claude model",
+        "url": "https://academy.claude.com/tutorials/choosing-the-right-claude-model"
+      }
+    ]
+  },
+  {
+    "id": "ccao-f-031",
+    "cert": "CCAO-F",
+    "domain": "models-context",
+    "type": "single",
+    "stem": {
+      "en": "An auditor is using a lightweight model to compare two versions of a long grant agreement. She has already refined her prompt twice with specific clauses to check, but the comparison still misses subtle wording changes. What should she try next?",
+      "vi": "Một kiểm toán viên đang dùng model nhẹ để so sánh hai phiên bản của một thoả thuận tài trợ dài. Cô đã hai lần chỉnh prompt với các điều khoản cụ thể cần kiểm tra, nhưng bản so sánh vẫn bỏ sót thay đổi tinh tế về câu chữ. Cô nên thử gì tiếp theo?"
+    },
+    "options": [
+      {
+        "key": "A",
+        "en": "Repeat the clause list a third time in the prompt.",
+        "vi": "Lặp lại danh sách điều khoản lần thứ ba trong prompt.",
+        "why": "Sai. Prompt đã rõ; lặp lại không giải quyết giới hạn về năng lực suy luận."
+      },
+      {
+        "key": "B",
+        "en": "Delete some clauses so the documents are shorter.",
+        "vi": "Xoá bớt điều khoản cho tài liệu ngắn hơn.",
+        "why": "Sai. Có thể xoá đúng chỗ có thay đổi quan trọng."
+      },
+      {
+        "key": "C",
+        "en": "Move the chat to a stronger model, or turn up effort so Claude reasons more.",
+        "vi": "Chuyển chat sang model mạnh hơn, hoặc tăng effort để Claude suy luận kỹ hơn.",
+        "why": "Đúng. Khi prompt đã tốt mà việc cần suy luận sâu, nâng model hoặc effort là bước hợp lý."
+      },
+      {
+        "key": "D",
+        "en": "Ask for a shorter answer.",
+        "vi": "Yêu cầu câu trả lời ngắn hơn.",
+        "why": "Sai. Ngược với nhu cầu so sánh kỹ."
+      }
+    ],
+    "answer": [
+      "C"
+    ],
+    "keywords": [
+      {
+        "stem": "lightweight model",
+        "option": "Move the chat to a stronger model"
+      },
+      {
+        "stem": "still misses subtle wording changes",
+        "option": "turn up effort"
+      }
+    ],
+    "tip": "Đề có \"prompt đã rõ nhưng kết quả vẫn nông, việc phức tạp\" thì chọn \"model mạnh hơn hoặc effort cao hơn\".",
+    "asks": "Bước tiếp theo khi prompt đã tốt nhưng việc vượt quá khả năng của model đang dùng.",
+    "lessonRef": "models-context/effort-and-thinking",
+    "trapTags": [
+      "model-mismatch",
+      "partial-fix"
+    ],
+    "sources": [
+      {
+        "title": "Change the model, effort and thinking settings",
+        "url": "https://support.claude.com/en/articles/8664678-change-the-model-effort-and-thinking-settings"
+      }
+    ]
+  },
+  {
+    "id": "ccao-f-032",
+    "cert": "CCAO-F",
+    "domain": "models-context",
+    "type": "multi",
+    "stem": {
+      "en": "An event planner has organized a three-day conference with Claude in a single chat for a month. Responses are slowing down, and Claude occasionally contradicts venue decisions made in the first week. Which TWO practices handle this best? (Choose two.)",
+      "vi": "Một người tổ chức sự kiện đã cùng Claude lên kế hoạch hội nghị ba ngày trong một cuộc chat suốt một tháng. Câu trả lời chậm dần, và Claude thỉnh thoảng nói ngược với các quyết định về địa điểm đã chốt từ tuần đầu. HAI cách nào xử lý tốt nhất? (Chọn hai.)"
+    },
+    "options": [
+      {
+        "key": "A",
+        "en": "Have Claude write a recap of agreed points, review it, and open a new conversation seeded with it.",
+        "vi": "Nhờ Claude viết bản tổng kết các điểm đã thống nhất, xem lại, rồi mở cuộc trò chuyện mới bắt đầu từ bản đó.",
+        "why": "Đúng. Bản tổng kết đã kiểm tra giữ lại điều quan trọng trong một context gọn hơn."
+      },
+      {
+        "key": "B",
+        "en": "Store fixed reference material, such as the venue contract and run-of-show, in a Project.",
+        "vi": "Lưu tài liệu tham chiếu cố định, như hợp đồng địa điểm và kịch bản chương trình, trong một Project.",
+        "why": "Đúng. Project giữ tài liệu dùng chung ổn định cho mọi cuộc chat liên quan."
+      },
+      {
+        "key": "C",
+        "en": "Keep working in the same chat no matter how long it gets.",
+        "vi": "Cứ tiếp tục trong cùng cuộc chat dù dài đến đâu.",
+        "why": "Sai. Chính là nguyên nhân làm chậm và lẫn quyết định cũ."
+      },
+      {
+        "key": "D",
+        "en": "Copy the full conversation into every new message.",
+        "vi": "Chép toàn bộ cuộc trò chuyện vào mỗi tin nhắn mới.",
+        "why": "Sai. Làm context còn phình to hơn."
+      },
+      {
+        "key": "E",
+        "en": "Change to the smallest model to make replies faster.",
+        "vi": "Đổi sang model nhỏ nhất để trả lời nhanh hơn.",
+        "why": "Sai. Không giải quyết context quá dài và có thể làm chất lượng giảm."
+      }
+    ],
+    "answer": [
+      "A",
+      "B"
+    ],
+    "keywords": [
+      {
+        "stem": "contradicts venue decisions made in the first week",
+        "option": "recap of agreed points"
+      },
+      {
+        "stem": "for a month",
+        "option": "Store fixed reference material"
+      }
+    ],
+    "tip": "Đề có \"chat quá dài, quên quyết định cũ\" thì chọn \"tóm tắt rồi mở chat mới\" và \"đưa tài liệu ổn định vào Project\".",
+    "asks": "Hai cách quản lý context khi một cuộc chat kéo dài quá lâu.",
+    "lessonRef": "models-context/long-conversations",
+    "trapTags": [
+      "partial-fix",
+      "model-mismatch"
+    ],
+    "sources": [
+      {
+        "title": "Usage limit best practices",
+        "url": "https://support.claude.com/en/articles/9797557-usage-limit-best-practices"
+      },
+      {
+        "title": "Context windows",
+        "url": "https://platform.claude.com/docs/en/build-with-claude/context-windows"
+      }
+    ]
+  }
+]

@@ -1,0 +1,368 @@
+[
+  {
+    "id": "ccao-f-012",
+    "cert": "CCAO-F",
+    "domain": "features",
+    "type": "single",
+    "stem": {
+      "en": "A policy advisor must brief her director tomorrow on how six countries changed their e-waste recycling rules this year. She needs a cited overview drawn from many current sources. Which Claude feature fits best?",
+      "vi": "Một cố vấn chính sách phải báo cáo giám đốc vào ngày mai về việc sáu quốc gia thay đổi quy định tái chế rác thải điện tử trong năm nay. Cô cần một bản tổng quan có trích dẫn, lấy từ nhiều nguồn mới. Tính năng nào của Claude phù hợp nhất?"
+    },
+    "options": [
+      {
+        "key": "A",
+        "en": "A normal chat with no tools, relying on Claude's training data.",
+        "vi": "Chat thường không dùng công cụ, dựa vào dữ liệu huấn luyện của Claude.",
+        "why": "Sai. Dữ liệu huấn luyện có mốc thời gian, không chứa thay đổi mới trong năm nay."
+      },
+      {
+        "key": "B",
+        "en": "Research, which investigates many sources and returns a report with citations.",
+        "vi": "Research, tính năng tìm hiểu nhiều nguồn và trả về báo cáo có trích dẫn.",
+        "why": "Đúng. Câu hỏi cần thông tin mới, từ nhiều nguồn, có trích dẫn: đúng thế mạnh của Research."
+      },
+      {
+        "key": "C",
+        "en": "An artifact.",
+        "vi": "Một artifact.",
+        "why": "Sai. Artifact là nơi hiển thị nội dung Claude tạo ra, không tự tìm thông tin mới."
+      },
+      {
+        "key": "D",
+        "en": "Memory.",
+        "vi": "Memory.",
+        "why": "Sai. Memory nhớ bối cảnh của bạn giữa các cuộc chat, không tra cứu quy định mới."
+      }
+    ],
+    "answer": [
+      "B"
+    ],
+    "keywords": [
+      {
+        "stem": "cited overview drawn from many current sources",
+        "option": "investigates many sources and returns a report with citations"
+      }
+    ],
+    "tip": "Đề có \"mới + nhiều nguồn + cần trích dẫn\" thì chọn Research. Chỉ cần tra nhanh một thông tin mới thì web search là đủ.",
+    "asks": "Tính năng phù hợp cho câu hỏi cần tổng hợp nhiều nguồn mới, có trích dẫn.",
+    "lessonRef": "features/research-vs-web-search",
+    "trapTags": [
+      "wrong-feature",
+      "outdated-practice"
+    ],
+    "sources": [
+      {
+        "title": "Use Research on Claude",
+        "url": "https://support.claude.com/en/articles/11088861-use-research-on-claude"
+      },
+      {
+        "title": "When should I use web search, extended thinking, and Research?",
+        "url": "https://support.claude.com/en/articles/11095361-when-should-i-use-web-search-extended-thinking-and-research"
+      }
+    ]
+  },
+  {
+    "id": "ccao-f-013",
+    "cert": "CCAO-F",
+    "domain": "features",
+    "type": "single",
+    "stem": {
+      "en": "An office manager wants to know today's opening hours of a single government service office before calling. Which approach is the most proportionate?",
+      "vi": "Một quản lý văn phòng muốn biết giờ mở cửa hôm nay của một văn phòng dịch vụ công trước khi gọi điện. Cách nào tương xứng nhất?"
+    },
+    "options": [
+      {
+        "key": "A",
+        "en": "Run a full Research report on government service offices.",
+        "vi": "Chạy cả một báo cáo Research về các văn phòng dịch vụ công.",
+        "why": "Sai. Research mất nhiều thời gian hơn và quá lớn cho một câu hỏi tra nhanh."
+      },
+      {
+        "key": "B",
+        "en": "Ask Claude without tools, since opening hours rarely change.",
+        "vi": "Hỏi Claude không dùng công cụ vì giờ mở cửa ít khi đổi.",
+        "why": "Sai. Giờ mở cửa có thể thay đổi (ngày lễ, thông báo mới); không có nguồn hiện tại thì dễ sai."
+      },
+      {
+        "key": "C",
+        "en": "Upload last year's office directory to a Project.",
+        "vi": "Tải danh bạ văn phòng năm ngoái lên một Project.",
+        "why": "Sai. Tài liệu cũ không cho biết giờ mở cửa hôm nay."
+      },
+      {
+        "key": "D",
+        "en": "Use web search and open the office's official page that Claude cites.",
+        "vi": "Dùng web search và mở trang chính thức của văn phòng mà Claude trích dẫn.",
+        "why": "Đúng. Một thông tin hiện tại, đơn lẻ: web search là đủ, và mở nguồn chính thức để xác nhận."
+      }
+    ],
+    "answer": [
+      "D"
+    ],
+    "keywords": [
+      {
+        "stem": "today's opening hours of a single government service office",
+        "option": "Use web search"
+      }
+    ],
+    "tip": "Đề có \"một thông tin hiện tại, tra nhanh\" thì chọn web search (rồi mở nguồn), không cần Research.",
+    "asks": "Công cụ vừa đủ cho một câu hỏi tra cứu nhanh thông tin hiện tại.",
+    "lessonRef": "features/research-vs-web-search",
+    "trapTags": [
+      "overengineering",
+      "outdated-practice"
+    ],
+    "sources": [
+      {
+        "title": "Enable and use web search",
+        "url": "https://support.claude.com/en/articles/10684626-enable-and-use-web-search"
+      }
+    ]
+  },
+  {
+    "id": "ccao-f-014",
+    "cert": "CCAO-F",
+    "domain": "features",
+    "type": "single",
+    "stem": {
+      "en": "A sales operations analyst uploads a 6,000-row CSV of orders and needs exact revenue totals by region for a board slide. Which request is most appropriate?",
+      "vi": "Một chuyên viên vận hành bán hàng tải lên file CSV 6.000 dòng đơn hàng và cần tổng doanh thu chính xác theo khu vực cho một slide trình hội đồng quản trị. Yêu cầu nào phù hợp nhất?"
+    },
+    "options": [
+      {
+        "key": "A",
+        "en": "Have Claude run the totals as code on the uploaded file and show how they were computed.",
+        "vi": "Để Claude chạy phép tính tổng bằng code trên file đã tải lên và cho xem cách tính.",
+        "why": "Đúng. Phép tính trên nhiều dòng nên chạy bằng code để chính xác và kiểm tra lại được."
+      },
+      {
+        "key": "B",
+        "en": "Ask Claude to estimate the totals by reading through the rows.",
+        "vi": "Nhờ Claude ước lượng tổng bằng cách đọc qua các dòng.",
+        "why": "Sai. Đọc rồi tính nhẩm trên hàng nghìn dòng dễ sai số, không hợp với số liệu trình hội đồng."
+      },
+      {
+        "key": "C",
+        "en": "Paste only the first 100 rows to keep the chat short.",
+        "vi": "Chỉ dán 100 dòng đầu để chat ngắn gọn.",
+        "why": "Sai. Thiếu dữ liệu thì tổng chắc chắn sai."
+      },
+      {
+        "key": "D",
+        "en": "Ask Claude to round every total to the nearest million to hide small errors.",
+        "vi": "Yêu cầu Claude làm tròn mọi tổng đến hàng triệu để che sai số nhỏ.",
+        "why": "Sai. Che lỗi không làm số liệu đúng hơn, và đề cần con số chính xác."
+      }
+    ],
+    "answer": [
+      "A"
+    ],
+    "keywords": [
+      {
+        "stem": "exact revenue totals",
+        "option": "run the totals as code"
+      }
+    ],
+    "tip": "Đề có \"tính toán chính xác trên file dữ liệu lớn\" thì chọn \"code execution trên file\".",
+    "asks": "Cách lấy số liệu chính xác từ một file dữ liệu lớn.",
+    "lessonRef": "features/code-execution-and-files",
+    "trapTags": [
+      "partial-fix",
+      "misread-constraint"
+    ],
+    "sources": [
+      {
+        "title": "Create and edit files with Claude",
+        "url": "https://support.claude.com/en/articles/12111783-create-and-edit-files-with-claude"
+      }
+    ]
+  },
+  {
+    "id": "ccao-f-015",
+    "cert": "CCAO-F",
+    "domain": "features",
+    "type": "multi",
+    "stem": {
+      "en": "A project coordinator wants Claude to draft a status update that combines this week's notes stored in the team's Google Drive with the latest public announcement from a key supplier. Which TWO capabilities should she turn on? (Choose two.)",
+      "vi": "Một điều phối viên dự án muốn Claude soạn bản cập nhật tiến độ kết hợp ghi chú tuần này lưu trên Google Drive của nhóm với thông báo công khai mới nhất của một nhà cung cấp chính. Cô nên bật HAI khả năng nào? (Chọn hai.)"
+    },
+    "options": [
+      {
+        "key": "A",
+        "en": "The Google Drive connector.",
+        "vi": "Connector Google Drive.",
+        "why": "Đúng. Connector cho Claude đọc tài liệu trong Google Drive mà không phải tải lên thủ công."
+      },
+      {
+        "key": "B",
+        "en": "Incognito mode.",
+        "vi": "Chế độ incognito.",
+        "why": "Sai. Incognito chỉ ảnh hưởng việc lưu lịch sử, không giúp lấy tài liệu hay tin mới."
+      },
+      {
+        "key": "C",
+        "en": "Web search.",
+        "vi": "Web search.",
+        "why": "Đúng. Thông báo công khai mới nhất cần tra trên web."
+      },
+      {
+        "key": "D",
+        "en": "The lowest effort setting.",
+        "vi": "Mức effort thấp nhất.",
+        "why": "Sai. Effort không cấp quyền truy cập nguồn dữ liệu nào."
+      },
+      {
+        "key": "E",
+        "en": "A larger font in the chat window.",
+        "vi": "Cỡ chữ lớn hơn trong cửa sổ chat.",
+        "why": "Sai. Không liên quan đến nguồn thông tin."
+      }
+    ],
+    "answer": [
+      "A",
+      "C"
+    ],
+    "keywords": [
+      {
+        "stem": "stored in the team's Google Drive",
+        "option": "Google Drive connector"
+      },
+      {
+        "stem": "latest public announcement",
+        "option": "Web search"
+      }
+    ],
+    "tip": "Tài liệu nội bộ trên dịch vụ khác thì chọn connector; tin công khai mới thì chọn web search.",
+    "asks": "Hai khả năng cần bật để lấy cả tài liệu nội bộ lẫn tin công khai mới.",
+    "lessonRef": "features/connectors",
+    "trapTags": [
+      "wrong-feature",
+      "plausible-but-unrelated"
+    ],
+    "sources": [
+      {
+        "title": "Use connectors to extend Claude's capabilities",
+        "url": "https://support.claude.com/en/articles/11176164-use-connectors-to-extend-claude-s-capabilities"
+      },
+      {
+        "title": "Use Google Workspace connectors",
+        "url": "https://support.claude.com/en/articles/10166901-use-google-workspace-connectors"
+      }
+    ]
+  },
+  {
+    "id": "ccao-f-016",
+    "cert": "CCAO-F",
+    "domain": "features",
+    "type": "single",
+    "stem": {
+      "en": "A journalist uses Research for a story on regional housing costs. The report links a source to each statistic. She opens five of them: four match, but one figure is attributed to the wrong year. Her editor will publish the story tomorrow. What should she do?",
+      "vi": "Một nhà báo dùng Research cho bài viết về chi phí nhà ở theo vùng. Báo cáo gắn link nguồn cho từng số liệu. Cô mở năm nguồn: bốn cái khớp, nhưng một số liệu bị ghi sai năm. Biên tập viên sẽ đăng bài vào ngày mai. Cô nên làm gì?"
+    },
+    "options": [
+      {
+        "key": "A",
+        "en": "Publish, because most of the statistics she checked were right.",
+        "vi": "Đăng luôn, vì phần lớn số liệu cô kiểm tra đều đúng.",
+        "why": "Sai. Đã thấy một lỗi thì các số liệu chưa kiểm tra cũng có thể sai; bài đăng công khai cần chắc chắn."
+      },
+      {
+        "key": "B",
+        "en": "Remove every statistic that includes a year.",
+        "vi": "Bỏ mọi số liệu có ghi năm.",
+        "why": "Sai. Bỏ thông tin quan trọng thay vì kiểm tra nó."
+      },
+      {
+        "key": "C",
+        "en": "Open the remaining sources and confirm each statistic and its year before publication, fixing any mismatch.",
+        "vi": "Mở các nguồn còn lại và xác nhận từng số liệu cùng năm của nó trước khi đăng, sửa chỗ nào sai lệch.",
+        "why": "Đúng. Research tìm và gắn nguồn nhanh nhưng vẫn có thể ghi sai; thông tin sẽ công bố cần được đối chiếu từng chỗ."
+      },
+      {
+        "key": "D",
+        "en": "Run Research again and use whichever version looks more polished.",
+        "vi": "Chạy lại Research và dùng bản nào trông chỉn chu hơn.",
+        "why": "Sai. Bản mới vẫn có thể sai theo cách khác; trông chỉn chu không phải bằng chứng."
+      }
+    ],
+    "answer": [
+      "C"
+    ],
+    "keywords": [
+      {
+        "stem": "attributed to the wrong year",
+        "option": "confirm each statistic and its year"
+      }
+    ],
+    "tip": "Đề có \"có link nguồn nhưng phát hiện một chỗ sai\" thì chọn \"đối chiếu toàn bộ chi tiết quan trọng với nguồn trước khi dùng\".",
+    "asks": "Cách xử lý khi báo cáo Research có trích dẫn nhưng vẫn có lỗi.",
+    "lessonRef": "features/research-vs-web-search",
+    "trapTags": [
+      "partial-fix",
+      "ai-self-check"
+    ],
+    "sources": [
+      {
+        "title": "Use Research on Claude",
+        "url": "https://support.claude.com/en/articles/11088861-use-research-on-claude"
+      }
+    ]
+  },
+  {
+    "id": "ccao-f-017",
+    "cert": "CCAO-F",
+    "domain": "features",
+    "type": "single",
+    "stem": {
+      "en": "A trainer asks Claude to build a one-page interactive quiz she can preview, adjust through follow-up messages, and share with colleagues. In which form should Claude produce it?",
+      "vi": "Một giảng viên nhờ Claude làm một bài quiz tương tác một trang mà cô có thể xem trước, chỉnh sửa qua các tin nhắn tiếp theo và chia sẻ với đồng nghiệp. Claude nên tạo nó ở dạng nào?"
+    },
+    "options": [
+      {
+        "key": "A",
+        "en": "As plain text she copies into an email.",
+        "vi": "Văn bản thường để cô chép vào email.",
+        "why": "Sai. Văn bản thường không tương tác và khó xem trước như một trang thực."
+      },
+      {
+        "key": "B",
+        "en": "As an artifact.",
+        "vi": "Một artifact.",
+        "why": "Đúng. Artifact hiển thị nội dung độc lập như một trang tương tác, chỉnh sửa được qua hội thoại và chia sẻ được."
+      },
+      {
+        "key": "C",
+        "en": "As a Memory entry.",
+        "vi": "Một mục trong Memory.",
+        "why": "Sai. Memory lưu bối cảnh về người dùng, không phải nơi tạo nội dung."
+      },
+      {
+        "key": "D",
+        "en": "As a Research report.",
+        "vi": "Một báo cáo Research.",
+        "why": "Sai. Research dùng để tìm hiểu nhiều nguồn, không phải để dựng trang tương tác."
+      }
+    ],
+    "answer": [
+      "B"
+    ],
+    "keywords": [
+      {
+        "stem": "interactive quiz she can preview",
+        "option": "artifact"
+      }
+    ],
+    "tip": "Đề có \"nội dung độc lập, xem trước, tương tác, chia sẻ\" thì chọn artifact.",
+    "asks": "Dạng đầu ra phù hợp cho nội dung tương tác, chỉnh sửa và chia sẻ được.",
+    "lessonRef": "features/artifacts",
+    "trapTags": [
+      "wrong-feature"
+    ],
+    "sources": [
+      {
+        "title": "What are artifacts and how do I use them?",
+        "url": "https://support.claude.com/en/articles/9487310-what-are-artifacts-and-how-do-i-use-them"
+      }
+    ]
+  }
+]

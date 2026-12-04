@@ -212,3 +212,8 @@ h2 { font-size: 1.1rem; margin: 2rem 0 0.75rem; }
 .soon-tag { flex: none; padding: 0.1rem 0.5rem; border-radius: 999px; background: var(--bg); border: 1px solid var(--line); color: var(--muted); font-size: 0.75rem; }
 .cert-card.is-soon, .picker-item.is-soon { opacity: 0.6; cursor: not-allowed; }
 .cert-card.is-soon:hover { border-color: var(--line); }
+
+/* Tài liệu chính thức */
+.sources { margin-top: 0.9rem; font-size: 0.88rem; }
+.sources strong { font-size: 0.8rem; text-transform: uppercase; letter-spacing: 0.04em; color: var(--muted); }
+.sources ul { margin: 0.25rem 0 0; padding-left: 1.1rem; }
