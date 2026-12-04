@@ -546,5 +546,560 @@
         "url": "https://platform.claude.com/docs/en/test-and-evaluate/develop-tests"
       }
     ]
+  },
+  {
+    "id": "ccao-f-075",
+    "cert": "CCAO-F",
+    "domain": "reliability",
+    "type": "single",
+    "stem": {
+      "en": "A blog editor asks Claude to expand an outline into a post about urban cycling, giving it two approved survey reports. The draft includes several neat statistics, such as \"67% of commuters\", and the editor cannot tell which came from the reports. What should she do?",
+      "vi": "Một biên tập viên blog nhờ Claude phát triển dàn ý thành bài viết về đạp xe trong đô thị, kèm hai báo cáo khảo sát đã duyệt. Bản nháp có nhiều số liệu gọn gàng, như \"67% người đi làm\", và biên tập viên không biết số nào lấy từ báo cáo. Cô nên làm gì?"
+    },
+    "options": [
+      {
+        "key": "A",
+        "en": "Publish, since round numbers look professional.",
+        "vi": "Đăng luôn, vì số tròn trông chuyên nghiệp.",
+        "why": "Sai. Trông chuyên nghiệp không có nghĩa là có nguồn."
+      },
+      {
+        "key": "B",
+        "en": "Ask Claude to mark which figures come from the two reports, with page references, then verify those and remove any without a source.",
+        "vi": "Yêu cầu Claude đánh dấu số liệu nào lấy từ hai báo cáo, kèm số trang, rồi đối chiếu các số đó và bỏ số nào không có nguồn.",
+        "why": "Đúng. Tách rõ số có nguồn và số không có nguồn, rồi kiểm chứng, là cách chống hallucination hiệu quả."
+      },
+      {
+        "key": "C",
+        "en": "Ask Claude to add even more statistics.",
+        "vi": "Nhờ Claude thêm nhiều số liệu hơn nữa.",
+        "why": "Sai. Càng tăng rủi ro số liệu bịa."
+      },
+      {
+        "key": "D",
+        "en": "Round every figure further so small errors don't matter.",
+        "vi": "Làm tròn thêm mọi số để sai số nhỏ không quan trọng.",
+        "why": "Sai. Làm tròn không biến số bịa thành số có nguồn."
+      }
+    ],
+    "answer": [
+      "B"
+    ],
+    "keywords": [
+      {
+        "stem": "cannot tell which came from the reports",
+        "option": "mark which figures come from the two reports"
+      }
+    ],
+    "tip": "Đề có \"số liệu không rõ lấy từ đâu\" thì chọn \"đánh dấu nguồn từng số, đối chiếu, bỏ số không có nguồn\".",
+    "asks": "Cách xử lý số liệu không rõ nguồn trong bản nháp.",
+    "lessonRef": "reliability/reducing-hallucinations",
+    "trapTags": [
+      "plausible-but-unrelated",
+      "partial-fix"
+    ],
+    "sources": [
+      {
+        "title": "Claude is providing incorrect or misleading responses",
+        "url": "https://support.claude.com/en/articles/8525154-claude-is-providing-incorrect-or-misleading-responses-what-s-going-on"
+      }
+    ]
+  },
+  {
+    "id": "ccao-f-076",
+    "cert": "CCAO-F",
+    "domain": "reliability",
+    "type": "single",
+    "stem": {
+      "en": "A facilities team sets up a Project so employees can ask about building rules from the office handbook. They want Claude to avoid making up rules that are not in the handbook. Which guardrails belong in the Project instructions?",
+      "vi": "Một nhóm cơ sở vật chất lập Project để nhân viên hỏi về nội quy toà nhà dựa trên sổ tay văn phòng. Họ muốn Claude không bịa ra quy định không có trong sổ tay. Những guardrails nào nên đặt trong instructions của Project?"
+    },
+    "options": [
+      {
+        "key": "A",
+        "en": "\"Always give a confident answer so employees are not confused.\"",
+        "vi": "\"Luôn trả lời tự tin để nhân viên không bối rối.\"",
+        "why": "Sai. Ép tự tin khuyến khích trả lời cả khi không có căn cứ."
+      },
+      {
+        "key": "B",
+        "en": "\"Use your general knowledge of office rules.\"",
+        "vi": "\"Dùng hiểu biết chung về nội quy văn phòng.\"",
+        "why": "Sai. Dẫn tới câu trả lời ngoài sổ tay, đúng điều cần tránh."
+      },
+      {
+        "key": "C",
+        "en": "\"Keep answers under ten words.\"",
+        "vi": "\"Trả lời dưới mười chữ.\"",
+        "why": "Sai. Giới hạn độ dài không ngăn việc bịa quy định."
+      },
+      {
+        "key": "D",
+        "en": "\"Answer only from the handbook, say when a topic isn't covered, and direct the person to the facilities desk.\"",
+        "vi": "\"Chỉ trả lời dựa trên sổ tay, nói rõ khi một chủ đề không có trong đó, và hướng người hỏi tới bàn hỗ trợ cơ sở vật chất.\"",
+        "why": "Đúng. Giới hạn nguồn, cho phép nói không có, và có lối thoát sang con người là các guardrails cốt lõi."
+      }
+    ],
+    "answer": [
+      "D"
+    ],
+    "keywords": [
+      {
+        "stem": "avoid making up rules that are not in the handbook",
+        "option": "Answer only from the handbook"
+      }
+    ],
+    "tip": "Guardrails chống bịa: chỉ dùng nguồn được cấp + được nói \"không có\" + chuyển cho người khi cần.",
+    "asks": "Instructions giúp Claude không trả lời ngoài tài liệu được cung cấp.",
+    "lessonRef": "reliability/reducing-hallucinations",
+    "trapTags": [
+      "absolute-wording",
+      "plausible-but-unrelated"
+    ],
+    "sources": [
+      {
+        "title": "Strengthen guardrails: reduce hallucinations",
+        "url": "https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails"
+      }
+    ]
+  },
+  {
+    "id": "ccao-f-077",
+    "cert": "CCAO-F",
+    "domain": "reliability",
+    "type": "multi",
+    "stem": {
+      "en": "A team is building an evaluation set to check a prompt that drafts replies to tenant complaints. Which TWO practices make the evaluation set most useful? (Choose two.)",
+      "vi": "Một nhóm đang xây evaluation set để kiểm tra prompt soạn thư trả lời khiếu nại của người thuê nhà. HAI cách làm nào giúp evaluation set hữu ích nhất? (Chọn hai.)"
+    },
+    "options": [
+      {
+        "key": "A",
+        "en": "Include difficult cases, such as angry, vague, or multi-issue complaints.",
+        "vi": "Có cả ca khó, như khiếu nại giận dữ, mơ hồ hoặc nhiều vấn đề cùng lúc.",
+        "why": "Đúng. Ca khó cho thấy prompt có chịu được tình huống thực tế không."
+      },
+      {
+        "key": "B",
+        "en": "Use only complaints the prompt already handles well.",
+        "vi": "Chỉ dùng các khiếu nại mà prompt đã xử lý tốt.",
+        "why": "Sai. Bộ kiểm thử như vậy không phát hiện được điểm yếu."
+      },
+      {
+        "key": "C",
+        "en": "Write down what a good reply must contain before running the tests.",
+        "vi": "Ghi rõ một thư trả lời tốt phải có gì trước khi chạy kiểm thử.",
+        "why": "Đúng. Tiêu chí rõ ràng từ trước giúp đánh giá nhất quán, không cảm tính."
+      },
+      {
+        "key": "D",
+        "en": "Run it once and never update it.",
+        "vi": "Chạy một lần rồi không bao giờ cập nhật.",
+        "why": "Sai. Bộ kiểm thử nên được bổ sung khi gặp ca mới."
+      },
+      {
+        "key": "E",
+        "en": "Let Claude grade its own replies with no criteria.",
+        "vi": "Để Claude tự chấm thư của mình mà không có tiêu chí.",
+        "why": "Sai. Không có tiêu chí thì không đo được chất lượng."
+      }
+    ],
+    "answer": [
+      "A",
+      "C"
+    ],
+    "keywords": [
+      {
+        "stem": "most useful",
+        "option": "Include difficult cases"
+      },
+      {
+        "stem": "evaluation set",
+        "option": "what a good reply must contain"
+      }
+    ],
+    "tip": "Evaluation set tốt: ca thật, có ca khó, tiêu chí đạt viết trước. Thấy \"only\", \"never update\", \"no criteria\" thì loại.",
+    "asks": "Đặc điểm của một bộ kiểm thử prompt hữu ích.",
+    "lessonRef": "reliability/testing-prompts",
+    "trapTags": [
+      "absolute-wording",
+      "ai-self-check"
+    ],
+    "sources": [
+      {
+        "title": "Develop tests",
+        "url": "https://platform.claude.com/docs/en/test-and-evaluate/develop-tests"
+      }
+    ]
+  },
+  {
+    "id": "ccao-f-078",
+    "cert": "CCAO-F",
+    "domain": "reliability",
+    "type": "single",
+    "stem": {
+      "en": "A director asks Claude, \"Write three reasons why a four-day week would hurt our productivity,\" and plans to share the answer as an objective briefing. What is the main problem, and the best fix?",
+      "vi": "Một giám đốc hỏi Claude: \"Viết ba lý do vì sao tuần làm bốn ngày sẽ làm giảm năng suất của chúng ta\", và định chia sẻ câu trả lời như một bản tóm lược khách quan. Vấn đề chính và cách sửa tốt nhất là gì?"
+    },
+    "options": [
+      {
+        "key": "A",
+        "en": "It is a leading question; ask instead for the evidence on both sides, with the criteria used.",
+        "vi": "Đây là leading question; nên hỏi bằng chứng của cả hai phía, kèm tiêu chí đánh giá.",
+        "why": "Đúng. Câu hỏi đã định sẵn kết luận nên câu trả lời một chiều; bản tóm lược khách quan cần cả hai phía."
+      },
+      {
+        "key": "B",
+        "en": "Three reasons are too few; ask for ten.",
+        "vi": "Ba lý do là quá ít; hãy xin mười.",
+        "why": "Sai. Nhiều lý do hơn vẫn chỉ một phía."
+      },
+      {
+        "key": "C",
+        "en": "The prompt should be in a more formal tone.",
+        "vi": "Prompt nên trang trọng hơn.",
+        "why": "Sai. Giọng văn không sửa được sự thiên lệch."
+      },
+      {
+        "key": "D",
+        "en": "Nothing; Claude will balance it automatically.",
+        "vi": "Không có vấn đề gì; Claude sẽ tự cân bằng.",
+        "why": "Sai. Claude làm theo yêu cầu; yêu cầu một phía thì kết quả một phía."
+      }
+    ],
+    "answer": [
+      "A"
+    ],
+    "keywords": [
+      {
+        "stem": "three reasons why a four-day week would hurt",
+        "option": "leading question"
+      }
+    ],
+    "tip": "Đề có \"yêu cầu lý do cho một kết luận định sẵn\" mà cần khách quan thì chọn \"hỏi lại cả hai phía, có tiêu chí\".",
+    "asks": "Nhận ra câu hỏi dẫn dắt và cách hỏi khách quan hơn.",
+    "lessonRef": "reliability/leading-questions",
+    "trapTags": [
+      "absolute-wording",
+      "plausible-but-unrelated"
+    ],
+    "sources": [
+      {
+        "title": "Claude is providing incorrect or misleading responses",
+        "url": "https://support.claude.com/en/articles/8525154-claude-is-providing-incorrect-or-misleading-responses-what-s-going-on"
+      }
+    ]
+  },
+  {
+    "id": "ccao-f-079",
+    "cert": "CCAO-F",
+    "domain": "reliability",
+    "type": "single",
+    "stem": {
+      "en": "Claude gives a market-size figure that a marketing manager wants to put in a press release. In which order should she handle it?",
+      "vi": "Claude đưa ra một con số quy mô thị trường mà quản lý marketing muốn đưa vào thông cáo báo chí. Cô nên xử lý theo thứ tự nào?"
+    },
+    "steps": [
+      {
+        "en": "Publish the press release.",
+        "vi": "Phát hành thông cáo báo chí."
+      },
+      {
+        "en": "Find the original source of the figure.",
+        "vi": "Tìm nguồn gốc của con số."
+      },
+      {
+        "en": "Check that the number, year, and scope match the source.",
+        "vi": "Kiểm tra con số, năm và phạm vi có khớp với nguồn không."
+      },
+      {
+        "en": "Record the source next to the figure.",
+        "vi": "Ghi nguồn bên cạnh con số."
+      }
+    ],
+    "options": [
+      {
+        "key": "A",
+        "en": "1, 2, 3, 4",
+        "vi": "1, 2, 3, 4",
+        "why": "Sai. Phát hành trước khi kiểm chứng."
+      },
+      {
+        "key": "B",
+        "en": "3, 2, 4, 1",
+        "vi": "3, 2, 4, 1",
+        "why": "Sai. Không thể so khớp khi chưa tìm ra nguồn."
+      },
+      {
+        "key": "C",
+        "en": "2, 3, 4, 1",
+        "vi": "2, 3, 4, 1",
+        "why": "Đúng. Tìm nguồn, so khớp chi tiết, ghi nguồn, rồi mới phát hành."
+      },
+      {
+        "key": "D",
+        "en": "2, 4, 1, 3",
+        "vi": "2, 4, 1, 3",
+        "why": "Sai. Kiểm tra sau khi phát hành là quá muộn."
+      }
+    ],
+    "answer": [
+      "C"
+    ],
+    "keywords": [],
+    "tip": "Kiểm chứng số liệu: tìm nguồn → khớp số, năm, phạm vi → ghi nguồn → mới dùng.",
+    "asks": "Trình tự kiểm chứng một con số trước khi công bố.",
+    "lessonRef": "reliability/verify-against-source",
+    "trapTags": [
+      "remove-human-review"
+    ],
+    "sources": [
+      {
+        "title": "Claude is providing incorrect or misleading responses",
+        "url": "https://support.claude.com/en/articles/8525154-claude-is-providing-incorrect-or-misleading-responses-what-s-going-on"
+      }
+    ]
+  },
+  {
+    "id": "ccao-f-080",
+    "cert": "CCAO-F",
+    "domain": "reliability",
+    "type": "single",
+    "stem": {
+      "en": "Asked about a supplier's certification status, Claude replies, \"I'm completely certain they are certified.\" No source is given. How much weight should the buyer give this statement?",
+      "vi": "Khi được hỏi về tình trạng chứng nhận của một nhà cung cấp, Claude trả lời: \"Tôi hoàn toàn chắc chắn họ đã được chứng nhận.\" Không có nguồn nào. Người mua nên coi trọng phát biểu này đến mức nào?"
+    },
+    "options": [
+      {
+        "key": "A",
+        "en": "Full weight, because Claude said it was completely certain.",
+        "vi": "Hoàn toàn tin, vì Claude nói hoàn toàn chắc chắn.",
+        "why": "Sai. Mức tự tin trong câu chữ không phải bằng chứng."
+      },
+      {
+        "key": "B",
+        "en": "Treat it as unverified and check the certifying body's official register.",
+        "vi": "Coi là chưa kiểm chứng và tra danh sách chính thức của tổ chức chứng nhận.",
+        "why": "Đúng. Claude có thể sai mà vẫn nói rất chắc; thông tin quan trọng cần nguồn chính thức."
+      },
+      {
+        "key": "C",
+        "en": "Ask Claude to repeat that it is certain.",
+        "vi": "Bảo Claude nhắc lại là nó chắc chắn.",
+        "why": "Sai. Lặp lại không tạo thêm bằng chứng."
+      },
+      {
+        "key": "D",
+        "en": "Ignore certifications entirely.",
+        "vi": "Bỏ qua chuyện chứng nhận hoàn toàn.",
+        "why": "Sai. Né vấn đề thay vì kiểm tra."
+      }
+    ],
+    "answer": [
+      "B"
+    ],
+    "keywords": [
+      {
+        "stem": "No source is given",
+        "option": "check the certifying body's official register"
+      }
+    ],
+    "tip": "\"Chắc chắn\" trong lời Claude không phải bằng chứng. Thông tin quan trọng: kiểm tra nguồn chính thức.",
+    "asks": "Cách đánh giá một khẳng định tự tin nhưng không có nguồn.",
+    "lessonRef": "reliability/verify-against-source",
+    "trapTags": [
+      "ai-self-check",
+      "absolute-wording"
+    ],
+    "sources": [
+      {
+        "title": "Claude is providing incorrect or misleading responses",
+        "url": "https://support.claude.com/en/articles/8525154-claude-is-providing-incorrect-or-misleading-responses-what-s-going-on"
+      }
+    ]
+  },
+  {
+    "id": "ccao-f-081",
+    "cert": "CCAO-F",
+    "domain": "reliability",
+    "type": "multi",
+    "stem": {
+      "en": "An analyst attaches a 50-page regulation and asks Claude questions about it. Which TWO instructions most reduce the risk of answers that are not supported by the document? (Choose two.)",
+      "vi": "Một chuyên viên đính kèm văn bản quy định 50 trang và hỏi Claude về nó. HAI chỉ dẫn nào giảm nhiều nhất nguy cơ có câu trả lời không dựa trên văn bản? (Chọn hai.)"
+    },
+    "options": [
+      {
+        "key": "A",
+        "en": "\"Quote the relevant passage for each answer.\"",
+        "vi": "\"Trích đoạn liên quan cho mỗi câu trả lời.\"",
+        "why": "Đúng. Trích dẫn buộc câu trả lời bám vào văn bản và dễ kiểm tra."
+      },
+      {
+        "key": "B",
+        "en": "\"Be creative and fill in any gaps.\"",
+        "vi": "\"Hãy sáng tạo và lấp mọi chỗ trống.\"",
+        "why": "Sai. Khuyến khích thêm nội dung không có trong văn bản."
+      },
+      {
+        "key": "C",
+        "en": "\"If the answer is not in the regulation, say so.\"",
+        "vi": "\"Nếu văn bản không có câu trả lời, hãy nói vậy.\"",
+        "why": "Đúng. Cho phép nói không có giúp tránh việc đoán."
+      },
+      {
+        "key": "D",
+        "en": "\"Answer from memory without reading the file.\"",
+        "vi": "\"Trả lời theo trí nhớ, không cần đọc file.\"",
+        "why": "Sai. Bỏ qua chính nguồn cần dùng."
+      },
+      {
+        "key": "E",
+        "en": "\"Make every answer at least 500 words.\"",
+        "vi": "\"Mỗi câu trả lời ít nhất 500 chữ.\"",
+        "why": "Sai. Bắt dài dễ dẫn tới thêm nội dung không có căn cứ."
+      }
+    ],
+    "answer": [
+      "A",
+      "C"
+    ],
+    "keywords": [
+      {
+        "stem": "not supported by the document",
+        "option": "Quote the relevant passage"
+      },
+      {
+        "stem": "reduce the risk",
+        "option": "If the answer is not in the regulation"
+      }
+    ],
+    "tip": "Chống câu trả lời ngoài tài liệu: yêu cầu trích dẫn + cho phép nói \"không có\".",
+    "asks": "Hai chỉ dẫn giúp câu trả lời bám vào tài liệu.",
+    "lessonRef": "reliability/reducing-hallucinations",
+    "trapTags": [
+      "plausible-but-unrelated"
+    ],
+    "sources": [
+      {
+        "title": "Strengthen guardrails: reduce hallucinations",
+        "url": "https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails"
+      }
+    ]
+  },
+  {
+    "id": "ccao-f-082",
+    "cert": "CCAO-F",
+    "domain": "reliability",
+    "type": "single",
+    "stem": {
+      "en": "In a Claude-written survey summary, the percentages for five answer options add up to 112%. The raw survey export is available. What is the best next step?",
+      "vi": "Trong bản tóm tắt khảo sát do Claude viết, phần trăm của năm lựa chọn cộng lại thành 112%. File xuất khảo sát gốc vẫn còn. Bước tiếp theo tốt nhất là gì?"
+    },
+    "options": [
+      {
+        "key": "A",
+        "en": "Shrink every percentage proportionally until they total 100%.",
+        "vi": "Giảm đều mọi phần trăm cho tới khi tổng bằng 100%.",
+        "why": "Sai. Che lỗi mà không biết số nào sai."
+      },
+      {
+        "key": "B",
+        "en": "Remove the percentages and keep only the text.",
+        "vi": "Bỏ phần trăm, chỉ giữ phần chữ.",
+        "why": "Sai. Mất thông tin quan trọng thay vì sửa."
+      },
+      {
+        "key": "C",
+        "en": "Ask Claude whether the numbers look right.",
+        "vi": "Hỏi Claude xem các số có ổn không.",
+        "why": "Sai. Tự kiểm tra không thay được việc tính lại từ dữ liệu gốc."
+      },
+      {
+        "key": "D",
+        "en": "Have Claude recalculate each share from the original export using code execution, and check whether respondents could pick more than one option.",
+        "vi": "Để Claude tính lại từng tỷ lệ từ file xuất gốc bằng code execution, và kiểm tra xem người trả lời có được chọn nhiều hơn một phương án không.",
+        "why": "Đúng. Tính lại từ nguồn bằng code cho số chính xác; tổng vượt 100% có thể do lỗi hoặc do câu hỏi chọn nhiều."
+      }
+    ],
+    "answer": [
+      "D"
+    ],
+    "keywords": [
+      {
+        "stem": "add up to 112%",
+        "option": "recalculate each share from the original export"
+      }
+    ],
+    "tip": "Đề có \"số liệu tự mâu thuẫn, có dữ liệu gốc\" thì chọn \"tính lại từ nguồn bằng code\".",
+    "asks": "Cách xử lý số liệu không khớp trong bản tóm tắt.",
+    "lessonRef": "features/code-execution-and-files",
+    "trapTags": [
+      "partial-fix",
+      "ai-self-check"
+    ],
+    "sources": [
+      {
+        "title": "Create and edit files with Claude",
+        "url": "https://support.claude.com/en/articles/12111783-create-and-edit-files-with-claude"
+      }
+    ]
+  },
+  {
+    "id": "ccao-f-083",
+    "cert": "CCAO-F",
+    "domain": "reliability",
+    "type": "single",
+    "stem": {
+      "en": "Claude, using web search, cites a 2019 government page to describe the \"current\" rules on home-office tax deductions. The rules are reviewed every year. What should the user do?",
+      "vi": "Claude, khi dùng web search, trích một trang chính phủ năm 2019 để mô tả quy định \"hiện hành\" về khấu trừ thuế cho văn phòng tại nhà. Quy định này được xem xét lại hằng năm. Người dùng nên làm gì?"
+    },
+    "options": [
+      {
+        "key": "A",
+        "en": "Check whether the source is still current and find the latest official version before relying on it.",
+        "vi": "Kiểm tra nguồn còn hiệu lực không và tìm phiên bản chính thức mới nhất trước khi dựa vào.",
+        "why": "Đúng. Nguồn chính thức nhưng cũ vẫn có thể sai với hiện tại; cần kiểm tra ngày và tìm bản mới nhất."
+      },
+      {
+        "key": "B",
+        "en": "Rely on it, because it is a government website.",
+        "vi": "Cứ dựa vào, vì đó là trang của chính phủ.",
+        "why": "Sai. Nguồn chính thức vẫn có thể lỗi thời."
+      },
+      {
+        "key": "C",
+        "en": "Ask Claude to change the year in its answer to the current year.",
+        "vi": "Nhờ Claude đổi năm trong câu trả lời thành năm hiện tại.",
+        "why": "Sai. Đổi năm không làm nội dung đúng với quy định mới."
+      },
+      {
+        "key": "D",
+        "en": "Ignore all sources and rely on Claude's training data.",
+        "vi": "Bỏ qua mọi nguồn và dựa vào dữ liệu huấn luyện của Claude.",
+        "why": "Sai. Dữ liệu huấn luyện cũng có mốc thời gian."
+      }
+    ],
+    "answer": [
+      "A"
+    ],
+    "keywords": [
+      {
+        "stem": "cites a 2019 government page",
+        "option": "Check whether the source is still current"
+      }
+    ],
+    "tip": "Nguồn chính thức nhưng cũ: kiểm tra ngày, tìm bản mới nhất. \"Chính thức\" ≠ \"hiện hành\".",
+    "asks": "Cách xử lý nguồn trích dẫn đã lỗi thời.",
+    "lessonRef": "reliability/verify-against-source",
+    "trapTags": [
+      "outdated-practice",
+      "partial-fix"
+    ],
+    "sources": [
+      {
+        "title": "Enable and use web search",
+        "url": "https://support.claude.com/en/articles/10684626-enable-and-use-web-search"
+      }
+    ]
   }
 ]

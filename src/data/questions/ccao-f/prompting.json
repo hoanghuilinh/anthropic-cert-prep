@@ -611,5 +611,443 @@
         "url": "https://platform.claude.com/docs/en/build-with-claude/prompt-engineering"
       }
     ]
+  },
+  {
+    "id": "ccao-f-084",
+    "cert": "CCAO-F",
+    "domain": "prompting",
+    "type": "single",
+    "stem": {
+      "en": "To get product descriptions that match the shop's voice, a merchandiser pastes two finished descriptions she likes into the prompt and asks Claude to write the next ten in the same style. What is this technique called?",
+      "vi": "Để có mô tả sản phẩm đúng giọng của cửa hàng, một nhân viên dán hai mô tả hoàn chỉnh cô thích vào prompt và nhờ Claude viết mười mô tả tiếp theo cùng phong cách. Kỹ thuật này gọi là gì?"
+    },
+    "options": [
+      {
+        "key": "A",
+        "en": "Prompt chaining.",
+        "vi": "Prompt chaining.",
+        "why": "Sai. Prompt chaining là nối nhiều prompt theo bước, không phải đưa ví dụ."
+      },
+      {
+        "key": "B",
+        "en": "Extended thinking.",
+        "vi": "Extended thinking.",
+        "why": "Sai. Đó là thiết lập cho Claude suy nghĩ lâu hơn."
+      },
+      {
+        "key": "C",
+        "en": "Few-shot prompting.",
+        "vi": "Few-shot prompting.",
+        "why": "Đúng. Đưa vài ví dụ mẫu để Claude bắt chước định dạng và giọng văn."
+      },
+      {
+        "key": "D",
+        "en": "Retrieval.",
+        "vi": "Retrieval (truy xuất).",
+        "why": "Sai. Truy xuất là lấy đoạn tài liệu liên quan, không phải đưa ví dụ mẫu."
+      }
+    ],
+    "answer": [
+      "C"
+    ],
+    "keywords": [
+      {
+        "stem": "pastes two finished descriptions she likes",
+        "option": "Few-shot prompting"
+      }
+    ],
+    "tip": "Đưa ví dụ mẫu để Claude làm theo = few-shot.",
+    "asks": "Nhận diện kỹ thuật few-shot.",
+    "lessonRef": "prompting/few-shot-examples",
+    "trapTags": [
+      "plausible-but-unrelated"
+    ],
+    "sources": [
+      {
+        "title": "Prompt engineering overview",
+        "url": "https://platform.claude.com/docs/en/build-with-claude/prompt-engineering"
+      }
+    ]
+  },
+  {
+    "id": "ccao-f-085",
+    "cert": "CCAO-F",
+    "domain": "prompting",
+    "type": "single",
+    "stem": {
+      "en": "A legal assistant pastes a contract, an internal policy, and a client email into one prompt and asks Claude to check the contract against the policy. Claude's answer mixes up which text said what. What is the best fix?",
+      "vi": "Một trợ lý pháp lý dán một hợp đồng, một chính sách nội bộ và một email khách hàng vào cùng một prompt, nhờ Claude đối chiếu hợp đồng với chính sách. Câu trả lời của Claude nhầm lẫn văn bản nào nói gì. Cách sửa tốt nhất là gì?"
+    },
+    "options": [
+      {
+        "key": "A",
+        "en": "Paste the documents in a different order.",
+        "vi": "Dán các văn bản theo thứ tự khác.",
+        "why": "Sai. Đổi thứ tự không làm ranh giới giữa các văn bản rõ hơn."
+      },
+      {
+        "key": "B",
+        "en": "Wrap each document in its own XML tags, such as <contract> and <policy>, and refer to them by those names in the instructions.",
+        "vi": "Bọc mỗi văn bản trong thẻ XML riêng, như <contract> và <policy>, và gọi đúng tên đó trong phần chỉ dẫn.",
+        "why": "Đúng. Thẻ có nhãn tách bạch từng nguồn, giúp Claude không trộn lẫn nội dung."
+      },
+      {
+        "key": "C",
+        "en": "Remove the policy to make the prompt shorter.",
+        "vi": "Bỏ chính sách cho prompt ngắn hơn.",
+        "why": "Sai. Mất đúng văn bản cần đối chiếu."
+      },
+      {
+        "key": "D",
+        "en": "Ask Claude to read more carefully.",
+        "vi": "Bảo Claude đọc kỹ hơn.",
+        "why": "Sai. Lời nhắc chung không tạo cấu trúc rõ ràng cho các văn bản."
+      }
+    ],
+    "answer": [
+      "B"
+    ],
+    "keywords": [
+      {
+        "stem": "mixes up which text said what",
+        "option": "Wrap each document in its own XML tags"
+      }
+    ],
+    "tip": "Đề có \"nhiều văn bản trong một prompt bị lẫn\" thì chọn \"bọc từng văn bản trong thẻ XML có tên\".",
+    "asks": "Cách giúp Claude phân biệt nhiều văn bản trong một prompt.",
+    "lessonRef": "prompting/structure-and-format",
+    "trapTags": [
+      "plausible-but-unrelated",
+      "partial-fix"
+    ],
+    "sources": [
+      {
+        "title": "Prompt engineering overview",
+        "url": "https://platform.claude.com/docs/en/build-with-claude/prompt-engineering"
+      }
+    ]
+  },
+  {
+    "id": "ccao-f-086",
+    "cert": "CCAO-F",
+    "domain": "prompting",
+    "type": "multi",
+    "stem": {
+      "en": "A team switches from one long prompt to prompt chaining for its monthly market report: research notes, then an outline, then the draft. Which TWO benefits can they correctly expect? (Choose two.)",
+      "vi": "Một nhóm chuyển từ một prompt dài sang prompt chaining cho báo cáo thị trường hằng tháng: ghi chú nghiên cứu, rồi dàn ý, rồi bản nháp. Họ có thể kỳ vọng đúng vào HAI lợi ích nào? (Chọn hai.)"
+    },
+    "options": [
+      {
+        "key": "A",
+        "en": "Each step's output is easier to check before moving on.",
+        "vi": "Kết quả từng bước dễ kiểm tra hơn trước khi đi tiếp.",
+        "why": "Đúng. Bước nhỏ, đầu ra rõ, dễ phát hiện lỗi sớm."
+      },
+      {
+        "key": "B",
+        "en": "The report is guaranteed to contain no errors.",
+        "vi": "Báo cáo được bảo đảm không có lỗi nào.",
+        "why": "Sai. Không cách nào bảo đảm tuyệt đối; vẫn cần kiểm tra."
+      },
+      {
+        "key": "C",
+        "en": "A weak step can be improved without redoing the whole report.",
+        "vi": "Một bước yếu có thể được cải thiện mà không phải làm lại cả báo cáo.",
+        "why": "Đúng. Tách bước giúp sửa đúng chỗ."
+      },
+      {
+        "key": "D",
+        "en": "It removes the need for any human review.",
+        "vi": "Không còn cần con người xem lại.",
+        "why": "Sai. Báo cáo gửi ra ngoài vẫn cần người kiểm tra."
+      },
+      {
+        "key": "E",
+        "en": "It always finishes faster than one prompt.",
+        "vi": "Lúc nào cũng xong nhanh hơn một prompt.",
+        "why": "Sai. \"Always\" là bẫy; nhiều bước có thể mất thêm thời gian."
+      }
+    ],
+    "answer": [
+      "A",
+      "C"
+    ],
+    "keywords": [
+      {
+        "stem": "prompt chaining",
+        "option": "easier to check before moving on"
+      },
+      {
+        "stem": "correctly expect",
+        "option": "improved without redoing the whole report"
+      }
+    ],
+    "tip": "Prompt chaining: dễ kiểm tra từng bước, sửa đúng bước yếu. Không bảo đảm \"không lỗi\" hay \"luôn nhanh hơn\".",
+    "asks": "Lợi ích thật của prompt chaining.",
+    "lessonRef": "workflows/prompt-chaining",
+    "trapTags": [
+      "absolute-wording",
+      "remove-human-review"
+    ],
+    "sources": [
+      {
+        "title": "Prompt engineering overview",
+        "url": "https://platform.claude.com/docs/en/build-with-claude/prompt-engineering"
+      }
+    ]
+  },
+  {
+    "id": "ccao-f-087",
+    "cert": "CCAO-F",
+    "domain": "prompting",
+    "type": "single",
+    "stem": {
+      "en": "An app marketer asks Claude for a push notification announcing a sale. The drafts are too long to display on a phone lock screen, which allows about 90 characters. Which prompt change is most effective?",
+      "vi": "Một nhân viên marketing ứng dụng nhờ Claude viết thông báo đẩy cho đợt giảm giá. Các bản nháp quá dài để hiện trên màn hình khoá điện thoại, vốn chỉ chứa khoảng 90 ký tự. Thay đổi nào trong prompt hiệu quả nhất?"
+    },
+    "options": [
+      {
+        "key": "A",
+        "en": "Ask Claude to be brief.",
+        "vi": "Bảo Claude viết ngắn gọn.",
+        "why": "Sai. \"Ngắn gọn\" mơ hồ, không nói rõ giới hạn."
+      },
+      {
+        "key": "B",
+        "en": "Ask for a longer, more exciting version.",
+        "vi": "Xin một bản dài và hấp dẫn hơn.",
+        "why": "Sai. Ngược với yêu cầu."
+      },
+      {
+        "key": "C",
+        "en": "Cut the drafts by hand every time.",
+        "vi": "Lần nào cũng tự cắt bản nháp bằng tay.",
+        "why": "Sai. Không sửa được nguyên nhân là prompt thiếu ràng buộc."
+      },
+      {
+        "key": "D",
+        "en": "State the 90-character limit and ask for three options that fit it.",
+        "vi": "Nêu rõ giới hạn 90 ký tự và xin ba phương án vừa giới hạn đó.",
+        "why": "Đúng. Ràng buộc cụ thể, đo được giúp Claude đáp ứng đúng; nhiều phương án giúp dễ chọn."
+      }
+    ],
+    "answer": [
+      "D"
+    ],
+    "keywords": [
+      {
+        "stem": "about 90 characters",
+        "option": "State the 90-character limit"
+      }
+    ],
+    "tip": "Đề có \"kết quả quá dài / sai kích thước\" thì chọn \"nêu giới hạn cụ thể, đo được\".",
+    "asks": "Cách ràng buộc độ dài đầu ra cho đúng yêu cầu.",
+    "lessonRef": "prompting/structure-and-format",
+    "trapTags": [
+      "plausible-but-unrelated",
+      "partial-fix"
+    ],
+    "sources": [
+      {
+        "title": "My prompt isn't giving me a helpful answer",
+        "url": "https://support.claude.com/en/articles/7996857-my-prompt-isn-t-giving-me-a-helpful-answer"
+      }
+    ]
+  },
+  {
+    "id": "ccao-f-088",
+    "cert": "CCAO-F",
+    "domain": "prompting",
+    "type": "single",
+    "stem": {
+      "en": "A customer-care lead is writing a reusable prompt that turns call notes into follow-up emails. In which order should she build it?",
+      "vi": "Một trưởng nhóm chăm sóc khách hàng đang viết một prompt dùng lại được, biến ghi chú cuộc gọi thành email theo dõi. Cô nên xây dựng theo thứ tự nào?"
+    },
+    "steps": [
+      {
+        "en": "Try the prompt on several real call notes.",
+        "vi": "Thử prompt với vài ghi chú cuộc gọi thật."
+      },
+      {
+        "en": "State the task, the audience, and the purpose.",
+        "vi": "Nêu nhiệm vụ, người nhận và mục đích."
+      },
+      {
+        "en": "Add an example email and the required format.",
+        "vi": "Thêm một email mẫu và định dạng bắt buộc."
+      },
+      {
+        "en": "Refine the prompt based on what the tests show.",
+        "vi": "Chỉnh prompt theo những gì kết quả thử cho thấy."
+      }
+    ],
+    "options": [
+      {
+        "key": "A",
+        "en": "2, 3, 1, 4",
+        "vi": "2, 3, 1, 4",
+        "why": "Đúng. Rõ nhiệm vụ trước, thêm ví dụ và định dạng, thử thật, rồi chỉnh theo kết quả."
+      },
+      {
+        "key": "B",
+        "en": "1, 2, 3, 4",
+        "vi": "1, 2, 3, 4",
+        "why": "Sai. Chưa có prompt hoàn chỉnh thì chưa thử được."
+      },
+      {
+        "key": "C",
+        "en": "2, 1, 4, 3",
+        "vi": "2, 1, 4, 3",
+        "why": "Sai. Thiếu ví dụ và định dạng khi thử thì kết quả thử ít giá trị."
+      },
+      {
+        "key": "D",
+        "en": "3, 2, 4, 1",
+        "vi": "3, 2, 4, 1",
+        "why": "Sai. Chỉnh trước khi thử thì không biết cần chỉnh gì."
+      }
+    ],
+    "answer": [
+      "A"
+    ],
+    "keywords": [],
+    "tip": "Xây prompt: nhiệm vụ + người đọc → ví dụ + định dạng → thử thật → chỉnh.",
+    "asks": "Trình tự xây một prompt dùng lại được.",
+    "lessonRef": "prompting/iterative-refinement",
+    "trapTags": [
+      "change-everything"
+    ],
+    "sources": [
+      {
+        "title": "Introduction to prompt design",
+        "url": "https://support.claude.com/en/articles/7996853-introduction-to-prompt-design"
+      }
+    ]
+  },
+  {
+    "id": "ccao-f-089",
+    "cert": "CCAO-F",
+    "domain": "prompting",
+    "type": "multi",
+    "stem": {
+      "en": "A manager's prompt says only, \"Make a training plan for the new team.\" The results are generic. Which TWO additions would most improve the output? (Choose two.)",
+      "vi": "Prompt của một quản lý chỉ ghi: \"Lập kế hoạch đào tạo cho nhóm mới.\" Kết quả rất chung chung. HAI phần bổ sung nào cải thiện đầu ra nhiều nhất? (Chọn hai.)"
+    },
+    "options": [
+      {
+        "key": "A",
+        "en": "The team's roles, current skill levels, and the skills they need in three months.",
+        "vi": "Vai trò của nhóm, trình độ hiện tại và kỹ năng cần có sau ba tháng.",
+        "why": "Đúng. Bối cảnh cụ thể giúp kế hoạch sát với nhóm thật."
+      },
+      {
+        "key": "B",
+        "en": "\"Do your best.\"",
+        "vi": "\"Cố gắng hết sức nhé.\"",
+        "why": "Sai. Không thêm thông tin nào."
+      },
+      {
+        "key": "C",
+        "en": "The same request written in capital letters.",
+        "vi": "Cùng yêu cầu đó viết in hoa.",
+        "why": "Sai. Viết hoa không thêm bối cảnh."
+      },
+      {
+        "key": "D",
+        "en": "What a good plan looks like: a week-by-week table with goals and how progress will be checked.",
+        "vi": "Thế nào là một kế hoạch tốt: bảng theo từng tuần có mục tiêu và cách kiểm tra tiến độ.",
+        "why": "Đúng. Tiêu chí thành công và định dạng rõ ràng định hướng đầu ra."
+      },
+      {
+        "key": "E",
+        "en": "Removing the word \"new\" to shorten the prompt.",
+        "vi": "Bỏ chữ \"mới\" cho prompt ngắn hơn.",
+        "why": "Sai. Rút ngắn làm mất thông tin."
+      }
+    ],
+    "answer": [
+      "A",
+      "D"
+    ],
+    "keywords": [
+      {
+        "stem": "The results are generic",
+        "option": "current skill levels"
+      },
+      {
+        "stem": "most improve the output",
+        "option": "What a good plan looks like"
+      }
+    ],
+    "tip": "Prompt chung chung thì thêm bối cảnh cụ thể + tiêu chí thành công / định dạng.",
+    "asks": "Hai bổ sung giúp một yêu cầu mơ hồ trở nên cụ thể.",
+    "lessonRef": "prompting/audience-and-context",
+    "trapTags": [
+      "plausible-but-unrelated"
+    ],
+    "sources": [
+      {
+        "title": "Best practices for prompt engineering",
+        "url": "https://claude.com/resources/articles/best-practices-for-prompt-engineering"
+      }
+    ]
+  },
+  {
+    "id": "ccao-f-090",
+    "cert": "CCAO-F",
+    "domain": "prompting",
+    "type": "single",
+    "stem": {
+      "en": "An executive wants Claude's summary of a 30-page vendor proposal for a five-minute read before a decision meeting. The first summary is two pages of prose. Which follow-up request fits best?",
+      "vi": "Một lãnh đạo muốn Claude tóm tắt đề xuất nhà cung cấp 30 trang để đọc trong năm phút trước cuộc họp ra quyết định. Bản tóm tắt đầu tiên dài hai trang văn xuôi. Yêu cầu tiếp theo nào phù hợp nhất?"
+    },
+    "options": [
+      {
+        "key": "A",
+        "en": "\"Make it better.\"",
+        "vi": "\"Làm cho tốt hơn.\"",
+        "why": "Sai. Không nói rõ cần thay đổi gì."
+      },
+      {
+        "key": "B",
+        "en": "\"Add more background on the vendor's history.\"",
+        "vi": "\"Thêm bối cảnh về lịch sử nhà cung cấp.\"",
+        "why": "Sai. Càng dài hơn, ngược với nhu cầu đọc nhanh."
+      },
+      {
+        "key": "C",
+        "en": "\"Give me five bullets: the decision needed first, then cost, risks, and open questions.\"",
+        "vi": "\"Cho tôi năm gạch đầu dòng: quyết định cần đưa ra trước, rồi chi phí, rủi ro và câu hỏi còn mở.\"",
+        "why": "Đúng. Định dạng, độ dài và thứ tự ưu tiên rõ ràng, khớp mục đích ra quyết định."
+      },
+      {
+        "key": "D",
+        "en": "\"Translate it into another language.\"",
+        "vi": "\"Dịch sang ngôn ngữ khác.\"",
+        "why": "Sai. Không giải quyết độ dài hay trọng tâm."
+      }
+    ],
+    "answer": [
+      "C"
+    ],
+    "keywords": [
+      {
+        "stem": "five-minute read before a decision meeting",
+        "option": "the decision needed first"
+      }
+    ],
+    "tip": "Đề có \"người bận cần đọc nhanh để quyết định\" thì chọn \"gạch đầu dòng ngắn, quyết định lên đầu\".",
+    "asks": "Cách yêu cầu bản tóm tắt phù hợp cho người ra quyết định.",
+    "lessonRef": "prompting/audience-and-context",
+    "trapTags": [
+      "plausible-but-unrelated",
+      "misread-constraint"
+    ],
+    "sources": [
+      {
+        "title": "My prompt isn't giving me a helpful answer",
+        "url": "https://support.claude.com/en/articles/7996857-my-prompt-isn-t-giving-me-a-helpful-answer"
+      }
+    ]
   }
 ]
