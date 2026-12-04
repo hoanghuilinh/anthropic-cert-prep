@@ -1,5 +1,6 @@
 "use client";
 
+import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useState } from "react";
 import { CERTS, certSlug } from "@/data/certs.ts";
@@ -33,6 +34,9 @@ export function Practice({
           counts={counts}
           onChange={(code) => router.push(`/practice/${certSlug(code)}`)}
         />
+        <Link href={`/exam/${certSlug(cert.code)}`} className="btn btn-ghost toolbar-link">
+          Thi thử
+        </Link>
         <div className="seg" role="group" aria-label="Ngôn ngữ hiển thị">
           <button type="button" aria-pressed={lang === "bilingual"} onClick={() => setLang("bilingual")}>
             Song ngữ

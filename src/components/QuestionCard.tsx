@@ -18,14 +18,17 @@ export function QuestionCard({
   domain,
   showViGlobal,
   onAnswered,
+  review,
 }: {
   q: Question;
   domain?: Domain;
   showViGlobal: boolean;
-  onAnswered: (correct: boolean, picked: OptionKey[]) => void;
+  onAnswered?: (correct: boolean, picked: OptionKey[]) => void;
+  /** Chế độ xem lại (sau khi thi): hiện sẵn lựa chọn đã nộp và toàn bộ giải thích. */
+  review?: OptionKey[];
 }) {
-  const [picked, setPicked] = useState<OptionKey[]>([]);
-  const [checked, setChecked] = useState(false);
+  const [picked, setPicked] = useState<OptionKey[]>(review ?? []);
+  const [checked, setChecked] = useState(review !== undefined);
   const [hint, setHint] = useState(false);
   /** null = theo thiết lập chung; true/false = bật/tắt riêng cho câu này. */
   const [viOverride, setViOverride] = useState<boolean | null>(null);
@@ -37,7 +40,7 @@ export function QuestionCard({
   const check = (keys: OptionKey[]) => {
     setChecked(true);
     const ok = keys.length === q.answer.length && q.answer.every((k) => keys.includes(k));
-    onAnswered(ok, keys);
+    onAnswered?.(ok, keys);
   };
 
   const choose = (key: OptionKey) => {
@@ -130,7 +133,13 @@ export function QuestionCard({
 
       {checked && (
         <section className={`result ${correct ? "is-correct" : "is-wrong"}`} aria-live="polite">
-          <p className="result-title">{correct ? "Chính xác!" : `Chưa đúng. Đáp án: ${q.answer.join(", ")}`}</p>
+          <p className="result-title">
+            {correct
+              ? "Chính xác!"
+              : picked.length === 0
+                ? `Bỏ trống. Đáp án: ${q.answer.join(", ")}`
+                : `Chưa đúng. Đáp án: ${q.answer.join(", ")}`}
+          </p>
 
           <dl className="result-grid">
             <dt>Đề hỏi gì</dt>

@@ -2,11 +2,11 @@ import Link from "next/link";
 import { CERTS, certSlug } from "@/data/certs.ts";
 import { QUESTIONS } from "@/data/questions/index.ts";
 
-const MODES = [
-  { name: "Luyện tập", desc: "Kiểm tra ngay sau mỗi câu, xem giải thích cả 4 đáp án.", ready: true },
-  { name: "Thi thử", desc: "Có đồng hồ, chỉ xem đáp án khi nộp bài.", ready: false },
-  { name: "Ôn câu sai", desc: "Lặp lại ngắt quãng sau 1, 3, 7 ngày.", ready: false },
-  { name: "Theo domain", desc: "Luyện riêng từng nhóm kiến thức.", ready: false },
+const MODES: { name: string; desc: string; href?: string }[] = [
+  { name: "Luyện tập", desc: "Kiểm tra ngay sau mỗi câu, xem giải thích từng đáp án.", href: "/practice/ccao-f" },
+  { name: "Thi thử", desc: "Có đồng hồ, chỉ xem đáp án khi nộp bài, kết quả theo domain.", href: "/exam/ccao-f" },
+  { name: "Ôn câu sai", desc: "Lặp lại ngắt quãng sau 1, 3, 7 ngày." },
+  { name: "Theo domain", desc: "Luyện riêng từng nhóm kiến thức." },
 ];
 
 export default function Home() {
@@ -62,10 +62,20 @@ export default function Home() {
         <h2>Chế độ học</h2>
         <ul className="mode-grid">
           {MODES.map((m) => (
-            <li key={m.name} className={`mode-card${m.ready ? "" : " is-soon"}`}>
-              <strong>{m.name}</strong>
-              <span>{m.desc}</span>
-              {!m.ready && <em>Sắp có</em>}
+            <li key={m.name}>
+              {m.href ? (
+                <Link href={m.href} className="mode-card is-link">
+                  <strong>{m.name}</strong>
+                  <span>{m.desc}</span>
+                  <em>CCAO-F →</em>
+                </Link>
+              ) : (
+                <div className="mode-card is-soon">
+                  <strong>{m.name}</strong>
+                  <span>{m.desc}</span>
+                  <em>Sắp có</em>
+                </div>
+              )}
             </li>
           ))}
         </ul>

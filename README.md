@@ -34,7 +34,7 @@ Repo này công khai. Chỉ đưa vào câu hỏi **tự viết**. Câu tham kh�
 
 - [x] Màn Luyện tập: song ngữ (bật/tắt chung và theo câu), chế độ Luyện đọc tiếng Anh, từ khoá tín hiệu, giải thích 4 đáp án, mẹo nhớ, kiểu bẫy, báo lỗi
 - [x] Bộ chọn chứng chỉ có ô tìm kiếm
-- [ ] Thi thử có đồng hồ
+- [x] Thi thử (`/exam/ccao-f`): đề ngắn 20 câu / 25 phút hoặc đầy đủ 40 câu / 50 phút (mặc định), chọn câu theo tỷ lệ domain, đồng hồ đếm ngược, đánh dấu câu, tự nộp khi hết giờ, lưu bài đang làm; kết quả có điểm, mốc đạt tham khảo 70%, tỷ lệ theo domain, kiểu bẫy hay mắc, xem lại từng câu kèm giải thích
 - [ ] Ôn câu sai (lặp lại ngắt quãng 1/3/7 ngày)
 - [ ] Luyện theo domain, thống kê
 - [ ] Bảng thuật ngữ + flashcard, bài học

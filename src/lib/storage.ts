@@ -49,6 +49,8 @@ export interface Attempt {
   /** Các key người dùng chọn. */
   picked: string[];
   at: number;
+  /** Mặc định "practice". */
+  mode?: "practice" | "exam";
 }
 
 /** Ghi lại mỗi lần trả lời; dùng cho thống kê và ôn câu sai (lặp lại ngắt quãng) sau này. */
