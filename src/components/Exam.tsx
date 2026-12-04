@@ -14,6 +14,7 @@ import {
   type ExamRecord,
   type ExamSession,
 } from "@/lib/exam.ts";
+import { removeKey } from "@/lib/kv.ts";
 import { readJSON, recordAttempt, useStoredState, writeJSON, type LangMode } from "@/lib/storage.ts";
 import { TRAP_TAGS, type Cert, type OptionKey, type Question } from "@/lib/types.ts";
 import { QuestionCard } from "./QuestionCard.tsx";
@@ -47,7 +48,7 @@ export function Exam({ cert, questions }: { cert: Cert; questions: Question[] })
     (s: ExamSession | null) => {
       setSession(s);
       if (s) writeJSON(sessionKey, s);
-      else window.localStorage.removeItem("acp:" + sessionKey);
+      else removeKey(sessionKey);
     },
     [sessionKey],
   );

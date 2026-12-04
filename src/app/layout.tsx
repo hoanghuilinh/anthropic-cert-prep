@@ -1,5 +1,6 @@
 import type { Metadata, Viewport } from "next";
 import Link from "next/link";
+import { ReviewNavLink } from "@/components/DueCount.tsx";
 import "./globals.css";
 
 export const metadata: Metadata = {
@@ -18,6 +19,15 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
             Cert<span>Prep</span>
           </Link>
           <span className="site-sub">Luyện thi chứng chỉ Claude</span>
+          <nav className="site-nav" aria-label="Chế độ học">
+            <Link href="/practice/ccao-f" className="nav-link">
+              Luyện tập
+            </Link>
+            <Link href="/exam/ccao-f" className="nav-link">
+              Thi thử
+            </Link>
+            <ReviewNavLink />
+          </nav>
         </header>
         <main className="site-main">{children}</main>
       </body>

@@ -1,30 +1,14 @@
 "use client";
 
 import { useCallback, useEffect, useState } from "react";
+import { readJSON, writeJSON } from "./kv.ts";
+import { noteAnswer } from "./review.ts";
 
 /**
  * Tiến độ và thiết lập lưu ở localStorage (bước đầu). Sau này thay lớp này bằng
  * đồng bộ qua tài khoản mà không phải sửa các component.
  */
-const PREFIX = "acp:";
-
-export function readJSON<T>(key: string, fallback: T): T {
-  if (typeof window === "undefined") return fallback;
-  try {
-    const raw = window.localStorage.getItem(PREFIX + key);
-    return raw ? (JSON.parse(raw) as T) : fallback;
-  } catch {
-    return fallback;
-  }
-}
-
-export function writeJSON(key: string, value: unknown): void {
-  try {
-    window.localStorage.setItem(PREFIX + key, JSON.stringify(value));
-  } catch {
-    // Hết dung lượng hoặc chế độ riêng tư: bỏ qua, app vẫn chạy.
-  }
-}
+export { readJSON, writeJSON };
 
 /** useState có lưu localStorage. Giá trị đọc sau khi mount để tránh lệch khi render phía server. */
 export function useStoredState<T>(key: string, initial: T) {
@@ -50,14 +34,18 @@ export interface Attempt {
   picked: string[];
   at: number;
   /** Mặc định "practice". */
-  mode?: "practice" | "exam";
+  mode?: "practice" | "exam" | "review";
 }
 
-/** Ghi lại mỗi lần trả lời; dùng cho thống kê và ôn câu sai (lặp lại ngắt quãng) sau này. */
+/**
+ * Ghi lại mỗi lần trả lời (dùng cho thống kê). Câu sai / bỏ trống ở Luyện tập và
+ * Thi thử được đưa vào hàng Ôn câu sai; chế độ Ôn câu sai tự cập nhật lịch của nó.
+ */
 export function recordAttempt(attempt: Attempt): void {
   const all = readJSON<Attempt[]>("attempts", []);
   all.push(attempt);
   writeJSON("attempts", all);
+  if (attempt.mode !== "review") noteAnswer(attempt.qid, attempt.correct, attempt.at);
 }
 
 export type LangMode = "bilingual" | "english";

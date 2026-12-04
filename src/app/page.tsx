@@ -1,11 +1,12 @@
 import Link from "next/link";
+import { DueLine } from "@/components/DueCount.tsx";
 import { CERTS, certSlug } from "@/data/certs.ts";
 import { QUESTIONS } from "@/data/questions/index.ts";
 
 const MODES: { name: string; desc: string; href?: string }[] = [
   { name: "Luyện tập", desc: "Kiểm tra ngay sau mỗi câu, xem giải thích từng đáp án.", href: "/practice/ccao-f" },
   { name: "Thi thử", desc: "Có đồng hồ, chỉ xem đáp án khi nộp bài, kết quả theo domain.", href: "/exam/ccao-f" },
-  { name: "Ôn câu sai", desc: "Lặp lại ngắt quãng sau 1, 3, 7 ngày." },
+  { name: "Ôn câu sai", desc: "Câu sai và bỏ trống, lặp lại ngắt quãng sau 1, 3, 7 ngày.", href: "/review/ccao-f" },
   { name: "Theo domain", desc: "Luyện riêng từng nhóm kiến thức." },
 ];
 
@@ -67,7 +68,7 @@ export default function Home() {
                 <Link href={m.href} className="mode-card is-link">
                   <strong>{m.name}</strong>
                   <span>{m.desc}</span>
-                  <em>CCAO-F →</em>
+                  {m.href.startsWith("/review") ? <DueLine /> : <em>CCAO-F →</em>}
                 </Link>
               ) : (
                 <div className="mode-card is-soon">

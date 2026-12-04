@@ -307,3 +307,35 @@ a.btn { display: inline-flex; align-items: center; text-decoration: none; }
 }
 .review-list > li, .domain-bars > li { min-width: 0; }
 .review-row { min-width: 0; }
+
+/* Thanh điều hướng */
+.site-head { flex-wrap: wrap; }
+.site-nav { margin-left: auto; display: flex; gap: 0.25rem; align-items: center; }
+.nav-link { display: inline-flex; align-items: center; gap: 0.35rem; padding: 0.3rem 0.6rem; border-radius: 8px; color: var(--text); text-decoration: none; font-size: 0.9rem; }
+.nav-link:hover { background: var(--accent-soft); }
+.nav-badge { min-width: 1.25rem; height: 1.25rem; padding: 0 0.35rem; border-radius: 999px; background: var(--bad); color: #fff; font-size: 0.72rem; font-weight: 700; display: inline-grid; place-items: center; }
+
+/* Ôn câu sai */
+.review h1 { font-size: 1.5rem; margin: 0.25rem 0 1rem; }
+.due-card { display: flex; align-items: center; gap: 1.1rem; padding: 1.1rem 1.2rem; border-radius: var(--radius); border: 1.5px solid var(--line); background: var(--surface); }
+.due-card.has-due { border-color: var(--accent); background: var(--accent-soft); }
+.due-card p { margin: 0.2rem 0 0; }
+.stage-stats { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(4, 1fr); gap: 0.5rem; }
+.stage-stats li { display: flex; flex-direction: column; align-items: center; padding: 0.7rem 0.4rem; background: var(--surface); border: 1px solid var(--line); border-radius: 10px; text-align: center; }
+.stage-stats strong { font-size: 1.3rem; }
+.stage-stats span { color: var(--muted); font-size: 0.8rem; }
+.how { margin: 1rem 0; font-size: 0.9rem; color: var(--muted); }
+.how summary { cursor: pointer; color: var(--accent); }
+.how ul { margin: 0.4rem 0 0; padding-left: 1.2rem; display: grid; gap: 0.2rem; }
+.queue { list-style: none; padding: 0; margin: 0; display: grid; gap: 0.4rem; }
+.queue li { display: flex; align-items: center; gap: 0.6rem; min-width: 0; padding: 0.55rem 0.8rem; background: var(--surface); border: 1px solid var(--line); border-radius: 10px; }
+.queue-meta { flex: none; font-size: 0.78rem; color: var(--muted); }
+.srs-note { margin: 0.8rem 0 0; padding: 0.6rem 0.8rem; border-radius: 8px; font-size: 0.9rem; background: var(--surface); border: 1px solid var(--line); }
+.srs-note.ok { border-color: var(--ok); }
+.srs-note.bad { border-color: var(--bad); }
+
+@media (max-width: 560px) {
+  .site-nav { margin-left: 0; width: 100%; justify-content: space-between; }
+  .stage-stats { grid-template-columns: repeat(2, 1fr); }
+  .queue-meta { display: none; }
+}
