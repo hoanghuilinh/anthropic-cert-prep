@@ -547,5 +547,547 @@
         "url": "https://support.claude.com/en/articles/11176164-use-connectors-to-extend-claude-s-capabilities"
       }
     ]
+  },
+  {
+    "id": "ccao-f-066",
+    "cert": "CCAO-F",
+    "domain": "features",
+    "type": "single",
+    "stem": {
+      "en": "A support team wants Claude to read tickets from the company's in-house ticketing system, which has no ready-made connector. IT is willing to help. What is the most suitable approach?",
+      "vi": "Một nhóm hỗ trợ muốn Claude đọc ticket từ hệ thống ticket tự xây của công ty, vốn chưa có connector dựng sẵn. IT sẵn sàng hỗ trợ. Cách nào phù hợp nhất?"
+    },
+    "options": [
+      {
+        "key": "A",
+        "en": "Have IT build and approve a custom connector using MCP (Model Context Protocol).",
+        "vi": "Để IT xây và duyệt một connector tuỳ chỉnh dùng MCP (Model Context Protocol).",
+        "why": "Đúng. MCP là chuẩn mở để kết nối Claude với công cụ và nguồn dữ liệu; connector tuỳ chỉnh phù hợp khi chưa có sẵn."
+      },
+      {
+        "key": "B",
+        "en": "Copy every ticket into chats by hand each morning.",
+        "vi": "Mỗi sáng tự chép mọi ticket vào chat.",
+        "why": "Sai. Tốn công, dễ sai, và đưa dữ liệu ra ngoài quy trình có kiểm soát."
+      },
+      {
+        "key": "C",
+        "en": "Turn on web search so Claude can find the tickets online.",
+        "vi": "Bật web search để Claude tìm ticket trên mạng.",
+        "why": "Sai. Hệ thống nội bộ không nằm trên web công khai."
+      },
+      {
+        "key": "D",
+        "en": "Ask Claude to guess the ticket contents from their titles.",
+        "vi": "Nhờ Claude đoán nội dung ticket từ tiêu đề.",
+        "why": "Sai. Đoán thì sinh thông tin không có căn cứ."
+      }
+    ],
+    "answer": [
+      "A"
+    ],
+    "keywords": [
+      {
+        "stem": "no ready-made connector",
+        "option": "custom connector using MCP"
+      }
+    ],
+    "tip": "Đề có \"hệ thống nội bộ, chưa có connector\" thì chọn \"connector tuỳ chỉnh qua MCP, có IT duyệt\".",
+    "asks": "Cách kết nối Claude với một hệ thống nội bộ chưa có connector.",
+    "lessonRef": "features/connectors",
+    "trapTags": [
+      "wrong-feature",
+      "skip-governance"
+    ],
+    "sources": [
+      {
+        "title": "Get started with custom connectors using remote MCP",
+        "url": "https://support.claude.com/en/articles/11175166-get-started-with-custom-connectors-using-remote-mcp"
+      }
+    ]
+  },
+  {
+    "id": "ccao-f-067",
+    "cert": "CCAO-F",
+    "domain": "features",
+    "type": "single",
+    "stem": {
+      "en": "A manager worries that turning on a document-storage connector will let Claude see every file in the company. Which explanation is most accurate?",
+      "vi": "Một quản lý lo rằng bật connector kho tài liệu sẽ cho Claude thấy mọi file trong công ty. Giải thích nào chính xác nhất?"
+    },
+    "options": [
+      {
+        "key": "A",
+        "en": "Connectors bypass all permissions to give Claude full access.",
+        "vi": "Connector bỏ qua mọi quyền để cho Claude truy cập toàn bộ.",
+        "why": "Sai. Connector không vượt quyền của tài khoản đã kết nối."
+      },
+      {
+        "key": "B",
+        "en": "Connectors only work with public websites.",
+        "vi": "Connector chỉ hoạt động với website công khai.",
+        "why": "Sai. Connector chính là để kết nối dịch vụ có đăng nhập."
+      },
+      {
+        "key": "C",
+        "en": "Connectors copy all company files into Claude permanently.",
+        "vi": "Connector sao chép vĩnh viễn mọi file của công ty vào Claude.",
+        "why": "Sai. Connector truy cập khi cần, không sao chép toàn bộ kho."
+      },
+      {
+        "key": "D",
+        "en": "Claude reaches files through the permissions of the account that connected it, and admins can control which connectors are allowed.",
+        "vi": "Claude truy cập file thông qua quyền của tài khoản đã kết nối, và quản trị viên có thể kiểm soát connector nào được phép.",
+        "why": "Đúng. Phạm vi truy cập bị giới hạn bởi quyền của người kết nối và thiết lập của tổ chức."
+      }
+    ],
+    "answer": [
+      "D"
+    ],
+    "keywords": [
+      {
+        "stem": "see every file in the company",
+        "option": "permissions of the account that connected it"
+      }
+    ],
+    "tip": "Connector = truy cập theo quyền của tài khoản đã kết nối, trong khuôn khổ admin cho phép.",
+    "asks": "Phạm vi truy cập dữ liệu của một connector.",
+    "lessonRef": "features/connectors",
+    "trapTags": [
+      "absolute-wording",
+      "plausible-but-unrelated"
+    ],
+    "sources": [
+      {
+        "title": "Use connectors to extend Claude's capabilities",
+        "url": "https://support.claude.com/en/articles/11176164-use-connectors-to-extend-claude-s-capabilities"
+      }
+    ]
+  },
+  {
+    "id": "ccao-f-068",
+    "cert": "CCAO-F",
+    "domain": "features",
+    "type": "multi",
+    "stem": {
+      "en": "Which TWO pairings of task and feature are most appropriate? (Choose two.)",
+      "vi": "HAI cặp công việc – tính năng nào phù hợp nhất? (Chọn hai.)"
+    },
+    "options": [
+      {
+        "key": "A",
+        "en": "A cited comparison of how ten cities changed parking rules this year: Research.",
+        "vi": "So sánh có trích dẫn về việc mười thành phố đổi quy định đỗ xe trong năm nay: Research.",
+        "why": "Đúng. Nhiều nguồn, thông tin mới, cần trích dẫn: thế mạnh của Research."
+      },
+      {
+        "key": "B",
+        "en": "Polishing the grammar of a paragraph you wrote: Research.",
+        "vi": "Sửa ngữ pháp một đoạn văn bạn đã viết: Research.",
+        "why": "Sai. Không cần tra cứu gì; chat thường là đủ."
+      },
+      {
+        "key": "C",
+        "en": "Checking today's exchange rate for one currency: web search.",
+        "vi": "Kiểm tra tỷ giá hôm nay của một loại tiền: web search.",
+        "why": "Đúng. Một dữ kiện hiện tại, tra nhanh: web search là vừa đủ."
+      },
+      {
+        "key": "D",
+        "en": "Summarizing a PDF you just uploaded: web search.",
+        "vi": "Tóm tắt file PDF vừa tải lên: web search.",
+        "why": "Sai. Nội dung đã có sẵn trong file."
+      },
+      {
+        "key": "E",
+        "en": "Recalling your own writing preferences: Research.",
+        "vi": "Nhớ lại sở thích viết của bạn: Research.",
+        "why": "Sai. Đây là việc của preferences hoặc Memory."
+      }
+    ],
+    "answer": [
+      "A",
+      "C"
+    ],
+    "keywords": [
+      {
+        "stem": "pairings of task and feature",
+        "option": "cited comparison of how ten cities"
+      },
+      {
+        "stem": "most appropriate",
+        "option": "today's exchange rate"
+      }
+    ],
+    "tip": "Research: nhiều nguồn + trích dẫn. Web search: một dữ kiện hiện tại. Nội dung có sẵn hoặc việc viết: không cần tra cứu.",
+    "asks": "Ghép đúng công việc với Research hoặc web search.",
+    "lessonRef": "features/research-vs-web-search",
+    "trapTags": [
+      "wrong-feature",
+      "overengineering"
+    ],
+    "sources": [
+      {
+        "title": "When should I use web search, extended thinking, and Research?",
+        "url": "https://support.claude.com/en/articles/11095361-when-should-i-use-web-search-extended-thinking-and-research"
+      }
+    ]
+  },
+  {
+    "id": "ccao-f-069",
+    "cert": "CCAO-F",
+    "domain": "features",
+    "type": "single",
+    "stem": {
+      "en": "An executive assistant wants Claude to suggest meeting times next week that fit both her manager's existing appointments and a client's stated availability. Her company has approved the Google Calendar connector. What should she do?",
+      "vi": "Một trợ lý điều hành muốn Claude gợi ý giờ họp tuần sau, vừa với lịch hiện có của sếp vừa với thời gian rảnh khách hàng đã báo. Công ty đã duyệt connector Google Calendar. Cô nên làm gì?"
+    },
+    "options": [
+      {
+        "key": "A",
+        "en": "Ask Claude to guess the manager's schedule.",
+        "vi": "Nhờ Claude đoán lịch của sếp.",
+        "why": "Sai. Đoán sẽ cho ra lịch không có căn cứ."
+      },
+      {
+        "key": "B",
+        "en": "Turn on Research to search the web for the manager's calendar.",
+        "vi": "Bật Research để tìm lịch của sếp trên web.",
+        "why": "Sai. Lịch riêng không có trên web."
+      },
+      {
+        "key": "C",
+        "en": "Enable the approved Google Calendar connector and give Claude the client's availability.",
+        "vi": "Bật connector Google Calendar đã được duyệt và cung cấp cho Claude thời gian rảnh của khách.",
+        "why": "Đúng. Connector cho Claude đọc lịch thật trong phạm vi được cấp, kết hợp với thông tin khách đã báo."
+      },
+      {
+        "key": "D",
+        "en": "Upload a screenshot of last month's calendar.",
+        "vi": "Tải lên ảnh chụp lịch tháng trước.",
+        "why": "Sai. Lịch tháng trước không cho biết lịch tuần sau."
+      }
+    ],
+    "answer": [
+      "C"
+    ],
+    "keywords": [
+      {
+        "stem": "approved the Google Calendar connector",
+        "option": "Enable the approved Google Calendar connector"
+      }
+    ],
+    "tip": "Dữ liệu nằm ở dịch vụ đã được duyệt (lịch, email, kho tài liệu) thì dùng connector tương ứng.",
+    "asks": "Cách cho Claude dùng dữ liệu lịch thật để gợi ý giờ họp.",
+    "lessonRef": "features/connectors",
+    "trapTags": [
+      "wrong-feature",
+      "outdated-practice"
+    ],
+    "sources": [
+      {
+        "title": "Use Google Workspace connectors",
+        "url": "https://support.claude.com/en/articles/10166901-use-google-workspace-connectors"
+      }
+    ]
+  },
+  {
+    "id": "ccao-f-070",
+    "cert": "CCAO-F",
+    "domain": "features",
+    "type": "single",
+    "stem": {
+      "en": "A new hire pastes a link to an internal intranet page that requires a company login and asks Claude to summarize it. Claude returns a confident summary. How should she treat it?",
+      "vi": "Một nhân viên mới dán link tới một trang intranet nội bộ cần đăng nhập công ty và nhờ Claude tóm tắt. Claude trả về một bản tóm tắt rất tự tin. Cô nên xử lý thế nào?"
+    },
+    "options": [
+      {
+        "key": "A",
+        "en": "Trust it, since Claude produced a detailed summary.",
+        "vi": "Tin luôn, vì Claude đã đưa ra bản tóm tắt chi tiết.",
+        "why": "Sai. Bản tóm tắt chi tiết không chứng minh Claude đã đọc được trang."
+      },
+      {
+        "key": "B",
+        "en": "Treat the summary as unreliable, since Claude cannot open pages behind a company login; upload the document or paste its text instead.",
+        "vi": "Coi bản tóm tắt là không đáng tin, vì Claude không mở được trang cần đăng nhập công ty; thay vào đó tải tài liệu lên hoặc dán nội dung.",
+        "why": "Đúng. Không truy cập được nguồn thì nội dung có thể bị bịa; đưa chính văn bản vào là cách chắc chắn."
+      },
+      {
+        "key": "C",
+        "en": "Paste the link three more times.",
+        "vi": "Dán link thêm ba lần.",
+        "why": "Sai. Lặp lại không giúp Claude truy cập được trang."
+      },
+      {
+        "key": "D",
+        "en": "Ask Claude whether it really read the page and accept its answer.",
+        "vi": "Hỏi Claude có thật sự đọc trang không và chấp nhận câu trả lời.",
+        "why": "Sai. Để Claude tự xác nhận không thay được việc đưa đúng nguồn vào."
+      }
+    ],
+    "answer": [
+      "B"
+    ],
+    "keywords": [
+      {
+        "stem": "requires a company login",
+        "option": "cannot open pages behind a company login"
+      }
+    ],
+    "tip": "Đề có \"link nội bộ cần đăng nhập\" thì chọn \"tải tài liệu / dán nội dung\"; tóm tắt từ link không mở được là không đáng tin.",
+    "asks": "Cách xử lý bản tóm tắt từ một link mà Claude không truy cập được.",
+    "lessonRef": "reliability/reducing-hallucinations",
+    "trapTags": [
+      "ai-self-check",
+      "plausible-but-unrelated"
+    ],
+    "sources": [
+      {
+        "title": "Claude is producing links that don't work and falsely claiming it has sent emails or produced external documents",
+        "url": "https://support.claude.com/en/articles/8241188-claude-is-producing-links-that-don-t-work-and-falsely-claiming-that-it-has-sent-emails-or-produced-external-documents-what-s-going-on"
+      }
+    ]
+  },
+  {
+    "id": "ccao-f-071",
+    "cert": "CCAO-F",
+    "domain": "features",
+    "type": "single",
+    "stem": {
+      "en": "With web search on, Claude answers a question about a new tax filing deadline by citing a personal blog post. The deadline will go into a client notice. What should the accountant ask for next?",
+      "vi": "Khi bật web search, Claude trả lời câu hỏi về hạn nộp thuế mới bằng cách trích một bài blog cá nhân. Hạn nộp này sẽ được đưa vào thông báo gửi khách hàng. Kế toán viên nên yêu cầu gì tiếp theo?"
+    },
+    "options": [
+      {
+        "key": "A",
+        "en": "Ask Claude to find and cite the tax authority's official announcement, then open it to confirm the date.",
+        "vi": "Yêu cầu Claude tìm và trích thông báo chính thức của cơ quan thuế, rồi mở ra xác nhận ngày.",
+        "why": "Đúng. Thông tin đưa tới khách hàng cần nguồn chính thức, và người dùng vẫn mở nguồn để xác nhận."
+      },
+      {
+        "key": "B",
+        "en": "Use the blog's date, since web search found it.",
+        "vi": "Dùng ngày trong blog, vì web search đã tìm ra.",
+        "why": "Sai. Tìm thấy trên web không có nghĩa là nguồn đáng tin."
+      },
+      {
+        "key": "C",
+        "en": "Turn off web search and ask again.",
+        "vi": "Tắt web search và hỏi lại.",
+        "why": "Sai. Không có web thì càng không biết được hạn nộp mới."
+      },
+      {
+        "key": "D",
+        "en": "Ask Claude to write the deadline more confidently.",
+        "vi": "Nhờ Claude viết hạn nộp một cách tự tin hơn.",
+        "why": "Sai. Giọng văn không làm thông tin chính xác hơn."
+      }
+    ],
+    "answer": [
+      "A"
+    ],
+    "keywords": [
+      {
+        "stem": "citing a personal blog post",
+        "option": "official announcement"
+      }
+    ],
+    "tip": "Đề có \"nguồn kém tin cậy cho thông tin quan trọng\" thì chọn \"tìm nguồn chính thức và tự mở ra kiểm tra\".",
+    "asks": "Cách xử lý khi web search dẫn một nguồn kém tin cậy.",
+    "lessonRef": "features/research-vs-web-search",
+    "trapTags": [
+      "partial-fix",
+      "plausible-but-unrelated"
+    ],
+    "sources": [
+      {
+        "title": "Enable and use web search",
+        "url": "https://support.claude.com/en/articles/10684626-enable-and-use-web-search"
+      }
+    ]
+  },
+  {
+    "id": "ccao-f-072",
+    "cert": "CCAO-F",
+    "domain": "features",
+    "type": "multi",
+    "stem": {
+      "en": "Which TWO requests benefit most from Claude's code execution? (Choose two.)",
+      "vi": "HAI yêu cầu nào được lợi nhiều nhất từ code execution của Claude? (Chọn hai.)"
+    },
+    "options": [
+      {
+        "key": "A",
+        "en": "Find the median delivery time across a 7,000-row shipment export.",
+        "vi": "Tìm thời gian giao hàng trung vị trên file xuất 7.000 dòng.",
+        "why": "Đúng. Phép tính trên nhiều dòng cần chạy bằng code để chính xác."
+      },
+      {
+        "key": "B",
+        "en": "Suggest a friendlier subject line for an email.",
+        "vi": "Gợi ý tiêu đề email thân thiện hơn.",
+        "why": "Sai. Việc viết, không cần tính toán."
+      },
+      {
+        "key": "C",
+        "en": "Build a bar chart of monthly sales from an uploaded spreadsheet.",
+        "vi": "Vẽ biểu đồ cột doanh số theo tháng từ bảng tính đã tải lên.",
+        "why": "Đúng. Đọc dữ liệu và vẽ biểu đồ là việc code làm tốt."
+      },
+      {
+        "key": "D",
+        "en": "Explain the difference between Haiku and Opus.",
+        "vi": "Giải thích khác biệt giữa Haiku và Opus.",
+        "why": "Sai. Câu hỏi kiến thức, không cần chạy code."
+      },
+      {
+        "key": "E",
+        "en": "Rewrite a paragraph in a more formal tone.",
+        "vi": "Viết lại một đoạn văn trang trọng hơn.",
+        "why": "Sai. Việc viết, không cần tính toán."
+      }
+    ],
+    "answer": [
+      "A",
+      "C"
+    ],
+    "keywords": [
+      {
+        "stem": "benefit most",
+        "option": "median delivery time"
+      },
+      {
+        "stem": "code execution",
+        "option": "bar chart of monthly sales"
+      }
+    ],
+    "tip": "Code execution: tính toán, thống kê, biểu đồ trên dữ liệu. Việc viết hay giải thích thì không cần.",
+    "asks": "Nhận diện yêu cầu nên dùng code execution.",
+    "lessonRef": "features/code-execution-and-files",
+    "trapTags": [
+      "wrong-feature"
+    ],
+    "sources": [
+      {
+        "title": "Create and edit files with Claude",
+        "url": "https://support.claude.com/en/articles/12111783-create-and-edit-files-with-claude"
+      }
+    ]
+  },
+  {
+    "id": "ccao-f-073",
+    "cert": "CCAO-F",
+    "domain": "features",
+    "type": "single",
+    "stem": {
+      "en": "An analyst uploads 40 long reports to one chat to answer a question that only concerns two of them. Claude soon warns that the conversation is too long. Long documents use many tokens. What is the best approach?",
+      "vi": "Một chuyên viên tải 40 báo cáo dài vào một cuộc chat để trả lời câu hỏi chỉ liên quan tới hai báo cáo. Claude sớm cảnh báo cuộc trò chuyện quá dài. Tài liệu dài tốn nhiều token. Cách làm tốt nhất là gì?"
+    },
+    "options": [
+      {
+        "key": "A",
+        "en": "Upload all 40 again in a new chat.",
+        "vi": "Tải lại cả 40 báo cáo trong một chat mới.",
+        "why": "Sai. Gặp lại đúng vấn đề cũ."
+      },
+      {
+        "key": "B",
+        "en": "Paste the reports as plain text so they take less space.",
+        "vi": "Dán báo cáo dưới dạng chữ để tốn ít chỗ hơn.",
+        "why": "Sai. Nội dung vẫn dài như vậy, vẫn tốn token tương đương."
+      },
+      {
+        "key": "C",
+        "en": "Switch to the smallest model.",
+        "vi": "Chuyển sang model nhỏ nhất.",
+        "why": "Sai. Không giải quyết lượng nội dung quá lớn."
+      },
+      {
+        "key": "D",
+        "en": "Start a new chat with only the two relevant reports, or the relevant sections, clearly labeled.",
+        "vi": "Mở chat mới chỉ với hai báo cáo liên quan, hoặc các phần liên quan, có nhãn rõ ràng.",
+        "why": "Đúng. Chỉ đưa nội dung cần thiết giúp nằm trong context window và câu trả lời tập trung hơn."
+      }
+    ],
+    "answer": [
+      "D"
+    ],
+    "keywords": [
+      {
+        "stem": "only concerns two of them",
+        "option": "only the two relevant reports"
+      }
+    ],
+    "tip": "Đề có \"tải quá nhiều tài liệu, chat quá dài\" thì chọn \"chỉ đưa phần liên quan, có nhãn\".",
+    "asks": "Cách xử lý khi đưa quá nhiều tài liệu vào một cuộc chat.",
+    "lessonRef": "models-context/long-conversations",
+    "trapTags": [
+      "partial-fix",
+      "model-mismatch"
+    ],
+    "sources": [
+      {
+        "title": "Context windows",
+        "url": "https://platform.claude.com/docs/en/build-with-claude/context-windows"
+      }
+    ]
+  },
+  {
+    "id": "ccao-f-074",
+    "cert": "CCAO-F",
+    "domain": "features",
+    "type": "single",
+    "stem": {
+      "en": "A shift supervisor gives Claude a full list of staff, skills, and availability and asks for a two-week rota that meets twelve scheduling rules. No outside information is needed. Which setting fits best?",
+      "vi": "Một giám sát ca đưa cho Claude danh sách đầy đủ nhân viên, kỹ năng và thời gian rảnh, và yêu cầu lập lịch trực hai tuần thoả mãn mười hai quy tắc xếp lịch. Không cần thông tin bên ngoài. Thiết lập nào phù hợp nhất?"
+    },
+    "options": [
+      {
+        "key": "A",
+        "en": "Web search.",
+        "vi": "Web search.",
+        "why": "Sai. Mọi dữ liệu cần thiết đã được cung cấp."
+      },
+      {
+        "key": "B",
+        "en": "Research.",
+        "vi": "Research.",
+        "why": "Sai. Không cần tìm hiểu nguồn bên ngoài."
+      },
+      {
+        "key": "C",
+        "en": "Extended thinking, so Claude reasons through the constraints more carefully.",
+        "vi": "Extended thinking, để Claude suy luận kỹ hơn qua các ràng buộc.",
+        "why": "Đúng. Bài toán nhiều ràng buộc, nhiều bước suy luận hợp với extended thinking."
+      },
+      {
+        "key": "D",
+        "en": "An incognito chat.",
+        "vi": "Một incognito chat.",
+        "why": "Sai. Không ảnh hưởng tới chất lượng suy luận."
+      }
+    ],
+    "answer": [
+      "C"
+    ],
+    "keywords": [
+      {
+        "stem": "meets twelve scheduling rules",
+        "option": "Extended thinking"
+      }
+    ],
+    "tip": "Đề có \"nhiều ràng buộc, nhiều bước suy luận, không cần thông tin mới\" thì chọn extended thinking.",
+    "asks": "Thiết lập phù hợp cho bài toán nhiều ràng buộc.",
+    "lessonRef": "models-context/effort-and-thinking",
+    "trapTags": [
+      "wrong-feature"
+    ],
+    "sources": [
+      {
+        "title": "When should I use web search, extended thinking, and Research?",
+        "url": "https://support.claude.com/en/articles/11095361-when-should-i-use-web-search-extended-thinking-and-research"
+      }
+    ]
   }
 ]
