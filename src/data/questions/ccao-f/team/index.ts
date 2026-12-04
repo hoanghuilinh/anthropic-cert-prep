@@ -3,5 +3,6 @@ import type { Question } from "@/lib/types.ts";
 import batch0001 from "./0001-0020.json";
 import batch0021 from "./0021-0045.json";
 import batch0046 from "./0046-0070.json";
+import batch0071 from "./0071-0095.json";
 
-export const CCAO_F_TEAM: Question[] = [batch0001, batch0021, batch0046].flat() as Question[];
+export const CCAO_F_TEAM: Question[] = [batch0001, batch0021, batch0046, batch0071].flat() as Question[];
