@@ -32,8 +32,23 @@ export interface KeywordPair {
 }
 
 export interface Question {
-  /** Duy nhất trong toàn bộ dữ liệu, dạng "<cert-lowercase>-<số 3 chữ số>", ví dụ "ccao-f-001". */
+  /**
+   * Duy nhất trong toàn bộ dữ liệu (xem docs/NUMBERING.md):
+   * - Câu của team: "<cert>-<số gốc 3–4 chữ số>", ví dụ "ccao-f-001" … "ccao-f-810", câu thêm sau từ "ccao-f-811".
+   * - Câu Claude tự viết: "<cert>-ai-<3 chữ số>", ví dụ "ccao-f-ai-001".
+   */
   id: string;
+  /** Nguồn câu hỏi: "team" (bộ câu của team, giữ số gốc) hoặc "ai" (Claude tự viết). */
+  source: "team" | "ai";
+  /** Chỉ câu team: thông tin bản gốc. */
+  original?: {
+    /** Số thứ tự gốc (1–810, câu thêm sau từ 811). */
+    n: number;
+    /** Giải thích gốc tiếng Anh (chữ thuần, đã sửa lỗi hiển thị nếu có). */
+    explanationEn: string;
+    /** Ghi chú các chỗ đã sửa so với dữ liệu thô. */
+    notes?: string[];
+  };
   cert: CertCode;
   /** Mã domain, khớp với một domain khai báo trong src/data/certs.ts. */
   domain: string;

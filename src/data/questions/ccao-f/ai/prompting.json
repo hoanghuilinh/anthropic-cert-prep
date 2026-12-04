@@ -1,6 +1,6 @@
 [
   {
-    "id": "ccao-f-001",
+    "id": "ccao-f-ai-001",
     "cert": "CCAO-F",
     "domain": "prompting",
     "type": "single",
@@ -55,10 +55,11 @@
         "title": "My prompt isn't giving me a helpful answer",
         "url": "https://support.claude.com/en/articles/7996857-my-prompt-isn-t-giving-me-a-helpful-answer"
       }
-    ]
+    ],
+    "source": "ai"
   },
   {
-    "id": "ccao-f-003",
+    "id": "ccao-f-ai-003",
     "cert": "CCAO-F",
     "domain": "prompting",
     "type": "single",
@@ -113,10 +114,11 @@
         "title": "Prompt engineering overview",
         "url": "https://platform.claude.com/docs/en/build-with-claude/prompt-engineering"
       }
-    ]
+    ],
+    "source": "ai"
   },
   {
-    "id": "ccao-f-005",
+    "id": "ccao-f-ai-005",
     "cert": "CCAO-F",
     "domain": "prompting",
     "type": "single",
@@ -171,10 +173,11 @@
         "title": "Introduction to prompt design",
         "url": "https://support.claude.com/en/articles/7996853-introduction-to-prompt-design"
       }
-    ]
+    ],
+    "source": "ai"
   },
   {
-    "id": "ccao-f-023",
+    "id": "ccao-f-ai-023",
     "cert": "CCAO-F",
     "domain": "prompting",
     "type": "multi",
@@ -240,10 +243,11 @@
         "title": "My prompt isn't giving me a helpful answer",
         "url": "https://support.claude.com/en/articles/7996857-my-prompt-isn-t-giving-me-a-helpful-answer"
       }
-    ]
+    ],
+    "source": "ai"
   },
   {
-    "id": "ccao-f-024",
+    "id": "ccao-f-ai-024",
     "cert": "CCAO-F",
     "domain": "prompting",
     "type": "single",
@@ -298,10 +302,11 @@
         "title": "Best practices for prompt engineering",
         "url": "https://claude.com/resources/articles/best-practices-for-prompt-engineering"
       }
-    ]
+    ],
+    "source": "ai"
   },
   {
-    "id": "ccao-f-025",
+    "id": "ccao-f-ai-025",
     "cert": "CCAO-F",
     "domain": "prompting",
     "type": "single",
@@ -356,10 +361,11 @@
         "title": "Prompt engineering overview",
         "url": "https://platform.claude.com/docs/en/build-with-claude/prompt-engineering"
       }
-    ]
+    ],
+    "source": "ai"
   },
   {
-    "id": "ccao-f-046",
+    "id": "ccao-f-ai-046",
     "cert": "CCAO-F",
     "domain": "prompting",
     "type": "single",
@@ -414,10 +420,11 @@
         "title": "Introduction to prompt design",
         "url": "https://support.claude.com/en/articles/7996853-introduction-to-prompt-design"
       }
-    ]
+    ],
+    "source": "ai"
   },
   {
-    "id": "ccao-f-047",
+    "id": "ccao-f-ai-047",
     "cert": "CCAO-F",
     "domain": "prompting",
     "type": "single",
@@ -484,10 +491,11 @@
         "title": "Prompt engineering overview",
         "url": "https://platform.claude.com/docs/en/build-with-claude/prompt-engineering"
       }
-    ]
+    ],
+    "source": "ai"
   },
   {
-    "id": "ccao-f-048",
+    "id": "ccao-f-ai-048",
     "cert": "CCAO-F",
     "domain": "prompting",
     "type": "multi",
@@ -553,10 +561,11 @@
         "title": "Best practices for prompt engineering",
         "url": "https://claude.com/resources/articles/best-practices-for-prompt-engineering"
       }
-    ]
+    ],
+    "source": "ai"
   },
   {
-    "id": "ccao-f-049",
+    "id": "ccao-f-ai-049",
     "cert": "CCAO-F",
     "domain": "prompting",
     "type": "single",
@@ -610,10 +619,11 @@
         "title": "Prompt engineering overview",
         "url": "https://platform.claude.com/docs/en/build-with-claude/prompt-engineering"
       }
-    ]
+    ],
+    "source": "ai"
   },
   {
-    "id": "ccao-f-084",
+    "id": "ccao-f-ai-084",
     "cert": "CCAO-F",
     "domain": "prompting",
     "type": "single",
@@ -667,10 +677,11 @@
         "title": "Prompt engineering overview",
         "url": "https://platform.claude.com/docs/en/build-with-claude/prompt-engineering"
       }
-    ]
+    ],
+    "source": "ai"
   },
   {
-    "id": "ccao-f-085",
+    "id": "ccao-f-ai-085",
     "cert": "CCAO-F",
     "domain": "prompting",
     "type": "single",
@@ -725,10 +736,11 @@
         "title": "Prompt engineering overview",
         "url": "https://platform.claude.com/docs/en/build-with-claude/prompt-engineering"
       }
-    ]
+    ],
+    "source": "ai"
   },
   {
-    "id": "ccao-f-086",
+    "id": "ccao-f-ai-086",
     "cert": "CCAO-F",
     "domain": "prompting",
     "type": "multi",
@@ -794,10 +806,11 @@
         "title": "Prompt engineering overview",
         "url": "https://platform.claude.com/docs/en/build-with-claude/prompt-engineering"
       }
-    ]
+    ],
+    "source": "ai"
   },
   {
-    "id": "ccao-f-087",
+    "id": "ccao-f-ai-087",
     "cert": "CCAO-F",
     "domain": "prompting",
     "type": "single",
@@ -852,10 +865,11 @@
         "title": "My prompt isn't giving me a helpful answer",
         "url": "https://support.claude.com/en/articles/7996857-my-prompt-isn-t-giving-me-a-helpful-answer"
       }
-    ]
+    ],
+    "source": "ai"
   },
   {
-    "id": "ccao-f-088",
+    "id": "ccao-f-ai-088",
     "cert": "CCAO-F",
     "domain": "prompting",
     "type": "single",
@@ -922,10 +936,11 @@
         "title": "Introduction to prompt design",
         "url": "https://support.claude.com/en/articles/7996853-introduction-to-prompt-design"
       }
-    ]
+    ],
+    "source": "ai"
   },
   {
-    "id": "ccao-f-089",
+    "id": "ccao-f-ai-089",
     "cert": "CCAO-F",
     "domain": "prompting",
     "type": "multi",
@@ -990,10 +1005,11 @@
         "title": "Best practices for prompt engineering",
         "url": "https://claude.com/resources/articles/best-practices-for-prompt-engineering"
       }
-    ]
+    ],
+    "source": "ai"
   },
   {
-    "id": "ccao-f-090",
+    "id": "ccao-f-ai-090",
     "cert": "CCAO-F",
     "domain": "prompting",
     "type": "single",
@@ -1048,6 +1064,7 @@
         "title": "My prompt isn't giving me a helpful answer",
         "url": "https://support.claude.com/en/articles/7996857-my-prompt-isn-t-giving-me-a-helpful-answer"
       }
-    ]
+    ],
+    "source": "ai"
   }
 ]

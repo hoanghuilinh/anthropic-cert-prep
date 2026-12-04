@@ -1,6 +1,6 @@
 [
   {
-    "id": "ccao-f-004",
+    "id": "ccao-f-ai-004",
     "cert": "CCAO-F",
     "domain": "responsible-use",
     "type": "single",
@@ -59,10 +59,11 @@
         "title": "Claude is providing incorrect or misleading responses",
         "url": "https://support.claude.com/en/articles/8525154-claude-is-providing-incorrect-or-misleading-responses-what-s-going-on"
       }
-    ]
+    ],
+    "source": "ai"
   },
   {
-    "id": "ccao-f-026",
+    "id": "ccao-f-ai-026",
     "cert": "CCAO-F",
     "domain": "responsible-use",
     "type": "single",
@@ -117,10 +118,11 @@
         "title": "Usage Policy",
         "url": "https://www.anthropic.com/legal/aup"
       }
-    ]
+    ],
+    "source": "ai"
   },
   {
-    "id": "ccao-f-027",
+    "id": "ccao-f-ai-027",
     "cert": "CCAO-F",
     "domain": "responsible-use",
     "type": "multi",
@@ -186,10 +188,11 @@
         "title": "I would like to input sensitive data into my chats with Claude",
         "url": "https://support.claude.com/en/articles/8325621-i-would-like-to-input-sensitive-data-into-my-chats-with-claude-who-can-view-my-conversations"
       }
-    ]
+    ],
+    "source": "ai"
   },
   {
-    "id": "ccao-f-028",
+    "id": "ccao-f-ai-028",
     "cert": "CCAO-F",
     "domain": "responsible-use",
     "type": "single",
@@ -248,10 +251,11 @@
         "title": "Evaluating and mitigating discrimination in language model decisions",
         "url": "https://www.anthropic.com/research/evaluating-and-mitigating-discrimination-in-language-model-decisions"
       }
-    ]
+    ],
+    "source": "ai"
   },
   {
-    "id": "ccao-f-029",
+    "id": "ccao-f-ai-029",
     "cert": "CCAO-F",
     "domain": "responsible-use",
     "type": "single",
@@ -306,10 +310,11 @@
         "title": "I would like to input sensitive data into my chats with Claude",
         "url": "https://support.claude.com/en/articles/8325621-i-would-like-to-input-sensitive-data-into-my-chats-with-claude-who-can-view-my-conversations"
       }
-    ]
+    ],
+    "source": "ai"
   },
   {
-    "id": "ccao-f-050",
+    "id": "ccao-f-ai-050",
     "cert": "CCAO-F",
     "domain": "responsible-use",
     "type": "single",
@@ -363,10 +368,11 @@
         "title": "Writing an AI diligence statement",
         "url": "https://academy.claude.com/tutorials/writing-an-ai-diligence-statement"
       }
-    ]
+    ],
+    "source": "ai"
   },
   {
-    "id": "ccao-f-051",
+    "id": "ccao-f-ai-051",
     "cert": "CCAO-F",
     "domain": "responsible-use",
     "type": "multi",
@@ -432,10 +438,11 @@
         "title": "Usage Policy",
         "url": "https://www.anthropic.com/legal/aup"
       }
-    ]
+    ],
+    "source": "ai"
   },
   {
-    "id": "ccao-f-052",
+    "id": "ccao-f-ai-052",
     "cert": "CCAO-F",
     "domain": "responsible-use",
     "type": "single",
@@ -502,10 +509,11 @@
         "title": "I would like to input sensitive data into my chats with Claude",
         "url": "https://support.claude.com/en/articles/8325621-i-would-like-to-input-sensitive-data-into-my-chats-with-claude-who-can-view-my-conversations"
       }
-    ]
+    ],
+    "source": "ai"
   },
   {
-    "id": "ccao-f-091",
+    "id": "ccao-f-ai-091",
     "cert": "CCAO-F",
     "domain": "responsible-use",
     "type": "single",
@@ -559,10 +567,11 @@
         "title": "Prompt engineering overview",
         "url": "https://platform.claude.com/docs/en/build-with-claude/prompt-engineering"
       }
-    ]
+    ],
+    "source": "ai"
   },
   {
-    "id": "ccao-f-092",
+    "id": "ccao-f-ai-092",
     "cert": "CCAO-F",
     "domain": "responsible-use",
     "type": "multi",
@@ -628,10 +637,11 @@
         "title": "I would like to input sensitive data into my chats with Claude",
         "url": "https://support.claude.com/en/articles/8325621-i-would-like-to-input-sensitive-data-into-my-chats-with-claude-who-can-view-my-conversations"
       }
-    ]
+    ],
+    "source": "ai"
   },
   {
-    "id": "ccao-f-093",
+    "id": "ccao-f-ai-093",
     "cert": "CCAO-F",
     "domain": "responsible-use",
     "type": "single",
@@ -690,6 +700,7 @@
         "title": "Evaluating and mitigating discrimination in language model decisions",
         "url": "https://www.anthropic.com/research/evaluating-and-mitigating-discrimination-in-language-model-decisions"
       }
-    ]
+    ],
+    "source": "ai"
   }
 ]

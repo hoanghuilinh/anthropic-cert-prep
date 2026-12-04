@@ -1,6 +1,6 @@
 [
   {
-    "id": "ccao-f-030",
+    "id": "ccao-f-ai-030",
     "cert": "CCAO-F",
     "domain": "models-context",
     "type": "single",
@@ -59,10 +59,11 @@
         "title": "Choosing the right Claude model",
         "url": "https://academy.claude.com/tutorials/choosing-the-right-claude-model"
       }
-    ]
+    ],
+    "source": "ai"
   },
   {
-    "id": "ccao-f-031",
+    "id": "ccao-f-ai-031",
     "cert": "CCAO-F",
     "domain": "models-context",
     "type": "single",
@@ -121,10 +122,11 @@
         "title": "Change the model, effort and thinking settings",
         "url": "https://support.claude.com/en/articles/8664678-change-the-model-effort-and-thinking-settings"
       }
-    ]
+    ],
+    "source": "ai"
   },
   {
-    "id": "ccao-f-032",
+    "id": "ccao-f-ai-032",
     "cert": "CCAO-F",
     "domain": "models-context",
     "type": "multi",
@@ -194,10 +196,11 @@
         "title": "Context windows",
         "url": "https://platform.claude.com/docs/en/build-with-claude/context-windows"
       }
-    ]
+    ],
+    "source": "ai"
   },
   {
-    "id": "ccao-f-053",
+    "id": "ccao-f-ai-053",
     "cert": "CCAO-F",
     "domain": "models-context",
     "type": "single",
@@ -256,10 +259,11 @@
         "title": "Usage limit best practices",
         "url": "https://support.claude.com/en/articles/9797557-usage-limit-best-practices"
       }
-    ]
+    ],
+    "source": "ai"
   },
   {
-    "id": "ccao-f-054",
+    "id": "ccao-f-ai-054",
     "cert": "CCAO-F",
     "domain": "models-context",
     "type": "single",
@@ -318,10 +322,11 @@
         "title": "Models overview",
         "url": "https://platform.claude.com/docs/en/about-claude/models"
       }
-    ]
+    ],
+    "source": "ai"
   },
   {
-    "id": "ccao-f-094",
+    "id": "ccao-f-ai-094",
     "cert": "CCAO-F",
     "domain": "models-context",
     "type": "single",
@@ -376,10 +381,11 @@
         "title": "Choosing the right Claude model",
         "url": "https://academy.claude.com/tutorials/choosing-the-right-claude-model"
       }
-    ]
+    ],
+    "source": "ai"
   },
   {
-    "id": "ccao-f-095",
+    "id": "ccao-f-ai-095",
     "cert": "CCAO-F",
     "domain": "models-context",
     "type": "single",
@@ -437,10 +443,11 @@
         "title": "Context windows",
         "url": "https://platform.claude.com/docs/en/build-with-claude/context-windows"
       }
-    ]
+    ],
+    "source": "ai"
   },
   {
-    "id": "ccao-f-096",
+    "id": "ccao-f-ai-096",
     "cert": "CCAO-F",
     "domain": "models-context",
     "type": "multi",
@@ -505,10 +512,11 @@
         "title": "Context windows",
         "url": "https://platform.claude.com/docs/en/build-with-claude/context-windows"
       }
-    ]
+    ],
+    "source": "ai"
   },
   {
-    "id": "ccao-f-097",
+    "id": "ccao-f-ai-097",
     "cert": "CCAO-F",
     "domain": "models-context",
     "type": "single",
@@ -563,6 +571,7 @@
         "title": "When should I use web search, extended thinking, and Research?",
         "url": "https://support.claude.com/en/articles/11095361-when-should-i-use-web-search-extended-thinking-and-research"
       }
-    ]
+    ],
+    "source": "ai"
   }
 ]

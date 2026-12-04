@@ -1,6 +1,6 @@
 [
   {
-    "id": "ccao-f-033",
+    "id": "ccao-f-ai-033",
     "cert": "CCAO-F",
     "domain": "ai-fluency",
     "type": "single",
@@ -54,10 +54,11 @@
         "title": "The 4 Ds of AI Fluency: behavioral indicators",
         "url": "https://academy.claude.com/tutorials/the-4-ds-of-ai-fluency-behavioral-indicators"
       }
-    ]
+    ],
+    "source": "ai"
   },
   {
-    "id": "ccao-f-034",
+    "id": "ccao-f-ai-034",
     "cert": "CCAO-F",
     "domain": "ai-fluency",
     "type": "single",
@@ -112,10 +113,11 @@
         "title": "AI Fluency: Delegation",
         "url": "https://www.anthropic.com/ai-fluency/ai-fluency-delegation"
       }
-    ]
+    ],
+    "source": "ai"
   },
   {
-    "id": "ccao-f-035",
+    "id": "ccao-f-ai-035",
     "cert": "CCAO-F",
     "domain": "ai-fluency",
     "type": "single",
@@ -170,10 +172,11 @@
         "title": "AI Fluency: Framework & Foundations",
         "url": "https://academy.claude.com/courses/ai-fluency-framework-foundations"
       }
-    ]
+    ],
+    "source": "ai"
   },
   {
-    "id": "ccao-f-055",
+    "id": "ccao-f-ai-055",
     "cert": "CCAO-F",
     "domain": "ai-fluency",
     "type": "single",
@@ -227,10 +230,11 @@
         "title": "AI Fluency: Discernment",
         "url": "https://www.anthropic.com/ai-fluency/discernment"
       }
-    ]
+    ],
+    "source": "ai"
   },
   {
-    "id": "ccao-f-098",
+    "id": "ccao-f-ai-098",
     "cert": "CCAO-F",
     "domain": "ai-fluency",
     "type": "single",
@@ -284,10 +288,11 @@
         "title": "Writing an AI diligence statement",
         "url": "https://academy.claude.com/tutorials/writing-an-ai-diligence-statement"
       }
-    ]
+    ],
+    "source": "ai"
   },
   {
-    "id": "ccao-f-099",
+    "id": "ccao-f-ai-099",
     "cert": "CCAO-F",
     "domain": "ai-fluency",
     "type": "single",
@@ -342,10 +347,11 @@
         "title": "The 4 Ds of AI Fluency",
         "url": "https://academy.claude.com/tutorials/the-4-ds-of-ai-fluency-behavioral-indicators"
       }
-    ]
+    ],
+    "source": "ai"
   },
   {
-    "id": "ccao-f-100",
+    "id": "ccao-f-ai-100",
     "cert": "CCAO-F",
     "domain": "ai-fluency",
     "type": "single",
@@ -399,6 +405,7 @@
         "title": "AI Fluency: Discernment",
         "url": "https://www.anthropic.com/ai-fluency/discernment"
       }
-    ]
+    ],
+    "source": "ai"
   }
 ]

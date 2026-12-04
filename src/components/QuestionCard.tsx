@@ -63,7 +63,9 @@ export function QuestionCard({
       <header className="qcard-head">
         <span className="chip">{domain ? domain.name.vi : q.domain}</span>
         <span className="chip chip-soft">{isMulti ? `Chọn ${q.answer.length} đáp án` : "Chọn 1 đáp án"}</span>
-        <span className="qcard-id">{q.id}</span>
+        <span className="qcard-id" title={q.source === "team" ? "Câu trong bộ câu hỏi của team (giữ số gốc)" : "Câu do Claude tự viết"}>
+          {q.source === "team" ? `Câu #${q.original?.n}` : `AI #${q.id.slice(-3)}`}
+        </span>
         <button type="button" className="link-btn" onClick={() => setViOverride(!showVi)}>
           {showVi ? "Ẩn bản dịch" : "Hiện bản dịch"}
         </button>
@@ -183,6 +185,18 @@ export function QuestionCard({
           </div>
 
           <QuestionTerms q={q} />
+
+          {q.original?.explanationEn && (
+            <details className="original-expl">
+              <summary>Giải thích gốc (tiếng Anh)</summary>
+              <p lang="en">{q.original.explanationEn.replace(/\*\*/g, "")}</p>
+              {q.original.notes?.map((n) => (
+                <p key={n} className="muted small">
+                  Ghi chú: {n}
+                </p>
+              ))}
+            </details>
+          )}
 
           {q.sources && q.sources.length > 0 && (
             <div className="sources">

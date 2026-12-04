@@ -1,5 +1,6 @@
 // Kiểm tra dữ liệu câu hỏi: chạy `npm run validate` (cũng chạy tự động trước `npm run build`).
-// Node 24 chạy thẳng file .ts (type stripping), không cần cài thêm gì.
+// Chạy bằng node --experimental-strip-types (Node 22.6+), không cần cài thêm gì.
+// Cấu trúc: questions/<cert>.json, questions/<cert>/ai/<domain>.json, questions/<cert>/team/<từ>-<đến>.json.
 import { readdirSync, readFileSync } from "node:fs";
 import { join } from "node:path";
 import { CERTS } from "../src/data/certs.ts";
@@ -35,20 +36,44 @@ for (const l of LESSONS) {
 const ids = new Set<string>();
 let total = 0;
 
-// <cert>.json hoặc <cert>/<domain>.json
-const files: { file: string; certSlug: string; domain?: string }[] = [];
+type FileInfo = { file: string; certSlug: string; kind: "plain" | "ai" | "team"; domain?: string; range?: [number, number] };
+const files: FileInfo[] = [];
 for (const entry of readdirSync(dir, { withFileTypes: true })) {
   if (entry.isFile() && entry.name.endsWith(".json")) {
-    files.push({ file: entry.name, certSlug: entry.name.replace(/\.json$/, "") });
+    files.push({ file: entry.name, certSlug: entry.name.replace(/\.json$/, ""), kind: "plain" });
   } else if (entry.isDirectory()) {
-    for (const f of readdirSync(join(dir, entry.name)).filter((f) => f.endsWith(".json"))) {
-      files.push({ file: `${entry.name}/${f}`, certSlug: entry.name, domain: f.replace(/\.json$/, "") });
+    for (const sub of readdirSync(join(dir, entry.name), { withFileTypes: true })) {
+      if (!sub.isDirectory()) {
+        if (sub.name.endsWith(".json")) errors.push(`${entry.name}/${sub.name}: file câu hỏi phải nằm trong ai/ hoặc team/`);
+        continue;
+      }
+      for (const f of readdirSync(join(dir, entry.name, sub.name)).filter((f) => f.endsWith(".json"))) {
+        const file = `${entry.name}/${sub.name}/${f}`;
+        if (sub.name === "ai") files.push({ file, certSlug: entry.name, kind: "ai", domain: f.replace(/\.json$/, "") });
+        else if (sub.name === "team") {
+          const m = /^(\d{4})-(\d{4})\.json$/.exec(f);
+          if (!m) errors.push(`${file}: tên file lô team phải dạng 0001-0020.json`);
+          files.push({ file, certSlug: entry.name, kind: "team", range: m ? [Number(m[1]), Number(m[2])] : undefined });
+          const index = readFileSync(join(dir, entry.name, sub.name, "index.ts"), "utf8");
+          if (!index.includes(`./${f}`)) errors.push(`${file}: chưa được import trong ${entry.name}/team/index.ts`);
+        } else errors.push(`${file}: thư mục ${sub.name} không hợp lệ (chỉ ai/ hoặc team/)`);
+      }
     }
   }
 }
 
+// Dữ liệu gốc của câu team, để kiểm tra đáp án và nội dung không bị đổi.
+const norm = (s: string) => s.replace(/\s+/g, " ").trim().toLowerCase();
+const sourceBank = new Map<number, { question: string; options: { key: string; text: string }[]; correct: string[] }>();
+try {
+  const raw = JSON.parse(readFileSync(join(import.meta.dirname, "..", "data", "source", "ccao-f-810.json"), "utf8"));
+  for (const q of raw.questions) sourceBank.set(q.n, q);
+} catch {
+  errors.push("không đọc được data/source/ccao-f-810.json");
+}
+
 const perCert: Record<string, number> = {};
-for (const { file, certSlug, domain: fileDomain } of files) {
+for (const { file, certSlug, kind, domain: fileDomain, range } of files) {
   const list = JSON.parse(readFileSync(join(dir, file), "utf8")) as Question[];
   const expectedCert = certSlug.toUpperCase();
   perCert[expectedCert] = (perCert[expectedCert] ?? 0) + list.length;
@@ -60,6 +85,31 @@ for (const { file, certSlug, domain: fileDomain } of files) {
     const at = `${file} › ${q.id ?? "(thiếu id)"}`;
     const err = (m: string) => errors.push(`${at}: ${m}`);
 
+    if (JSON.stringify(q).includes("TODO")) err("còn chỗ TODO chưa điền");
+    if (kind === "ai") {
+      if (!/^[a-z]+-[a-z]-ai-\d{3}$/.test(q.id)) err("id câu tự viết phải dạng ccao-f-ai-001");
+      if (q.source !== "ai") err(`source phải là "ai"`);
+    }
+    if (kind === "team") {
+      const m = /^[a-z]+-[a-z]-(\d{3,4})$/.exec(q.id);
+      const n = m ? Number(m[1]) : NaN;
+      if (!m) err("id câu team phải dạng ccao-f-001 (số gốc)");
+      if (q.source !== "team") err(`source phải là "team"`);
+      if (!q.original || q.original.n !== n) err("original.n phải bằng số trong id");
+      if (!q.original?.explanationEn) err("thiếu original.explanationEn");
+      if (range && (n < range[0] || n > range[1])) err(`số ${n} nằm ngoài khoảng của file`);
+      const src = sourceBank.get(n);
+      if (n <= 810 && src) {
+        const keysSrc = src.options.map((o) => o.key).join(",");
+        if (keysSrc !== (q.options ?? []).map((o) => o.key).join(",")) err("danh sách đáp án khác bản gốc");
+        if ([...src.correct].sort().join(",") !== [...(q.answer ?? [])].sort().join(",")) err(`đáp án đúng khác bản gốc (gốc: ${src.correct.join(",")})`);
+        if (!q.steps) for (const o of q.options ?? []) {
+          const so = src.options.find((x) => x.key === o.key);
+          if (so && norm(so.text) !== norm(o.en)) err(`đáp án ${o.key}: chữ tiếng Anh khác bản gốc`);
+        }
+        if (!norm(src.question).startsWith(norm(q.stem.en).slice(0, 60))) err("stem.en không khớp phần đầu đề gốc");
+      } else if (n <= 810) err(`không tìm thấy câu ${n} trong dữ liệu gốc`);
+    }
     if (!q.id) err("thiếu id");
     else if (ids.has(q.id)) err("id bị trùng");
     else ids.add(q.id);

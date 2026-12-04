@@ -1,6 +1,6 @@
 [
   {
-    "id": "ccao-f-002",
+    "id": "ccao-f-ai-002",
     "cert": "CCAO-F",
     "domain": "reliability",
     "type": "single",
@@ -59,10 +59,11 @@
         "title": "Claude is providing incorrect or misleading responses",
         "url": "https://support.claude.com/en/articles/8525154-claude-is-providing-incorrect-or-misleading-responses-what-s-going-on"
       }
-    ]
+    ],
+    "source": "ai"
   },
   {
-    "id": "ccao-f-018",
+    "id": "ccao-f-ai-018",
     "cert": "CCAO-F",
     "domain": "reliability",
     "type": "multi",
@@ -127,10 +128,11 @@
         "title": "Claude is providing incorrect or misleading responses",
         "url": "https://support.claude.com/en/articles/8525154-claude-is-providing-incorrect-or-misleading-responses-what-s-going-on"
       }
-    ]
+    ],
+    "source": "ai"
   },
   {
-    "id": "ccao-f-019",
+    "id": "ccao-f-ai-019",
     "cert": "CCAO-F",
     "domain": "reliability",
     "type": "single",
@@ -185,10 +187,11 @@
         "title": "Claude is providing incorrect or misleading responses",
         "url": "https://support.claude.com/en/articles/8525154-claude-is-providing-incorrect-or-misleading-responses-what-s-going-on"
       }
-    ]
+    ],
+    "source": "ai"
   },
   {
-    "id": "ccao-f-020",
+    "id": "ccao-f-ai-020",
     "cert": "CCAO-F",
     "domain": "reliability",
     "type": "single",
@@ -243,10 +246,11 @@
         "title": "Develop tests",
         "url": "https://platform.claude.com/docs/en/test-and-evaluate/develop-tests"
       }
-    ]
+    ],
+    "source": "ai"
   },
   {
-    "id": "ccao-f-021",
+    "id": "ccao-f-ai-021",
     "cert": "CCAO-F",
     "domain": "reliability",
     "type": "single",
@@ -301,10 +305,11 @@
         "title": "Claude is providing incorrect or misleading responses",
         "url": "https://support.claude.com/en/articles/8525154-claude-is-providing-incorrect-or-misleading-responses-what-s-going-on"
       }
-    ]
+    ],
+    "source": "ai"
   },
   {
-    "id": "ccao-f-022",
+    "id": "ccao-f-ai-022",
     "cert": "CCAO-F",
     "domain": "reliability",
     "type": "single",
@@ -359,10 +364,11 @@
         "title": "Strengthen guardrails: reduce hallucinations",
         "url": "https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails"
       }
-    ]
+    ],
+    "source": "ai"
   },
   {
-    "id": "ccao-f-040",
+    "id": "ccao-f-ai-040",
     "cert": "CCAO-F",
     "domain": "reliability",
     "type": "single",
@@ -417,10 +423,11 @@
         "title": "Citations",
         "url": "https://platform.claude.com/docs/en/build-with-claude/citations"
       }
-    ]
+    ],
+    "source": "ai"
   },
   {
-    "id": "ccao-f-041",
+    "id": "ccao-f-ai-041",
     "cert": "CCAO-F",
     "domain": "reliability",
     "type": "single",
@@ -487,10 +494,11 @@
         "title": "Claude is providing incorrect or misleading responses",
         "url": "https://support.claude.com/en/articles/8525154-claude-is-providing-incorrect-or-misleading-responses-what-s-going-on"
       }
-    ]
+    ],
+    "source": "ai"
   },
   {
-    "id": "ccao-f-042",
+    "id": "ccao-f-ai-042",
     "cert": "CCAO-F",
     "domain": "reliability",
     "type": "single",
@@ -545,10 +553,11 @@
         "title": "Develop tests",
         "url": "https://platform.claude.com/docs/en/test-and-evaluate/develop-tests"
       }
-    ]
+    ],
+    "source": "ai"
   },
   {
-    "id": "ccao-f-075",
+    "id": "ccao-f-ai-075",
     "cert": "CCAO-F",
     "domain": "reliability",
     "type": "single",
@@ -603,10 +612,11 @@
         "title": "Claude is providing incorrect or misleading responses",
         "url": "https://support.claude.com/en/articles/8525154-claude-is-providing-incorrect-or-misleading-responses-what-s-going-on"
       }
-    ]
+    ],
+    "source": "ai"
   },
   {
-    "id": "ccao-f-076",
+    "id": "ccao-f-ai-076",
     "cert": "CCAO-F",
     "domain": "reliability",
     "type": "single",
@@ -661,10 +671,11 @@
         "title": "Strengthen guardrails: reduce hallucinations",
         "url": "https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails"
       }
-    ]
+    ],
+    "source": "ai"
   },
   {
-    "id": "ccao-f-077",
+    "id": "ccao-f-ai-077",
     "cert": "CCAO-F",
     "domain": "reliability",
     "type": "multi",
@@ -730,10 +741,11 @@
         "title": "Develop tests",
         "url": "https://platform.claude.com/docs/en/test-and-evaluate/develop-tests"
       }
-    ]
+    ],
+    "source": "ai"
   },
   {
-    "id": "ccao-f-078",
+    "id": "ccao-f-ai-078",
     "cert": "CCAO-F",
     "domain": "reliability",
     "type": "single",
@@ -788,10 +800,11 @@
         "title": "Claude is providing incorrect or misleading responses",
         "url": "https://support.claude.com/en/articles/8525154-claude-is-providing-incorrect-or-misleading-responses-what-s-going-on"
       }
-    ]
+    ],
+    "source": "ai"
   },
   {
-    "id": "ccao-f-079",
+    "id": "ccao-f-ai-079",
     "cert": "CCAO-F",
     "domain": "reliability",
     "type": "single",
@@ -858,10 +871,11 @@
         "title": "Claude is providing incorrect or misleading responses",
         "url": "https://support.claude.com/en/articles/8525154-claude-is-providing-incorrect-or-misleading-responses-what-s-going-on"
       }
-    ]
+    ],
+    "source": "ai"
   },
   {
-    "id": "ccao-f-080",
+    "id": "ccao-f-ai-080",
     "cert": "CCAO-F",
     "domain": "reliability",
     "type": "single",
@@ -916,10 +930,11 @@
         "title": "Claude is providing incorrect or misleading responses",
         "url": "https://support.claude.com/en/articles/8525154-claude-is-providing-incorrect-or-misleading-responses-what-s-going-on"
       }
-    ]
+    ],
+    "source": "ai"
   },
   {
-    "id": "ccao-f-081",
+    "id": "ccao-f-ai-081",
     "cert": "CCAO-F",
     "domain": "reliability",
     "type": "multi",
@@ -984,10 +999,11 @@
         "title": "Strengthen guardrails: reduce hallucinations",
         "url": "https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails"
       }
-    ]
+    ],
+    "source": "ai"
   },
   {
-    "id": "ccao-f-082",
+    "id": "ccao-f-ai-082",
     "cert": "CCAO-F",
     "domain": "reliability",
     "type": "single",
@@ -1042,10 +1058,11 @@
         "title": "Create and edit files with Claude",
         "url": "https://support.claude.com/en/articles/12111783-create-and-edit-files-with-claude"
       }
-    ]
+    ],
+    "source": "ai"
   },
   {
-    "id": "ccao-f-083",
+    "id": "ccao-f-ai-083",
     "cert": "CCAO-F",
     "domain": "reliability",
     "type": "single",
@@ -1100,6 +1117,7 @@
         "title": "Enable and use web search",
         "url": "https://support.claude.com/en/articles/10684626-enable-and-use-web-search"
       }
-    ]
+    ],
+    "source": "ai"
   }
 ]

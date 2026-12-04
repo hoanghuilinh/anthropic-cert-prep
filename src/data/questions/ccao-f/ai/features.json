@@ -1,6 +1,6 @@
 [
   {
-    "id": "ccao-f-012",
+    "id": "ccao-f-ai-012",
     "cert": "CCAO-F",
     "domain": "features",
     "type": "single",
@@ -59,10 +59,11 @@
         "title": "When should I use web search, extended thinking, and Research?",
         "url": "https://support.claude.com/en/articles/11095361-when-should-i-use-web-search-extended-thinking-and-research"
       }
-    ]
+    ],
+    "source": "ai"
   },
   {
-    "id": "ccao-f-013",
+    "id": "ccao-f-ai-013",
     "cert": "CCAO-F",
     "domain": "features",
     "type": "single",
@@ -117,10 +118,11 @@
         "title": "Enable and use web search",
         "url": "https://support.claude.com/en/articles/10684626-enable-and-use-web-search"
       }
-    ]
+    ],
+    "source": "ai"
   },
   {
-    "id": "ccao-f-014",
+    "id": "ccao-f-ai-014",
     "cert": "CCAO-F",
     "domain": "features",
     "type": "single",
@@ -175,10 +177,11 @@
         "title": "Create and edit files with Claude",
         "url": "https://support.claude.com/en/articles/12111783-create-and-edit-files-with-claude"
       }
-    ]
+    ],
+    "source": "ai"
   },
   {
-    "id": "ccao-f-015",
+    "id": "ccao-f-ai-015",
     "cert": "CCAO-F",
     "domain": "features",
     "type": "multi",
@@ -248,10 +251,11 @@
         "title": "Use Google Workspace connectors",
         "url": "https://support.claude.com/en/articles/10166901-use-google-workspace-connectors"
       }
-    ]
+    ],
+    "source": "ai"
   },
   {
-    "id": "ccao-f-016",
+    "id": "ccao-f-ai-016",
     "cert": "CCAO-F",
     "domain": "features",
     "type": "single",
@@ -306,10 +310,11 @@
         "title": "Use Research on Claude",
         "url": "https://support.claude.com/en/articles/11088861-use-research-on-claude"
       }
-    ]
+    ],
+    "source": "ai"
   },
   {
-    "id": "ccao-f-017",
+    "id": "ccao-f-ai-017",
     "cert": "CCAO-F",
     "domain": "features",
     "type": "single",
@@ -363,10 +368,11 @@
         "title": "What are artifacts and how do I use them?",
         "url": "https://support.claude.com/en/articles/9487310-what-are-artifacts-and-how-do-i-use-them"
       }
-    ]
+    ],
+    "source": "ai"
   },
   {
-    "id": "ccao-f-043",
+    "id": "ccao-f-ai-043",
     "cert": "CCAO-F",
     "domain": "features",
     "type": "single",
@@ -421,10 +427,11 @@
         "title": "Create and edit files with Claude",
         "url": "https://support.claude.com/en/articles/12111783-create-and-edit-files-with-claude"
       }
-    ]
+    ],
+    "source": "ai"
   },
   {
-    "id": "ccao-f-044",
+    "id": "ccao-f-ai-044",
     "cert": "CCAO-F",
     "domain": "features",
     "type": "multi",
@@ -489,10 +496,11 @@
         "title": "Enable and use web search",
         "url": "https://support.claude.com/en/articles/10684626-enable-and-use-web-search"
       }
-    ]
+    ],
+    "source": "ai"
   },
   {
-    "id": "ccao-f-045",
+    "id": "ccao-f-ai-045",
     "cert": "CCAO-F",
     "domain": "features",
     "type": "single",
@@ -546,10 +554,11 @@
         "title": "Use connectors to extend Claude's capabilities",
         "url": "https://support.claude.com/en/articles/11176164-use-connectors-to-extend-claude-s-capabilities"
       }
-    ]
+    ],
+    "source": "ai"
   },
   {
-    "id": "ccao-f-066",
+    "id": "ccao-f-ai-066",
     "cert": "CCAO-F",
     "domain": "features",
     "type": "single",
@@ -604,10 +613,11 @@
         "title": "Get started with custom connectors using remote MCP",
         "url": "https://support.claude.com/en/articles/11175166-get-started-with-custom-connectors-using-remote-mcp"
       }
-    ]
+    ],
+    "source": "ai"
   },
   {
-    "id": "ccao-f-067",
+    "id": "ccao-f-ai-067",
     "cert": "CCAO-F",
     "domain": "features",
     "type": "single",
@@ -662,10 +672,11 @@
         "title": "Use connectors to extend Claude's capabilities",
         "url": "https://support.claude.com/en/articles/11176164-use-connectors-to-extend-claude-s-capabilities"
       }
-    ]
+    ],
+    "source": "ai"
   },
   {
-    "id": "ccao-f-068",
+    "id": "ccao-f-ai-068",
     "cert": "CCAO-F",
     "domain": "features",
     "type": "multi",
@@ -731,10 +742,11 @@
         "title": "When should I use web search, extended thinking, and Research?",
         "url": "https://support.claude.com/en/articles/11095361-when-should-i-use-web-search-extended-thinking-and-research"
       }
-    ]
+    ],
+    "source": "ai"
   },
   {
-    "id": "ccao-f-069",
+    "id": "ccao-f-ai-069",
     "cert": "CCAO-F",
     "domain": "features",
     "type": "single",
@@ -789,10 +801,11 @@
         "title": "Use Google Workspace connectors",
         "url": "https://support.claude.com/en/articles/10166901-use-google-workspace-connectors"
       }
-    ]
+    ],
+    "source": "ai"
   },
   {
-    "id": "ccao-f-070",
+    "id": "ccao-f-ai-070",
     "cert": "CCAO-F",
     "domain": "features",
     "type": "single",
@@ -847,10 +860,11 @@
         "title": "Claude is producing links that don't work and falsely claiming it has sent emails or produced external documents",
         "url": "https://support.claude.com/en/articles/8241188-claude-is-producing-links-that-don-t-work-and-falsely-claiming-that-it-has-sent-emails-or-produced-external-documents-what-s-going-on"
       }
-    ]
+    ],
+    "source": "ai"
   },
   {
-    "id": "ccao-f-071",
+    "id": "ccao-f-ai-071",
     "cert": "CCAO-F",
     "domain": "features",
     "type": "single",
@@ -905,10 +919,11 @@
         "title": "Enable and use web search",
         "url": "https://support.claude.com/en/articles/10684626-enable-and-use-web-search"
       }
-    ]
+    ],
+    "source": "ai"
   },
   {
-    "id": "ccao-f-072",
+    "id": "ccao-f-ai-072",
     "cert": "CCAO-F",
     "domain": "features",
     "type": "multi",
@@ -973,10 +988,11 @@
         "title": "Create and edit files with Claude",
         "url": "https://support.claude.com/en/articles/12111783-create-and-edit-files-with-claude"
       }
-    ]
+    ],
+    "source": "ai"
   },
   {
-    "id": "ccao-f-073",
+    "id": "ccao-f-ai-073",
     "cert": "CCAO-F",
     "domain": "features",
     "type": "single",
@@ -1031,10 +1047,11 @@
         "title": "Context windows",
         "url": "https://platform.claude.com/docs/en/build-with-claude/context-windows"
       }
-    ]
+    ],
+    "source": "ai"
   },
   {
-    "id": "ccao-f-074",
+    "id": "ccao-f-ai-074",
     "cert": "CCAO-F",
     "domain": "features",
     "type": "single",
@@ -1088,6 +1105,7 @@
         "title": "When should I use web search, extended thinking, and Research?",
         "url": "https://support.claude.com/en/articles/11095361-when-should-i-use-web-search-extended-thinking-and-research"
       }
-    ]
+    ],
+    "source": "ai"
   }
 ]
