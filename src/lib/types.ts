@@ -76,6 +76,8 @@ export interface Cert {
   /** Cấp độ để hiển thị badge. */
   level: "Associate" | "Developer" | "Architect";
   tier: "Foundations" | "Professional";
+  /** "soon": hiện trong danh sách nhưng chưa mở luyện tập. */
+  status: "active" | "soon";
   /** Domain tạm thời, sẽ chỉnh khi có tài liệu chính thức. */
   domains: Domain[];
 }

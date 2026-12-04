@@ -1,5 +1,6 @@
 import type { Cert, CertCode } from "@/lib/types.ts";
 
+// Ưu tiên: CCAO-F làm trước, 4 chứng chỉ còn lại để "Sắp có".
 // Domain dưới đây là bản TẠM để có khung phân loại; sẽ chỉnh lại khi rút được
 // domain từ dữ liệu tham khảo hoặc tài liệu chính thức.
 export const CERTS: Cert[] = [
@@ -8,6 +9,7 @@ export const CERTS: Cert[] = [
     name: "Claude Certified Associate – Foundations",
     level: "Associate",
     tier: "Foundations",
+    status: "active",
     domains: [
       { id: "prompting", name: { en: "Prompting fundamentals", vi: "Nền tảng viết prompt" } },
       { id: "reliability", name: { en: "Accuracy & reliability", vi: "Độ chính xác và tin cậy" } },
@@ -20,6 +22,7 @@ export const CERTS: Cert[] = [
     name: "Claude Certified Developer – Foundations",
     level: "Developer",
     tier: "Foundations",
+    status: "soon",
     domains: [
       { id: "messages-api", name: { en: "Messages API basics", vi: "Cơ bản về Messages API" } },
       { id: "tool-use", name: { en: "Tool use", vi: "Tool use (gọi công cụ)" } },
@@ -31,6 +34,7 @@ export const CERTS: Cert[] = [
     name: "Claude Certified Developer – Professional",
     level: "Developer",
     tier: "Professional",
+    status: "soon",
     domains: [
       { id: "performance", name: { en: "Latency & cost", vi: "Độ trễ và chi phí" } },
       { id: "agents", name: { en: "Agents & orchestration", vi: "Agent và điều phối" } },
@@ -42,6 +46,7 @@ export const CERTS: Cert[] = [
     name: "Claude Certified Architect – Foundations",
     level: "Architect",
     tier: "Foundations",
+    status: "soon",
     domains: [
       { id: "architecture", name: { en: "Solution architecture", vi: "Kiến trúc giải pháp" } },
       { id: "context", name: { en: "Context management", vi: "Quản lý context" } },
@@ -53,6 +58,7 @@ export const CERTS: Cert[] = [
     name: "Claude Certified Architect – Professional",
     level: "Architect",
     tier: "Professional",
+    status: "soon",
     domains: [
       { id: "evaluation", name: { en: "Evaluation strategy", vi: "Chiến lược đánh giá" } },
       { id: "scale", name: { en: "Operating at scale", vi: "Vận hành quy mô lớn" } },

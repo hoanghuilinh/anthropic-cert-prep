@@ -23,9 +23,9 @@ export default function Home() {
       <section>
         <h2>Chọn chứng chỉ để luyện tập</h2>
         <ul className="cert-grid">
-          {CERTS.map((c) => (
-            <li key={c.code}>
-              <Link href={`/practice/${certSlug(c.code)}`} className="cert-card">
+          {CERTS.map((c) => {
+            const inner = (
+              <>
                 <span className={`badge badge-${c.level.toLowerCase()}`} aria-hidden>
                   {c.code.split("-")[0].slice(2)}
                   <small>{c.tier === "Professional" ? "P" : "F"}</small>
@@ -34,10 +34,27 @@ export default function Home() {
                   <strong>{c.code}</strong>
                   <span>{c.name}</span>
                 </span>
-                <span className="picker-count">{QUESTIONS[c.code].length} câu</span>
-              </Link>
-            </li>
-          ))}
+                {c.status === "soon" ? (
+                  <span className="soon-tag">Sắp có</span>
+                ) : (
+                  <span className="picker-count">{QUESTIONS[c.code].length} câu</span>
+                )}
+              </>
+            );
+            return (
+              <li key={c.code}>
+                {c.status === "soon" ? (
+                  <div className="cert-card is-soon" aria-disabled>
+                    {inner}
+                  </div>
+                ) : (
+                  <Link href={`/practice/${certSlug(c.code)}`} className="cert-card">
+                    {inner}
+                  </Link>
+                )}
+              </li>
+            );
+          })}
         </ul>
       </section>
 

@@ -2,7 +2,7 @@
 
 Website giúp người Việt luyện thi các chứng chỉ Claude của Anthropic: đề tiếng Anh kèm bản dịch tiếng Việt, gạch chân từ khoá tín hiệu, giải thích vì sao đúng / vì sao sai cho từng đáp án.
 
-Chứng chỉ: CCAO-F, CCDV-F, CCDV-P, CCAR-F, CCAR-P.
+Chứng chỉ: CCAO-F, CCDV-F, CCDV-P, CCAR-F, CCAR-P. Làm **CCAO-F trước**; 4 chứng chỉ còn lại đang để "Sắp có" (`status: "soon"` trong `src/data/certs.ts`).
 
 ## Chạy thử
 

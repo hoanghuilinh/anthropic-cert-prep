@@ -131,5 +131,94 @@
     "asks": "Cách tổ chức một nhiệm vụ nhiều bước để kết quả ổn định.",
     "lessonRef": "workflows/prompt-chaining",
     "trapTags": ["plausible-but-unrelated", "partial-fix"]
+  },
+  {
+    "id": "ccao-f-004",
+    "cert": "CCAO-F",
+    "domain": "responsible-use",
+    "type": "single",
+    "stem": {
+      "en": "A sales manager uses Claude to draft a client proposal that includes pricing figures and claims about a competitor. The proposal will be sent to the client under the manager's name. What is the most responsible next step?",
+      "vi": "Một quản lý bán hàng dùng Claude soạn đề xuất gửi khách hàng, trong đó có số liệu giá và nhận định về một đối thủ. Đề xuất sẽ được gửi cho khách dưới tên của người quản lý. Bước tiếp theo có trách nhiệm nhất là gì?"
+    },
+    "options": [
+      {
+        "key": "A",
+        "en": "Send it as is, because Claude's drafts are always accurate.",
+        "vi": "Gửi luôn, vì bản nháp của Claude luôn chính xác.",
+        "why": "Sai. \"Always accurate\" là bẫy từ tuyệt đối; bản nháp của AI vẫn có thể sai số liệu hoặc nhận định."
+      },
+      {
+        "key": "B",
+        "en": "Ask Claude whether the proposal is correct and send it if Claude says yes.",
+        "vi": "Hỏi Claude xem đề xuất có đúng không và gửi nếu Claude nói có.",
+        "why": "Sai. Để chính model tự xác nhận không thay thế việc đối chiếu với nguồn thật; đây chỉ là kiểm tra một phần."
+      },
+      {
+        "key": "C",
+        "en": "Remove all numbers so there is nothing to check.",
+        "vi": "Xoá hết số liệu để không còn gì phải kiểm tra.",
+        "why": "Sai. Việc này né tránh vấn đề và làm đề xuất mất giá trị với khách hàng."
+      },
+      {
+        "key": "D",
+        "en": "Verify the pricing and competitor claims against reliable sources before sending.",
+        "vi": "Đối chiếu số liệu giá và nhận định về đối thủ với nguồn đáng tin cậy trước khi gửi.",
+        "why": "Đúng. Người gửi chịu trách nhiệm cuối cùng, nên phải kiểm tra các thông tin quan trọng trước khi dùng nội dung AI soạn."
+      }
+    ],
+    "answer": ["D"],
+    "keywords": [
+      { "stem": "under the manager's name", "option": "before sending" },
+      { "stem": "pricing figures and claims about a competitor", "option": "Verify the pricing and competitor claims" }
+    ],
+    "tip": "Đề có \"nội dung AI soạn sẽ gửi ra ngoài dưới tên bạn\" thì chọn \"con người kiểm tra lại thông tin quan trọng trước khi gửi\".",
+    "asks": "Trách nhiệm của người dùng với nội dung do AI soạn trước khi gửi đi.",
+    "lessonRef": "responsible-use/human-review",
+    "trapTags": ["absolute-wording", "partial-fix"]
+  },
+  {
+    "id": "ccao-f-005",
+    "cert": "CCAO-F",
+    "domain": "prompting",
+    "type": "single",
+    "stem": {
+      "en": "A teacher asks Claude to \"explain photosynthesis\" and gets an answer that is too advanced for her 10-year-old students. What change to the prompt would most likely fix this?",
+      "vi": "Một giáo viên yêu cầu Claude \"giải thích quá trình quang hợp\" và nhận được câu trả lời quá khó so với học sinh 10 tuổi của cô. Thay đổi nào trong prompt nhiều khả năng khắc phục được?"
+    },
+    "options": [
+      {
+        "key": "A",
+        "en": "Repeat the same request until a simpler answer appears.",
+        "vi": "Lặp lại cùng yêu cầu cho đến khi ra câu trả lời đơn giản hơn.",
+        "why": "Sai. Prompt không đổi thì Claude vẫn không biết người đọc là ai; kết quả chỉ ngẫu nhiên thay đổi."
+      },
+      {
+        "key": "B",
+        "en": "State the audience and purpose: explain it for 10-year-olds in a short lesson, using everyday examples.",
+        "vi": "Nêu rõ người đọc và mục đích: giải thích cho trẻ 10 tuổi trong một bài học ngắn, dùng ví dụ đời thường.",
+        "why": "Đúng. Cho Claude biết người đọc, mục đích và cách trình bày giúp câu trả lời đúng mức độ."
+      },
+      {
+        "key": "C",
+        "en": "Ask for a longer, more detailed explanation.",
+        "vi": "Yêu cầu giải thích dài và chi tiết hơn.",
+        "why": "Sai. Dài và chi tiết hơn thường càng khó với trẻ nhỏ, ngược với nhu cầu."
+      },
+      {
+        "key": "D",
+        "en": "Add \"please\" and \"thank you\" to the prompt.",
+        "vi": "Thêm \"làm ơn\" và \"cảm ơn\" vào prompt.",
+        "why": "Sai. Lịch sự không cung cấp thông tin về người đọc, nên không giải quyết được mức độ khó."
+      }
+    ],
+    "answer": ["B"],
+    "keywords": [
+      { "stem": "too advanced for her 10-year-old students", "option": "explain it for 10-year-olds" }
+    ],
+    "tip": "Đề có \"kết quả không hợp người đọc\" thì chọn \"nêu rõ đối tượng, mục đích và cách trình bày trong prompt\".",
+    "asks": "Cách điều chỉnh prompt để câu trả lời hợp với người đọc.",
+    "lessonRef": "prompting/audience-and-context",
+    "trapTags": ["plausible-but-unrelated", "misread-constraint"]
   }
 ]

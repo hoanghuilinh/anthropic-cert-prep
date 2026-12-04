@@ -51,6 +51,7 @@ export function CertPicker({
   }, [open, certs, value]);
 
   const pick = (c: Cert) => {
+    if (c.status === "soon") return;
     setOpen(false);
     if (c.code !== value) onChange(c.code);
   };
@@ -113,7 +114,8 @@ export function CertPicker({
                 id={`${listId}-${c.code}`}
                 role="option"
                 aria-selected={c.code === value}
-                className={`picker-item${i === active ? " is-active" : ""}`}
+                aria-disabled={c.status === "soon" || undefined}
+                className={`picker-item${i === active ? " is-active" : ""}${c.status === "soon" ? " is-soon" : ""}`}
                 onMouseEnter={() => setActive(i)}
                 onClick={() => pick(c)}
               >
@@ -122,7 +124,11 @@ export function CertPicker({
                   <strong>{c.code}</strong>
                   <span>{c.name}</span>
                 </span>
-                {counts && <span className="picker-count">{counts[c.code] ?? 0} câu</span>}
+                {c.status === "soon" ? (
+                  <span className="soon-tag">Sắp có</span>
+                ) : (
+                  counts && <span className="picker-count">{counts[c.code] ?? 0} câu</span>
+                )}
               </li>
             ))}
             {filtered.length === 0 && <li className="picker-empty">Không tìm thấy chứng chỉ phù hợp.</li>}

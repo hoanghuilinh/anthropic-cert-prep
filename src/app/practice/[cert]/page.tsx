@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Link from "next/link";
 import { notFound } from "next/navigation";
 import { Practice } from "@/components/Practice.tsx";
 import { CERTS, certSlug, getCert } from "@/data/certs.ts";
@@ -17,6 +18,16 @@ export async function generateMetadata({ params }: { params: Promise<{ cert: str
 export default async function PracticePage({ params }: { params: Promise<{ cert: string }> }) {
   const cert = getCert((await params).cert);
   if (!cert) notFound();
+  if (cert.status === "soon") {
+    return (
+      <div className="placeholder">
+        <h1>{cert.code}: Sắp có</h1>
+        <p>
+          {cert.name} đang được soạn. Hiện bạn có thể luyện <Link href="/practice/ccao-f">CCAO-F</Link>.
+        </p>
+      </div>
+    );
+  }
 
   const counts = Object.fromEntries(CERTS.map((c) => [c.code, QUESTIONS[c.code].length])) as Record<CertCode, number>;
   return <Practice cert={cert} questions={QUESTIONS[cert.code]} counts={counts} />;
