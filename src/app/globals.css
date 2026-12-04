@@ -456,3 +456,22 @@ a.btn { display: inline-flex; align-items: center; text-decoration: none; }
 .lesson .tip ul { margin-top: 0.3rem; }
 .lesson-actions { margin: 1.3rem 0 0.8rem; }
 .notice.small { padding: 0.6rem 0.8rem; margin: 0 0 0.8rem; }
+
+/* Bài học: phần đào sâu */
+.lesson section > p { margin: 0.35rem 0; }
+.contrast-list { display: grid; gap: 0.7rem; }
+.contrast { padding: 0.8rem 1rem; background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); }
+.contrast-situation { margin: 0 0 0.5rem; font-weight: 600; }
+.contrast-pair { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 240px), 1fr)); gap: 0.5rem; }
+.contrast-pair p { margin: 0; padding: 0.55rem 0.7rem; border-radius: 8px; font-size: 0.92rem; }
+.contrast-wrong { background: var(--bad-soft); border-left: 3px solid var(--bad); }
+.contrast-right { background: var(--ok-soft); border-left: 3px solid var(--ok); }
+.trap-notes { list-style: none; padding: 0 !important; gap: 0.55rem !important; }
+.trap-notes li { display: grid; gap: 0.15rem; }
+.trap-notes span { font-size: 0.9rem; color: var(--muted); }
+.confusions { margin: 0; display: grid; gap: 0.5rem; }
+.confusions div { padding: 0.55rem 0.8rem; border: 1px dashed var(--line); border-radius: 8px; }
+.confusions dt { font-weight: 600; }
+.confusions dd { margin: 0.15rem 0 0; font-size: 0.92rem; }
+.checklist ul { list-style: none; padding-left: 0 !important; }
+.checklist span { color: var(--accent); margin-right: 0.2rem; }

@@ -18,4 +18,19 @@ export interface Lesson {
   /** id trong bảng thuật ngữ. */
   terms: string[];
   sources: { title: string; url: string }[];
+  /** Phần đào sâu (src/data/lessons/depth/*.ts), ghép vào theo slug. */
+  depth?: LessonDepth;
+}
+
+export interface LessonDepth {
+  /** Vì sao: cơ chế bên dưới, giải thích tại sao cách làm đúng lại đúng. */
+  why: string[];
+  /** Ví dụ so sánh cách làm sai và đúng trong cùng một tình huống. */
+  contrasts: { situation: string; wrong: string; right: string }[];
+  /** Phân tích từng bẫy: bẫy trông thế nào và cách nhận ra. Thay cho danh sách traps khi có. */
+  trapNotes: { trap: string; spot: string }[];
+  /** Khái niệm dễ nhầm và điểm khác biệt. */
+  confusions: { with: string; diff: string }[];
+  /** Mini-checklist áp dụng. */
+  checklist: string[];
 }

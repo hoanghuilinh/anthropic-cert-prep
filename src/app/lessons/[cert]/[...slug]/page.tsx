@@ -25,6 +25,7 @@ export default async function LessonPage({ params }: { params: Params }) {
   if (!cert || !lesson || cert.status === "soon") notFound();
 
   const slug = certSlug(cert.code);
+  const d = lesson.depth;
   const domain = cert.domains.find((d) => d.id === lesson.domain);
   const questions = QUESTIONS[cert.code].filter((q) => q.lessonRef === lesson.slug);
   const terms = GLOSSARY.filter((t) => lesson.terms.includes(t.id));
@@ -52,6 +53,15 @@ export default async function LessonPage({ params }: { params: Params }) {
           ))}
         </ul>
       </section>
+
+      {d && (
+        <section>
+          <h2>Vì sao lại như vậy</h2>
+          {d.why.map((x) => (
+            <p key={x}>{x}</p>
+          ))}
+        </section>
+      )}
 
       <div className="use-grid">
         <section>
@@ -84,14 +94,75 @@ export default async function LessonPage({ params }: { params: Params }) {
         </p>
       </section>
 
+      {d && d.contrasts.length > 0 && (
+        <section>
+          <h2>So sánh cách làm sai và đúng</h2>
+          <div className="contrast-list">
+            {d.contrasts.map((c) => (
+              <div key={c.situation} className="contrast">
+                <p className="contrast-situation">{c.situation}</p>
+                <div className="contrast-pair">
+                  <p className="contrast-wrong">
+                    <strong>Sai: </strong>
+                    {c.wrong}
+                  </p>
+                  <p className="contrast-right">
+                    <strong>Đúng: </strong>
+                    {c.right}
+                  </p>
+                </div>
+              </div>
+            ))}
+          </div>
+        </section>
+      )}
+
       <section className="lesson-traps">
         <h2>Bẫy hay gặp khi thi</h2>
-        <ul>
-          {lesson.traps.map((x) => (
-            <li key={x}>{x}</li>
-          ))}
-        </ul>
+        {d ? (
+          <ul className="trap-notes">
+            {d.trapNotes.map((t) => (
+              <li key={t.trap}>
+                <strong>{t.trap}</strong>
+                <span>Cách nhận ra: {t.spot}</span>
+              </li>
+            ))}
+          </ul>
+        ) : (
+          <ul>
+            {lesson.traps.map((x) => (
+              <li key={x}>{x}</li>
+            ))}
+          </ul>
+        )}
       </section>
+
+      {d && d.confusions.length > 0 && (
+        <section>
+          <h2>Dễ nhầm với</h2>
+          <dl className="confusions">
+            {d.confusions.map((c) => (
+              <div key={c.with}>
+                <dt>{c.with}</dt>
+                <dd>{c.diff}</dd>
+              </div>
+            ))}
+          </dl>
+        </section>
+      )}
+
+      {d && (
+        <section className="checklist">
+          <h2>Checklist áp dụng</h2>
+          <ul>
+            {d.checklist.map((x) => (
+              <li key={x}>
+                <span aria-hidden>☐</span> {x}
+              </li>
+            ))}
+          </ul>
+        </section>
+      )}
 
       <section className="tip">
         <strong>Nhớ nhanh</strong>
