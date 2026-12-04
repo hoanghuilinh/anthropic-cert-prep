@@ -5,7 +5,7 @@ import { join } from "node:path";
 import { CERTS } from "../src/data/certs.ts";
 import { TRAP_TAGS, type Question } from "../src/lib/types.ts";
 import { GLOSSARY } from "../src/data/glossary.ts";
-import { LESSONS } from "../src/data/lessons/index.ts";
+import { LESSONS, readingMinutes } from "../src/data/lessons/index.ts";
 
 const dir = join(import.meta.dirname, "..", "src", "data", "questions");
 const errors: string[] = [];
@@ -20,6 +20,17 @@ for (const l of LESSONS) {
   if (!ccaoDomains.has(l.domain)) errors.push(`bài ${l.slug}: domain "${l.domain}" không có trong CCAO-F`);
   for (const t of l.terms) if (!termIds.has(t)) errors.push(`bài ${l.slug}: thuật ngữ "${t}" không có trong bảng thuật ngữ`);
   if (!l.sources.length) errors.push(`bài ${l.slug}: thiếu tài liệu chính thức`);
+  const d = l.depth;
+  if (!d) errors.push(`bài ${l.slug}: thiếu phần đào sâu (src/data/lessons/depth)`);
+  else {
+    if (d.why.length < 2) errors.push(`bài ${l.slug}: cần ít nhất 2 đoạn "vì sao"`);
+    if (d.contrasts.length < 1) errors.push(`bài ${l.slug}: cần ít nhất 1 ví dụ sai/đúng`);
+    if (d.trapNotes.length < 2) errors.push(`bài ${l.slug}: cần ít nhất 2 bẫy kèm cách nhận ra`);
+    if (d.confusions.length < 1) errors.push(`bài ${l.slug}: cần ít nhất 1 khái niệm dễ nhầm`);
+    if (d.checklist.length < 3) errors.push(`bài ${l.slug}: checklist cần ít nhất 3 mục`);
+  }
+  const minutes = readingMinutes(l);
+  if (minutes < 3 || minutes > 5) errors.push(`bài ${l.slug}: thời gian đọc ${minutes} phút, ngoài khoảng 3–5`);
 }
 const ids = new Set<string>();
 let total = 0;
