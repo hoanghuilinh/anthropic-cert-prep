@@ -13,7 +13,16 @@ npm run validate   # kiểm tra dữ liệu câu hỏi
 npm run build      # validate + build production
 ```
 
-Cần Node 24 trở lên (script kiểm tra dữ liệu chạy thẳng file `.ts`).
+Cần Node 22.6 trở lên (script kiểm tra dữ liệu chạy thẳng file `.ts` bằng `--experimental-strip-types`).
+
+## Deploy (Vercel)
+
+1. Trên vercel.com: **Add New → Project → Import** repo `anthropic-cert-prep` từ GitHub.
+2. Giữ mặc định: Framework **Next.js**, Build Command `npm run build`, Output mặc định, Install Command mặc định. Node lấy theo `engines.node` (>= 22.6).
+3. **Không cần biến môi trường nào.** App không gọi API ngoài; tiến độ học lưu ở localStorage của trình duyệt.
+4. Bấm **Deploy**. Mỗi lần push lên `main` sẽ tự deploy lại.
+
+`npm run build` chạy trình kiểm tra dữ liệu trước; nếu câu hỏi hay bài học sai chuẩn, build dừng và in lỗi trong log của Vercel.
 
 ## Cấu trúc
 

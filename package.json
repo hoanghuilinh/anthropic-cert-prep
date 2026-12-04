@@ -8,7 +8,7 @@
     "build": "npm run validate && next build",
     "start": "next start",
     "typecheck": "tsc --noEmit",
-    "validate": "node scripts/validate-questions.ts"
+    "validate": "node --experimental-strip-types --no-warnings scripts/validate-questions.ts"
   },
   "dependencies": {
     "next": "16.5.0",
@@ -20,5 +20,8 @@
     "@types/react": "^19",
     "@types/react-dom": "^19",
     "typescript": "^5"
+  },
+  "engines": {
+    "node": ">=22.6.0"
   }
 }

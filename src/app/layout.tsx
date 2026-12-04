@@ -3,12 +3,30 @@ import Link from "next/link";
 import { FlashcardNavLink, ReviewNavLink } from "@/components/DueCount.tsx";
 import "./globals.css";
 
+const DESCRIPTION =
+  "Trang ôn luyện không chính thức cho các chứng chỉ Claude: câu hỏi tự soạn song ngữ Anh – Việt, giải thích từng đáp án, thi thử, ôn câu sai, bài học và thuật ngữ.";
+
 export const metadata: Metadata = {
-  title: { default: "Luyện thi chứng chỉ Claude", template: "%s · Luyện thi chứng chỉ Claude" },
-  description: "Ôn luyện các chứng chỉ Claude của Anthropic với câu hỏi song ngữ Anh – Việt và giải thích chi tiết.",
+  title: { default: "CertPrep · Luyện thi chứng chỉ Claude", template: "%s · CertPrep" },
+  description: DESCRIPTION,
+  applicationName: "CertPrep",
+  openGraph: {
+    type: "website",
+    locale: "vi_VN",
+    siteName: "CertPrep",
+    title: "CertPrep · Luyện thi chứng chỉ Claude",
+    description: DESCRIPTION,
+  },
 };
 
-export const viewport: Viewport = { width: "device-width", initialScale: 1 };
+export const viewport: Viewport = {
+  width: "device-width",
+  initialScale: 1,
+  themeColor: [
+    { media: "(prefers-color-scheme: light)", color: "#f7f5f1" },
+    { media: "(prefers-color-scheme: dark)", color: "#181715" },
+  ],
+};
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
@@ -40,6 +58,9 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
           </nav>
         </header>
         <main className="site-main">{children}</main>
+        <footer className="site-foot">
+          Trang ôn luyện không chính thức, không liên kết với Anthropic. Câu hỏi và bài học do nhóm tự soạn; tiến độ học lưu trên trình duyệt của bạn.
+        </footer>
       </body>
     </html>
   );

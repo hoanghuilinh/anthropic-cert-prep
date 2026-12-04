@@ -475,3 +475,6 @@ a.btn { display: inline-flex; align-items: center; text-decoration: none; }
 .confusions dd { margin: 0.15rem 0 0; font-size: 0.92rem; }
 .checklist ul { list-style: none; padding-left: 0 !important; }
 .checklist span { color: var(--accent); margin-right: 0.2rem; }
+
+/* Chân trang */
+.site-foot { max-width: 780px; margin: 0 auto; padding: 1rem 1rem 2rem; color: var(--muted); font-size: 0.78rem; text-align: center; border-top: 1px solid var(--line); }
