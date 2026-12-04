@@ -7,7 +7,8 @@ const MODES: { name: string; desc: string; href?: string }[] = [
   { name: "Luyện tập", desc: "Kiểm tra ngay sau mỗi câu, xem giải thích từng đáp án.", href: "/practice/ccao-f" },
   { name: "Thi thử", desc: "Có đồng hồ, chỉ xem đáp án khi nộp bài, kết quả theo domain.", href: "/exam/ccao-f" },
   { name: "Ôn câu sai", desc: "Câu sai và bỏ trống, lặp lại ngắt quãng sau 1, 3, 7 ngày.", href: "/review/ccao-f" },
-  { name: "Theo domain", desc: "Luyện riêng từng nhóm kiến thức." },
+  { name: "Theo domain", desc: "Luyện riêng từng nhóm kiến thức: chọn domain ở màn Luyện tập.", href: "/practice/ccao-f" },
+  { name: "Thống kê", desc: "Tỷ lệ đúng theo domain, kiểu bẫy hay mắc, mức sẵn sàng đi thi.", href: "/stats/ccao-f" },
 ];
 
 export default function Home() {

@@ -36,6 +36,7 @@ Repo này công khai. Chỉ đưa vào câu hỏi **tự viết**. Câu tham kh�
 - [x] Bộ chọn chứng chỉ có ô tìm kiếm
 - [x] Thi thử (`/exam/ccao-f`): đề ngắn 20 câu / 25 phút hoặc đầy đủ 40 câu / 50 phút (mặc định), chọn câu theo tỷ lệ domain, đồng hồ đếm ngược, đánh dấu câu, tự nộp khi hết giờ, lưu bài đang làm; kết quả có điểm, mốc đạt tham khảo 70%, tỷ lệ theo domain, kiểu bẫy hay mắc, xem lại từng câu kèm giải thích
 - [x] Ôn câu sai (`/review/ccao-f`): câu sai / bỏ trống từ Luyện tập và Thi thử, lặp lại ngắt quãng 1 → 3 → 7 ngày (đúng lên mốc, sai về mốc 1 ngày, đúng ở mốc 7 ngày là đã thuộc); số câu đến hạn hiện trên thanh điều hướng và trang chủ
-- [ ] Luyện theo domain, thống kê
+- [x] Luyện theo domain (`/practice/ccao-f?domain=<id>`, có ô chọn domain ở màn Luyện tập)
+- [x] Thống kê (`/stats/ccao-f`): mức sẵn sàng 0–100 kèm bảng cách tính (50% điểm TB 3 lần thi thử gần nhất + 30% độ chính xác theo tỷ trọng domain + 20% độ phủ; chưa thi thử thì 60/40, tạm tính), tỷ lệ đúng theo domain và domain yếu nhất, kiểu bẫy hay mắc, đường điểm thi thử, tiến độ ôn, gợi ý nên ôn gì tiếp
 - [ ] Bảng thuật ngữ + flashcard, bài học
 - [ ] Đăng nhập để đồng bộ tiến độ

@@ -1,8 +1,8 @@
 "use client";
 
 import Link from "next/link";
-import { useRouter } from "next/navigation";
-import { useState } from "react";
+import { useRouter, useSearchParams } from "next/navigation";
+import { useMemo, useState } from "react";
 import { CERTS, certSlug } from "@/data/certs.ts";
 import { recordAttempt, useStoredState, type LangMode } from "@/lib/storage.ts";
 import type { Cert, CertCode, Question } from "@/lib/types.ts";
@@ -11,7 +11,7 @@ import { QuestionCard } from "./QuestionCard.tsx";
 
 export function Practice({
   cert,
-  questions,
+  questions: allQuestions,
   counts,
 }: {
   cert: Cert;
@@ -22,8 +22,21 @@ export function Practice({
   const [lang, setLang] = useStoredState<LangMode>("lang", "bilingual");
   const [index, setIndex] = useState(0);
   const [score, setScore] = useState({ done: 0, correct: 0 });
+  // Lọc theo domain qua ?domain=<id> (trang Thống kê dẫn sang đây).
+  const params = useSearchParams();
+  const domainParam = params.get("domain");
+  const domain = cert.domains.find((d) => d.id === domainParam);
+  const questions = useMemo(
+    () => (domain ? allQuestions.filter((x) => x.domain === domain.id) : allQuestions),
+    [allQuestions, domain],
+  );
 
   const q = questions[index];
+  const setDomain = (id: string) => {
+    setIndex(0);
+    setScore({ done: 0, correct: 0 });
+    router.replace(`/practice/${certSlug(cert.code)}${id ? `?domain=${id}` : ""}`);
+  };
 
   return (
     <div className="practice">
@@ -37,6 +50,19 @@ export function Practice({
         <Link href={`/exam/${certSlug(cert.code)}`} className="btn btn-ghost toolbar-link">
           Thi thử
         </Link>
+        <select
+          className="domain-select"
+          aria-label="Lọc theo domain"
+          value={domain?.id ?? ""}
+          onChange={(e) => setDomain(e.target.value)}
+        >
+          <option value="">Tất cả domain ({allQuestions.length} câu)</option>
+          {cert.domains.map((d) => (
+            <option key={d.id} value={d.id}>
+              {d.name.vi} ({allQuestions.filter((x) => x.domain === d.id).length} câu)
+            </option>
+          ))}
+        </select>
         <div className="seg" role="group" aria-label="Ngôn ngữ hiển thị">
           <button type="button" aria-pressed={lang === "bilingual"} onClick={() => setLang("bilingual")}>
             Song ngữ

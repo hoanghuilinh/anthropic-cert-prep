@@ -27,6 +27,9 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
               Thi thử
             </Link>
             <ReviewNavLink />
+            <Link href="/stats/ccao-f" className="nav-link">
+              Thống kê
+            </Link>
           </nav>
         </header>
         <main className="site-main">{children}</main>

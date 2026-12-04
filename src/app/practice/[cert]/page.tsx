@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import { Suspense } from "react";
 import { notFound } from "next/navigation";
 import { Practice } from "@/components/Practice.tsx";
 import { CERTS, certSlug, getCert } from "@/data/certs.ts";
@@ -30,5 +31,9 @@ export default async function PracticePage({ params }: { params: Promise<{ cert:
   }
 
   const counts = Object.fromEntries(CERTS.map((c) => [c.code, QUESTIONS[c.code].length])) as Record<CertCode, number>;
-  return <Practice cert={cert} questions={QUESTIONS[cert.code]} counts={counts} />;
+  return (
+    <Suspense fallback={<p className="empty">Đang tải…</p>}>
+      <Practice cert={cert} questions={QUESTIONS[cert.code]} counts={counts} />
+    </Suspense>
+  );
 }
