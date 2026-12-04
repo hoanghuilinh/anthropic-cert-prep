@@ -20,6 +20,7 @@ Cần Node 24 trở lên (script kiểm tra dữ liệu chạy thẳng file `.ts
 - `src/lib/types.ts`: schema câu hỏi (`Question`), danh sách kiểu bẫy (`TRAP_TAGS`).
 - `src/data/certs.ts`: 5 chứng chỉ và domain (CCAO-F đã chốt 7 domain; 4 chứng chỉ còn lại là bản tạm).
 - `src/data/questions/ccao-f/<domain>.json`: câu hỏi CCAO-F, mỗi domain một file. Chứng chỉ khác: `src/data/questions/<cert>.json`.
+- `src/data/lessons/`: nội dung bài học CCAO-F (mỗi domain một file).
 - `docs/ccao-f-analysis.md`: phân tích domain, tỷ lệ, dạng câu và kiểu bẫy của CCAO-F.
 - `src/data/glossary.ts`: thuật ngữ, dùng cho tooltip định nghĩa tiếng Việt.
 - `src/components/`: `Practice` (màn Luyện tập), `QuestionCard`, `CertPicker`, `RichText`.
@@ -40,5 +41,5 @@ Repo này công khai. Chỉ đưa vào câu hỏi **tự viết**. Câu tham kh�
 - [x] Thống kê (`/stats/ccao-f`): mức sẵn sàng 0–100 kèm bảng cách tính (50% điểm TB 3 lần thi thử gần nhất + 30% độ chính xác theo tỷ trọng domain + 20% độ phủ; chưa thi thử thì 60/40, tạm tính), tỷ lệ đúng theo domain và domain yếu nhất, kiểu bẫy hay mắc, đường điểm thi thử, tiến độ ôn, gợi ý nên ôn gì tiếp
 - [x] Bảng thuật ngữ (`/glossary/ccao-f`): 52 thuật ngữ, định nghĩa tiếng Việt tự viết, ví dụ, domain, tài liệu chính thức, link tới câu hỏi có dùng thuật ngữ; tìm kiếm không dấu, lọc domain; tooltip trong đề dùng chung bảng này
 - [x] Flashcard (`/flashcards/ccao-f`): lật thẻ, tự chấm Nhớ / Chưa nhớ, lặp lại ngắt quãng 1/3/7 ngày, mỗi lượt tối đa 10 thẻ mới, huy hiệu thẻ đến hạn
-- [ ] Bài học
+- [x] Bài học (`/lessons/ccao-f`): 29 bài ngắn theo 7 domain, mỗi lessonRef của câu hỏi có bài tương ứng (validator kiểm tra); ý chính, khi nào dùng / không, ví dụ, bẫy hay gặp, nhớ nhanh, thuật ngữ, tài liệu chính thức, nút luyện câu của bài (`?lesson=`), đánh dấu đã đọc
 - [ ] Đăng nhập để đồng bộ tiến độ

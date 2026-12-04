@@ -435,3 +435,24 @@ a.btn { display: inline-flex; align-items: center; text-decoration: none; }
   .site-nav { justify-content: flex-start; gap: 0.15rem 0.1rem; }
   .nav-link { padding: 0.3rem 0.5rem; font-size: 0.85rem; }
 }
+
+/* Bài học */
+.lessons h1, .lesson h1 { font-size: 1.5rem; margin: 0.25rem 0; }
+.lesson-group h2 { margin-top: 1.6rem; }
+.lesson-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 0.5rem; }
+.lesson-card { display: grid; gap: 0.2rem; padding: 0.8rem 1rem; background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); text-decoration: none; color: inherit; }
+.lesson-card:hover { border-color: var(--accent); }
+.lesson-card.is-read { background: var(--ok-soft); border-color: var(--ok); }
+.lesson-title { font-weight: 600; }
+.crumbs { color: var(--muted); margin-top: 0.25rem; }
+.lesson-summary { font-size: 1.05rem; }
+.lesson section { margin-top: 1.1rem; }
+.lesson h2 { font-size: 1.05rem; margin: 0 0 0.4rem; }
+.lesson ul { margin: 0; padding-left: 1.2rem; display: grid; gap: 0.3rem; }
+.use-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr)); gap: 0 1.2rem; }
+.lesson-example { padding: 0.8rem 1rem; background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); }
+.lesson-example p { margin: 0.3rem 0; }
+.lesson-traps { padding: 0.8rem 1rem; background: var(--warn-soft); border-radius: var(--radius); }
+.lesson .tip ul { margin-top: 0.3rem; }
+.lesson-actions { margin: 1.3rem 0 0.8rem; }
+.notice.small { padding: 0.6rem 0.8rem; margin: 0 0 0.8rem; }

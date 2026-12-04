@@ -4,6 +4,7 @@ import Link from "next/link";
 import { useState } from "react";
 import { TRAP_TAGS, type Domain, type OptionKey, type Question } from "@/lib/types.ts";
 import { GLOSSARY, termsInText } from "@/data/glossary.ts";
+import { getLesson } from "@/data/lessons/index.ts";
 import { RichText, type Mark } from "./RichText.tsx";
 
 const REPO = "https://github.com/hoanghuilinh/anthropic-cert-prep";
@@ -199,7 +200,7 @@ export function QuestionCard({
           )}
 
           <div className="result-links">
-            <Link href={`/lessons/${q.lessonRef}`}>Học lại bài: {q.lessonRef}</Link>
+            <Link href={`/lessons/${q.cert.toLowerCase()}/${q.lessonRef}`}>Học lại bài: {getLesson(q.lessonRef)?.title ?? q.lessonRef}</Link>
             <a href={reportUrl(q)} target="_blank" rel="noreferrer">
               Báo lỗi câu này
             </a>

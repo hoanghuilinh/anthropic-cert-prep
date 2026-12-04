@@ -49,7 +49,7 @@
     ],
     "tip": "Đề có \"nội dung AI soạn sẽ gửi ra ngoài dưới tên bạn\" thì chọn \"con người kiểm tra lại thông tin quan trọng trước khi gửi\".",
     "asks": "Trách nhiệm của người dùng với nội dung do AI soạn trước khi gửi đi.",
-    "lessonRef": "responsible-use/human-review",
+    "lessonRef": "responsible-use/human-oversight",
     "trapTags": [
       "absolute-wording",
       "partial-fix"

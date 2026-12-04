@@ -103,7 +103,7 @@
     ],
     "tip": "Đề có \"nhiều bước trong một prompt, kết quả không ổn định\" thì chọn \"tách bước, nối kết quả (prompt chaining)\".",
     "asks": "Cách tổ chức một nhiệm vụ nhiều bước để kết quả ổn định.",
-    "lessonRef": "workflows/prompt-chaining",
+    "lessonRef": "prompting/prompt-chaining",
     "trapTags": [
       "plausible-but-unrelated",
       "partial-fix"
@@ -475,7 +475,7 @@
     "keywords": [],
     "tip": "Việc lớn nhiều nguồn: mục tiêu + dàn ý → soạn từng phần → kiểm tra → tổng hợp. Phần tóm tắt luôn làm sau cùng.",
     "asks": "Trình tự chia nhỏ và tổng hợp một tài liệu dài từ nhiều nguồn.",
-    "lessonRef": "workflows/prompt-chaining",
+    "lessonRef": "prompting/prompt-chaining",
     "trapTags": [
       "change-everything"
     ],
@@ -784,7 +784,7 @@
     ],
     "tip": "Prompt chaining: dễ kiểm tra từng bước, sửa đúng bước yếu. Không bảo đảm \"không lỗi\" hay \"luôn nhanh hơn\".",
     "asks": "Lợi ích thật của prompt chaining.",
-    "lessonRef": "workflows/prompt-chaining",
+    "lessonRef": "prompting/prompt-chaining",
     "trapTags": [
       "absolute-wording",
       "remove-human-review"

@@ -4,6 +4,7 @@ import Link from "next/link";
 import { useRouter, useSearchParams } from "next/navigation";
 import { useEffect, useMemo, useState } from "react";
 import { CERTS, certSlug } from "@/data/certs.ts";
+import { getLesson } from "@/data/lessons/index.ts";
 import { recordAttempt, useStoredState, type LangMode } from "@/lib/storage.ts";
 import type { Cert, CertCode, Question } from "@/lib/types.ts";
 import { CertPicker } from "./CertPicker.tsx";
@@ -26,9 +27,16 @@ export function Practice({
   const params = useSearchParams();
   const domainParam = params.get("domain");
   const domain = cert.domains.find((d) => d.id === domainParam);
+  // Lọc theo bài học qua ?lesson=<slug> (nút "Luyện các câu của bài này").
+  const lesson = getLesson(params.get("lesson") ?? "");
   const questions = useMemo(
-    () => (domain ? allQuestions.filter((x) => x.domain === domain.id) : allQuestions),
-    [allQuestions, domain],
+    () =>
+      lesson
+        ? allQuestions.filter((x) => x.lessonRef === lesson.slug)
+        : domain
+          ? allQuestions.filter((x) => x.domain === domain.id)
+          : allQuestions,
+    [allQuestions, domain, lesson],
   );
 
   // Nhảy tới một câu cụ thể qua ?q=<id> (trang Thuật ngữ dẫn sang đây).
@@ -80,6 +88,15 @@ export function Practice({
           </button>
         </div>
       </div>
+
+      {lesson && (
+        <p className="notice small">
+          Đang luyện {questions.length} câu của bài <Link href={`/lessons/${certSlug(cert.code)}/${lesson.slug}`}>{lesson.title}</Link>.{" "}
+          <button type="button" className="link-btn" onClick={() => setDomain("")}>
+            Luyện tất cả câu
+          </button>
+        </p>
+      )}
 
       {!q ? (
         <p className="empty">Chứng chỉ này chưa có câu hỏi.</p>

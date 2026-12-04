@@ -4,9 +4,23 @@ import { readdirSync, readFileSync } from "node:fs";
 import { join } from "node:path";
 import { CERTS } from "../src/data/certs.ts";
 import { TRAP_TAGS, type Question } from "../src/lib/types.ts";
+import { GLOSSARY } from "../src/data/glossary.ts";
+import { LESSONS } from "../src/data/lessons/index.ts";
 
 const dir = join(import.meta.dirname, "..", "src", "data", "questions");
 const errors: string[] = [];
+
+// Bài học: slug duy nhất, domain hợp lệ, thuật ngữ có trong bảng thuật ngữ.
+const lessonSlugs = new Set(LESSONS.map((l) => l.slug));
+if (lessonSlugs.size !== LESSONS.length) errors.push("bài học: có slug bị trùng");
+const termIds = new Set(GLOSSARY.map((t) => t.id));
+const ccaoDomains = new Set(CERTS[0].domains.map((d) => d.id));
+for (const l of LESSONS) {
+  if (!l.slug.startsWith(l.domain + "/")) errors.push(`bài ${l.slug}: slug không bắt đầu bằng domain ${l.domain}`);
+  if (!ccaoDomains.has(l.domain)) errors.push(`bài ${l.slug}: domain "${l.domain}" không có trong CCAO-F`);
+  for (const t of l.terms) if (!termIds.has(t)) errors.push(`bài ${l.slug}: thuật ngữ "${t}" không có trong bảng thuật ngữ`);
+  if (!l.sources.length) errors.push(`bài ${l.slug}: thiếu tài liệu chính thức`);
+}
 const ids = new Set<string>();
 let total = 0;
 
@@ -78,6 +92,7 @@ for (const { file, certSlug, domain: fileDomain } of files) {
     }
     for (const t of q.trapTags ?? []) if (!(t in TRAP_TAGS)) err(`trapTag "${t}" không hợp lệ`);
     for (const f of ["tip", "asks", "lessonRef"] as const) if (!q[f]) err(`thiếu ${f}`);
+    if (cert?.status === "active" && q.lessonRef && !lessonSlugs.has(q.lessonRef)) err(`lessonRef "${q.lessonRef}" chưa có bài học`);
   }
 }
 

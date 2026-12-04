@@ -28,6 +28,9 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
             </Link>
             <ReviewNavLink />
             <FlashcardNavLink />
+            <Link href="/lessons/ccao-f" className="nav-link">
+              Bài học
+            </Link>
             <Link href="/glossary/ccao-f" className="nav-link">
               Thuật ngữ
             </Link>
