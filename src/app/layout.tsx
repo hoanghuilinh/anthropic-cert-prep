@@ -1,6 +1,6 @@
 import type { Metadata, Viewport } from "next";
 import Link from "next/link";
-import { ReviewNavLink } from "@/components/DueCount.tsx";
+import { FlashcardNavLink, ReviewNavLink } from "@/components/DueCount.tsx";
 import "./globals.css";
 
 export const metadata: Metadata = {
@@ -27,6 +27,10 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
               Thi thử
             </Link>
             <ReviewNavLink />
+            <FlashcardNavLink />
+            <Link href="/glossary/ccao-f" className="nav-link">
+              Thuật ngữ
+            </Link>
             <Link href="/stats/ccao-f" className="nav-link">
               Thống kê
             </Link>

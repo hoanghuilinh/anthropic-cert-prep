@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { useRouter, useSearchParams } from "next/navigation";
-import { useMemo, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import { CERTS, certSlug } from "@/data/certs.ts";
 import { recordAttempt, useStoredState, type LangMode } from "@/lib/storage.ts";
 import type { Cert, CertCode, Question } from "@/lib/types.ts";
@@ -30,6 +30,14 @@ export function Practice({
     () => (domain ? allQuestions.filter((x) => x.domain === domain.id) : allQuestions),
     [allQuestions, domain],
   );
+
+  // Nhảy tới một câu cụ thể qua ?q=<id> (trang Thuật ngữ dẫn sang đây).
+  const qParam = params.get("q");
+  useEffect(() => {
+    if (!qParam) return;
+    const i = questions.findIndex((x) => x.id === qParam);
+    if (i >= 0) setIndex(i);
+  }, [qParam, questions]);
 
   const q = questions[index];
   const setDomain = (id: string) => {

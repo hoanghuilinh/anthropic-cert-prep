@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { useState } from "react";
 import { TRAP_TAGS, type Domain, type OptionKey, type Question } from "@/lib/types.ts";
+import { GLOSSARY, termsInText } from "@/data/glossary.ts";
 import { RichText, type Mark } from "./RichText.tsx";
 
 const REPO = "https://github.com/hoanghuilinh/anthropic-cert-prep";
@@ -180,6 +181,8 @@ export function QuestionCard({
             <p>{q.tip}</p>
           </div>
 
+          <QuestionTerms q={q} />
+
           {q.sources && q.sources.length > 0 && (
             <div className="sources">
               <strong>Tài liệu chính thức</strong>
@@ -204,5 +207,24 @@ export function QuestionCard({
         </section>
       )}
     </article>
+  );
+}
+
+/** Các thuật ngữ trong bảng thuật ngữ xuất hiện ở đề và đáp án, kèm link sang trang Thuật ngữ. */
+function QuestionTerms({ q }: { q: Question }) {
+  const ids = termsInText([q.stem.en, ...(q.steps ?? []).map((s) => s.en), ...q.options.map((o) => o.en)].join("\n"));
+  const terms = GLOSSARY.filter((t) => ids.has(t.id));
+  if (!terms.length) return null;
+  return (
+    <div className="q-terms">
+      <strong>Thuật ngữ trong câu</strong>
+      <div>
+        {terms.map((t) => (
+          <Link key={t.id} href={`/glossary/${q.cert.toLowerCase()}#${t.id}`} className="chip chip-soft">
+            {t.term}
+          </Link>
+        ))}
+      </div>
+    </div>
   );
 }

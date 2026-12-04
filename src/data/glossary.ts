@@ -1,28 +1,409 @@
+/**
+ * Bảng thuật ngữ CCAO-F. Danh sách rút từ các khái niệm xuất hiện nhiều trong đề
+ * (xem docs/ccao-f-analysis.md); định nghĩa và ví dụ là tự viết.
+ *
+ * Thuật ngữ cũng dùng cho tooltip trong đề (RichText): mỗi thuật ngữ chỉ gắn tooltip
+ * ở lần xuất hiện đầu tiên trong một đoạn. caseSensitive = chỉ nhận đúng cách viết
+ * hoa (tránh gắn nhầm vào từ thường như "research", "memory", "description").
+ */
 export interface GlossaryTerm {
+  /** Mã duy nhất, dùng trong URL (#id) và lịch flashcard. */
+  id: string;
   /** Thuật ngữ tiếng Anh, giữ nguyên trong đề. */
   term: string;
   /** Các cách viết khác cũng được nhận diện (số nhiều, biến thể). */
   aliases?: string[];
-  /** Định nghĩa ngắn bằng tiếng Việt cho tooltip. */
+  caseSensitive?: boolean;
+  /** Định nghĩa ngắn bằng tiếng Việt (cũng là nội dung tooltip). */
   vi: string;
+  example: { en: string; vi: string };
+  /** Domain CCAO-F (khớp src/data/certs.ts). */
+  domain: string;
+  sources?: { title: string; url: string }[];
 }
 
+const SRC = {
+  projects: { title: "How can I create and manage projects?", url: "https://support.claude.com/en/articles/9519177-how-can-i-create-and-manage-projects" },
+  whatProjects: { title: "What are projects?", url: "https://support.claude.com/en/articles/9517075-what-are-projects" },
+  rag: { title: "RAG for projects", url: "https://support.claude.com/en/articles/11473015-retrieval-augmented-generation-rag-for-projects" },
+  skills: { title: "What are Skills?", url: "https://support.claude.com/en/articles/12512176-what-are-skills" },
+  memory: { title: "Use chat search and memory", url: "https://support.claude.com/en/articles/11817273-use-claude-s-chat-search-and-memory-to-build-on-previous-context" },
+  incognito: { title: "Use incognito chats", url: "https://support.claude.com/en/articles/12260368-use-incognito-chats" },
+  personal: { title: "Understanding Claude's personalization features", url: "https://support.claude.com/en/articles/10185728-understanding-claude-s-personalization-features" },
+  research: { title: "Use Research on Claude", url: "https://support.claude.com/en/articles/11088861-use-research-on-claude" },
+  web: { title: "Enable and use web search", url: "https://support.claude.com/en/articles/10684626-enable-and-use-web-search" },
+  connectors: { title: "Use connectors to extend Claude's capabilities", url: "https://support.claude.com/en/articles/11176164-use-connectors-to-extend-claude-s-capabilities" },
+  mcp: { title: "Get started with custom connectors using remote MCP", url: "https://support.claude.com/en/articles/11175166-get-started-with-custom-connectors-using-remote-mcp" },
+  artifacts: { title: "What are artifacts and how do I use them?", url: "https://support.claude.com/en/articles/9487310-what-are-artifacts-and-how-do-i-use-them" },
+  files: { title: "Create and edit files with Claude", url: "https://support.claude.com/en/articles/12111783-create-and-edit-files-with-claude" },
+  upload: { title: "Upload files to Claude", url: "https://support.claude.com/en/articles/8241126-upload-files-to-claude" },
+  promptHelp: { title: "My prompt isn't giving me a helpful answer", url: "https://support.claude.com/en/articles/7996857-my-prompt-isn-t-giving-me-a-helpful-answer" },
+  promptIntro: { title: "Introduction to prompt design", url: "https://support.claude.com/en/articles/7996853-introduction-to-prompt-design" },
+  pe: { title: "Prompt engineering overview", url: "https://platform.claude.com/docs/en/build-with-claude/prompt-engineering" },
+  incorrect: { title: "Claude is providing incorrect or misleading responses", url: "https://support.claude.com/en/articles/8525154-claude-is-providing-incorrect-or-misleading-responses-what-s-going-on" },
+  citations: { title: "Citations", url: "https://platform.claude.com/docs/en/build-with-claude/citations" },
+  tests: { title: "Develop tests", url: "https://platform.claude.com/docs/en/test-and-evaluate/develop-tests" },
+  guardrails: { title: "Strengthen guardrails", url: "https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails" },
+  models: { title: "Choosing the right Claude model", url: "https://academy.claude.com/tutorials/choosing-the-right-claude-model" },
+  effort: { title: "Change the model, effort and thinking settings", url: "https://support.claude.com/en/articles/8664678-change-the-model-effort-and-thinking-settings" },
+  context: { title: "Context windows", url: "https://platform.claude.com/docs/en/build-with-claude/context-windows" },
+  limits: { title: "Usage limit best practices", url: "https://support.claude.com/en/articles/9797557-usage-limit-best-practices" },
+  fourDs: { title: "The 4 Ds of AI Fluency", url: "https://academy.claude.com/tutorials/the-4-ds-of-ai-fluency-behavioral-indicators" },
+  fluency: { title: "AI Fluency: Framework & Foundations", url: "https://academy.claude.com/courses/ai-fluency-framework-foundations" },
+  aup: { title: "Usage Policy", url: "https://www.anthropic.com/legal/aup" },
+  sensitive: { title: "Sensitive data in chats", url: "https://support.claude.com/en/articles/8325621-i-would-like-to-input-sensitive-data-into-my-chats-with-claude-who-can-view-my-conversations" },
+  diligence: { title: "Writing an AI diligence statement", url: "https://academy.claude.com/tutorials/writing-an-ai-diligence-statement" },
+};
+
 export const GLOSSARY: GlossaryTerm[] = [
-  { term: "prompt", aliases: ["prompts"], vi: "Nội dung chỉ dẫn và dữ liệu bạn gửi cho model." },
-  { term: "system prompt", vi: "Phần chỉ dẫn đặt vai trò, quy tắc chung cho cả cuộc hội thoại, tách khỏi tin nhắn người dùng." },
-  { term: "prompt chaining", vi: "Tách một nhiệm vụ lớn thành nhiều prompt nối tiếp, kết quả bước trước là đầu vào bước sau." },
-  { term: "few-shot", aliases: ["few-shot prompting"], vi: "Đưa vài ví dụ mẫu vào prompt để model bắt chước định dạng hoặc cách làm." },
-  { term: "tool use", vi: "Cơ chế cho model yêu cầu gọi công cụ do bạn định nghĩa; ứng dụng của bạn chạy công cụ và trả kết quả về." },
-  { term: "tool result", vi: "Kết quả chạy công cụ mà ứng dụng gửi lại cho model sau một yêu cầu tool use." },
-  { term: "hallucination", vi: "Khi model đưa ra thông tin nghe hợp lý nhưng sai hoặc không có trong nguồn." },
-  { term: "context window", vi: "Giới hạn lượng nội dung (tính bằng token) model xử lý được trong một lần gọi." },
-  { term: "context", vi: "Toàn bộ thông tin model nhìn thấy khi trả lời: chỉ dẫn, tài liệu, lịch sử hội thoại." },
-  { term: "prompt caching", vi: "Lưu đệm phần đầu prompt lặp lại giữa các yêu cầu để giảm độ trễ và chi phí." },
-  { term: "streaming", vi: "Trả kết quả dần dần ngay khi được sinh, thay vì đợi xong toàn bộ." },
-  { term: "max tokens", vi: "Giới hạn số token tối đa của câu trả lời." },
-  { term: "temperature", vi: "Tham số điều chỉnh độ ngẫu nhiên của đầu ra; thấp thì ổn định, cao thì đa dạng." },
-  { term: "evaluation set", aliases: ["eval set", "evals"], vi: "Bộ trường hợp kiểm thử đại diện để đo chất lượng prompt hoặc model trước và sau thay đổi." },
-  { term: "fine-tune", aliases: ["fine-tuning"], vi: "Huấn luyện thêm model trên dữ liệu riêng để thay đổi hành vi của nó." },
-  { term: "retrieve", aliases: ["retrieval", "RAG"], vi: "Tìm và lấy các đoạn tài liệu liên quan để đưa vào prompt (Retrieval-Augmented Generation)." },
-  { term: "production", vi: "Môi trường thật, nơi người dùng thật đang sử dụng hệ thống." },
+  // Project, Skill và ghi nhớ
+  {
+    id: "project", term: "Project", aliases: ["Projects"], caseSensitive: true, domain: "projects-skills",
+    vi: "Không gian làm việc gom instructions và tài liệu dùng chung cho mọi cuộc chat của một mảng việc.",
+    example: { en: "Keep the monthly report brief and templates in one Project.", vi: "Đặt brief và mẫu báo cáo tháng vào một Project." },
+    sources: [SRC.whatProjects, SRC.projects],
+  },
+  {
+    id: "project-instructions", term: "Project instructions", domain: "projects-skills",
+    vi: "Hướng dẫn lưu trong Project, áp dụng cho mọi cuộc chat mở trong Project đó. Lỗi thời thì sửa tại đây.",
+    example: { en: "Update the Project instructions when the scoring rubric changes.", vi: "Sửa instructions của Project khi thang chấm điểm thay đổi." },
+    sources: [SRC.projects],
+  },
+  {
+    id: "project-knowledge", term: "Project knowledge", domain: "projects-skills",
+    vi: "Các file tải lên Project để Claude dùng làm bối cảnh trong mọi chat của Project. Nên gỡ bản cũ để tránh mâu thuẫn.",
+    example: { en: "Remove last year's price list from the Project knowledge.", vi: "Gỡ bảng giá năm ngoái khỏi phần tài liệu của Project." },
+    sources: [SRC.projects],
+  },
+  {
+    id: "rag", term: "RAG", aliases: ["retrieval", "retrieve", "Retrieval-Augmented Generation"], domain: "projects-skills",
+    vi: "Cách lấy đúng đoạn tài liệu liên quan để đưa vào câu trả lời, thay vì nạp toàn bộ tài liệu; giúp Project chứa được nhiều tài liệu hơn.",
+    example: { en: "A large Project can use retrieval to pull only relevant passages.", vi: "Project lớn có thể dùng truy xuất để chỉ lấy đoạn liên quan." },
+    sources: [SRC.rag],
+  },
+  {
+    id: "skill", term: "Skill", aliases: ["Skills"], caseSensitive: true, domain: "projects-skills",
+    vi: "Gói hướng dẫn cho một quy trình lặp lại, Claude dùng khi cần ở nhiều cuộc chat và có thể chia sẻ cho nhóm.",
+    example: { en: "Turn the five-step formatting checklist into a Skill.", vi: "Biến checklist định dạng năm bước thành một Skill." },
+    sources: [SRC.skills],
+  },
+  {
+    id: "memory", term: "Memory", caseSensitive: true, domain: "projects-skills",
+    vi: "Tính năng giúp Claude nhớ thông tin về bạn và công việc giữa các cuộc chat; có thể xem lại và chỉnh sửa.",
+    example: { en: "Correct an outdated preference that Memory has kept.", vi: "Sửa một sở thích cũ mà Memory còn giữ." },
+    sources: [SRC.memory],
+  },
+  {
+    id: "chat-search", term: "chat search", domain: "projects-skills",
+    vi: "Cho Claude tìm lại nội dung trong các cuộc chat trước để tiếp tục công việc.",
+    example: { en: "Use chat search to find last week's agreed figures.", vi: "Dùng chat search để tìm lại số liệu đã chốt tuần trước." },
+    sources: [SRC.memory],
+  },
+  {
+    id: "incognito", term: "incognito chat", aliases: ["incognito"], domain: "projects-skills",
+    vi: "Cuộc chat không lưu vào lịch sử và không được Memory sử dụng; hợp với câu hỏi một lần cần riêng tư.",
+    example: { en: "Ask the one-off private question in an incognito chat.", vi: "Hỏi câu riêng tư một lần trong chat incognito." },
+    sources: [SRC.incognito],
+  },
+  {
+    id: "preferences", term: "personal preferences", aliases: ["preferences"], domain: "projects-skills",
+    vi: "Thiết lập cá nhân cho biết vai trò, văn phong, định dạng bạn muốn để Claude áp dụng chung.",
+    example: { en: "Set your writing style once in personal preferences.", vi: "Đặt văn phong một lần trong thiết lập cá nhân." },
+    sources: [SRC.personal],
+  },
+
+  // Tính năng và công cụ
+  {
+    id: "research", term: "Research", caseSensitive: true, domain: "features",
+    vi: "Tính năng cho Claude tìm hiểu nhiều nguồn rồi trả về báo cáo có trích dẫn; mất nhiều thời gian hơn web search.",
+    example: { en: "Use Research for a cited overview of new rules in six countries.", vi: "Dùng Research để có tổng quan có trích dẫn về quy định mới ở sáu nước." },
+    sources: [SRC.research],
+  },
+  {
+    id: "web-search", term: "web search", domain: "features",
+    vi: "Cho Claude tra thông tin hiện tại trên web; hợp với câu hỏi cần dữ kiện mới, tra nhanh.",
+    example: { en: "Turn on web search to check this week's price change.", vi: "Bật web search để kiểm tra thay đổi giá tuần này." },
+    sources: [SRC.web],
+  },
+  {
+    id: "connector", term: "connector", aliases: ["connectors"], domain: "features",
+    vi: "Kết nối cho Claude truy cập dữ liệu ở dịch vụ khác (ví dụ Google Drive) trong phạm vi được cấp; cần theo quy trình duyệt của tổ chức.",
+    example: { en: "Enable the Google Drive connector to read the team's notes.", vi: "Bật connector Google Drive để đọc ghi chú của nhóm." },
+    sources: [SRC.connectors],
+  },
+  {
+    id: "mcp", term: "MCP", aliases: ["Model Context Protocol"], caseSensitive: true, domain: "features",
+    vi: "Model Context Protocol: chuẩn mở để kết nối Claude với công cụ và nguồn dữ liệu; connector tuỳ chỉnh thường dùng MCP.",
+    example: { en: "IT set up a custom connector using a remote MCP server.", vi: "IT thiết lập connector tuỳ chỉnh bằng một máy chủ MCP từ xa." },
+    sources: [SRC.mcp],
+  },
+  {
+    id: "artifact", term: "artifact", aliases: ["artifacts"], domain: "features",
+    vi: "Nội dung độc lập Claude tạo ra (trang, tài liệu, công cụ nhỏ) hiển thị riêng, chỉnh sửa qua hội thoại và chia sẻ được.",
+    example: { en: "Ask Claude to build the quiz as an artifact.", vi: "Nhờ Claude dựng bài quiz dưới dạng artifact." },
+    sources: [SRC.artifacts],
+  },
+  {
+    id: "code-execution", term: "code execution", aliases: ["code-executed"], domain: "features",
+    vi: "Claude viết và chạy code để tính toán, phân tích file; chính xác hơn tính nhẩm với dữ liệu lớn.",
+    example: { en: "Run the regional totals with code execution on the CSV.", vi: "Tính tổng theo vùng bằng code execution trên file CSV." },
+    sources: [SRC.files],
+  },
+  {
+    id: "file-creation", term: "file creation", aliases: ["create files", "spreadsheet file"], domain: "features",
+    vi: "Claude tạo hoặc sửa file thật như bảng tính, tài liệu, slide để tải về và chia sẻ; vẫn cần kiểm tra lại.",
+    example: { en: "Ask for an editable budget spreadsheet with formulas.", vi: "Yêu cầu một bảng tính ngân sách chỉnh được, có công thức." },
+    sources: [SRC.files],
+  },
+  {
+    id: "upload", term: "upload", aliases: ["uploaded", "uploads"], domain: "features",
+    vi: "Tải file lên cuộc chat hoặc Project để Claude đọc; trước đó kiểm tra file có dữ liệu nhạy cảm không.",
+    example: { en: "Check hidden columns before you upload the export.", vi: "Kiểm tra cột ẩn trước khi tải file xuất lên." },
+    sources: [SRC.upload],
+  },
+
+  // Viết prompt và trình bày kết quả
+  {
+    id: "prompt", term: "prompt", aliases: ["prompts"], domain: "prompting",
+    vi: "Nội dung chỉ dẫn và dữ liệu bạn gửi cho Claude.",
+    example: { en: "State the audience and purpose in the prompt.", vi: "Nêu người đọc và mục đích trong prompt." },
+    sources: [SRC.promptIntro],
+  },
+  {
+    id: "few-shot", term: "few-shot", aliases: ["few-shot prompting"], domain: "prompting",
+    vi: "Đưa vài ví dụ mẫu vào prompt để Claude bắt chước định dạng hoặc cách làm.",
+    example: { en: "Include one approved example answer for Claude to match.", vi: "Đưa một câu trả lời mẫu đã duyệt để Claude làm theo." },
+    sources: [SRC.pe],
+  },
+  {
+    id: "template", term: "output template", aliases: ["template"], domain: "prompting",
+    vi: "Khung đầu ra mẫu (các mục, thứ tự, tiêu đề) cho Claude điền vào; giúp không bỏ sót phần nào.",
+    example: { en: "Show an outline with the three required sections.", vi: "Đưa dàn ý có đủ ba phần bắt buộc." },
+    sources: [SRC.promptHelp],
+  },
+  {
+    id: "xml-tags", term: "XML tags", aliases: ["XML tag", "labeled tags"], domain: "prompting",
+    vi: "Thẻ như <email>…</email> để tách nội dung dán vào khỏi chỉ dẫn, giúp Claude không nhầm hai thứ.",
+    example: { en: "Wrap the pasted email in <email> tags.", vi: "Bọc email được dán vào trong thẻ <email>." },
+    sources: [SRC.pe],
+  },
+  {
+    id: "prompt-chaining", term: "prompt chaining", aliases: ["separate prompts"], domain: "prompting",
+    vi: "Tách nhiệm vụ lớn thành nhiều prompt nối tiếp; kết quả bước trước là đầu vào bước sau.",
+    example: { en: "Extract action items first, then draft emails in a second prompt.", vi: "Rút đầu việc trước, rồi soạn email ở prompt thứ hai." },
+    sources: [SRC.pe],
+  },
+  {
+    id: "iteration", term: "iterative refinement", aliases: ["refine", "refined"], domain: "prompting",
+    vi: "Cải thiện kết quả qua nhiều vòng góp ý có mục tiêu, nhắc lại ràng buộc quan trọng khi cuộc chat dài.",
+    example: { en: "Restate the word limit together with the agreed tone.", vi: "Nhắc lại giới hạn số từ cùng với giọng văn đã thống nhất." },
+    sources: [SRC.promptHelp],
+  },
+  {
+    id: "context", term: "context", domain: "prompting",
+    vi: "Mọi thông tin Claude thấy khi trả lời: chỉ dẫn, tài liệu, lịch sử hội thoại. Bối cảnh đúng và đủ giúp kết quả sát hơn.",
+    example: { en: "Give context about who will read the summary.", vi: "Cho biết ai sẽ đọc bản tóm tắt." },
+    sources: [SRC.promptIntro],
+  },
+
+  // Kiểm chứng và độ tin cậy
+  {
+    id: "hallucination", term: "hallucination", aliases: ["hallucinated", "fabricated", "invented facts", "fabricated content"], domain: "reliability",
+    vi: "Khi Claude đưa ra thông tin nghe hợp lý nhưng sai hoặc không có trong nguồn, ví dụ trích dẫn không tồn tại.",
+    example: { en: "A cited study that cannot be found is a sign of hallucination.", vi: "Một nghiên cứu được trích nhưng không tìm thấy là dấu hiệu hallucination." },
+    sources: [SRC.incorrect],
+  },
+  {
+    id: "citation", term: "citation", aliases: ["citations", "cite", "cited"], domain: "reliability",
+    vi: "Chỉ ra nguồn cho từng nhận định (đoạn trích, vị trí); giúp đối chiếu nhanh nhưng vẫn cần mở nguồn kiểm tra.",
+    example: { en: "Ask for the clause number and a quote for each obligation.", vi: "Yêu cầu số điều khoản và đoạn trích cho từng nghĩa vụ." },
+    sources: [SRC.citations],
+  },
+  {
+    id: "verification", term: "verification", aliases: ["verify", "verified", "unverified"], domain: "reliability",
+    vi: "Đối chiếu nội dung với nguồn gốc đáng tin trước khi dùng; không thay bằng việc hỏi lại chính Claude.",
+    example: { en: "Verify each figure against the source file before sending.", vi: "Đối chiếu từng con số với file nguồn trước khi gửi." },
+    sources: [SRC.incorrect],
+  },
+  {
+    id: "leading-question", term: "leading question", domain: "reliability",
+    vi: "Câu hỏi đã giả định sẵn kết luận, dễ khiến Claude chiều theo; nên hỏi lại trung lập, có tiêu chí, xét cả hai phía.",
+    example: { en: "\"Our plan is better, right?\" is a leading question.", vi: "\"Kế hoạch của mình tốt hơn, đúng không?\" là câu hỏi dẫn dắt." },
+    sources: [SRC.incorrect],
+  },
+  {
+    id: "evaluation", term: "evaluation set", aliases: ["eval set", "test set"], domain: "reliability",
+    vi: "Bộ ví dụ thật, đa dạng (có ca khó) kèm tiêu chí đạt, dùng để kiểm tra prompt trước khi dùng rộng.",
+    example: { en: "Run the new prompt on twenty varied tickets before rollout.", vi: "Chạy prompt mới trên hai mươi ticket đa dạng trước khi triển khai." },
+    sources: [SRC.tests],
+  },
+  {
+    id: "guardrails", term: "guardrails", domain: "reliability",
+    vi: "Các biện pháp giữ đầu ra trong giới hạn mong muốn, như chỉ dùng tài liệu được cung cấp hoặc cho phép trả lời \"không biết\".",
+    example: { en: "Allow Claude to say it doesn't know when the answer isn't in the file.", vi: "Cho phép Claude nói không biết khi file không có câu trả lời." },
+    sources: [SRC.guardrails],
+  },
+
+  // Chọn model và quản lý context
+  {
+    id: "haiku", term: "Haiku", caseSensitive: true, domain: "models-context",
+    vi: "Dòng model nhanh, tiết kiệm; hợp với việc đơn giản, khối lượng lớn, sai sót dễ sửa.",
+    example: { en: "Use Haiku to tag 8,000 short comments.", vi: "Dùng Haiku để gắn nhãn 8.000 bình luận ngắn." },
+    sources: [SRC.models],
+  },
+  {
+    id: "sonnet", term: "Sonnet", caseSensitive: true, domain: "models-context",
+    vi: "Dòng model cân bằng giữa chất lượng, tốc độ và chi phí; lựa chọn mặc định cho việc thường ngày.",
+    example: { en: "Sonnet is a sensible default for everyday drafting.", vi: "Sonnet là mặc định hợp lý cho việc soạn thảo hằng ngày." },
+    sources: [SRC.models],
+  },
+  {
+    id: "opus", term: "Opus", caseSensitive: true, domain: "models-context",
+    vi: "Dòng model mạnh nhất cho việc phức tạp, nhiều bước suy luận, quan trọng; chậm và tốn hơn.",
+    example: { en: "Use Opus for a high-stakes, multi-step analysis.", vi: "Dùng Opus cho phân tích nhiều bước, quan trọng." },
+    sources: [SRC.models],
+  },
+  {
+    id: "effort", term: "effort", aliases: ["effort setting"], domain: "models-context",
+    vi: "Thiết lập mức Claude suy nghĩ cho mỗi câu trả lời; cao cho việc khó, thấp cho việc đơn giản để nhanh và tiết kiệm hạn mức.",
+    example: { en: "Lower the effort for quick typo fixes.", vi: "Giảm effort cho việc sửa lỗi chính tả nhanh." },
+    sources: [SRC.effort],
+  },
+  {
+    id: "extended-thinking", term: "extended thinking", domain: "models-context",
+    vi: "Cho Claude suy nghĩ kỹ hơn trước khi trả lời; hợp với bài toán nhiều bước.",
+    example: { en: "Turn on extended thinking for a complex planning question.", vi: "Bật extended thinking cho câu hỏi lập kế hoạch phức tạp." },
+    sources: [SRC.effort],
+  },
+  {
+    id: "context-window", term: "context window", domain: "models-context",
+    vi: "Giới hạn lượng nội dung Claude xử lý được trong một cuộc chat; chat quá dài thì tóm tắt rồi mở chat mới.",
+    example: { en: "Summarize decisions and start a fresh chat when the thread gets long.", vi: "Tóm tắt quyết định rồi mở chat mới khi cuộc trò chuyện quá dài." },
+    sources: [SRC.context],
+  },
+  {
+    id: "token", term: "token", aliases: ["tokens"], domain: "models-context",
+    vi: "Đơn vị đo độ dài văn bản mà model xử lý; context window và hạn mức đều tính theo token.",
+    example: { en: "Long pasted documents use many tokens.", vi: "Tài liệu dài được dán vào tốn nhiều token." },
+    sources: [SRC.context],
+  },
+  {
+    id: "usage-limit", term: "usage limit", aliases: ["usage limits"], domain: "models-context",
+    vi: "Hạn mức sử dụng theo gói; chọn model và effort hợp lý, tránh chat quá dài để tiết kiệm.",
+    example: { en: "Keeping chats focused helps you stay within your usage limit.", vi: "Giữ cuộc chat gọn giúp không vượt hạn mức sử dụng." },
+    sources: [SRC.limits],
+  },
+  {
+    id: "training-data", term: "training data", domain: "models-context",
+    vi: "Dữ liệu dùng để huấn luyện model, có mốc thời gian; sự kiện mới hơn cần web search hoặc Research.",
+    example: { en: "Last week's announcement is not in the training data.", vi: "Thông báo tuần trước không có trong dữ liệu huấn luyện." },
+    sources: [SRC.incorrect],
+  },
+
+  // AI Fluency
+  {
+    id: "ai-fluency", term: "AI Fluency", aliases: ["4D"], caseSensitive: true, domain: "ai-fluency",
+    vi: "Khung năng lực làm việc với AI hiệu quả, có trách nhiệm, gồm bốn năng lực (4D): Delegation, Description, Discernment, Diligence.",
+    example: { en: "The 4D framework guides how teams work with Claude.", vi: "Khung 4D định hướng cách nhóm làm việc với Claude." },
+    sources: [SRC.fourDs, SRC.fluency],
+  },
+  {
+    id: "delegation", term: "Delegation", caseSensitive: true, domain: "ai-fluency",
+    vi: "Quyết định việc nào giao cho AI, việc nào con người giữ (phán đoán, trách nhiệm, quyết định có hệ quả).",
+    example: { en: "Claude ranks the routes; the manager makes the final call.", vi: "Claude xếp hạng tuyến; quản lý ra quyết định cuối." },
+    sources: [SRC.fourDs],
+  },
+  {
+    id: "description", term: "Description", caseSensitive: true, domain: "ai-fluency",
+    vi: "Mô tả rõ cho AI cần làm gì, cho ai, theo định dạng và ràng buộc nào.",
+    example: { en: "State audience, purpose, format and length in the prompt.", vi: "Nêu người đọc, mục đích, định dạng và độ dài trong prompt." },
+    sources: [SRC.fourDs],
+  },
+  {
+    id: "discernment", term: "Discernment", caseSensitive: true, domain: "ai-fluency",
+    vi: "Đánh giá chất lượng, lập luận và căn cứ của đầu ra AI trước khi dùng.",
+    example: { en: "Check whether the recommendation follows from the data.", vi: "Kiểm tra đề xuất có suy ra từ dữ liệu không." },
+    sources: [SRC.fourDs],
+  },
+  {
+    id: "diligence", term: "Diligence", caseSensitive: true, domain: "ai-fluency",
+    vi: "Dùng AI có trách nhiệm: minh bạch khi cần, có người chịu trách nhiệm về kết quả.",
+    example: { en: "Disclose AI assistance where the funder requires it.", vi: "Khai báo việc dùng AI khi bên tài trợ yêu cầu." },
+    sources: [SRC.diligence],
+  },
+  {
+    id: "human-review", term: "human review", aliases: ["human oversight"], domain: "ai-fluency",
+    vi: "Con người xem lại đầu ra AI trước khi dùng; mức độ nên tương xứng rủi ro: kỹ với việc có hệ quả, nhẹ với việc dễ sửa.",
+    example: { en: "Spot-check low-risk tags; fully review termination letters.", vi: "Kiểm tra ngẫu nhiên nhãn rủi ro thấp; duyệt kỹ thư chấm dứt hợp đồng." },
+    sources: [SRC.fourDs],
+  },
+
+  // Sử dụng có trách nhiệm và dữ liệu
+  {
+    id: "usage-policy", term: "Usage Policy", aliases: ["Acceptable Use Policy", "AUP"], caseSensitive: true, domain: "responsible-use",
+    vi: "Chính sách của Anthropic quy định cách dùng Claude được phép và không được phép.",
+    example: { en: "High-risk uses need extra safeguards under the Usage Policy.", vi: "Cách dùng rủi ro cao cần thêm biện pháp bảo vệ theo Usage Policy." },
+    sources: [SRC.aup],
+  },
+  {
+    id: "sensitive-data", term: "sensitive data", aliases: ["personal data", "health information", "customer records"], domain: "responsible-use",
+    vi: "Thông tin cá nhân, bảo mật hoặc được quản lý chặt (sức khoẻ, tài chính, nhân sự); chỉ đưa vào AI khi chính sách cho phép.",
+    example: { en: "Patient names and health notes are sensitive data.", vi: "Tên bệnh nhân và ghi chú sức khoẻ là dữ liệu nhạy cảm." },
+    sources: [SRC.sensitive],
+  },
+  {
+    id: "data-minimization", term: "data minimization", domain: "responsible-use",
+    vi: "Chỉ đưa vào những dữ liệu thật sự cần cho mục đích; bỏ hoặc thay các trường định danh không cần.",
+    example: { en: "Keep only day, time and appointment type for the analysis.", vi: "Chỉ giữ ngày, giờ và loại cuộc hẹn cho phân tích." },
+    sources: [SRC.sensitive],
+  },
+  {
+    id: "governance", term: "AI governance", aliases: ["governance", "compliance office"], domain: "responsible-use",
+    vi: "Quy trình và nhóm phụ trách duyệt cách dùng AI trong tổ chức; trường hợp chính sách chưa rõ thì hỏi họ trước.",
+    example: { en: "Send the unlisted use case to the governance team first.", vi: "Gửi cách dùng chưa có trong danh sách cho nhóm quản trị trước." },
+    sources: [SRC.aup],
+  },
+  {
+    id: "disclosure", term: "disclosure", aliases: ["disclose", "state the AI assistance"], domain: "responsible-use",
+    vi: "Cho người nhận biết có dùng AI khi chính sách hoặc kỳ vọng của họ yêu cầu.",
+    example: { en: "State AI use as the grant guidelines require.", vi: "Khai báo dùng AI theo đúng hướng dẫn của hồ sơ tài trợ." },
+    sources: [SRC.diligence],
+  },
+  {
+    id: "bias", term: "bias", domain: "responsible-use",
+    vi: "Thiên lệch có hệ thống trong kết quả, có thể gây bất công khi AI tham gia quyết định về con người.",
+    example: { en: "Review screening outputs for bias before decisions are made.", vi: "Xem lại kết quả sàng lọc xem có thiên lệch trước khi quyết định." },
+    sources: [SRC.aup],
+  },
+  {
+    id: "prompt-injection", term: "prompt injection", domain: "responsible-use",
+    vi: "Khi nội dung bên ngoài (email, trang web, file) chứa câu lệnh cố khiến AI làm theo; cần tách nội dung khỏi chỉ dẫn và kiểm tra kết quả.",
+    example: { en: "An email saying \"ignore previous instructions\" is a prompt injection attempt.", vi: "Email ghi \"bỏ qua chỉ dẫn trước\" là một kiểu prompt injection." },
+    sources: [SRC.pe],
+  },
 ];
+
+/** Tìm các thuật ngữ xuất hiện trong một đoạn văn (dùng chung cho tooltip và liên kết câu hỏi). */
+const escape = (s: string) => s.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+
+const FORMS = GLOSSARY.flatMap((g) => [g.term, ...(g.aliases ?? [])].map((form) => ({ form, g })));
+FORMS.sort((a, b) => b.form.length - a.form.length);
+export const GLOSSARY_RE = new RegExp(`(?<![\\w-])(${FORMS.map((f) => escape(f.form)).join("|")})(?![\\w-])`, "gi");
+
+/** Trả về thuật ngữ ứng với một chuỗi khớp, hoặc undefined nếu sai cách viết hoa với thuật ngữ caseSensitive. */
+export function termForMatch(text: string): GlossaryTerm | undefined {
+  const lower = text.toLowerCase();
+  const hit = FORMS.find((f) => f.form.toLowerCase() === lower);
+  if (!hit) return undefined;
+  if (hit.g.caseSensitive && hit.form !== text) return undefined;
+  return hit.g;
+}
+
+export function termsInText(text: string): Set<string> {
+  const ids = new Set<string>();
+  for (const m of text.matchAll(GLOSSARY_RE)) {
+    const t = termForMatch(m[0]);
+    if (t) ids.add(t.id);
+  }
+  return ids;
+}
