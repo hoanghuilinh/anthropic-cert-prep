@@ -127,15 +127,15 @@
     "options": [
       {
         "key": "A",
-        "en": "Repeat the same request until a simpler answer appears.",
-        "vi": "Lặp lại cùng yêu cầu cho đến khi ra câu trả lời đơn giản hơn.",
-        "why": "Sai. Prompt không đổi thì Claude vẫn không biết người đọc là ai; kết quả chỉ ngẫu nhiên thay đổi."
-      },
-      {
-        "key": "B",
         "en": "State the audience and purpose: explain it for 10-year-olds in a short lesson, using everyday examples.",
         "vi": "Nêu rõ người đọc và mục đích: giải thích cho trẻ 10 tuổi trong một bài học ngắn, dùng ví dụ đời thường.",
         "why": "Đúng. Cho Claude biết người đọc, mục đích và cách trình bày giúp câu trả lời đúng mức độ."
+      },
+      {
+        "key": "B",
+        "en": "Repeat the same request until a simpler answer appears.",
+        "vi": "Lặp lại cùng yêu cầu cho đến khi ra câu trả lời đơn giản hơn.",
+        "why": "Sai. Prompt không đổi thì Claude vẫn không biết người đọc là ai; kết quả chỉ ngẫu nhiên thay đổi."
       },
       {
         "key": "C",
@@ -151,7 +151,7 @@
       }
     ],
     "answer": [
-      "B"
+      "A"
     ],
     "keywords": [
       {
@@ -260,9 +260,9 @@
       },
       {
         "key": "B",
-        "en": "Repeat the disclaimer requirement together with the style decisions already agreed, in a single message.",
-        "vi": "Nhắc lại yêu cầu về câu miễn trừ cùng các quyết định văn phong đã thống nhất, trong một tin nhắn.",
-        "why": "Đúng. Yêu cầu từ đầu một cuộc chat dài có thể bị lấn át; nhắc lại cùng lúc giữ được thành quả và bổ sung phần thiếu."
+        "en": "Skip the disclaimer, since the style matters more.",
+        "vi": "Bỏ câu miễn trừ vì văn phong quan trọng hơn.",
+        "why": "Sai. Bỏ qua một yêu cầu bắt buộc của chính nhiệm vụ."
       },
       {
         "key": "C",
@@ -272,13 +272,13 @@
       },
       {
         "key": "D",
-        "en": "Skip the disclaimer, since the style matters more.",
-        "vi": "Bỏ câu miễn trừ vì văn phong quan trọng hơn.",
-        "why": "Sai. Bỏ qua một yêu cầu bắt buộc của chính nhiệm vụ."
+        "en": "Repeat the disclaimer requirement together with the style decisions already agreed, in a single message.",
+        "vi": "Nhắc lại yêu cầu về câu miễn trừ cùng các quyết định văn phong đã thống nhất, trong một tin nhắn.",
+        "why": "Đúng. Yêu cầu từ đầu một cuộc chat dài có thể bị lấn át; nhắc lại cùng lúc giữ được thành quả và bổ sung phần thiếu."
       }
     ],
     "answer": [
-      "B"
+      "D"
     ],
     "keywords": [
       {

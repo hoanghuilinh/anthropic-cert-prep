@@ -69,6 +69,18 @@ export function QuestionCard({
           <RichText text={q.stem.en} marks={stemMarks} />
         </p>
         {showVi && <p className="vi">{q.stem.vi}</p>}
+        {q.steps && (
+          <ol className="steps">
+            {q.steps.map((s, i) => (
+              <li key={i}>
+                <span className="en">
+                  <RichText text={s.en} />
+                </span>
+                {showVi && <span className="vi">{s.vi}</span>}
+              </li>
+            ))}
+          </ol>
+        )}
       </div>
 
       {!checked && q.keywords.length > 0 && (

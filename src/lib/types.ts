@@ -39,6 +39,11 @@ export interface Question {
   domain: string;
   type: "single" | "multi";
   stem: Bilingual;
+  /**
+   * Chỉ dùng cho câu sắp xếp thứ tự: các bước (đánh số 1..n theo thứ tự hiển thị).
+   * Khi có steps, mỗi đáp án là một thứ tự, ví dụ "3, 1, 4, 2" (en và vi giống nhau).
+   */
+  steps?: Bilingual[];
   options: Option[];
   /** Các key đúng. single: đúng 1 phần tử; multi: từ 2 phần tử trở lên. */
   answer: OptionKey[];

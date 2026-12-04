@@ -59,6 +59,17 @@ for (const { file, certSlug, domain: fileDomain } of files) {
     if (q.type === "multi" && answer.length < 2) err("multi phải có từ 2 đáp án đúng");
 
     const correctText = q.options.filter((o) => answer.includes(o.key)).map((o) => o.en.toLowerCase());
+    if (q.steps) {
+      const n = q.steps.length;
+      if (n < 3) err("câu thứ tự cần ít nhất 3 bước");
+      for (const s of q.steps) if (!s.en || !s.vi) err("bước thiếu en hoặc vi");
+      for (const o of q.options) {
+        const seq = o.en.split(",").map((x) => Number(x.trim()));
+        const ok = seq.length === n && new Set(seq).size === n && seq.every((x) => x >= 1 && x <= n);
+        if (!ok) err(`đáp án ${o.key} không phải một thứ tự hợp lệ của 1..${n}`);
+      }
+      if (q.type !== "single") err("câu thứ tự phải là single");
+    }
     const stems = (q.keywords ?? []).map((k) => k.stem.toLowerCase());
     if (new Set(stems).size !== stems.length) err("hai cặp từ khoá dùng trùng cụm trong đề (chỉ hiện được một số)");
     for (const k of q.keywords ?? []) {

@@ -17,15 +17,15 @@
       },
       {
         "key": "B",
-        "en": "Research, which investigates many sources and returns a report with citations.",
-        "vi": "Research, tính năng tìm hiểu nhiều nguồn và trả về báo cáo có trích dẫn.",
-        "why": "Đúng. Câu hỏi cần thông tin mới, từ nhiều nguồn, có trích dẫn: đúng thế mạnh của Research."
-      },
-      {
-        "key": "C",
         "en": "An artifact.",
         "vi": "Một artifact.",
         "why": "Sai. Artifact là nơi hiển thị nội dung Claude tạo ra, không tự tìm thông tin mới."
+      },
+      {
+        "key": "C",
+        "en": "Research, which investigates many sources and returns a report with citations.",
+        "vi": "Research, tính năng tìm hiểu nhiều nguồn và trả về báo cáo có trích dẫn.",
+        "why": "Đúng. Câu hỏi cần thông tin mới, từ nhiều nguồn, có trích dẫn: đúng thế mạnh của Research."
       },
       {
         "key": "D",
@@ -35,7 +35,7 @@
       }
     ],
     "answer": [
-      "B"
+      "C"
     ],
     "keywords": [
       {
