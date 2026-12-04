@@ -8,5 +8,6 @@ import batch0096 from "./0096-0120.json";
 import batch0121 from "./0121-0145.json";
 import batch0146 from "./0146-0170.json";
 import batch0171 from "./0171-0195.json";
+import batch0196 from "./0196-0220.json";
 
-export const CCAO_F_TEAM: Question[] = [batch0001, batch0021, batch0046, batch0071, batch0096, batch0121, batch0146, batch0171].flat() as Question[];
+export const CCAO_F_TEAM: Question[] = [batch0001, batch0021, batch0046, batch0071, batch0096, batch0121, batch0146, batch0171, batch0196].flat() as Question[];
