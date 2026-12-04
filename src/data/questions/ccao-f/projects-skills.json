@@ -363,5 +363,251 @@
         "url": "https://support.claude.com/en/articles/11817273-use-claude-s-chat-search-and-memory-to-build-on-previous-context"
       }
     ]
+  },
+  {
+    "id": "ccao-f-036",
+    "cert": "CCAO-F",
+    "domain": "projects-skills",
+    "type": "single",
+    "stem": {
+      "en": "Four account managers on a Team plan each uploaded their own copies of the client style guide and pricing sheet into separate Projects. The copies have drifted apart, and clients notice inconsistent proposals. What is the simplest way to keep everyone aligned?",
+      "vi": "Bốn quản lý khách hàng trong gói Team mỗi người tự tải bản sao hướng dẫn văn phong và bảng giá của khách hàng vào Project riêng. Các bản sao dần lệch nhau, và khách hàng nhận thấy các đề xuất không nhất quán. Cách đơn giản nhất để mọi người thống nhất là gì?"
+    },
+    "options": [
+      {
+        "key": "A",
+        "en": "Keep one Project with the current files and instructions and share it with all four managers.",
+        "vi": "Giữ một Project với file và instructions hiện hành, rồi chia sẻ cho cả bốn quản lý.",
+        "why": "Đúng. Một Project dùng chung là một nguồn duy nhất cho instructions và tài liệu, nên không còn bản sao lệch nhau."
+      },
+      {
+        "key": "B",
+        "en": "Ask each manager to compare their files with the others every Friday.",
+        "vi": "Yêu cầu mỗi người so file của mình với người khác vào thứ Sáu hằng tuần.",
+        "why": "Sai. Vẫn giữ bốn bản sao, chỉ thêm việc thủ công dễ quên."
+      },
+      {
+        "key": "C",
+        "en": "Tell Claude in each chat which manager's version is correct.",
+        "vi": "Nói với Claude trong từng chat bản của ai là đúng.",
+        "why": "Sai. Phụ thuộc trí nhớ từng lần và không sửa được các bản sao cũ."
+      },
+      {
+        "key": "D",
+        "en": "Stop using Projects and paste the files into each chat.",
+        "vi": "Thôi dùng Project, dán file vào từng chat.",
+        "why": "Sai. Càng nhiều bản sao rời rạc hơn."
+      }
+    ],
+    "answer": [
+      "A"
+    ],
+    "keywords": [
+      {
+        "stem": "copies have drifted apart",
+        "option": "Keep one Project with the current files"
+      }
+    ],
+    "tip": "Đề có \"mỗi người một bản sao, dần lệch nhau\" thì chọn \"một Project dùng chung, chia sẻ cho cả nhóm\".",
+    "asks": "Cách giữ một nguồn tài liệu và hướng dẫn thống nhất cho cả nhóm.",
+    "lessonRef": "projects-skills/shared-templates",
+    "trapTags": [
+      "partial-fix",
+      "wrong-feature"
+    ],
+    "sources": [
+      {
+        "title": "Manage project visibility and sharing",
+        "url": "https://support.claude.com/en/articles/9519189-manage-project-visibility-and-sharing"
+      }
+    ]
+  },
+  {
+    "id": "ccao-f-037",
+    "cert": "CCAO-F",
+    "domain": "projects-skills",
+    "type": "multi",
+    "stem": {
+      "en": "A marketing associate is deciding where to put different kinds of reusable context. Which TWO pairings of need and feature are correct? (Choose two.)",
+      "vi": "Một nhân viên marketing đang quyết định nên đặt các loại bối cảnh dùng lại ở đâu. HAI cặp nhu cầu – tính năng nào đúng? (Chọn hai.)"
+    },
+    "options": [
+      {
+        "key": "A",
+        "en": "An ongoing client account with its own brief and reference files: a Project.",
+        "vi": "Một tài khoản khách hàng lâu dài có brief và tài liệu riêng: một Project.",
+        "why": "Đúng. Project gom instructions và tài liệu cho một mảng việc kéo dài."
+      },
+      {
+        "key": "B",
+        "en": "A one-off private question she does not want remembered: Memory.",
+        "vi": "Một câu hỏi riêng tư một lần mà cô không muốn được nhớ: Memory.",
+        "why": "Sai. Memory làm điều ngược lại; trường hợp này hợp với incognito chat."
+      },
+      {
+        "key": "C",
+        "en": "A repeatable checklist for formatting social posts, used across many chats: a Skill.",
+        "vi": "Một checklist định dạng bài mạng xã hội lặp lại, dùng ở nhiều chat: một Skill.",
+        "why": "Đúng. Skill dành cho quy trình lặp lại dùng ở nhiều nơi."
+      },
+      {
+        "key": "D",
+        "en": "Long-term writing preferences: an incognito chat.",
+        "vi": "Sở thích viết lâu dài: một incognito chat.",
+        "why": "Sai. Incognito không lưu gì, nên không giữ được sở thích lâu dài."
+      },
+      {
+        "key": "E",
+        "en": "Getting today's competitor news: a Project.",
+        "vi": "Lấy tin đối thủ hôm nay: một Project.",
+        "why": "Sai. Tin mới cần web search hoặc Research, Project không tự tra cứu web."
+      }
+    ],
+    "answer": [
+      "A",
+      "C"
+    ],
+    "keywords": [
+      {
+        "stem": "different kinds of reusable context",
+        "option": "its own brief and reference files"
+      },
+      {
+        "stem": "Which TWO pairings",
+        "option": "repeatable checklist"
+      }
+    ],
+    "tip": "Project = một mảng việc có tài liệu riêng; Skill = quy trình lặp lại; Memory = thông tin về bạn; incognito = không lưu gì.",
+    "asks": "Ghép đúng nhu cầu với tính năng Project, Skill, Memory, incognito.",
+    "lessonRef": "projects-skills/what-are-projects",
+    "trapTags": [
+      "wrong-feature"
+    ],
+    "sources": [
+      {
+        "title": "What are projects?",
+        "url": "https://support.claude.com/en/articles/9517075-what-are-projects"
+      },
+      {
+        "title": "What are Skills?",
+        "url": "https://support.claude.com/en/articles/12512176-what-are-skills"
+      }
+    ]
+  },
+  {
+    "id": "ccao-f-038",
+    "cert": "CCAO-F",
+    "domain": "projects-skills",
+    "type": "single",
+    "stem": {
+      "en": "A Project's knowledge contains both last year's and this year's price list. Claude sometimes quotes old prices and sometimes new ones. What is the best fix?",
+      "vi": "Phần tài liệu của một Project chứa cả bảng giá năm ngoái lẫn năm nay. Claude lúc báo giá cũ, lúc báo giá mới. Cách sửa tốt nhất là gì?"
+    },
+    "options": [
+      {
+        "key": "A",
+        "en": "Ask Claude to average the two prices.",
+        "vi": "Nhờ Claude lấy trung bình hai mức giá.",
+        "why": "Sai. Giá trung bình không phải giá thật nào cả."
+      },
+      {
+        "key": "B",
+        "en": "Add a third price list to break the tie.",
+        "vi": "Thêm bảng giá thứ ba để phân định.",
+        "why": "Sai. Thêm tài liệu mâu thuẫn chỉ làm rối hơn."
+      },
+      {
+        "key": "C",
+        "en": "Remind Claude to use new prices whenever an answer looks wrong.",
+        "vi": "Nhắc Claude dùng giá mới mỗi khi thấy câu trả lời sai.",
+        "why": "Sai. Chỉ sửa từng lần; tài liệu mâu thuẫn vẫn còn nguyên."
+      },
+      {
+        "key": "D",
+        "en": "Remove the outdated price list from the Project and state in the instructions which file is authoritative.",
+        "vi": "Gỡ bảng giá cũ khỏi Project và ghi rõ trong instructions file nào là chuẩn.",
+        "why": "Đúng. Xoá nguồn mâu thuẫn và nói rõ tài liệu chuẩn giúp câu trả lời nhất quán."
+      }
+    ],
+    "answer": [
+      "D"
+    ],
+    "keywords": [
+      {
+        "stem": "both last year's and this year's price list",
+        "option": "Remove the outdated price list"
+      }
+    ],
+    "tip": "Đề có \"tài liệu cũ và mới cùng nằm trong Project\" thì chọn \"gỡ bản cũ, ghi rõ bản chuẩn\".",
+    "asks": "Cách xử lý tài liệu mâu thuẫn trong Project.",
+    "lessonRef": "projects-skills/project-instructions",
+    "trapTags": [
+      "partial-fix",
+      "plausible-but-unrelated"
+    ],
+    "sources": [
+      {
+        "title": "How can I create and manage projects?",
+        "url": "https://support.claude.com/en/articles/9519177-how-can-i-create-and-manage-projects"
+      }
+    ]
+  },
+  {
+    "id": "ccao-f-039",
+    "cert": "CCAO-F",
+    "domain": "projects-skills",
+    "type": "single",
+    "stem": {
+      "en": "With Memory turned on, Claude keeps writing in a formal tone for an analyst who now prefers a casual tone for internal notes. The old preference seems to have been remembered. What should she do?",
+      "vi": "Khi bật Memory, Claude cứ viết giọng trang trọng cho một chuyên viên, trong khi giờ cô muốn giọng thân mật cho ghi chú nội bộ. Có vẻ sở thích cũ đã được ghi nhớ. Cô nên làm gì?"
+    },
+    "options": [
+      {
+        "key": "A",
+        "en": "Delete her account and start over.",
+        "vi": "Xoá tài khoản và làm lại từ đầu.",
+        "why": "Sai. Phản ứng quá mức cho một thiết lập có thể sửa."
+      },
+      {
+        "key": "B",
+        "en": "Use only incognito chats from now on.",
+        "vi": "Từ nay chỉ dùng incognito chat.",
+        "why": "Sai. Mất hết lợi ích của Memory chỉ vì một chi tiết sai."
+      },
+      {
+        "key": "C",
+        "en": "Review what Claude has remembered and correct or remove the outdated tone preference.",
+        "vi": "Xem lại những gì Claude đã ghi nhớ và sửa hoặc xoá sở thích giọng văn cũ.",
+        "why": "Đúng. Memory có thể được xem lại và chỉnh sửa, nên sửa đúng chỗ sai là cách gọn nhất."
+      },
+      {
+        "key": "D",
+        "en": "Add \"be casual\" to every message forever.",
+        "vi": "Thêm \"viết thân mật\" vào mọi tin nhắn mãi mãi.",
+        "why": "Sai. Vẫn để thông tin cũ mâu thuẫn trong Memory, lại tốn công mỗi lần."
+      }
+    ],
+    "answer": [
+      "C"
+    ],
+    "keywords": [
+      {
+        "stem": "The old preference seems to have been remembered",
+        "option": "correct or remove the outdated tone preference"
+      }
+    ],
+    "tip": "Đề có \"Memory nhớ sai / nhớ thông tin cũ\" thì chọn \"xem lại và sửa Memory\".",
+    "asks": "Cách xử lý khi Memory giữ một sở thích đã lỗi thời.",
+    "lessonRef": "projects-skills/memory-and-incognito",
+    "trapTags": [
+      "partial-fix",
+      "overengineering"
+    ],
+    "sources": [
+      {
+        "title": "Use chat search and memory",
+        "url": "https://support.claude.com/en/articles/11817273-use-claude-s-chat-search-and-memory-to-build-on-previous-context"
+      }
+    ]
   }
 ]

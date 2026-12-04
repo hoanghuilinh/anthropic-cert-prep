@@ -171,5 +171,62 @@
         "url": "https://academy.claude.com/courses/ai-fluency-framework-foundations"
       }
     ]
+  },
+  {
+    "id": "ccao-f-055",
+    "cert": "CCAO-F",
+    "domain": "ai-fluency",
+    "type": "single",
+    "stem": {
+      "en": "Claude analyzes six months of website data and recommends cutting the blog budget in half. Which action by the marketing lead best demonstrates the AI Fluency competency of Discernment?",
+      "vi": "Claude phân tích dữ liệu website sáu tháng và đề xuất cắt một nửa ngân sách blog. Hành động nào của trưởng nhóm marketing thể hiện rõ nhất năng lực Discernment trong AI Fluency?"
+    },
+    "options": [
+      {
+        "key": "A",
+        "en": "Accept the recommendation because the analysis looks thorough.",
+        "vi": "Chấp nhận đề xuất vì phân tích trông kỹ lưỡng.",
+        "why": "Sai. Trông kỹ không có nghĩa là đúng; đây là bỏ qua bước đánh giá."
+      },
+      {
+        "key": "B",
+        "en": "Check whether the recommendation actually follows from the data provided and flag any unsupported leaps.",
+        "vi": "Kiểm tra xem đề xuất có thật sự suy ra từ dữ liệu đã cung cấp không và chỉ ra những bước nhảy thiếu căn cứ.",
+        "why": "Đúng. Discernment là đánh giá chất lượng, lập luận và căn cứ của đầu ra AI."
+      },
+      {
+        "key": "C",
+        "en": "Rewrite the prompt so it includes the team's goals and constraints.",
+        "vi": "Viết lại prompt để có mục tiêu và ràng buộc của nhóm.",
+        "why": "Sai. Đó là Description: mô tả yêu cầu cho AI."
+      },
+      {
+        "key": "D",
+        "en": "Decide that budget decisions stay with the leadership team.",
+        "vi": "Quyết định rằng việc ngân sách do ban lãnh đạo quyết.",
+        "why": "Sai. Đó là Delegation: phân chia việc giữa người và AI."
+      }
+    ],
+    "answer": [
+      "B"
+    ],
+    "keywords": [
+      {
+        "stem": "Discernment",
+        "option": "follows from the data provided"
+      }
+    ],
+    "tip": "Discernment = đánh giá đầu ra: lập luận có căn cứ không, có khớp dữ liệu không. Đừng nhầm với Description (viết yêu cầu) hay Delegation (chia việc).",
+    "asks": "Nhận diện hành động thuộc năng lực Discernment.",
+    "lessonRef": "ai-fluency/four-ds",
+    "trapTags": [
+      "plausible-but-unrelated"
+    ],
+    "sources": [
+      {
+        "title": "AI Fluency: Discernment",
+        "url": "https://www.anthropic.com/ai-fluency/discernment"
+      }
+    ]
   }
 ]

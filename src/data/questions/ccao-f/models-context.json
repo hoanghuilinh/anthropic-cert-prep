@@ -195,5 +195,129 @@
         "url": "https://platform.claude.com/docs/en/build-with-claude/context-windows"
       }
     ]
+  },
+  {
+    "id": "ccao-f-053",
+    "cert": "CCAO-F",
+    "domain": "models-context",
+    "type": "single",
+    "stem": {
+      "en": "A sales assistant keeps the highest effort setting on for everything, including quick tasks like fixing typos and shortening subject lines. Replies feel slow and she reaches her usage limit early in the week. What should she change?",
+      "vi": "Một trợ lý bán hàng luôn để mức effort cao nhất cho mọi việc, kể cả việc nhanh như sửa lỗi chính tả hay rút gọn tiêu đề email. Câu trả lời có vẻ chậm và cô chạm giới hạn sử dụng ngay đầu tuần. Cô nên thay đổi gì?"
+    },
+    "options": [
+      {
+        "key": "A",
+        "en": "Use a lower effort setting for simple tasks and save higher effort for complex ones.",
+        "vi": "Dùng mức effort thấp cho việc đơn giản và để effort cao cho việc phức tạp.",
+        "why": "Đúng. Effort nên tương xứng với độ khó: việc đơn giản không cần suy luận sâu, lại tốn thời gian và hạn mức."
+      },
+      {
+        "key": "B",
+        "en": "Keep the highest effort and split each typo fix into several messages.",
+        "vi": "Giữ effort cao nhất và tách mỗi lần sửa lỗi thành nhiều tin nhắn.",
+        "why": "Sai. Càng tốn thêm thời gian và hạn mức."
+      },
+      {
+        "key": "C",
+        "en": "Stop using Claude for the rest of the week.",
+        "vi": "Ngừng dùng Claude đến hết tuần.",
+        "why": "Sai. Né triệu chứng thay vì sửa cách thiết lập."
+      },
+      {
+        "key": "D",
+        "en": "Turn effort to maximum and switch to the largest model as well.",
+        "vi": "Để effort tối đa và chuyển luôn sang model lớn nhất.",
+        "why": "Sai. Ngược hướng: càng chậm và tốn hạn mức hơn."
+      }
+    ],
+    "answer": [
+      "A"
+    ],
+    "keywords": [
+      {
+        "stem": "quick tasks like fixing typos",
+        "option": "lower effort setting for simple tasks"
+      }
+    ],
+    "tip": "Đề có \"việc đơn giản mà chậm, tốn hạn mức\" thì chọn \"giảm effort / model nhẹ cho việc đơn giản\".",
+    "asks": "Cách chọn mức effort cho phù hợp với độ khó của công việc.",
+    "lessonRef": "models-context/effort-and-thinking",
+    "trapTags": [
+      "model-mismatch",
+      "overengineering"
+    ],
+    "sources": [
+      {
+        "title": "Change the model, effort and thinking settings",
+        "url": "https://support.claude.com/en/articles/8664678-change-the-model-effort-and-thinking-settings"
+      },
+      {
+        "title": "Usage limit best practices",
+        "url": "https://support.claude.com/en/articles/9797557-usage-limit-best-practices"
+      }
+    ]
+  },
+  {
+    "id": "ccao-f-054",
+    "cert": "CCAO-F",
+    "domain": "models-context",
+    "type": "single",
+    "stem": {
+      "en": "A new team is setting a default model for everyday drafting, summarizing, and analysis. Some tasks are very simple and a few are high-stakes and complex. Which guidance is most sensible?",
+      "vi": "Một nhóm mới đang chọn model mặc định cho việc soạn thảo, tóm tắt và phân tích hằng ngày. Một số việc rất đơn giản, một vài việc quan trọng và phức tạp. Hướng dẫn nào hợp lý nhất?"
+    },
+    "options": [
+      {
+        "key": "A",
+        "en": "Use Haiku for everything to save cost.",
+        "vi": "Dùng Haiku cho mọi việc để tiết kiệm.",
+        "why": "Sai. Việc quan trọng, phức tạp có thể cần model mạnh hơn."
+      },
+      {
+        "key": "B",
+        "en": "Use Opus for everything because it is the most capable.",
+        "vi": "Dùng Opus cho mọi việc vì nó mạnh nhất.",
+        "why": "Sai. Tốn thời gian và chi phí không cần thiết cho việc thường ngày."
+      },
+      {
+        "key": "C",
+        "en": "Let each person pick a model at random.",
+        "vi": "Để mỗi người chọn model ngẫu nhiên.",
+        "why": "Sai. Kết quả và chi phí không kiểm soát được."
+      },
+      {
+        "key": "D",
+        "en": "Use Sonnet as the everyday default, moving to Haiku for simple bulk work and to Opus for complex, high-stakes work.",
+        "vi": "Dùng Sonnet làm mặc định hằng ngày, chuyển sang Haiku cho việc hàng loạt đơn giản và sang Opus cho việc phức tạp, quan trọng.",
+        "why": "Đúng. Sonnet cân bằng cho việc thường ngày; điều chỉnh lên hoặc xuống theo độ khó và mức quan trọng."
+      }
+    ],
+    "answer": [
+      "D"
+    ],
+    "keywords": [
+      {
+        "stem": "everyday drafting, summarizing, and analysis",
+        "option": "Sonnet as the everyday default"
+      }
+    ],
+    "tip": "Mặc định Sonnet; đơn giản, số lượng lớn thì Haiku; phức tạp, quan trọng thì Opus. \"Cho mọi việc\" là bẫy.",
+    "asks": "Nguyên tắc chọn model mặc định và khi nào đổi model.",
+    "lessonRef": "models-context/choosing-a-model",
+    "trapTags": [
+      "model-mismatch",
+      "absolute-wording"
+    ],
+    "sources": [
+      {
+        "title": "Choosing the right Claude model",
+        "url": "https://academy.claude.com/tutorials/choosing-the-right-claude-model"
+      },
+      {
+        "title": "Models overview",
+        "url": "https://platform.claude.com/docs/en/about-claude/models"
+      }
+    ]
   }
 ]

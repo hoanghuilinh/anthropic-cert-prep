@@ -307,5 +307,201 @@
         "url": "https://support.claude.com/en/articles/8325621-i-would-like-to-input-sensitive-data-into-my-chats-with-claude-who-can-view-my-conversations"
       }
     ]
+  },
+  {
+    "id": "ccao-f-050",
+    "cert": "CCAO-F",
+    "domain": "responsible-use",
+    "type": "single",
+    "stem": {
+      "en": "A nonprofit is submitting a grant application drafted with Claude's help. The funder's guidelines require applicants to state whether AI tools were used. What is the most responsible approach?",
+      "vi": "Một tổ chức phi lợi nhuận nộp hồ sơ xin tài trợ được soạn với sự hỗ trợ của Claude. Hướng dẫn của bên tài trợ yêu cầu ứng viên cho biết có dùng công cụ AI hay không. Cách làm có trách nhiệm nhất là gì?"
+    },
+    "options": [
+      {
+        "key": "A",
+        "en": "Leave out any mention of AI, since the final text was edited by staff.",
+        "vi": "Không nhắc gì tới AI, vì bản cuối đã được nhân viên chỉnh sửa.",
+        "why": "Sai. Bên tài trợ đã yêu cầu khai báo; bỏ qua là vi phạm hướng dẫn."
+      },
+      {
+        "key": "B",
+        "en": "Say that Claude wrote the application and is responsible for its content.",
+        "vi": "Ghi rằng Claude viết hồ sơ và chịu trách nhiệm về nội dung.",
+        "why": "Sai. AI không chịu trách nhiệm thay cho tổ chức; con người phải đứng sau nội dung."
+      },
+      {
+        "key": "C",
+        "en": "State the AI assistance as the guidelines require, and make sure a named person has reviewed and stands behind the content.",
+        "vi": "Khai báo việc dùng AI theo đúng hướng dẫn, và bảo đảm có một người cụ thể đã xem lại và chịu trách nhiệm về nội dung.",
+        "why": "Đúng. Minh bạch theo yêu cầu và có người chịu trách nhiệm là hai trụ cột của việc dùng AI có trách nhiệm."
+      },
+      {
+        "key": "D",
+        "en": "Rewrite every sentence by hand so the AI use does not need to be disclosed.",
+        "vi": "Viết lại từng câu bằng tay để khỏi phải khai báo dùng AI.",
+        "why": "Sai. Mục đích là né yêu cầu minh bạch, không phải tuân thủ."
+      }
+    ],
+    "answer": [
+      "C"
+    ],
+    "keywords": [
+      {
+        "stem": "require applicants to state whether AI tools were used",
+        "option": "State the AI assistance as the guidelines require"
+      }
+    ],
+    "tip": "Đề có \"bên nhận yêu cầu khai báo dùng AI\" thì chọn \"khai báo + có người chịu trách nhiệm\".",
+    "asks": "Cách dùng AI minh bạch khi bên nhận yêu cầu khai báo.",
+    "lessonRef": "responsible-use/disclosure",
+    "trapTags": [
+      "skip-governance"
+    ],
+    "sources": [
+      {
+        "title": "Writing an AI diligence statement",
+        "url": "https://academy.claude.com/tutorials/writing-an-ai-diligence-statement"
+      }
+    ]
+  },
+  {
+    "id": "ccao-f-051",
+    "cert": "CCAO-F",
+    "domain": "responsible-use",
+    "type": "multi",
+    "stem": {
+      "en": "A manager is listing possible uses of Claude for the team. Which TWO uses most need a qualified person to review and make the final decision before anything reaches the people affected? (Choose two.)",
+      "vi": "Một quản lý đang liệt kê các cách dùng Claude cho nhóm. HAI cách dùng nào cần nhất một người có chuyên môn xem lại và ra quyết định cuối cùng trước khi tới tay người bị ảnh hưởng? (Chọn hai.)"
+    },
+    "options": [
+      {
+        "key": "A",
+        "en": "Drafting a termination letter for a specific employee.",
+        "vi": "Soạn thư chấm dứt hợp đồng cho một nhân viên cụ thể.",
+        "why": "Đúng. Ảnh hưởng nghiêm trọng tới một người và có hệ quả pháp lý; cần người có thẩm quyền quyết định."
+      },
+      {
+        "key": "B",
+        "en": "Formatting the agenda for a weekly team meeting.",
+        "vi": "Định dạng chương trình họp nhóm hằng tuần.",
+        "why": "Sai. Rủi ro thấp, sai thì sửa dễ."
+      },
+      {
+        "key": "C",
+        "en": "Suggesting team-lunch locations.",
+        "vi": "Gợi ý địa điểm ăn trưa của nhóm.",
+        "why": "Sai. Không có hệ quả đáng kể."
+      },
+      {
+        "key": "D",
+        "en": "Fixing grammar in an internal memo.",
+        "vi": "Sửa ngữ pháp trong một công văn nội bộ.",
+        "why": "Sai. Việc rủi ro thấp; xem lại nhanh là đủ."
+      },
+      {
+        "key": "E",
+        "en": "Answering a customer's question about whether to change their medication dose.",
+        "vi": "Trả lời câu hỏi của khách hàng về việc có nên đổi liều thuốc hay không.",
+        "why": "Đúng. Lời khuyên về sức khoẻ có thể gây hại; cần chuyên gia đủ trình độ quyết định."
+      }
+    ],
+    "answer": [
+      "A",
+      "E"
+    ],
+    "keywords": [
+      {
+        "stem": "qualified person to review and make the final decision",
+        "option": "termination letter"
+      },
+      {
+        "stem": "the people affected",
+        "option": "change their medication dose"
+      }
+    ],
+    "tip": "Cần người có chuyên môn quyết định khi việc ảnh hưởng lớn tới một người: việc làm, sức khoẻ, tài chính, pháp lý. Việc nội bộ dễ sửa thì không.",
+    "asks": "Nhận diện cách dùng AI có hệ quả lớn cần người quyết định.",
+    "lessonRef": "responsible-use/human-oversight",
+    "trapTags": [
+      "remove-human-review",
+      "excessive-review"
+    ],
+    "sources": [
+      {
+        "title": "Usage Policy",
+        "url": "https://www.anthropic.com/legal/aup"
+      }
+    ]
+  },
+  {
+    "id": "ccao-f-052",
+    "cert": "CCAO-F",
+    "domain": "responsible-use",
+    "type": "single",
+    "stem": {
+      "en": "An operations analyst wants to start using Claude in a new way that draws on customer account data. In which order should these steps happen?",
+      "vi": "Một chuyên viên vận hành muốn bắt đầu dùng Claude theo một cách mới có sử dụng dữ liệu tài khoản khách hàng. Các bước sau nên diễn ra theo thứ tự nào?"
+    },
+    "steps": [
+      {
+        "en": "Get approval from the responsible owner or governance group.",
+        "vi": "Xin phê duyệt từ người phụ trách hoặc nhóm quản trị."
+      },
+      {
+        "en": "Identify what data is involved and how sensitive it is.",
+        "vi": "Xác định dữ liệu nào liên quan và mức độ nhạy cảm của nó."
+      },
+      {
+        "en": "Describe the use case and who could be affected.",
+        "vi": "Mô tả cách dùng và những ai có thể bị ảnh hưởng."
+      },
+      {
+        "en": "Run a small pilot with human review of the outputs.",
+        "vi": "Chạy thử quy mô nhỏ, có người xem lại đầu ra."
+      }
+    ],
+    "options": [
+      {
+        "key": "A",
+        "en": "2, 3, 4, 1",
+        "vi": "2, 3, 4, 1",
+        "why": "Sai. Chạy thử với dữ liệu khách hàng trước khi được duyệt là vi phạm quy trình."
+      },
+      {
+        "key": "B",
+        "en": "3, 2, 1, 4",
+        "vi": "3, 2, 1, 4",
+        "why": "Đúng. Mô tả cách dùng và người bị ảnh hưởng, xác định dữ liệu, xin duyệt với đủ thông tin, rồi mới chạy thử có kiểm soát."
+      },
+      {
+        "key": "C",
+        "en": "1, 3, 2, 4",
+        "vi": "1, 3, 2, 4",
+        "why": "Sai. Xin duyệt khi chưa mô tả rõ cách dùng và dữ liệu thì bên duyệt thiếu căn cứ."
+      },
+      {
+        "key": "D",
+        "en": "3, 1, 2, 4",
+        "vi": "3, 1, 2, 4",
+        "why": "Sai. Bên duyệt cần biết dữ liệu nhạy cảm đến đâu trước khi phê duyệt."
+      }
+    ],
+    "answer": [
+      "B"
+    ],
+    "keywords": [],
+    "tip": "Cách dùng AI mới: mô tả + người bị ảnh hưởng → dữ liệu và độ nhạy cảm → xin duyệt → chạy thử có người xem lại.",
+    "asks": "Trình tự đưa một cách dùng AI mới vào tổ chức một cách có trách nhiệm.",
+    "lessonRef": "responsible-use/ai-policy",
+    "trapTags": [
+      "skip-governance"
+    ],
+    "sources": [
+      {
+        "title": "I would like to input sensitive data into my chats with Claude",
+        "url": "https://support.claude.com/en/articles/8325621-i-would-like-to-input-sensitive-data-into-my-chats-with-claude-who-can-view-my-conversations"
+      }
+    ]
   }
 ]

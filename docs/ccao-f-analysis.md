@@ -55,4 +55,6 @@ Mỗi câu gốc có kèm link tới tài liệu chính thức của Anthropic. 
 
 ## Phân bổ câu viết mới
 
+Lô 2 (20 câu, ccao-f-036…055) thêm 3 câu sắp xếp thứ tự (dạng `steps`) và 4 câu chọn 2 đáp án; tổng hiện có 55 câu, đáp án đúng của câu chọn 1 được cân đều A/B/C/D.
+
 Lô đầu (35 câu, gồm 5 câu mẫu cũ) viết theo tỷ lệ trên, làm tròn: 4 domain lớn mỗi domain 6 câu, sử dụng có trách nhiệm 5 câu, model và AI Fluency mỗi domain 3 câu; khoảng 1/5 là câu chọn 2 đáp án.

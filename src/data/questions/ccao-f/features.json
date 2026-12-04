@@ -364,5 +364,188 @@
         "url": "https://support.claude.com/en/articles/9487310-what-are-artifacts-and-how-do-i-use-them"
       }
     ]
+  },
+  {
+    "id": "ccao-f-043",
+    "cert": "CCAO-F",
+    "domain": "features",
+    "type": "single",
+    "stem": {
+      "en": "A finance assistant needs an editable budget spreadsheet with working formulas that colleagues can open and adjust. Which request fits best?",
+      "vi": "Một trợ lý tài chính cần một bảng tính ngân sách chỉnh sửa được, có công thức chạy được, để đồng nghiệp mở và điều chỉnh. Yêu cầu nào phù hợp nhất?"
+    },
+    "options": [
+      {
+        "key": "A",
+        "en": "Ask Claude to describe the budget in a long paragraph.",
+        "vi": "Nhờ Claude mô tả ngân sách trong một đoạn văn dài.",
+        "why": "Sai. Đồng nghiệp không thể mở và chỉnh một đoạn văn như bảng tính."
+      },
+      {
+        "key": "B",
+        "en": "Ask Claude to paste numbers in chat without any formulas.",
+        "vi": "Nhờ Claude dán số vào chat, không có công thức.",
+        "why": "Sai. Thiếu công thức thì đổi một số là các tổng sai ngay."
+      },
+      {
+        "key": "C",
+        "en": "Ask Claude to create the spreadsheet file with formulas, then open it and check the key formulas.",
+        "vi": "Nhờ Claude tạo file bảng tính có công thức, rồi mở ra kiểm tra các công thức chính.",
+        "why": "Đúng. Claude tạo được file như bảng tính; người dùng vẫn nên kiểm tra công thức trước khi chia sẻ."
+      },
+      {
+        "key": "D",
+        "en": "Ask Claude to remember the budget in Memory.",
+        "vi": "Nhờ Claude ghi nhớ ngân sách trong Memory.",
+        "why": "Sai. Memory không tạo ra file để chia sẻ."
+      }
+    ],
+    "answer": [
+      "C"
+    ],
+    "keywords": [
+      {
+        "stem": "editable budget spreadsheet with working formulas",
+        "option": "create the spreadsheet file with formulas"
+      }
+    ],
+    "tip": "Đề có \"cần file thật để mở, sửa, chia sẻ\" thì chọn \"nhờ Claude tạo file\" (và kiểm tra lại).",
+    "asks": "Cách lấy một file bảng tính có công thức từ Claude.",
+    "lessonRef": "features/code-execution-and-files",
+    "trapTags": [
+      "wrong-feature",
+      "partial-fix"
+    ],
+    "sources": [
+      {
+        "title": "Create and edit files with Claude",
+        "url": "https://support.claude.com/en/articles/12111783-create-and-edit-files-with-claude"
+      }
+    ]
+  },
+  {
+    "id": "ccao-f-044",
+    "cert": "CCAO-F",
+    "domain": "features",
+    "type": "multi",
+    "stem": {
+      "en": "Which TWO requests most clearly need web search turned on? (Choose two.)",
+      "vi": "HAI yêu cầu nào rõ ràng nhất là cần bật web search? (Chọn hai.)"
+    },
+    "options": [
+      {
+        "key": "A",
+        "en": "Rewrite my own paragraph in simpler words.",
+        "vi": "Viết lại đoạn văn của tôi bằng từ ngữ đơn giản hơn.",
+        "why": "Sai. Mọi thông tin đã có trong đoạn văn, không cần tra cứu."
+      },
+      {
+        "key": "B",
+        "en": "Check whether a supplier announced a price change this week.",
+        "vi": "Kiểm tra xem một nhà cung cấp có thông báo đổi giá trong tuần này không.",
+        "why": "Đúng. Thông tin mới tuần này nằm ngoài dữ liệu huấn luyện."
+      },
+      {
+        "key": "C",
+        "en": "Summarize the PDF I just uploaded.",
+        "vi": "Tóm tắt file PDF tôi vừa tải lên.",
+        "why": "Sai. Nội dung đã có trong file được tải lên."
+      },
+      {
+        "key": "D",
+        "en": "Brainstorm names for our internal newsletter.",
+        "vi": "Nghĩ tên cho bản tin nội bộ.",
+        "why": "Sai. Việc sáng tạo, không cần thông tin hiện tại."
+      },
+      {
+        "key": "E",
+        "en": "Find the confirmed dates of a trade fair that was announced yesterday.",
+        "vi": "Tìm ngày tổ chức đã xác nhận của một hội chợ vừa được công bố hôm qua.",
+        "why": "Đúng. Sự kiện mới công bố chỉ có trên web."
+      }
+    ],
+    "answer": [
+      "B",
+      "E"
+    ],
+    "keywords": [
+      {
+        "stem": "need web search",
+        "option": "announced a price change this week"
+      },
+      {
+        "stem": "turned on",
+        "option": "announced yesterday"
+      }
+    ],
+    "tip": "Cần web search khi thông tin MỚI hoặc thay đổi gần đây. Việc viết lại, tóm tắt file có sẵn hay sáng tạo thì không cần.",
+    "asks": "Nhận diện yêu cầu cần thông tin hiện tại từ web.",
+    "lessonRef": "features/research-vs-web-search",
+    "trapTags": [
+      "wrong-feature"
+    ],
+    "sources": [
+      {
+        "title": "Enable and use web search",
+        "url": "https://support.claude.com/en/articles/10684626-enable-and-use-web-search"
+      }
+    ]
+  },
+  {
+    "id": "ccao-f-045",
+    "cert": "CCAO-F",
+    "domain": "features",
+    "type": "single",
+    "stem": {
+      "en": "An employee finds a third-party project-management tool that offers a connector to Claude. The company has an IT policy for approving integrations, and this tool is not on the approved list. What should the employee do?",
+      "vi": "Một nhân viên tìm thấy một công cụ quản lý dự án bên thứ ba có connector với Claude. Công ty có chính sách IT về duyệt tích hợp, và công cụ này chưa có trong danh sách được duyệt. Nhân viên nên làm gì?"
+    },
+    "options": [
+      {
+        "key": "A",
+        "en": "Ask IT to review the connector and wait for approval before connecting it.",
+        "vi": "Đề nghị IT xem xét connector và chờ duyệt trước khi kết nối.",
+        "why": "Đúng. Connector cho Claude truy cập dữ liệu ở hệ thống khác, nên phải theo quy trình duyệt tích hợp của tổ chức."
+      },
+      {
+        "key": "B",
+        "en": "Connect it now, since the connector is offered publicly.",
+        "vi": "Kết nối ngay, vì connector được cung cấp công khai.",
+        "why": "Sai. Công khai không có nghĩa là được tổ chức cho phép."
+      },
+      {
+        "key": "C",
+        "en": "Connect it with a personal account instead.",
+        "vi": "Kết nối bằng tài khoản cá nhân thay thế.",
+        "why": "Sai. Đây là lách quy trình, dữ liệu công việc vẫn đi qua công cụ chưa duyệt."
+      },
+      {
+        "key": "D",
+        "en": "Copy the tool's data into Claude manually every day.",
+        "vi": "Hằng ngày tự chép dữ liệu của công cụ vào Claude.",
+        "why": "Sai. Vẫn đưa dữ liệu ra ngoài quy trình duyệt, chỉ là thủ công."
+      }
+    ],
+    "answer": [
+      "A"
+    ],
+    "keywords": [
+      {
+        "stem": "not on the approved list",
+        "option": "wait for approval before connecting"
+      }
+    ],
+    "tip": "Đề có \"connector / tích hợp chưa được duyệt\" thì chọn \"theo quy trình duyệt của IT trước khi kết nối\".",
+    "asks": "Cách xử lý khi muốn dùng một connector chưa được tổ chức duyệt.",
+    "lessonRef": "features/connectors",
+    "trapTags": [
+      "skip-governance"
+    ],
+    "sources": [
+      {
+        "title": "Use connectors to extend Claude's capabilities",
+        "url": "https://support.claude.com/en/articles/11176164-use-connectors-to-extend-claude-s-capabilities"
+      }
+    ]
   }
 ]

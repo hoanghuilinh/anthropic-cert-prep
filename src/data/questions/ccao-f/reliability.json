@@ -360,5 +360,191 @@
         "url": "https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails"
       }
     ]
+  },
+  {
+    "id": "ccao-f-040",
+    "cert": "CCAO-F",
+    "domain": "reliability",
+    "type": "single",
+    "stem": {
+      "en": "An office manager asks Claude to list every obligation the company has under a 30-page lease. She needs to rely on the list when planning renovations. Which request makes the list easiest to verify?",
+      "vi": "Một quản lý văn phòng nhờ Claude liệt kê mọi nghĩa vụ của công ty trong hợp đồng thuê 30 trang. Cô cần dựa vào danh sách này khi lên kế hoạch cải tạo. Yêu cầu nào giúp danh sách dễ kiểm chứng nhất?"
+    },
+    "options": [
+      {
+        "key": "A",
+        "en": "Ask for the list in fewer words.",
+        "vi": "Yêu cầu danh sách ngắn gọn hơn.",
+        "why": "Sai. Ngắn hơn không giúp kiểm chứng, thậm chí dễ bỏ sót."
+      },
+      {
+        "key": "B",
+        "en": "Ask Claude to give the clause number and a short quote for each obligation, then check them in the lease.",
+        "vi": "Yêu cầu Claude ghi số điều khoản và trích ngắn cho từng nghĩa vụ, rồi kiểm tra trong hợp đồng.",
+        "why": "Đúng. Trích dẫn kèm vị trí cho phép đối chiếu nhanh từng mục với văn bản gốc."
+      },
+      {
+        "key": "C",
+        "en": "Ask Claude how confident it is in the list.",
+        "vi": "Hỏi Claude tự tin đến mức nào về danh sách.",
+        "why": "Sai. Mức tự tin Claude tự báo không phải bằng chứng."
+      },
+      {
+        "key": "D",
+        "en": "Ask Claude to make the list sound more official.",
+        "vi": "Nhờ Claude viết danh sách nghe chính thức hơn.",
+        "why": "Sai. Giọng văn không ảnh hưởng tính chính xác."
+      }
+    ],
+    "answer": [
+      "B"
+    ],
+    "keywords": [
+      {
+        "stem": "easiest to verify",
+        "option": "give the clause number and a short quote"
+      }
+    ],
+    "tip": "Đề có \"cần kiểm chứng nội dung rút từ tài liệu dài\" thì chọn \"yêu cầu trích dẫn + vị trí, rồi đối chiếu\".",
+    "asks": "Cách yêu cầu để kết quả rút từ tài liệu dễ đối chiếu với nguồn.",
+    "lessonRef": "reliability/verify-against-source",
+    "trapTags": [
+      "ai-self-check",
+      "plausible-but-unrelated"
+    ],
+    "sources": [
+      {
+        "title": "Citations",
+        "url": "https://platform.claude.com/docs/en/build-with-claude/citations"
+      }
+    ]
+  },
+  {
+    "id": "ccao-f-041",
+    "cert": "CCAO-F",
+    "domain": "reliability",
+    "type": "single",
+    "stem": {
+      "en": "A program officer has a Claude-drafted impact report that will go to a funder. In which order should she carry out these steps?",
+      "vi": "Một cán bộ chương trình có bản báo cáo tác động do Claude soạn, sẽ gửi cho nhà tài trợ. Cô nên thực hiện các bước sau theo thứ tự nào?"
+    },
+    "steps": [
+      {
+        "en": "Send the report to the funder.",
+        "vi": "Gửi báo cáo cho nhà tài trợ."
+      },
+      {
+        "en": "List the claims and figures that the funder will rely on.",
+        "vi": "Liệt kê các nhận định và số liệu mà nhà tài trợ sẽ dựa vào."
+      },
+      {
+        "en": "Check each listed claim against the program records.",
+        "vi": "Đối chiếu từng nhận định đã liệt kê với hồ sơ chương trình."
+      },
+      {
+        "en": "Correct or remove any claim the records do not support.",
+        "vi": "Sửa hoặc bỏ mọi nhận định mà hồ sơ không xác nhận."
+      }
+    ],
+    "options": [
+      {
+        "key": "A",
+        "en": "1, 2, 3, 4",
+        "vi": "1, 2, 3, 4",
+        "why": "Sai. Gửi trước khi kiểm tra thì lỗi đã tới tay nhà tài trợ."
+      },
+      {
+        "key": "B",
+        "en": "3, 2, 1, 4",
+        "vi": "3, 2, 1, 4",
+        "why": "Sai. Chưa biết cần kiểm tra gì thì chưa thể đối chiếu, và vẫn gửi trước khi sửa."
+      },
+      {
+        "key": "C",
+        "en": "2, 3, 4, 1",
+        "vi": "2, 3, 4, 1",
+        "why": "Đúng. Xác định điều quan trọng, đối chiếu với nguồn, sửa chỗ sai, rồi mới gửi."
+      },
+      {
+        "key": "D",
+        "en": "2, 4, 3, 1",
+        "vi": "2, 4, 3, 1",
+        "why": "Sai. Không thể biết cần sửa gì trước khi đối chiếu."
+      }
+    ],
+    "answer": [
+      "C"
+    ],
+    "keywords": [],
+    "tip": "Thứ tự kiểm chứng: xác định điều quan trọng → đối chiếu nguồn → sửa → mới gửi. Bước \"gửi\" luôn ở cuối.",
+    "asks": "Trình tự kiểm chứng một bản nháp AI trước khi gửi ra ngoài.",
+    "lessonRef": "reliability/verify-against-source",
+    "trapTags": [
+      "remove-human-review"
+    ],
+    "sources": [
+      {
+        "title": "Claude is providing incorrect or misleading responses",
+        "url": "https://support.claude.com/en/articles/8525154-claude-is-providing-incorrect-or-misleading-responses-what-s-going-on"
+      }
+    ]
+  },
+  {
+    "id": "ccao-f-042",
+    "cert": "CCAO-F",
+    "domain": "reliability",
+    "type": "single",
+    "stem": {
+      "en": "A team lead wrote a prompt that turns support tickets into short incident summaries and wants the whole team to use it next month. She has only tried it on two easy tickets. What should she do before rollout?",
+      "vi": "Một trưởng nhóm viết prompt biến ticket hỗ trợ thành bản tóm tắt sự cố ngắn và muốn cả nhóm dùng từ tháng sau. Cô mới thử trên hai ticket dễ. Cô nên làm gì trước khi triển khai?"
+    },
+    "options": [
+      {
+        "key": "A",
+        "en": "Roll it out and collect complaints.",
+        "vi": "Triển khai luôn rồi thu thập phàn nàn.",
+        "why": "Sai. Để người dùng thật phát hiện lỗi là chậm và rủi ro."
+      },
+      {
+        "key": "B",
+        "en": "Try it once more on another easy ticket.",
+        "vi": "Thử thêm một lần với một ticket dễ khác.",
+        "why": "Sai. Vẫn chưa thấy prompt xử lý ca khó thế nào."
+      },
+      {
+        "key": "C",
+        "en": "Make the prompt much longer to cover every possibility.",
+        "vi": "Viết prompt dài hơn nhiều để bao mọi khả năng.",
+        "why": "Sai. Thêm chữ mà không kiểm thử thì không biết có tốt hơn không."
+      },
+      {
+        "key": "D",
+        "en": "Gather a set of real, varied tickets including tricky ones, define what a good summary looks like, and run the prompt on all of them.",
+        "vi": "Thu thập một bộ ticket thật, đa dạng, có cả ca khó, xác định thế nào là bản tóm tắt tốt, rồi chạy prompt trên toàn bộ.",
+        "why": "Đúng. Bộ kiểm thử đại diện cùng tiêu chí rõ ràng cho thấy prompt có đủ tốt để cả nhóm dùng không."
+      }
+    ],
+    "answer": [
+      "D"
+    ],
+    "keywords": [
+      {
+        "stem": "only tried it on two easy tickets",
+        "option": "real, varied tickets including tricky ones"
+      }
+    ],
+    "tip": "Đề có \"sắp dùng rộng nhưng mới thử vài ví dụ dễ\" thì chọn \"bộ kiểm thử đa dạng + tiêu chí thành công\".",
+    "asks": "Cách kiểm tra một prompt trước khi cả nhóm dùng.",
+    "lessonRef": "reliability/testing-prompts",
+    "trapTags": [
+      "partial-fix",
+      "remove-human-review"
+    ],
+    "sources": [
+      {
+        "title": "Develop tests",
+        "url": "https://platform.claude.com/docs/en/test-and-evaluate/develop-tests"
+      }
+    ]
   }
 ]

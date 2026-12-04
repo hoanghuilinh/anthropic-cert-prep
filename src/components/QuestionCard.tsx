@@ -108,7 +108,7 @@ export function QuestionCard({
                   <span className="en">
                     <RichText text={o.en} marks={isAnswer ? optionMarks : []} />
                   </span>
-                  {showVi && <span className="vi">{o.vi}</span>}
+                  {showVi && o.vi !== o.en && <span className="vi">{o.vi}</span>}
                   {checked && (
                     <span className="why">
                       <strong>{isAnswer ? "Vì sao đúng: " : "Vì sao sai: "}</strong>
