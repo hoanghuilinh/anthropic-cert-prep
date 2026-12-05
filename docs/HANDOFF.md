@@ -77,7 +77,7 @@ Dành cho một phiên Claude Code mới (máy khác hoặc tài khoản khác),
 | `d78acef` | Bỏ chữ cái "(B)", "(E)" trong 80 dòng giải thích bộ sưu tầm (cần trước khi xáo đáp án). |
 | `86bf812` | **Thi thử:** chia câu theo tỷ lệ domain đích (trước đây theo số câu trong ngân hàng, AI Fluency chiếm 12% so với đích 7%); domain thiếu câu thì phần thiếu chia cho domain khác. Mức sẵn sàng ở Thống kê dùng cùng trọng số. **Xáo đáp án** từng câu khi bắt đầu, nhãn A, B, C theo vị trí, đáp án vẫn lưu theo mã gốc; phần xem lại dùng cùng thứ tự. |
 
-Thêm: **Ôn câu sai xáo đáp án** mỗi vòng ôn (`seededShuffle` trong `src/lib/exam.ts`, cùng nhãn A, B, C theo vị trí như Thi thử); Luyện tập giữ thứ tự gốc.
+Thêm: **lint sạch** (`c0da8ae`): đọc localStorage qua hook `useSyncExternalStore` trong `src/lib/storage.ts`, `useNow` thay `Date.now()` khi render. **Ôn câu sai xáo đáp án** mỗi vòng ôn (`seededShuffle` trong `src/lib/exam.ts`, cùng nhãn A, B, C theo vị trí như Thi thử); Luyện tập giữ thứ tự gốc.
 
 **Lưu ý khi thêm chứng chỉ mới:** khai báo `weight` cho từng domain trong `src/data/certs.ts` khi đã có số liệu đề thật; chưa có thì Thi thử chia theo số câu mỗi domain. Không viết chữ cái đáp án trong `why`, `tip` (Thi thử xáo đáp án).
 
@@ -104,7 +104,7 @@ Thêm: **Ôn câu sai xáo đáp án** mỗi vòng ôn (`seededShuffle` trong `s
 ## 4. Việc chưa làm, cần kiểm tra
 
 - [x] **Kiểm tra web thật** sau các deploy `ceb8c2f` và `9bf0858` (phiên tối 2026-12-05).
-- [ ] **Độ dài bản dịch còn chênh nhẹ:** tính cả chênh rất nhỏ thì đáp án đúng tiếng Việt vẫn dài nhất nhiều hơn tiếng Anh (bộ chính 213/602 so với 117/602). 10 câu lộ rõ (chênh trên 10%) đã cân lại (`3b6918f`), validator giờ cảnh báo câu mới. Có thể cân tiếp phần chênh nhỏ nếu muốn.
+- [x] **Độ dài bản dịch** (`d0dd822`, `72b8a4e`, `01c5b3e`): viết gọn bản tiếng Việt của đáp án đúng ở 181 câu mà đáp án đúng chỉ dài nhất ở bản tiếng Việt (bộ Claude biên soạn 52, bộ chính 124, bộ sưu tầm 5); chữ tiếng Anh không đổi. Đáp án đúng dài nhất ở bản tiếng Việt giờ thấp hơn bản tiếng Anh ở cả ba bộ: Claude biên soạn 27/221 (EN 32), bộ chính 89/602 (EN 117), sưu tầm 17/74 (EN 21). `npm run audit:vi` liệt kê câu mới vi phạm; khi dịch câu mới, giữ danh sách đó trống.
 - [ ] **Câu bộ sưu tầm có đáp án dễ tranh cãi:** x-065, x-076, x-077, x-078, x-107. Đã đọc lại; đáp án theo bản gốc và giải thích hợp lý, nên giữ nguyên. Nếu người học báo lỗi thì xem lại.
 - [ ] **Câu 327 (team):** đề chọn nhiều nhưng có câu "Each correct answer presents a complete solution" (chữ gốc). Giữ nguyên theo quy tắc.
 - [x] **Duyệt nội dung 29 bài học và 52 thuật ngữ** (`2400c95`, `cb2b6c3`).

@@ -18,6 +18,7 @@ walk(dir);
 const MARGIN = 1.1;
 const groups = {};
 const flagged = [];
+const longestOnlyVi = [];
 for (const f of files) {
   for (const q of JSON.parse(fs.readFileSync(f, "utf8"))) {
     if (q.steps || !q.options?.length) continue;
@@ -35,6 +36,7 @@ for (const f of files) {
       const longest = (k) => q.options.reduce((a, b) => (b[k].length > a[k].length ? b : a)).key;
       if (longest("en") === q.answer[0]) g.longestEn++;
       if (longest("vi") === q.answer[0]) g.longestVi++;
+      if (longest("vi") === q.answer[0] && longest("en") !== q.answer[0]) longestOnlyVi.push(q.id);
     }
   }
 }
@@ -43,3 +45,5 @@ for (const [k, g] of Object.entries(groups).sort())
   console.log(`  ${k.padEnd(14)} ${g.n} câu: EN ${g.en} | VI ${g.vi}   ·   dài nhất: EN ${g.longestEn}/${g.singles} | VI ${g.longestVi}/${g.singles}`);
 console.log(`\nCâu mà chỉ bản tiếng Việt lộ đáp án (${flagged.length}):`);
 for (const x of flagged) console.log("  " + x);
+console.log(`\nCâu chọn 1 có đáp án đúng dài nhất chỉ ở bản tiếng Việt (${longestOnlyVi.length}):`);
+if (longestOnlyVi.length) console.log("  " + longestOnlyVi.join(", "));
