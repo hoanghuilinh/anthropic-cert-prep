@@ -29,8 +29,7 @@ export const QUESTION_SETS: QuestionSet[] = [
   {
     id: "extra",
     name: "Bộ đề sưu tầm",
-    description: "Bộ đề sưu tầm thêm, đang chuẩn bị.",
-    target: 182,
+    description: "118 câu sưu tầm thêm, có bản dịch và giải thích; từ khoá và mẹo nhớ đang bổ sung dần.",
   },
 ];
 
@@ -38,7 +37,7 @@ export const QUESTION_SETS: QuestionSet[] = [
 export type QuestionSetFilter = QuestionSetId | "all";
 
 export function setOf(q: Question): QuestionSetId {
-  return q.set ?? (q.source === "ai" ? "claude" : "core");
+  return q.set ?? (q.source === "ai" ? "claude" : q.source === "extra" ? "extra" : "core");
 }
 
 export function filterBySet(questions: Question[], filter: QuestionSetFilter): Question[] {

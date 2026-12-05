@@ -41,16 +41,19 @@ export interface Question {
    * - Câu Claude tự viết: "<cert>-ai-<3 chữ số>", ví dụ "ccao-f-ai-001".
    */
   id: string;
-  /** Nguồn câu hỏi: "team" (bộ câu của team, giữ số gốc) hoặc "ai" (Claude tự viết). */
-  source: "team" | "ai";
+  /**
+   * Nguồn câu hỏi: "team" (bộ câu của team, giữ số gốc), "ai" (Claude tự viết)
+   * hoặc "extra" (bộ đề sưu tầm thêm, giữ số gốc trong bộ, id dạng "ccao-f-x-001").
+   */
+  source: "team" | "ai" | "extra";
   /** Bộ đề (xem src/data/questionSets.ts). Bỏ trống: "team" → core, "ai" → claude. */
   set?: QuestionSetId;
-  /** Chỉ câu team: thông tin bản gốc. */
+  /** Câu team và câu sưu tầm: thông tin bản gốc. */
   original?: {
     /** Số thứ tự gốc (1–810, câu thêm sau từ 811). */
     n: number;
-    /** Giải thích gốc tiếng Anh (chữ thuần, đã sửa lỗi hiển thị nếu có). */
-    explanationEn: string;
+    /** Giải thích gốc tiếng Anh (chữ thuần, đã sửa lỗi hiển thị nếu có). Bắt buộc với câu team. */
+    explanationEn?: string;
     /** Ghi chú các chỗ đã sửa so với dữ liệu thô. */
     notes?: string[];
   };

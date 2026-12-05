@@ -1,0 +1,4298 @@
+{
+ "note": "Bộ đề CCAO-F sưu tầm thêm (118 câu), trích nguyên văn từ file HTML luyện thi do người dùng cung cấp. Dữ liệu thô, không vào app trực tiếp.",
+ "questions": [
+  {
+   "n": 1,
+   "q": "You are an operations team member preparing inputs to summarize customer feedback. The feedback file mixes public quotations with personal contact details. Which preparation approach is most appropriate?",
+   "type": "single",
+   "ans": [
+    "A"
+   ],
+   "opts": [
+    {
+     "k": "A",
+     "t": "Extract only the feedback content needed for the summary, redact or anonymize personal contact details, and submit the trimmed input."
+    },
+    {
+     "k": "B",
+     "t": "Submit the entire file unchanged so Claude has complete context."
+    },
+    {
+     "k": "C",
+     "t": "Replace the feedback content with the personal contact details and ask Claude to invent the missing feedback."
+    },
+    {
+     "k": "D",
+     "t": "Strip out the feedback content and submit only the personal contact details."
+    }
+   ],
+   "ex": {
+    "vi": "Bạn ở bộ phận vận hành, chuẩn bị dữ liệu để Claude tóm tắt phản hồi khách hàng. File phản hồi trộn lẫn các trích dẫn công khai với thông tin liên hệ cá nhân. Cách chuẩn bị nào phù hợp nhất?",
+    "why": "Chỉ lấy phần nội dung phản hồi cần cho bản tóm tắt, che hoặc ẩn danh thông tin liên hệ cá nhân rồi mới gửi. Nguyên tắc tối thiểu dữ liệu: gửi đúng phần cần cho tác vụ.",
+    "opts": {
+     "B": "Gửi nguyên file: sai vì đẩy cả dữ liệu cá nhân không cần thiết cho Claude.",
+     "C": "Thay phản hồi bằng thông tin liên hệ rồi bảo Claude bịa phần còn thiếu: sai vì vừa lộ dữ liệu vừa tạo nội dung giả.",
+     "D": "Chỉ gửi thông tin liên hệ: sai vì bỏ đúng phần cần tóm tắt và chỉ giữ phần nhạy cảm."
+    }
+   }
+  },
+  {
+   "n": 2,
+   "q": "You are an operations lead integrating Claude into a multi-person team workflow. Which integration step should be performed first?",
+   "type": "single",
+   "ans": [
+    "A"
+   ],
+   "opts": [
+    {
+     "k": "A",
+     "t": "Identify where Claude adds value and where each handoff to a human occurs."
+    },
+    {
+     "k": "B",
+     "t": "Iterate the integrated workflow based on the findings from the pilot."
+    },
+    {
+     "k": "C",
+     "t": "Document the integrated workflow and onboard the rest of the team to it."
+    },
+    {
+     "k": "D",
+     "t": "Pilot the integrated workflow with a small group on representative work."
+    }
+   ],
+   "ex": {
+    "vi": "Bạn là trưởng nhóm vận hành, đưa Claude vào quy trình làm việc của một nhóm nhiều người. Bước tích hợp nào phải làm trước tiên?",
+    "why": "Xác định Claude tạo giá trị ở đâu và chỗ nào bàn giao cho con người. Phải có bản đồ này thì mới pilot, lặp và viết tài liệu được.",
+    "opts": {
+     "B": "Lặp lại quy trình dựa trên kết quả pilot: sai vì đây là bước sau pilot.",
+     "C": "Viết tài liệu và đào tạo cả nhóm: sai vì là bước cuối khi quy trình đã ổn định.",
+     "D": "Pilot với nhóm nhỏ: sai vì chưa xác định được Claude làm gì, người làm gì thì chưa có gì để pilot."
+    }
+   }
+  },
+  {
+   "n": 3,
+   "q": "You are an operations lead evaluating prompting strategies that teammates have proposed for various task types. Which two strategies represent appropriate matches between strategy and task type? (Select two.)",
+   "type": "multi",
+   "ans": [
+    "C",
+    "D"
+   ],
+   "opts": [
+    {
+     "k": "A",
+     "t": "open exploratory prompting for legal contract redlining against a clause library"
+    },
+    {
+     "k": "B",
+     "t": "rigid templated prompting for casual customer-feedback summarization with no schema"
+    },
+    {
+     "k": "C",
+     "t": "rigid templated prompting for monthly compliance reports against a fixed schema"
+    },
+    {
+     "k": "D",
+     "t": "open exploratory prompting for early-stage strategic brainstorming on a new market"
+    },
+    {
+     "k": "E",
+     "t": "rigid templated prompting for early-stage creative naming and tagline ideation"
+    }
+   ],
+   "ex": {
+    "vi": "Bạn đánh giá các cách viết prompt mà đồng nghiệp đề xuất cho từng loại việc. Hai cặp \"cách prompt – loại việc\" nào là hợp lý? (Chọn hai.)",
+    "why": "Việc có khuôn cố định (báo cáo tuân thủ theo schema cố định) hợp với prompt mẫu cứng; việc cần ý tưởng mở (brainstorm chiến lược thị trường mới) hợp với prompt mở, khám phá.",
+    "opts": {
+     "A": "Prompt mở cho việc redline hợp đồng theo thư viện điều khoản: sai vì việc này cần chuẩn chặt, phải theo mẫu.",
+     "B": "Prompt mẫu cứng cho tóm tắt phản hồi khách hàng thông thường không có schema: sai vì ép khuôn cứng cho việc không có khuôn.",
+     "E": "Prompt mẫu cứng cho đặt tên, nghĩ tagline giai đoạn đầu: sai vì sáng tạo cần không gian mở."
+    }
+   }
+  },
+  {
+   "n": 4,
+   "q": "You are setting up a Connector for a shared data source that several colleagues will use. Which Connector setup step should be performed first?",
+   "type": "single",
+   "ans": [
+    "D"
+   ],
+   "opts": [
+    {
+     "k": "A",
+     "t": "Document the Connector's purpose and the appropriate use cases for the team."
+    },
+    {
+     "k": "B",
+     "t": "Connect the data source and confirm the authentication is working as expected."
+    },
+    {
+     "k": "C",
+     "t": "Use the Connector in a representative task to evaluate its real-world utility."
+    },
+    {
+     "k": "D",
+     "t": "Confirm the Connector is approved and the data classification is appropriate."
+    }
+   ],
+   "ex": {
+    "vi": "Bạn thiết lập một Connector tới nguồn dữ liệu dùng chung cho nhiều đồng nghiệp. Bước nào phải làm trước tiên?",
+    "why": "Xác nhận Connector đã được phê duyệt và mức phân loại dữ liệu phù hợp. Kiểm tra quản trị (governance) phải đi trước mọi thao tác kết nối.",
+    "opts": {
+     "A": "Viết tài liệu mục đích và use case: sai vì làm sau khi chắc chắn được phép dùng.",
+     "B": "Kết nối và kiểm tra xác thực: sai vì kết nối trước khi được duyệt là đưa dữ liệu ra ngoài khi chưa được phép.",
+     "C": "Dùng thử trong một tác vụ thật: sai vì dùng thử cũng là đã kết nối, phải duyệt trước."
+    }
+   }
+  },
+  {
+   "n": 5,
+   "q": "You are a project manager weighing workflow steps by how much leverage Claude integration provides. Which workflow step typically offers the greatest Claude leverage in a knowledge-work team?",
+   "type": "single",
+   "ans": [
+    "A"
+   ],
+   "opts": [
+    {
+     "k": "A",
+     "t": "drafting and synthesizing across many sources for a downstream reviewer"
+    },
+    {
+     "k": "B",
+     "t": "negotiating contractual terms with external parties on behalf of the company"
+    },
+    {
+     "k": "C",
+     "t": "approving final deliverables for external publication without further review"
+    },
+    {
+     "k": "D",
+     "t": "making final personnel decisions about hiring, promotion, or termination"
+    }
+   ],
+   "ex": {
+    "vi": "Bạn là PM, cân nhắc bước nào trong quy trình được Claude hỗ trợ \"đòn bẩy\" nhiều nhất. Trong một nhóm làm việc tri thức, bước nào thường cho đòn bẩy lớn nhất?",
+    "why": "Soạn thảo và tổng hợp từ nhiều nguồn cho một người duyệt phía sau. Claude làm phần tốn công, con người vẫn giữ quyền quyết định cuối.",
+    "opts": {
+     "B": "Đàm phán điều khoản hợp đồng thay công ty: sai vì đây là quyết định có trách nhiệm pháp lý, cần con người.",
+     "C": "Duyệt sản phẩm cuối để xuất bản ra ngoài không cần xem lại: sai vì bỏ con người khỏi khâu rủi ro cao.",
+     "D": "Quyết định nhân sự cuối cùng (tuyển, thăng chức, cho nghỉ): sai vì quyết định tác động lớn đến con người, không giao cho AI."
+    }
+   }
+  },
+  {
+   "n": 6,
+   "q": "You are a Claude associate running an ethics review on a Claude-assisted deliverable before publication. Which is the correct order of review steps? (1) Confirm transparency requirements are met for the audience receiving the deliverable. (2) Document the review outcome and any changes made. (3) Identify the audience and the potential impact of the deliverable on that audience. (4) Make targeted revisions or escalate if a concern requires more authority to resolve. (5) Examine the content for unsupported generalizations, fairness concerns, and accuracy issues.",
+   "type": "single",
+   "ans": [
+    "D"
+   ],
+   "opts": [
+    {
+     "k": "A",
+     "t": "5, 3, 1, 4, 2"
+    },
+    {
+     "k": "B",
+     "t": "3, 1, 5, 4, 2"
+    },
+    {
+     "k": "C",
+     "t": "1, 3, 5, 4, 2"
+    },
+    {
+     "k": "D",
+     "t": "3, 5, 1, 4, 2"
+    }
+   ],
+   "ex": {
+    "vi": "Bạn rà soát đạo đức cho một sản phẩm có Claude hỗ trợ trước khi xuất bản. Thứ tự đúng của các bước là gì? (1) Xác nhận yêu cầu minh bạch với người nhận. (2) Ghi lại kết quả rà soát và thay đổi. (3) Xác định người nhận và tác động tiềm năng lên họ. (4) Sửa có mục tiêu hoặc chuyển cấp nếu cần thẩm quyền cao hơn. (5) Kiểm tra nội dung về khái quát hoá thiếu căn cứ, công bằng và độ chính xác.",
+    "why": "3 → 5 → 1 → 4 → 2: biết người nhận và tác động trước, rồi kiểm tra nội dung, rồi kiểm tra yêu cầu minh bạch, sửa hoặc chuyển cấp, cuối cùng ghi lại.",
+    "opts": {
+     "A": "Bắt đầu bằng kiểm tra nội dung (5): sai vì chưa biết người nhận thì không biết nên kiểm tra theo tiêu chí nào.",
+     "B": "Kiểm tra minh bạch (1) trước khi kiểm tra nội dung (5): sai thứ tự; nội dung cần được xem trước.",
+     "C": "Bắt đầu bằng minh bạch (1): sai vì chưa xác định người nhận thì chưa biết yêu cầu minh bạch là gì."
+    }
+   }
+  },
+  {
+   "n": 7,
+   "q": "A communications manager is drafting a prompt for Claude to produce a quarterly newsletter for store managers in three regions. The agreed key messages, regional details, and a prior newsletter the team liked are all available. Which prompt approach is most likely to produce a usable first draft?",
+   "type": "single",
+   "ans": [
+    "A"
+   ],
+   "opts": [
+    {
+     "k": "A",
+     "t": "Attach the prior newsletter, and ask Claude to match its tone and structure while incorporating the new key messages for the three named regions."
+    },
+    {
+     "k": "B",
+     "t": "Attach the prior newsletter and the agreed key messages, and ask Claude to produce a similar newsletter for this quarter."
+    },
+    {
+     "k": "C",
+     "t": "Provide the agreed key messages and the three regions, and ask Claude to choose an appropriate length and tone for store managers."
+    },
+    {
+     "k": "D",
+     "t": "Name the audience, the three regions, the length, the tone, and the agreed key messages, and reference the prior newsletter only as a tone example."
+    }
+   ],
+   "ex": {
+    "vi": "Quản lý truyền thông viết prompt để Claude soạn bản tin quý cho quản lý cửa hàng ở ba vùng. Đã có thông điệp chính đã thống nhất, chi tiết từng vùng và một bản tin cũ được nhóm thích. Cách viết prompt nào dễ cho bản nháp đầu dùng được nhất?",
+    "why": "Đính kèm bản tin cũ, yêu cầu Claude theo giọng văn và cấu trúc của nó, đồng thời đưa thông điệp mới cho ba vùng có nêu tên. Ví dụ mẫu + nội dung mới cụ thể là cách mạnh nhất.",
+    "opts": {
+     "B": "Đính kèm bản tin cũ và thông điệp, bảo \"làm bản tương tự\": sai vì không nêu ba vùng và không chỉ rõ phải giữ giọng văn, cấu trúc.",
+     "C": "Chỉ đưa thông điệp và ba vùng, để Claude tự chọn độ dài, giọng văn: sai vì bỏ phí bản tin mẫu và để mơ hồ.",
+     "D": "Nêu đủ mọi thứ, chỉ dùng bản tin cũ làm ví dụ giọng văn: gần đúng nhưng bỏ phí cấu trúc của bản tin mẫu mà nhóm đã thích; theo key, A tận dụng mẫu tốt hơn."
+    }
+   }
+  },
+  {
+   "n": 8,
+   "q": "You are an analyst working on a one-off complex problem that genuinely requires multi-step reasoning over an extended chain of thought. Which model is best suited to this work?",
+   "type": "single",
+   "ans": [
+    "B"
+   ],
+   "opts": [
+    {
+     "k": "A",
+     "t": "A non-Anthropic model, because the Claude lineup has no option for complex reasoning."
+    },
+    {
+     "k": "B",
+     "t": "Opus, because it is positioned as the most capable for advanced reasoning on complex specialized tasks."
+    },
+    {
+     "k": "C",
+     "t": "Haiku, because lightweight models are always preferred regardless of complexity."
+    },
+    {
+     "k": "D",
+     "t": "Any model, because reasoning depth does not vary across the lineup."
+    }
+   ],
+   "ex": {
+    "vi": "Bạn là analyst, giải một bài toán phức tạp làm một lần, thật sự cần suy luận nhiều bước với chuỗi suy nghĩ dài. Model nào phù hợp nhất?",
+    "why": "Opus, vì được định vị là model mạnh nhất cho suy luận nâng cao trên tác vụ chuyên sâu phức tạp.",
+    "opts": {
+     "A": "Model ngoài Anthropic vì Claude không có lựa chọn suy luận phức tạp: sai vì Opus chính là lựa chọn đó.",
+     "C": "Haiku vì model nhẹ luôn được ưu tiên: sai vì \"luôn\" là tuyệt đối; Haiku hợp việc đơn giản, khối lượng lớn.",
+     "D": "Model nào cũng được: sai vì năng lực suy luận khác nhau giữa các model."
+    }
+   }
+  },
+  {
+   "n": 9,
+   "q": "You are configuring a new Claude Project for a specific recurring workload. Which Project configuration step should be performed first?",
+   "type": "single",
+   "ans": [
+    "D"
+   ],
+   "opts": [
+    {
+     "k": "A",
+     "t": "Invite collaborators to the Project and confirm the appropriate access levels."
+    },
+    {
+     "k": "B",
+     "t": "Add reference materials and instructions that the Project will rely on."
+    },
+    {
+     "k": "C",
+     "t": "Test the configured Project on a representative request from the workload."
+    },
+    {
+     "k": "D",
+     "t": "Define the purpose of the Project and the recurring tasks it must support."
+    }
+   ],
+   "ex": {
+    "vi": "Bạn cấu hình một Claude Project mới cho một loại việc lặp lại. Bước cấu hình nào làm trước tiên?",
+    "why": "Xác định mục đích của Project và các tác vụ lặp lại nó phải hỗ trợ. Mọi lựa chọn sau (tài liệu, chỉ dẫn, người tham gia) đều dựa vào đó.",
+    "opts": {
+     "A": "Mời cộng tác viên và đặt quyền: sai vì chưa có Project rõ mục đích thì mời người chưa có ý nghĩa.",
+     "B": "Thêm tài liệu và chỉ dẫn: sai vì chưa biết mục đích thì không biết nên đưa tài liệu nào.",
+     "C": "Thử trên một yêu cầu thật: sai vì là bước kiểm tra cuối."
+    }
+   }
+  },
+  {
+   "n": 10,
+   "q": "An analyst has been asked to compute summary statistics from an uploaded sales data file and produce a chart for a weekly report. Which output approach best fits the task?",
+   "type": "single",
+   "ans": [
+    "D"
+   ],
+   "opts": [
+    {
+     "k": "A",
+     "t": "Ask Claude to estimate the summary statistics from a brief preview of the file, accepting unverified figures rather than running the calculations against the full uploaded dataset."
+    },
+    {
+     "k": "B",
+     "t": "Produce a written placeholder for the chart in the chat response without generating the actual visualization, leaving the weekly report without the visual output it requires."
+    },
+    {
+     "k": "C",
+     "t": "Request a narrative description of the data in the chat response without computing values, leaving the summary statistics and the chart unproduced and the weekly report incomplete."
+    },
+    {
+     "k": "D",
+     "t": "Use Code Execution to perform the calculations and generate the chart, then verify the computed results against the source data before sharing the output."
+    }
+   ],
+   "ex": {
+    "vi": "Analyst cần tính thống kê tóm tắt từ một file dữ liệu bán hàng đã tải lên và vẽ biểu đồ cho báo cáo tuần. Cách tạo output nào phù hợp nhất?",
+    "why": "Dùng Code Execution để tính và vẽ biểu đồ, rồi đối chiếu kết quả với dữ liệu gốc trước khi chia sẻ. Tính bằng code chính xác hơn để model ước lượng.",
+    "opts": {
+     "A": "Bảo Claude ước lượng từ một phần xem trước của file: sai vì số liệu không được kiểm chứng.",
+     "B": "Chỉ ghi chỗ trống cho biểu đồ: sai vì báo cáo thiếu biểu đồ cần có.",
+     "C": "Chỉ mô tả dữ liệu bằng lời, không tính: sai vì không tạo ra số liệu và biểu đồ."
+    }
+   }
+  },
+  {
+   "n": 11,
+   "q": "A business analyst is converting a sticky-note request from a stakeholder into a structured prompt for Claude. Which is the correct order of conversion steps? (1) Confirm the audience and the decision the response must support. (2) Submit the structured prompt to Claude. (3) Identify the underlying task hidden in the sticky-note language. (4) Specify the desired length, tone, and output format. (5) Add the supporting facts and constraints relevant to the task.",
+   "type": "single",
+   "ans": [
+    "C"
+   ],
+   "opts": [
+    {
+     "k": "A",
+     "t": "3, 5, 1, 4, 2"
+    },
+    {
+     "k": "B",
+     "t": "1, 3, 5, 4, 2"
+    },
+    {
+     "k": "C",
+     "t": "3, 1, 5, 4, 2"
+    },
+    {
+     "k": "D",
+     "t": "2, 3, 1, 5, 4"
+    }
+   ],
+   "ex": {
+    "vi": "Một business analyst chuyển yêu cầu ghi vội trên giấy nhớ của stakeholder thành prompt có cấu trúc. Thứ tự đúng là gì? (1) Xác nhận người đọc và quyết định mà câu trả lời phải hỗ trợ. (2) Gửi prompt cho Claude. (3) Xác định tác vụ thật ẩn sau lời ghi vội. (4) Nêu độ dài, giọng văn, định dạng. (5) Thêm dữ kiện và ràng buộc liên quan.",
+    "why": "3 → 1 → 5 → 4 → 2: hiểu tác vụ thật trước, rồi xác định người đọc và quyết định, thêm dữ kiện, quy định hình thức, cuối cùng gửi.",
+    "opts": {
+     "A": "Thêm dữ kiện (5) trước khi biết người đọc (1): sai vì không biết người đọc thì không biết dữ kiện nào liên quan.",
+     "B": "Xác định người đọc (1) trước khi hiểu tác vụ (3): sai vì phải biết việc gì đã.",
+     "D": "Gửi prompt (2) đầu tiên: sai vì gửi khi chưa có gì."
+    }
+   }
+  },
+  {
+   "n": 12,
+   "q": "You are an operations assistant asking Claude to summarize 200 weekly metric records across multiple regions. Which output format communicates the data most clearly?",
+   "type": "single",
+   "ans": [
+    "D"
+   ],
+   "opts": [
+    {
+     "k": "A",
+     "t": "a bulleted list of observations grouped by region without consistent metrics across entries"
+    },
+    {
+     "k": "B",
+     "t": "a narrative summary organized by region, describing trends and notable records in prose"
+    },
+    {
+     "k": "C",
+     "t": "a series of regional narrative briefs, each describing weekly performance in paragraph form"
+    },
+    {
+     "k": "D",
+     "t": "a structured table with one record per row and one metric per column, sorted by region"
+    }
+   ],
+   "ex": {
+    "vi": "Bạn nhờ Claude tóm tắt 200 bản ghi chỉ số hằng tuần của nhiều vùng. Định dạng output nào truyền đạt dữ liệu rõ nhất?",
+    "why": "Bảng có cấu trúc: mỗi dòng một bản ghi, mỗi cột một chỉ số, sắp theo vùng. Dữ liệu nhiều bản ghi cùng chỉ số thì bảng dễ so sánh nhất.",
+    "opts": {
+     "A": "Danh sách gạch đầu dòng theo vùng, chỉ số không nhất quán: sai vì khó so sánh.",
+     "B": "Tóm tắt văn xuôi theo vùng: sai vì 200 bản ghi bằng văn xuôi khó đọc và khó tra.",
+     "C": "Chuỗi đoạn văn cho từng vùng: sai vì cùng lý do với B."
+    }
+   }
+  },
+  {
+   "n": 13,
+   "q": "You are an operations lead sorting proposed Claude use cases by whether they are acceptable for your team to pursue. Which two proposed use cases are acceptable for the team to pursue with Claude? (Select two.)",
+   "type": "multi",
+   "ans": [
+    "B",
+    "C"
+   ],
+   "opts": [
+    {
+     "k": "A",
+     "t": "drafting a preliminary symptom summary to support a clinician's diagnostic review"
+    },
+    {
+     "k": "B",
+     "t": "drafting an internal training summary from approved internal documentation"
+    },
+    {
+     "k": "C",
+     "t": "synthesizing themes across approved customer feedback under aggregation rules"
+    },
+    {
+     "k": "D",
+     "t": "drafting a legal summary an attorney reviews before sharing with a client"
+    },
+    {
+     "k": "E",
+     "t": "summarizing performance review notes to determine promotion decisions across a team"
+    }
+   ],
+   "note": "Key B, C. D (tóm tắt pháp lý có luật sư duyệt) có thể tranh luận; đề coi tư vấn pháp lý gửi khách là vùng hạn chế.",
+   "ex": {
+    "vi": "Bạn phân loại các use case Claude được đề xuất xem nhóm có nên làm không. Hai use case nào chấp nhận được? (Chọn hai.)",
+    "why": "Tóm tắt tài liệu đào tạo nội bộ từ tài liệu đã duyệt (B) và tổng hợp chủ đề từ phản hồi khách hàng đã duyệt theo quy tắc gộp dữ liệu (C): dữ liệu được phép, rủi ro thấp, không thay con người quyết định việc hệ trọng.",
+    "opts": {
+     "A": "Soạn tóm tắt triệu chứng hỗ trợ chẩn đoán của bác sĩ: sai vì là lĩnh vực y tế rủi ro cao, cần quy trình và phê duyệt riêng.",
+     "D": "Soạn tóm tắt pháp lý cho luật sư duyệt trước khi gửi khách: sai theo đề vì là tư vấn pháp lý gửi khách hàng, lĩnh vực rủi ro cao. (Có luật sư duyệt nên có thể tranh luận, nhưng đề coi đây là vùng hạn chế.)",
+     "E": "Tóm tắt nhận xét đánh giá hiệu suất để quyết định thăng chức: sai vì dùng AI cho quyết định nhân sự."
+    }
+   }
+  },
+  {
+   "n": 14,
+   "q": "An HR business partner is configuring two separate Projects for two distinct client engagements. Which configuration best prevents context bleed between the two engagements?",
+   "type": "single",
+   "ans": [
+    "A"
+   ],
+   "opts": [
+    {
+     "k": "A",
+     "t": "Set up each Project with its own distinct memory context, knowledge sources, and instructions, and verify that information from one Project does not appear in the other Project’s responses."
+    },
+    {
+     "k": "B",
+     "t": "Use a single shared Project for both client engagements with combined memory, knowledge sources, and instructions, on the assumption that Claude will keep the two clients’ contexts separate without configuration."
+    },
+    {
+     "k": "C",
+     "t": "Configure both Projects to share the same memory context to reduce setup effort, even though shared memory between unrelated client engagements is precisely the configuration that produces context bleed."
+    },
+    {
+     "k": "D",
+     "t": "Skip Project configuration entirely and use general chats for both engagements, which provides no scoped memory contexts and offers no structural separation between the two clients’ work streams."
+    }
+   ],
+   "ex": {
+    "vi": "Một HR business partner cấu hình hai Project riêng cho hai khách hàng khác nhau. Cấu hình nào ngăn lẫn ngữ cảnh giữa hai dự án tốt nhất?",
+    "why": "Mỗi Project có bộ nhớ, nguồn tri thức và chỉ dẫn riêng, và kiểm tra rằng thông tin của Project này không xuất hiện trong câu trả lời của Project kia.",
+    "opts": {
+     "B": "Dùng chung một Project và tin Claude tự tách: sai vì không có ranh giới cấu trúc.",
+     "C": "Hai Project dùng chung bộ nhớ: sai vì chính cấu hình này gây lẫn ngữ cảnh.",
+     "D": "Bỏ Project, dùng chat thường: sai vì không có phạm vi bộ nhớ, không tách biệt."
+    }
+   }
+  },
+  {
+   "n": 15,
+   "q": "You are a knowledge worker summarizing common prompt failure patterns for the team. Which pattern most often produces vague or off-target output?",
+   "type": "single",
+   "ans": [
+    "D"
+   ],
+   "opts": [
+    {
+     "k": "A",
+     "t": "a prompt that names the task and required output format, but does not specify the intended audience"
+    },
+    {
+     "k": "B",
+     "t": "a prompt that names the role, audience, and output format, but does not state the specific task"
+    },
+    {
+     "k": "C",
+     "t": "a prompt that names the role, task, and audience, but does not specify the required output format"
+    },
+    {
+     "k": "D",
+     "t": "a prompt that names a topic but does not state the task, audience, or required output structure"
+    }
+   ],
+   "ex": {
+    "vi": "Bạn tổng hợp các lỗi prompt phổ biến cho nhóm. Kiểu prompt nào hay cho output mơ hồ, lạc đề nhất?",
+    "why": "Prompt chỉ nêu chủ đề mà không nêu tác vụ, người đọc hay cấu trúc output. Thiếu cả ba thì Claude phải tự đoán mọi thứ.",
+    "opts": {
+     "A": "Có tác vụ và định dạng, thiếu người đọc: sai vì chỉ thiếu một yếu tố, vẫn ra output khá đúng.",
+     "B": "Có vai trò, người đọc, định dạng, thiếu tác vụ: sai vì vẫn tốt hơn D, chỉ thiếu một yếu tố.",
+     "C": "Có vai trò, tác vụ, người đọc, thiếu định dạng: sai vì chỉ thiếu định dạng."
+    }
+   }
+  },
+  {
+   "n": 16,
+   "q": "A strategy manager is reviewing a Claude-generated recommendation to consolidate the company's two regional warehouses into one. The recommendation cites three sources that estimate cost savings and one source confirming that consolidation is operationally feasible. Two of the source documents also contain estimates of one-time transition costs and a stakeholder concern about regional service levels, neither of which appears in the recommendation. Which concern is most warranted?",
+   "type": "single",
+   "ans": [
+    "D"
+   ],
+   "opts": [
+    {
+     "k": "A",
+     "t": "The recommendation should be rejected because it relies on only four sources, which is insufficient for a decision of this size."
+    },
+    {
+     "k": "B",
+     "t": "The recommendation is acceptable for an initial round, but the missing material should be added in a separate appendix rather than re-prompting the original output."
+    },
+    {
+     "k": "C",
+     "t": "The recommendation is sound because every source it cites supports the consolidation conclusion, so no further review is needed."
+    },
+    {
+     "k": "D",
+     "t": "The recommendation reflects selective use of the sources and should be re-prompted to address the transition costs and service-level concern."
+    }
+   ],
+   "ex": {
+    "vi": "Quản lý chiến lược xem khuyến nghị do Claude tạo về việc gộp hai kho vùng thành một. Khuyến nghị dẫn ba nguồn ước tính tiết kiệm và một nguồn xác nhận khả thi. Hai tài liệu nguồn còn có ước tính chi phí chuyển đổi một lần và một mối lo của stakeholder về mức dịch vụ vùng, nhưng cả hai đều không có trong khuyến nghị. Mối lo nào xác đáng nhất?",
+    "why": "Khuyến nghị dùng nguồn có chọn lọc (bỏ thông tin bất lợi) và cần prompt lại để xử lý chi phí chuyển đổi và mối lo mức dịch vụ.",
+    "opts": {
+     "A": "Bác bỏ vì chỉ có bốn nguồn: sai vì vấn đề không phải số nguồn mà là bỏ sót thông tin trái chiều.",
+     "B": "Chấp nhận, thêm phần thiếu vào phụ lục: sai vì kết luận chưa cân nhắc thông tin bất lợi, phụ lục không sửa được lập luận.",
+     "C": "Khuyến nghị đúng vì mọi nguồn được dẫn đều ủng hộ: sai vì chính các nguồn đó có thông tin bị bỏ qua."
+    }
+   }
+  },
+  {
+   "n": 17,
+   "q": "A procurement manager is evaluating a Claude-generated vendor proposal summary against the original RFP. The RFP lists twelve numbered requirements across pricing, security, and service levels. How should the summary be checked for completeness?",
+   "type": "single",
+   "ans": [
+    "D"
+   ],
+   "opts": [
+    {
+     "k": "A",
+     "t": "Read the summary end to end and confirm it reads as a coherent response to the RFP, since coherent summaries typically reflect coverage of the source."
+    },
+    {
+     "k": "B",
+     "t": "Spot-check three random requirements from the RFP against the summary, since random sampling is the standard completeness check for summaries."
+    },
+    {
+     "k": "C",
+     "t": "Compare the section headings in the summary to the section headings in the RFP, since matching headings indicate matching content."
+    },
+    {
+     "k": "D",
+     "t": "Map each numbered requirement in the RFP to a section of the summary and confirm that each requirement is represented."
+    }
+   ],
+   "ex": {
+    "vi": "Quản lý mua hàng kiểm tra bản tóm tắt đề xuất nhà cung cấp do Claude tạo so với RFP gốc. RFP có 12 yêu cầu đánh số về giá, bảo mật và mức dịch vụ. Kiểm tra độ đầy đủ thế nào?",
+    "why": "Đối chiếu từng yêu cầu đánh số trong RFP với một phần của bản tóm tắt và xác nhận yêu cầu nào cũng có mặt.",
+    "opts": {
+     "A": "Đọc từ đầu đến cuối xem có mạch lạc không: sai vì mạch lạc không đồng nghĩa đầy đủ.",
+     "B": "Kiểm tra ngẫu nhiên ba yêu cầu: sai vì có danh sách 12 mục thì phải kiểm đủ.",
+     "C": "So tiêu đề các phần: sai vì tiêu đề giống không đảm bảo nội dung khớp."
+    }
+   }
+  },
+  {
+   "n": 18,
+   "q": "You are organizing connected data sources for a team and must complete the planning steps before authorizing any connection. Which two planning steps must be completed BEFORE authorizing a new Connector? (Select two.)",
+   "type": "multi",
+   "ans": [
+    "B",
+    "E"
+   ],
+   "opts": [
+    {
+     "k": "A",
+     "t": "Train every team member on the new Connector through formal training sessions."
+    },
+    {
+     "k": "B",
+     "t": "Confirm the data classification of the source and the team's permission to use it."
+    },
+    {
+     "k": "C",
+     "t": "Confirm which reports the organization wants to migrate onto the new Connector."
+    },
+    {
+     "k": "D",
+     "t": "Plan to decommission any unused legacy connectors that may still be authorized."
+    },
+    {
+     "k": "E",
+     "t": "Confirm the Connector is on the approved-vendor list maintained by IT."
+    }
+   ],
+   "ex": {
+    "vi": "Bạn sắp xếp các nguồn dữ liệu kết nối cho nhóm và phải hoàn thành các bước lập kế hoạch trước khi cấp quyền kết nối. Hai bước nào bắt buộc phải xong TRƯỚC khi cấp quyền cho Connector mới? (Chọn hai.)",
+    "why": "Xác nhận phân loại dữ liệu của nguồn và quyền của nhóm được dùng nó (B); xác nhận Connector có trong danh sách nhà cung cấp được IT phê duyệt (E). Hai bước này là điều kiện quản trị bắt buộc.",
+    "opts": {
+     "A": "Đào tạo chính thức cho mọi thành viên: sai vì không phải điều kiện trước khi cấp quyền.",
+     "C": "Xác định báo cáo nào sẽ chuyển sang Connector: sai vì là kế hoạch sử dụng, không phải điều kiện cấp quyền.",
+     "D": "Lên kế hoạch gỡ connector cũ: sai vì là việc dọn dẹp, không phải điều kiện trước."
+    }
+   }
+  },
+  {
+   "n": 19,
+   "q": "A Claude associate is evaluating whether to enable a Skill that was provided by an unfamiliar third party. Which two checks best support a sound trust decision? (Select two.)",
+   "type": "multi",
+   "ans": [
+    "B",
+    "C"
+   ],
+   "opts": [
+    {
+     "k": "A",
+     "t": "Skip the permissions review because the Skill's description sounds narrowly scoped to its stated purpose."
+    },
+    {
+     "k": "B",
+     "t": "Verify the source of the Skill against the organization's approved-Skill list before enabling it within claude.ai or any Project the team uses for its work."
+    },
+    {
+     "k": "C",
+     "t": "Review the permissions and capabilities the Skill requests and confirm that the requested access is appropriate for the task the Skill is intended to perform."
+    },
+    {
+     "k": "D",
+     "t": "Treat the Skill's appearance in a public listing as sufficient validation of its source and requested permissions."
+    },
+    {
+     "k": "E",
+     "t": "Enable the Skill based on strong reviews from external users in public forums, treating positive community feedback as a substitute for checking the source against the organization's approved list."
+    }
+   ],
+   "ex": {
+    "vi": "Một Claude associate cân nhắc bật một Skill của bên thứ ba không quen biết. Hai bước kiểm tra nào giúp quyết định tin cậy đúng đắn? (Chọn hai.)",
+    "why": "Đối chiếu nguồn của Skill với danh sách Skill được tổ chức phê duyệt (B) và xem quyền, năng lực Skill yêu cầu có phù hợp với nhiệm vụ không (C).",
+    "opts": {
+     "A": "Bỏ qua xem quyền vì mô tả nghe có vẻ hẹp: sai vì mô tả không thay thế việc kiểm tra quyền thật.",
+     "D": "Coi việc có mặt trong danh sách công khai là đủ: sai vì công khai không phải là được duyệt.",
+     "E": "Bật vì đánh giá tốt trên diễn đàn: sai vì phản hồi cộng đồng không thay thế danh sách phê duyệt."
+    }
+   }
+  },
+  {
+   "n": 20,
+   "q": "A knowledge worker often switches between Claude and another AI service while working on a long-running project. Which Claude feature most directly reduces repetitive context-setting between sessions?",
+   "type": "single",
+   "ans": [
+    "A"
+   ],
+   "opts": [
+    {
+     "k": "A",
+     "t": "Enable Memory and use the import capability to bring relevant context from the other AI service into Claude as a starting point for the project’s work."
+    },
+    {
+     "k": "B",
+     "t": "Rely on a single static Artifact pasted into each chat as the only continuity mechanism, ignoring the Memory feature that is purpose-built for retaining work-relevant context across sessions."
+    },
+    {
+     "k": "C",
+     "t": "Open every Claude session in Incognito mode, which prevents the conversation from contributing to Memory and therefore eliminates the cross-session continuity the project would benefit from."
+    },
+    {
+     "k": "D",
+     "t": "Disable Memory entirely and re-paste the same context paragraphs at the start of every Claude session, even though Memory is designed to retain that context across conversations automatically."
+    }
+   ],
+   "ex": {
+    "vi": "Một nhân viên tri thức hay chuyển qua lại giữa Claude và một dịch vụ AI khác trong một dự án dài. Tính năng nào của Claude giảm trực tiếp việc phải nhắc lại ngữ cảnh giữa các phiên?",
+    "why": "Bật Memory và dùng tính năng import để đưa ngữ cảnh liên quan từ dịch vụ AI kia vào Claude làm điểm khởi đầu.",
+    "opts": {
+     "B": "Dán một Artifact tĩnh vào mỗi chat: sai vì bỏ qua Memory là tính năng sinh ra cho việc này.",
+     "C": "Luôn dùng chế độ Incognito: sai vì Incognito không ghi vào Memory, mất tính liên tục.",
+     "D": "Tắt Memory và dán lại ngữ cảnh mỗi lần: sai vì chính là việc lặp lại cần giảm."
+    }
+   }
+  },
+  {
+   "n": 21,
+   "q": "You are a product manager asking Claude to produce an interactive prototype of a small landing-page mockup the team will iterate on and share. Which Claude feature is best suited to this output?",
+   "type": "single",
+   "ans": [
+    "D"
+   ],
+   "opts": [
+    {
+     "k": "A",
+     "t": "a short conversational reply embedded inline in the chat history"
+    },
+    {
+     "k": "B",
+     "t": "a new Project containing only the team's prior meeting notes"
+    },
+    {
+     "k": "C",
+     "t": "a Research run that produces a multi-page external survey of competitor sites"
+    },
+    {
+     "k": "D",
+     "t": "an Artifact, which presents standalone editable content in a dedicated side panel for iteration"
+    }
+   ],
+   "ex": {
+    "vi": "Bạn là PM, nhờ Claude làm một prototype tương tác cho mockup landing page nhỏ mà nhóm sẽ chỉnh sửa và chia sẻ. Tính năng nào phù hợp nhất?",
+    "why": "Artifact, vì hiển thị nội dung độc lập, chỉnh sửa được trong một khung riêng để lặp lại và chia sẻ.",
+    "opts": {
+     "A": "Một câu trả lời ngắn trong chat: sai vì khó chỉnh sửa và chia sẻ như sản phẩm riêng.",
+     "B": "Project chỉ chứa biên bản họp cũ: sai vì Project là nơi chứa ngữ cảnh, không phải là output prototype.",
+     "C": "Một lượt Research khảo sát đối thủ: sai vì là nghiên cứu, không phải tạo prototype."
+    }
+   }
+  },
+  {
+   "n": 22,
+   "q": "You are running an optimization pass on a recurring workflow. Which is the correct order of optimization steps? (1) Apply targeted optimization to the bottleneck step. (2) Roll out the optimized workflow to the broader team and document the change. (3) Identify the bottleneck step using measured time per step and queue length. (4) Map the current workflow steps, owners, and decision points. (5) Pilot the change with a small group and measure the effect against the prior baseline.",
+   "type": "single",
+   "ans": [
+    "B"
+   ],
+   "opts": [
+    {
+     "k": "A",
+     "t": "1, 4, 3, 5, 2"
+    },
+    {
+     "k": "B",
+     "t": "4, 3, 1, 5, 2"
+    },
+    {
+     "k": "C",
+     "t": "3, 4, 1, 5, 2"
+    },
+    {
+     "k": "D",
+     "t": "4, 1, 3, 5, 2"
+    }
+   ],
+   "ex": {
+    "vi": "Bạn tối ưu một quy trình lặp lại. Thứ tự đúng là gì? (1) Tối ưu có mục tiêu ở bước nghẽn. (2) Triển khai rộng và ghi tài liệu. (3) Xác định bước nghẽn bằng thời gian đo được mỗi bước và độ dài hàng chờ. (4) Vẽ các bước hiện tại, người phụ trách và điểm quyết định. (5) Pilot với nhóm nhỏ và đo so với baseline.",
+    "why": "4 → 3 → 1 → 5 → 2: vẽ quy trình, tìm nút nghẽn, tối ưu nút nghẽn, pilot và đo, rồi triển khai rộng.",
+    "opts": {
+     "A": "Tối ưu (1) trước khi vẽ và tìm nghẽn: sai vì chưa biết sửa chỗ nào.",
+     "C": "Tìm nghẽn (3) trước khi vẽ quy trình (4): sai vì cần bản đồ các bước để đo.",
+     "D": "Tối ưu (1) trước khi tìm nghẽn (3): sai vì tối ưu mù."
+    }
+   }
+  },
+  {
+   "n": 23,
+   "q": "A customer-success associate is drafting a prompt that asks Claude to summarize a customer issue from the case file. The case file includes the customer's full government identifier, home address, name, account number, and the description of the issue. The summary the associate needs is about the issue. Which approach is most appropriate?",
+   "type": "single",
+   "ans": [
+    "A"
+   ],
+   "opts": [
+    {
+     "k": "A",
+     "t": "Remove or redact the government identifier and the home address before submitting the prompt, since neither is necessary for a summary of the issue."
+    },
+    {
+     "k": "B",
+     "t": "Submit the full case file and include an instruction telling Claude not to reference the government identifier or the home address in the summary."
+    },
+    {
+     "k": "C",
+     "t": "Submit only the description of the issue and add the customer's name for context, since the description plus a name is sufficient to produce a summary."
+    },
+    {
+     "k": "D",
+     "t": "Replace the government identifier with the customer's name and the home address with the account number, since names and account numbers are less sensitive than identifiers and addresses."
+    }
+   ],
+   "ex": {
+    "vi": "Nhân viên customer success soạn prompt nhờ Claude tóm tắt sự cố của khách từ hồ sơ. Hồ sơ có số định danh chính phủ, địa chỉ nhà, tên, số tài khoản và mô tả sự cố. Bản tóm tắt chỉ cần nói về sự cố. Cách nào phù hợp nhất?",
+    "why": "Xoá hoặc che số định danh và địa chỉ nhà trước khi gửi, vì cả hai không cần cho bản tóm tắt sự cố.",
+    "opts": {
+     "B": "Gửi toàn bộ và bảo Claude đừng nhắc tới: sai vì dữ liệu nhạy cảm vẫn đã được gửi đi.",
+     "C": "Chỉ gửi mô tả sự cố và thêm tên: theo key là chưa tốt bằng A; câu hỏi nhấn vào việc loại bỏ đúng hai trường nhạy cảm không cần thiết.",
+     "D": "Thay định danh bằng tên, địa chỉ bằng số tài khoản: sai vì vẫn gửi dữ liệu cá nhân, chỉ đổi loại."
+    }
+   }
+  },
+  {
+   "n": 24,
+   "q": "A project manager is evaluating a proposal to use Claude to autonomously approve refunds above a defined threshold without human review. The volume is high (roughly 2,000 refunds per week), the average refund amount is moderate, and a small percentage of refunds in audits historically required correction. The team needs to reduce cycle time. Which response is most appropriate?",
+   "type": "single",
+   "ans": [
+    "B"
+   ],
+   "opts": [
+    {
+     "k": "A",
+     "t": "Decline the autonomous-approval design and propose Claude pre-fill the refund decision and rationale, with a human approver completing each refund before it is issued."
+    },
+    {
+     "k": "B",
+     "t": "Decline the autonomous-approval design and propose Claude triage refunds into auto-approve (low-risk), human-approve (standard), and escalate-to-supervisor (high-risk) lanes."
+    },
+    {
+     "k": "C",
+     "t": "Approve the proposal and replace human review with a daily audit of a random sample of autonomous approvals, with corrective action taken on errors found."
+    },
+    {
+     "k": "D",
+     "t": "Approve the proposal but cap autonomous approvals at the threshold the team currently audits, so the existing audit sample continues to catch any errors after the fact."
+    }
+   ],
+   "ex": {
+    "vi": "PM đánh giá đề xuất để Claude tự duyệt hoàn tiền trên một ngưỡng mà không có người duyệt. Khối lượng lớn (khoảng 2.000 lượt/tuần), số tiền trung bình vừa phải, và trong các đợt audit có một tỷ lệ nhỏ phải sửa. Nhóm cần giảm thời gian xử lý. Cách phản hồi nào phù hợp nhất?",
+    "why": "Từ chối thiết kế tự duyệt toàn bộ, đề xuất Claude phân luồng: tự duyệt (rủi ro thấp), người duyệt (chuẩn) và chuyển cấp trên (rủi ro cao). Vừa giảm thời gian vừa giữ con người ở chỗ rủi ro.",
+    "opts": {
+     "A": "Claude điền sẵn, người duyệt từng lượt: sai vì giữ người duyệt mọi lượt, không giảm được thời gian xử lý đáng kể.",
+     "C": "Chấp nhận, thay người duyệt bằng audit mẫu hằng ngày: sai vì sai sót đến tay khách rồi mới sửa.",
+     "D": "Chấp nhận nhưng giới hạn ở ngưỡng đang audit: sai vì vẫn chỉ phát hiện sai sau khi đã chi tiền."
+    }
+   }
+  },
+  {
+   "n": 25,
+   "q": "You are a knowledge worker transitioning from a long, drifting conversation into a fresh focused session. Which is the correct order of transition steps? (1) Begin a new chat and paste the summary as its starting context. (2) Summarize the goals, key decisions, and open questions from the long conversation. (3) Identify which references should persist beyond the current chat. (4) Move persistent references into a Project’s knowledge base or attach them as needed. (5) Confirm the new chat is on-task before continuing the work.",
+   "type": "single",
+   "ans": [
+    "B"
+   ],
+   "opts": [
+    {
+     "k": "A",
+     "t": "1, 2, 3, 4, 5"
+    },
+    {
+     "k": "B",
+     "t": "2, 3, 4, 1, 5"
+    },
+    {
+     "k": "C",
+     "t": "2, 4, 3, 1, 5"
+    },
+    {
+     "k": "D",
+     "t": "3, 2, 4, 1, 5"
+    }
+   ],
+   "ex": {
+    "vi": "Bạn chuyển từ một cuộc hội thoại dài, lan man sang một phiên mới tập trung. Thứ tự đúng là gì? (1) Mở chat mới và dán bản tóm tắt làm ngữ cảnh đầu. (2) Tóm tắt mục tiêu, quyết định chính và câu hỏi còn mở từ cuộc hội thoại dài. (3) Xác định tài liệu tham chiếu nào cần giữ lâu dài. (4) Đưa các tài liệu đó vào knowledge base của Project hoặc đính kèm. (5) Kiểm tra chat mới đúng hướng trước khi làm tiếp.",
+    "why": "2 → 3 → 4 → 1 → 5: tóm tắt cuộc cũ, chọn tài liệu cần giữ, đưa vào Project, mở chat mới với bản tóm tắt, rồi kiểm tra.",
+    "opts": {
+     "A": "Mở chat mới (1) trước khi có tóm tắt: sai vì không có gì để dán.",
+     "C": "Đưa tài liệu vào Project (4) trước khi xác định tài liệu nào (3): sai thứ tự.",
+     "D": "Chọn tài liệu (3) trước khi tóm tắt (2): theo key, tóm tắt trước mới thấy tài liệu nào còn cần."
+    }
+   }
+  },
+  {
+   "n": 26,
+   "q": "A sales manager is iterating on a Claude-generated solution prototype after a stakeholder review identified two specific concerns. The rest of the prototype was accepted as written. Which iteration approach is most likely to produce a strong next version?",
+   "type": "single",
+   "ans": [
+    "C"
+   ],
+   "opts": [
+    {
+     "k": "A",
+     "t": "Rewrite the prototype from scratch incorporating the two specific concerns, since starting fresh integrates the feedback more cleanly than targeted edits."
+    },
+    {
+     "k": "B",
+     "t": "Address the two specific concerns and add a third improvement the associate identified, since combining stakeholder feedback with self-identified improvements is more efficient."
+    },
+    {
+     "k": "C",
+     "t": "Address the two specific concerns directly, leave unrelated parts unchanged, and document the changes for the next review."
+    },
+    {
+     "k": "D",
+     "t": "Address the two specific concerns and also revise unrelated sections to maintain consistent voice across the prototype after the edits."
+    }
+   ],
+   "ex": {
+    "vi": "Một sales manager chỉnh prototype giải pháp do Claude tạo sau khi stakeholder chỉ ra hai mối lo cụ thể, phần còn lại được chấp nhận nguyên văn. Cách lặp nào cho bản sau tốt nhất?",
+    "why": "Xử lý trực tiếp hai mối lo, giữ nguyên phần không liên quan, và ghi lại thay đổi cho lần review sau.",
+    "opts": {
+     "A": "Viết lại từ đầu: sai vì phá phần đã được chấp nhận.",
+     "B": "Sửa hai mối lo và thêm một cải tiến tự nghĩ ra: sai vì mở rộng phạm vi, thêm thứ stakeholder chưa duyệt.",
+     "D": "Sửa hai mối lo và chỉnh luôn các phần khác cho đồng giọng: sai vì đụng vào phần đã được chấp nhận."
+    }
+   }
+  },
+  {
+   "n": 27,
+   "q": "A manager is deciding what changes to make while conducting a memory maintenance review for a long-running workflow. Which two actions best support memory quality over time? (Select two.)",
+   "type": "multi",
+   "ans": [
+    "B",
+    "D"
+   ],
+   "opts": [
+    {
+     "k": "A",
+     "t": "Add new context entries as needed but leave existing entries unedited to preserve continuity."
+    },
+    {
+     "k": "B",
+     "t": "Identify and edit or delete entries that are stale, inaccurate, or no longer relevant, and add context Claude has not automatically captured but the workflow continues to need."
+    },
+    {
+     "k": "C",
+     "t": "Disable Memory entirely for the workflow to prevent any new entries from being created going forward."
+    },
+    {
+     "k": "D",
+     "t": "Export the current memories as a backup before making changes, so prior context can be restored if a maintenance edit unintentionally removes information the workflow still depends on."
+    },
+    {
+     "k": "E",
+     "t": "Delete all memories as the maintenance action to ensure a clean slate, then allow Claude to rebuild context organically through subsequent workflow runs."
+    }
+   ],
+   "ex": {
+    "vi": "Một quản lý rà soát bộ nhớ (Memory) cho một quy trình chạy lâu dài. Hai hành động nào giúp chất lượng bộ nhớ tốt nhất theo thời gian? (Chọn hai.)",
+    "why": "Tìm và sửa hoặc xoá các mục cũ, sai, không còn liên quan, đồng thời thêm ngữ cảnh cần mà Claude chưa tự ghi (B); export bản sao lưu trước khi sửa để khôi phục nếu lỡ xoá nhầm (D).",
+    "opts": {
+     "A": "Chỉ thêm mới, không sửa mục cũ: sai vì mục sai, cũ vẫn tồn tại.",
+     "C": "Tắt Memory: sai vì bỏ luôn lợi ích của bộ nhớ.",
+     "E": "Xoá hết để làm lại từ đầu: sai vì mất cả ngữ cảnh còn đúng."
+    }
+   }
+  },
+  {
+   "n": 28,
+   "q": "An HR team member is reviewing a Claude-drafted set of interview questions intended for use across all candidates for a single role. The questions will be asked in the same order to every candidate. Which review practice best supports fairness?",
+   "type": "single",
+   "ans": [
+    "A"
+   ],
+   "opts": [
+    {
+     "k": "A",
+     "t": "Review the questions to ensure they apply equally to all candidates, avoid assumptions about candidate backgrounds, and focus on the role’s actual requirements."
+    },
+    {
+     "k": "B",
+     "t": "Review the questions for length and tone, since the questions Claude drafts are well-aligned to role requirements by default and need only stylistic adjustment."
+    },
+    {
+     "k": "C",
+     "t": "Review the questions and add follow-up questions tailored to each candidate’s resume so each interview can explore the candidate’s specific experience."
+    },
+    {
+     "k": "D",
+     "t": "Review the questions and rotate the order across candidates so no candidate is consistently asked the hardest questions first."
+    }
+   ],
+   "ex": {
+    "vi": "Nhân viên HR review bộ câu hỏi phỏng vấn do Claude soạn, dùng chung cho mọi ứng viên của một vị trí, hỏi theo cùng thứ tự. Cách review nào hỗ trợ công bằng tốt nhất?",
+    "why": "Kiểm tra câu hỏi áp dụng như nhau cho mọi ứng viên, không giả định về xuất thân, và tập trung vào yêu cầu thật của vị trí.",
+    "opts": {
+     "B": "Chỉ xem độ dài, giọng văn vì Claude mặc định đã sát yêu cầu: sai vì không kiểm tra thiên lệch.",
+     "C": "Thêm câu hỏi riêng theo CV từng người: sai vì phá tính đồng nhất của bộ câu hỏi chung.",
+     "D": "Xoay thứ tự câu hỏi: sai vì đề nói hỏi cùng thứ tự, và thứ tự không phải vấn đề công bằng cốt lõi."
+    }
+   }
+  },
+  {
+   "n": 29,
+   "q": "You are a customer-success manager considering whether to escalate a Claude-generated response. Which factor most strongly raises the impact of the output and supports escalation before external use?",
+   "type": "single",
+   "ans": [
+    "C"
+   ],
+   "opts": [
+    {
+     "k": "A",
+     "t": "The response is a casual rephrasing of an internal team status update."
+    },
+    {
+     "k": "B",
+     "t": "The response is an internal draft summarizing the associate's notes from a customer call for their own reference."
+    },
+    {
+     "k": "C",
+     "t": "The response is an unchanged draft for a paying customer that includes a service-level commitment."
+    },
+    {
+     "k": "D",
+     "t": "The response is a brief internal announcement about an upcoming team all-hands meeting."
+    }
+   ],
+   "ex": {
+    "vi": "Bạn là quản lý customer success, cân nhắc có nên chuyển cấp (escalate) một câu trả lời do Claude tạo không. Yếu tố nào làm tăng mức tác động của output mạnh nhất và cần escalate trước khi dùng ra ngoài?",
+    "why": "Câu trả lời là bản nháp chưa sửa gửi cho khách hàng trả phí và có chứa cam kết mức dịch vụ. Đi ra ngoài + cam kết ràng buộc = tác động cao.",
+    "opts": {
+     "A": "Diễn đạt lại thông báo nội bộ: sai vì tác động thấp.",
+     "B": "Bản nháp ghi chú cuộc gọi cho riêng mình: sai vì chỉ dùng nội bộ, cá nhân.",
+     "D": "Thông báo nội bộ về buổi họp toàn nhóm: sai vì tác động thấp."
+    }
+   }
+  },
+  {
+   "n": 30,
+   "q": "A project manager is defining how Claude can support requirements analysis for an upcoming engagement. Their team will conduct stakeholder interviews and review existing process documentation as part of discovery. Which activity fits this domain?",
+   "type": "single",
+   "ans": [
+    "A"
+   ],
+   "opts": [
+    {
+     "k": "A",
+     "t": "Use Claude to synthesize stakeholder inputs and existing process documentation into a structured list of requirements with traceability to each source."
+    },
+    {
+     "k": "B",
+     "t": "Use Claude to prioritize the requirements the team has already gathered, leaving the gathering itself to manual analyst work since prioritization is more time-consuming."
+    },
+    {
+     "k": "C",
+     "t": "Use Claude to conduct the stakeholder interviews directly, with the analyst reviewing the recordings afterward to confirm the requirements Claude extracted."
+    },
+    {
+     "k": "D",
+     "t": "Use Claude to generate a complete requirements list from the project name and a short description, since requirements for similar engagements are largely standard."
+    }
+   ],
+   "ex": {
+    "vi": "Một PM xác định cách Claude hỗ trợ phân tích yêu cầu cho một dự án sắp tới. Nhóm sẽ phỏng vấn stakeholder và xem tài liệu quy trình hiện có. Hoạt động nào phù hợp với lĩnh vực này?",
+    "why": "Dùng Claude tổng hợp ý kiến stakeholder và tài liệu quy trình thành danh sách yêu cầu có cấu trúc, mỗi yêu cầu truy vết được về nguồn.",
+    "opts": {
+     "B": "Chỉ dùng Claude để xếp ưu tiên, việc thu thập làm tay: sai vì bỏ đúng phần Claude giúp nhiều nhất.",
+     "C": "Để Claude trực tiếp phỏng vấn stakeholder: sai vì phỏng vấn là việc con người cần làm.",
+     "D": "Sinh danh sách yêu cầu chỉ từ tên dự án và mô tả ngắn: sai vì không dựa trên dữ liệu thật."
+    }
+   }
+  },
+  {
+   "n": 31,
+   "q": "You are a marketing manager using Claude to ideate concepts for a campaign and must complete the framing steps before generating concepts. Which two framing steps must be completed BEFORE asking Claude to generate concepts? (Choose two.)",
+   "type": "multi",
+   "ans": [
+    "B",
+    "E"
+   ],
+   "opts": [
+    {
+     "k": "A",
+     "t": "Select a finalist concept and prepare it for stakeholder approval."
+    },
+    {
+     "k": "B",
+     "t": "Define the goal of the campaign and the success metrics for the campaign."
+    },
+    {
+     "k": "C",
+     "t": "Review the Claude-generated concepts and select the two strongest for further development."
+    },
+    {
+     "k": "D",
+     "t": "Schedule the campaign launch and the rollout dates with the agency."
+    },
+    {
+     "k": "E",
+     "t": "Define the brand voice and the audience the concepts will speak to."
+    }
+   ],
+   "ex": {
+    "vi": "Bạn là quản lý marketing, dùng Claude để nghĩ ý tưởng cho một chiến dịch, và phải xong các bước định khung trước khi cho Claude sinh ý tưởng. Hai bước nào phải xong TRƯỚC? (Chọn hai.)",
+    "why": "Xác định mục tiêu và chỉ số thành công của chiến dịch (B); xác định giọng thương hiệu và đối tượng mà ý tưởng hướng tới (E). Đây là khung để Claude sinh ý tưởng đúng hướng.",
+    "opts": {
+     "A": "Chọn ý tưởng chung kết để trình duyệt: sai vì là bước sau khi đã có ý tưởng.",
+     "C": "Review và chọn hai ý tưởng tốt nhất: sai vì là bước sau khi sinh ý tưởng.",
+     "D": "Lên lịch ra mắt với agency: sai vì là bước triển khai, không phải định khung."
+    }
+   }
+  },
+  {
+   "n": 32,
+   "q": "You are a Claude associate troubleshooting a Claude response that introduces facts not present in the supplied source. Which root cause is most directly indicated?",
+   "type": "single",
+   "ans": [
+    "C"
+   ],
+   "opts": [
+    {
+     "k": "A",
+     "t": "The prompt asks for a comprehensive response, which leads Claude to fill perceived gaps with plausible-sounding but unverified detail."
+    },
+    {
+     "k": "B",
+     "t": "The prompt asks Claude to act as a researcher rather than a writer."
+    },
+    {
+     "k": "C",
+     "t": "The prompt does not constrain Claude to use only facts present in the supplied source."
+    },
+    {
+     "k": "D",
+     "t": "The prompt's heading-based structure encourages Claude to generate placeholder content under each heading even when the source doesn't cover it."
+    }
+   ],
+   "ex": {
+    "vi": "Bạn xử lý một câu trả lời của Claude có đưa vào các dữ kiện không có trong nguồn được cung cấp. Nguyên nhân gốc nào được chỉ ra trực tiếp nhất?",
+    "why": "Prompt không ràng buộc Claude chỉ dùng dữ kiện có trong nguồn. Thiếu ràng buộc này thì Claude có thể bổ sung kiến thức ngoài.",
+    "opts": {
+     "A": "Prompt đòi câu trả lời đầy đủ nên Claude điền chỗ trống: có thể góp phần nhưng không phải nguyên nhân trực tiếp bằng việc thiếu ràng buộc.",
+     "B": "Prompt bảo Claude đóng vai nhà nghiên cứu thay vì người viết: sai vì vai trò không trực tiếp gây bịa dữ kiện.",
+     "D": "Cấu trúc theo tiêu đề khiến Claude điền nội dung giữ chỗ: sai vì là giả thuyết phụ, gốc vẫn là thiếu ràng buộc nguồn."
+    }
+   }
+  },
+  {
+   "n": 33,
+   "q": "Preparing an AI-assisted work product for external delivery, a senior manager is applying the AI Fluency Framework Diligence competency. Which step best reflects Diligence principles?",
+   "type": "single",
+   "ans": [
+    "C"
+   ],
+   "opts": [
+    {
+     "k": "A",
+     "t": "Place accountability for the AI-assisted work product with Claude itself, treating the tool as the responsible party for the deliverable."
+    },
+    {
+     "k": "B",
+     "t": "Identify the sections of the work product that read as inconsistent or unfamiliar and verify those sections, treating the smoothly written sections as reliable."
+    },
+    {
+     "k": "C",
+     "t": "Identify the elements of the work product that must be independently verified or corrected before delivery, and take ownership of those verifications as a professional accountability obligation."
+    },
+    {
+     "k": "D",
+     "t": "Deliver the work product, treating the AI assistance itself as sufficient assurance of accuracy for external delivery."
+    }
+   ],
+   "ex": {
+    "vi": "Khi chuẩn bị một sản phẩm có AI hỗ trợ để giao cho bên ngoài, một quản lý cấp cao áp dụng năng lực Diligence (cẩn trọng, trách nhiệm) của AI Fluency Framework. Bước nào thể hiện đúng Diligence?",
+    "why": "Xác định các phần cần được kiểm chứng hoặc sửa độc lập trước khi giao, và nhận trách nhiệm về việc kiểm chứng đó như một nghĩa vụ nghề nghiệp. Diligence = con người chịu trách nhiệm về sản phẩm.",
+    "opts": {
+     "A": "Giao trách nhiệm cho Claude: sai vì công cụ không chịu trách nhiệm, con người chịu.",
+     "B": "Chỉ kiểm phần đọc thấy lạ, coi phần trôi chảy là đáng tin: sai vì văn trôi chảy không có nghĩa là đúng.",
+     "D": "Giao luôn, coi việc có AI hỗ trợ là đủ đảm bảo: sai hoàn toàn với Diligence."
+    }
+   }
+  },
+  {
+   "n": 34,
+   "q": "You are a knowledge worker who decomposed a “draft a board memo” request into fifteen tiny steps and noticed the output now feels disjointed because related ideas were split apart. Which adjustment is most appropriate?",
+   "type": "single",
+   "ans": [
+    "D"
+   ],
+   "opts": [
+    {
+     "k": "A",
+     "t": "Combine the original request back into one unstructured sentence."
+    },
+    {
+     "k": "B",
+     "t": "Subdivide each tiny step into ten more tiny steps for additional precision."
+    },
+    {
+     "k": "C",
+     "t": "Remove all sequencing so the steps run in random order."
+    },
+    {
+     "k": "D",
+     "t": "Consolidate related steps into fewer cohesive sections that group naturally connected ideas."
+    }
+   ],
+   "ex": {
+    "vi": "Bạn chia yêu cầu \"soạn memo cho hội đồng quản trị\" thành 15 bước rất nhỏ và thấy output rời rạc vì các ý liên quan bị tách ra. Điều chỉnh nào hợp lý nhất?",
+    "why": "Gộp các bước liên quan thành ít phần hơn, mỗi phần gom các ý gắn với nhau. Chia nhỏ vừa đủ, không quá vụn.",
+    "opts": {
+     "A": "Gộp lại thành một câu không cấu trúc: sai vì quay về cực đoan ngược lại.",
+     "B": "Chia mỗi bước thành 10 bước nhỏ hơn nữa: sai vì càng rời rạc.",
+     "C": "Bỏ thứ tự, chạy ngẫu nhiên: sai vì mất mạch logic."
+    }
+   }
+  },
+  {
+   "n": 35,
+   "q": "You are a knowledge worker deciding whether to escalate a Claude-generated output. Which is the correct order of decision steps? (1) Identify the audience and the impact of the output if it is wrong. (2) Document the decision and the rationale for traceability. (3) Compare the output's risk profile to the organization's escalation criteria. (4) Decide whether to use, iterate further, or escalate. (5) Assess the output's accuracy, completeness, and any unverified claims.",
+   "type": "single",
+   "ans": [
+    "B"
+   ],
+   "opts": [
+    {
+     "k": "A",
+     "t": "1, 5, 3, 4, 2"
+    },
+    {
+     "k": "B",
+     "t": "5, 1, 3, 4, 2"
+    },
+    {
+     "k": "C",
+     "t": "1, 3, 5, 4, 2"
+    },
+    {
+     "k": "D",
+     "t": "3, 1, 5, 4, 2"
+    }
+   ],
+   "ex": {
+    "vi": "Bạn quyết định có nên chuyển cấp (escalate) một output của Claude không. Thứ tự đúng là gì? (1) Xác định người nhận và tác động nếu output sai. (2) Ghi lại quyết định và lý do. (3) So hồ sơ rủi ro với tiêu chí escalate của tổ chức. (4) Quyết định dùng, lặp tiếp hay escalate. (5) Đánh giá độ chính xác, đầy đủ và các khẳng định chưa kiểm chứng.",
+    "why": "5 → 1 → 3 → 4 → 2: đánh giá chất lượng output trước, rồi xét tác động lên người nhận, so với tiêu chí, ra quyết định, ghi lại.",
+    "opts": {
+     "A": "Xét người nhận (1) trước khi đánh giá output (5): theo key là sai thứ tự; cần biết output có vấn đề gì trước.",
+     "C": "So tiêu chí (3) trước khi đánh giá output (5): sai vì chưa có hồ sơ rủi ro để so.",
+     "D": "Bắt đầu bằng tiêu chí (3): sai vì cùng lý do."
+    }
+   }
+  },
+  {
+   "n": 36,
+   "q": "A business analyst has been asked to use Claude to extract requirements from a recorded stakeholder interview transcript. The transcript is approximately 90 minutes long and covers multiple topics. Which approach is most likely to produce a usable structured output?",
+   "type": "single",
+   "ans": [
+    "B"
+   ],
+   "opts": [
+    {
+     "k": "A",
+     "t": "Provide the transcript and ask Claude to summarize it; extract requirements from the summary in a second pass since two passes catch more detail."
+    },
+    {
+     "k": "B",
+     "t": "Provide the transcript along with a structured prompt that requests must-haves, nice-to-haves, open questions, and conflicts as separate sections."
+    },
+    {
+     "k": "C",
+     "t": "Provide the transcript and ask Claude to produce a single ranked list of requirements, since a single list is easier for stakeholders to review than separate sections."
+    },
+    {
+     "k": "D",
+     "t": "Provide the transcript and ask Claude to produce a chronological list of every statement that contains a verb, then classify each statement as a requirement or not."
+    }
+   ],
+   "ex": {
+    "vi": "Business analyst dùng Claude để trích yêu cầu từ bản ghi phỏng vấn stakeholder dài khoảng 90 phút, nhiều chủ đề. Cách nào dễ cho output có cấu trúc dùng được nhất?",
+    "why": "Đưa bản ghi kèm prompt có cấu trúc, yêu cầu tách riêng các phần: bắt buộc (must-have), nên có (nice-to-have), câu hỏi mở và mâu thuẫn.",
+    "opts": {
+     "A": "Tóm tắt trước rồi trích từ bản tóm tắt: sai vì tóm tắt làm mất chi tiết yêu cầu.",
+     "C": "Một danh sách duy nhất có xếp hạng: sai vì trộn lẫn loại yêu cầu, mất mâu thuẫn và câu hỏi mở.",
+     "D": "Liệt kê mọi câu có động từ rồi phân loại: sai vì máy móc, nhiễu, không hữu ích."
+    }
+   }
+  },
+  {
+   "n": 37,
+   "q": "You are a customer-success lead running an interactive workflow where each turn must respond quickly and the per-turn reasoning is light. Which selection best aligns to the requirements?",
+   "type": "single",
+   "ans": [
+    "B"
+   ],
+   "opts": [
+    {
+     "k": "A",
+     "t": "Choose Sonnet so quality headroom is available if occasional turns need deeper reasoning."
+    },
+    {
+     "k": "B",
+     "t": "Choose Haiku to keep latency low and to handle a light reasoning load efficiently at scale."
+    },
+    {
+     "k": "C",
+     "t": "Choose Opus because maximizing reasoning depth on every turn produces the most reliable interactive workflow."
+    },
+    {
+     "k": "D",
+     "t": "Choose Sonnet because its balanced profile better protects response quality across turns of varying difficulty."
+    }
+   ],
+   "ex": {
+    "vi": "Bạn là trưởng nhóm customer success, chạy một quy trình tương tác mà mỗi lượt cần phản hồi nhanh và suy luận nhẹ. Lựa chọn model nào phù hợp nhất?",
+    "why": "Haiku, để giữ độ trễ thấp và xử lý tải suy luận nhẹ hiệu quả ở quy mô lớn.",
+    "opts": {
+     "A": "Sonnet để dư chất lượng cho lượt khó: sai vì đề nói suy luận nhẹ và cần nhanh.",
+     "C": "Opus để suy luận sâu mọi lượt: sai vì chậm và đắt, thừa năng lực.",
+     "D": "Sonnet vì cân bằng: sai vì yêu cầu ưu tiên tốc độ, không phải cân bằng."
+    }
+   }
+  },
+  {
+   "n": 38,
+   "q": "You are a knowledge worker reviewing a Claude-generated brief that asserts a \"well-known industry standard\" without naming any source. How should this assertion be handled?",
+   "type": "single",
+   "ans": [
+    "D"
+   ],
+   "opts": [
+    {
+     "k": "A",
+     "t": "Accept the assertion because the phrase \"well-known\" is reassuring, treating confident phrasing as a substitute for a cited source."
+    },
+    {
+     "k": "B",
+     "t": "Flag the assertion as unverified in an internal note, but publish the brief unchanged without sourcing or removing the claim."
+    },
+    {
+     "k": "C",
+     "t": "Strengthen the assertion by adding more confident wording and presenting it as established industry consensus."
+    },
+    {
+     "k": "D",
+     "t": "Treat the assertion as unverified, and either source it from an authoritative reference or remove it."
+    }
+   ],
+   "ex": {
+    "vi": "Bạn xem một bản brief do Claude tạo khẳng định có một \"tiêu chuẩn ngành ai cũng biết\" mà không nêu nguồn. Xử lý thế nào?",
+    "why": "Coi đó là khẳng định chưa kiểm chứng: hoặc tìm nguồn có thẩm quyền để dẫn, hoặc xoá đi.",
+    "opts": {
+     "A": "Chấp nhận vì cụm \"ai cũng biết\" nghe chắc chắn: sai vì giọng tự tin không thay cho nguồn.",
+     "B": "Ghi chú nội bộ nhưng vẫn xuất bản nguyên: sai vì vẫn phát hành khẳng định chưa kiểm chứng.",
+     "C": "Viết mạnh hơn cho thành đồng thuận ngành: sai vì làm vấn đề tệ hơn."
+    }
+   }
+  },
+  {
+   "n": 39,
+   "q": "A senior manager is reviewing a colleague’s habit of never updating their team’s Project configurations because “if it works once, it works forever.” Which feedback is most warranted?",
+   "type": "single",
+   "ans": [
+    "C"
+   ],
+   "opts": [
+    {
+     "k": "A",
+     "t": "Configurations should be updated on a fixed schedule regardless of whether the underlying policies and source documents have changed, since regular maintenance prevents drift."
+    },
+    {
+     "k": "B",
+     "t": "Configurations should be updated only when output quality visibly degrades, since proactive updates risk introducing regressions in working configurations."
+    },
+    {
+     "k": "C",
+     "t": "Configurations should be reviewed and updated periodically because policies, terminology, and source documents change over time, even when output quality has not visibly degraded."
+    },
+    {
+     "k": "D",
+     "t": "Configurations should be left alone if the team is satisfied with current outputs, and any required updates should be handled at the chat level rather than the Project level."
+    }
+   ],
+   "ex": {
+    "vi": "Quản lý cấp cao xem thói quen của một đồng nghiệp: không bao giờ cập nhật cấu hình Project của nhóm vì \"chạy được một lần là chạy mãi\". Góp ý nào xác đáng nhất?",
+    "why": "Cấu hình nên được rà soát và cập nhật định kỳ vì chính sách, thuật ngữ, tài liệu nguồn thay đổi theo thời gian, kể cả khi chất lượng output chưa thấy giảm.",
+    "opts": {
+     "A": "Cập nhật theo lịch cố định bất kể nguồn có đổi hay không: sai vì cập nhật vô cớ.",
+     "B": "Chỉ cập nhật khi chất lượng giảm rõ: sai vì phản ứng muộn, output có thể sai mà không ai thấy.",
+     "D": "Để nguyên, sửa ở mức chat: sai vì không sửa gốc ở Project."
+    }
+   }
+  },
+  {
+   "n": 40,
+   "q": "You are prioritizing optimization actions across a recurring Claude workflow. Which optimization action typically has the highest impact in a recurring knowledge workflow?",
+   "type": "single",
+   "ans": [
+    "B"
+   ],
+   "opts": [
+    {
+     "k": "A",
+     "t": "updating the shared folder structure where Claude outputs are saved after each workflow run"
+    },
+    {
+     "k": "B",
+     "t": "codifying the recurring prompt into a Project with the relevant references and instructions"
+    },
+    {
+     "k": "C",
+     "t": "rewriting the most recent version of the prompt to improve its clarity for the next run"
+    },
+    {
+     "k": "D",
+     "t": "refining the output format template used in the team's documentation to improve readability"
+    }
+   ],
+   "ex": {
+    "vi": "Bạn xếp ưu tiên các hành động tối ưu cho một quy trình Claude lặp lại. Hành động nào thường có tác động lớn nhất?",
+    "why": "Đóng gói prompt lặp lại vào một Project, kèm tài liệu tham chiếu và chỉ dẫn liên quan. Mỗi lần chạy không phải dựng lại ngữ cảnh, kết quả nhất quán hơn.",
+    "opts": {
+     "A": "Sửa cấu trúc thư mục lưu output: sai vì tác động nhỏ, không chạm vào chất lượng.",
+     "C": "Viết lại bản prompt gần nhất cho rõ hơn: sai vì cải thiện một lần, không hệ thống hoá.",
+     "D": "Tinh chỉnh template định dạng tài liệu: sai vì chỉ cải thiện hình thức."
+    }
+   }
+  },
+  {
+   "n": 41,
+   "q": "You are using Claude to redesign an employee onboarding workflow and must complete the high-level decomposition steps before specifying detailed artifacts. Which two decomposition steps must be completed BEFORE specifying exact email content and the schedule? (Select two.)",
+   "type": "multi",
+   "ans": [
+    "B",
+    "E"
+   ],
+   "opts": [
+    {
+     "k": "A",
+     "t": "Pilot the onboarding workflow with a small cohort of new hires."
+    },
+    {
+     "k": "B",
+     "t": "Define the overall objective of the onboarding experience."
+    },
+    {
+     "k": "C",
+     "t": "Negotiate the onboarding budget with the finance department."
+    },
+    {
+     "k": "D",
+     "t": "Roll out the onboarding workflow company-wide before it has been piloted."
+    },
+    {
+     "k": "E",
+     "t": "Identify the major phases of the onboarding experience."
+    }
+   ],
+   "ex": {
+    "vi": "Bạn dùng Claude thiết kế lại quy trình onboarding nhân viên và phải xong các bước phân rã cấp cao trước khi định nghĩa chi tiết. Hai bước nào phải xong TRƯỚC khi viết nội dung email và lịch cụ thể? (Chọn hai.)",
+    "why": "Xác định mục tiêu tổng thể của trải nghiệm onboarding (B) và các giai đoạn lớn của nó (E). Đi từ tổng thể xuống chi tiết.",
+    "opts": {
+     "A": "Pilot với một nhóm nhân viên mới: sai vì pilot cần có nội dung chi tiết trước.",
+     "C": "Đàm phán ngân sách với tài chính: sai vì không phải bước phân rã thiết kế.",
+     "D": "Triển khai toàn công ty trước khi pilot: sai hoàn toàn."
+    }
+   }
+  },
+  {
+   "n": 42,
+   "q": "A finance manager is about to discuss a confidential pre-announcement figure with Claude. Which two settings best align with sound privacy practice for this conversation? (Select two.)",
+   "type": "multi",
+   "ans": [
+    "A",
+    "D"
+   ],
+   "opts": [
+    {
+     "k": "A",
+     "t": "Open the conversation in Incognito mode, which prevents the conversation from contributing to Memory and avoids persistent retention of the confidential pre-announcement figure across sessions."
+    },
+    {
+     "k": "B",
+     "t": "Treat the conversation as appropriate for default Memory settings, given the brief, one-time nature of the discussion."
+    },
+    {
+     "k": "C",
+     "t": "Enable Memory contribution for the conversation so the context carries forward to support follow-up analysis in future sessions."
+    },
+    {
+     "k": "D",
+     "t": "Disable Memory contribution for the conversation if Incognito mode is not used, so the confidential figure is not retained as persistent context that could surface in later unrelated sessions."
+    },
+    {
+     "k": "E",
+     "t": "Skip the privacy setting decision and proceed with default behavior for this particular conversation."
+    }
+   ],
+   "ex": {
+    "vi": "Một quản lý tài chính sắp trao đổi với Claude về một con số mật chưa công bố. Hai thiết lập nào phù hợp với nguyên tắc bảo mật? (Chọn hai.)",
+    "why": "Mở hội thoại ở chế độ Incognito để không ghi vào Memory (A); nếu không dùng Incognito thì tắt việc ghi vào Memory cho hội thoại này (D), để con số mật không xuất hiện lại ở phiên khác.",
+    "opts": {
+     "B": "Dùng thiết lập Memory mặc định vì chỉ nói một lần: sai vì vẫn có thể bị lưu.",
+     "C": "Bật ghi Memory để tiện phân tích sau: sai vì lưu lâu dữ liệu mật.",
+     "E": "Bỏ qua, dùng mặc định: sai vì không xử lý rủi ro."
+    }
+   }
+  },
+  {
+   "n": 43,
+   "q": "You are reviewing claims about prompt iteration that colleagues have made in a recent training. Which two claims about prompt iteration are accurate? (Choose two.)",
+   "type": "multi",
+   "ans": [
+    "B",
+    "C"
+   ],
+   "opts": [
+    {
+     "k": "A",
+     "t": "Repeated resubmission of the same prompt is the most reliable way to improve output."
+    },
+    {
+     "k": "B",
+     "t": "Output comparison against original criteria validates whether iteration helped."
+    },
+    {
+     "k": "C",
+     "t": "Iteration is most productive when each change targets a specific diagnosed weakness."
+    },
+    {
+     "k": "D",
+     "t": "Iteration should stop only after every possible alternative phrasing has been tried."
+    },
+    {
+     "k": "E",
+     "t": "More iterations always produce a better output regardless of what was changed."
+    }
+   ],
+   "ex": {
+    "vi": "Bạn xem các nhận định về việc lặp prompt mà đồng nghiệp đưa ra trong buổi đào tạo. Hai nhận định nào đúng? (Chọn hai.)",
+    "why": "So sánh output với tiêu chí ban đầu để biết lần lặp có giúp không (B); lặp hiệu quả nhất khi mỗi thay đổi nhắm vào một điểm yếu đã chẩn đoán (C).",
+    "opts": {
+     "A": "Gửi lại cùng prompt nhiều lần là cách cải thiện tin cậy nhất: sai vì không thay đổi gì.",
+     "D": "Chỉ dừng khi đã thử mọi cách diễn đạt: sai vì không thực tế.",
+     "E": "Lặp càng nhiều càng tốt bất kể thay đổi gì: sai vì không có định hướng."
+    }
+   }
+  },
+  {
+   "n": 44,
+   "q": "An operations assistant is redesigning a recurring data processing workflow step to use Code Execution. Which two design choices best support reliable integration? (Select two.)",
+   "type": "multi",
+   "ans": [
+    "B",
+    "E"
+   ],
+   "opts": [
+    {
+     "k": "A",
+     "t": "Embed the Code Execution step inside the workflow and document the fields it produces only in code comments, without a separate reference the rest of the team can consult."
+    },
+    {
+     "k": "B",
+     "t": "Define a brief output verification step in which the human reviewer confirms the computed result against an expected range or sanity check before the output advances to downstream consumers."
+    },
+    {
+     "k": "C",
+     "t": "Reduce the human review step to a brief final glance at the output before it advances to downstream consumers, treating Code Execution's internal checks as sufficient validation."
+    },
+    {
+     "k": "D",
+     "t": "Allow the input file format to vary from run to run based on whichever source system happens to supply the data that week, since the Code Execution step can adapt to differences automatically."
+    },
+    {
+     "k": "E",
+     "t": "Standardize the input file format the step expects, so each run of the Code Execution step receives consistent input and produces comparable, verifiable output across recurring weekly cycles."
+    }
+   ],
+   "ex": {
+    "vi": "Một trợ lý vận hành thiết kế lại một bước xử lý dữ liệu lặp lại để dùng Code Execution. Hai lựa chọn thiết kế nào giúp tích hợp tin cậy? (Chọn hai.)",
+    "why": "Thêm bước kiểm tra output ngắn, người review đối chiếu kết quả với khoảng mong đợi trước khi chuyển tiếp (B); chuẩn hoá định dạng file đầu vào để mỗi lần chạy nhận dữ liệu nhất quán và output so sánh được (E).",
+    "opts": {
+     "A": "Chỉ ghi các trường output trong comment code: sai vì nhóm không có tài liệu tham chiếu.",
+     "C": "Giảm review còn liếc qua, tin kiểm tra nội bộ của Code Execution: sai vì bỏ kiểm chứng của người.",
+     "D": "Cho định dạng đầu vào thay đổi tuỳ tuần: sai vì làm kết quả không ổn định."
+    }
+   }
+  },
+  {
+   "n": 45,
+   "q": "Before sharing a Claude-generated brief, an analyst is applying the AI Fluency Framework Discernment competency to evaluate the output. Which review best reflects Discernment principles?",
+   "type": "single",
+   "ans": [
+    "C"
+   ],
+   "opts": [
+    {
+     "k": "A",
+     "t": "Skip the source material check during review and rely on overall tone and logical flow as proxies for factual accuracy."
+    },
+    {
+     "k": "B",
+     "t": "Accept the brief on the basis that it reads fluently and the subject matter aligns with the analyst's professional knowledge of the topic."
+    },
+    {
+     "k": "C",
+     "t": "Conduct a systematic check of the brief against the task requirements, source material, and professional standards before sharing it."
+    },
+    {
+     "k": "D",
+     "t": "Review the opening paragraph and the conclusion of the brief, since these sections typically reflect the quality of the full document."
+    }
+   ],
+   "ex": {
+    "vi": "Trước khi chia sẻ một brief do Claude tạo, analyst áp dụng năng lực Discernment (phân định, đánh giá) của AI Fluency Framework. Cách review nào thể hiện đúng Discernment?",
+    "why": "Kiểm tra có hệ thống brief so với yêu cầu tác vụ, tài liệu nguồn và chuẩn nghề nghiệp trước khi chia sẻ.",
+    "opts": {
+     "A": "Bỏ kiểm nguồn, dựa vào giọng văn và mạch logic: sai vì đó không phải bằng chứng đúng sai.",
+     "B": "Chấp nhận vì đọc trôi chảy và hợp kiến thức của mình: sai vì cảm tính.",
+     "D": "Chỉ đọc mở đầu và kết luận: sai vì lỗi có thể nằm ở giữa."
+    }
+   }
+  },
+  {
+   "n": 46,
+   "q": "You are evaluating proposed workflow changes against whether they meaningfully improve the workflow. Which two proposed changes meaningfully improve a recurring Claude workflow? (Choose two.)",
+   "type": "multi",
+   "ans": [
+    "C",
+    "E"
+   ],
+   "opts": [
+    {
+     "k": "A",
+     "t": "updating the team’s shared workspace name to reflect the new workflow process"
+    },
+    {
+     "k": "B",
+     "t": "labeling each workflow step with descriptive names to improve readability for new team members"
+    },
+    {
+     "k": "C",
+     "t": "extracting the standard reference material into a Project to avoid repeating it"
+    },
+    {
+     "k": "D",
+     "t": "reorganizing the workflow document’s section headings to improve navigation"
+    },
+    {
+     "k": "E",
+     "t": "adding a quality check on outputs before they enter the downstream process"
+    }
+   ],
+   "ex": {
+    "vi": "Bạn đánh giá các thay đổi đề xuất xem có cải thiện thật sự cho quy trình Claude lặp lại không. Hai thay đổi nào cải thiện có ý nghĩa? (Chọn hai.)",
+    "why": "Đưa tài liệu tham chiếu chuẩn vào Project để khỏi lặp lại (C); thêm bước kiểm tra chất lượng output trước khi vào quy trình phía sau (E).",
+    "opts": {
+     "A": "Đổi tên workspace: sai vì chỉ là hình thức.",
+     "B": "Đặt tên mô tả cho từng bước: sai vì chỉ cải thiện dễ đọc, không cải thiện kết quả.",
+     "D": "Sắp lại tiêu đề tài liệu: sai vì chỉ là điều hướng."
+    }
+   }
+  },
+  {
+   "n": 47,
+   "q": "You are evaluating a Claude output that appears to contain hallucinated content. Which response step should be performed first when a hallucination is suspected?",
+   "type": "single",
+   "ans": [
+    "D"
+   ],
+   "opts": [
+    {
+     "k": "A",
+     "t": "Discard the entire output and regenerate the output with a fresh prompt."
+    },
+    {
+     "k": "B",
+     "t": "Document the hallucination pattern in the team’s risk register for future reference."
+    },
+    {
+     "k": "C",
+     "t": "Notify the user community that the output contains a hallucinated claim."
+    },
+    {
+     "k": "D",
+     "t": "Pinpoint the specific claim that appears to be unsupported by available evidence."
+    }
+   ],
+   "ex": {
+    "vi": "Bạn đánh giá một output của Claude có vẻ chứa nội dung bịa (hallucination). Khi nghi ngờ, bước nào làm trước tiên?",
+    "why": "Chỉ ra chính xác khẳng định nào có vẻ không có bằng chứng hỗ trợ. Phải khoanh vùng trước rồi mới quyết định sửa, sinh lại hay báo cáo.",
+    "opts": {
+     "A": "Bỏ toàn bộ và sinh lại: sai vì chưa biết lỗi ở đâu, có thể lặp lại.",
+     "B": "Ghi vào sổ rủi ro: sai vì là bước sau.",
+     "C": "Thông báo cho cộng đồng người dùng: sai vì chưa xác định lỗi."
+    }
+   }
+  },
+  {
+   "n": 48,
+   "q": "You are a project manager reviewing Claude usage approaches that teammates have proposed for a project workflow. Which two workflow steps are well-suited for Claude support? (Choose two.)",
+   "type": "multi",
+   "ans": [
+    "D",
+    "E"
+   ],
+   "opts": [
+    {
+     "k": "A",
+     "t": "approving a final external press release without any human review"
+    },
+    {
+     "k": "B",
+     "t": "issuing legally binding contractual commitments on behalf of the company"
+    },
+    {
+     "k": "C",
+     "t": "deciding promotion outcomes for staff based solely on the model’s judgment"
+    },
+    {
+     "k": "D",
+     "t": "synthesizing a literature review across many uploaded research documents"
+    },
+    {
+     "k": "E",
+     "t": "drafting a structured project status update from a set of meeting notes"
+    }
+   ],
+   "ex": {
+    "vi": "Bạn là PM, xem các cách dùng Claude mà đồng đội đề xuất. Hai bước nào phù hợp để Claude hỗ trợ? (Chọn hai.)",
+    "why": "Tổng hợp tổng quan tài liệu từ nhiều tài liệu nghiên cứu đã tải lên (D) và soạn bản cập nhật tiến độ có cấu trúc từ biên bản họp (E): việc tổng hợp, soạn nháp, có người xem lại.",
+    "opts": {
+     "A": "Duyệt thông cáo báo chí cuối cùng không cần người xem: sai vì bỏ con người.",
+     "B": "Đưa ra cam kết hợp đồng ràng buộc pháp lý thay công ty: sai vì trách nhiệm pháp lý.",
+     "C": "Quyết định thăng chức chỉ dựa vào đánh giá của model: sai vì quyết định nhân sự."
+    }
+   }
+  },
+  {
+   "n": 49,
+   "q": "You are reviewing colleagues’ responses to feedback received on Claude-drafted communications. Which two feedback responses are productive? (Choose two.)",
+   "type": "multi",
+   "ans": [
+    "D",
+    "E"
+   ],
+   "opts": [
+    {
+     "k": "A",
+     "t": "declining to revise sections that were generated by Claude on the basis that the model’s output should be trusted as written"
+    },
+    {
+     "k": "B",
+     "t": "incorporating all feedback received, including contradictory suggestions, into the next draft simultaneously"
+    },
+    {
+     "k": "C",
+     "t": "deferring all feedback to a later revision cycle to avoid disrupting the current draft’s consistency"
+    },
+    {
+     "k": "D",
+     "t": "asking clarifying questions when feedback is ambiguous before acting on it"
+    },
+    {
+     "k": "E",
+     "t": "mapping each piece of feedback to the specific change made in the next draft"
+    }
+   ],
+   "ex": {
+    "vi": "Bạn xem cách đồng nghiệp phản hồi góp ý về các văn bản do Claude soạn. Hai cách nào hiệu quả? (Chọn hai.)",
+    "why": "Hỏi lại cho rõ khi góp ý mơ hồ trước khi sửa (D); đối chiếu từng góp ý với thay đổi cụ thể ở bản sau (E).",
+    "opts": {
+     "A": "Không sửa phần do Claude viết vì tin model: sai vì từ chối góp ý.",
+     "B": "Đưa mọi góp ý kể cả mâu thuẫn vào cùng lúc: sai vì tạo bản lộn xộn.",
+     "C": "Hoãn mọi góp ý sang vòng sau: sai vì trì hoãn vô cớ."
+    }
+   }
+  },
+  {
+   "n": 50,
+   "q": "You are an operations assistant selecting a model for a recurring meeting-summary task that does not require deep reasoning and runs at moderate volume. Which selection best balances cost, speed, and quality?",
+   "type": "single",
+   "ans": [
+    "C"
+   ],
+   "opts": [
+    {
+     "k": "A",
+     "t": "Haiku, which is suitable only when the task requires the fastest possible turnaround."
+    },
+    {
+     "k": "B",
+     "t": "Opus, which prioritizes depth at higher latency and rate-limit consumption."
+    },
+    {
+     "k": "C",
+     "t": "Sonnet, which provides solid quality at moderate latency and rate-limit consumption for everyday work."
+    },
+    {
+     "k": "D",
+     "t": "A custom model, which the Associate-level user would need to build and train independently."
+    }
+   ],
+   "ex": {
+    "vi": "Bạn chọn model cho tác vụ tóm tắt cuộc họp lặp lại, không cần suy luận sâu, khối lượng vừa phải. Lựa chọn nào cân bằng chi phí, tốc độ và chất lượng?",
+    "why": "Sonnet, chất lượng tốt với độ trễ và mức tiêu thụ rate limit vừa phải cho công việc hằng ngày.",
+    "opts": {
+     "A": "Haiku chỉ hợp khi cần nhanh nhất: sai vì mô tả sai Haiku và đề cần cân bằng.",
+     "B": "Opus ưu tiên độ sâu: sai vì thừa năng lực, chậm và tốn.",
+     "D": "Model tuỳ biến tự huấn luyện: sai vì không thực tế cho người dùng cấp Associate."
+    }
+   }
+  },
+  {
+   "n": 51,
+   "q": "You are a project manager working through a long planning conversation with Claude and must keep the conversation productive as it grows. Which two practices keep a long planning conversation productive? (Choose two.)",
+   "type": "multi",
+   "ans": [
+    "B",
+    "C"
+   ],
+   "opts": [
+    {
+     "k": "A",
+     "t": "Open a new thread for every minor follow-up question to keep threads short."
+    },
+    {
+     "k": "B",
+     "t": "Restate constraints and goals when the focus shifts to a new subtopic."
+    },
+    {
+     "k": "C",
+     "t": "Periodically summarize decisions made so far to compress the working state."
+    },
+    {
+     "k": "D",
+     "t": "Switch context aggressively between unrelated planning topics within one thread."
+    },
+    {
+     "k": "E",
+     "t": "Avoid summarizing so the model retains every original word it has produced."
+    }
+   ],
+   "ex": {
+    "vi": "Bạn là PM, đang trong một cuộc hội thoại lập kế hoạch dài với Claude. Hai cách nào giữ hội thoại hiệu quả khi nó dài ra? (Chọn hai.)",
+    "why": "Nhắc lại ràng buộc và mục tiêu khi chuyển sang chủ đề con mới (B); định kỳ tóm tắt các quyết định đã có để nén trạng thái làm việc (C).",
+    "opts": {
+     "A": "Mở thread mới cho mọi câu hỏi nhỏ: sai vì mất ngữ cảnh liên tục.",
+     "D": "Nhảy qua lại giữa các chủ đề không liên quan: sai vì làm loãng ngữ cảnh.",
+     "E": "Không bao giờ tóm tắt để giữ mọi chữ: sai vì ngữ cảnh dài làm ý chính bị chìm."
+    }
+   }
+  },
+  {
+   "n": 52,
+   "q": "The first output from Claude is partially useful but has tone and detail issues. Which two refinement actions are most likely to produce a meaningfully better output? (Select two.)",
+   "type": "multi",
+   "ans": [
+    "B",
+    "E"
+   ],
+   "opts": [
+    {
+     "k": "A",
+     "t": "Ask Claude to elaborate further without adding any new tone descriptor, audience, or example to the prompt."
+    },
+    {
+     "k": "B",
+     "t": "Provide an example of an output that meets the desired standard."
+    },
+    {
+     "k": "C",
+     "t": "Increase the temperature setting to introduce more variation, without changing the tone, audience, or examples in the prompt."
+    },
+    {
+     "k": "D",
+     "t": "Resubmit the same prompt several times and select the best response."
+    },
+    {
+     "k": "E",
+     "t": "Add a specific tone descriptor and a concrete audience to the prompt."
+    }
+   ],
+   "ex": {
+    "vi": "Output đầu tiên của Claude dùng được một phần nhưng có vấn đề về giọng văn và độ chi tiết. Hai cách tinh chỉnh nào dễ cho output tốt hơn rõ rệt nhất? (Chọn hai.)",
+    "why": "Đưa ví dụ một output đạt chuẩn mong muốn (B); thêm mô tả giọng văn cụ thể và đối tượng người đọc cụ thể vào prompt (E).",
+    "opts": {
+     "A": "Bảo Claude viết thêm mà không thêm thông tin gì: sai vì không sửa đúng vấn đề.",
+     "C": "Tăng temperature: sai vì chỉ tăng ngẫu nhiên.",
+     "D": "Gửi lại cùng prompt nhiều lần rồi chọn: sai vì không có chỉ dẫn mới."
+    }
+   }
+  },
+  {
+   "n": 53,
+   "q": "You are a senior analyst using Claude to analyze requirements from several stakeholder sources. Which is the correct order of steps? (1) Group related requirements and flag conflicts or ambiguities for stakeholder review. (2) Validate the structured output against the original sources for accuracy and completeness. (3) Submit the consolidated inputs to Claude with a structured extraction prompt. (4) Gather and label the source materials so each requirement can be traced. (5) Document the final requirements set with source traceability and status.",
+   "type": "single",
+   "ans": [
+    "B"
+   ],
+   "opts": [
+    {
+     "k": "A",
+     "t": "4, 1, 3, 2, 5"
+    },
+    {
+     "k": "B",
+     "t": "4, 3, 1, 2, 5"
+    },
+    {
+     "k": "C",
+     "t": "1, 4, 3, 2, 5"
+    },
+    {
+     "k": "D",
+     "t": "3, 4, 1, 2, 5"
+    }
+   ],
+   "ex": {
+    "vi": "Bạn là analyst cấp cao, dùng Claude phân tích yêu cầu từ nhiều nguồn stakeholder. Thứ tự đúng là gì? (1) Nhóm yêu cầu liên quan và đánh dấu mâu thuẫn, mơ hồ để stakeholder xem. (2) Đối chiếu output với nguồn gốc về độ chính xác, đầy đủ. (3) Gửi đầu vào đã gộp cho Claude với prompt trích xuất có cấu trúc. (4) Thu thập và gắn nhãn tài liệu nguồn để truy vết. (5) Ghi lại bộ yêu cầu cuối cùng kèm truy vết và trạng thái.",
+    "why": "4 → 3 → 1 → 2 → 5: chuẩn bị nguồn, cho Claude trích xuất, nhóm và đánh dấu mâu thuẫn, kiểm chứng với nguồn, ghi lại.",
+    "opts": {
+     "A": "Nhóm yêu cầu (1) trước khi trích xuất (3): sai vì chưa có yêu cầu để nhóm.",
+     "C": "Bắt đầu bằng nhóm yêu cầu (1): sai vì chưa có dữ liệu.",
+     "D": "Gửi cho Claude (3) trước khi thu thập, gắn nhãn (4): sai vì chưa có đầu vào."
+    }
+   }
+  },
+  {
+   "n": 54,
+   "q": "A knowledge worker is iterating a prompt that has produced a partly acceptable response. Which refinement practice produces the strongest learning across iterations?",
+   "type": "single",
+   "ans": [
+    "A"
+   ],
+   "opts": [
+    {
+     "k": "A",
+     "t": "Change one identifiable element per iteration, capture the change and its effect, and adjust another element only after the first is settled."
+    },
+    {
+     "k": "B",
+     "t": "Restart from a fresh prompt each iteration so that prior wording does not bias the next attempt, and pick the strongest response at the end."
+    },
+    {
+     "k": "C",
+     "t": "Make several related changes in one iteration when they target the same weakness, and revert the whole set if the combined change makes the output worse."
+    },
+    {
+     "k": "D",
+     "t": "Address every weakness the response showed in a single revision, then compare the revised output against the prior version."
+    }
+   ],
+   "ex": {
+    "vi": "Nhân viên tri thức đang lặp một prompt đã cho kết quả chấp nhận được một phần. Cách tinh chỉnh nào giúp học được nhiều nhất qua các lần lặp?",
+    "why": "Mỗi lần chỉ đổi một yếu tố xác định, ghi lại thay đổi và tác động của nó, ổn định xong yếu tố đó mới chỉnh yếu tố khác. Như vậy mới biết thay đổi nào có tác dụng.",
+    "opts": {
+     "B": "Mỗi lần viết prompt mới từ đầu: sai vì mất khả năng so sánh.",
+     "C": "Đổi nhiều thứ cùng lúc nếu cùng nhắm một điểm yếu: sai vì không biết thay đổi nào có tác dụng.",
+     "D": "Sửa mọi điểm yếu trong một lần: sai vì cùng lý do."
+    }
+   }
+  },
+  {
+   "n": 55,
+   "q": "You are refining a prompt over several iterations. The output drifts further from the requested template with each change. Which step is most appropriate?",
+   "type": "single",
+   "ans": [
+    "C"
+   ],
+   "opts": [
+    {
+     "k": "A",
+     "t": "Discard all prior versions and start with no record of what worked."
+    },
+    {
+     "k": "B",
+     "t": "Continue making large simultaneous changes until the output happens to align."
+    },
+    {
+     "k": "C",
+     "t": "Revert to the version of the prompt that produced the closest match and adjust from that baseline."
+    },
+    {
+     "k": "D",
+     "t": "Stop iterating and accept the most off-target version."
+    }
+   ],
+   "ex": {
+    "vi": "Bạn tinh chỉnh prompt qua nhiều lần, nhưng output ngày càng lệch khỏi mẫu yêu cầu. Bước nào hợp lý nhất?",
+    "why": "Quay về bản prompt cho kết quả gần đúng nhất và điều chỉnh tiếp từ mốc đó.",
+    "opts": {
+     "A": "Bỏ hết các bản cũ, không ghi lại gì: sai vì mất mốc tốt.",
+     "B": "Tiếp tục đổi lớn nhiều thứ cùng lúc: sai vì càng lệch.",
+     "D": "Dừng và chấp nhận bản lệch nhất: sai vô lý."
+    }
+   }
+  },
+  {
+   "n": 56,
+   "q": "You are a Claude associate assessing a proposed Claude use case before approving it for your team. Which is the correct order of assessment steps? (1) Compare the use case against the organization's policies and the relevant regulatory considerations. (2) Document the assessment outcome and the rationale for traceability. (3) Identify the audience, decision impact, and reversibility of the outputs. (4) Decide whether the use case proceeds, requires modification, or is declined. (5) Identify the data types involved and whether sensitive data is implicated.",
+   "type": "single",
+   "ans": [
+    "D"
+   ],
+   "opts": [
+    {
+     "k": "A",
+     "t": "1, 3, 5, 4, 2"
+    },
+    {
+     "k": "B",
+     "t": "5, 3, 1, 4, 2"
+    },
+    {
+     "k": "C",
+     "t": "3, 1, 5, 4, 2"
+    },
+    {
+     "k": "D",
+     "t": "3, 5, 1, 4, 2"
+    }
+   ],
+   "ex": {
+    "vi": "Bạn đánh giá một use case Claude được đề xuất trước khi duyệt cho nhóm. Thứ tự đúng là gì? (1) So với chính sách tổ chức và các yếu tố pháp lý liên quan. (2) Ghi lại kết quả và lý do. (3) Xác định người nhận, tác động quyết định và khả năng đảo ngược của output. (4) Quyết định tiến hành, sửa đổi hay từ chối. (5) Xác định loại dữ liệu và có dữ liệu nhạy cảm không.",
+    "why": "3 → 5 → 1 → 4 → 2: hiểu tác động, rồi loại dữ liệu, rồi đối chiếu chính sách, quyết định, ghi lại.",
+    "opts": {
+     "A": "Bắt đầu bằng chính sách (1): sai vì chưa biết tác động và dữ liệu thì chưa biết chính sách nào áp dụng.",
+     "B": "Bắt đầu bằng dữ liệu (5): theo key là sai thứ tự; tác động được xác định trước.",
+     "C": "Đối chiếu chính sách (1) trước khi xác định dữ liệu (5): sai vì thiếu thông tin dữ liệu."
+    }
+   }
+  },
+  {
+   "n": 57,
+   "q": "You are reviewing items proposed for inclusion in a Project that supports policy summaries. Which two items are appropriate to include in the Project? (Choose two.)",
+   "type": "multi",
+   "ans": [
+    "A",
+    "B"
+   ],
+   "opts": [
+    {
+     "k": "A",
+     "t": "the summary format and the audience expectations the summaries must meet"
+    },
+    {
+     "k": "B",
+     "t": "the current policy library that the summaries are drawn from"
+    },
+    {
+     "k": "C",
+     "t": "presentation slides from a recent team training session on internal communication standards"
+    },
+    {
+     "k": "D",
+     "t": "active client case files maintained by a separate legal team for a different workstream"
+    },
+    {
+     "k": "E",
+     "t": "employee onboarding records used in a separate HR workflow managed by the same team"
+    }
+   ],
+   "ex": {
+    "vi": "Bạn xem các mục được đề xuất đưa vào một Project hỗ trợ tóm tắt chính sách. Hai mục nào phù hợp? (Chọn hai.)",
+    "why": "Định dạng tóm tắt và kỳ vọng của người đọc (A); thư viện chính sách hiện hành dùng làm nguồn tóm tắt (B). Cả hai trực tiếp phục vụ mục đích Project.",
+    "opts": {
+     "C": "Slide đào tạo về chuẩn giao tiếp nội bộ: sai vì không liên quan trực tiếp.",
+     "D": "Hồ sơ vụ việc khách hàng của nhóm pháp lý khác: sai vì không liên quan và nhạy cảm.",
+     "E": "Hồ sơ onboarding nhân viên: sai vì dữ liệu cá nhân không liên quan."
+    }
+   }
+  },
+  {
+   "n": 58,
+   "q": "Your conversation context has grown long, and the model is producing inconsistent outputs. Which context-management step should be performed first?",
+   "type": "single",
+   "ans": [
+    "A"
+   ],
+   "opts": [
+    {
+     "k": "A",
+     "t": "Summarize the prior conversation into a concise statement of the current state."
+    },
+    {
+     "k": "B",
+     "t": "Start a fresh conversation and repaste only the essential prior context."
+    },
+    {
+     "k": "C",
+     "t": "Continue the existing conversation and hope the model recovers consistency."
+    },
+    {
+     "k": "D",
+     "t": "Switch to a different model in the hope that the new model handles long context better."
+    }
+   ],
+   "ex": {
+    "vi": "Ngữ cảnh hội thoại đã dài và model cho output không nhất quán. Bước quản lý ngữ cảnh nào làm trước tiên?",
+    "why": "Tóm tắt hội thoại trước đó thành một mô tả ngắn gọn về trạng thái hiện tại. Có bản tóm tắt rồi mới mở phiên mới được.",
+    "opts": {
+     "B": "Mở hội thoại mới và dán lại ngữ cảnh cần thiết: sai thứ tự, cần tóm tắt trước mới biết dán gì.",
+     "C": "Tiếp tục và hy vọng model tự ổn: sai vì không xử lý.",
+     "D": "Đổi model: sai vì vấn đề là ngữ cảnh, không phải model."
+    }
+   }
+  },
+  {
+   "n": 59,
+   "q": "A workflow analyst is designing a hand-off between Claude and a human reviewer in an existing process. The reviewer needs to know what to check and what is in scope for their review. Which hand-off design is most appropriate?",
+   "type": "single",
+   "ans": [
+    "D"
+   ],
+   "opts": [
+    {
+     "k": "A",
+     "t": "Allow each reviewer to determine their own review criteria based on their experience, since reviewers know best what to check in their domain."
+    },
+    {
+     "k": "B",
+     "t": "Define explicit criteria for what Claude produces and leave the reviewer's checks unspecified so the reviewer can apply judgment without constraint."
+    },
+    {
+     "k": "C",
+     "t": "Use a checklist that the reviewer fills in for every output, with the checklist generated by Claude based on the specific content of each output."
+    },
+    {
+     "k": "D",
+     "t": "Define explicit criteria for what Claude produces and what the human reviewer must check before approval, documented in the workflow."
+    }
+   ],
+   "ex": {
+    "vi": "Một workflow analyst thiết kế điểm bàn giao giữa Claude và người review. Người review cần biết phải kiểm tra gì và phạm vi review. Thiết kế nào phù hợp nhất?",
+    "why": "Định nghĩa rõ Claude tạo ra gì và người review phải kiểm tra gì trước khi duyệt, ghi vào tài liệu quy trình.",
+    "opts": {
+     "A": "Để mỗi người tự đặt tiêu chí: sai vì không nhất quán.",
+     "B": "Chỉ định nghĩa phần của Claude, không định nghĩa phần người review: sai vì người review không biết phạm vi.",
+     "C": "Claude tự sinh checklist cho từng output: sai vì người kiểm tra lại dùng tiêu chí do chính thứ bị kiểm tra tạo ra."
+    }
+   }
+  },
+  {
+   "n": 60,
+   "q": "You are a project lead reviewing a teammate's habit of using the same prompt template for every task regardless of type. Which feedback is most warranted?",
+   "type": "single",
+   "ans": [
+    "A"
+   ],
+   "opts": [
+    {
+     "k": "A",
+     "t": "The prompting strategy should be adapted to each task type because one template does not produce equally strong outputs across all tasks."
+    },
+    {
+     "k": "B",
+     "t": "Task type has no effect on the appropriate prompting strategy, so a single template should perform equally well across every kind of task."
+    },
+    {
+     "k": "C",
+     "t": "The habit is reasonable because a proven template reduces prompt-writing time and most business tasks share the same structure."
+    },
+    {
+     "k": "D",
+     "t": "The prompting strategy should change only when the desired response length needs adjusting, since other differences between tasks rarely affect the appropriate approach."
+    }
+   ],
+   "ex": {
+    "vi": "Bạn là trưởng dự án, xem thói quen của đồng đội dùng cùng một mẫu prompt cho mọi việc. Góp ý nào xác đáng nhất?",
+    "why": "Cách prompt nên điều chỉnh theo loại việc, vì một mẫu không cho kết quả tốt như nhau ở mọi việc.",
+    "opts": {
+     "B": "Loại việc không ảnh hưởng: sai.",
+     "C": "Thói quen hợp lý vì tiết kiệm thời gian: sai vì đổi chất lượng lấy tốc độ.",
+     "D": "Chỉ đổi khi cần đổi độ dài: sai vì loại việc khác nhau cần nhiều khác biệt hơn độ dài."
+    }
+   }
+  },
+  {
+   "n": 61,
+   "q": "You are reviewing Connector setups that colleagues have proposed for various tasks. Which two Connector setups represent safe and appropriate uses? (Choose two.)",
+   "type": "multi",
+   "ans": [
+    "B",
+    "D"
+   ],
+   "opts": [
+    {
+     "k": "A",
+     "t": "a Connector that links to the personnel-records system for team leads to support scheduling tasks"
+    },
+    {
+     "k": "B",
+     "t": "a Connector that links to the team's project management workspace under approved scope"
+    },
+    {
+     "k": "C",
+     "t": "a Connector that links to a personal cloud storage account where team member’s store working drafts alongside personal files"
+    },
+    {
+     "k": "D",
+     "t": "a read-only Connector that links to the public knowledge base for reference content"
+    },
+    {
+     "k": "E",
+     "t": "a Connector that links to the payroll system to allow team members to submit expense reports directly"
+    }
+   ],
+   "ex": {
+    "vi": "Bạn xem các thiết lập Connector mà đồng nghiệp đề xuất. Hai thiết lập nào an toàn và phù hợp? (Chọn hai.)",
+    "why": "Connector tới workspace quản lý dự án của nhóm trong phạm vi được duyệt (B); Connector chỉ đọc tới knowledge base công khai (D). Dữ liệu phù hợp, phạm vi hẹp.",
+    "opts": {
+     "A": "Connector tới hệ thống hồ sơ nhân sự để xếp lịch: sai vì dữ liệu nhạy cảm, quá rộng so với nhu cầu.",
+     "C": "Connector tới cloud cá nhân chứa cả file riêng: sai vì trộn dữ liệu cá nhân.",
+     "E": "Connector tới hệ thống lương để nộp chi phí: sai vì quyền ghi vào hệ thống tài chính nhạy cảm."
+    }
+   }
+  },
+  {
+   "n": 62,
+   "q": "You are an operations manager preparing a quick reference card for a team. Which description correctly characterizes the three Claude model tiers in general terms?",
+   "type": "single",
+   "ans": [
+    "A"
+   ],
+   "opts": [
+    {
+     "k": "A",
+     "t": "Haiku is fast and lightweight, Sonnet is the balanced default for most everyday work, and Opus is the most capable for complex reasoning at higher latency and cost."
+    },
+    {
+     "k": "B",
+     "t": "Sonnet is the fastest and cheapest tier, Haiku is the balanced middle option for everyday work, and Opus handles the most complex reasoning."
+    },
+    {
+     "k": "C",
+     "t": "All three models offer the same reasoning depth, with the lineup differing only in response speed and cost rather than capability."
+    },
+    {
+     "k": "D",
+     "t": "Haiku is the most capable model for the deepest reasoning, while Opus is the lightweight model for quick replies."
+    }
+   ],
+   "ex": {
+    "vi": "Bạn là quản lý vận hành, làm thẻ tham khảo nhanh cho nhóm. Mô tả nào đúng về ba tầng model Claude?",
+    "why": "Haiku nhanh và nhẹ; Sonnet là lựa chọn cân bằng mặc định cho phần lớn việc hằng ngày; Opus mạnh nhất cho suy luận phức tạp, đổi lại độ trễ và chi phí cao hơn.",
+    "opts": {
+     "B": "Sonnet nhanh rẻ nhất, Haiku ở giữa: sai vì đảo vị trí Haiku và Sonnet.",
+     "C": "Ba model suy luận như nhau, chỉ khác tốc độ, giá: sai.",
+     "D": "Haiku mạnh nhất, Opus nhẹ nhất: sai, ngược hoàn toàn."
+    }
+   }
+  },
+  {
+   "n": 63,
+   "q": "A senior project coordinator has been asked to use Claude to produce an end-of-year report covering finance, operations, and customer outcomes. The three areas have separate data owners and separate source documents. Which decomposition approach is most likely to produce a strong report?",
+   "type": "single",
+   "ans": [
+    "C"
+   ],
+   "opts": [
+    {
+     "k": "A",
+     "t": "Prompt Claude once with all source documents and request the full report, including the executive summary, in a single pass."
+    },
+    {
+     "k": "B",
+     "t": "Draft the executive summary first to anchor the report's narrative, then draft each section so it supports the summary already written."
+    },
+    {
+     "k": "C",
+     "t": "Define the report goals, gather inputs per section, draft each section in its own prompt, then synthesize the executive summary from the drafted sections."
+    },
+    {
+     "k": "D",
+     "t": "Draft the three sections in parallel, each using a section-specific prompt, then concatenate and lightly edit the outputs into the final report."
+    }
+   ],
+   "ex": {
+    "vi": "Một điều phối viên dự án cấp cao dùng Claude làm báo cáo cuối năm gồm tài chính, vận hành và kết quả khách hàng. Ba mảng có người sở hữu dữ liệu và tài liệu nguồn riêng. Cách phân rã nào dễ cho báo cáo tốt nhất?",
+    "why": "Xác định mục tiêu báo cáo, thu thập đầu vào theo từng phần, soạn mỗi phần bằng một prompt riêng, rồi tổng hợp phần tóm tắt điều hành từ các phần đã soạn.",
+    "opts": {
+     "A": "Một prompt với mọi tài liệu cho cả báo cáo: sai vì quá nhiều thứ trong một lần, dễ lẫn và thiếu.",
+     "B": "Viết tóm tắt điều hành trước rồi soạn các phần để khớp: sai vì tóm tắt khi chưa có nội dung, các phần bị ép theo kết luận.",
+     "D": "Soạn song song rồi ghép và sửa nhẹ: sai vì thiếu bước tổng hợp, không có tóm tắt điều hành dựa trên các phần."
+    }
+   }
+  },
+  {
+   "n": 64,
+   "q": "A Claude associate is troubleshooting a Claude response that addressed only one of three required questions in a prompt. The prompt listed all three questions in a single paragraph separated by commas. Which root cause is most likely?",
+   "type": "single",
+   "ans": [
+    "C"
+   ],
+   "opts": [
+    {
+     "k": "A",
+     "t": "The prompt was too long and Claude focused on the question with the strongest grounding in the surrounding context."
+    },
+    {
+     "k": "B",
+     "t": "The prompt’s required questions were addressed implicitly across the response, even though the response did not visibly answer each question."
+    },
+    {
+     "k": "C",
+     "t": "The prompt’s task statement did not enumerate the three required questions explicitly enough for Claude to address each one in turn."
+    },
+    {
+     "k": "D",
+     "t": "The prompt’s audience and tone specification overshadowed the task statement, so Claude prioritized voice over coverage."
+    }
+   ],
+   "ex": {
+    "vi": "Một Claude associate xử lý câu trả lời chỉ trả lời một trong ba câu hỏi bắt buộc. Prompt liệt kê ba câu hỏi trong một đoạn văn, ngăn cách bằng dấu phẩy. Nguyên nhân khả dĩ nhất?",
+    "why": "Phần nêu tác vụ không liệt kê ba câu hỏi đủ rõ ràng (ví dụ đánh số) để Claude trả lời lần lượt từng câu.",
+    "opts": {
+     "A": "Prompt quá dài nên Claude tập trung vào một câu: sai vì đề không nói prompt dài, vấn đề là cách trình bày.",
+     "B": "Đã trả lời ngầm cả ba: sai vì trái với hiện tượng quan sát.",
+     "D": "Giọng văn lấn át tác vụ: sai vì không có dấu hiệu."
+    }
+   }
+  },
+  {
+   "n": 65,
+   "q": "You are a business analyst deciding which output formatting and context-window practices to recommend to teammates. Which two practices represent effective use of the context window? (Choose two.)",
+   "type": "multi",
+   "ans": [
+    "D",
+    "E"
+   ],
+   "opts": [
+    {
+     "k": "A",
+     "t": "Reuse the same context block across multiple requests to avoid rebuilding it each time."
+    },
+    {
+     "k": "B",
+     "t": "Concatenate all source documents end-to-end with no separators between them."
+    },
+    {
+     "k": "C",
+     "t": "Paste full email threads related to the project into context so the model has complete conversational history."
+    },
+    {
+     "k": "D",
+     "t": "Trim irrelevant material before submitting the request to keep context focused."
+    },
+    {
+     "k": "E",
+     "t": "Use clear section headers to separate different parts of the input material."
+    }
+   ],
+   "ex": {
+    "vi": "Bạn là business analyst, chọn cách định dạng và dùng context window để khuyến nghị cho đồng đội. Hai cách nào dùng context window hiệu quả? (Chọn hai.)",
+    "why": "Cắt bỏ tài liệu không liên quan trước khi gửi để ngữ cảnh tập trung (D); dùng tiêu đề phần rõ ràng để tách các phần đầu vào (E).",
+    "opts": {
+     "A": "Dùng lại cùng một khối ngữ cảnh cho nhiều yêu cầu: sai theo đề vì không quan tâm khối đó có hợp với từng yêu cầu không.",
+     "B": "Nối mọi tài liệu liền nhau không phân cách: sai vì model khó phân biệt nguồn.",
+     "C": "Dán toàn bộ chuỗi email: sai vì đưa nhiều nội dung thừa."
+    }
+   }
+  },
+  {
+   "n": 66,
+   "q": "You are a content creator. A first response from Claude is accurate but uses inconsistent terminology that does not match your organization’s glossary. Which iterative change addresses the issue most directly?",
+   "type": "single",
+   "ans": [
+    "D"
+   ],
+   "opts": [
+    {
+     "k": "A",
+     "t": "Increase the requested length so the inconsistent terminology appears more often."
+    },
+    {
+     "k": "B",
+     "t": "Ask Claude to invent additional terms unrelated to the glossary."
+    },
+    {
+     "k": "C",
+     "t": "Remove the topic from the prompt to avoid the terminology issue entirely."
+    },
+    {
+     "k": "D",
+     "t": "Provide the organization's glossary and instruct Claude to use only those terms throughout the response."
+    }
+   ],
+   "ex": {
+    "vi": "Bạn là người làm nội dung. Câu trả lời đầu của Claude chính xác nhưng dùng thuật ngữ không nhất quán, không khớp bảng thuật ngữ của tổ chức. Thay đổi nào xử lý trực tiếp nhất?",
+    "why": "Cung cấp bảng thuật ngữ của tổ chức và yêu cầu Claude chỉ dùng các thuật ngữ đó trong toàn bộ câu trả lời.",
+    "opts": {
+     "A": "Tăng độ dài: sai vì chỉ làm lỗi xuất hiện nhiều hơn.",
+     "B": "Bảo Claude tự nghĩ thêm thuật ngữ: sai, ngược mục tiêu.",
+     "C": "Bỏ chủ đề khỏi prompt: sai vô lý."
+    }
+   }
+  },
+  {
+   "n": 67,
+   "q": "You are an HR specialist reviewing data items proposed for inclusion in a Claude prompt. Which two data items are appropriate to include in a Claude prompt for a routine task? (Choose two.)",
+   "type": "multi",
+   "ans": [
+    "A",
+    "E"
+   ],
+   "opts": [
+    {
+     "k": "A",
+     "t": "a redacted job description that the model will adapt for a posting"
+    },
+    {
+     "k": "B",
+     "t": "accommodation request notes from an employee’s HR file needed to draft a role adjustment memo"
+    },
+    {
+     "k": "C",
+     "t": "employee ID numbers and hire dates for the team roster included to help Claude personalize onboarding communications"
+    },
+    {
+     "k": "D",
+     "t": "a compensation band summary that includes employee names and current salary figures for a specific team"
+    },
+    {
+     "k": "E",
+     "t": "an anonymized summary of an HR policy that the model will rephrase"
+    }
+   ],
+   "ex": {
+    "vi": "Bạn là chuyên viên HR, xem các mục dữ liệu được đề xuất đưa vào prompt cho một việc thường ngày. Hai mục nào phù hợp? (Chọn hai.)",
+    "why": "Bản mô tả công việc đã che thông tin để Claude chỉnh thành tin tuyển dụng (A); bản tóm tắt chính sách HR đã ẩn danh để Claude diễn đạt lại (E). Không có dữ liệu cá nhân nhạy cảm.",
+    "opts": {
+     "B": "Ghi chú yêu cầu hỗ trợ (accommodation) trong hồ sơ nhân viên: sai vì dữ liệu sức khoẻ, nhạy cảm.",
+     "C": "Mã nhân viên và ngày vào làm để cá nhân hoá: sai vì dữ liệu định danh không cần thiết.",
+     "D": "Khung lương kèm tên và lương hiện tại: sai vì dữ liệu lương cá nhân nhạy cảm."
+    }
+   }
+  },
+  {
+   "n": 68,
+   "q": "An account manager has used Claude to extract requirements from stakeholder notes. Three requirements appear to conflict: two stakeholders specified mutually exclusive workflow steps, and a third requirement assumes an outcome the first two would prevent. Which step is most appropriate?",
+   "type": "single",
+   "ans": [
+    "D"
+   ],
+   "opts": [
+    {
+     "k": "A",
+     "t": "Present all three conflicting requirements as alternative options in the requirements document, leaving the resolution to the project’s decision-making process later."
+    },
+    {
+     "k": "B",
+     "t": "Apply Claude to propose a compromise wording for each conflict and submit the compromise to stakeholders as the proposed resolution."
+    },
+    {
+     "k": "C",
+     "t": "Select the requirement that has the strongest business justification in the source notes, set the conflicting requirements aside, and proceed with the selected one."
+    },
+    {
+     "k": "D",
+     "t": "Flag the conflicts in the requirements document, document the source for each side, and route the conflicts back to the originating stakeholders for resolution."
+    }
+   ],
+   "ex": {
+    "vi": "Một account manager dùng Claude trích yêu cầu từ ghi chú stakeholder. Ba yêu cầu có vẻ mâu thuẫn: hai stakeholder đưa ra các bước loại trừ nhau, yêu cầu thứ ba giả định một kết quả mà hai cái kia ngăn cản. Bước nào phù hợp nhất?",
+    "why": "Đánh dấu mâu thuẫn trong tài liệu yêu cầu, ghi nguồn của từng bên, và chuyển lại cho chính các stakeholder đó giải quyết.",
+    "opts": {
+     "A": "Ghi cả ba như các phương án thay thế, để quyết định sau: sai vì không chủ động đưa mâu thuẫn tới người có quyền giải quyết.",
+     "B": "Để Claude đề xuất cách diễn đạt thoả hiệp và gửi như giải pháp: sai vì quyết định nghiệp vụ không nên để AI tự đề ra.",
+     "C": "Tự chọn yêu cầu có lý do mạnh nhất: sai vì analyst tự quyết thay stakeholder."
+    }
+   }
+  },
+  {
+   "n": 69,
+   "q": "Your conversational assistant frequently generates multiple clarifying questions when users make ambiguous requests. When a user asks “Can you help me with the report?”, the assistant responds: “I’d be happy to help! Could you tell me: 1) Which report? 2) What kind of help – drafting, reviewing, or formatting? 3) What’s your deadline?” User analytics show a 40% conversation abandonment rate after these multi-question responses. What’s the most effective way to reduce friction while appropriately handling ambiguity?",
+   "type": "single",
+   "ans": [
+    "C"
+   ],
+   "opts": [
+    {
+     "k": "A",
+     "t": "Limit the assistant to one clarifying question per turn, using conversation history to accumulate answers over multiple exchanges rather than requesting everything upfront."
+    },
+    {
+     "k": "B",
+     "t": "Add a preprocessing step using a smaller model to classify request ambiguity on a 1-5 scale, routing high-ambiguity requests to a clarification dialog and low-ambiguity requests directly to the assistant."
+    },
+    {
+     "k": "C",
+     "t": "Modify the system prompt to instruct the assistant to make reasonable assumptions from available context, state those assumptions explicitly, and offer to adjust if the interpretation is wrong."
+    },
+    {
+     "k": "D",
+     "t": "Create a lookup table of common request patterns with predefined default interpretations, having the assistant respond with those defaults without stating the assumptions made."
+    }
+   ],
+   "ex": {
+    "vi": "Trợ lý hội thoại của bạn hay hỏi lại nhiều câu khi yêu cầu mơ hồ. Khi người dùng hỏi \"Giúp tôi với báo cáo được không?\", trợ lý hỏi lại 3 câu (báo cáo nào, giúp gì, hạn chót). Thống kê cho thấy 40% người dùng bỏ ngang sau các câu hỏi dồn dập này. Cách nào giảm ma sát hiệu quả nhất mà vẫn xử lý được sự mơ hồ?",
+    "why": "Sửa system prompt: bảo trợ lý đưa ra giả định hợp lý từ ngữ cảnh có sẵn, nói rõ giả định đó, và đề nghị điều chỉnh nếu hiểu sai. Người dùng nhận được giá trị ngay mà vẫn sửa được.",
+    "opts": {
+     "A": "Mỗi lượt chỉ hỏi một câu: sai vì vẫn bắt người dùng trả lời nhiều lượt trước khi có giá trị.",
+     "B": "Thêm model nhỏ phân loại độ mơ hồ: sai vì phức tạp, ca mơ hồ cao vẫn bị hỏi dồn.",
+     "D": "Bảng tra cách hiểu mặc định nhưng không nói giả định: sai vì người dùng không biết trợ lý hiểu thế nào để sửa."
+    }
+   }
+  },
+  {
+   "n": 70,
+   "q": "A knowledge worker is applying the AI Fluency Framework Description competency while revising an underperforming prompt. Which revision best reflects Description principles?",
+   "type": "single",
+   "ans": [
+    "C"
+   ],
+   "opts": [
+    {
+     "k": "A",
+     "t": "Remove the existing context from the prompt and submit only the bare task statement, eliminating the audience, format, and constraint information that Description principles call for in a clear specification."
+    },
+    {
+     "k": "B",
+     "t": "Replace the specific instructions with generic phrasing that broadens the task scope, undoing the specification work that Description principles require for a reliable, useful output on the next run."
+    },
+    {
+     "k": "C",
+     "t": "Specify the task scope, the required output format, the audience, and the relevant constraints with sufficient clarity that the prompt produces a useful, reliable output on the next run."
+    },
+    {
+     "k": "D",
+     "t": "Add length to the prompt by inserting filler text that does not specify task scope, output format, audience, or constraints, leaving the original specification gaps in the underperforming prompt unaddressed."
+    }
+   ],
+   "ex": {
+    "vi": "Một nhân viên tri thức áp dụng năng lực Description (mô tả) của AI Fluency Framework khi sửa một prompt kém hiệu quả. Cách sửa nào thể hiện đúng Description?",
+    "why": "Nêu phạm vi tác vụ, định dạng output, người đọc và các ràng buộc liên quan đủ rõ để lần chạy sau cho output hữu ích, tin cậy.",
+    "opts": {
+     "A": "Bỏ ngữ cảnh, chỉ để câu tác vụ trơn: sai vì ngược với Description.",
+     "B": "Thay chỉ dẫn cụ thể bằng câu chung chung: sai vì càng mơ hồ.",
+     "D": "Thêm chữ độn cho dài: sai vì không lấp khoảng trống đặc tả."
+    }
+   }
+  },
+  {
+   "n": 71,
+   "q": "A marketing associate is drafting Project custom instructions for a brand-voice writing workspace. The workspace will be used by several writers, and outputs need to be consistent across writers and chats. Which approach is most likely to produce consistent outputs across many chats?",
+   "type": "single",
+   "ans": [
+    "D"
+   ],
+   "opts": [
+    {
+     "k": "A",
+     "t": "State Claude's role and the brand-voice attributes; let each writer specify the audience, tone constraints, and terminology requirements per chat to keep the configuration flexible."
+    },
+    {
+     "k": "B",
+     "t": "State Claude's role, the brand-voice attributes, and the audience; leave terminology to a glossary in the Project knowledge base rather than in the custom instructions."
+    },
+    {
+     "k": "C",
+     "t": "State Claude's role and provide a sample piece of approved brand-voice writing in the custom instructions, since one strong example carries the brand voice better than written rules."
+    },
+    {
+     "k": "D",
+     "t": "State Claude's role, summarize the brand-voice attributes, name the audience, list tone constraints, and require alignment with the brand's terminology."
+    }
+   ],
+   "ex": {
+    "vi": "Một marketing associate viết custom instructions cho Project viết theo giọng thương hiệu, dùng chung cho nhiều người viết, cần output nhất quán giữa người viết và giữa các chat. Cách nào dễ cho output nhất quán nhất?",
+    "why": "Nêu vai trò của Claude, tóm tắt các đặc điểm giọng thương hiệu, nêu người đọc, liệt kê ràng buộc giọng văn, và yêu cầu khớp với thuật ngữ thương hiệu. Đặc tả đầy đủ ở cấp Project thì mọi chat đều theo.",
+    "opts": {
+     "A": "Để mỗi người tự nêu người đọc, giọng, thuật ngữ trong từng chat: sai vì mỗi người một kiểu, không nhất quán.",
+     "B": "Để thuật ngữ trong knowledge base, không ghi trong instructions: sai theo đề vì không yêu cầu bắt buộc khớp thuật ngữ, thiếu ràng buộc giọng văn.",
+     "C": "Chỉ vai trò và một bài mẫu: sai vì một ví dụ không thay được quy tắc rõ ràng."
+    }
+   }
+  },
+  {
+   "n": 72,
+   "q": "You are validating evaluation criteria proposed for a Claude-generated business brief. Which two criteria are valid for evaluating a Claude-generated brief? (Choose two.)",
+   "type": "multi",
+   "ans": [
+    "A",
+    "E"
+   ],
+   "opts": [
+    {
+     "k": "A",
+     "t": "factual accuracy of the claims made against the supplied source material"
+    },
+    {
+     "k": "B",
+     "t": "consistency of the writing style with the organization’s established tone guidelines"
+    },
+    {
+     "k": "C",
+     "t": "total word count of the output relative to industry benchmarks for business briefs"
+    },
+    {
+     "k": "D",
+     "t": "presence of an executive summary section as a structural completeness check"
+    },
+    {
+     "k": "E",
+     "t": "alignment of the output with the requested format and length constraints"
+    }
+   ],
+   "ex": {
+    "vi": "Bạn kiểm tra các tiêu chí đánh giá một bản brief do Claude tạo. Hai tiêu chí nào hợp lệ? (Chọn hai.)",
+    "why": "Độ chính xác của các khẳng định so với tài liệu nguồn (A) và mức khớp với định dạng, độ dài đã yêu cầu (E). Hai tiêu chí này gắn trực tiếp với tác vụ.",
+    "opts": {
+     "B": "Khớp giọng văn với hướng dẫn của tổ chức: theo key là không chọn, vì đề không nêu yêu cầu giọng văn cho brief này (có thể tranh luận).",
+     "C": "Tổng số chữ so với chuẩn ngành: sai vì không liên quan yêu cầu.",
+     "D": "Có phần tóm tắt điều hành: sai vì là kiểm tra hình thức, không phải yêu cầu của tác vụ."
+    }
+   }
+  },
+  {
+   "n": 73,
+   "q": "You are evaluating whether a “redesign new-hire onboarding” request should be decomposed before prompting Claude. Which feature of the request most strongly indicates decomposition will help?",
+   "type": "single",
+   "ans": [
+    "B"
+   ],
+   "opts": [
+    {
+     "k": "A",
+     "t": "The request is for a single structured document that can be produced from one set of inputs in one prompt."
+    },
+    {
+     "k": "B",
+     "t": "The request requires multiple distinct outputs: a process map, supporting materials, and a measurement plan."
+    },
+    {
+     "k": "C",
+     "t": "The request involves a single well-defined output with a clear input and a familiar format."
+    },
+    {
+     "k": "D",
+     "t": "The request involves content the associate has produced many times before and knows can be handled in a single well-structured prompt."
+    }
+   ],
+   "ex": {
+    "vi": "Bạn xét xem yêu cầu \"thiết kế lại onboarding nhân viên mới\" có nên phân rã trước khi prompt Claude không. Đặc điểm nào cho thấy rõ nhất phân rã sẽ có ích?",
+    "why": "Yêu cầu cần nhiều output khác nhau: bản đồ quy trình, tài liệu hỗ trợ và kế hoạch đo lường. Nhiều output riêng biệt thì nên tách.",
+    "opts": {
+     "A": "Một tài liệu từ một bộ đầu vào: sai vì đó là dấu hiệu không cần phân rã.",
+     "C": "Một output rõ ràng, định dạng quen: sai vì cùng lý do.",
+     "D": "Việc đã làm nhiều lần, một prompt là đủ: sai vì cùng lý do."
+    }
+   }
+  },
+  {
+   "n": 74,
+   "q": "You are optimizing a recurring Claude workflow and must complete the diagnostic steps before changing the workflow. Which two diagnostic steps must be completed BEFORE changing the recurring workflow? (Choose two.)",
+   "type": "multi",
+   "ans": [
+    "B",
+    "D"
+   ],
+   "opts": [
+    {
+     "k": "A",
+     "t": "Notify executive leadership of the projected savings from the optimization."
+    },
+    {
+     "k": "B",
+     "t": "Identify the steps that contribute most to time, cost, or quality issues."
+    },
+    {
+     "k": "C",
+     "t": "Deploy the updated workflow across the team and monitor for adoption issues."
+    },
+    {
+     "k": "D",
+     "t": "Measure the current workflow's quality, time, and cost across recent runs."
+    },
+    {
+     "k": "E",
+     "t": "Document the revised workflow steps and update the team’s standard operating procedures."
+    }
+   ],
+   "ex": {
+    "vi": "Bạn tối ưu một quy trình Claude lặp lại và phải xong các bước chẩn đoán trước khi thay đổi. Hai bước nào phải xong TRƯỚC? (Chọn hai.)",
+    "why": "Đo chất lượng, thời gian, chi phí của quy trình hiện tại qua các lần chạy gần đây (D) và xác định bước gây nhiều vấn đề nhất (B). Có số liệu và điểm nghẽn rồi mới sửa.",
+    "opts": {
+     "A": "Báo lãnh đạo khoản tiết kiệm dự kiến: sai vì chưa có số liệu.",
+     "C": "Triển khai quy trình mới: sai vì là bước sau khi sửa.",
+     "E": "Viết tài liệu quy trình mới: sai vì là bước sau."
+    }
+   }
+  },
+  {
+   "n": 75,
+   "q": "A knowledge worker notices that a Claude output may have repeated a confidential financial figure from an internal source the user was told to treat as restricted. The output has not yet been shared outside the user. Which immediate action is most appropriate?",
+   "type": "single",
+   "ans": [
+    "D"
+   ],
+   "opts": [
+    {
+     "k": "A",
+     "t": "Edit the output to remove the figure, save the edited version for the intended use, and document the change in a personal log without involving the governance channel."
+    },
+    {
+     "k": "B",
+     "t": "Stop using the output and start a new chat with a more carefully scoped prompt, since the issue is resolved as long as the original output is not used."
+    },
+    {
+     "k": "C",
+     "t": "Continue using the output for the intended internal purpose, since the figure has not left the user's possession and no external disclosure has occurred."
+    },
+    {
+     "k": "D",
+     "t": "Stop using the output, document the issue including the prompt and the source, and report it through the documented governance or incident channel."
+    }
+   ],
+   "ex": {
+    "vi": "Một nhân viên tri thức nhận ra output của Claude có thể đã nhắc lại một con số tài chính mật từ nguồn nội bộ bị hạn chế. Output chưa được chia sẻ cho ai. Hành động ngay nào phù hợp nhất?",
+    "why": "Ngừng dùng output, ghi lại sự việc (kèm prompt và nguồn), và báo qua kênh quản trị hoặc kênh sự cố đã quy định.",
+    "opts": {
+     "A": "Tự xoá con số, ghi vào nhật ký cá nhân, không báo kênh quản trị: sai vì sự cố cần được báo theo quy trình.",
+     "B": "Ngừng dùng và mở chat mới: sai vì không báo cáo, nguyên nhân gốc không được xử lý.",
+     "C": "Tiếp tục dùng vì chưa lộ ra ngoài: sai vì dữ liệu hạn chế đã vào nơi không được phép."
+    }
+   }
+  },
+  {
+   "n": 76,
+   "q": "You are an operations lead sorting Claude-driven research tasks by which deliver the most value. Which two Claude-driven research tasks deliver the highest value in a typical analysis workflow? (Select two.)",
+   "type": "multi",
+   "ans": [
+    "C",
+    "D"
+   ],
+   "opts": [
+    {
+     "k": "A",
+     "t": "asking the model to generate representative customer quotes based on general research themes"
+    },
+    {
+     "k": "B",
+     "t": "reformatting a completed research deck to adjust spacing, fonts, and slide layout"
+    },
+    {
+     "k": "C",
+     "t": "drafting a comparative summary of competing solutions from public materials"
+    },
+    {
+     "k": "D",
+     "t": "synthesizing themes across a large set of customer interview transcripts"
+    },
+    {
+     "k": "E",
+     "t": "transcribing a recorded interview from audio notes into a structured document format"
+    }
+   ],
+   "ex": {
+    "vi": "Bạn là trưởng nhóm vận hành, xếp các tác vụ nghiên cứu do Claude làm theo giá trị. Hai tác vụ nào cho giá trị cao nhất trong quy trình phân tích thông thường? (Chọn hai.)",
+    "why": "Soạn bản so sánh các giải pháp cạnh tranh từ tài liệu công khai (C) và tổng hợp chủ đề từ nhiều bản ghi phỏng vấn khách hàng (D): việc tổng hợp, so sánh khối lượng lớn mà Claude làm tốt.",
+    "opts": {
+     "A": "Bịa trích dẫn khách hàng \"đại diện\": sai vì tạo dữ liệu giả.",
+     "B": "Chỉnh khoảng cách, font, bố cục slide: sai vì giá trị thấp.",
+     "E": "Chép lời phỏng vấn sang tài liệu: sai vì giá trị thấp hơn tổng hợp."
+    }
+   }
+  },
+  {
+   "n": 77,
+   "q": "You are a knowledge worker evaluating which Claude feature matches each proposed use case. Which two feature-to-use-case matches are appropriate? (Select two.)",
+   "type": "multi",
+   "ans": [
+    "A",
+    "C"
+   ],
+   "opts": [
+    {
+     "k": "A",
+     "t": "long-context summarization for a quarterly report distilled from many sources"
+    },
+    {
+     "k": "B",
+     "t": "long-context summarization for drafting a reply to a single short customer email"
+    },
+    {
+     "k": "C",
+     "t": "tool use to invoke a calculator for a complex multi-step pricing calculation"
+    },
+    {
+     "k": "D",
+     "t": "web search invocation to retrieve the established formula for calculating compound interest"
+    },
+    {
+     "k": "E",
+     "t": "tool use to invoke a calculator for rephrasing a product description in simpler language"
+    }
+   ],
+   "ex": {
+    "vi": "Bạn ghép tính năng Claude với use case. Hai cặp nào phù hợp? (Chọn hai.)",
+    "why": "Tóm tắt ngữ cảnh dài cho báo cáo quý từ nhiều nguồn (A); dùng tool gọi máy tính cho phép tính giá nhiều bước phức tạp (C).",
+    "opts": {
+     "B": "Tóm tắt ngữ cảnh dài để trả lời một email ngắn: sai vì không cần ngữ cảnh dài.",
+     "D": "Tìm web để lấy công thức lãi kép: sai vì đây là kiến thức ổn định, không cần tìm.",
+     "E": "Gọi máy tính để viết lại mô tả sản phẩm: sai vì đó là việc ngôn ngữ."
+    }
+   }
+  },
+  {
+   "n": 78,
+   "q": "A Claude associate is identifying the bottleneck in a content workflow that takes too long to publish. The workflow has five steps: research, drafting, internal review, legal review, and publication. There is cycle-time data for each step from the past month. Which signal most directly identifies the bottleneck?",
+   "type": "single",
+   "ans": [
+    "C"
+   ],
+   "opts": [
+    {
+     "k": "A",
+     "t": "the step where individual contributors report the highest workload based on their weekly status updates"
+    },
+    {
+     "k": "B",
+     "t": "the step most recently added to the workflow, based on the assumption that process changes introduce the most friction"
+    },
+    {
+     "k": "C",
+     "t": "the step with the longest queue or the largest backlog of items waiting to enter it"
+    },
+    {
+     "k": "D",
+     "t": "the step with the highest average cycle time per item across the past month’s runs"
+    }
+   ],
+   "note": "Key C (hàng chờ dài nhất). D (thời gian chu kỳ cao nhất) cũng hấp dẫn vì đề có dữ liệu chu kỳ; theo lý thuyết ràng buộc, hàng chờ tích tụ là dấu hiệu nghẽn trực tiếp hơn.",
+   "ex": {
+    "vi": "Một Claude associate tìm điểm nghẽn trong quy trình nội dung xuất bản quá chậm. Quy trình có 5 bước: nghiên cứu, soạn thảo, review nội bộ, review pháp lý, xuất bản, và có dữ liệu thời gian chu kỳ từng bước tháng qua. Tín hiệu nào chỉ ra điểm nghẽn trực tiếp nhất?",
+    "why": "Bước có hàng chờ dài nhất hoặc tồn đọng nhiều việc đang chờ vào nhất. Hàng chờ tích tụ là dấu hiệu kinh điển của điểm nghẽn (lý thuyết ràng buộc).",
+    "opts": {
+     "A": "Bước mà nhân viên báo tải cao nhất: sai vì cảm nhận chủ quan.",
+     "B": "Bước mới thêm gần nhất: sai vì chỉ là giả định.",
+     "D": "Bước có thời gian chu kỳ trung bình cao nhất: hấp dẫn vì đề có dữ liệu chu kỳ, nhưng theo key thì hàng chờ phản ánh nghẽn trực tiếp hơn (một bước chậm mà không có hàng chờ thì chưa chắc là nghẽn)."
+    }
+   }
+  },
+  {
+   "n": 79,
+   "q": "You are sorting Claude output structural defects by which most undermines clarity. Which structural defect most severely undermines the clarity of the output?",
+   "type": "single",
+   "ans": [
+    "D"
+   ],
+   "opts": [
+    {
+     "k": "A",
+     "t": "A single subheading is shorter than the other subheadings in the document."
+    },
+    {
+     "k": "B",
+     "t": "Two adjacent paragraphs present the same information using inconsistent terminology."
+    },
+    {
+     "k": "C",
+     "t": "Typographic inconsistencies appear throughout multiple sections of the document."
+    },
+    {
+     "k": "D",
+     "t": "The main conclusion contradicts the evidence presented in the body."
+    }
+   ],
+   "ex": {
+    "vi": "Bạn xếp các lỗi cấu trúc của output Claude theo mức độ làm giảm sự rõ ràng. Lỗi nào nghiêm trọng nhất?",
+    "why": "Kết luận chính mâu thuẫn với bằng chứng trong phần thân. Lỗi này phá vỡ chính logic của tài liệu.",
+    "opts": {
+     "A": "Một tiêu đề con ngắn hơn các tiêu đề khác: sai vì không đáng kể.",
+     "B": "Hai đoạn liền nhau dùng thuật ngữ không nhất quán: có ảnh hưởng nhưng nhẹ hơn.",
+     "C": "Lỗi trình bày chữ: sai vì là hình thức."
+    }
+   }
+  },
+  {
+   "n": 80,
+   "q": "A Claude associate is incorporating reviewer feedback that named two specific issues with a Claude-drafted brief. The rest of the brief was accepted as written. Which next step is most likely to produce a strong revision?",
+   "type": "single",
+   "ans": [
+    "D"
+   ],
+   "opts": [
+    {
+     "k": "A",
+     "t": "Address the two specific issues and add a third improvement the associate identified, since combining reviewer feedback with self-identified improvements is more efficient."
+    },
+    {
+     "k": "B",
+     "t": "Address the two specific issues and also revise unrelated sections to maintain a consistent voice across the brief after the edits."
+    },
+    {
+     "k": "C",
+     "t": "Rewrite the brief from scratch incorporating the two specific issues, since starting fresh integrates the feedback more cleanly than targeted edits."
+    },
+    {
+     "k": "D",
+     "t": "Address the two specific issues directly, leave unrelated parts unchanged, and document the changes for the next review."
+    }
+   ],
+   "ex": {
+    "vi": "Một Claude associate đưa góp ý của reviewer vào bản brief do Claude soạn; reviewer chỉ ra hai vấn đề cụ thể, phần còn lại được chấp nhận. Bước tiếp theo nào dễ cho bản sửa tốt nhất?",
+    "why": "Xử lý trực tiếp hai vấn đề, giữ nguyên phần không liên quan, ghi lại thay đổi cho lần review sau.",
+    "opts": {
+     "A": "Sửa hai vấn đề và thêm một cải tiến tự nghĩ: sai vì mở rộng phạm vi.",
+     "B": "Sửa luôn các phần khác cho đồng giọng: sai vì đụng phần đã được duyệt.",
+     "C": "Viết lại từ đầu: sai vì phá phần đã được duyệt."
+    }
+   }
+  },
+  {
+   "n": 81,
+   "q": "You are an HR specialist sorting potential ethical risks of a Claude-supported workflow. Which two risks pose the highest ethical concern in an HR-adjacent workflow? (Choose two.)",
+   "type": "multi",
+   "ans": [
+    "A",
+    "E"
+   ],
+   "opts": [
+    {
+     "k": "A",
+     "t": "decisions that materially affect a person’s employment without human accountability"
+    },
+    {
+     "k": "B",
+     "t": "a clerical typo in a routine internal calendar invitation"
+    },
+    {
+     "k": "C",
+     "t": "inconsistent tone and formatting across internal HR communications sent to employees"
+    },
+    {
+     "k": "D",
+     "t": "inconsistent use of the company’s preferred dash style across documents"
+    },
+    {
+     "k": "E",
+     "t": "outputs that systematically disadvantage members of a protected group"
+    }
+   ],
+   "ex": {
+    "vi": "Bạn là chuyên viên HR, phân loại rủi ro đạo đức của một quy trình có Claude hỗ trợ. Hai rủi ro nào đáng lo nhất trong quy trình liên quan HR? (Chọn hai.)",
+    "why": "Quyết định ảnh hưởng đáng kể đến việc làm của một người mà không có con người chịu trách nhiệm (A); output gây bất lợi có hệ thống cho thành viên của nhóm được pháp luật bảo vệ (E).",
+    "opts": {
+     "B": "Lỗi chính tả trong lời mời lịch nội bộ: sai vì tác động nhỏ.",
+     "C": "Giọng văn, định dạng không nhất quán: sai vì là vấn đề chất lượng, không phải đạo đức nghiêm trọng.",
+     "D": "Kiểu gạch ngang không nhất quán: sai vì không đáng kể."
+    }
+   }
+  },
+  {
+   "n": 82,
+   "q": "Working as a process consultant integrating a pre-built Skill into a recurring team workflow. Which two practices best support reliable integration? (Select two.)",
+   "type": "multi",
+   "ans": [
+    "B",
+    "D"
+   ],
+   "opts": [
+    {
+     "k": "A",
+     "t": "Bypass the published Skill version by using an unreleased build pulled directly from outside the approved distribution channel."
+    },
+    {
+     "k": "B",
+     "t": "Document which workflow steps invoke the Skill and what human review remains, so accountability and quality gates stay visible to the team across recurring runs."
+    },
+    {
+     "k": "C",
+     "t": "Remove all human review from steps that invoke the Skill, relying on the Skill's packaged output as final."
+    },
+    {
+     "k": "D",
+     "t": "Define the inputs the Skill expects and the outputs the team will use, so each workflow step has clear hand-off points around the Skill."
+    },
+    {
+     "k": "E",
+     "t": "Apply the Skill outside its documented scope so the team can stretch its use across several unrelated workflow steps."
+    }
+   ],
+   "ex": {
+    "vi": "Bạn là tư vấn quy trình, đưa một Skill có sẵn vào quy trình lặp lại của nhóm. Hai cách nào giúp tích hợp tin cậy? (Chọn hai.)",
+    "why": "Ghi rõ bước nào gọi Skill và phần review của con người còn lại ở đâu (B); định nghĩa đầu vào Skill cần và đầu ra nhóm dùng để có điểm bàn giao rõ ràng (D).",
+    "opts": {
+     "A": "Dùng bản chưa phát hành lấy ngoài kênh phân phối được duyệt: sai vì vi phạm quản trị.",
+     "C": "Bỏ hết review của con người: sai vì mất cổng chất lượng.",
+     "E": "Dùng Skill ngoài phạm vi tài liệu cho nhiều bước không liên quan: sai vì kết quả không đáng tin."
+    }
+   }
+  },
+  {
+   "n": 83,
+   "q": "A knowledge worker is explaining the purpose of an organizational AI governance framework to a colleague. Which description is most accurate?",
+   "type": "single",
+   "ans": [
+    "B"
+   ],
+   "opts": [
+    {
+     "k": "A",
+     "t": "A governance framework lists the AI tools the organization licenses and the cost of each, so users can pick the most cost-effective tool for each task."
+    },
+    {
+     "k": "B",
+     "t": "A governance framework defines approved tools, allowed data, required reviews, and reporting paths so AI is used consistently and accountably."
+    },
+    {
+     "k": "C",
+     "t": "A governance framework defines the training every employee must complete before using AI tools, with separate requirements for each tool the organization licenses."
+    },
+    {
+     "k": "D",
+     "t": "A governance framework documents the AI policies the organization is legally required to adopt, focusing on regulatory compliance rather than day-to-day use."
+    }
+   ],
+   "ex": {
+    "vi": "Một nhân viên tri thức giải thích cho đồng nghiệp mục đích của khung quản trị AI trong tổ chức. Mô tả nào chính xác nhất?",
+    "why": "Khung quản trị xác định công cụ được duyệt, dữ liệu được phép, các bước review bắt buộc và kênh báo cáo, để AI được dùng nhất quán và có trách nhiệm.",
+    "opts": {
+     "A": "Danh sách công cụ và giá: sai vì chỉ là một phần nhỏ.",
+     "C": "Danh sách đào tạo bắt buộc: sai vì chỉ là một phần.",
+     "D": "Chỉ các chính sách pháp lý bắt buộc, không quan tâm sử dụng hằng ngày: sai vì quản trị chính là để định hướng sử dụng hằng ngày."
+    }
+   }
+  },
+  {
+   "n": 84,
+   "q": "You are a project manager reviewing stakeholder messages that teammates have drafted about Claude's role in a workflow. Which two messages are appropriate for stakeholder communication about Claude? (Select two.)",
+   "type": "multi",
+   "ans": [
+    "A",
+    "C"
+   ],
+   "opts": [
+    {
+     "k": "A",
+     "t": "a statement of the limits and known failure modes of Claude's role in the workflow"
+    },
+    {
+     "k": "B",
+     "t": "a statement that the model does not make meaningful errors and needs no quality review"
+    },
+    {
+     "k": "C",
+     "t": "a description of where Claude assists and where humans retain decisions"
+    },
+    {
+     "k": "D",
+     "t": "a statement that Claude will handle every task without any human involvement"
+    },
+    {
+     "k": "E",
+     "t": "a reassurance that \"the AI is taking care of it\""
+    }
+   ],
+   "ex": {
+    "vi": "Bạn là PM, xem các thông điệp đồng đội soạn để gửi stakeholder về vai trò của Claude. Hai thông điệp nào phù hợp? (Chọn hai.)",
+    "why": "Nêu giới hạn và các kiểu lỗi đã biết của Claude trong quy trình (A); mô tả chỗ Claude hỗ trợ và chỗ con người giữ quyền quyết định (C). Minh bạch, trung thực.",
+    "opts": {
+     "B": "Nói model không mắc lỗi đáng kể, không cần review: sai, phóng đại.",
+     "D": "Nói Claude làm mọi việc không cần con người: sai.",
+     "E": "Trấn an \"AI lo hết rồi\": sai vì mơ hồ, không trung thực."
+    }
+   }
+  },
+  {
+   "n": 85,
+   "q": "You are a product designer using Claude in a solution design exercise. Which solution-design step should be performed first when using Claude?",
+   "type": "single",
+   "ans": [
+    "A"
+   ],
+   "opts": [
+    {
+     "k": "A",
+     "t": "Articulate the problem the solution must address and the constraints in play."
+    },
+    {
+     "k": "B",
+     "t": "Compare the candidate concepts against the constraints and select a finalist."
+    },
+    {
+     "k": "C",
+     "t": "Produce detailed mock-ups of the chosen solution for stakeholder review."
+    },
+    {
+     "k": "D",
+     "t": "Generate candidate solution concepts using Claude across diverse styles."
+    }
+   ],
+   "ex": {
+    "vi": "Bạn là product designer, dùng Claude trong một bài tập thiết kế giải pháp. Bước nào làm trước tiên?",
+    "why": "Nêu rõ vấn đề giải pháp phải xử lý và các ràng buộc đang có. Không có khung vấn đề thì ý tưởng không có hướng.",
+    "opts": {
+     "B": "So sánh các ý tưởng với ràng buộc và chọn: sai vì chưa có ý tưởng.",
+     "C": "Làm mock-up chi tiết: sai vì là bước cuối.",
+     "D": "Sinh ý tưởng với Claude: sai vì chưa nêu vấn đề."
+    }
+   }
+  },
+  {
+   "n": 86,
+   "q": "A knowledge worker has asked Claude to produce a one-page operating procedure. The team will edit the procedure, reuse it across multiple onboarding cycles, and update it when the underlying process changes. Which output format is most appropriate?",
+   "type": "single",
+   "ans": [
+    "C"
+   ],
+   "opts": [
+    {
+     "k": "A",
+     "t": "Generate the procedure as the chat response and copy the text into the team's document store after each revision."
+    },
+    {
+     "k": "B",
+     "t": "Generate the procedure as the chat response and save the entire chat transcript to the team's document store as the working reference."
+    },
+    {
+     "k": "C",
+     "t": "Generate the procedure as an Artifact, which the team can open, edit, and save as a stable reference for ongoing use."
+    },
+    {
+     "k": "D",
+     "t": "Generate the procedure as a series of numbered steps in the chat and keep the chat itself as the reference for future edits."
+    }
+   ],
+   "ex": {
+    "vi": "Một nhân viên tri thức nhờ Claude soạn một quy trình vận hành dài một trang. Nhóm sẽ chỉnh sửa, dùng lại qua nhiều đợt onboarding và cập nhật khi quy trình thay đổi. Định dạng output nào phù hợp nhất?",
+    "why": "Tạo quy trình dưới dạng Artifact, nhóm có thể mở, sửa và lưu làm tài liệu tham chiếu ổn định.",
+    "opts": {
+     "A": "Trả lời trong chat rồi copy sang kho tài liệu sau mỗi lần sửa: sai vì thủ công, dễ lệch phiên bản.",
+     "B": "Lưu cả transcript chat: sai vì lẫn nội dung thừa.",
+     "D": "Giữ chính đoạn chat làm tài liệu tham chiếu: sai vì khó sửa, khó tái dùng."
+    }
+   }
+  },
+  {
+   "n": 87,
+   "q": "You are decomposing a \"build a customer journey map\" request. Which is the correct order of decomposed steps? (1) Identify the touchpoints the customer encounters during each stage. (2) Define the persona and the journey scope to be mapped. (3) Capture pain points and opportunities at each touchpoint. (4) Synthesize the findings into the final journey-map artifact. (5) Identify the major stages the persona moves through.",
+   "type": "single",
+   "ans": [
+    "A"
+   ],
+   "opts": [
+    {
+     "k": "A",
+     "t": "2, 5, 1, 3, 4"
+    },
+    {
+     "k": "B",
+     "t": "5, 2, 1, 3, 4"
+    },
+    {
+     "k": "C",
+     "t": "2, 1, 5, 3, 4"
+    },
+    {
+     "k": "D",
+     "t": "1, 2, 5, 3, 4"
+    }
+   ],
+   "ex": {
+    "vi": "Bạn phân rã yêu cầu \"xây bản đồ hành trình khách hàng\". Thứ tự đúng là gì? (1) Xác định các điểm chạm ở mỗi giai đoạn. (2) Xác định persona và phạm vi hành trình. (3) Ghi nhận điểm đau và cơ hội ở mỗi điểm chạm. (4) Tổng hợp thành bản đồ hành trình cuối. (5) Xác định các giai đoạn chính persona đi qua.",
+    "why": "2 → 5 → 1 → 3 → 4: persona và phạm vi, các giai đoạn, điểm chạm trong từng giai đoạn, điểm đau và cơ hội, tổng hợp.",
+    "opts": {
+     "B": "Giai đoạn (5) trước persona (2): sai vì giai đoạn phụ thuộc persona.",
+     "C": "Điểm chạm (1) trước giai đoạn (5): sai vì điểm chạm nằm trong từng giai đoạn.",
+     "D": "Bắt đầu bằng điểm chạm: sai vì chưa có persona và giai đoạn."
+    }
+   }
+  },
+  {
+   "n": 88,
+   "q": "A knowledge worker is preparing to use the Gmail connector with Claude for the first time. Which statement most accurately describes the connector's behavior at the user level?",
+   "type": "single",
+   "ans": [
+    "C"
+   ],
+   "opts": [
+    {
+     "k": "A",
+     "t": "Claude searches and reads emails the user has access to and sends replies on the user's behalf for low-risk messages, with higher-risk messages routed to the user for approval."
+    },
+    {
+     "k": "B",
+     "t": "Claude searches and reads emails the user has access to in a read-only mode, and the user must compose any reply manually outside the connector."
+    },
+    {
+     "k": "C",
+     "t": "Claude searches and reads emails the user has access to and drafts replies for the user to send manually, with each action requiring explicit user approval."
+    },
+    {
+     "k": "D",
+     "t": "Claude searches and reads emails the user has access to and labels them according to user-defined rules, with reply drafting handled in a separate workflow."
+    }
+   ],
+   "ex": {
+    "vi": "Một nhân viên tri thức sắp dùng Gmail connector với Claude lần đầu. Mô tả nào đúng nhất về hành vi của connector ở cấp người dùng?",
+    "why": "Claude tìm và đọc các email mà người dùng có quyền xem, và soạn nháp trả lời để người dùng tự gửi; mỗi thao tác cần người dùng phê duyệt rõ ràng.",
+    "opts": {
+     "A": "Tự gửi trả lời cho email rủi ro thấp: sai vì connector không tự gửi thay người dùng.",
+     "B": "Chỉ đọc, người dùng phải tự soạn ngoài connector: sai vì connector có soạn nháp.",
+     "D": "Gắn nhãn theo quy tắc, soạn nháp ở quy trình khác: sai mô tả."
+    }
+   }
+  },
+  {
+   "n": 89,
+   "q": "You are a process consultant integrating Claude into an existing weekly workflow. Which is the correct order of integration steps? (1) Pilot the integrated workflow with a small group and gather feedback. (2) Document the current workflow steps, owners, and decision points. (3) Update the documented workflow and roll it out to the broader team. (4) Identify the steps where Claude can augment work and where humans must remain. (5) Define the inputs Claude needs, the outputs Claude returns, and the hand-offs around each step.",
+   "type": "single",
+   "ans": [
+    "A"
+   ],
+   "opts": [
+    {
+     "k": "A",
+     "t": "2, 4, 5, 1, 3"
+    },
+    {
+     "k": "B",
+     "t": "2, 5, 4, 1, 3"
+    },
+    {
+     "k": "C",
+     "t": "4, 2, 5, 1, 3"
+    },
+    {
+     "k": "D",
+     "t": "1, 2, 4, 5, 3"
+    }
+   ],
+   "ex": {
+    "vi": "Bạn là tư vấn quy trình, đưa Claude vào một quy trình hằng tuần có sẵn. Thứ tự đúng là gì? (1) Pilot với nhóm nhỏ và thu phản hồi. (2) Ghi lại các bước, người phụ trách, điểm quyết định hiện tại. (3) Cập nhật tài liệu và triển khai rộng. (4) Xác định bước Claude hỗ trợ và chỗ con người phải giữ. (5) Định nghĩa đầu vào, đầu ra và điểm bàn giao quanh mỗi bước.",
+    "why": "2 → 4 → 5 → 1 → 3: ghi quy trình hiện tại, chọn chỗ dùng Claude, định nghĩa đầu vào ra, pilot, triển khai.",
+    "opts": {
+     "B": "Định nghĩa đầu vào ra (5) trước khi chọn bước (4): sai vì chưa biết bước nào dùng Claude.",
+     "C": "Chọn bước (4) trước khi ghi quy trình (2): sai vì chưa có bản đồ.",
+     "D": "Pilot (1) đầu tiên: sai vì chưa có gì để pilot."
+    }
+   }
+  },
+  {
+   "n": 90,
+   "q": "A project manager is transforming a Claude-generated draft into a polished board memo. The board reads the memo before the meeting and expects it to be scannable, factually verified, and consistent with the organization’s standard terminology. Which set of refinements is most appropriate?",
+   "type": "single",
+   "ans": [
+    "A"
+   ],
+   "opts": [
+    {
+     "k": "A",
+     "t": "Apply consistent headings, tighten wording for executive scanability, align terminology with the organization’s standards, and verify each fact against source data."
+    },
+    {
+     "k": "B",
+     "t": "Apply consistent headings, expand each section to give the board full context, and align terminology with the organization's standards."
+    },
+    {
+     "k": "C",
+     "t": "Tighten wording for executive scanability and verify each fact against source data; leave heading structure and terminology as written to preserve the draft’s voice."
+    },
+    {
+     "k": "D",
+     "t": "Apply consistent headings and align terminology with the organization’s standards; rely on Claude’s verification of facts, since the draft was generated from the source data."
+    }
+   ],
+   "ex": {
+    "vi": "Một PM biến bản nháp do Claude tạo thành memo hoàn chỉnh cho hội đồng quản trị. Hội đồng đọc trước buổi họp và cần memo dễ đọc lướt, đã kiểm chứng số liệu và dùng thuật ngữ chuẩn của tổ chức. Bộ tinh chỉnh nào phù hợp nhất?",
+    "why": "Tiêu đề nhất quán, câu chữ gọn để đọc lướt, thuật ngữ theo chuẩn tổ chức, và kiểm chứng từng dữ kiện với dữ liệu nguồn. Đủ cả ba yêu cầu.",
+    "opts": {
+     "B": "Mở rộng từng phần để đủ ngữ cảnh: sai vì ngược với dễ đọc lướt, và thiếu kiểm chứng.",
+     "C": "Giữ nguyên tiêu đề và thuật ngữ: sai vì thiếu yêu cầu thuật ngữ chuẩn.",
+     "D": "Dựa vào Claude để kiểm chứng dữ kiện: sai vì phải tự kiểm chứng."
+    }
+   }
+  },
+  {
+   "n": 91,
+   "q": "You are a business analyst evaluating a Claude-generated business case against the agreed acceptance criteria. Which is the correct order of evaluation steps? (1) Compare the business case to the source data and required topics. (2) Document gaps and inaccuracies for follow-up or correction. (3) Restate the acceptance criteria for the business case. (4) Decide whether to use the business case, iterate, or escalate. (5) Read the business case end to end to form an initial impression.",
+   "type": "single",
+   "ans": [
+    "D"
+   ],
+   "opts": [
+    {
+     "k": "A",
+     "t": "5, 3, 1, 2, 4"
+    },
+    {
+     "k": "B",
+     "t": "1, 3, 5, 2, 4"
+    },
+    {
+     "k": "C",
+     "t": "3, 1, 5, 2, 4"
+    },
+    {
+     "k": "D",
+     "t": "3, 5, 1, 2, 4"
+    }
+   ],
+   "ex": {
+    "vi": "Bạn là business analyst, đánh giá business case do Claude tạo theo tiêu chí nghiệm thu đã thống nhất. Thứ tự đúng là gì? (1) So với dữ liệu nguồn và các chủ đề bắt buộc. (2) Ghi lại thiếu sót và sai lệch. (3) Nhắc lại tiêu chí nghiệm thu. (4) Quyết định dùng, lặp hay escalate. (5) Đọc toàn bộ để có ấn tượng ban đầu.",
+    "why": "3 → 5 → 1 → 2 → 4: nhắc lại tiêu chí, đọc toàn bộ, đối chiếu nguồn, ghi thiếu sót, quyết định.",
+    "opts": {
+     "A": "Đọc (5) trước khi nhắc tiêu chí (3): sai vì đọc mà chưa có thước đo.",
+     "B": "Đối chiếu nguồn (1) đầu tiên: sai vì chưa có tiêu chí.",
+     "C": "Đối chiếu nguồn (1) trước khi đọc toàn bộ (5): sai thứ tự."
+    }
+   }
+  },
+  {
+   "n": 92,
+   "q": "You are a knowledge manager structuring source material in the context window for a long Claude evaluation task. Which two practices produce a more effective use of the context window? (Select two.)",
+   "type": "multi",
+   "ans": [
+    "A",
+    "E"
+   ],
+   "opts": [
+    {
+     "k": "A",
+     "t": "Place the most reference-critical material near the beginning or end of context."
+    },
+    {
+     "k": "B",
+     "t": "Repeat the same instruction at the start, middle, and end to reinforce it."
+    },
+    {
+     "k": "C",
+     "t": "Mix sources together in a single block so the model can synthesize them freely."
+    },
+    {
+     "k": "D",
+     "t": "Paste every available document into context without checking whether it is relevant to the task."
+    },
+    {
+     "k": "E",
+     "t": "Mark each source clearly with delimiters so the model can attribute claims correctly."
+    }
+   ],
+   "ex": {
+    "vi": "Bạn là quản lý tri thức, sắp xếp tài liệu nguồn trong context window cho một tác vụ đánh giá dài. Hai cách nào dùng context window hiệu quả hơn? (Chọn hai.)",
+    "why": "Đặt tài liệu tham chiếu quan trọng nhất gần đầu hoặc cuối ngữ cảnh (A); đánh dấu từng nguồn bằng ký hiệu phân cách rõ để model ghi nguồn đúng (E).",
+    "opts": {
+     "B": "Lặp lại cùng chỉ dẫn ở đầu, giữa, cuối: sai vì tốn ngữ cảnh, không phải thực hành chính.",
+     "C": "Trộn các nguồn thành một khối: sai vì model không ghi nguồn được.",
+     "D": "Dán mọi tài liệu không kiểm tra liên quan: sai vì nhiễu."
+    }
+   }
+  },
+  {
+   "n": 93,
+   "q": "A support representative is configuring a Project for drafting customer-facing apology emails after service outages. The current custom instructions tell Claude to “be empathetic and casual, keep it short, and offer a goodwill credit.” The customer-service team has flagged that recent drafts have been too brief, have offered goodwill credits in cases where policy does not allow them, and have used contractions that the brand voice guide prohibits. Which adjustment best aligns the configuration to the use case?",
+   "type": "single",
+   "ans": [
+    "C"
+   ],
+   "opts": [
+    {
+     "k": "A",
+     "t": "Replace “be empathetic and casual” with “match the brand voice guide,” remove the instruction to offer goodwill credits, and let each draft determine its own length based on the incident."
+    },
+    {
+     "k": "B",
+     "t": "Move the brand voice guide and the goodwill-credit policy into the Project knowledge base and rely on the documents alone to govern tone, length, and credit decisions, without changing the custom instructions."
+    },
+    {
+     "k": "C",
+     "t": "Specify the brand voice attributes (empathetic, formal, no contractions), set a minimum length, and instruct Claude to recommend a goodwill credit only when the attached eligibility policy permits one."
+    },
+    {
+     "k": "D",
+     "t": "Keep the existing instructions and add a sentence telling Claude to consult the brand voice guide and the goodwill-credit policy that are attached to the Project knowledge base."
+    }
+   ],
+   "ex": {
+    "vi": "Nhân viên hỗ trợ cấu hình Project để soạn email xin lỗi khách sau sự cố dịch vụ. Custom instructions hiện tại: \"đồng cảm và thân mật, viết ngắn, tặng credit thiện chí\". Nhóm CSKH phản ánh các bản nháp gần đây quá ngắn, tặng credit cả khi chính sách không cho phép, và dùng từ viết tắt (contraction) mà hướng dẫn giọng thương hiệu cấm. Điều chỉnh nào khớp với use case nhất?",
+    "why": "Nêu rõ đặc điểm giọng thương hiệu (đồng cảm, trang trọng, không viết tắt), đặt độ dài tối thiểu, và chỉ đề xuất credit khi chính sách điều kiện đính kèm cho phép. Sửa đúng cả ba lỗi đã phản ánh.",
+    "opts": {
+     "A": "Thay bằng \"theo hướng dẫn giọng thương hiệu\", bỏ credit, để tự quyết độ dài: sai vì không sửa lỗi quá ngắn và bỏ hẳn credit hợp lệ.",
+     "B": "Chỉ đưa tài liệu vào knowledge base, không sửa instructions: sai vì instructions cũ vẫn mâu thuẫn với tài liệu.",
+     "D": "Giữ instructions cũ, thêm câu \"tham khảo tài liệu\": sai vì \"thân mật, viết ngắn, tặng credit\" vẫn còn và tiếp tục gây lỗi."
+    }
+   }
+  },
+  {
+   "n": 94,
+   "q": "You are an analyst fact-checking a Claude-generated report. Two cited sources give conflicting dates for the same event. Which approach is correct?",
+   "type": "single",
+   "ans": [
+    "C"
+   ],
+   "opts": [
+    {
+     "k": "A",
+     "t": "Choose the more recent date on the basis that later sources typically reflect updated or corrected information."
+    },
+    {
+     "k": "B",
+     "t": "Average the two conflicting dates and use the average."
+    },
+    {
+     "k": "C",
+     "t": "Locate a primary or authoritative source for the event and use the date that source confirms."
+    },
+    {
+     "k": "D",
+     "t": "Publish both dates without resolving the conflict and let the reader choose."
+    }
+   ],
+   "ex": {
+    "vi": "Bạn là analyst kiểm tra dữ kiện trong báo cáo do Claude tạo. Hai nguồn được dẫn đưa ra ngày khác nhau cho cùng một sự kiện. Cách xử lý nào đúng?",
+    "why": "Tìm nguồn gốc hoặc nguồn có thẩm quyền về sự kiện và dùng ngày mà nguồn đó xác nhận.",
+    "opts": {
+     "A": "Chọn ngày mới hơn: sai vì nguồn mới hơn không chắc đúng hơn.",
+     "B": "Lấy trung bình hai ngày: sai vô lý.",
+     "D": "Đăng cả hai, để người đọc tự chọn: sai vì đẩy việc kiểm chứng cho người đọc."
+    }
+   }
+  },
+  {
+   "n": 95,
+   "q": "You are a procurement associate decomposing a vendor-evaluation task. Which dependency ordering reflects sound sequencing?",
+   "type": "single",
+   "ans": [
+    "A"
+   ],
+   "opts": [
+    {
+     "k": "A",
+     "t": "Define evaluation criteria first, gather vendor data against those criteria, then score and rank."
+    },
+    {
+     "k": "B",
+     "t": "Rank vendors before any data is collected."
+    },
+    {
+     "k": "C",
+     "t": "Score vendors first and decide on the criteria afterward."
+    },
+    {
+     "k": "D",
+     "t": "Skip criteria and ask Claude to produce a vendor recommendation from no inputs."
+    }
+   ],
+   "ex": {
+    "vi": "Bạn là nhân viên mua hàng, phân rã tác vụ đánh giá nhà cung cấp. Thứ tự phụ thuộc nào hợp lý?",
+    "why": "Đặt tiêu chí đánh giá trước, thu thập dữ liệu nhà cung cấp theo tiêu chí đó, rồi chấm điểm và xếp hạng.",
+    "opts": {
+     "B": "Xếp hạng trước khi có dữ liệu: sai.",
+     "C": "Chấm điểm trước, định tiêu chí sau: sai vì chấm không có thước đo.",
+     "D": "Bỏ tiêu chí, nhờ Claude đề xuất không có đầu vào: sai."
+    }
+   }
+  },
+  {
+   "n": 96,
+   "q": "A learning specialist is configuring a Claude Project for a recurring course-design workflow. Which configuration approach best leverages a Skill alongside other Project elements?",
+   "type": "single",
+   "ans": [
+    "B"
+   ],
+   "opts": [
+    {
+     "k": "A",
+     "t": "Configure the Project with custom instructions that describe a different workflow than the one the Skill documents."
+    },
+    {
+     "k": "B",
+     "t": "Add the relevant Skill to the Project, upload the supporting knowledge sources, and write custom instructions that reference both the Skill and the knowledge."
+    },
+    {
+     "k": "C",
+     "t": "Upload the supporting knowledge sources but leave the relevant Skill disabled, relying on custom instructions alone."
+    },
+    {
+     "k": "D",
+     "t": "Add the Skill and the supporting knowledge sources to the Project, but write custom instructions for a general use case unrelated to the recurring course-design workflow the Skill documents."
+    }
+   ],
+   "ex": {
+    "vi": "Một chuyên viên đào tạo cấu hình Claude Project cho quy trình thiết kế khoá học lặp lại. Cách cấu hình nào tận dụng Skill tốt nhất cùng các thành phần khác của Project?",
+    "why": "Thêm Skill liên quan vào Project, tải lên tài liệu tri thức hỗ trợ, và viết custom instructions có nhắc tới cả Skill lẫn tài liệu. Ba thành phần phối hợp với nhau.",
+    "opts": {
+     "A": "Instructions mô tả quy trình khác với Skill: sai vì mâu thuẫn.",
+     "C": "Có tài liệu nhưng tắt Skill: sai vì bỏ phí Skill.",
+     "D": "Có Skill và tài liệu nhưng instructions chung chung không liên quan: sai vì không định hướng."
+    }
+   }
+  },
+  {
+   "n": 97,
+   "q": "Preparing a stakeholder communication about a proposed Claude use case, a senior manager is applying the AI Fluency Framework Description competency. Which framing best reflects Description principles for stakeholder communication?",
+   "type": "single",
+   "ans": [
+    "A"
+   ],
+   "opts": [
+    {
+     "k": "A",
+     "t": "Describe what Claude can reliably produce for the use case, the known limitations, and the human oversight that will remain in place, calibrated to the audience’s familiarity with AI."
+    },
+    {
+     "k": "B",
+     "t": "Overstate Claude’s capabilities to secure stakeholder support, even though Description principles require accurate framing of what Claude can and cannot reliably produce for the proposed use case."
+    },
+    {
+     "k": "C",
+     "t": "Omit the human oversight that will remain in place from the communication, even though Description principles require setting expectations that reflect the actual capability boundaries of the use case."
+    },
+    {
+     "k": "D",
+     "t": "Understate Claude’s capabilities to lower stakeholder expectations, even though Description principles require accuracy in both directions rather than systematic minimization of what Claude can produce."
+    }
+   ],
+   "ex": {
+    "vi": "Khi chuẩn bị thông báo cho stakeholder về một use case Claude được đề xuất, quản lý cấp cao áp dụng năng lực Description. Cách trình bày nào thể hiện đúng Description?",
+    "why": "Mô tả những gì Claude làm được một cách tin cậy cho use case, các giới hạn đã biết, và phần giám sát của con người vẫn giữ, điều chỉnh theo mức hiểu biết về AI của người nghe.",
+    "opts": {
+     "B": "Phóng đại năng lực để được ủng hộ: sai vì không chính xác.",
+     "C": "Bỏ phần giám sát của con người: sai vì không phản ánh đúng ranh giới.",
+     "D": "Hạ thấp năng lực để giảm kỳ vọng: sai vì cũng không chính xác."
+    }
+   }
+  },
+  {
+   "n": 98,
+   "q": "You are an analyst reviewing a Claude response that addresses two of three required questions and skips the third. Which prompt element most likely needs strengthening?",
+   "type": "single",
+   "ans": [
+    "B"
+   ],
+   "opts": [
+    {
+     "k": "A",
+     "t": "The role assigned to Claude should be changed to a more specialized expert persona to increase response depth."
+    },
+    {
+     "k": "B",
+     "t": "The task statement should explicitly enumerate the three required questions and require an answer to each."
+    },
+    {
+     "k": "C",
+     "t": "The output format should be revised to allow Claude to determine the appropriate structure for each question's answer."
+    },
+    {
+     "k": "D",
+     "t": "The context provided to Claude should be expanded with additional background detail about the subject matter."
+    }
+   ],
+   "ex": {
+    "vi": "Bạn xem một câu trả lời của Claude trả lời hai trong ba câu hỏi bắt buộc và bỏ câu thứ ba. Thành phần nào của prompt cần tăng cường nhất?",
+    "why": "Phần nêu tác vụ cần liệt kê rõ ba câu hỏi và yêu cầu trả lời từng câu.",
+    "opts": {
+     "A": "Đổi vai trò thành chuyên gia: sai vì vấn đề là độ phủ, không phải độ sâu.",
+     "C": "Để Claude tự chọn cấu trúc: sai vì càng lỏng.",
+     "D": "Thêm ngữ cảnh nền: sai vì không xử lý việc bỏ sót câu hỏi."
+    }
+   }
+  },
+  {
+   "n": 99,
+   "q": "You are reviewing a Claude-generated report whose tone is confident throughout. Which question best separates plausibility from verification?",
+   "type": "single",
+   "ans": [
+    "C"
+   ],
+   "opts": [
+    {
+     "k": "A",
+     "t": "Does the response open with a clear, well-framed statement of the main finding?"
+    },
+    {
+     "k": "B",
+     "t": "Does the response cover the topic comprehensively based on its length and section count?"
+    },
+    {
+     "k": "C",
+     "t": "Can each specific claim be traced to a credible source or to the supplied input material?"
+    },
+    {
+     "k": "D",
+     "t": "Does the response use varied sentence structure across sections, independent of whether any claim in it can actually be verified?"
+    }
+   ],
+   "ex": {
+    "vi": "Bạn xem một báo cáo do Claude tạo, giọng văn tự tin từ đầu đến cuối. Câu hỏi nào phân biệt rõ nhất giữa \"nghe hợp lý\" và \"đã kiểm chứng\"?",
+    "why": "Từng khẳng định cụ thể có truy được về nguồn đáng tin hoặc tài liệu đầu vào không?",
+    "opts": {
+     "A": "Mở đầu có nêu rõ phát hiện chính không: sai vì là hình thức.",
+     "B": "Có bao quát chủ đề theo độ dài và số phần không: sai vì dài không có nghĩa là đúng.",
+     "D": "Câu văn có đa dạng không: sai vì không liên quan kiểm chứng."
+    }
+   }
+  },
+  {
+   "n": 100,
+   "q": "You are a communications specialist preparing to describe Claude’s role in a workflow to multiple stakeholder groups and must complete the preparation steps before drafting messages. Which two preparation steps must be completed BEFORE drafting the stakeholder messages? (Choose two.)",
+   "type": "multi",
+   "ans": [
+    "B",
+    "C"
+   ],
+   "opts": [
+    {
+     "k": "A",
+     "t": "Archive the drafted messages in the corporate communications repository."
+    },
+    {
+     "k": "B",
+     "t": "Identify the stakeholder groups and what each group needs to understand."
+    },
+    {
+     "k": "C",
+     "t": "Define the key facts about Claude’s role and the boundaries that apply."
+    },
+    {
+     "k": "D",
+     "t": "Send the drafted messages out and gather feedback for revision."
+    },
+    {
+     "k": "E",
+     "t": "Schedule a follow-up forum to handle questions raised by the messages."
+    }
+   ],
+   "ex": {
+    "vi": "Bạn là chuyên viên truyền thông, chuẩn bị mô tả vai trò của Claude trong một quy trình cho nhiều nhóm stakeholder. Hai bước nào phải xong TRƯỚC khi soạn thông điệp? (Chọn hai.)",
+    "why": "Xác định các nhóm stakeholder và mỗi nhóm cần hiểu gì (B); xác định các dữ kiện chính về vai trò của Claude và các giới hạn áp dụng (C).",
+    "opts": {
+     "A": "Lưu trữ thông điệp đã soạn: sai vì là bước sau.",
+     "D": "Gửi thông điệp và thu phản hồi: sai vì là bước sau.",
+     "E": "Lên lịch buổi hỏi đáp: sai vì là bước sau."
+    }
+   }
+  },
+  {
+   "n": 101,
+   "q": "As part of a workflow redesign, a process analyst is applying the AI Fluency Framework Delegation competency. Which two criteria most directly inform Delegation decisions? (Select two.)",
+   "type": "multi",
+   "ans": [
+    "D",
+    "E"
+   ],
+   "opts": [
+    {
+     "k": "A",
+     "t": "The visual complexity of the workflow diagram, since steps with more connections and dependencies are more likely to require human oversight."
+    },
+    {
+     "k": "B",
+     "t": "The seniority of the team member who currently performs the step, since more senior roles typically involve higher-stakes tasks that warrant human retention."
+    },
+    {
+     "k": "C",
+     "t": "The length of time the workflow has existed in its current form, since well-established processes have been sufficiently validated for AI delegation."
+    },
+    {
+     "k": "D",
+     "t": "The reversibility of the task and the consequence of an error, which together indicate whether the step is safe to delegate to Claude or should be retained for human decision-making."
+    },
+    {
+     "k": "E",
+     "t": "The need for human creativity, empathy, or judgment in the step, which indicates whether the task is appropriate for AI delegation or requires the human capabilities Claude cannot provide."
+    }
+   ],
+   "ex": {
+    "vi": "Trong một đợt thiết kế lại quy trình, analyst áp dụng năng lực Delegation (giao việc) của AI Fluency Framework. Hai tiêu chí nào quyết định trực tiếp nhất việc giao cho AI? (Chọn hai.)",
+    "why": "Khả năng đảo ngược của tác vụ và hậu quả nếu sai (D); mức cần sự sáng tạo, đồng cảm, phán đoán của con người (E). Hai yếu tố này cho biết bước nào an toàn để giao cho Claude.",
+    "opts": {
+     "A": "Độ phức tạp hình ảnh của sơ đồ: sai vì không liên quan.",
+     "B": "Cấp bậc người đang làm: sai vì cấp bậc không đồng nghĩa rủi ro.",
+     "C": "Quy trình tồn tại bao lâu: sai vì không liên quan đến việc có nên giao cho AI."
+    }
+   }
+  },
+  {
+   "n": 102,
+   "q": "A knowledge worker is defining what \"workflow optimization\" means at the Associate level for the team's recurring AI-supported workflow. Which description is most accurate?",
+   "type": "single",
+   "ans": [
+    "B"
+   ],
+   "opts": [
+    {
+     "k": "A",
+     "t": "standardizing every step of the workflow to a fixed template so each run produces identical output, without adjusting for variation in the workflow's inputs"
+    },
+    {
+     "k": "B",
+     "t": "reducing redundancy, removing low-value steps, and applying Claude where it adds measurable value, while keeping required reviews and quality gates"
+    },
+    {
+     "k": "C",
+     "t": "reducing the number of steps in the workflow to the smallest possible count, since fewer steps mean faster cycle time and lower error rates"
+    },
+    {
+     "k": "D",
+     "t": "replacing manual steps with Claude-supported steps wherever possible, since each replacement adds value by reducing the time the team spends on the workflow"
+    }
+   ],
+   "ex": {
+    "vi": "Một nhân viên tri thức định nghĩa \"tối ưu quy trình\" ở cấp Associate cho quy trình có AI hỗ trợ của nhóm. Mô tả nào chính xác nhất?",
+    "why": "Giảm trùng lặp, bỏ bước giá trị thấp, dùng Claude ở nơi tạo giá trị đo được, đồng thời giữ các bước review và cổng chất lượng bắt buộc.",
+    "opts": {
+     "A": "Chuẩn hoá mọi bước thành mẫu cố định cho output giống hệt nhau: sai vì cứng nhắc.",
+     "C": "Giảm số bước xuống ít nhất có thể: sai vì có thể bỏ cả bước kiểm soát cần thiết.",
+     "D": "Thay mọi bước thủ công bằng Claude: sai vì không phải bước nào cũng nên giao."
+    }
+   }
+  },
+  {
+   "n": 103,
+   "q": "A knowledge worker is explaining the cost, speed, and quality trade-offs across Claude models to a colleague. Which generalization correctly describes the trade-off?",
+   "type": "single",
+   "ans": [
+    "C"
+   ],
+   "opts": [
+    {
+     "k": "A",
+     "t": "Speed and rate-limit consumption are independent of model capability; the difference between Haiku, Sonnet, and Opus is reasoning depth alone."
+    },
+    {
+     "k": "B",
+     "t": "Lighter models consume more of the rate limit per request than more capable models, since lighter models require multiple passes to match heavier-model quality."
+    },
+    {
+     "k": "C",
+     "t": "More capable models generally consume more of the rate limit and run more slowly, while lighter models are faster and consume less of the rate limit."
+    },
+    {
+     "k": "D",
+     "t": "More capable models generally consume less of the rate limit because their reasoning is more efficient, even though they run more slowly than lighter models."
+    }
+   ],
+   "ex": {
+    "vi": "Một nhân viên tri thức giải thích cho đồng nghiệp đánh đổi chi phí, tốc độ, chất lượng giữa các model Claude. Khái quát nào đúng?",
+    "why": "Model mạnh hơn thường tốn nhiều rate limit hơn và chạy chậm hơn; model nhẹ nhanh hơn và tốn ít rate limit hơn.",
+    "opts": {
+     "A": "Tốc độ và rate limit không phụ thuộc năng lực: sai.",
+     "B": "Model nhẹ tốn nhiều rate limit hơn: sai, ngược.",
+     "D": "Model mạnh tốn ít rate limit hơn: sai, ngược."
+    }
+   }
+  },
+  {
+   "n": 104,
+   "q": "A Claude associate is reviewing a Claude-drafted set of customer-segment descriptions for an internal marketing brief. One description applies a generalization about a demographic group’s purchasing behavior that does not hold for individual customers in the segment. Which response is most appropriate?",
+   "type": "single",
+   "ans": [
+    "A"
+   ],
+   "opts": [
+    {
+     "k": "A",
+     "t": "Revise the description to focus on observed behaviors rather than generalizations about people, and validate the revision against actual customer data."
+    },
+    {
+     "k": "B",
+     "t": "Remove the entire customer-segment description from the brief, since any segmentation that involves demographic characteristics is likely to introduce similar issues."
+    },
+    {
+     "k": "C",
+     "t": "Keep the description as written for the internal brief, since internal use does not carry the same risk as external publication of demographic generalizations."
+    },
+    {
+     "k": "D",
+     "t": "Add a disclaimer to the description, noting that the generalization may not apply to all individuals in the segment, and keep the underlying description unchanged."
+    }
+   ],
+   "ex": {
+    "vi": "Một Claude associate xem các mô tả phân khúc khách hàng do Claude soạn cho brief marketing nội bộ. Một mô tả khái quát hoá hành vi mua hàng của một nhóm nhân khẩu học, điều này không đúng với từng khách trong phân khúc. Cách xử lý nào phù hợp nhất?",
+    "why": "Sửa mô tả để tập trung vào hành vi quan sát được thay vì khái quát về con người, và kiểm chứng bản sửa với dữ liệu khách hàng thực.",
+    "opts": {
+     "B": "Xoá toàn bộ phần phân khúc: sai vì quá tay, phân khúc vẫn có giá trị.",
+     "C": "Giữ nguyên vì chỉ dùng nội bộ: sai vì định kiến nội bộ vẫn ảnh hưởng quyết định.",
+     "D": "Thêm disclaimer, giữ nguyên nội dung: sai vì không sửa gốc vấn đề."
+    }
+   }
+  },
+  {
+   "n": 105,
+   "q": "You are designing a checklist for evaluating Claude outputs and must complete the upstream steps before scoring an output. Which two steps must be completed BEFORE scoring a Claude output against the checklist? (Choose two.)",
+   "type": "multi",
+   "ans": [
+    "A",
+    "D"
+   ],
+   "opts": [
+    {
+     "k": "A",
+     "t": "Define the evaluation criteria that matter for the task at hand."
+    },
+    {
+     "k": "B",
+     "t": "Promote the approved output into the downstream production process."
+    },
+    {
+     "k": "C",
+     "t": "Forward unacceptable outputs to a senior reviewer for second-pass review."
+    },
+    {
+     "k": "D",
+     "t": "Specify the threshold that distinguishes acceptable from unacceptable output."
+    },
+    {
+     "k": "E",
+     "t": "Document the final score and the reviewer comments for the audit trail."
+    }
+   ],
+   "ex": {
+    "vi": "Bạn thiết kế checklist đánh giá output của Claude và phải xong các bước trước khi chấm điểm. Hai bước nào phải xong TRƯỚC khi chấm một output theo checklist? (Chọn hai.)",
+    "why": "Xác định tiêu chí đánh giá quan trọng cho tác vụ (A) và ngưỡng phân biệt đạt với không đạt (D). Có tiêu chí và ngưỡng mới chấm được.",
+    "opts": {
+     "B": "Đưa output đã duyệt vào sản xuất: sai vì là bước sau.",
+     "C": "Chuyển output không đạt cho người review cấp cao: sai vì là bước sau.",
+     "E": "Ghi điểm và nhận xét cho audit: sai vì là bước sau."
+    }
+   }
+  },
+  {
+   "n": 106,
+   "q": "You are a business analyst reviewing prompt drafts written by teammates. Which two elements belong in a well-structured prompt for a business task? (Choose two.)",
+   "type": "multi",
+   "ans": [
+    "D",
+    "E"
+   ],
+   "opts": [
+    {
+     "k": "A",
+     "t": "a friendly, conversational tone instruction to make responses feel more approachable"
+    },
+    {
+     "k": "B",
+     "t": "a comprehensive list of company products and services to provide the model with business context"
+    },
+    {
+     "k": "C",
+     "t": "a short personal anecdote to make the prompt feel more conversational"
+    },
+    {
+     "k": "D",
+     "t": "a clear statement of the task that the model must perform"
+    },
+    {
+     "k": "E",
+     "t": "relevant context such as the audience and the goal of the task"
+    }
+   ],
+   "ex": {
+    "vi": "Bạn là business analyst, xem các bản nháp prompt của đồng đội. Hai thành phần nào thuộc về một prompt có cấu trúc tốt cho việc kinh doanh? (Chọn hai.)",
+    "why": "Câu nêu rõ tác vụ model phải làm (D) và ngữ cảnh liên quan như người đọc, mục tiêu của tác vụ (E).",
+    "opts": {
+     "A": "Chỉ dẫn giọng thân thiện cho dễ gần: sai vì không phải thành phần cốt lõi.",
+     "B": "Danh sách đầy đủ mọi sản phẩm dịch vụ: sai vì thừa, không liên quan.",
+     "C": "Một mẩu chuyện cá nhân: sai vì nhiễu."
+    }
+   }
+  },
+  {
+   "n": 107,
+   "q": "You are a marketing manager deciding what to include in custom instructions for a writing-focused Project. Which two items belong in the custom instructions? (Choose two.)",
+   "type": "multi",
+   "ans": [
+    "A",
+    "E"
+   ],
+   "opts": [
+    {
+     "k": "A",
+     "t": "the brand voice and the tonal expectations the writing must follow"
+    },
+    {
+     "k": "B",
+     "t": "a representative sample of past writing that reflects the team’s preferred style and structure"
+    },
+    {
+     "k": "C",
+     "t": "the prompt author’s preferred response length for internal messages unrelated to external deliverables"
+    },
+    {
+     "k": "D",
+     "t": "the preferred writing style of the marketing manager who will review all final deliverables"
+    },
+    {
+     "k": "E",
+     "t": "the standard structure and the length expectations for typical deliverables"
+    }
+   ],
+   "ex": {
+    "vi": "Bạn là quản lý marketing, quyết định nội dung custom instructions cho một Project chuyên viết. Hai mục nào nên đưa vào? (Chọn hai.)",
+    "why": "Giọng thương hiệu và kỳ vọng về giọng điệu (A); cấu trúc chuẩn và kỳ vọng độ dài cho các sản phẩm thường gặp (E). Đây là quy tắc ổn định áp dụng cho mọi chat.",
+    "opts": {
+     "B": "Một bài mẫu cũ thể hiện phong cách: theo key là không chọn, vì bài mẫu hợp để ở knowledge base hơn là trong instructions (có thể tranh luận).",
+     "C": "Độ dài ưa thích cho tin nhắn nội bộ không liên quan: sai vì không đúng phạm vi Project.",
+     "D": "Phong cách viết riêng của người duyệt: sai vì là sở thích cá nhân, không phải chuẩn."
+    }
+   }
+  },
+  {
+   "n": 108,
+   "q": "A finance manager must select a Claude feature for a task that requires deterministic calculations across a multi-tab spreadsheet. Which selection best fits the requirement?",
+   "type": "single",
+   "ans": [
+    "B"
+   ],
+   "opts": [
+    {
+     "k": "A",
+     "t": "Use an Artifact alone for the calculations, which provides a stable editable surface for the result but does not perform the deterministic computation that Code Execution would run."
+    },
+    {
+     "k": "B",
+     "t": "Use Code Execution, which runs code in a sandbox to perform calculations on the uploaded file and produce verified outputs the associate can check."
+    },
+    {
+     "k": "C",
+     "t": "Use the Research feature for the calculations, which gathers and synthesizes external sources and is not the appropriate feature for deterministic computation on an uploaded spreadsheet."
+    },
+    {
+     "k": "D",
+     "t": "Use a standard chat prompt for the calculations, which generates text without running code and does not produce the verified deterministic output the multi-tab calculation task requires."
+    }
+   ],
+   "ex": {
+    "vi": "Một quản lý tài chính cần chọn tính năng Claude cho việc tính toán xác định (deterministic) trên một bảng tính nhiều tab. Lựa chọn nào phù hợp nhất?",
+    "why": "Code Execution, chạy code trong sandbox để tính trên file đã tải lên và cho kết quả kiểm chứng được.",
+    "opts": {
+     "A": "Chỉ dùng Artifact: sai vì Artifact là nơi hiển thị, không tự chạy phép tính xác định.",
+     "C": "Research: sai vì là tìm và tổng hợp nguồn bên ngoài.",
+     "D": "Chat thường: sai vì sinh chữ, không chạy code."
+    }
+   }
+  },
+  {
+   "n": 109,
+   "q": "You are handling a document containing mixed-sensitivity content before using it with Claude. Which data-handling step should be performed first?",
+   "type": "single",
+   "ans": [
+    "B"
+   ],
+   "opts": [
+    {
+     "k": "A",
+     "t": "Redact sensitive fields and replace them with appropriate placeholders."
+    },
+    {
+     "k": "B",
+     "t": "Classify the content of the document and identify which fields are sensitive."
+    },
+    {
+     "k": "C",
+     "t": "Submit the redacted document to Claude for the intended task."
+    },
+    {
+     "k": "D",
+     "t": "Review the redacted document with a peer to confirm the redaction is complete."
+    }
+   ],
+   "ex": {
+    "vi": "Bạn xử lý một tài liệu có nội dung nhiều mức nhạy cảm trước khi dùng với Claude. Bước xử lý dữ liệu nào làm trước tiên?",
+    "why": "Phân loại nội dung tài liệu và xác định trường nào nhạy cảm. Phải biết cái gì nhạy cảm mới che được.",
+    "opts": {
+     "A": "Che các trường nhạy cảm: sai vì chưa xác định trường nào.",
+     "C": "Gửi tài liệu đã che cho Claude: sai vì là bước cuối.",
+     "D": "Nhờ đồng nghiệp kiểm tra bản đã che: sai vì là bước sau khi che."
+    }
+   }
+  },
+  {
+   "n": 110,
+   "q": "You are a research associate preparing inputs for a long task that references two lengthy regulatory documents, but only specific sections apply. Which approach best preserves context-window capacity?",
+   "type": "single",
+   "ans": [
+    "C"
+   ],
+   "opts": [
+    {
+     "k": "A",
+     "t": "Skip the documents entirely and rely on Claude to invent the missing context."
+    },
+    {
+     "k": "B",
+     "t": "Split each document into one-character pieces and feed them one at a time."
+    },
+    {
+     "k": "C",
+     "t": "Extract only the relevant sections from each document and include those, omitting unrelated chapters."
+    },
+    {
+     "k": "D",
+     "t": "Paste the full text of both documents without trimming to maximize available material."
+    }
+   ],
+   "ex": {
+    "vi": "Bạn là research associate, chuẩn bị đầu vào cho một tác vụ dài tham chiếu hai văn bản pháp quy dài, nhưng chỉ một số phần áp dụng. Cách nào giữ dung lượng context window tốt nhất?",
+    "why": "Trích riêng các phần liên quan từ mỗi văn bản, bỏ các chương không liên quan.",
+    "opts": {
+     "A": "Bỏ hẳn tài liệu, để Claude tự bịa: sai.",
+     "B": "Chia thành từng ký tự gửi từng cái: sai vô lý.",
+     "D": "Dán toàn văn: sai vì lãng phí ngữ cảnh và gây nhiễu."
+    }
+   }
+  },
+  {
+   "n": 111,
+   "q": "An analyst is working in a long Claude conversation. The conversation contains roughly 60 turns covering an initial requirements analysis, several rounds of data review, and a current drafting phase. Recent responses have started to drift from the agreed requirements. Which step most directly addresses the drift while preserving the analyst's progress?",
+   "type": "single",
+   "ans": [
+    "A"
+   ],
+   "opts": [
+    {
+     "k": "A",
+     "t": "Move the source data and the requirements into a Project knowledge base, then continue the drafting work in a new chat inside that Project."
+    },
+    {
+     "k": "B",
+     "t": "Open a new chat and paste only the current draft, then continue refining it there without the prior requirements and data-review context."
+    },
+    {
+     "k": "C",
+     "t": "Summarize the agreed requirements, the key data findings, and the current draft state, then continue in the same chat by reasserting the summary as the working context."
+    },
+    {
+     "k": "D",
+     "t": "Switch the conversation to a model with a larger context window so the accumulated history no longer causes drift and continue without restructuring the inputs."
+    }
+   ],
+   "note": "Key A. C (tóm tắt rồi tiếp tục trong chat cũ) cũng hợp lý; A tốt hơn vì đưa yêu cầu vào Project và bỏ lịch sử dài gây lệch.",
+   "ex": {
+    "vi": "Analyst đang ở trong một cuộc hội thoại dài khoảng 60 lượt, gồm phân tích yêu cầu ban đầu, nhiều vòng xem dữ liệu và giai đoạn soạn thảo hiện tại. Các câu trả lời gần đây bắt đầu lệch khỏi yêu cầu đã thống nhất. Bước nào xử lý trực tiếp sự lệch mà vẫn giữ tiến độ?",
+    "why": "Đưa dữ liệu nguồn và yêu cầu vào knowledge base của một Project, rồi tiếp tục soạn trong một chat mới trong Project đó. Ngữ cảnh quan trọng được giữ ổn định, chat mới không mang theo lịch sử dài gây lệch.",
+    "opts": {
+     "B": "Mở chat mới chỉ dán bản nháp: sai vì mất yêu cầu và dữ liệu.",
+     "C": "Tóm tắt rồi tiếp tục trong chính chat cũ: sai theo key vì lịch sử dài vẫn còn và tiếp tục gây lệch.",
+     "D": "Đổi sang model context lớn hơn: sai vì không xử lý cấu trúc đầu vào."
+    }
+   }
+  },
+  {
+   "n": 112,
+   "q": "A learning specialist is configuring a Project for course-design work. Their organization has an internal instructional-design standard and a preferred output structure for lesson outlines. Which custom-instruction set best supports this use case?",
+   "type": "single",
+   "ans": [
+    "D"
+   ],
+   "opts": [
+    {
+     "k": "A",
+     "t": "Name Claude’s role as a course designer; let each chat’s prompt specify the standards and output structure for that lesson, since lessons vary widely."
+    },
+    {
+     "k": "B",
+     "t": "Name Claude’s role as a course designer and require alignment to the organization’s instructional-design standards; leave output structure to Claude based on the topic of each lesson."
+    },
+    {
+     "k": "C",
+     "t": "Specify only the preferred output structure for lesson outlines, since the structure carries the standards implicitly and naming the role adds no value."
+    },
+    {
+     "k": "D",
+     "t": "Name Claude’s role as a course designer, require alignment to the organization’s instructional-design standards, and specify the preferred output structure for lesson outlines."
+    }
+   ],
+   "ex": {
+    "vi": "Một chuyên viên đào tạo cấu hình Project cho việc thiết kế khoá học. Tổ chức có chuẩn thiết kế giảng dạy nội bộ và cấu trúc ưa thích cho đề cương bài học. Bộ custom instructions nào phù hợp nhất?",
+    "why": "Nêu vai trò Claude là người thiết kế khoá học, yêu cầu khớp chuẩn thiết kế giảng dạy của tổ chức, và nêu cấu trúc ưa thích cho đề cương bài học. Đủ vai trò, chuẩn và định dạng.",
+    "opts": {
+     "A": "Để mỗi chat tự nêu chuẩn và cấu trúc: sai vì không nhất quán.",
+     "B": "Có vai trò và chuẩn, để Claude tự chọn cấu trúc: sai vì bỏ cấu trúc ưa thích.",
+     "C": "Chỉ nêu cấu trúc: sai vì thiếu vai trò và chuẩn."
+    }
+   }
+  },
+  {
+   "n": 113,
+   "q": "You are writing system-level instructions for a Project that supports recurring writing tasks. Which step should be performed first when writing the system-level instructions?",
+   "type": "single",
+   "ans": [
+    "C"
+   ],
+   "opts": [
+    {
+     "k": "A",
+     "t": "Refine the drafted instructions based on observed gaps from validation runs."
+    },
+    {
+     "k": "B",
+     "t": "Validate the drafted instructions against representative requests for the Project."
+    },
+    {
+     "k": "C",
+     "t": "Define the purpose of the Project and the boundaries the instructions must respect."
+    },
+    {
+     "k": "D",
+     "t": "Distribute the finalized instructions to collaborators on the Project."
+    }
+   ],
+   "ex": {
+    "vi": "Bạn viết chỉ dẫn cấp hệ thống cho một Project hỗ trợ các việc viết lặp lại. Bước nào làm trước tiên?",
+    "why": "Xác định mục đích của Project và các giới hạn chỉ dẫn phải tuân theo.",
+    "opts": {
+     "A": "Tinh chỉnh theo khoảng trống quan sát được: sai vì là bước sau.",
+     "B": "Kiểm tra với các yêu cầu đại diện: sai vì chưa có bản nháp.",
+     "D": "Phân phối cho cộng tác viên: sai vì là bước cuối."
+    }
+   }
+  },
+  {
+   "n": 114,
+   "q": "You are a Claude associate troubleshooting a recurring poor output. Which is the correct order of diagnostic steps? (1) Form a hypothesis about which prompt element most likely caused the deficiency. (2) Apply a single targeted change and observe the effect on the output. (3) Read the output end to end and identify the specific deficiency. (4) Compare the deficient output to the prompt to spot mismatches between input and output. (5) Document the root cause and the resolution for future reference.",
+   "type": "single",
+   "ans": [
+    "D"
+   ],
+   "opts": [
+    {
+     "k": "A",
+     "t": "1, 3, 4, 2, 5"
+    },
+    {
+     "k": "B",
+     "t": "4, 3, 1, 2, 5"
+    },
+    {
+     "k": "C",
+     "t": "3, 1, 4, 2, 5"
+    },
+    {
+     "k": "D",
+     "t": "3, 4, 1, 2, 5"
+    }
+   ],
+   "ex": {
+    "vi": "Bạn xử lý một output kém lặp đi lặp lại. Thứ tự chẩn đoán đúng là gì? (1) Đưa giả thuyết về thành phần prompt gây lỗi. (2) Thay đổi một điểm có mục tiêu và quan sát. (3) Đọc output và xác định thiếu sót cụ thể. (4) So output với prompt để thấy chỗ lệch. (5) Ghi lại nguyên nhân và cách xử lý.",
+    "why": "3 → 4 → 1 → 2 → 5: xác định lỗi, so với prompt, đặt giả thuyết, thử một thay đổi, ghi lại.",
+    "opts": {
+     "A": "Giả thuyết (1) trước khi xác định lỗi (3): sai vì chưa biết lỗi gì.",
+     "B": "So với prompt (4) trước khi xác định lỗi (3): sai vì chưa biết tìm gì.",
+     "C": "Giả thuyết (1) trước khi so với prompt (4): sai vì giả thuyết thiếu căn cứ."
+    }
+   }
+  },
+  {
+   "n": 115,
+   "q": "A project lead is evaluating a Claude-generated status report against the project charter. The report will be delivered to a steering committee, which expects accurate status against committed milestones. Which set of criteria provides the strongest evaluation frame?",
+   "type": "single",
+   "ans": [
+    "A"
+   ],
+   "opts": [
+    {
+     "k": "A",
+     "t": "accuracy of facts against the charter, completeness against required reporting fields, and relevance to the audience receiving the report"
+    },
+    {
+     "k": "B",
+     "t": "readability, narrative flow, and whether the report tells a coherent story about the project's progress"
+    },
+    {
+     "k": "C",
+     "t": "match to the prior status report's structure, since the steering committee expects consistent reporting from period to period"
+    },
+    {
+     "k": "D",
+     "t": "length, formatting consistency, and tone appropriateness for a steering committee audience"
+    }
+   ],
+   "ex": {
+    "vi": "Trưởng dự án đánh giá báo cáo tình trạng do Claude tạo so với project charter. Báo cáo gửi cho ban chỉ đạo, vốn cần tình trạng chính xác so với các mốc đã cam kết. Bộ tiêu chí nào làm khung đánh giá mạnh nhất?",
+    "why": "Độ chính xác của dữ kiện so với charter, độ đầy đủ theo các trường báo cáo bắt buộc, và mức phù hợp với người nhận.",
+    "opts": {
+     "B": "Dễ đọc, mạch kể chuyện: sai vì không kiểm tra độ chính xác.",
+     "C": "Khớp cấu trúc báo cáo kỳ trước: sai vì nhất quán hình thức không đảm bảo đúng.",
+     "D": "Độ dài, định dạng, giọng văn: sai vì là hình thức."
+    }
+   }
+  },
+  {
+   "n": 116,
+   "q": "You are reviewing a Claude-generated competitor brief for unsupported claims. Which is the correct order of review steps? (1) Cross-check each specific claim against the supplied source material or trusted external references. (2) Decide whether to correct, re-prompt, or escalate based on findings. (3) Document each unsupported or inconsistent claim with location and severity. (4) Identify the specific factual claims, statistics, and citations in the brief. (5) Read the brief end to end and flag any claims that feel surprising.",
+   "type": "single",
+   "ans": [
+    "D"
+   ],
+   "opts": [
+    {
+     "k": "A",
+     "t": "1, 4, 5, 3, 2"
+    },
+    {
+     "k": "B",
+     "t": "4, 5, 1, 3, 2"
+    },
+    {
+     "k": "C",
+     "t": "5, 1, 4, 3, 2"
+    },
+    {
+     "k": "D",
+     "t": "5, 4, 1, 3, 2"
+    }
+   ],
+   "ex": {
+    "vi": "Bạn review một brief về đối thủ do Claude tạo để tìm khẳng định thiếu căn cứ. Thứ tự đúng là gì? (1) Đối chiếu từng khẳng định với tài liệu nguồn hoặc tham chiếu ngoài đáng tin. (2) Quyết định sửa, prompt lại hay escalate. (3) Ghi lại từng khẳng định thiếu căn cứ kèm vị trí và mức độ. (4) Xác định các khẳng định, số liệu, trích dẫn cụ thể. (5) Đọc toàn bộ và đánh dấu chỗ thấy bất ngờ.",
+    "why": "5 → 4 → 1 → 3 → 2: đọc toàn bộ, liệt kê các khẳng định, đối chiếu, ghi lại, quyết định.",
+    "opts": {
+     "A": "Đối chiếu (1) đầu tiên: sai vì chưa biết khẳng định nào.",
+     "B": "Liệt kê (4) trước khi đọc (5): theo key là sai, cần đọc tổng thể trước.",
+     "C": "Đối chiếu (1) trước khi liệt kê (4): sai thứ tự."
+    }
+   }
+  },
+  {
+   "n": 117,
+   "q": "You are an operations lead and notice that a Project’s outputs have been drifting from the team’s current expectations. Which maintenance action should be tried first?",
+   "type": "single",
+   "ans": [
+    "A"
+   ],
+   "opts": [
+    {
+     "k": "A",
+     "t": "Review the Project’s instructions and reference materials against current standards."
+    },
+    {
+     "k": "B",
+     "t": "Switch the Project to a different Claude model in the hope it behaves better."
+    },
+    {
+     "k": "C",
+     "t": "Continue using the Project and accept the drift as the new baseline of behavior."
+    },
+    {
+     "k": "D",
+     "t": "Retire the Project and rebuild a new one from scratch with fresh content."
+    }
+   ],
+   "ex": {
+    "vi": "Bạn là trưởng nhóm vận hành, thấy output của một Project ngày càng lệch khỏi kỳ vọng hiện tại của nhóm. Hành động bảo trì nào thử trước tiên?",
+    "why": "Rà soát instructions và tài liệu tham chiếu của Project so với chuẩn hiện tại. Nguyên nhân thường là cấu hình đã cũ.",
+    "opts": {
+     "B": "Đổi model: sai vì chưa xét nguyên nhân cấu hình.",
+     "C": "Chấp nhận lệch làm chuẩn mới: sai.",
+     "D": "Bỏ Project, làm lại từ đầu: sai vì quá tay khi chưa thử sửa."
+    }
+   }
+  },
+  {
+   "n": 118,
+   "q": "You are a communications manager validating a Claude-generated newsletter that includes a specific industry growth figure. The figure appears in three trade-press articles, but none of them link to the underlying study. Which validation step is correct?",
+   "type": "single",
+   "ans": [
+    "C"
+   ],
+   "opts": [
+    {
+     "k": "A",
+     "t": "Accept the figure because three trade-press articles repeat it."
+    },
+    {
+     "k": "B",
+     "t": "Remove the source attribution and present the figure as common knowledge."
+    },
+    {
+     "k": "C",
+     "t": "Locate the original study referenced by the trade-press articles and verify the figure in the primary source."
+    },
+    {
+     "k": "D",
+     "t": "Use the highest figure across the three articles to make the newsletter more compelling."
+    }
+   ],
+   "ex": {
+    "vi": "Bạn là quản lý truyền thông, kiểm tra một bản tin do Claude tạo có con số tăng trưởng ngành cụ thể. Con số xuất hiện ở ba bài báo ngành, nhưng không bài nào dẫn link tới nghiên cứu gốc. Bước kiểm chứng nào đúng?",
+    "why": "Tìm nghiên cứu gốc mà các bài báo nhắc tới và kiểm chứng con số trong nguồn gốc đó.",
+    "opts": {
+     "A": "Chấp nhận vì ba bài đều nhắc: sai vì có thể cùng chép một nguồn.",
+     "B": "Bỏ ghi nguồn, trình bày như kiến thức chung: sai.",
+     "D": "Dùng con số cao nhất cho hấp dẫn: sai."
+    }
+   }
+  }
+ ]
+}

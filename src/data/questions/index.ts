@@ -9,22 +9,25 @@ import aiModels from "./ccao-f/ai/models-context.json";
 import aiFluency from "./ccao-f/ai/ai-fluency.json";
 // CCAO-F, câu của team (giữ số gốc): các lô đã làm giàu, xem ccao-f/team/index.ts
 import { CCAO_F_TEAM } from "./ccao-f/team/index.ts";
+// CCAO-F, bộ đề sưu tầm (giữ số gốc trong bộ): xem data/source/README.md
+import ccaoExtra from "./ccao-f/extra/0001-0118.json";
 import ccdvF from "./ccdv-f.json";
 import ccdvP from "./ccdv-p.json";
 import ccarF from "./ccar-f.json";
 import ccarP from "./ccar-p.json";
 
-/** Thứ tự hiển thị: câu team theo số gốc, rồi câu tự viết theo id. */
+/** Thứ tự hiển thị: câu team theo số gốc, rồi câu sưu tầm theo số gốc, rồi câu tự viết theo id. */
+const SOURCE_ORDER: Record<Question["source"], number> = { team: 0, extra: 1, ai: 2 };
 function order(a: Question, b: Question): number {
-  if (a.source !== b.source) return a.source === "team" ? -1 : 1;
-  if (a.source === "team") return (a.original?.n ?? 0) - (b.original?.n ?? 0);
+  if (a.source !== b.source) return SOURCE_ORDER[a.source] - SOURCE_ORDER[b.source];
+  if (a.source !== "ai") return (a.original?.n ?? 0) - (b.original?.n ?? 0);
   return a.id.localeCompare(b.id);
 }
 
 const CCAO_F_AI = [aiProjects, aiReliability, aiFeatures, aiPrompting, aiResponsible, aiModels, aiFluency] as Question[][];
 
 export const QUESTIONS: Record<CertCode, Question[]> = {
-  "CCAO-F": [...CCAO_F_TEAM, ...CCAO_F_AI.flat()].sort(order),
+  "CCAO-F": [...CCAO_F_TEAM, ...(ccaoExtra as Question[]), ...CCAO_F_AI.flat()].sort(order),
   "CCDV-F": ccdvF as Question[],
   "CCDV-P": ccdvP as Question[],
   "CCAR-F": ccarF as Question[],

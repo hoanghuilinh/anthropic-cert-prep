@@ -37,8 +37,10 @@ npm run enrich:progress           # cập nhật docs/ENRICHMENT-PROGRESS.md
 - `src/data/questionSets.ts`: các bộ đề (Bộ đề chính, Claude biên soạn, Bộ đề sưu tầm...), bộ lọc ở Luyện tập và Thi thử (`SetPicker`). Thêm bộ mới: khai báo ở đây, thêm id vào `QuestionSetId`, gắn `set` cho từng câu.
 - `src/data/questions/ccao-f/team/`: câu của team (giữ số gốc), theo lô `0001-0020.json`…, liệt kê trong `team/index.ts`.
 - `src/data/questions/ccao-f/ai/`: câu Claude tự viết, mỗi domain một file.
+- `src/data/questions/ccao-f/extra/`: bộ đề sưu tầm (118 câu, `ccao-f-x-001`…), đã có dịch, giải thích, domain; từ khoá, mẹo nhớ, "đề hỏi gì", bẫy chưa có (validator cho phép trống, giao diện tự ẩn).
 - `src/data/glossary.ts`: 52 thuật ngữ. `src/data/lessons/`: 29 bài học (+ `depth/`).
 - `data/source/ccao-f-810.json`: 810 câu gốc của team (dữ liệu thô, xem `data/source/README.md`).
+- `data/source/ccao-f-extra-118.json`: 118 câu gốc của bộ sưu tầm (dữ liệu thô).
 - `data/drafts/`: nháp lô đang làm giàu (không vào app).
 - `scripts/validate-questions.ts`, `scripts/enrich/`.
 - `docs/`: `HANDOFF.md`, `NUMBERING.md`, `ENRICHMENT.md`, `ENRICHMENT-PROGRESS.md`, `ccao-f-analysis.md`.
@@ -51,6 +53,7 @@ npm run enrich:progress           # cập nhật docs/ENRICHMENT-PROGRESS.md
 
 - Câu team: `ccao-f-001` … `ccao-f-810` đúng số gốc; câu team thêm sau từ `ccao-f-811`.
 - Câu tự viết: `ccao-f-ai-001` … (100 câu hiện có, mục tiêu khoảng 300).
+- Câu sưu tầm: `ccao-f-x-001` … `ccao-f-x-118`, giữ số gốc trong bộ.
 - Không đánh số lại, không dùng lại số.
 
 ## Chuẩn chất lượng

@@ -15,6 +15,12 @@ function reportUrl(q: Question) {
   return `${REPO}/issues/new?title=${encodeURIComponent(title)}&body=${encodeURIComponent(body)}`;
 }
 
+const ID_TITLE: Record<Question["source"], string> = {
+  team: "Câu trong bộ câu hỏi của team (giữ số gốc)",
+  extra: "Câu trong bộ đề sưu tầm (giữ số gốc của bộ)",
+  ai: "Câu do Claude tự viết",
+};
+
 export function QuestionCard({
   q,
   domain,
@@ -63,8 +69,8 @@ export function QuestionCard({
       <header className="qcard-head">
         <span className="chip">{domain ? domain.name.vi : q.domain}</span>
         <span className="chip chip-soft">{isMulti ? `Chọn ${q.answer.length} đáp án` : "Chọn 1 đáp án"}</span>
-        <span className="qcard-id" title={q.source === "team" ? "Câu trong bộ câu hỏi của team (giữ số gốc)" : "Câu do Claude tự viết"}>
-          {q.source === "team" ? `Câu #${q.original?.n}` : `AI #${q.id.slice(-3)}`}
+        <span className="qcard-id" title={ID_TITLE[q.source]}>
+          {q.source === "team" ? `Câu #${q.original?.n}` : q.source === "extra" ? `Sưu tầm #${q.original?.n}` : `AI #${q.id.slice(-3)}`}
         </span>
         <button type="button" className="link-btn" onClick={() => setViOverride(!showVi)}>
           {showVi ? "Ẩn bản dịch" : "Hiện bản dịch"}
@@ -146,8 +152,12 @@ export function QuestionCard({
           </p>
 
           <dl className="result-grid">
-            <dt>Đề hỏi gì</dt>
-            <dd>{q.asks}</dd>
+            {q.asks && (
+              <>
+                <dt>Đề hỏi gì</dt>
+                <dd>{q.asks}</dd>
+              </>
+            )}
 
             {q.keywords.length > 0 && (
               <>
@@ -179,10 +189,12 @@ export function QuestionCard({
             )}
           </dl>
 
-          <div className="tip">
-            <strong>Mẹo nhớ</strong>
-            <p>{q.tip}</p>
-          </div>
+          {q.tip && (
+            <div className="tip">
+              <strong>Mẹo nhớ</strong>
+              <p>{q.tip}</p>
+            </div>
+          )}
 
           <QuestionTerms q={q} />
 
@@ -197,6 +209,11 @@ export function QuestionCard({
               ))}
             </details>
           )}
+          {!q.original?.explanationEn && q.original?.notes?.map((n) => (
+            <p key={n} className="muted small">
+              Ghi chú: {n}
+            </p>
+          ))}
 
           {q.sources && q.sources.length > 0 && (
             <div className="sources">

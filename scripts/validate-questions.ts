@@ -36,7 +36,7 @@ for (const l of LESSONS) {
 const ids = new Set<string>();
 let total = 0;
 
-type FileInfo = { file: string; certSlug: string; kind: "plain" | "ai" | "team"; domain?: string; range?: [number, number] };
+type FileInfo = { file: string; certSlug: string; kind: "plain" | "ai" | "team" | "extra"; domain?: string; range?: [number, number] };
 const files: FileInfo[] = [];
 for (const entry of readdirSync(dir, { withFileTypes: true })) {
   if (entry.isFile() && entry.name.endsWith(".json")) {
@@ -44,7 +44,7 @@ for (const entry of readdirSync(dir, { withFileTypes: true })) {
   } else if (entry.isDirectory()) {
     for (const sub of readdirSync(join(dir, entry.name), { withFileTypes: true })) {
       if (!sub.isDirectory()) {
-        if (sub.name.endsWith(".json")) errors.push(`${entry.name}/${sub.name}: file câu hỏi phải nằm trong ai/ hoặc team/`);
+        if (sub.name.endsWith(".json")) errors.push(`${entry.name}/${sub.name}: file câu hỏi phải nằm trong ai/, team/ hoặc extra/`);
         continue;
       }
       for (const f of readdirSync(join(dir, entry.name, sub.name)).filter((f) => f.endsWith(".json"))) {
@@ -56,7 +56,11 @@ for (const entry of readdirSync(dir, { withFileTypes: true })) {
           files.push({ file, certSlug: entry.name, kind: "team", range: m ? [Number(m[1]), Number(m[2])] : undefined });
           const index = readFileSync(join(dir, entry.name, sub.name, "index.ts"), "utf8");
           if (!index.includes(`./${f}`)) errors.push(`${file}: chưa được import trong ${entry.name}/team/index.ts`);
-        } else errors.push(`${file}: thư mục ${sub.name} không hợp lệ (chỉ ai/ hoặc team/)`);
+        } else if (sub.name === "extra") {
+          const m = /^(\d{4})-(\d{4})\.json$/.exec(f);
+          if (!m) errors.push(`${file}: tên file bộ sưu tầm phải dạng 0001-0118.json`);
+          files.push({ file, certSlug: entry.name, kind: "extra", range: m ? [Number(m[1]), Number(m[2])] : undefined });
+        } else errors.push(`${file}: thư mục ${sub.name} không hợp lệ (chỉ ai/, team/ hoặc extra/)`);
       }
     }
   }
@@ -70,6 +74,15 @@ try {
   for (const q of raw.questions) sourceBank.set(q.n, q);
 } catch {
   errors.push("không đọc được data/source/ccao-f-810.json");
+}
+
+// Dữ liệu gốc của bộ đề sưu tầm CCAO-F, để kiểm tra đáp án và chữ tiếng Anh không bị đổi.
+const extraBank = new Map<number, { q: string; opts: { k: string; t: string }[]; ans: string[] }>();
+try {
+  const raw = JSON.parse(readFileSync(join(import.meta.dirname, "..", "data", "source", "ccao-f-extra-118.json"), "utf8"));
+  for (const q of raw.questions) extraBank.set(q.n, q);
+} catch {
+  errors.push("không đọc được data/source/ccao-f-extra-118.json");
 }
 
 const perCert: Record<string, number> = {};
@@ -109,6 +122,26 @@ for (const { file, certSlug, kind, domain: fileDomain, range } of files) {
         }
         if (!norm(src.question).startsWith(norm(q.stem.en).slice(0, 60))) err("stem.en không khớp phần đầu đề gốc");
       } else if (n <= 810) err(`không tìm thấy câu ${n} trong dữ liệu gốc`);
+    }
+    if (kind === "extra") {
+      const m = /^[a-z]+-[a-z]-x-(\d{3})$/.exec(q.id);
+      const n = m ? Number(m[1]) : NaN;
+      if (!m) err("id câu sưu tầm phải dạng ccao-f-x-001 (số gốc trong bộ)");
+      if (q.source !== "extra") err(`source phải là "extra"`);
+      if (q.set !== "extra") err(`set phải là "extra"`);
+      if (!q.original || q.original.n !== n) err("original.n phải bằng số trong id");
+      if (range && (n < range[0] || n > range[1])) err(`số ${n} nằm ngoài khoảng của file`);
+      const src = extraBank.get(n);
+      if (!src) err(`không tìm thấy câu ${n} trong dữ liệu gốc của bộ sưu tầm`);
+      else {
+        if (src.opts.map((o) => o.k).join(",") !== (q.options ?? []).map((o) => o.key).join(",")) err("danh sách đáp án khác bản gốc");
+        if ([...src.ans].sort().join(",") !== [...(q.answer ?? [])].sort().join(",")) err(`đáp án đúng khác bản gốc (gốc: ${src.ans.join(",")})`);
+        for (const o of q.options ?? []) {
+          const so = src.opts.find((x) => x.k === o.key);
+          if (so && norm(so.t) !== norm(o.en)) err(`đáp án ${o.key}: chữ tiếng Anh khác bản gốc`);
+        }
+        if (norm(src.q) !== norm(q.stem.en)) err("stem.en khác đề gốc");
+      }
     }
     if (!q.id) err("thiếu id");
     else if (ids.has(q.id)) err("id bị trùng");
@@ -152,7 +185,8 @@ for (const { file, certSlug, kind, domain: fileDomain, range } of files) {
       if (!correctText.some((t) => t.includes(k.option.toLowerCase()))) err(`từ khoá "${k.option}" không có trong đáp án đúng`);
     }
     for (const t of q.trapTags ?? []) if (!(t in TRAP_TAGS)) err(`trapTag "${t}" không hợp lệ`);
-    for (const f of ["tip", "asks", "lessonRef"] as const) if (!q[f]) err(`thiếu ${f}`);
+    // Câu sưu tầm được đưa vào trước, mẹo nhớ và "đề hỏi gì" bổ sung dần khi làm giàu.
+    for (const f of kind === "extra" ? (["lessonRef"] as const) : (["tip", "asks", "lessonRef"] as const)) if (!q[f]) err(`thiếu ${f}`);
     if (cert?.status === "active" && q.lessonRef && !lessonSlugs.has(q.lessonRef)) err(`lessonRef "${q.lessonRef}" chưa có bài học`);
   }
 }

@@ -27,3 +27,13 @@ Giữ nguyên nghĩa và đáp án gốc. Chỉ sửa lỗi hiển thị rõ rà
 3. **Gắn nhầm chữ cái ở "Why not the others"**: nhiều câu có giải thích ngắn dạng "Why not the others: A …; B …" ghi sai chữ cái đáp án (lệch hoặc đảo chỗ), dù nội dung lý do vẫn đúng. Đã gặp ở câu 3, 29, 32, 58, 69, 78, 92, 94, 106, 129, 136, 142, 148, 161, 164, 177, 183, 186, 228, 235, 240, 258, 274, 277, 304, 327, 349, 354, 365, 379, 380, 384, 410, 412, 440, 448, 452, 492, 494, 506, 548, 574, 592, 631, 654, 664, 678, 687, 693, 704, 709, 718, 734, 735, 767, 771, 781, 800, 803, cả câu chọn 1 lẫn chọn 2. Khi làm giàu, đối chiếu từng lý do với nội dung đáp án, sửa chữ cái trong `original.explanationEn` và ghi vào `original.notes`. Đã rà đủ 810 câu.
 4. **Câu 2**: giải thích đã được sửa tay trong lúc thu thập.
 5. **Chưa có domain / chủ đề**: domain của từng câu được gán khi làm giàu, theo 7 domain trong `src/data/certs.ts` (tham khảo cách phân loại trong `docs/ccao-f-analysis.md`).
+
+## `ccao-f-extra-118.json`
+
+Bộ 118 câu CCAO-F sưu tầm thêm (thêm ngày 2026-12-05), trích nguyên văn từ một trang luyện thi HTML do người dùng cung cấp. Trang đó còn có các bộ CCAR-F (182), CCAR-P (119), Developer Foundation (85) và Developer Professional (208), chưa đưa vào repo.
+
+Cấu trúc mỗi câu: `n` (số gốc 1–118, giữ làm id `ccao-f-x-001`…), `q` (đề tiếng Anh; câu sắp xếp có các bước `(1) … (2) …` trong đề), `type` (`single` 86 câu, `multi` 32 câu), `opts` `[{ k, t }]`, `ans`, `ex` (`vi`: bản dịch đề; `why`: vì sao đáp án đúng; `opts`: vì sao từng đáp án sai, dạng "diễn giải đáp án: lý do"), `note` (ghi chú của người sưu tầm, có ở một số câu).
+
+Khi chuyển sang app (`src/data/questions/ccao-f/extra/0001-0118.json`): giữ nguyên đề, đáp án và chữ tiếng Anh; `ex.vi` thành `stem.vi`; với đáp án sai, phần trước dấu ":" thành `vi`, phần sau thành `why`; đáp án đúng dùng chung `ex.why` (đáp án đúng chưa có bản dịch riêng); `note` vào `original.notes`. Domain và `lessonRef` do Claude gán. Từ khoá, mẹo nhớ, "đề hỏi gì" và bẫy chưa có, bổ sung khi làm giàu.
+
+So khớp tự động với 810 câu team: không có câu trùng (cao nhất 79% từ chung, ở câu 91 so với câu team 769, cùng chủ đề nhưng khác tình huống).
