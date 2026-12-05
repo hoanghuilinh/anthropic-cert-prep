@@ -150,11 +150,11 @@
     "sources": [
       {
         "title": "guide to creating and managing Projects",
-        "url": "https://support.anthropic.com/en/articles/9519177-how-can-i-create-and-manage-projects"
+        "url": "https://support.claude.com/en/articles/9519177-how-can-i-create-and-manage-projects"
       },
       {
         "title": "artifacts documentation",
-        "url": "https://support.anthropic.com/en/articles/9487310-what-are-artifacts-and-how-do-i-use-them"
+        "url": "https://support.claude.com/en/articles/17153992-what-are-artifacts-and-how-do-i-use-them"
       }
     ]
   },
@@ -445,7 +445,7 @@
     "sources": [
       {
         "title": "What are Artifacts and how do I use them?",
-        "url": "https://support.anthropic.com/en/articles/9487310-what-are-artifacts-and-how-do-i-use-them"
+        "url": "https://support.claude.com/en/articles/17153992-what-are-artifacts-and-how-do-i-use-them"
       }
     ]
   },
@@ -1369,7 +1369,7 @@
       },
       {
         "title": "Using extended thinking",
-        "url": "https://support.anthropic.com/en/articles/10574485-using-extended-thinking"
+        "url": "https://support.claude.com/en/articles/8664678-change-the-model-effort-and-thinking-settings"
       },
       {
         "title": "Change the model, effort, and thinking settings",
@@ -1517,7 +1517,7 @@
       },
       {
         "title": "Claude Help Center: What are artifacts and how do I use them?",
-        "url": "https://support.claude.com/en/articles/9487310-what-are-artifacts-and-how-do-i-use-them"
+        "url": "https://support.claude.com/en/articles/17153992-what-are-artifacts-and-how-do-i-use-them"
       }
     ]
   },

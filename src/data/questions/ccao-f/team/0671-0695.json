@@ -855,7 +855,7 @@
     "sources": [
       {
         "title": "Effective Prompting Techniques",
-        "url": "https://www.anthropic.com/ai-fluency/deep-dive-2-effective-prompting-techniques"
+        "url": "https://academy.claude.com/courses/ai-fluency-framework-foundations/effective-prompting-techniques"
       },
       {
         "title": "My prompt isn't giving me a helpful answer",
@@ -938,7 +938,7 @@
       },
       {
         "title": "Claude Platform documentation: Models overview",
-        "url": "https://platform.claude.com/docs/en/about-claude/models/overview"
+        "url": "https://platform.claude.com/docs/en/models/overview"
       },
       {
         "title": "Anthropic: Introducing Claude Opus 5.5",
@@ -1146,7 +1146,7 @@
       },
       {
         "title": "Claude Help Center: What are artifacts and how do I use them?",
-        "url": "https://support.claude.com/en/articles/9487310-what-are-artifacts-and-how-do-i-use-them"
+        "url": "https://support.claude.com/en/articles/17153992-what-are-artifacts-and-how-do-i-use-them"
       }
     ]
   },
@@ -1796,7 +1796,7 @@
     "sources": [
       {
         "title": "Effective Prompting Techniques",
-        "url": "https://www.anthropic.com/ai-fluency/deep-dive-2-effective-prompting-techniques"
+        "url": "https://academy.claude.com/courses/ai-fluency-framework-foundations/effective-prompting-techniques"
       },
       {
         "title": "My prompt isn't giving me a helpful answer",

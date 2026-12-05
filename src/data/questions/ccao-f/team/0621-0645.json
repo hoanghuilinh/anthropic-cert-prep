@@ -670,7 +670,7 @@
     "sources": [
       {
         "title": "AI Fluency: Delegation",
-        "url": "https://www.anthropic.com/ai-fluency/ai-fluency-delegation"
+        "url": "https://academy.claude.com/courses/ai-fluency-framework-foundations/a-closer-look-at-delegation"
       },
       {
         "title": "Claude is providing incorrect or misleading responses. What's going on?",
@@ -1260,7 +1260,7 @@
       },
       {
         "title": "Claude Help Center: Use Claude for Excel",
-        "url": "https://support.claude.com/en/articles/12650343-use-claude-for-excel"
+        "url": "https://claude.com/docs/office-agents/excel"
       }
     ]
   },
@@ -1328,11 +1328,11 @@
       },
       {
         "title": "Delegation",
-        "url": "https://www.anthropic.com/ai-fluency/ai-fluency-delegation"
+        "url": "https://academy.claude.com/courses/ai-fluency-framework-foundations/a-closer-look-at-delegation"
       },
       {
         "title": "Discernment",
-        "url": "https://www.anthropic.com/ai-fluency/discernment"
+        "url": "https://academy.claude.com/courses/ai-fluency-framework-foundations/a-closer-look-at-discernment"
       }
     ]
   },
@@ -1559,7 +1559,7 @@
       },
       {
         "title": "Claude Help Center: What are artifacts and how do I use them?",
-        "url": "https://support.claude.com/en/articles/9487310-what-are-artifacts-and-how-do-i-use-them"
+        "url": "https://support.claude.com/en/articles/17153992-what-are-artifacts-and-how-do-i-use-them"
       }
     ]
   },

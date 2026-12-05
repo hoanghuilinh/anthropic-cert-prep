@@ -990,7 +990,7 @@
     "sources": [
       {
         "title": "Claude Platform documentation: Models overview",
-        "url": "https://platform.claude.com/docs/en/about-claude/models/overview"
+        "url": "https://platform.claude.com/docs/en/models/overview"
       },
       {
         "title": "Claude Platform documentation: Choosing the right model",
@@ -1288,7 +1288,7 @@
       },
       {
         "title": "AI Fluency: Delegation",
-        "url": "https://www.anthropic.com/ai-fluency/ai-fluency-delegation"
+        "url": "https://academy.claude.com/courses/ai-fluency-framework-foundations/a-closer-look-at-delegation"
       }
     ]
   },

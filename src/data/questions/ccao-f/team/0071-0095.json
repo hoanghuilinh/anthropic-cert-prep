@@ -299,7 +299,7 @@
       },
       {
         "title": "Claude Platform documentation: Models overview",
-        "url": "https://platform.claude.com/docs/en/about-claude/models/overview"
+        "url": "https://platform.claude.com/docs/en/models/overview"
       }
     ]
   },
@@ -1834,7 +1834,7 @@
     "sources": [
       {
         "title": "What are Artifacts and how do I use them?",
-        "url": "https://support.anthropic.com/en/articles/9487310-what-are-artifacts-and-how-do-i-use-them"
+        "url": "https://support.claude.com/en/articles/17153992-what-are-artifacts-and-how-do-i-use-them"
       }
     ]
   }

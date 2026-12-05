@@ -213,7 +213,7 @@
       },
       {
         "title": "Claude Academy: Choosing the right Claude model",
-        "url": "https://academy.claude.com/tutorials/choosing-the-right-claude-model"
+        "url": "https://academy.claude.com/tutorials/choosing-a-claude-model-for-work"
       }
     ]
   },
@@ -1177,7 +1177,7 @@
     "sources": [
       {
         "title": "Choosing the right Claude model",
-        "url": "https://academy.claude.com/tutorials/choosing-the-right-claude-model"
+        "url": "https://academy.claude.com/tutorials/choosing-a-claude-model-for-work"
       },
       {
         "title": "How to select the right effort setting",
@@ -1325,7 +1325,7 @@
     "sources": [
       {
         "title": "Choosing the right Claude model",
-        "url": "https://academy.claude.com/tutorials/choosing-the-right-claude-model"
+        "url": "https://academy.claude.com/tutorials/choosing-a-claude-model-for-work"
       },
       {
         "title": "Change the model, effort, and thinking settings",
@@ -1544,7 +1544,7 @@
       },
       {
         "title": "Claude Platform documentation: Models overview",
-        "url": "https://platform.claude.com/docs/en/about-claude/models/overview"
+        "url": "https://platform.claude.com/docs/en/models/overview"
       }
     ]
   },

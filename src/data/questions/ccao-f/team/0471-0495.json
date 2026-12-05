@@ -85,7 +85,7 @@
       },
       {
         "title": "Anthropic engineering: Effective context engineering for AI agents",
-        "url": "https://www.anthropic.com/engineering/effective-context-engineering-for-ai-agents"
+        "url": "https://www.anthropic.com/research/effective-context-engineering-for-ai-agents"
       }
     ]
   },
@@ -651,7 +651,7 @@
     "sources": [
       {
         "title": "Choosing the right Claude model",
-        "url": "https://academy.claude.com/tutorials/choosing-the-right-claude-model"
+        "url": "https://academy.claude.com/tutorials/choosing-a-claude-model-for-work"
       },
       {
         "title": "Change the model, effort, and thinking settings",
@@ -987,11 +987,11 @@
     "sources": [
       {
         "title": "What are Artifacts and how do I use them?",
-        "url": "https://support.anthropic.com/en/articles/9487310-what-are-artifacts-and-how-do-i-use-them"
+        "url": "https://support.claude.com/en/articles/17153992-what-are-artifacts-and-how-do-i-use-them"
       },
       {
         "title": "How can I create and manage Projects?",
-        "url": "https://support.anthropic.com/en/articles/9519177-how-can-i-create-and-manage-projects"
+        "url": "https://support.claude.com/en/articles/9519177-how-can-i-create-and-manage-projects"
       }
     ]
   },
@@ -1122,7 +1122,7 @@
     "sources": [
       {
         "title": "Claude Help Center: What are artifacts and how do I use them?",
-        "url": "https://support.claude.com/en/articles/9487310-what-are-artifacts-and-how-do-i-use-them"
+        "url": "https://support.claude.com/en/articles/17153992-what-are-artifacts-and-how-do-i-use-them"
       },
       {
         "title": "Claude Help Center: Create and edit files with Claude",
@@ -1130,7 +1130,7 @@
       },
       {
         "title": "Claude Help Center: Use Claude for Excel",
-        "url": "https://support.claude.com/en/articles/12650343-use-claude-for-excel"
+        "url": "https://claude.com/docs/office-agents/excel"
       }
     ]
   },
@@ -1778,7 +1778,7 @@
     "sources": [
       {
         "title": "AI Fluency: Delegation",
-        "url": "https://www.anthropic.com/ai-fluency/ai-fluency-delegation"
+        "url": "https://academy.claude.com/courses/ai-fluency-framework-foundations/a-closer-look-at-delegation"
       },
       {
         "title": "Claude is providing incorrect or misleading responses",

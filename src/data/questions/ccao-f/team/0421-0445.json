@@ -149,7 +149,7 @@
     "sources": [
       {
         "title": "Choosing the right Claude model",
-        "url": "https://academy.claude.com/tutorials/choosing-the-right-claude-model"
+        "url": "https://academy.claude.com/tutorials/choosing-a-claude-model-for-work"
       },
       {
         "title": "How do usage and length limits work",
@@ -217,7 +217,7 @@
     "sources": [
       {
         "title": "AI Fluency: Delegation",
-        "url": "https://www.anthropic.com/ai-fluency/ai-fluency-delegation"
+        "url": "https://academy.claude.com/courses/ai-fluency-framework-foundations/a-closer-look-at-delegation"
       },
       {
         "title": "AI Fluency Key Terminology Cheat Sheet",
@@ -1828,7 +1828,7 @@
     "sources": [
       {
         "title": "AI Fluency: Delegation",
-        "url": "https://www.anthropic.com/ai-fluency/ai-fluency-delegation"
+        "url": "https://academy.claude.com/courses/ai-fluency-framework-foundations/a-closer-look-at-delegation"
       },
       {
         "title": "Claude is providing incorrect or misleading responses",

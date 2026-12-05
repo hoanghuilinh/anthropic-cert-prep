@@ -864,7 +864,7 @@
       },
       {
         "title": "Sharing artifacts",
-        "url": "https://support.anthropic.com/en/articles/9547008-discovering-publishing-customizing-and-sharing-artifacts"
+        "url": "https://support.claude.com/en/articles/9547008-share-artifacts"
       }
     ]
   },
@@ -1128,7 +1128,7 @@
       },
       {
         "title": "Claude Help Center: What are artifacts and how do I use them?",
-        "url": "https://support.claude.com/en/articles/9487310-what-are-artifacts-and-how-do-i-use-them"
+        "url": "https://support.claude.com/en/articles/17153992-what-are-artifacts-and-how-do-i-use-them"
       },
       {
         "title": "Claude Help Center: What are projects?",
@@ -1211,7 +1211,7 @@
       },
       {
         "title": "Claude Help Center: Use Claude for Excel",
-        "url": "https://support.claude.com/en/articles/12650343-use-claude-for-excel"
+        "url": "https://claude.com/docs/office-agents/excel"
       },
       {
         "title": "Claude: Claude can now create and edit files",
@@ -1356,7 +1356,7 @@
     "sources": [
       {
         "title": "AI Fluency: Delegation",
-        "url": "https://www.anthropic.com/ai-fluency/ai-fluency-delegation"
+        "url": "https://academy.claude.com/courses/ai-fluency-framework-foundations/a-closer-look-at-delegation"
       },
       {
         "title": "Use Claude Cowork safely",
@@ -1593,7 +1593,7 @@
       },
       {
         "title": "Claude Help Center: What are artifacts and how do I use them?",
-        "url": "https://support.claude.com/en/articles/9487310-what-are-artifacts-and-how-do-i-use-them"
+        "url": "https://support.claude.com/en/articles/17153992-what-are-artifacts-and-how-do-i-use-them"
       },
       {
         "title": "Claude Help Center: When should I use web search, extended thinking, and research?",

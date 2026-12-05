@@ -74,7 +74,7 @@
       },
       {
         "title": "Claude Platform documentation: Models overview",
-        "url": "https://platform.claude.com/docs/en/about-claude/models/overview"
+        "url": "https://platform.claude.com/docs/en/models/overview"
       },
       {
         "title": "Anthropic research: Challenges in evaluating AI systems",
@@ -312,7 +312,7 @@
       },
       {
         "title": "Anthropic engineering: Effective context engineering for AI agents",
-        "url": "https://www.anthropic.com/engineering/effective-context-engineering-for-ai-agents"
+        "url": "https://www.anthropic.com/research/effective-context-engineering-for-ai-agents"
       },
       {
         "title": "Claude Platform documentation: Context windows",
