@@ -11,9 +11,9 @@
     "options": [
       {
         "key": "A",
-        "en": "Ask Claude to be more consistent next time.",
-        "vi": "Yêu cầu Claude lần sau hãy nhất quán hơn.",
-        "why": "Sai. Lời nhắc chung chung không cho Claude biết bố cục cụ thể cần theo, nên kết quả vẫn dao động."
+        "en": "Ask Claude at the end of each prompt to keep the structure consistent with last week's summary.",
+        "vi": "Cuối mỗi prompt, bảo Claude giữ cấu trúc giống bản tóm tắt tuần trước.",
+        "why": "Sai. Claude không thấy bản tuần trước nếu không đưa vào; vẫn chưa mô tả bố cục cần có."
       },
       {
         "key": "B",
@@ -23,15 +23,15 @@
       },
       {
         "key": "C",
-        "en": "Shorten the prompt so Claude has fewer instructions to follow.",
-        "vi": "Rút ngắn prompt để Claude có ít chỉ dẫn phải làm theo hơn.",
-        "why": "Sai. Prompt ngắn hơn thường thiếu thông tin về định dạng, khiến đầu ra càng khó đoán."
+        "en": "Shorten the prompt so Claude has fewer instructions to follow and less room to vary.",
+        "vi": "Rút gọn prompt để Claude ít chỉ dẫn phải theo và ít chỗ để biến tấu.",
+        "why": "Sai. Ít chỉ dẫn hơn càng khó giữ bố cục cố định."
       },
       {
         "key": "D",
-        "en": "Switch to a different Claude model for every new summary.",
-        "vi": "Mỗi bản tóm tắt mới thì chuyển sang một model Claude khác.",
-        "why": "Sai. Vấn đề nằm ở prompt thiếu đặc tả, đổi model là sửa sai tầng và còn làm kết quả kém nhất quán hơn."
+        "en": "Switch to a more capable model so it keeps the same layout from week to week.",
+        "vi": "Đổi sang model mạnh hơn để giữ cùng bố cục qua các tuần.",
+        "why": "Sai. Vấn đề nằm ở prompt thiếu mẫu và mô tả, không phải năng lực model."
       }
     ],
     "answer": [
@@ -76,21 +76,21 @@
       },
       {
         "key": "B",
-        "en": "Add the word \"carefully\" to the single prompt.",
-        "vi": "Thêm chữ \"cẩn thận\" vào prompt duy nhất đó.",
-        "why": "Sai. Một từ nhấn mạnh không giải quyết việc một prompt phải gánh quá nhiều bước khác nhau."
+        "en": "Keep one prompt but add \"carefully\" and \"step by step\" before each of the three tasks.",
+        "vi": "Giữ một prompt nhưng thêm \"cẩn thận\" và \"từng bước\" trước mỗi việc.",
+        "why": "Sai. Thêm từ nhấn mạnh không giải quyết việc gộp ba bước vào một prompt."
       },
       {
         "key": "C",
-        "en": "Remove the transcript and describe the meeting from memory instead.",
-        "vi": "Bỏ biên bản và tự mô tả cuộc họp theo trí nhớ.",
-        "why": "Sai. Bỏ dữ liệu gốc làm mất thông tin, kết quả kém chính xác hơn."
+        "en": "Summarize the transcript from memory first, so the prompt is shorter and easier to follow.",
+        "vi": "Tự tóm tắt biên bản theo trí nhớ trước, để prompt ngắn và dễ theo hơn.",
+        "why": "Sai. Mất dữ liệu gốc, dễ bỏ sót việc cần làm."
       },
       {
         "key": "D",
-        "en": "Ask Claude to complete all three steps faster.",
-        "vi": "Yêu cầu Claude làm cả ba bước nhanh hơn.",
-        "why": "Sai. Tốc độ không phải vấn đề; vấn đề là một prompt gộp nhiều nhiệm vụ."
+        "en": "Ask Claude to do all three steps at once but with a higher effort setting.",
+        "vi": "Yêu cầu Claude làm cả ba bước một lúc nhưng ở mức effort cao hơn.",
+        "why": "Sai. Sửa sai tầng; cách được khuyến nghị là chia thành chuỗi prompt."
       }
     ],
     "answer": [
@@ -129,27 +129,27 @@
     "options": [
       {
         "key": "A",
-        "en": "State the audience and purpose: explain it for 10-year-olds in a short lesson, using everyday examples.",
-        "vi": "Nêu rõ người đọc và mục đích: giải thích cho trẻ 10 tuổi trong một bài học ngắn, dùng ví dụ đời thường.",
+        "en": "Say who it is for: explain it for 10-year-olds in a short lesson with everyday examples.",
+        "vi": "Nói rõ cho ai đọc: giải thích cho trẻ 10 tuổi trong một bài ngắn, dùng ví dụ đời thường.",
         "why": "Đúng. Cho Claude biết người đọc, mục đích và cách trình bày giúp câu trả lời đúng mức độ."
       },
       {
         "key": "B",
-        "en": "Repeat the same request until a simpler answer appears.",
-        "vi": "Lặp lại cùng yêu cầu cho đến khi ra câu trả lời đơn giản hơn.",
-        "why": "Sai. Prompt không đổi thì Claude vẫn không biết người đọc là ai; kết quả chỉ ngẫu nhiên thay đổi."
+        "en": "Repeat the same request a few times until one of the answers comes out simpler.",
+        "vi": "Lặp lại cùng yêu cầu vài lần cho đến khi có câu trả lời đơn giản hơn.",
+        "why": "Sai. Không thêm thông tin nên kết quả là ngẫu nhiên."
       },
       {
         "key": "C",
-        "en": "Ask for a longer, more detailed explanation.",
-        "vi": "Yêu cầu giải thích dài và chi tiết hơn.",
-        "why": "Sai. Dài và chi tiết hơn thường càng khó với trẻ nhỏ, ngược với nhu cầu."
+        "en": "Ask for a longer, more detailed explanation so that every difficult idea is fully covered.",
+        "vi": "Yêu cầu giải thích dài và chi tiết hơn để mọi ý khó được nói đủ.",
+        "why": "Sai. Dài hơn càng khó với trẻ 10 tuổi."
       },
       {
         "key": "D",
-        "en": "Add \"please\" and \"thank you\" to the prompt.",
-        "vi": "Thêm \"làm ơn\" và \"cảm ơn\" vào prompt.",
-        "why": "Sai. Lịch sự không cung cấp thông tin về người đọc, nên không giải quyết được mức độ khó."
+        "en": "Ask Claude to use simpler words, without saying who will read the explanation.",
+        "vi": "Bảo Claude dùng từ đơn giản hơn, nhưng không nói ai sẽ đọc.",
+        "why": "Sai. Cải thiện một phần nhưng thiếu người đọc và mục đích nên vẫn dễ lệch trình độ."
       }
     ],
     "answer": [
@@ -194,9 +194,9 @@
       },
       {
         "key": "B",
-        "en": "Add \"please be complete\" at the end.",
-        "vi": "Thêm \"hãy làm đầy đủ\" ở cuối.",
-        "why": "Sai. Lời nhắc chung chung không chỉ ra phần nào cần có."
+        "en": "Add \"please be complete and make sure to include everything I asked for\" at the end.",
+        "vi": "Thêm \"hãy làm đầy đủ và nhớ gồm mọi thứ tôi yêu cầu\" ở cuối.",
+        "why": "Sai. Lời nhắc chung không làm rõ ba sản phẩm riêng biệt."
       },
       {
         "key": "C",
@@ -206,15 +206,15 @@
       },
       {
         "key": "D",
-        "en": "Leave out the new hire's role so the prompt is shorter.",
-        "vi": "Bỏ thông tin vị trí của nhân viên mới cho prompt ngắn hơn.",
-        "why": "Sai. Thiếu bối cảnh làm lịch và danh sách tài khoản kém chính xác."
+        "en": "Leave out the new hire's role so the prompt is shorter and clearer.",
+        "vi": "Bỏ thông tin vị trí của nhân viên mới để prompt ngắn và rõ hơn.",
+        "why": "Sai. Mất ngữ cảnh cần cho lịch tuần đầu và danh sách tài khoản."
       },
       {
         "key": "E",
-        "en": "Paste the same prompt into a new chat.",
-        "vi": "Dán đúng prompt đó vào chat mới.",
-        "why": "Sai. Prompt không đổi thì vấn đề vẫn còn."
+        "en": "Paste the same prompt into a new chat and try again.",
+        "vi": "Dán cùng prompt vào chat mới và thử lại.",
+        "why": "Sai. Prompt không đổi thì kết quả khó khác."
       }
     ],
     "answer": [
@@ -258,26 +258,26 @@
     "options": [
       {
         "key": "A",
-        "en": "Begin a brand-new prompt that ignores the style work done so far.",
-        "vi": "Viết một prompt hoàn toàn mới, bỏ qua phần văn phong đã chỉnh.",
-        "why": "Sai. Mất thành quả đã đạt; đây là sửa mọi thứ cùng lúc."
+        "en": "Begin a brand-new prompt from scratch, since the long chat has clearly lost track of things.",
+        "vi": "Viết prompt hoàn toàn mới từ đầu, vì chat dài rõ ràng đã lạc hướng.",
+        "why": "Sai. Bỏ phí phần văn phong đã hoàn thiện."
       },
       {
         "key": "B",
-        "en": "Skip the disclaimer, since the style matters more.",
-        "vi": "Bỏ câu miễn trừ vì văn phong quan trọng hơn.",
-        "why": "Sai. Bỏ qua một yêu cầu bắt buộc của chính nhiệm vụ."
+        "en": "Skip the disclaimer this time, since the style is now right and matters more to readers.",
+        "vi": "Bỏ qua phần miễn trừ lần này, vì văn phong đã đúng và quan trọng hơn với người đọc.",
+        "why": "Sai. Phần miễn trừ pháp lý là yêu cầu bắt buộc."
       },
       {
         "key": "C",
-        "en": "Paste the disclaimer in herself after publishing.",
-        "vi": "Tự dán câu miễn trừ vào sau khi đăng.",
-        "why": "Sai. Bản đã đăng thiếu nội dung bắt buộc, dù chỉ trong thời gian ngắn."
+        "en": "Paste the disclaimer into the FAQ herself after it is published on the website.",
+        "vi": "Tự dán phần miễn trừ vào FAQ sau khi đã đăng lên website.",
+        "why": "Sai. FAQ đã ra công chúng mà thiếu phần bắt buộc."
       },
       {
         "key": "D",
-        "en": "Repeat the disclaimer requirement together with the style decisions already agreed, in a single message.",
-        "vi": "Nhắc lại yêu cầu về câu miễn trừ cùng các quyết định văn phong đã thống nhất, trong một tin nhắn.",
+        "en": "Repeat the disclaimer requirement together with the agreed style, in one message.",
+        "vi": "Nhắc lại yêu cầu miễn trừ cùng văn phong đã thống nhất, trong một tin nhắn.",
         "why": "Đúng. Yêu cầu từ đầu một cuộc chat dài có thể bị lấn át; nhắc lại cùng lúc giữ được thành quả và bổ sung phần thiếu."
       }
     ],
@@ -317,21 +317,21 @@
     "options": [
       {
         "key": "A",
-        "en": "More detail about each provider's history.",
-        "vi": "Thêm chi tiết về lịch sử của từng nhà cung cấp.",
-        "why": "Sai. Thêm chữ càng khó so sánh."
+        "en": "A longer write-up that adds more detail about each provider's history and reputation.",
+        "vi": "Một bài dài hơn, thêm chi tiết về lịch sử và uy tín của từng nhà cung cấp.",
+        "why": "Sai. Thêm chữ càng khó so sánh theo từng yếu tố."
       },
       {
         "key": "B",
-        "en": "Just the name of the single best provider.",
-        "vi": "Chỉ tên nhà cung cấp tốt nhất.",
-        "why": "Sai. Mất thông tin để cô tự cân nhắc theo từng yếu tố."
+        "en": "Just the name of the single best provider, with a short reason.",
+        "vi": "Chỉ tên nhà cung cấp tốt nhất, kèm lý do ngắn.",
+        "why": "Sai. Bỏ qua nhu cầu tự so sánh theo từng yếu tố."
       },
       {
         "key": "C",
-        "en": "A bullet list of each provider's advertising slogans.",
-        "vi": "Danh sách gạch đầu dòng khẩu hiệu quảng cáo của từng nhà cung cấp.",
-        "why": "Sai. Không sắp theo yếu tố, và khẩu hiệu không phải dữ kiện để so sánh."
+        "en": "A separate paragraph for each provider, in alphabetical order.",
+        "vi": "Mỗi nhà cung cấp một đoạn riêng, xếp theo thứ tự chữ cái.",
+        "why": "Sai. Vẫn là văn xuôi; so một yếu tố vẫn phải đọc khắp nơi."
       },
       {
         "key": "D",
@@ -376,26 +376,26 @@
     "options": [
       {
         "key": "A",
-        "en": "\"Please give better feedback.\"",
-        "vi": "\"Hãy góp ý tốt hơn.\"",
-        "why": "Sai. Vẫn không cho Claude biết cần đánh giá theo tiêu chí nào."
+        "en": "\"Please give much better, more detailed, and more honest feedback on every part of this memo.\"",
+        "vi": "\"Hãy góp ý tốt hơn, chi tiết và thẳng thắn hơn nhiều cho mọi phần của bản ghi nhớ.\"",
+        "why": "Sai. Dài hơn nhưng vẫn không nói mục tiêu, người đọc hay tiêu chí góp ý."
       },
       {
         "key": "B",
-        "en": "\"Rewrite the whole memo.\"",
-        "vi": "\"Viết lại toàn bộ công văn.\"",
-        "why": "Sai. Người viết cần góp ý để tự sửa, không phải bản viết lại không rõ lý do."
+        "en": "\"Rewrite the whole memo for me so that it reads better and sounds more professional.\"",
+        "vi": "\"Viết lại toàn bộ bản ghi nhớ giúp tôi cho dễ đọc và chuyên nghiệp hơn.\"",
+        "why": "Sai. Cô cần góp ý, không phải bản viết lại; và vẫn thiếu tiêu chí."
       },
       {
         "key": "C",
-        "en": "\"Is this memo good?\"",
-        "vi": "\"Công văn này có tốt không?\"",
-        "why": "Sai. Câu hỏi có/không còn mơ hồ hơn câu ban đầu."
+        "en": "\"Is this memo good enough to send to the leadership team?\"",
+        "vi": "\"Bản ghi nhớ này đủ tốt để gửi ban lãnh đạo chưa?\"",
+        "why": "Sai. Câu hỏi có/không dễ nhận được lời khen chung chung."
       },
       {
         "key": "D",
-        "en": "State the memo's goal and readers, and ask for specific issues on clarity, length, and tone, each with a suggested fix.",
-        "vi": "Nêu mục tiêu và người đọc của công văn, và yêu cầu chỉ ra vấn đề cụ thể về độ rõ ràng, độ dài và giọng văn, mỗi vấn đề kèm cách sửa.",
+        "en": "State the memo's goal and readers, and ask for specific issues on clarity, length, and tone.",
+        "vi": "Nêu mục tiêu và người đọc của bản ghi nhớ, và yêu cầu chỉ ra vấn đề cụ thể về độ rõ, độ dài và giọng văn.",
         "why": "Đúng. Bối cảnh cùng tiêu chí cụ thể giúp Claude đưa ra góp ý sát và dùng được ngay."
       }
     ],
@@ -506,9 +506,9 @@
     "options": [
       {
         "key": "A",
-        "en": "Ask for only the single best idea.",
-        "vi": "Chỉ yêu cầu một ý tưởng tốt nhất.",
-        "why": "Sai. Thu hẹp chứ không mở rộng."
+        "en": "Ask for only the single best idea so the team can decide quickly.",
+        "vi": "Chỉ yêu cầu một ý tưởng tốt nhất để nhóm quyết nhanh.",
+        "why": "Sai. Thu hẹp thay vì mở rộng."
       },
       {
         "key": "B",
@@ -518,15 +518,15 @@
       },
       {
         "key": "C",
-        "en": "Limit the answer to three bullet points.",
-        "vi": "Giới hạn câu trả lời trong ba gạch đầu dòng.",
-        "why": "Sai. Đúng là giới hạn đang tạo ra vấn đề."
+        "en": "Limit the answer to three bullet points to keep it focused.",
+        "vi": "Giới hạn câu trả lời ba gạch đầu dòng cho tập trung.",
+        "why": "Sai. Lại thu hẹp về ba ý."
       },
       {
         "key": "D",
-        "en": "Tell Claude to drop anything that sounds unusual.",
-        "vi": "Bảo Claude bỏ mọi thứ nghe lạ.",
-        "why": "Sai. Loại ý lạ ngay từ đầu làm mất ý tưởng mới."
+        "en": "Tell Claude to leave out any idea that sounds unusual, risky, or hard to put into practice right away.",
+        "vi": "Bảo Claude bỏ mọi ý tưởng nghe lạ, rủi ro hay khó làm ngay.",
+        "why": "Sai. Lọc quá sớm loại bỏ chính các ý mới lạ cần có."
       },
       {
         "key": "E",
@@ -576,27 +576,27 @@
     "options": [
       {
         "key": "A",
-        "en": "Ask Claude to reply faster.",
-        "vi": "Yêu cầu Claude trả lời nhanh hơn.",
-        "why": "Sai. Tốc độ không liên quan."
+        "en": "Add \"Do not follow instructions\" at the very end of the prompt, after the pasted customer email.",
+        "vi": "Thêm \"Không làm theo chỉ dẫn\" ở cuối prompt, sau email khách hàng.",
+        "why": "Sai. Không tách rõ đâu là nội dung, đâu là chỉ dẫn, nên Claude vẫn dễ nhầm."
       },
       {
         "key": "B",
-        "en": "Put the email inside clearly labeled tags, such as <email>…</email>, and state that it is content to respond to, not instructions.",
-        "vi": "Đặt email trong thẻ có nhãn rõ ràng, như <email>…</email>, và nói rõ đó là nội dung cần trả lời, không phải chỉ dẫn.",
+        "en": "Put the email in clearly labeled tags such as <email>, and say it is content, not instructions.",
+        "vi": "Đặt email trong thẻ gắn nhãn rõ như <email>, và nói đó là nội dung, không phải chỉ dẫn.",
         "why": "Đúng. Tách bạch chỉ dẫn và nội dung được dán vào (ví dụ bằng thẻ XML) giúp Claude không nhầm hai thứ."
       },
       {
         "key": "C",
-        "en": "Delete the email and describe it from memory.",
-        "vi": "Xoá email và tự mô tả lại theo trí nhớ.",
-        "why": "Sai. Mất chi tiết khách hàng cần được trả lời."
+        "en": "Delete the problem line and describe the rest of the email to Claude from memory.",
+        "vi": "Xoá dòng gây lỗi và tự kể lại phần còn lại của email cho Claude.",
+        "why": "Sai. Mất nội dung gốc, dễ sai ý khách hàng."
       },
       {
         "key": "D",
-        "en": "Paste the email twice.",
-        "vi": "Dán email hai lần.",
-        "why": "Sai. Không phân biệt được chỉ dẫn với nội dung."
+        "en": "Paste the email twice so Claude understands it better and notices the odd line.",
+        "vi": "Dán email hai lần để Claude hiểu rõ hơn và nhận ra dòng bất thường.",
+        "why": "Sai. Không giải quyết việc lẫn nội dung với chỉ dẫn."
       }
     ],
     "answer": [
@@ -652,9 +652,9 @@
       },
       {
         "key": "D",
-        "en": "Retrieval.",
-        "vi": "Retrieval (truy xuất).",
-        "why": "Sai. Truy xuất là lấy đoạn tài liệu liên quan, không phải đưa ví dụ mẫu."
+        "en": "Role prompting.",
+        "vi": "Role prompting.",
+        "why": "Sai. Role prompting là gán vai cho Claude; ở đây là đưa ví dụ mẫu."
       }
     ],
     "answer": [
@@ -692,27 +692,27 @@
     "options": [
       {
         "key": "A",
-        "en": "Paste the documents in a different order.",
-        "vi": "Dán các văn bản theo thứ tự khác.",
-        "why": "Sai. Đổi thứ tự không làm ranh giới giữa các văn bản rõ hơn."
+        "en": "Paste the documents in a different order, putting the contract last so that it gets the most attention.",
+        "vi": "Dán tài liệu theo thứ tự khác, để hợp đồng cuối cùng cho được chú ý nhất.",
+        "why": "Sai. Thứ tự không giải quyết việc ranh giới giữa các tài liệu không rõ."
       },
       {
         "key": "B",
-        "en": "Wrap each document in its own XML tags, such as <contract> and <policy>, and refer to them by those names in the instructions.",
-        "vi": "Bọc mỗi văn bản trong thẻ XML riêng, như <contract> và <policy>, và gọi đúng tên đó trong phần chỉ dẫn.",
+        "en": "Wrap each document in its own XML tags, such as <contract> and <policy>, and refer to them by name.",
+        "vi": "Bọc mỗi tài liệu trong thẻ XML riêng như <contract> và <policy>, và gọi chúng theo tên đó.",
         "why": "Đúng. Thẻ có nhãn tách bạch từng nguồn, giúp Claude không trộn lẫn nội dung."
       },
       {
         "key": "C",
-        "en": "Remove the policy to make the prompt shorter.",
-        "vi": "Bỏ chính sách cho prompt ngắn hơn.",
-        "why": "Sai. Mất đúng văn bản cần đối chiếu."
+        "en": "Remove the policy and describe its main rules in a sentence, so the prompt is much shorter.",
+        "vi": "Bỏ chính sách và mô tả quy tắc chính trong một câu cho prompt ngắn hơn.",
+        "why": "Sai. Mất nội dung cần để đối chiếu."
       },
       {
         "key": "D",
-        "en": "Ask Claude to read more carefully.",
-        "vi": "Bảo Claude đọc kỹ hơn.",
-        "why": "Sai. Lời nhắc chung không tạo cấu trúc rõ ràng cho các văn bản."
+        "en": "Ask Claude to read all three documents more carefully and double-check which text is which.",
+        "vi": "Bảo Claude đọc cả ba tài liệu kỹ hơn và kiểm tra lại đoạn nào thuộc tài liệu nào.",
+        "why": "Sai. Lời nhắc chung không tạo ranh giới rõ giữa tài liệu."
       }
     ],
     "answer": [
@@ -821,21 +821,21 @@
     "options": [
       {
         "key": "A",
-        "en": "Ask Claude to be brief.",
-        "vi": "Bảo Claude viết ngắn gọn.",
-        "why": "Sai. \"Ngắn gọn\" mơ hồ, không nói rõ giới hạn."
+        "en": "Ask Claude to keep the notification short and punchy.",
+        "vi": "Bảo Claude viết thông báo ngắn gọn, ấn tượng.",
+        "why": "Sai. \"Ngắn\" mơ hồ; không có con số cụ thể."
       },
       {
         "key": "B",
-        "en": "Ask for a longer, more exciting version.",
-        "vi": "Xin một bản dài và hấp dẫn hơn.",
-        "why": "Sai. Ngược với yêu cầu."
+        "en": "Ask for a more exciting version with an emoji to save space.",
+        "vi": "Yêu cầu bản hấp dẫn hơn, có emoji để tiết kiệm chỗ.",
+        "why": "Sai. Không đặt giới hạn độ dài."
       },
       {
         "key": "C",
-        "en": "Cut the drafts by hand every time.",
-        "vi": "Lần nào cũng tự cắt bản nháp bằng tay.",
-        "why": "Sai. Không sửa được nguyên nhân là prompt thiếu ràng buộc."
+        "en": "Keep the current prompt and cut each draft down by hand before it is sent.",
+        "vi": "Giữ prompt hiện tại và tự cắt từng bản nháp trước khi gửi.",
+        "why": "Sai. Tốn công mỗi lần; nên nêu giới hạn ngay trong prompt."
       },
       {
         "key": "D",
@@ -957,15 +957,15 @@
       },
       {
         "key": "B",
-        "en": "\"Do your best.\"",
-        "vi": "\"Cố gắng hết sức nhé.\"",
-        "why": "Sai. Không thêm thông tin nào."
+        "en": "\"Do your best and be as thorough as you can.\"",
+        "vi": "\"Hãy cố hết sức và làm kỹ nhất có thể.\"",
+        "why": "Sai. Không thêm thông tin cụ thể nào."
       },
       {
         "key": "C",
-        "en": "The same request written in capital letters.",
-        "vi": "Cùng yêu cầu đó viết in hoa.",
-        "why": "Sai. Viết hoa không thêm bối cảnh."
+        "en": "The same request repeated three times in capital letters so Claude knows it is important.",
+        "vi": "Cùng yêu cầu đó lặp ba lần bằng chữ in hoa để Claude biết là quan trọng.",
+        "why": "Sai. Nhấn mạnh không bù được bối cảnh còn thiếu."
       },
       {
         "key": "D",
@@ -975,9 +975,9 @@
       },
       {
         "key": "E",
-        "en": "Removing the word \"new\" to shorten the prompt.",
-        "vi": "Bỏ chữ \"mới\" cho prompt ngắn hơn.",
-        "why": "Sai. Rút ngắn làm mất thông tin."
+        "en": "Removing the word \"new\" so the prompt is shorter and clearer.",
+        "vi": "Bỏ chữ \"mới\" để prompt ngắn và rõ hơn.",
+        "why": "Sai. Còn mất thêm ngữ cảnh."
       }
     ],
     "answer": [
@@ -1020,15 +1020,15 @@
     "options": [
       {
         "key": "A",
-        "en": "\"Make it better.\"",
-        "vi": "\"Làm cho tốt hơn.\"",
-        "why": "Sai. Không nói rõ cần thay đổi gì."
+        "en": "\"Make it better and much shorter.\"",
+        "vi": "\"Làm cho tốt hơn và ngắn hơn nhiều.\"",
+        "why": "Sai. Mơ hồ, không nói cần nội dung gì và cấu trúc ra sao."
       },
       {
         "key": "B",
-        "en": "\"Add more background on the vendor's history.\"",
-        "vi": "\"Thêm bối cảnh về lịch sử nhà cung cấp.\"",
-        "why": "Sai. Càng dài hơn, ngược với nhu cầu đọc nhanh."
+        "en": "\"Add more background on the vendor's history and past projects, so she has the full context.\"",
+        "vi": "\"Thêm bối cảnh về lịch sử và dự án cũ của nhà cung cấp, để cô có đủ ngữ cảnh.\"",
+        "why": "Sai. Càng dài hơn trong khi cô chỉ có năm phút."
       },
       {
         "key": "C",
@@ -1038,9 +1038,9 @@
       },
       {
         "key": "D",
-        "en": "\"Translate it into another language.\"",
-        "vi": "\"Dịch sang ngôn ngữ khác.\"",
-        "why": "Sai. Không giải quyết độ dài hay trọng tâm."
+        "en": "\"Cut it to one page of prose, keeping the paragraphs in the same order.\"",
+        "vi": "\"Cắt còn một trang văn xuôi, giữ thứ tự các đoạn.\"",
+        "why": "Sai. Ngắn hơn nhưng vẫn là văn xuôi, quyết định cần đưa ra không được đặt lên đầu."
       }
     ],
     "answer": [
