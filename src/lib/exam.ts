@@ -1,4 +1,4 @@
-import type { Cert, OptionKey, Question, TrapTag } from "./types.ts";
+import type { Cert, OptionKey, Question, QuestionSetId, TrapTag } from "./types.ts";
 
 /**
  * Cấu hình Thi thử. Chưa có số liệu chính thức về đề thi thật, nên đây là mặc định
@@ -15,6 +15,8 @@ export const PASS_PERCENT = 70;
 export interface ExamSession {
   cert: string;
   preset: ExamPresetId;
+  /** Bộ đề dùng để chọn câu ("all" hoặc mã bộ đề). Bản ghi cũ không có trường này = tất cả. */
+  set?: QuestionSetId | "all";
   ids: string[];
   answers: Record<string, OptionKey[]>;
   flags: string[];
@@ -26,6 +28,8 @@ export interface ExamSession {
 export interface ExamRecord {
   cert: string;
   preset: ExamPresetId;
+  /** Bộ đề của lần thi. Bản ghi cũ không có trường này = tất cả. */
+  set?: QuestionSetId | "all";
   at: number;
   correct: number;
   total: number;

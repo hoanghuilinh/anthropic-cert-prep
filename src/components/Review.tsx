@@ -6,6 +6,8 @@ import { STAGES, backfillFromAttempts, getItems, onReviewChange, reviewAnswer, s
 import { readJSON, recordAttempt, useStoredState, type Attempt, type LangMode } from "@/lib/storage.ts";
 import type { Cert, Question } from "@/lib/types.ts";
 import { QuestionCard } from "./QuestionCard.tsx";
+import { SetNote, SetPicker, useQuestionSet } from "./SetPicker.tsx";
+import { filterBySet } from "@/data/questionSets.ts";
 
 /** Ôn sớm tối đa bao nhiêu câu khi hôm nay không còn câu đến hạn. */
 const EARLY_LIMIT = 10;
@@ -17,14 +19,22 @@ type Outcome = { qid: string; correct: boolean; after: ReviewItem };
 
 export function Review({ cert, questions }: { cert: Cert; questions: Question[] }) {
   const prefix = cert.code.toLowerCase() + "-";
-  const byId = useMemo(() => new Map(questions.map((q) => [q.id, q])), [questions]);
-  const [items, setItems] = useState<ReviewItem[] | null>(null);
+  // Bộ đề (dùng chung với Luyện tập, Thi thử, Thống kê): chỉ ôn các câu thuộc bộ đang chọn.
+  const [qset, setQset] = useQuestionSet();
+  const allById = useMemo(() => new Map(questions.map((q) => [q.id, q])), [questions]);
+  const byId = useMemo(() => new Map(filterBySet(questions, qset).map((q) => [q.id, q])), [questions, qset]);
+  // Toàn bộ hàng ôn của chứng chỉ; null = chưa đọc localStorage xong.
+  const [allItems, setAllItems] = useState<ReviewItem[] | null>(null);
+  // Tính ngay theo bộ đang chọn để đổi bộ không bị lệch một lượt render.
+  const items = useMemo(() => allItems?.filter((x) => byId.has(x.qid)) ?? null, [allItems, byId]);
   const [queue, setQueue] = useState<string[] | null>(null);
   const [index, setIndex] = useState(0);
   const [outcomes, setOutcomes] = useState<Outcome[]>([]);
   const [lang, setLang] = useStoredState<LangMode>("lang", "bilingual");
 
-  const refresh = useCallback(() => setItems(getItems(prefix).filter((x) => byId.has(x.qid))), [prefix, byId]);
+  const refresh = useCallback(() => {
+    setAllItems(getItems(prefix).filter((x) => allById.has(x.qid)));
+  }, [prefix, allById]);
 
   useEffect(() => {
     backfillFromAttempts(readJSON<Attempt[]>("attempts", []));
@@ -56,7 +66,7 @@ export function Review({ cert, questions }: { cert: Cert; questions: Question[] 
   // Đang ôn
   if (queue && index < queue.length) {
     const qid = queue[index];
-    const q = byId.get(qid)!;
+    const q = allById.get(qid)!;
     const before = items.find((x) => x.qid === qid);
     const outcome = outcomes.find((o) => o.qid === qid);
     return (
@@ -155,6 +165,17 @@ export function Review({ cert, questions }: { cert: Cert; questions: Question[] 
     <div className="review">
       <h1>Ôn câu sai {cert.code}</h1>
 
+      <div className="toolbar">
+        <SetPicker
+          questions={(allItems ?? []).filter((x) => !x.mastered).map((x) => allById.get(x.qid)!)}
+          value={qset}
+          onChange={setQset}
+          emptyLabel="không có câu"
+          showTarget={false}
+        />
+      </div>
+      <SetNote value={qset} />
+
       <section className={`due-card${s.due.length ? " has-due" : ""}`}>
         <div className="score-big">{s.due.length}</div>
         <div>
@@ -221,7 +242,7 @@ export function Review({ cert, questions }: { cert: Cert; questions: Question[] 
           <h2>Hàng ôn ({active} câu)</h2>
           <ul className="queue">
             {[...s.due, ...s.upcoming].map((x) => {
-              const q = byId.get(x.qid)!;
+              const q = allById.get(x.qid)!;
               return (
                 <li key={x.qid}>
                   <span className={`dot ${x.due <= Date.now() ? "bad" : "ok"}`} aria-hidden />

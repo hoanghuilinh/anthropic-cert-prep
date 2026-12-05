@@ -8,6 +8,8 @@ import { readJSON } from "@/lib/kv.ts";
 import { STAGES, backfillFromAttempts, getItems, onReviewChange, type ReviewItem } from "@/lib/review.ts";
 import { MIN_DOMAIN_ANSWERS, RECENT_EXAMS, computeStats, type AttemptLike, type Stats as StatsData } from "@/lib/stats.ts";
 import { TRAP_TAGS, type Cert, type Question } from "@/lib/types.ts";
+import { filterBySet } from "@/data/questionSets.ts";
+import { SetNote, SetPicker, setName, useQuestionSet } from "./SetPicker.tsx";
 
 const pct = (x: number) => `${Math.round(x * 100)}%`;
 const fmtDate = (t: number) => new Date(t).toLocaleDateString("vi-VN", { day: "2-digit", month: "2-digit" });
@@ -26,13 +28,31 @@ export function Stats({ cert, questions }: { cert: Cert; questions: Question[] }
     return onReviewChange(load);
   }, [slug]);
 
-  const s = useMemo(() => (data ? computeStats(cert, questions, data.attempts, data.exams, data.review) : null), [data, cert, questions]);
+  // Bộ đề (dùng chung với Luyện tập, Thi thử, Ôn câu sai): thống kê chỉ tính các câu và lần thi của bộ đang chọn.
+  const [qset, setQset] = useQuestionSet();
+  const pool = useMemo(() => filterBySet(questions, qset), [questions, qset]);
+  const s = useMemo(() => {
+    if (!data) return null;
+    const ids = new Set(pool.map((q) => q.id));
+    const exams = qset === "all" ? data.exams : data.exams.filter((e) => e.set === qset);
+    return computeStats(cert, pool, data.attempts, exams, data.review.filter((r) => ids.has(r.qid)));
+  }, [data, cert, pool, qset]);
   if (!s) return <p className="empty">Đang tải…</p>;
+
+  const setBar = (
+    <>
+      <div className="toolbar">
+        <SetPicker questions={questions} value={qset} onChange={setQset} />
+      </div>
+      <SetNote value={qset} />
+    </>
+  );
 
   if (!s.hasData) {
     return (
       <div className="stats">
         <h1>Thống kê {cert.code}</h1>
+        {setBar}
         <section className="empty-state">
           <strong>Chưa có dữ liệu để thống kê</strong>
           <p>
@@ -56,6 +76,7 @@ export function Stats({ cert, questions }: { cert: Cert; questions: Question[] }
   return (
     <div className="stats">
       <h1>Thống kê {cert.code}</h1>
+      {setBar}
       <p className="muted small">
         {s.totalAttempts} lượt trả lời · {s.answered}/{s.totalQuestions} câu đã làm · {s.exams.length} lần thi thử
       </p>
@@ -130,7 +151,10 @@ export function Stats({ cert, questions }: { cert: Cert; questions: Question[] }
                 <tr key={e.at}>
                   <td>{s.exams.length - i}</td>
                   <td>{new Date(e.at).toLocaleString("vi-VN", { dateStyle: "short", timeStyle: "short" })}</td>
-                  <td>{EXAM_PRESETS.find((p) => p.id === e.preset)?.label ?? e.preset}</td>
+                  <td>
+                    {EXAM_PRESETS.find((p) => p.id === e.preset)?.label ?? e.preset}
+                    {qset === "all" && <span className="muted small"> · {setName(e.set)}</span>}
+                  </td>
                   <td>
                     {e.correct}/{e.total}
                   </td>

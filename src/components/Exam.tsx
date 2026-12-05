@@ -18,7 +18,7 @@ import { removeKey } from "@/lib/kv.ts";
 import { readJSON, recordAttempt, useStoredState, writeJSON, type LangMode } from "@/lib/storage.ts";
 import { TRAP_TAGS, type Cert, type OptionKey, type Question } from "@/lib/types.ts";
 import { QuestionCard } from "./QuestionCard.tsx";
-import { SetNote, SetPicker, useQuestionSet } from "./SetPicker.tsx";
+import { SetNote, SetPicker, setName, useQuestionSet } from "./SetPicker.tsx";
 import { filterBySet } from "@/data/questionSets.ts";
 import { RichText } from "./RichText.tsx";
 
@@ -65,6 +65,7 @@ export function Exam({ cert, questions }: { cert: Cert; questions: Question[] })
     save({
       cert: cert.code,
       preset,
+      set: qset,
       ids: picked.map((q) => q.id),
       answers: {},
       flags: [],
@@ -81,7 +82,7 @@ export function Exam({ cert, questions }: { cert: Cert; questions: Question[] })
       save(done);
       const result = scoreExam(done, questions, cert);
       const all = readJSON<ExamRecord[]>("exam:history", []);
-      all.push({ cert: cert.code, preset: done.preset, at: done.submittedAt!, correct: result.correct, total: result.total, seconds: result.seconds });
+      all.push({ cert: cert.code, preset: done.preset, set: done.set ?? "all", at: done.submittedAt!, correct: result.correct, total: result.total, seconds: result.seconds });
       writeJSON("exam:history", all);
       setHistory(all.filter((r) => r.cert === cert.code));
       for (const id of done.ids) {
@@ -219,6 +220,7 @@ export function Exam({ cert, questions }: { cert: Cert; questions: Question[] })
                 return (
                   <li key={r.at}>
                     <span>{new Date(r.at).toLocaleString("vi-VN")}</span>
+                    <span className="muted small">{setName(r.set)}</span>
                     <span>
                       {r.correct}/{r.total} câu
                     </span>
