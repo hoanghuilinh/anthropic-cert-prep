@@ -36,6 +36,9 @@ for (const l of LESSONS) {
 const ids = new Set<string>();
 let total = 0;
 
+/** Câu team mà bản gốc chỉ có tiếng Việt; stem.en và options[].en là bản dịch sang tiếng Anh. */
+const EN_TRANSLATED_FROM_VI = new Set([574]);
+
 type FileInfo = { file: string; certSlug: string; kind: "plain" | "ai" | "team" | "extra"; domain?: string; range?: [number, number] };
 const files: FileInfo[] = [];
 for (const entry of readdirSync(dir, { withFileTypes: true })) {
@@ -112,15 +115,17 @@ for (const { file, certSlug, kind, domain: fileDomain, range } of files) {
       if (!q.original?.explanationEn) err("thiếu original.explanationEn");
       if (range && (n < range[0] || n > range[1])) err(`số ${n} nằm ngoài khoảng của file`);
       const src = sourceBank.get(n);
+      // Câu gốc chỉ có tiếng Việt: chữ tiếng Anh là bản dịch (ghi trong original.notes), không so với bản gốc.
+      const enFromVi = EN_TRANSLATED_FROM_VI.has(n);
       if (n <= 810 && src) {
         const keysSrc = src.options.map((o) => o.key).join(",");
         if (keysSrc !== (q.options ?? []).map((o) => o.key).join(",")) err("danh sách đáp án khác bản gốc");
         if ([...src.correct].sort().join(",") !== [...(q.answer ?? [])].sort().join(",")) err(`đáp án đúng khác bản gốc (gốc: ${src.correct.join(",")})`);
         if (!q.steps) for (const o of q.options ?? []) {
           const so = src.options.find((x) => x.key === o.key);
-          if (so && norm(so.text) !== norm(o.en)) err(`đáp án ${o.key}: chữ tiếng Anh khác bản gốc`);
+          if (so && !enFromVi && norm(so.text) !== norm(o.en)) err(`đáp án ${o.key}: chữ tiếng Anh khác bản gốc`);
         }
-        if (!norm(src.question).startsWith(norm(q.stem.en).slice(0, 60))) err("stem.en không khớp phần đầu đề gốc");
+        if (!enFromVi && !norm(src.question).startsWith(norm(q.stem.en).slice(0, 60))) err("stem.en không khớp phần đầu đề gốc");
       } else if (n <= 810) err(`không tìm thấy câu ${n} trong dữ liệu gốc`);
     }
     if (kind === "extra") {

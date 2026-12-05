@@ -224,7 +224,7 @@
       "n": 574,
       "explanationEn": "A drafting prompt needs the purpose and audience, and it needs the source material presented so that Claude can tell instructions from content.\n\nWhy not the others: A a self-reported confidence rating is not a reliable accuracy signal; D one or two example emails would help, but a year of them bloats the context; E a follow-up email should be short; length should be constrained, not opened up.",
       "notes": [
-        "Câu gốc trên trang nguồn chỉ có bản tiếng Việt (đề và đáp án), không có bản tiếng Anh; giữ nguyên chữ gốc.",
+        "Câu gốc trên trang nguồn chỉ có bản tiếng Việt (đề và đáp án), không có bản tiếng Anh. stem.en và options[].en là bản tiếng Anh do Claude dịch từ bản Việt gốc để dùng được ở chế độ chỉ tiếng Anh; chữ Việt gốc nằm trong data/source/ccao-f-810.json. Validator bỏ qua việc so chữ tiếng Anh với bản gốc cho riêng câu này.",
         "Giải thích gốc gắn nhầm chữ cái ở phần \"Why not the others\" (A bị gán lý do của E, B (đáp án đúng) lý do của D, D lý do của A, và E không được nhắc); đã sửa thành A: mức tự tin tự báo, D: cả năm email làm phình ngữ cảnh, E: email nên ngắn. Đáp án đúng B, C giữ nguyên."
       ]
     },
@@ -232,38 +232,38 @@
     "domain": "prompting",
     "type": "multi",
     "stem": {
-      "en": "Một điều phối viên bán hàng đang soạn thảo một câu lệnh (prompt) cho Claude để chuyển đổi ghi chú từ cuộc họp khách hàng thành một email theo dõi.\n\nCâu lệnh này nên bao gồm hai yếu tố nào? (Chọn hai.) Mỗi câu trả lời đúng đưa ra một phần của giải pháp.",
+      "en": "A sales coordinator is drafting a prompt for Claude to turn notes from a client meeting into a follow-up email.\n\nWhich two elements should the prompt include? (Select TWO.) Each correct answer presents part of the solution.",
       "vi": "Một điều phối viên bán hàng đang soạn prompt cho Claude để chuyển ghi chú cuộc họp với khách thành email theo dõi.\n\nPrompt nên có hai yếu tố nào? (Chọn hai.) Mỗi đáp án đúng là một phần của giải pháp."
     },
     "options": [
       {
         "key": "A",
-        "en": "Yêu cầu Claude đánh giá mức độ tự tin của nó về độ chính xác của email.",
-        "vi": "Yêu cầu Claude đánh giá mức độ tự tin của nó về độ chính xác của email.",
+        "en": "A request for Claude to rate its own confidence in the accuracy of the email.",
+        "vi": "Yêu cầu Claude tự đánh giá mức độ tự tin của nó về độ chính xác của email.",
         "why": "Sai. Mức tự tin do Claude tự báo không phải tín hiệu chính xác đáng tin."
       },
       {
         "key": "B",
-        "en": "Người đọc dự kiến và kết quả mà email cần đạt được, chẳng hạn như xác nhận các bước tiếp theo và đảm bảo ngày hẹn demo sản phẩm.",
-        "vi": "Người đọc dự kiến và kết quả mà email cần đạt được, chẳng hạn như xác nhận các bước tiếp theo và đảm bảo ngày hẹn demo sản phẩm.",
+        "en": "The intended reader and what the email needs to achieve, such as confirming next steps and securing a date for the product demo.",
+        "vi": "Người đọc dự kiến và kết quả email cần đạt được, chẳng hạn như xác nhận các bước tiếp theo và chốt ngày demo sản phẩm.",
         "why": "Đúng. Mục đích và người đọc định hướng nội dung email."
       },
       {
         "key": "C",
-        "en": "Bản thân các ghi chú cuộc họp, được tách biệt rõ ràng khỏi các hướng dẫn.",
-        "vi": "Bản thân các ghi chú cuộc họp, được tách biệt rõ ràng khỏi các hướng dẫn.",
+        "en": "The meeting notes themselves, clearly separated from the instructions.",
+        "vi": "Chính các ghi chú cuộc họp, được tách biệt rõ ràng khỏi phần hướng dẫn.",
         "why": "Đúng. Tách nguồn khỏi hướng dẫn để Claude phân biệt được chỉ dẫn và nội dung."
       },
       {
         "key": "D",
-        "en": "Mọi email mà điều phối viên đã gửi trong năm nay, để phong cách viết được tái tạo chính xác.",
+        "en": "Every email the coordinator has sent this year, so that the writing style is reproduced exactly.",
         "vi": "Mọi email mà điều phối viên đã gửi trong năm nay, để phong cách viết được tái tạo chính xác.",
         "why": "Sai. Một hai email mẫu là đủ; cả năm làm phình ngữ cảnh."
       },
       {
         "key": "E",
-        "en": "Một hướng dẫn để làm cho email dài tùy ý nhằm bao quát mọi thứ đã thảo luận.",
-        "vi": "Một hướng dẫn để làm cho email dài tùy ý nhằm bao quát mọi thứ đã thảo luận.",
+        "en": "An instruction to make the email as long as needed to cover everything that was discussed.",
+        "vi": "Một chỉ dẫn cho email dài tuỳ ý để bao quát mọi điều đã thảo luận.",
         "why": "Sai. Email theo dõi nên ngắn; độ dài cần được giới hạn."
       }
     ],
@@ -273,12 +273,12 @@
     ],
     "keywords": [
       {
-        "stem": "chuyển đổi ghi chú từ cuộc họp khách hàng thành một email theo dõi",
-        "option": "Người đọc dự kiến và kết quả mà email cần đạt được"
+        "stem": "turn notes from a client meeting into a follow-up email",
+        "option": "The intended reader and what the email needs to achieve"
       },
       {
-        "stem": "Câu lệnh này nên bao gồm hai yếu tố nào",
-        "option": "được tách biệt rõ ràng khỏi các hướng dẫn"
+        "stem": "Which two elements should the prompt include",
+        "option": "clearly separated from the instructions"
       }
     ],
     "tip": "Đề có \"prompt biến ghi chú thành email\" thì chọn \"người đọc + mục đích\" và \"nguồn tách khỏi hướng dẫn\".",
