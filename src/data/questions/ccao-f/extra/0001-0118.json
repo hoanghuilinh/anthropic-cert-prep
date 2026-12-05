@@ -750,13 +750,13 @@
         "key": "B",
         "en": "drafting an internal training summary from approved internal documentation",
         "vi": "soạn bản tóm tắt đào tạo nội bộ từ tài liệu nội bộ đã được phê duyệt",
-        "why": "Đúng. Tóm tắt tài liệu đào tạo nội bộ từ tài liệu đã duyệt (B) và tổng hợp chủ đề từ phản hồi khách hàng đã duyệt theo quy tắc gộp dữ liệu (C): dữ liệu được phép, rủi ro thấp, không thay con người quyết định việc hệ trọng."
+        "why": "Đúng. Tóm tắt tài liệu đào tạo nội bộ từ tài liệu đã duyệt và tổng hợp chủ đề từ phản hồi khách hàng đã duyệt theo quy tắc gộp dữ liệu: dữ liệu được phép, rủi ro thấp, không thay con người quyết định việc hệ trọng."
       },
       {
         "key": "C",
         "en": "synthesizing themes across approved customer feedback under aggregation rules",
         "vi": "tổng hợp các chủ đề từ phản hồi khách hàng đã được phê duyệt, theo các quy tắc gộp dữ liệu",
-        "why": "Đúng. Tóm tắt tài liệu đào tạo nội bộ từ tài liệu đã duyệt (B) và tổng hợp chủ đề từ phản hồi khách hàng đã duyệt theo quy tắc gộp dữ liệu (C): dữ liệu được phép, rủi ro thấp, không thay con người quyết định việc hệ trọng."
+        "why": "Đúng. Tóm tắt tài liệu đào tạo nội bộ từ tài liệu đã duyệt và tổng hợp chủ đề từ phản hồi khách hàng đã duyệt theo quy tắc gộp dữ liệu: dữ liệu được phép, rủi ro thấp, không thay con người quyết định việc hệ trọng."
       },
       {
         "key": "D",
@@ -1045,7 +1045,7 @@
         "key": "B",
         "en": "Confirm the data classification of the source and the team's permission to use it.",
         "vi": "Xác nhận mức phân loại dữ liệu của nguồn và quyền của nhóm được dùng nguồn đó.",
-        "why": "Đúng. Xác nhận phân loại dữ liệu của nguồn và quyền của nhóm được dùng nó (B); xác nhận Connector có trong danh sách nhà cung cấp được IT phê duyệt (E). Hai bước này là điều kiện quản trị bắt buộc."
+        "why": "Đúng. Xác nhận phân loại dữ liệu của nguồn và quyền của nhóm được dùng nó; xác nhận Connector có trong danh sách nhà cung cấp được IT phê duyệt. Hai bước này là điều kiện quản trị bắt buộc."
       },
       {
         "key": "C",
@@ -1063,7 +1063,7 @@
         "key": "E",
         "en": "Confirm the Connector is on the approved-vendor list maintained by IT.",
         "vi": "Xác nhận Connector có trong danh sách nhà cung cấp được phê duyệt do IT quản lý.",
-        "why": "Đúng. Xác nhận phân loại dữ liệu của nguồn và quyền của nhóm được dùng nó (B); xác nhận Connector có trong danh sách nhà cung cấp được IT phê duyệt (E). Hai bước này là điều kiện quản trị bắt buộc."
+        "why": "Đúng. Xác nhận phân loại dữ liệu của nguồn và quyền của nhóm được dùng nó; xác nhận Connector có trong danh sách nhà cung cấp được IT phê duyệt. Hai bước này là điều kiện quản trị bắt buộc."
       }
     ],
     "answer": [
@@ -1113,13 +1113,13 @@
         "key": "B",
         "en": "Verify the source of the Skill against the organization's approved-Skill list before enabling it within claude.ai or any Project the team uses for its work.",
         "vi": "Đối chiếu nguồn của Skill với danh sách Skill được tổ chức phê duyệt trước khi bật nó trên claude.ai hoặc trong bất kỳ Project nào nhóm dùng cho công việc.",
-        "why": "Đúng. Đối chiếu nguồn của Skill với danh sách Skill được tổ chức phê duyệt (B) và xem quyền, năng lực Skill yêu cầu có phù hợp với nhiệm vụ không (C)."
+        "why": "Đúng. Đối chiếu nguồn của Skill với danh sách Skill được tổ chức phê duyệt và xem quyền, năng lực Skill yêu cầu có phù hợp với nhiệm vụ không."
       },
       {
         "key": "C",
         "en": "Review the permissions and capabilities the Skill requests and confirm that the requested access is appropriate for the task the Skill is intended to perform.",
         "vi": "Xem xét các quyền và năng lực mà Skill yêu cầu, và xác nhận rằng quyền truy cập được yêu cầu là phù hợp với nhiệm vụ mà Skill dự định thực hiện.",
-        "why": "Đúng. Đối chiếu nguồn của Skill với danh sách Skill được tổ chức phê duyệt (B) và xem quyền, năng lực Skill yêu cầu có phù hợp với nhiệm vụ không (C)."
+        "why": "Đúng. Đối chiếu nguồn của Skill với danh sách Skill được tổ chức phê duyệt và xem quyền, năng lực Skill yêu cầu có phù hợp với nhiệm vụ không."
       },
       {
         "key": "D",
@@ -1610,7 +1610,7 @@
         "key": "B",
         "en": "Identify and edit or delete entries that are stale, inaccurate, or no longer relevant, and add context Claude has not automatically captured but the workflow continues to need.",
         "vi": "Xác định và chỉnh sửa hoặc xoá các mục đã cũ, không chính xác hoặc không còn liên quan, đồng thời thêm ngữ cảnh mà Claude chưa tự động ghi lại nhưng workflow vẫn tiếp tục cần.",
-        "why": "Đúng. Tìm và sửa hoặc xoá các mục cũ, sai, không còn liên quan, đồng thời thêm ngữ cảnh cần mà Claude chưa tự ghi (B); export bản sao lưu trước khi sửa để khôi phục nếu lỡ xoá nhầm (D)."
+        "why": "Đúng. Tìm và sửa hoặc xoá các mục cũ, sai, không còn liên quan, đồng thời thêm ngữ cảnh cần mà Claude chưa tự ghi; export bản sao lưu trước khi sửa để khôi phục nếu lỡ xoá nhầm."
       },
       {
         "key": "C",
@@ -1622,7 +1622,7 @@
         "key": "D",
         "en": "Export the current memories as a backup before making changes, so prior context can be restored if a maintenance edit unintentionally removes information the workflow still depends on.",
         "vi": "Export các memory hiện tại làm bản sao lưu trước khi thay đổi, để có thể khôi phục ngữ cảnh trước đó nếu một chỉnh sửa bảo trì vô tình xoá mất thông tin mà workflow vẫn phụ thuộc vào.",
-        "why": "Đúng. Tìm và sửa hoặc xoá các mục cũ, sai, không còn liên quan, đồng thời thêm ngữ cảnh cần mà Claude chưa tự ghi (B); export bản sao lưu trước khi sửa để khôi phục nếu lỡ xoá nhầm (D)."
+        "why": "Đúng. Tìm và sửa hoặc xoá các mục cũ, sai, không còn liên quan, đồng thời thêm ngữ cảnh cần mà Claude chưa tự ghi; export bản sao lưu trước khi sửa để khôi phục nếu lỡ xoá nhầm."
       },
       {
         "key": "E",
@@ -1848,7 +1848,7 @@
         "key": "B",
         "en": "Define the goal of the campaign and the success metrics for the campaign.",
         "vi": "Xác định mục tiêu của chiến dịch và các chỉ số thành công cho chiến dịch.",
-        "why": "Đúng. Xác định mục tiêu và chỉ số thành công của chiến dịch (B); xác định giọng thương hiệu và đối tượng mà ý tưởng hướng tới (E). Đây là khung để Claude sinh ý tưởng đúng hướng."
+        "why": "Đúng. Xác định mục tiêu và chỉ số thành công của chiến dịch; xác định giọng thương hiệu và đối tượng mà ý tưởng hướng tới. Đây là khung để Claude sinh ý tưởng đúng hướng."
       },
       {
         "key": "C",
@@ -1866,7 +1866,7 @@
         "key": "E",
         "en": "Define the brand voice and the audience the concepts will speak to.",
         "vi": "Xác định giọng thương hiệu và đối tượng mà các ý tưởng sẽ hướng tới.",
-        "why": "Đúng. Xác định mục tiêu và chỉ số thành công của chiến dịch (B); xác định giọng thương hiệu và đối tượng mà ý tưởng hướng tới (E). Đây là khung để Claude sinh ý tưởng đúng hướng."
+        "why": "Đúng. Xác định mục tiêu và chỉ số thành công của chiến dịch; xác định giọng thương hiệu và đối tượng mà ý tưởng hướng tới. Đây là khung để Claude sinh ý tưởng đúng hướng."
       }
     ],
     "answer": [
@@ -2443,7 +2443,7 @@
         "key": "B",
         "en": "Define the overall objective of the onboarding experience.",
         "vi": "Xác định mục tiêu tổng thể của trải nghiệm onboarding.",
-        "why": "Đúng. Xác định mục tiêu tổng thể của trải nghiệm onboarding (B) và các giai đoạn lớn của nó (E). Đi từ tổng thể xuống chi tiết."
+        "why": "Đúng. Xác định mục tiêu tổng thể của trải nghiệm onboarding và các giai đoạn lớn của nó. Đi từ tổng thể xuống chi tiết."
       },
       {
         "key": "C",
@@ -2461,7 +2461,7 @@
         "key": "E",
         "en": "Identify the major phases of the onboarding experience.",
         "vi": "Xác định các giai đoạn chính của trải nghiệm onboarding.",
-        "why": "Đúng. Xác định mục tiêu tổng thể của trải nghiệm onboarding (B) và các giai đoạn lớn của nó (E). Đi từ tổng thể xuống chi tiết."
+        "why": "Đúng. Xác định mục tiêu tổng thể của trải nghiệm onboarding và các giai đoạn lớn của nó. Đi từ tổng thể xuống chi tiết."
       }
     ],
     "answer": [
@@ -2504,7 +2504,7 @@
         "key": "A",
         "en": "Open the conversation in Incognito mode, which prevents the conversation from contributing to Memory and avoids persistent retention of the confidential pre-announcement figure across sessions.",
         "vi": "Mở cuộc hội thoại ở chế độ Incognito, chế độ này ngăn cuộc hội thoại đóng góp vào Memory và tránh việc lưu giữ lâu dài con số mật chưa công bố qua các phiên.",
-        "why": "Đúng. Mở hội thoại ở chế độ Incognito để không ghi vào Memory (A); nếu không dùng Incognito thì tắt việc ghi vào Memory cho hội thoại này (D), để con số mật không xuất hiện lại ở phiên khác."
+        "why": "Đúng. Mở hội thoại ở chế độ Incognito để không ghi vào Memory; nếu không dùng Incognito thì tắt việc ghi vào Memory cho hội thoại này, để con số mật không xuất hiện lại ở phiên khác."
       },
       {
         "key": "B",
@@ -2522,7 +2522,7 @@
         "key": "D",
         "en": "Disable Memory contribution for the conversation if Incognito mode is not used, so the confidential figure is not retained as persistent context that could surface in later unrelated sessions.",
         "vi": "Tắt việc đóng góp vào Memory cho cuộc hội thoại nếu không dùng chế độ Incognito, để con số mật không bị lưu thành ngữ cảnh lâu dài có thể hiện ra trong các phiên không liên quan về sau.",
-        "why": "Đúng. Mở hội thoại ở chế độ Incognito để không ghi vào Memory (A); nếu không dùng Incognito thì tắt việc ghi vào Memory cho hội thoại này (D), để con số mật không xuất hiện lại ở phiên khác."
+        "why": "Đúng. Mở hội thoại ở chế độ Incognito để không ghi vào Memory; nếu không dùng Incognito thì tắt việc ghi vào Memory cho hội thoại này, để con số mật không xuất hiện lại ở phiên khác."
       },
       {
         "key": "E",
@@ -2578,13 +2578,13 @@
         "key": "B",
         "en": "Output comparison against original criteria validates whether iteration helped.",
         "vi": "So sánh output với các tiêu chí ban đầu để xác nhận việc lặp có giúp ích hay không.",
-        "why": "Đúng. So sánh output với tiêu chí ban đầu để biết lần lặp có giúp không (B); lặp hiệu quả nhất khi mỗi thay đổi nhắm vào một điểm yếu đã chẩn đoán (C)."
+        "why": "Đúng. So sánh output với tiêu chí ban đầu để biết lần lặp có giúp không; lặp hiệu quả nhất khi mỗi thay đổi nhắm vào một điểm yếu đã chẩn đoán."
       },
       {
         "key": "C",
         "en": "Iteration is most productive when each change targets a specific diagnosed weakness.",
         "vi": "Việc lặp hiệu quả nhất khi mỗi thay đổi nhắm vào một điểm yếu cụ thể đã được chẩn đoán.",
-        "why": "Đúng. So sánh output với tiêu chí ban đầu để biết lần lặp có giúp không (B); lặp hiệu quả nhất khi mỗi thay đổi nhắm vào một điểm yếu đã chẩn đoán (C)."
+        "why": "Đúng. So sánh output với tiêu chí ban đầu để biết lần lặp có giúp không; lặp hiệu quả nhất khi mỗi thay đổi nhắm vào một điểm yếu đã chẩn đoán."
       },
       {
         "key": "D",
@@ -2646,7 +2646,7 @@
         "key": "B",
         "en": "Define a brief output verification step in which the human reviewer confirms the computed result against an expected range or sanity check before the output advances to downstream consumers.",
         "vi": "Định nghĩa một bước kiểm tra output ngắn, trong đó người review xác nhận kết quả đã tính đối chiếu với một khoảng mong đợi hoặc một phép kiểm tra hợp lý trước khi output chuyển sang các khâu phía sau.",
-        "why": "Đúng. Thêm bước kiểm tra output ngắn, người review đối chiếu kết quả với khoảng mong đợi trước khi chuyển tiếp (B); chuẩn hoá định dạng file đầu vào để mỗi lần chạy nhận dữ liệu nhất quán và output so sánh được (E)."
+        "why": "Đúng. Thêm bước kiểm tra output ngắn, người review đối chiếu kết quả với khoảng mong đợi trước khi chuyển tiếp; chuẩn hoá định dạng file đầu vào để mỗi lần chạy nhận dữ liệu nhất quán và output so sánh được."
       },
       {
         "key": "C",
@@ -2664,7 +2664,7 @@
         "key": "E",
         "en": "Standardize the input file format the step expects, so each run of the Code Execution step receives consistent input and produces comparable, verifiable output across recurring weekly cycles.",
         "vi": "Chuẩn hoá định dạng file đầu vào mà bước này mong đợi, để mỗi lần chạy bước Code Execution nhận dữ liệu nhất quán và cho ra kết quả có thể so sánh, kiểm chứng được qua các chu kỳ hằng tuần lặp lại.",
-        "why": "Đúng. Thêm bước kiểm tra output ngắn, người review đối chiếu kết quả với khoảng mong đợi trước khi chuyển tiếp (B); chuẩn hoá định dạng file đầu vào để mỗi lần chạy nhận dữ liệu nhất quán và output so sánh được (E)."
+        "why": "Đúng. Thêm bước kiểm tra output ngắn, người review đối chiếu kết quả với khoảng mong đợi trước khi chuyển tiếp; chuẩn hoá định dạng file đầu vào để mỗi lần chạy nhận dữ liệu nhất quán và output so sánh được."
       }
     ],
     "answer": [
@@ -2777,7 +2777,7 @@
         "key": "C",
         "en": "extracting the standard reference material into a Project to avoid repeating it",
         "vi": "tách tài liệu tham chiếu chuẩn ra thành một Project để khỏi phải lặp lại nó",
-        "why": "Đúng. Đưa tài liệu tham chiếu chuẩn vào Project để khỏi lặp lại (C); thêm bước kiểm tra chất lượng output trước khi vào quy trình phía sau (E)."
+        "why": "Đúng. Đưa tài liệu tham chiếu chuẩn vào Project để khỏi lặp lại; thêm bước kiểm tra chất lượng output trước khi vào quy trình phía sau."
       },
       {
         "key": "D",
@@ -2789,7 +2789,7 @@
         "key": "E",
         "en": "adding a quality check on outputs before they enter the downstream process",
         "vi": "thêm bước kiểm tra chất lượng trên các output trước khi chúng đi vào quy trình phía sau",
-        "why": "Đúng. Đưa tài liệu tham chiếu chuẩn vào Project để khỏi lặp lại (C); thêm bước kiểm tra chất lượng output trước khi vào quy trình phía sau (E)."
+        "why": "Đúng. Đưa tài liệu tham chiếu chuẩn vào Project để khỏi lặp lại; thêm bước kiểm tra chất lượng output trước khi vào quy trình phía sau."
       }
     ],
     "answer": [
@@ -2907,13 +2907,13 @@
         "key": "D",
         "en": "synthesizing a literature review across many uploaded research documents",
         "vi": "tổng hợp một bản tổng quan tài liệu từ nhiều tài liệu nghiên cứu đã được tải lên",
-        "why": "Đúng. Tổng hợp tổng quan tài liệu từ nhiều tài liệu nghiên cứu đã tải lên (D) và soạn bản cập nhật tiến độ có cấu trúc từ biên bản họp (E): việc tổng hợp, soạn nháp, có người xem lại."
+        "why": "Đúng. Tổng hợp tổng quan tài liệu từ nhiều tài liệu nghiên cứu đã tải lên và soạn bản cập nhật tiến độ có cấu trúc từ biên bản họp: việc tổng hợp, soạn nháp, có người xem lại."
       },
       {
         "key": "E",
         "en": "drafting a structured project status update from a set of meeting notes",
         "vi": "soạn một bản cập nhật tiến độ dự án có cấu trúc từ một tập biên bản họp",
-        "why": "Đúng. Tổng hợp tổng quan tài liệu từ nhiều tài liệu nghiên cứu đã tải lên (D) và soạn bản cập nhật tiến độ có cấu trúc từ biên bản họp (E): việc tổng hợp, soạn nháp, có người xem lại."
+        "why": "Đúng. Tổng hợp tổng quan tài liệu từ nhiều tài liệu nghiên cứu đã tải lên và soạn bản cập nhật tiến độ có cấu trúc từ biên bản họp: việc tổng hợp, soạn nháp, có người xem lại."
       }
     ],
     "answer": [
@@ -2974,13 +2974,13 @@
         "key": "D",
         "en": "asking clarifying questions when feedback is ambiguous before acting on it",
         "vi": "hỏi lại để làm rõ khi góp ý còn mơ hồ trước khi hành động theo nó",
-        "why": "Đúng. Hỏi lại cho rõ khi góp ý mơ hồ trước khi sửa (D); đối chiếu từng góp ý với thay đổi cụ thể ở bản sau (E)."
+        "why": "Đúng. Hỏi lại cho rõ khi góp ý mơ hồ trước khi sửa; đối chiếu từng góp ý với thay đổi cụ thể ở bản sau."
       },
       {
         "key": "E",
         "en": "mapping each piece of feedback to the specific change made in the next draft",
         "vi": "đối chiếu từng góp ý với thay đổi cụ thể đã thực hiện trong bản nháp tiếp theo",
-        "why": "Đúng. Hỏi lại cho rõ khi góp ý mơ hồ trước khi sửa (D); đối chiếu từng góp ý với thay đổi cụ thể ở bản sau (E)."
+        "why": "Đúng. Hỏi lại cho rõ khi góp ý mơ hồ trước khi sửa; đối chiếu từng góp ý với thay đổi cụ thể ở bản sau."
       }
     ],
     "answer": [
@@ -3087,13 +3087,13 @@
         "key": "B",
         "en": "Restate constraints and goals when the focus shifts to a new subtopic.",
         "vi": "Nhắc lại các ràng buộc và mục tiêu khi trọng tâm chuyển sang một chủ đề con mới.",
-        "why": "Đúng. Nhắc lại ràng buộc và mục tiêu khi chuyển sang chủ đề con mới (B); định kỳ tóm tắt các quyết định đã có để nén trạng thái làm việc (C)."
+        "why": "Đúng. Nhắc lại ràng buộc và mục tiêu khi chuyển sang chủ đề con mới; định kỳ tóm tắt các quyết định đã có để nén trạng thái làm việc."
       },
       {
         "key": "C",
         "en": "Periodically summarize decisions made so far to compress the working state.",
         "vi": "Định kỳ tóm tắt các quyết định đã đưa ra cho đến nay để nén trạng thái làm việc.",
-        "why": "Đúng. Nhắc lại ràng buộc và mục tiêu khi chuyển sang chủ đề con mới (B); định kỳ tóm tắt các quyết định đã có để nén trạng thái làm việc (C)."
+        "why": "Đúng. Nhắc lại ràng buộc và mục tiêu khi chuyển sang chủ đề con mới; định kỳ tóm tắt các quyết định đã có để nén trạng thái làm việc."
       },
       {
         "key": "D",
@@ -3155,7 +3155,7 @@
         "key": "B",
         "en": "Provide an example of an output that meets the desired standard.",
         "vi": "Đưa ra một ví dụ về output đáp ứng chuẩn mong muốn.",
-        "why": "Đúng. Đưa ví dụ một output đạt chuẩn mong muốn (B); thêm mô tả giọng văn cụ thể và đối tượng người đọc cụ thể vào prompt (E)."
+        "why": "Đúng. Đưa ví dụ một output đạt chuẩn mong muốn; thêm mô tả giọng văn cụ thể và đối tượng người đọc cụ thể vào prompt."
       },
       {
         "key": "C",
@@ -3173,7 +3173,7 @@
         "key": "E",
         "en": "Add a specific tone descriptor and a concrete audience to the prompt.",
         "vi": "Thêm một mô tả giọng văn cụ thể và một đối tượng người đọc cụ thể vào prompt.",
-        "why": "Đúng. Đưa ví dụ một output đạt chuẩn mong muốn (B); thêm mô tả giọng văn cụ thể và đối tượng người đọc cụ thể vào prompt (E)."
+        "why": "Đúng. Đưa ví dụ một output đạt chuẩn mong muốn; thêm mô tả giọng văn cụ thể và đối tượng người đọc cụ thể vào prompt."
       }
     ],
     "answer": [
@@ -3475,13 +3475,13 @@
         "key": "A",
         "en": "the summary format and the audience expectations the summaries must meet",
         "vi": "định dạng tóm tắt và các kỳ vọng của người đọc mà các bản tóm tắt phải đáp ứng",
-        "why": "Đúng. Định dạng tóm tắt và kỳ vọng của người đọc (A); thư viện chính sách hiện hành dùng làm nguồn tóm tắt (B). Cả hai trực tiếp phục vụ mục đích Project."
+        "why": "Đúng. Định dạng tóm tắt và kỳ vọng của người đọc; thư viện chính sách hiện hành dùng làm nguồn tóm tắt. Cả hai trực tiếp phục vụ mục đích Project."
       },
       {
         "key": "B",
         "en": "the current policy library that the summaries are drawn from",
         "vi": "thư viện chính sách hiện hành mà các bản tóm tắt được rút ra từ đó",
-        "why": "Đúng. Định dạng tóm tắt và kỳ vọng của người đọc (A); thư viện chính sách hiện hành dùng làm nguồn tóm tắt (B). Cả hai trực tiếp phục vụ mục đích Project."
+        "why": "Đúng. Định dạng tóm tắt và kỳ vọng của người đọc; thư viện chính sách hiện hành dùng làm nguồn tóm tắt. Cả hai trực tiếp phục vụ mục đích Project."
       },
       {
         "key": "C",
@@ -3719,7 +3719,7 @@
         "key": "B",
         "en": "a Connector that links to the team's project management workspace under approved scope",
         "vi": "một Connector kết nối tới workspace quản lý dự án của nhóm trong phạm vi đã được phê duyệt",
-        "why": "Đúng. Connector tới workspace quản lý dự án của nhóm trong phạm vi được duyệt (B); Connector chỉ đọc tới knowledge base công khai (D). Dữ liệu phù hợp, phạm vi hẹp."
+        "why": "Đúng. Connector tới workspace quản lý dự án của nhóm trong phạm vi được duyệt; Connector chỉ đọc tới knowledge base công khai. Dữ liệu phù hợp, phạm vi hẹp."
       },
       {
         "key": "C",
@@ -3731,7 +3731,7 @@
         "key": "D",
         "en": "a read-only Connector that links to the public knowledge base for reference content",
         "vi": "một Connector chỉ đọc kết nối tới knowledge base công khai để lấy nội dung tham khảo",
-        "why": "Đúng. Connector tới workspace quản lý dự án của nhóm trong phạm vi được duyệt (B); Connector chỉ đọc tới knowledge base công khai (D). Dữ liệu phù hợp, phạm vi hẹp."
+        "why": "Đúng. Connector tới workspace quản lý dự án của nhóm trong phạm vi được duyệt; Connector chỉ đọc tới knowledge base công khai. Dữ liệu phù hợp, phạm vi hẹp."
       },
       {
         "key": "E",
@@ -3968,13 +3968,13 @@
         "key": "D",
         "en": "Trim irrelevant material before submitting the request to keep context focused.",
         "vi": "Cắt bỏ tài liệu không liên quan trước khi gửi yêu cầu để giữ ngữ cảnh tập trung.",
-        "why": "Đúng. Cắt bỏ tài liệu không liên quan trước khi gửi để ngữ cảnh tập trung (D); dùng tiêu đề phần rõ ràng để tách các phần đầu vào (E)."
+        "why": "Đúng. Cắt bỏ tài liệu không liên quan trước khi gửi để ngữ cảnh tập trung; dùng tiêu đề phần rõ ràng để tách các phần đầu vào."
       },
       {
         "key": "E",
         "en": "Use clear section headers to separate different parts of the input material.",
         "vi": "Dùng tiêu đề phần rõ ràng để tách các phần khác nhau của tài liệu đầu vào.",
-        "why": "Đúng. Cắt bỏ tài liệu không liên quan trước khi gửi để ngữ cảnh tập trung (D); dùng tiêu đề phần rõ ràng để tách các phần đầu vào (E)."
+        "why": "Đúng. Cắt bỏ tài liệu không liên quan trước khi gửi để ngữ cảnh tập trung; dùng tiêu đề phần rõ ràng để tách các phần đầu vào."
       }
     ],
     "answer": [
@@ -4073,7 +4073,7 @@
         "key": "A",
         "en": "a redacted job description that the model will adapt for a posting",
         "vi": "Bản mô tả công việc đã che thông tin, để model chỉnh lại thành tin tuyển dụng",
-        "why": "Đúng. Bản mô tả công việc đã che thông tin để Claude chỉnh thành tin tuyển dụng (A); bản tóm tắt chính sách HR đã ẩn danh để Claude diễn đạt lại (E). Không có dữ liệu cá nhân nhạy cảm."
+        "why": "Đúng. Bản mô tả công việc đã che thông tin để Claude chỉnh thành tin tuyển dụng; bản tóm tắt chính sách HR đã ẩn danh để Claude diễn đạt lại. Không có dữ liệu cá nhân nhạy cảm."
       },
       {
         "key": "B",
@@ -4097,7 +4097,7 @@
         "key": "E",
         "en": "an anonymized summary of an HR policy that the model will rephrase",
         "vi": "Bản tóm tắt đã ẩn danh của một chính sách HR, để model diễn đạt lại",
-        "why": "Đúng. Bản mô tả công việc đã che thông tin để Claude chỉnh thành tin tuyển dụng (A); bản tóm tắt chính sách HR đã ẩn danh để Claude diễn đạt lại (E). Không có dữ liệu cá nhân nhạy cảm."
+        "why": "Đúng. Bản mô tả công việc đã che thông tin để Claude chỉnh thành tin tuyển dụng; bản tóm tắt chính sách HR đã ẩn danh để Claude diễn đạt lại. Không có dữ liệu cá nhân nhạy cảm."
       }
     ],
     "answer": [
@@ -4366,7 +4366,7 @@
         "key": "A",
         "en": "factual accuracy of the claims made against the supplied source material",
         "vi": "Độ chính xác về mặt dữ kiện của các khẳng định so với tài liệu nguồn được cung cấp",
-        "why": "Đúng. Độ chính xác của các khẳng định so với tài liệu nguồn (A) và mức khớp với định dạng, độ dài đã yêu cầu (E). Hai tiêu chí này gắn trực tiếp với tác vụ."
+        "why": "Đúng. Độ chính xác của các khẳng định so với tài liệu nguồn và mức khớp với định dạng, độ dài đã yêu cầu. Hai tiêu chí này gắn trực tiếp với tác vụ."
       },
       {
         "key": "B",
@@ -4390,7 +4390,7 @@
         "key": "E",
         "en": "alignment of the output with the requested format and length constraints",
         "vi": "Mức khớp của output với định dạng và các giới hạn độ dài đã yêu cầu",
-        "why": "Đúng. Độ chính xác của các khẳng định so với tài liệu nguồn (A) và mức khớp với định dạng, độ dài đã yêu cầu (E). Hai tiêu chí này gắn trực tiếp với tác vụ."
+        "why": "Đúng. Độ chính xác của các khẳng định so với tài liệu nguồn và mức khớp với định dạng, độ dài đã yêu cầu. Hai tiêu chí này gắn trực tiếp với tác vụ."
       }
     ],
     "answer": [
@@ -4496,7 +4496,7 @@
         "key": "B",
         "en": "Identify the steps that contribute most to time, cost, or quality issues.",
         "vi": "Xác định các bước góp phần nhiều nhất vào các vấn đề về thời gian, chi phí hoặc chất lượng.",
-        "why": "Đúng. Đo chất lượng, thời gian, chi phí của quy trình hiện tại qua các lần chạy gần đây (D) và xác định bước gây nhiều vấn đề nhất (B). Có số liệu và điểm nghẽn rồi mới sửa."
+        "why": "Đúng. Đo chất lượng, thời gian, chi phí của quy trình hiện tại qua các lần chạy gần đây và xác định bước gây nhiều vấn đề nhất. Có số liệu và điểm nghẽn rồi mới sửa."
       },
       {
         "key": "C",
@@ -4508,7 +4508,7 @@
         "key": "D",
         "en": "Measure the current workflow's quality, time, and cost across recent runs.",
         "vi": "Đo chất lượng, thời gian và chi phí của quy trình hiện tại qua các lần chạy gần đây.",
-        "why": "Đúng. Đo chất lượng, thời gian, chi phí của quy trình hiện tại qua các lần chạy gần đây (D) và xác định bước gây nhiều vấn đề nhất (B). Có số liệu và điểm nghẽn rồi mới sửa."
+        "why": "Đúng. Đo chất lượng, thời gian, chi phí của quy trình hiện tại qua các lần chạy gần đây và xác định bước gây nhiều vấn đề nhất. Có số liệu và điểm nghẽn rồi mới sửa."
       },
       {
         "key": "E",
@@ -4626,13 +4626,13 @@
         "key": "C",
         "en": "drafting a comparative summary of competing solutions from public materials",
         "vi": "Soạn bản tóm tắt so sánh các giải pháp cạnh tranh từ tài liệu công khai",
-        "why": "Đúng. Soạn bản so sánh các giải pháp cạnh tranh từ tài liệu công khai (C) và tổng hợp chủ đề từ nhiều bản ghi phỏng vấn khách hàng (D): việc tổng hợp, so sánh khối lượng lớn mà Claude làm tốt."
+        "why": "Đúng. Soạn bản so sánh các giải pháp cạnh tranh từ tài liệu công khai và tổng hợp chủ đề từ nhiều bản ghi phỏng vấn khách hàng: việc tổng hợp, so sánh khối lượng lớn mà Claude làm tốt."
       },
       {
         "key": "D",
         "en": "synthesizing themes across a large set of customer interview transcripts",
         "vi": "Tổng hợp các chủ đề từ một tập lớn các bản ghi phỏng vấn khách hàng",
-        "why": "Đúng. Soạn bản so sánh các giải pháp cạnh tranh từ tài liệu công khai (C) và tổng hợp chủ đề từ nhiều bản ghi phỏng vấn khách hàng (D): việc tổng hợp, so sánh khối lượng lớn mà Claude làm tốt."
+        "why": "Đúng. Soạn bản so sánh các giải pháp cạnh tranh từ tài liệu công khai và tổng hợp chủ đề từ nhiều bản ghi phỏng vấn khách hàng: việc tổng hợp, so sánh khối lượng lớn mà Claude làm tốt."
       },
       {
         "key": "E",
@@ -4682,7 +4682,7 @@
         "key": "A",
         "en": "long-context summarization for a quarterly report distilled from many sources",
         "vi": "Tóm tắt ngữ cảnh dài cho một báo cáo quý được chắt lọc từ nhiều nguồn",
-        "why": "Đúng. Tóm tắt ngữ cảnh dài cho báo cáo quý từ nhiều nguồn (A); dùng tool gọi máy tính cho phép tính giá nhiều bước phức tạp (C)."
+        "why": "Đúng. Tóm tắt ngữ cảnh dài cho báo cáo quý từ nhiều nguồn; dùng tool gọi máy tính cho phép tính giá nhiều bước phức tạp."
       },
       {
         "key": "B",
@@ -4694,7 +4694,7 @@
         "key": "C",
         "en": "tool use to invoke a calculator for a complex multi-step pricing calculation",
         "vi": "Dùng tool để gọi máy tính cho một phép tính giá nhiều bước phức tạp",
-        "why": "Đúng. Tóm tắt ngữ cảnh dài cho báo cáo quý từ nhiều nguồn (A); dùng tool gọi máy tính cho phép tính giá nhiều bước phức tạp (C)."
+        "why": "Đúng. Tóm tắt ngữ cảnh dài cho báo cáo quý từ nhiều nguồn; dùng tool gọi máy tính cho phép tính giá nhiều bước phức tạp."
       },
       {
         "key": "D",
@@ -4922,7 +4922,7 @@
         "key": "A",
         "en": "decisions that materially affect a person’s employment without human accountability",
         "vi": "Các quyết định ảnh hưởng đáng kể đến việc làm của một người mà không có con người chịu trách nhiệm",
-        "why": "Đúng. Quyết định ảnh hưởng đáng kể đến việc làm của một người mà không có con người chịu trách nhiệm (A); output gây bất lợi có hệ thống cho thành viên của nhóm được pháp luật bảo vệ (E)."
+        "why": "Đúng. Quyết định ảnh hưởng đáng kể đến việc làm của một người mà không có con người chịu trách nhiệm; output gây bất lợi có hệ thống cho thành viên của nhóm được pháp luật bảo vệ."
       },
       {
         "key": "B",
@@ -4946,7 +4946,7 @@
         "key": "E",
         "en": "outputs that systematically disadvantage members of a protected group",
         "vi": "Các output gây bất lợi có hệ thống cho các thành viên của một nhóm được pháp luật bảo vệ",
-        "why": "Đúng. Quyết định ảnh hưởng đáng kể đến việc làm của một người mà không có con người chịu trách nhiệm (A); output gây bất lợi có hệ thống cho thành viên của nhóm được pháp luật bảo vệ (E)."
+        "why": "Đúng. Quyết định ảnh hưởng đáng kể đến việc làm của một người mà không có con người chịu trách nhiệm; output gây bất lợi có hệ thống cho thành viên của nhóm được pháp luật bảo vệ."
       }
     ],
     "answer": [
@@ -4995,7 +4995,7 @@
         "key": "B",
         "en": "Document which workflow steps invoke the Skill and what human review remains, so accountability and quality gates stay visible to the team across recurring runs.",
         "vi": "Ghi rõ những bước nào của quy trình gọi Skill và phần review của con người còn lại ở đâu, để trách nhiệm và các cổng chất lượng luôn rõ ràng với nhóm qua các lần chạy lặp lại.",
-        "why": "Đúng. Ghi rõ bước nào gọi Skill và phần review của con người còn lại ở đâu (B); định nghĩa đầu vào Skill cần và đầu ra nhóm dùng để có điểm bàn giao rõ ràng (D)."
+        "why": "Đúng. Ghi rõ bước nào gọi Skill và phần review của con người còn lại ở đâu; định nghĩa đầu vào Skill cần và đầu ra nhóm dùng để có điểm bàn giao rõ ràng."
       },
       {
         "key": "C",
@@ -5007,7 +5007,7 @@
         "key": "D",
         "en": "Define the inputs the Skill expects and the outputs the team will use, so each workflow step has clear hand-off points around the Skill.",
         "vi": "Định nghĩa các đầu vào mà Skill cần và các đầu ra mà nhóm sẽ dùng, để mỗi bước của quy trình có điểm bàn giao rõ ràng quanh Skill.",
-        "why": "Đúng. Ghi rõ bước nào gọi Skill và phần review của con người còn lại ở đâu (B); định nghĩa đầu vào Skill cần và đầu ra nhóm dùng để có điểm bàn giao rõ ràng (D)."
+        "why": "Đúng. Ghi rõ bước nào gọi Skill và phần review của con người còn lại ở đâu; định nghĩa đầu vào Skill cần và đầu ra nhóm dùng để có điểm bàn giao rõ ràng."
       },
       {
         "key": "E",
@@ -5113,7 +5113,7 @@
         "key": "A",
         "en": "a statement of the limits and known failure modes of Claude's role in the workflow",
         "vi": "Một phát biểu nêu các giới hạn và những kiểu lỗi đã biết của vai trò Claude trong quy trình",
-        "why": "Đúng. Nêu giới hạn và các kiểu lỗi đã biết của Claude trong quy trình (A); mô tả chỗ Claude hỗ trợ và chỗ con người giữ quyền quyết định (C). Minh bạch, trung thực."
+        "why": "Đúng. Nêu giới hạn và các kiểu lỗi đã biết của Claude trong quy trình; mô tả chỗ Claude hỗ trợ và chỗ con người giữ quyền quyết định. Minh bạch, trung thực."
       },
       {
         "key": "B",
@@ -5125,7 +5125,7 @@
         "key": "C",
         "en": "a description of where Claude assists and where humans retain decisions",
         "vi": "Một mô tả về chỗ Claude hỗ trợ và chỗ con người giữ quyền quyết định",
-        "why": "Đúng. Nêu giới hạn và các kiểu lỗi đã biết của Claude trong quy trình (A); mô tả chỗ Claude hỗ trợ và chỗ con người giữ quyền quyết định (C). Minh bạch, trung thực."
+        "why": "Đúng. Nêu giới hạn và các kiểu lỗi đã biết của Claude trong quy trình; mô tả chỗ Claude hỗ trợ và chỗ con người giữ quyền quyết định. Minh bạch, trung thực."
       },
       {
         "key": "D",
@@ -5626,7 +5626,7 @@
         "key": "A",
         "en": "Place the most reference-critical material near the beginning or end of context.",
         "vi": "Đặt tài liệu quan trọng nhất cho việc tham chiếu gần đầu hoặc cuối ngữ cảnh.",
-        "why": "Đúng. Đặt tài liệu tham chiếu quan trọng nhất gần đầu hoặc cuối ngữ cảnh (A); đánh dấu từng nguồn bằng ký hiệu phân cách rõ để model ghi nguồn đúng (E)."
+        "why": "Đúng. Đặt tài liệu tham chiếu quan trọng nhất gần đầu hoặc cuối ngữ cảnh; đánh dấu từng nguồn bằng ký hiệu phân cách rõ để model ghi nguồn đúng."
       },
       {
         "key": "B",
@@ -5650,7 +5650,7 @@
         "key": "E",
         "en": "Mark each source clearly with delimiters so the model can attribute claims correctly.",
         "vi": "Đánh dấu từng nguồn rõ ràng bằng ký hiệu phân cách để model có thể ghi nguồn cho các khẳng định một cách đúng.",
-        "why": "Đúng. Đặt tài liệu tham chiếu quan trọng nhất gần đầu hoặc cuối ngữ cảnh (A); đánh dấu từng nguồn bằng ký hiệu phân cách rõ để model ghi nguồn đúng (E)."
+        "why": "Đúng. Đặt tài liệu tham chiếu quan trọng nhất gần đầu hoặc cuối ngữ cảnh; đánh dấu từng nguồn bằng ký hiệu phân cách rõ để model ghi nguồn đúng."
       }
     ],
     "answer": [
@@ -6094,13 +6094,13 @@
         "key": "B",
         "en": "Identify the stakeholder groups and what each group needs to understand.",
         "vi": "Xác định các nhóm stakeholder và điều mỗi nhóm cần hiểu.",
-        "why": "Đúng. Xác định các nhóm stakeholder và mỗi nhóm cần hiểu gì (B); xác định các dữ kiện chính về vai trò của Claude và các giới hạn áp dụng (C)."
+        "why": "Đúng. Xác định các nhóm stakeholder và mỗi nhóm cần hiểu gì; xác định các dữ kiện chính về vai trò của Claude và các giới hạn áp dụng."
       },
       {
         "key": "C",
         "en": "Define the key facts about Claude’s role and the boundaries that apply.",
         "vi": "Xác định các dữ kiện chính về vai trò của Claude và các giới hạn áp dụng.",
-        "why": "Đúng. Xác định các nhóm stakeholder và mỗi nhóm cần hiểu gì (B); xác định các dữ kiện chính về vai trò của Claude và các giới hạn áp dụng (C)."
+        "why": "Đúng. Xác định các nhóm stakeholder và mỗi nhóm cần hiểu gì; xác định các dữ kiện chính về vai trò của Claude và các giới hạn áp dụng."
       },
       {
         "key": "D",
@@ -6173,13 +6173,13 @@
         "key": "D",
         "en": "The reversibility of the task and the consequence of an error, which together indicate whether the step is safe to delegate to Claude or should be retained for human decision-making.",
         "vi": "Khả năng đảo ngược của tác vụ và hậu quả của một lỗi, cùng cho biết bước đó có an toàn để giao cho Claude hay nên giữ lại để con người quyết định.",
-        "why": "Đúng. Khả năng đảo ngược của tác vụ và hậu quả nếu sai (D); mức cần sự sáng tạo, đồng cảm, phán đoán của con người (E). Hai yếu tố này cho biết bước nào an toàn để giao cho Claude."
+        "why": "Đúng. Khả năng đảo ngược của tác vụ và hậu quả nếu sai; mức cần sự sáng tạo, đồng cảm, phán đoán của con người. Hai yếu tố này cho biết bước nào an toàn để giao cho Claude."
       },
       {
         "key": "E",
         "en": "The need for human creativity, empathy, or judgment in the step, which indicates whether the task is appropriate for AI delegation or requires the human capabilities Claude cannot provide.",
         "vi": "Mức độ bước đó cần sự sáng tạo, đồng cảm hoặc phán đoán của con người, cho biết tác vụ có phù hợp để giao cho AI hay cần những năng lực của con người mà Claude không có.",
-        "why": "Đúng. Khả năng đảo ngược của tác vụ và hậu quả nếu sai (D); mức cần sự sáng tạo, đồng cảm, phán đoán của con người (E). Hai yếu tố này cho biết bước nào an toàn để giao cho Claude."
+        "why": "Đúng. Khả năng đảo ngược của tác vụ và hậu quả nếu sai; mức cần sự sáng tạo, đồng cảm, phán đoán của con người. Hai yếu tố này cho biết bước nào an toàn để giao cho Claude."
       }
     ],
     "answer": [
@@ -6392,7 +6392,7 @@
         "key": "A",
         "en": "Define the evaluation criteria that matter for the task at hand.",
         "vi": "Xác định các tiêu chí đánh giá quan trọng cho tác vụ đang xét.",
-        "why": "Đúng. Xác định tiêu chí đánh giá quan trọng cho tác vụ (A) và ngưỡng phân biệt đạt với không đạt (D). Có tiêu chí và ngưỡng mới chấm được."
+        "why": "Đúng. Xác định tiêu chí đánh giá quan trọng cho tác vụ và ngưỡng phân biệt đạt với không đạt. Có tiêu chí và ngưỡng mới chấm được."
       },
       {
         "key": "B",
@@ -6410,7 +6410,7 @@
         "key": "D",
         "en": "Specify the threshold that distinguishes acceptable from unacceptable output.",
         "vi": "Chỉ định ngưỡng phân biệt output chấp nhận được với output không chấp nhận được.",
-        "why": "Đúng. Xác định tiêu chí đánh giá quan trọng cho tác vụ (A) và ngưỡng phân biệt đạt với không đạt (D). Có tiêu chí và ngưỡng mới chấm được."
+        "why": "Đúng. Xác định tiêu chí đánh giá quan trọng cho tác vụ và ngưỡng phân biệt đạt với không đạt. Có tiêu chí và ngưỡng mới chấm được."
       },
       {
         "key": "E",
@@ -6477,13 +6477,13 @@
         "key": "D",
         "en": "a clear statement of the task that the model must perform",
         "vi": "Một câu nêu rõ tác vụ mà model phải thực hiện",
-        "why": "Đúng. Câu nêu rõ tác vụ model phải làm (D) và ngữ cảnh liên quan như người đọc, mục tiêu của tác vụ (E)."
+        "why": "Đúng. Câu nêu rõ tác vụ model phải làm và ngữ cảnh liên quan như người đọc, mục tiêu của tác vụ."
       },
       {
         "key": "E",
         "en": "relevant context such as the audience and the goal of the task",
         "vi": "Ngữ cảnh liên quan như người đọc và mục tiêu của tác vụ",
-        "why": "Đúng. Câu nêu rõ tác vụ model phải làm (D) và ngữ cảnh liên quan như người đọc, mục tiêu của tác vụ (E)."
+        "why": "Đúng. Câu nêu rõ tác vụ model phải làm và ngữ cảnh liên quan như người đọc, mục tiêu của tác vụ."
       }
     ],
     "answer": [
@@ -6526,7 +6526,7 @@
         "key": "A",
         "en": "the brand voice and the tonal expectations the writing must follow",
         "vi": "Giọng thương hiệu và các kỳ vọng về giọng điệu mà bài viết phải tuân theo",
-        "why": "Đúng. Giọng thương hiệu và kỳ vọng về giọng điệu (A); cấu trúc chuẩn và kỳ vọng độ dài cho các sản phẩm thường gặp (E). Đây là quy tắc ổn định áp dụng cho mọi chat."
+        "why": "Đúng. Giọng thương hiệu và kỳ vọng về giọng điệu; cấu trúc chuẩn và kỳ vọng độ dài cho các sản phẩm thường gặp. Đây là quy tắc ổn định áp dụng cho mọi chat."
       },
       {
         "key": "B",
@@ -6550,7 +6550,7 @@
         "key": "E",
         "en": "the standard structure and the length expectations for typical deliverables",
         "vi": "Cấu trúc chuẩn và các kỳ vọng về độ dài cho các sản phẩm bàn giao thường gặp",
-        "why": "Đúng. Giọng thương hiệu và kỳ vọng về giọng điệu (A); cấu trúc chuẩn và kỳ vọng độ dài cho các sản phẩm thường gặp (E). Đây là quy tắc ổn định áp dụng cho mọi chat."
+        "why": "Đúng. Giọng thương hiệu và kỳ vọng về giọng điệu; cấu trúc chuẩn và kỳ vọng độ dài cho các sản phẩm thường gặp. Đây là quy tắc ổn định áp dụng cho mọi chat."
       }
     ],
     "answer": [
