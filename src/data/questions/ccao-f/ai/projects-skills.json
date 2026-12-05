@@ -11,27 +11,27 @@
     "options": [
       {
         "key": "A",
-        "en": "Correct each new evaluation by hand after Claude produces it.",
-        "vi": "Tự sửa tay từng bản đánh giá sau khi Claude tạo ra.",
-        "why": "Sai. Sửa đầu ra chỉ chữa triệu chứng; nguyên nhân là instructions cũ vẫn còn trong Project nên lỗi sẽ lặp lại."
+        "en": "Correct each new evaluation by hand after Claude produces it, adding the two missing criteria.",
+        "vi": "Sửa tay từng bản đánh giá mới sau khi Claude tạo, thêm hai tiêu chí còn thiếu.",
+        "why": "Sai. Chữa triệu chứng, tốn công mãi mà không sửa nguyên nhân trong Project."
       },
       {
         "key": "B",
-        "en": "Update the Project instructions and replace the old rubric file with the new one, then test one evaluation.",
-        "vi": "Cập nhật instructions của Project và thay file thang điểm cũ bằng file mới, rồi chạy thử một bản đánh giá.",
+        "en": "Update the Project instructions and replace the old rubric file, then test one evaluation.",
+        "vi": "Cập nhật instructions của Project và thay tệp tiêu chí cũ, rồi thử một bản đánh giá.",
         "why": "Đúng. Instructions và tài liệu của Project áp dụng cho mọi cuộc trò chuyện trong đó, nên sửa tại nguồn rồi kiểm tra lại là cách triệt để."
       },
       {
         "key": "C",
-        "en": "Stop using the Project and paste the rubric into ordinary chats instead.",
-        "vi": "Thôi dùng Project, chuyển sang dán thang điểm vào các cuộc chat thường.",
-        "why": "Sai. Bỏ Project là mất luôn bối cảnh và tài liệu dùng chung, phải dán lại mỗi lần."
+        "en": "Stop using the Project and paste the five-criteria rubric into ordinary chats instead.",
+        "vi": "Bỏ dùng Project và dán bộ tiêu chí năm mục vào các chat thường.",
+        "why": "Sai. Mất lợi ích của Project thay vì sửa nó."
       },
       {
         "key": "D",
-        "en": "Remind Claude about the five criteria at the top of every conversation.",
-        "vi": "Nhắc Claude về năm tiêu chí ở đầu mỗi cuộc trò chuyện.",
-        "why": "Sai. Nhắc lại mỗi lần vẫn để instructions cũ mâu thuẫn trong Project, dễ quên và kết quả không ổn định."
+        "en": "Remind Claude about the five criteria at the top of every conversation in the Project.",
+        "vi": "Nhắc Claude về năm tiêu chí ở đầu mỗi cuộc trò chuyện trong Project.",
+        "why": "Sai. Instructions và tệp cũ vẫn mâu thuẫn; dễ quên nhắc."
       }
     ],
     "answer": [
@@ -70,15 +70,15 @@
     "options": [
       {
         "key": "A",
-        "en": "Email the rules to new members and ask them to type them in each time.",
-        "vi": "Gửi email các quy tắc cho thành viên mới và bảo họ gõ lại mỗi lần.",
-        "why": "Sai. Vẫn phụ thuộc vào trí nhớ từng người, đúng là vấn đề đang gặp."
+        "en": "Email the rules to new members and ask them to paste them in at the start of each chat.",
+        "vi": "Gửi email quy tắc cho thành viên mới và nhờ họ dán vào đầu mỗi chat.",
+        "why": "Sai. Vẫn phụ thuộc vào trí nhớ từng người, chính là vấn đề hiện tại."
       },
       {
         "key": "B",
-        "en": "Give each translator a separate Project per language and per screen.",
-        "vi": "Cho mỗi người dịch một Project riêng cho từng ngôn ngữ và từng màn hình.",
-        "why": "Sai. Quá phức tạp, và quy tắc vẫn phải sao chép vào rất nhiều nơi."
+        "en": "Give each translator a separate Project per language, each with its own copy of the rules.",
+        "vi": "Cho mỗi người dịch một Project riêng theo ngôn ngữ, mỗi Project một bản quy tắc.",
+        "why": "Sai. Nhiều bản sao quy tắc sẽ dần lệch nhau."
       },
       {
         "key": "C",
@@ -88,9 +88,9 @@
       },
       {
         "key": "D",
-        "en": "Ask Claude to guess the house style from previous translations.",
-        "vi": "Để Claude tự đoán văn phong từ các bản dịch trước.",
-        "why": "Sai. Đoán thì không bảo đảm đủ năm quy tắc, kết quả vẫn thiếu nhất quán."
+        "en": "Ask Claude to infer the house style from previous translations the team uploads.",
+        "vi": "Nhờ Claude tự suy ra văn phong chung từ các bản dịch cũ nhóm tải lên.",
+        "why": "Sai. Suy đoán không đảm bảo đúng cả năm quy tắc cụ thể."
       }
     ],
     "answer": [
@@ -139,9 +139,9 @@
       },
       {
         "key": "B",
-        "en": "The Project guarantees that every figure in the report is correct.",
-        "vi": "Project bảo đảm mọi con số trong báo cáo đều đúng.",
-        "why": "Sai. Không tính năng nào bảo đảm tuyệt đối; con số vẫn cần đối chiếu với nguồn."
+        "en": "The Project checks the figures in each newsletter against the source files automatically.",
+        "vi": "Project tự động đối chiếu số liệu trong mỗi bản tin với tệp nguồn.",
+        "why": "Sai. Project cung cấp ngữ cảnh, không tự kiểm chứng; con người vẫn phải kiểm."
       },
       {
         "key": "C",
@@ -151,15 +151,15 @@
       },
       {
         "key": "D",
-        "en": "The Project automatically sends the report to stakeholders each quarter.",
-        "vi": "Project tự động gửi báo cáo cho các bên liên quan mỗi quý.",
-        "why": "Sai. Project tổ chức bối cảnh và hướng dẫn, không tự gửi báo cáo ra ngoài."
+        "en": "The Project sends each finished newsletter to subscribers on a set schedule.",
+        "vi": "Project gửi mỗi bản tin hoàn chỉnh cho người đăng ký theo lịch.",
+        "why": "Sai. Project không tự gửi thư đi."
       },
       {
         "key": "E",
-        "en": "Chats inside the Project are merged into one never-ending conversation.",
-        "vi": "Các cuộc chat trong Project bị gộp thành một cuộc trò chuyện liên tục không dứt.",
-        "why": "Sai. Project giữ danh sách cuộc trò chuyện riêng của nó; mỗi chat vẫn là một cuộc trò chuyện độc lập."
+        "en": "Chats inside the Project share one combined history that every new chat continues.",
+        "vi": "Các chat trong Project dùng chung một lịch sử gộp mà mỗi chat mới nối tiếp.",
+        "why": "Sai. Mỗi chat là một cuộc trò chuyện riêng; cái dùng chung là instructions và tài liệu."
       }
     ],
     "answer": [
@@ -209,21 +209,21 @@
       },
       {
         "key": "B",
-        "en": "Create a new Project for the letter.",
-        "vi": "Tạo một Project mới cho lá thư.",
-        "why": "Sai. Project dành cho công việc lặp lại có bối cảnh dùng chung, cuộc chat vẫn được lưu."
+        "en": "Create a new Project just for the letter.",
+        "vi": "Tạo một Project mới chỉ cho lá thư.",
+        "why": "Sai. Chat trong Project vẫn được lưu vào lịch sử."
       },
       {
         "key": "C",
-        "en": "Turn on Memory so Claude can learn her preferences.",
-        "vi": "Bật Memory để Claude học thói quen của cô.",
-        "why": "Sai. Việc này ngược với yêu cầu: cô không muốn nội dung được ghi nhớ."
+        "en": "Ask Claude at the end of the chat not to remember the conversation.",
+        "vi": "Cuối chat, bảo Claude đừng ghi nhớ cuộc trò chuyện.",
+        "why": "Sai. Chat vẫn nằm trong lịch sử; incognito mới là cách đúng từ đầu."
       },
       {
         "key": "D",
-        "en": "Ask the question in her existing team Project.",
-        "vi": "Hỏi trong Project nhóm đang có.",
-        "why": "Sai. Người khác trong Project có thể thấy bối cảnh, và cuộc chat vẫn được lưu."
+        "en": "Ask the question in her existing team Project, where only teammates can see it.",
+        "vi": "Hỏi trong Project hiện có của nhóm, nơi chỉ đồng nghiệp thấy.",
+        "why": "Sai. Câu hỏi riêng tư không nên để trong Project chung với đồng nghiệp."
       }
     ],
     "answer": [
@@ -261,26 +261,26 @@
     "options": [
       {
         "key": "A",
-        "en": "Let each region keep its own version, since local teams know best.",
-        "vi": "Để mỗi khu vực giữ phiên bản riêng vì nhóm địa phương hiểu rõ nhất.",
-        "why": "Sai. Việc này giữ nguyên sự không nhất quán mà đề cần khắc phục."
+        "en": "Let each region keep its own version, since local teams know their customers best.",
+        "vi": "Để mỗi khu vực giữ bản riêng, vì nhóm địa phương hiểu khách hàng nhất.",
+        "why": "Sai. Duy trì đúng tình trạng không nhất quán đang gặp."
       },
       {
         "key": "B",
-        "en": "Delete the Project and have everyone write prompts from scratch.",
-        "vi": "Xoá Project và để mọi người tự viết prompt từ đầu.",
-        "why": "Sai. Mất luôn phần chuẩn hoá đã có, kết quả còn khác nhau hơn."
+        "en": "Delete the Project and have every region write its own prompts from scratch.",
+        "vi": "Xoá Project và để mỗi khu vực tự viết prompt từ đầu.",
+        "why": "Sai. Còn kém nhất quán hơn."
       },
       {
         "key": "C",
-        "en": "Ask Claude to merge all five versions automatically.",
-        "vi": "Nhờ Claude tự gộp cả năm phiên bản.",
-        "why": "Sai. Gộp tự động không xác định ai chịu trách nhiệm và không có bước duyệt bản chuẩn."
+        "en": "Ask Claude to merge all five versions automatically into one set of instructions.",
+        "vi": "Nhờ Claude tự gộp cả năm phiên bản thành một bộ instructions.",
+        "why": "Sai. Không ai phê duyệt bản gộp và không có quy trình quản lý thay đổi sau này."
       },
       {
         "key": "D",
-        "en": "Assign an owner, keep a change log with reasons, test changes, and publish one approved baseline.",
-        "vi": "Chỉ định người phụ trách, ghi nhật ký thay đổi kèm lý do, thử nghiệm thay đổi và công bố một bản chuẩn đã duyệt.",
+        "en": "Assign an owner, log and test changes, and publish one approved baseline.",
+        "vi": "Giao người phụ trách, ghi lại và thử nghiệm thay đổi, rồi công bố một bản chuẩn đã duyệt.",
         "why": "Đúng. Mẫu dùng chung cần người sở hữu, lịch sử phiên bản và bước kiểm thử để mọi nhóm dùng cùng một chuẩn."
       }
     ],
@@ -320,9 +320,9 @@
     "options": [
       {
         "key": "A",
-        "en": "Incognito chats.",
-        "vi": "Chat ẩn danh (incognito).",
-        "why": "Sai. Incognito cố ý không lưu gì, ngược với nhu cầu ghi nhớ bối cảnh."
+        "en": "Incognito chats, so each chat starts fresh.",
+        "vi": "Incognito chat, để mỗi chat bắt đầu mới hoàn toàn.",
+        "why": "Sai. Incognito không dùng memory, ngược với nhu cầu."
       },
       {
         "key": "B",
@@ -332,15 +332,15 @@
       },
       {
         "key": "C",
-        "en": "A higher effort setting.",
-        "vi": "Mức effort cao hơn.",
-        "why": "Sai. Effort ảnh hưởng mức suy nghĩ cho một câu trả lời, không lưu thông tin giữa các cuộc chat."
+        "en": "A higher effort setting, so Claude infers her style.",
+        "vi": "Mức effort cao hơn, để Claude tự suy ra phong cách của cô.",
+        "why": "Sai. Effort không ghi nhớ thông tin qua các chat."
       },
       {
         "key": "D",
-        "en": "Web search.",
-        "vi": "Tìm kiếm web.",
-        "why": "Sai. Web search lấy thông tin trên mạng, không biết gì về vai trò hay văn phong của cô."
+        "en": "A separate Project for each client engagement.",
+        "vi": "Một Project riêng cho mỗi khách hàng.",
+        "why": "Sai. Project giữ ngữ cảnh theo khách hàng, nhưng đề hỏi về các chat chung; vai trò và văn phong của cô áp dụng mọi nơi."
       }
     ],
     "answer": [
@@ -382,27 +382,27 @@
     "options": [
       {
         "key": "A",
-        "en": "Keep one Project with the current files and instructions and share it with all four managers.",
-        "vi": "Giữ một Project với file và instructions hiện hành, rồi chia sẻ cho cả bốn quản lý.",
+        "en": "Keep one Project with the current files and instructions, shared with all four managers.",
+        "vi": "Giữ một Project với tệp và instructions hiện hành, chia sẻ cho cả bốn quản lý.",
         "why": "Đúng. Một Project dùng chung là một nguồn duy nhất cho instructions và tài liệu, nên không còn bản sao lệch nhau."
       },
       {
         "key": "B",
-        "en": "Ask each manager to compare their files with the others every Friday.",
-        "vi": "Yêu cầu mỗi người so file của mình với người khác vào thứ Sáu hằng tuần.",
-        "why": "Sai. Vẫn giữ bốn bản sao, chỉ thêm việc thủ công dễ quên."
+        "en": "Ask each manager to compare their files with the others every Friday and fix differences.",
+        "vi": "Nhờ mỗi quản lý so tệp của mình với người khác mỗi thứ Sáu và sửa chỗ khác biệt.",
+        "why": "Sai. Thủ công, dễ sót, vẫn giữ bốn bản sao."
       },
       {
         "key": "C",
-        "en": "Tell Claude in each chat which manager's version is correct.",
-        "vi": "Nói với Claude trong từng chat bản của ai là đúng.",
-        "why": "Sai. Phụ thuộc trí nhớ từng lần và không sửa được các bản sao cũ."
+        "en": "Tell Claude in each chat which manager's version of the files is the correct one.",
+        "vi": "Nói với Claude trong mỗi chat bản tệp của quản lý nào là đúng.",
+        "why": "Sai. Không loại bỏ các bản lệch."
       },
       {
         "key": "D",
-        "en": "Stop using Projects and paste the files into each chat.",
-        "vi": "Thôi dùng Project, dán file vào từng chat.",
-        "why": "Sai. Càng nhiều bản sao rời rạc hơn."
+        "en": "Stop using Projects and paste the latest files into each chat as they are needed.",
+        "vi": "Bỏ Project và dán tệp mới nhất vào mỗi chat khi cần.",
+        "why": "Sai. Còn lặp lại và dễ sai hơn."
       }
     ],
     "answer": [
@@ -459,15 +459,15 @@
       },
       {
         "key": "D",
-        "en": "Long-term writing preferences: an incognito chat.",
-        "vi": "Sở thích viết lâu dài: một incognito chat.",
-        "why": "Sai. Incognito không lưu gì, nên không giữ được sở thích lâu dài."
+        "en": "Long-term writing preferences that should apply in all of her chats: an incognito chat.",
+        "vi": "Sở thích viết lâu dài cần áp dụng ở mọi chat: incognito chat.",
+        "why": "Sai. Incognito không lưu gì; sở thích lâu dài thuộc về personal preferences hoặc memory."
       },
       {
         "key": "E",
-        "en": "Getting today's competitor news: a Project.",
-        "vi": "Lấy tin đối thủ hôm nay: một Project.",
-        "why": "Sai. Tin mới cần web search hoặc Research, Project không tự tra cứu web."
+        "en": "Getting today's competitor news for a weekly briefing: a Project.",
+        "vi": "Lấy tin đối thủ hôm nay cho bản tóm lược tuần: một Project.",
+        "why": "Sai. Tin mới cần web search."
       }
     ],
     "answer": [
@@ -514,26 +514,26 @@
     "options": [
       {
         "key": "A",
-        "en": "Ask Claude to average the two prices.",
-        "vi": "Nhờ Claude lấy trung bình hai mức giá.",
-        "why": "Sai. Giá trung bình không phải giá thật nào cả."
+        "en": "Ask Claude to average the two prices whenever it is unsure which list applies.",
+        "vi": "Nhờ Claude lấy trung bình hai mức giá khi không chắc bảng nào áp dụng.",
+        "why": "Sai. Cho ra giá sai."
       },
       {
         "key": "B",
-        "en": "Add a third price list to break the tie.",
-        "vi": "Thêm bảng giá thứ ba để phân định.",
-        "why": "Sai. Thêm tài liệu mâu thuẫn chỉ làm rối hơn."
+        "en": "Rename the files \"old prices\" and \"new prices\" and keep both lists in the Project knowledge.",
+        "vi": "Đổi tên tệp thành \"giá cũ\" và \"giá mới\" và giữ cả hai trong tài liệu Project.",
+        "why": "Sai. Đỡ hơn nhưng bảng cũ vẫn còn đó, Claude vẫn có thể lấy nhầm."
       },
       {
         "key": "C",
-        "en": "Remind Claude to use new prices whenever an answer looks wrong.",
-        "vi": "Nhắc Claude dùng giá mới mỗi khi thấy câu trả lời sai.",
-        "why": "Sai. Chỉ sửa từng lần; tài liệu mâu thuẫn vẫn còn nguyên."
+        "en": "Remind Claude to use the new prices in each chat whenever an answer looks wrong.",
+        "vi": "Nhắc Claude dùng giá mới trong mỗi chat khi câu trả lời trông sai.",
+        "why": "Sai. Phụ thuộc người dùng phát hiện lỗi."
       },
       {
         "key": "D",
-        "en": "Remove the outdated price list from the Project and state in the instructions which file is authoritative.",
-        "vi": "Gỡ bảng giá cũ khỏi Project và ghi rõ trong instructions file nào là chuẩn.",
+        "en": "Remove the outdated price list and state in the instructions which file is authoritative.",
+        "vi": "Gỡ bảng giá cũ và ghi rõ trong instructions tệp nào là chuẩn.",
         "why": "Đúng. Xoá nguồn mâu thuẫn và nói rõ tài liệu chuẩn giúp câu trả lời nhất quán."
       }
     ],
@@ -573,15 +573,15 @@
     "options": [
       {
         "key": "A",
-        "en": "Delete her account and start over.",
-        "vi": "Xoá tài khoản và làm lại từ đầu.",
-        "why": "Sai. Phản ứng quá mức cho một thiết lập có thể sửa."
+        "en": "Delete her account and start over with a new one so the old preference is gone.",
+        "vi": "Xoá tài khoản và lập tài khoản mới để mất sở thích cũ.",
+        "why": "Sai. Quá mức; có thể chỉnh memory trực tiếp."
       },
       {
         "key": "B",
-        "en": "Use only incognito chats from now on.",
-        "vi": "Từ nay chỉ dùng incognito chat.",
-        "why": "Sai. Mất hết lợi ích của Memory chỉ vì một chi tiết sai."
+        "en": "Use only incognito chats from now on, so Claude stops applying any remembered preference.",
+        "vi": "Từ nay chỉ dùng incognito chat, để Claude không áp dụng sở thích nào đã nhớ.",
+        "why": "Sai. Mất luôn lợi ích của memory chỉ vì một sở thích cũ."
       },
       {
         "key": "C",
@@ -591,9 +591,9 @@
       },
       {
         "key": "D",
-        "en": "Add \"be casual\" to every message forever.",
-        "vi": "Thêm \"viết thân mật\" vào mọi tin nhắn mãi mãi.",
-        "why": "Sai. Vẫn để thông tin cũ mâu thuẫn trong Memory, lại tốn công mỗi lần."
+        "en": "Add \"be casual\" to every message she sends for internal notes from now on.",
+        "vi": "Thêm \"viết thân mật\" vào mọi tin nhắn ghi chú nội bộ từ nay.",
+        "why": "Sai. Sở thích cũ vẫn còn trong memory; cách sửa tạm bợ."
       }
     ],
     "answer": [
@@ -632,27 +632,27 @@
     "options": [
       {
         "key": "A",
-        "en": "Claude reads every file in full for every question, however large the Project gets.",
-        "vi": "Claude đọc toàn bộ mọi file cho mỗi câu hỏi, dù Project lớn đến đâu.",
-        "why": "Sai. Lượng nội dung đọc cùng lúc có giới hạn; Project lớn không được đọc trọn mỗi lần."
+        "en": "Claude reads every file in full for every single question, however many files the Project knowledge holds.",
+        "vi": "Claude đọc toàn bộ mọi tệp cho từng câu hỏi, dù tài liệu Project có bao nhiêu tệp.",
+        "why": "Sai. Khi tài liệu lớn, Project chuyển sang truy xuất phần liên quan thay vì đọc hết."
       },
       {
         "key": "B",
-        "en": "Files beyond the first ten are ignored completely.",
-        "vi": "Các file sau mười file đầu bị bỏ qua hoàn toàn.",
-        "why": "Sai. Không có quy tắc cắt cứng như vậy."
+        "en": "Files beyond a fixed limit are silently ignored, so only the earliest uploads are ever used.",
+        "vi": "Tệp vượt quá một giới hạn cố định bị bỏ qua, nên chỉ những tệp tải lên sớm nhất được dùng.",
+        "why": "Sai. Không có giới hạn kiểu đó; RAG giúp dùng được lượng tài liệu lớn."
       },
       {
         "key": "C",
-        "en": "When the knowledge gets large, the Project can use retrieval (RAG) to pull the passages most relevant to each question, so keeping files current and clearly named helps.",
-        "vi": "Khi tài liệu lớn, Project có thể dùng truy xuất (RAG) để lấy các đoạn liên quan nhất cho từng câu hỏi, nên giữ file cập nhật và đặt tên rõ ràng sẽ giúp ích.",
+        "en": "For large knowledge, the Project uses retrieval (RAG) to pull the passages relevant to each question.",
+        "vi": "Khi tài liệu lớn, Project dùng truy xuất (RAG) để lấy các đoạn liên quan đến từng câu hỏi.",
         "why": "Đúng. Với kho tài liệu lớn, truy xuất chọn đoạn liên quan thay vì nạp tất cả; tài liệu cũ hoặc trùng lặp làm kết quả kém đi."
       },
       {
         "key": "D",
-        "en": "Claude memorizes the files permanently after the first chat.",
-        "vi": "Claude ghi nhớ vĩnh viễn các file sau cuộc chat đầu tiên.",
-        "why": "Sai. Tài liệu được dùng làm bối cảnh khi trả lời, không phải được model học thuộc."
+        "en": "Claude memorizes all the files permanently after the first chat, so later uploads are not needed.",
+        "vi": "Claude ghi nhớ vĩnh viễn mọi tệp sau chat đầu tiên, nên không cần tải thêm.",
+        "why": "Sai. Claude không ghi nhớ vĩnh viễn nội dung tệp."
       }
     ],
     "answer": [
@@ -691,27 +691,27 @@
     "options": [
       {
         "key": "A",
-        "en": "Chat search, so Claude can look up the earlier conversation and reuse the agreed numbers.",
-        "vi": "Chat search, để Claude tra lại cuộc trò chuyện trước và dùng lại các con số đã chốt.",
+        "en": "Chat search, so Claude can find the earlier chat and reuse the agreed numbers.",
+        "vi": "Tìm kiếm chat, để Claude tìm lại chat trước và dùng lại con số đã thống nhất.",
         "why": "Đúng. Chat search cho Claude tìm nội dung trong các cuộc chat trước để tiếp tục công việc."
       },
       {
         "key": "B",
-        "en": "An incognito chat.",
-        "vi": "Một incognito chat.",
-        "why": "Sai. Incognito không lưu và không tra lại lịch sử."
+        "en": "An incognito chat, so she can start again without the old details getting in the way.",
+        "vi": "Incognito chat, để bắt đầu lại mà không bị chi tiết cũ cản trở.",
+        "why": "Sai. Incognito không truy cập chat cũ."
       },
       {
         "key": "C",
-        "en": "A higher effort setting.",
-        "vi": "Mức effort cao hơn.",
-        "why": "Sai. Effort không giúp tìm lại cuộc chat cũ."
+        "en": "A higher effort setting, so Claude reconstructs the numbers more carefully.",
+        "vi": "Mức effort cao hơn, để Claude dựng lại con số cẩn thận hơn.",
+        "why": "Sai. Effort không giúp tìm lại cuộc trò chuyện; con số dựng lại có thể sai."
       },
       {
         "key": "D",
-        "en": "Web search.",
-        "vi": "Web search.",
-        "why": "Sai. Cuộc chat riêng của cô không nằm trên web."
+        "en": "Web search, so Claude can look up typical catering numbers for an event that size.",
+        "vi": "Web search, để Claude tra số suất ăn thường dùng cho sự kiện cỡ đó.",
+        "why": "Sai. Con số đã thống nhất nằm trong chat cũ, không phải trên web."
       }
     ],
     "answer": [
@@ -755,15 +755,15 @@
       },
       {
         "key": "B",
-        "en": "Last year's draft with outdated prices.",
-        "vi": "Bản nháp năm ngoái với giá đã lỗi thời.",
-        "why": "Sai. Tài liệu cũ dễ khiến Claude dùng thông tin sai."
+        "en": "Last year's draft, which still lists the old prices.",
+        "vi": "Bản nháp năm ngoái, vẫn ghi giá cũ.",
+        "why": "Sai. Thông tin lỗi thời gây sai."
       },
       {
         "key": "C",
-        "en": "A trainer's personal medical leave note.",
-        "vi": "Giấy nghỉ ốm cá nhân của một giảng viên.",
-        "why": "Sai. Dữ liệu nhạy cảm, không liên quan đến việc viết mô tả."
+        "en": "A trainer's personal medical leave note, for scheduling context.",
+        "vi": "Giấy nghỉ ốm cá nhân của một giảng viên, để làm bối cảnh xếp lịch.",
+        "why": "Sai. Dữ liệu nhạy cảm, không cần cho việc viết mô tả khoá học."
       },
       {
         "key": "D",
@@ -775,7 +775,7 @@
         "key": "E",
         "en": "Every email the team sent last year, just in case.",
         "vi": "Mọi email nhóm gửi năm ngoái, phòng khi cần.",
-        "why": "Sai. Nhiều tài liệu không liên quan làm loãng bối cảnh."
+        "why": "Sai. Nhiều nội dung không liên quan làm loãng tài liệu."
       }
     ],
     "answer": [
@@ -819,21 +819,21 @@
     "options": [
       {
         "key": "A",
-        "en": "In the instructions of each of the three Projects.",
-        "vi": "Trong instructions của từng Project trong ba Project.",
-        "why": "Sai. Không áp dụng cho các cuộc chat ngoài Project, lại phải sửa ở ba nơi."
+        "en": "In the custom instructions of each of the three Projects she uses.",
+        "vi": "Trong custom instructions của từng Project trong ba Project cô dùng.",
+        "why": "Sai. Không áp dụng cho các chat ngoài Project."
       },
       {
         "key": "B",
-        "en": "In a Skill that she must remember to mention.",
-        "vi": "Trong một Skill mà cô phải nhớ nhắc tới.",
-        "why": "Sai. Skill dành cho quy trình nhiều bước, không phải thói quen trình bày áp dụng mọi lúc."
+        "en": "In a Skill that formats answers with a summary line.",
+        "vi": "Trong một Skill định dạng câu trả lời có dòng tóm tắt.",
+        "why": "Sai. Skill hợp với quy trình chuyên biệt; sở thích chung cho mọi câu trả lời thuộc personal preferences."
       },
       {
         "key": "C",
-        "en": "In the first message of every chat.",
-        "vi": "Trong tin nhắn đầu tiên của mọi cuộc chat.",
-        "why": "Sai. Lặp lại thủ công, dễ quên."
+        "en": "At the start of the first message in every new chat.",
+        "vi": "Ở đầu tin nhắn đầu tiên trong mỗi chat mới.",
+        "why": "Sai. Lặp lại thủ công và dễ quên."
       },
       {
         "key": "D",
@@ -878,27 +878,27 @@
     "options": [
       {
         "key": "A",
-        "en": "Delete the Skill and paste the steps into every chat.",
-        "vi": "Xoá Skill và dán các bước vào mọi cuộc chat.",
-        "why": "Sai. Quay lại cách làm thủ công mà Skill sinh ra để thay thế."
+        "en": "Delete the Skill and paste the minute-taking steps into the start of every chat instead.",
+        "vi": "Xoá Skill và dán các bước ghi biên bản vào đầu mỗi chat.",
+        "why": "Sai. Bỏ đi công cụ đúng thay vì sửa phần mô tả."
       },
       {
         "key": "B",
-        "en": "Rewrite the Skill's description to say clearly what it does and when to use it, such as for drafting meeting minutes.",
-        "vi": "Viết lại mô tả của Skill để nói rõ nó làm gì và khi nào nên dùng, ví dụ khi soạn biên bản họp.",
+        "en": "Rewrite the Skill's description to say what it does and when to use it, e.g. meeting minutes.",
+        "vi": "Viết lại mô tả Skill để nói rõ nó làm gì và khi nào dùng, ví dụ biên bản họp.",
         "why": "Đúng. Claude dựa vào mô tả để nhận ra lúc nào cần dùng Skill; mô tả mơ hồ thì Skill khó được chọn."
       },
       {
         "key": "C",
-        "en": "Make the Skill much longer.",
-        "vi": "Viết Skill dài hơn nhiều.",
-        "why": "Sai. Độ dài không giúp Claude biết khi nào dùng nó."
+        "en": "Make the Skill's instructions much longer and more detailed, so Claude treats it as more important.",
+        "vi": "Viết chỉ dẫn của Skill dài và chi tiết hơn nhiều, để Claude coi nó quan trọng hơn.",
+        "why": "Sai. Claude quyết định dùng Skill dựa trên mô tả; chỉ dẫn dài hơn không giúp."
       },
       {
         "key": "D",
-        "en": "Switch to the largest model.",
-        "vi": "Chuyển sang model lớn nhất.",
-        "why": "Sai. Vấn đề nằm ở mô tả của Skill, không phải ở model."
+        "en": "Switch to the largest model, which is better at finding Skills that might be relevant.",
+        "vi": "Đổi sang model lớn nhất, vốn giỏi tìm Skill liên quan hơn.",
+        "why": "Sai. Mô tả mơ hồ vẫn khiến model nào cũng khó nhận ra khi nào dùng."
       }
     ],
     "answer": [
@@ -1008,15 +1008,15 @@
     "options": [
       {
         "key": "A",
-        "en": "It makes Claude remember the conversation more strongly.",
-        "vi": "Nó khiến Claude nhớ cuộc trò chuyện kỹ hơn.",
-        "why": "Sai. Ngược lại: incognito không đưa nội dung vào Memory."
+        "en": "It keeps the chat hidden from Anthropic, so the content is never processed.",
+        "vi": "Nó giấu chat khỏi Anthropic, nên nội dung không bao giờ được xử lý.",
+        "why": "Sai. Nội dung vẫn được gửi và xử lý để trả lời; chỉ không lưu vào lịch sử và memory."
       },
       {
         "key": "B",
-        "en": "It allows content that company policy forbids.",
-        "vi": "Nó cho phép đưa vào nội dung mà chính sách công ty cấm.",
-        "why": "Sai. Incognito không thay đổi việc gì được phép theo chính sách."
+        "en": "It allows content that company policy would otherwise forbid.",
+        "vi": "Nó cho phép nội dung mà chính sách công ty cấm.",
+        "why": "Sai. Chính sách vẫn áp dụng."
       },
       {
         "key": "C",
@@ -1026,9 +1026,9 @@
       },
       {
         "key": "D",
-        "en": "It automatically shares the chat with the whole team.",
-        "vi": "Nó tự động chia sẻ cuộc chat cho cả nhóm.",
-        "why": "Sai. Incognito không chia sẻ gì cả."
+        "en": "It automatically shares the chat with the rest of the team.",
+        "vi": "Nó tự động chia sẻ chat với cả nhóm.",
+        "why": "Sai. Không có chuyện đó."
       }
     ],
     "answer": [
@@ -1074,14 +1074,14 @@
       {
         "key": "B",
         "en": "A teammate prefers a different font in her own documents.",
-        "vi": "Một đồng nghiệp thích phông chữ khác trong tài liệu riêng của cô.",
-        "why": "Sai. Sở thích cá nhân, không phải dấu hiệu instructions sai."
+        "vi": "Một đồng nghiệp thích phông chữ khác trong tài liệu riêng.",
+        "why": "Sai. Sở thích cá nhân, không phải dấu hiệu instructions lỗi thời."
       },
       {
         "key": "C",
-        "en": "The Project's chat list is getting long.",
-        "vi": "Danh sách chat trong Project ngày càng dài.",
-        "why": "Sai. Nhiều cuộc chat là bình thường."
+        "en": "The list of chats in the Project has grown long over several months of use.",
+        "vi": "Danh sách chat trong Project đã dài ra sau vài tháng dùng.",
+        "why": "Sai. Không liên quan tới chất lượng instructions."
       },
       {
         "key": "D",
@@ -1091,9 +1091,9 @@
       },
       {
         "key": "E",
-        "en": "A reply took a few extra seconds once.",
-        "vi": "Một câu trả lời từng chậm hơn vài giây.",
-        "why": "Sai. Không liên quan tới nội dung instructions."
+        "en": "One reply took a few extra seconds during a busy afternoon.",
+        "vi": "Một câu trả lời chậm thêm vài giây vào buổi chiều đông.",
+        "why": "Sai. Biến động thời gian bình thường."
       }
     ],
     "answer": [
@@ -1136,26 +1136,26 @@
     "options": [
       {
         "key": "A",
-        "en": "Ignore it, since only she can see her chats.",
-        "vi": "Bỏ qua, vì chỉ cô thấy các cuộc chat của mình.",
-        "why": "Sai. Thông tin bảo mật đang xuất hiện ngoài bối cảnh cần thiết; nên xử lý."
+        "en": "Ignore it, since only she can see her own chats and the memory stays private to her own account.",
+        "vi": "Bỏ qua, vì chỉ cô thấy chat của mình và memory chỉ thuộc tài khoản của cô.",
+        "why": "Sai. Thông tin mật vẫn bị đưa vào ngữ cảnh không liên quan, có thể lọt vào tài liệu gửi người khác."
       },
       {
         "key": "B",
-        "en": "Ask Claude to promise never to mention it again.",
-        "vi": "Bảo Claude hứa không bao giờ nhắc lại.",
-        "why": "Sai. Lời hứa trong chat không xoá được thông tin đã ghi nhớ."
+        "en": "Ask Claude in the next chat to promise never to mention the merger plans again.",
+        "vi": "Trong chat tiếp theo, bảo Claude hứa không nhắc kế hoạch sáp nhập nữa.",
+        "why": "Sai. Lời hứa không xoá dữ liệu đã lưu trong memory."
       },
       {
         "key": "C",
-        "en": "Turn off her computer for the day.",
-        "vi": "Tắt máy tính cho hết ngày.",
-        "why": "Sai. Không thay đổi gì."
+        "en": "Turn Memory off and on again so it starts from an empty state the next day.",
+        "vi": "Tắt rồi bật lại Memory để hôm sau nó bắt đầu trống.",
+        "why": "Sai. Không chắc xoá được nội dung đã lưu; cần xem và xoá trực tiếp."
       },
       {
         "key": "D",
-        "en": "Review what Memory has stored, remove the client details, and use incognito chats for confidential one-off work.",
-        "vi": "Xem lại những gì Memory đã lưu, xoá thông tin khách hàng, và dùng incognito chat cho các việc bảo mật một lần.",
+        "en": "Review what Memory stored, remove the client details, and use incognito for confidential work.",
+        "vi": "Xem Memory đã lưu gì, xoá chi tiết của khách hàng, và dùng incognito cho việc bảo mật.",
         "why": "Đúng. Memory xem và sửa được; incognito phù hợp với nội dung không nên được ghi nhớ."
       }
     ],
@@ -1195,9 +1195,9 @@
     "options": [
       {
         "key": "A",
-        "en": "Create the Project and a Skill before translating.",
-        "vi": "Tạo Project và một Skill trước khi dịch.",
-        "why": "Sai. Quá phức tạp cho một việc làm một lần."
+        "en": "Create the Project and a Skill first, so future translations follow the same setup.",
+        "vi": "Tạo Project và một Skill trước, để các lần dịch sau theo cùng cấu hình.",
+        "why": "Sai. Quá mức cho một việc làm một lần."
       },
       {
         "key": "B",
@@ -1207,15 +1207,15 @@
       },
       {
         "key": "C",
-        "en": "Turn on Research first.",
-        "vi": "Bật Research trước.",
-        "why": "Sai. Dịch một lời cảm ơn không cần tìm hiểu nhiều nguồn."
+        "en": "Turn on Research first so Claude can check how Spanish thank-you notes are usually phrased.",
+        "vi": "Bật Research trước để Claude xem thư cảm ơn tiếng Tây Ban Nha thường viết thế nào.",
+        "why": "Sai. Không cần nghiên cứu nhiều nguồn cho một lời cảm ơn ngắn."
       },
       {
         "key": "D",
-        "en": "Upload the company's full style library.",
-        "vi": "Tải lên toàn bộ thư viện văn phong của công ty.",
-        "why": "Sai. Thừa thãi cho một câu ngắn."
+        "en": "Upload the company's full style library so the translation matches the house style.",
+        "vi": "Tải toàn bộ bộ quy chuẩn văn phong để bản dịch khớp phong cách công ty.",
+        "why": "Sai. Quá mức cần thiết."
       }
     ],
     "answer": [

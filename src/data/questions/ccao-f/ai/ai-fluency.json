@@ -11,27 +11,27 @@
     "options": [
       {
         "key": "A",
-        "en": "Deciding that staff, not Claude, will choose the final titles.",
-        "vi": "Quyết định rằng nhân viên, không phải Claude, sẽ chọn đầu sách cuối cùng.",
-        "why": "Sai. Đó là Delegation: chia việc giữa người và AI."
+        "en": "Deciding that library staff, not Claude, will choose which of the suggested titles go on the final list.",
+        "vi": "Quyết định để nhân viên thư viện, không phải Claude, chọn đầu sách nào vào danh sách cuối.",
+        "why": "Sai. Đó là Delegation (chia việc giữa người và AI)."
       },
       {
         "key": "B",
-        "en": "Checking whether every suggested book actually exists.",
-        "vi": "Kiểm tra xem mọi cuốn sách được gợi ý có thật hay không.",
-        "why": "Sai. Đó là Discernment: đánh giá đầu ra."
+        "en": "Checking whether every book Claude suggests actually exists and fits the stated level.",
+        "vi": "Kiểm tra mọi cuốn Claude gợi ý có thật và đúng trình độ không.",
+        "why": "Sai. Đó là Discernment (đánh giá output)."
       },
       {
         "key": "C",
-        "en": "Specifying the readers' age group, reading level, themes, list length, and the details to show for each book.",
-        "vi": "Nêu rõ độ tuổi người đọc, trình độ đọc, chủ đề, độ dài danh sách và thông tin cần hiển thị cho mỗi cuốn.",
+        "en": "Specifying the readers' age group, reading level, themes, and the details to show for each book.",
+        "vi": "Nêu rõ độ tuổi, trình độ đọc, chủ đề của người đọc, và thông tin cần hiện cho mỗi cuốn.",
         "why": "Đúng. Description là mô tả rõ cho AI cần làm gì, cho ai, theo cách nào."
       },
       {
         "key": "D",
-        "en": "Noting on the list that it was prepared with AI assistance.",
-        "vi": "Ghi chú trên danh sách rằng nó được chuẩn bị với sự hỗ trợ của AI.",
-        "why": "Sai. Đó là Diligence: minh bạch và chịu trách nhiệm khi dùng AI."
+        "en": "Noting on the published list that it was prepared with the help of an AI tool.",
+        "vi": "Ghi chú trên danh sách công bố rằng nó được soạn với sự hỗ trợ của AI.",
+        "why": "Sai. Đó là Diligence (minh bạch về vai trò AI)."
       }
     ],
     "answer": [
@@ -69,27 +69,27 @@
     "options": [
       {
         "key": "A",
-        "en": "Let Claude's categories go straight to technicians, fix mistakes as they surface, and audit a sample each month.",
-        "vi": "Để loại do Claude gán chuyển thẳng tới kỹ thuật viên, sửa lỗi khi phát hiện, và kiểm tra một mẫu mỗi tháng.",
+        "en": "Let Claude's categories go to technicians, fix mistakes as they surface, and audit a monthly sample.",
+        "vi": "Cho phân loại của Claude đi thẳng tới kỹ thuật viên, sửa lỗi khi phát sinh, và kiểm tra mẫu hằng tháng.",
         "why": "Đúng. Mức giám sát nên tương xứng rủi ro: việc nội bộ, dễ sửa thì không cần duyệt từng mục."
       },
       {
         "key": "B",
-        "en": "Add a second supervisor to double-check each approval.",
-        "vi": "Thêm giám sát viên thứ hai để kiểm tra lại từng lần duyệt.",
-        "why": "Sai. Tăng gấp đôi chi phí cho một việc rủi ro thấp."
+        "en": "Add a second supervisor so that each approval is double-checked and the six hours are shared between them.",
+        "vi": "Thêm một giám sát nữa để mỗi lần duyệt được kiểm hai lần và chia nhau sáu giờ.",
+        "why": "Sai. Tăng thêm kiểm tra cho việc rủi ro thấp, dễ sửa."
       },
       {
         "key": "C",
-        "en": "Stop using Claude and categorize requests by hand.",
-        "vi": "Ngừng dùng Claude và tự phân loại yêu cầu bằng tay.",
-        "why": "Sai. Bỏ một cách làm hiệu quả vì một rủi ro nhỏ, dễ kiểm soát."
+        "en": "Stop using Claude and have the supervisor categorize each request by hand instead.",
+        "vi": "Bỏ dùng Claude và để giám sát tự phân loại từng yêu cầu.",
+        "why": "Sai. Bỏ lợi ích trong khi rủi ro thấp."
       },
       {
         "key": "D",
-        "en": "Keep approving each category, because AI output must always be checked item by item.",
-        "vi": "Tiếp tục duyệt từng loại, vì đầu ra AI lúc nào cũng phải kiểm tra từng mục.",
-        "why": "Sai. \"Always\" là bẫy; giám sát từng mục chỉ cần khi sai sót có hệ quả lớn."
+        "en": "Keep approving each category, because AI output should always be checked item by item.",
+        "vi": "Tiếp tục duyệt từng mục, vì output AI luôn phải được kiểm từng cái.",
+        "why": "Sai. Mức giám sát nên tương xứng rủi ro; \"always\" là từ tuyệt đối."
       }
     ],
     "answer": [
@@ -128,27 +128,27 @@
     "options": [
       {
         "key": "A",
-        "en": "Let Claude publish the reduced timetable directly.",
-        "vi": "Để Claude trực tiếp công bố lịch chạy đã giảm.",
-        "why": "Sai. Giảm chuyến ảnh hưởng tới người dân phụ thuộc vào xe buýt; quyết định cần người chịu trách nhiệm."
+        "en": "Let Claude publish the reduced timetable directly, since its analysis was code-executed and exact.",
+        "vi": "Để Claude công bố thẳng lịch chạy rút gọn, vì phân tích chạy bằng code nên chính xác.",
+        "why": "Sai. Phép tính chính xác không có nghĩa quyết định ảnh hưởng cộng đồng nên giao cho AI."
       },
       {
         "key": "B",
-        "en": "Have Claude handle the calculations and draft list, while the transit manager weighs community impact and makes the final call.",
-        "vi": "Để Claude làm phần tính toán và danh sách nháp, còn quản lý giao thông cân nhắc tác động tới cộng đồng và ra quyết định cuối cùng.",
+        "en": "Claude runs the numbers and drafts the list; the manager weighs community impact and makes the final call.",
+        "vi": "Claude tính toán và soạn danh sách; người quản lý cân nhắc tác động cộng đồng và ra quyết định cuối.",
         "why": "Đúng. Giao cho AI phần nó làm tốt (tính toán, tổng hợp), giữ cho con người phần cần phán đoán và trách nhiệm."
       },
       {
         "key": "C",
-        "en": "Have the manager recompute every figure by hand.",
-        "vi": "Để quản lý tự tính lại mọi con số bằng tay.",
-        "why": "Sai. Lãng phí phần việc AI làm tốt; nên kiểm tra mẫu thay vì làm lại hết."
+        "en": "Have Claude do the analysis, then have the manager recompute every figure by hand before deciding.",
+        "vi": "Để Claude phân tích, rồi người quản lý tính lại tay mọi con số trước khi quyết định.",
+        "why": "Sai. Phép tính bằng code đáng tin; tính lại tay là lãng phí."
       },
       {
         "key": "D",
-        "en": "Ask Claude to decide which community needs matter most.",
-        "vi": "Nhờ Claude quyết định nhu cầu cộng đồng nào quan trọng nhất.",
-        "why": "Sai. Cân nhắc giá trị và ưu tiên là việc của con người có trách nhiệm."
+        "en": "Have Claude decide which communities' needs matter most, so the manager can simply follow its ranking list.",
+        "vi": "Để Claude quyết định nhu cầu cộng đồng nào quan trọng nhất, để người quản lý chỉ việc theo danh sách xếp hạng.",
+        "why": "Sai. Cân nhắc giá trị và tác động lên con người là việc của con người."
       }
     ],
     "answer": [
@@ -187,27 +187,27 @@
     "options": [
       {
         "key": "A",
-        "en": "Accept the recommendation because the analysis looks thorough.",
-        "vi": "Chấp nhận đề xuất vì phân tích trông kỹ lưỡng.",
-        "why": "Sai. Trông kỹ không có nghĩa là đúng; đây là bỏ qua bước đánh giá."
+        "en": "Accept the recommendation, because the analysis covered six months of data and looks thorough.",
+        "vi": "Chấp nhận khuyến nghị, vì phân tích bao quát sáu tháng dữ liệu và trông kỹ lưỡng.",
+        "why": "Sai. Trông kỹ lưỡng không có nghĩa là đúng."
       },
       {
         "key": "B",
-        "en": "Check whether the recommendation actually follows from the data provided and flag any unsupported leaps.",
-        "vi": "Kiểm tra xem đề xuất có thật sự suy ra từ dữ liệu đã cung cấp không và chỉ ra những bước nhảy thiếu căn cứ.",
+        "en": "Check whether the recommendation actually follows from the data provided, flagging unsupported leaps.",
+        "vi": "Kiểm tra khuyến nghị có thực sự suy ra từ dữ liệu không, đánh dấu chỗ suy diễn thiếu căn cứ.",
         "why": "Đúng. Discernment là đánh giá chất lượng, lập luận và căn cứ của đầu ra AI."
       },
       {
         "key": "C",
-        "en": "Rewrite the prompt so it includes the team's goals and constraints.",
-        "vi": "Viết lại prompt để có mục tiêu và ràng buộc của nhóm.",
-        "why": "Sai. Đó là Description: mô tả yêu cầu cho AI."
+        "en": "Rewrite the prompt so that it includes the team's goals, its budget constraints, and the blog's target audience.",
+        "vi": "Viết lại prompt có mục tiêu của nhóm, ràng buộc ngân sách và người đọc mục tiêu của blog.",
+        "why": "Sai. Đó là Description."
       },
       {
         "key": "D",
-        "en": "Decide that budget decisions stay with the leadership team.",
-        "vi": "Quyết định rằng việc ngân sách do ban lãnh đạo quyết.",
-        "why": "Sai. Đó là Delegation: phân chia việc giữa người và AI."
+        "en": "Decide that the final budget decision stays with the leadership team rather than with Claude.",
+        "vi": "Quyết định để ban lãnh đạo, không phải Claude, ra quyết định ngân sách cuối cùng.",
+        "why": "Sai. Đó là Delegation."
       }
     ],
     "answer": [
@@ -245,26 +245,26 @@
     "options": [
       {
         "key": "A",
-        "en": "Adding a short statement of how AI was used and who reviewed and is accountable for the content.",
-        "vi": "Thêm một đoạn ngắn nêu AI đã được dùng thế nào và ai đã xem lại, chịu trách nhiệm về nội dung.",
+        "en": "Adding a short statement of how AI was used and who reviewed and is accountable for it.",
+        "vi": "Thêm một đoạn ngắn nêu cách đã dùng AI và ai đã xem lại, chịu trách nhiệm nội dung.",
         "why": "Đúng. Diligence là dùng AI có trách nhiệm: minh bạch và có người chịu trách nhiệm."
       },
       {
         "key": "B",
-        "en": "Writing a detailed prompt with the report's audience and format.",
-        "vi": "Viết prompt chi tiết với người đọc và định dạng của báo cáo.",
+        "en": "Writing a detailed prompt that sets out the report's audience, format, and tone.",
+        "vi": "Viết prompt chi tiết nêu người đọc, định dạng và giọng văn của báo cáo.",
         "why": "Sai. Đó là Description."
       },
       {
         "key": "C",
-        "en": "Deciding which sections Claude should draft.",
-        "vi": "Quyết định phần nào Claude nên soạn.",
+        "en": "Deciding which sections of the report Claude should draft and which ones staff should write.",
+        "vi": "Quyết định phần nào của báo cáo Claude soạn và phần nào nhân viên viết.",
         "why": "Sai. Đó là Delegation."
       },
       {
         "key": "D",
-        "en": "Checking whether Claude's conclusions follow from the data.",
-        "vi": "Kiểm tra kết luận của Claude có suy ra từ dữ liệu không.",
+        "en": "Checking whether Claude's conclusions actually follow from the data in the report.",
+        "vi": "Kiểm tra kết luận của Claude có thực sự suy ra từ dữ liệu trong báo cáo không.",
         "why": "Sai. Đó là Discernment."
       }
     ],
@@ -303,26 +303,26 @@
     "options": [
       {
         "key": "A",
-        "en": "Let Claude send every reply, including dispute responses, without review.",
-        "vi": "Để Claude gửi mọi thư trả lời, kể cả thư về tranh chấp, không cần xem lại.",
-        "why": "Sai. Tranh chấp hợp đồng cần phán đoán và trách nhiệm của con người."
+        "en": "Let Claude send every reply directly, including dispute responses, to keep turnaround fast.",
+        "vi": "Để Claude gửi thẳng mọi phản hồi, kể cả thư tranh chấp, để xử lý nhanh.",
+        "why": "Sai. Thư tranh chấp hợp đồng có hệ quả lớn, cần người xử lý."
       },
       {
         "key": "B",
-        "en": "Stop using Claude because some emails are sensitive.",
-        "vi": "Ngừng dùng Claude vì một số email nhạy cảm.",
-        "why": "Sai. Bỏ lợi ích ở phần lớn email thường ngày."
+        "en": "Stop using Claude for renewals entirely, because a few of the emails are sensitive.",
+        "vi": "Bỏ hẳn dùng Claude cho gia hạn, vì vài email nhạy cảm.",
+        "why": "Sai. Bỏ lợi ích ở phần lớn email thường lệ."
       },
       {
         "key": "C",
-        "en": "Have staff write every routine renewal email by hand.",
-        "vi": "Để nhân viên tự viết tay mọi email gia hạn thông thường.",
-        "why": "Sai. Lãng phí ở phần việc lặp lại, rủi ro thấp."
+        "en": "Have Claude handle the dispute emails, since they take the longest, and let staff write the routine ones.",
+        "vi": "Để Claude xử lý thư tranh chấp vì chúng tốn thời gian nhất, còn nhân viên viết các thư thường lệ.",
+        "why": "Sai. Chia ngược: việc rủi ro cao giao cho AI, việc đơn giản giao cho người."
       },
       {
         "key": "D",
-        "en": "Have Claude draft routine renewal replies for quick checks, and route dispute emails to an account manager to handle.",
-        "vi": "Để Claude soạn thư gia hạn thông thường cho nhân viên kiểm tra nhanh, và chuyển email tranh chấp cho quản lý tài khoản xử lý.",
+        "en": "Have Claude draft routine replies for quick checks, and route dispute emails to an account manager.",
+        "vi": "Để Claude soạn phản hồi thường lệ để kiểm nhanh, và chuyển thư tranh chấp cho account manager.",
         "why": "Đúng. Giao việc lặp lại, rủi ro thấp cho AI; giữ việc cần phán đoán, có hệ quả cho con người."
       }
     ],
@@ -380,9 +380,9 @@
       },
       {
         "key": "D",
-        "en": "Data minimization.",
-        "vi": "Data minimization.",
-        "why": "Sai. Đó là nguyên tắc dữ liệu, không thuộc khung 4D."
+        "en": "Diligence.",
+        "vi": "Diligence.",
+        "why": "Sai. Diligence là trách nhiệm và minh bạch khi dùng, chia sẻ output; ở đây cô đang đánh giá chất lượng output."
       }
     ],
     "answer": [
