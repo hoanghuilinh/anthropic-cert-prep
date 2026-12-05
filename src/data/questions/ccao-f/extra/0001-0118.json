@@ -17,7 +17,7 @@
       {
         "key": "A",
         "en": "Extract only the feedback content needed for the summary, redact or anonymize personal contact details, and submit the trimmed input.",
-        "vi": "Extract only the feedback content needed for the summary, redact or anonymize personal contact details, and submit the trimmed input.",
+        "vi": "Chỉ lấy phần nội dung phản hồi cần cho bản tóm tắt, che hoặc ẩn danh thông tin liên hệ cá nhân, rồi gửi phần đã lọc.",
         "why": "Đúng. Chỉ lấy phần nội dung phản hồi cần cho bản tóm tắt, che hoặc ẩn danh thông tin liên hệ cá nhân rồi mới gửi. Nguyên tắc tối thiểu dữ liệu: gửi đúng phần cần cho tác vụ."
       },
       {
@@ -42,11 +42,19 @@
     "answer": [
       "A"
     ],
-    "keywords": [],
-    "tip": "",
-    "asks": "",
+    "keywords": [
+      {
+        "stem": "mixes public quotations with personal contact details",
+        "option": "redact or anonymize personal contact details"
+      }
+    ],
+    "tip": "Đề có \"file trộn nội dung cần dùng với dữ liệu cá nhân\" thì chọn \"chỉ gửi phần cần, che dữ liệu cá nhân\".",
+    "asks": "Chuẩn bị dữ liệu đầu vào an toàn.",
     "lessonRef": "responsible-use/data-minimization",
-    "trapTags": []
+    "trapTags": [
+      "misread-constraint",
+      "plausible-but-unrelated"
+    ]
   },
   {
     "id": "ccao-f-x-002",
@@ -66,7 +74,7 @@
       {
         "key": "A",
         "en": "Identify where Claude adds value and where each handoff to a human occurs.",
-        "vi": "Identify where Claude adds value and where each handoff to a human occurs.",
+        "vi": "Xác định Claude tạo giá trị ở đâu và mỗi điểm bàn giao cho con người nằm ở đâu.",
         "why": "Đúng. Xác định Claude tạo giá trị ở đâu và chỗ nào bàn giao cho con người. Phải có bản đồ này thì mới pilot, lặp và viết tài liệu được."
       },
       {
@@ -91,11 +99,19 @@
     "answer": [
       "A"
     ],
-    "keywords": [],
-    "tip": "",
-    "asks": "",
+    "keywords": [
+      {
+        "stem": "Which integration step should be performed first?",
+        "option": "Identify where Claude adds value and where each handoff to a human occurs"
+      }
+    ],
+    "tip": "Đề có \"đưa Claude vào quy trình nhóm, bước đầu tiên\" thì chọn \"xác định chỗ Claude tạo giá trị và điểm bàn giao cho người\".",
+    "asks": "Bước đầu khi tích hợp Claude vào quy trình.",
     "lessonRef": "ai-fluency/delegation",
-    "trapTags": []
+    "trapTags": [
+      "skip-governance",
+      "partial-fix"
+    ]
   },
   {
     "id": "ccao-f-x-003",
@@ -127,13 +143,13 @@
       {
         "key": "C",
         "en": "rigid templated prompting for monthly compliance reports against a fixed schema",
-        "vi": "rigid templated prompting for monthly compliance reports against a fixed schema",
+        "vi": "Prompt mẫu cứng cho báo cáo tuân thủ hằng tháng theo schema cố định",
         "why": "Đúng. Việc có khuôn cố định (báo cáo tuân thủ theo schema cố định) hợp với prompt mẫu cứng; việc cần ý tưởng mở (brainstorm chiến lược thị trường mới) hợp với prompt mở, khám phá."
       },
       {
         "key": "D",
         "en": "open exploratory prompting for early-stage strategic brainstorming on a new market",
-        "vi": "open exploratory prompting for early-stage strategic brainstorming on a new market",
+        "vi": "Prompt mở, khám phá cho brainstorm chiến lược giai đoạn đầu về thị trường mới",
         "why": "Đúng. Việc có khuôn cố định (báo cáo tuân thủ theo schema cố định) hợp với prompt mẫu cứng; việc cần ý tưởng mở (brainstorm chiến lược thị trường mới) hợp với prompt mở, khám phá."
       },
       {
@@ -147,11 +163,23 @@
       "C",
       "D"
     ],
-    "keywords": [],
-    "tip": "",
-    "asks": "",
+    "keywords": [
+      {
+        "stem": "appropriate matches between strategy and task type",
+        "option": "rigid templated prompting for monthly compliance reports against a fixed schema"
+      },
+      {
+        "stem": "various task types",
+        "option": "open exploratory prompting for early-stage strategic brainstorming"
+      }
+    ],
+    "tip": "Đề có \"ghép cách prompt với loại việc\" thì chọn \"việc có khuôn → prompt mẫu cứng; việc sáng tạo → prompt mở\".",
+    "asks": "Ghép chiến lược prompt với loại việc.",
     "lessonRef": "prompting/structure-and-format",
-    "trapTags": []
+    "trapTags": [
+      "misread-constraint",
+      "plausible-but-unrelated"
+    ]
   },
   {
     "id": "ccao-f-x-004",
@@ -189,18 +217,25 @@
       {
         "key": "D",
         "en": "Confirm the Connector is approved and the data classification is appropriate.",
-        "vi": "Confirm the Connector is approved and the data classification is appropriate.",
+        "vi": "Xác nhận Connector đã được phê duyệt và mức phân loại dữ liệu là phù hợp.",
         "why": "Đúng. Xác nhận Connector đã được phê duyệt và mức phân loại dữ liệu phù hợp. Kiểm tra quản trị (governance) phải đi trước mọi thao tác kết nối."
       }
     ],
     "answer": [
       "D"
     ],
-    "keywords": [],
-    "tip": "",
-    "asks": "",
+    "keywords": [
+      {
+        "stem": "a shared data source that several colleagues will use",
+        "option": "Confirm the Connector is approved and the data classification is appropriate"
+      }
+    ],
+    "tip": "Đề có \"thiết lập Connector, bước đầu tiên\" thì chọn \"xác nhận được duyệt và phân loại dữ liệu\".",
+    "asks": "Thứ tự thiết lập Connector.",
     "lessonRef": "features/connectors",
-    "trapTags": []
+    "trapTags": [
+      "skip-governance"
+    ]
   },
   {
     "id": "ccao-f-x-005",
@@ -220,7 +255,7 @@
       {
         "key": "A",
         "en": "drafting and synthesizing across many sources for a downstream reviewer",
-        "vi": "drafting and synthesizing across many sources for a downstream reviewer",
+        "vi": "Soạn thảo và tổng hợp từ nhiều nguồn cho một người duyệt phía sau",
         "why": "Đúng. Soạn thảo và tổng hợp từ nhiều nguồn cho một người duyệt phía sau. Claude làm phần tốn công, con người vẫn giữ quyền quyết định cuối."
       },
       {
@@ -245,11 +280,18 @@
     "answer": [
       "A"
     ],
-    "keywords": [],
-    "tip": "",
-    "asks": "",
+    "keywords": [
+      {
+        "stem": "the greatest Claude leverage in a knowledge-work team",
+        "option": "drafting and synthesizing across many sources for a downstream reviewer"
+      }
+    ],
+    "tip": "Đề có \"bước nào Claude giúp nhiều nhất\" thì chọn \"soạn và tổng hợp nhiều nguồn, có người duyệt sau\".",
+    "asks": "Chỗ Claude tạo đòn bẩy lớn nhất.",
     "lessonRef": "ai-fluency/delegation",
-    "trapTags": []
+    "trapTags": [
+      "remove-human-review"
+    ]
   },
   {
     "id": "ccao-f-x-006",
@@ -262,27 +304,27 @@
     "domain": "responsible-use",
     "type": "single",
     "stem": {
-      "en": "You are a Claude associate running an ethics review on a Claude-assisted deliverable before publication. Which is the correct order of review steps? (1) Confirm transparency requirements are met for the audience receiving the deliverable. (2) Document the review outcome and any changes made. (3) Identify the audience and the potential impact of the deliverable on that audience. (4) Make targeted revisions or escalate if a concern requires more authority to resolve. (5) Examine the content for unsupported generalizations, fairness concerns, and accuracy issues.",
-      "vi": "Bạn rà soát đạo đức cho một sản phẩm có Claude hỗ trợ trước khi xuất bản. Thứ tự đúng của các bước là gì? (1) Xác nhận yêu cầu minh bạch với người nhận. (2) Ghi lại kết quả rà soát và thay đổi. (3) Xác định người nhận và tác động tiềm năng lên họ. (4) Sửa có mục tiêu hoặc chuyển cấp nếu cần thẩm quyền cao hơn. (5) Kiểm tra nội dung về khái quát hoá thiếu căn cứ, công bằng và độ chính xác."
+      "en": "You are a Claude associate running an ethics review on a Claude-assisted deliverable before publication. Which is the correct order of review steps?",
+      "vi": "Bạn rà soát đạo đức cho một sản phẩm có Claude hỗ trợ trước khi xuất bản. Thứ tự đúng của các bước là gì?"
     },
     "options": [
       {
         "key": "A",
         "en": "5, 3, 1, 4, 2",
-        "vi": "Bắt đầu bằng kiểm tra nội dung (5)",
-        "why": "Sai. Chưa biết người nhận thì không biết nên kiểm tra theo tiêu chí nào."
+        "vi": "5, 3, 1, 4, 2",
+        "why": "Sai. Bắt đầu bằng kiểm tra nội dung (5): chưa biết người nhận thì không biết nên kiểm tra theo tiêu chí nào."
       },
       {
         "key": "B",
         "en": "3, 1, 5, 4, 2",
-        "vi": "Kiểm tra minh bạch (1) trước khi kiểm tra nội dung (5)",
-        "why": "Sai. Sai thứ tự; nội dung cần được xem trước."
+        "vi": "3, 1, 5, 4, 2",
+        "why": "Sai. Kiểm tra minh bạch (1) trước khi kiểm tra nội dung (5): sai thứ tự; nội dung cần được xem trước."
       },
       {
         "key": "C",
         "en": "1, 3, 5, 4, 2",
-        "vi": "Bắt đầu bằng minh bạch (1)",
-        "why": "Sai. Chưa xác định người nhận thì chưa biết yêu cầu minh bạch là gì."
+        "vi": "1, 3, 5, 4, 2",
+        "why": "Sai. Bắt đầu bằng minh bạch (1): chưa xác định người nhận thì chưa biết yêu cầu minh bạch là gì."
       },
       {
         "key": "D",
@@ -295,10 +337,34 @@
       "D"
     ],
     "keywords": [],
-    "tip": "",
-    "asks": "",
+    "tip": "Đề có \"thứ tự rà soát đạo đức trước khi xuất bản\" thì chọn \"người nhận → nội dung → minh bạch → sửa/chuyển cấp → ghi lại\".",
+    "asks": "Thứ tự rà soát đạo đức.",
     "lessonRef": "responsible-use/human-oversight",
-    "trapTags": []
+    "trapTags": [
+      "skip-governance"
+    ],
+    "steps": [
+      {
+        "en": "Confirm transparency requirements are met for the audience receiving the deliverable.",
+        "vi": "Xác nhận yêu cầu minh bạch với người nhận."
+      },
+      {
+        "en": "Document the review outcome and any changes made.",
+        "vi": "Ghi lại kết quả rà soát và thay đổi."
+      },
+      {
+        "en": "Identify the audience and the potential impact of the deliverable on that audience.",
+        "vi": "Xác định người nhận và tác động tiềm năng lên họ."
+      },
+      {
+        "en": "Make targeted revisions or escalate if a concern requires more authority to resolve.",
+        "vi": "Sửa có mục tiêu hoặc chuyển cấp nếu cần thẩm quyền cao hơn."
+      },
+      {
+        "en": "Examine the content for unsupported generalizations, fairness concerns, and accuracy issues.",
+        "vi": "Kiểm tra nội dung về khái quát hoá thiếu căn cứ, công bằng và độ chính xác."
+      }
+    ]
   },
   {
     "id": "ccao-f-x-007",
@@ -318,7 +384,7 @@
       {
         "key": "A",
         "en": "Attach the prior newsletter, and ask Claude to match its tone and structure while incorporating the new key messages for the three named regions.",
-        "vi": "Attach the prior newsletter, and ask Claude to match its tone and structure while incorporating the new key messages for the three named regions.",
+        "vi": "Đính kèm bản tin cũ, yêu cầu Claude theo giọng văn và cấu trúc của nó, đồng thời đưa thông điệp chính mới cho ba vùng có nêu tên.",
         "why": "Đúng. Đính kèm bản tin cũ, yêu cầu Claude theo giọng văn và cấu trúc của nó, đồng thời đưa thông điệp mới cho ba vùng có nêu tên. Ví dụ mẫu + nội dung mới cụ thể là cách mạnh nhất."
       },
       {
@@ -337,17 +403,25 @@
         "key": "D",
         "en": "Name the audience, the three regions, the length, the tone, and the agreed key messages, and reference the prior newsletter only as a tone example.",
         "vi": "Nêu đủ mọi thứ, chỉ dùng bản tin cũ làm ví dụ giọng văn",
-        "why": "Sai. Gần đúng nhưng bỏ phí cấu trúc của bản tin mẫu mà nhóm đã thích; theo key, A tận dụng mẫu tốt hơn."
+        "why": "Sai. Gần đúng nhưng chỉ dùng bản tin mẫu cho giọng văn, bỏ phí cấu trúc mà nhóm đã thích."
       }
     ],
     "answer": [
       "A"
     ],
-    "keywords": [],
-    "tip": "",
-    "asks": "",
+    "keywords": [
+      {
+        "stem": "a prior newsletter the team liked",
+        "option": "match its tone and structure"
+      }
+    ],
+    "tip": "Đề có \"có sẵn bản mẫu được thích + nội dung mới\" thì chọn \"đưa mẫu, yêu cầu theo giọng và cấu trúc, kèm nội dung mới cụ thể\".",
+    "asks": "Dùng ví dụ mẫu trong prompt.",
     "lessonRef": "prompting/few-shot-examples",
-    "trapTags": []
+    "trapTags": [
+      "partial-fix",
+      "plausible-but-unrelated"
+    ]
   },
   {
     "id": "ccao-f-x-008",
@@ -373,7 +447,7 @@
       {
         "key": "B",
         "en": "Opus, because it is positioned as the most capable for advanced reasoning on complex specialized tasks.",
-        "vi": "Opus, because it is positioned as the most capable for advanced reasoning on complex specialized tasks.",
+        "vi": "Opus, vì được định vị là model mạnh nhất cho suy luận nâng cao trên tác vụ chuyên sâu phức tạp.",
         "why": "Đúng. Opus, vì được định vị là model mạnh nhất cho suy luận nâng cao trên tác vụ chuyên sâu phức tạp."
       },
       {
@@ -392,11 +466,19 @@
     "answer": [
       "B"
     ],
-    "keywords": [],
-    "tip": "",
-    "asks": "",
+    "keywords": [
+      {
+        "stem": "genuinely requires multi-step reasoning over an extended chain of thought",
+        "option": "most capable for advanced reasoning"
+      }
+    ],
+    "tip": "Đề có \"bài toán phức tạp, suy luận nhiều bước\" thì chọn \"Opus\".",
+    "asks": "Chọn model cho suy luận phức tạp.",
     "lessonRef": "models-context/choosing-a-model",
-    "trapTags": []
+    "trapTags": [
+      "model-mismatch",
+      "absolute-wording"
+    ]
   },
   {
     "id": "ccao-f-x-009",
@@ -434,18 +516,25 @@
       {
         "key": "D",
         "en": "Define the purpose of the Project and the recurring tasks it must support.",
-        "vi": "Define the purpose of the Project and the recurring tasks it must support.",
+        "vi": "Xác định mục đích của Project và các tác vụ lặp lại mà nó phải hỗ trợ.",
         "why": "Đúng. Xác định mục đích của Project và các tác vụ lặp lại nó phải hỗ trợ. Mọi lựa chọn sau (tài liệu, chỉ dẫn, người tham gia) đều dựa vào đó."
       }
     ],
     "answer": [
       "D"
     ],
-    "keywords": [],
-    "tip": "",
-    "asks": "",
+    "keywords": [
+      {
+        "stem": "Which Project configuration step should be performed first?",
+        "option": "Define the purpose of the Project and the recurring tasks it must support"
+      }
+    ],
+    "tip": "Đề có \"cấu hình Project mới, bước đầu tiên\" thì chọn \"xác định mục đích và tác vụ lặp lại\".",
+    "asks": "Bước đầu khi cấu hình Project.",
     "lessonRef": "projects-skills/what-are-projects",
-    "trapTags": []
+    "trapTags": [
+      "partial-fix"
+    ]
   },
   {
     "id": "ccao-f-x-010",
@@ -483,18 +572,26 @@
       {
         "key": "D",
         "en": "Use Code Execution to perform the calculations and generate the chart, then verify the computed results against the source data before sharing the output.",
-        "vi": "Use Code Execution to perform the calculations and generate the chart, then verify the computed results against the source data before sharing the output.",
+        "vi": "Dùng Code Execution để tính toán và vẽ biểu đồ, rồi đối chiếu kết quả với dữ liệu gốc trước khi chia sẻ.",
         "why": "Đúng. Dùng Code Execution để tính và vẽ biểu đồ, rồi đối chiếu kết quả với dữ liệu gốc trước khi chia sẻ. Tính bằng code chính xác hơn để model ước lượng."
       }
     ],
     "answer": [
       "D"
     ],
-    "keywords": [],
-    "tip": "",
-    "asks": "",
+    "keywords": [
+      {
+        "stem": "compute summary statistics from an uploaded sales data file and produce a chart",
+        "option": "Use Code Execution to perform the calculations and generate the chart"
+      }
+    ],
+    "tip": "Đề có \"tính số liệu từ file và vẽ biểu đồ\" thì chọn \"Code Execution + đối chiếu dữ liệu gốc\".",
+    "asks": "Chọn tính năng cho phân tích dữ liệu.",
     "lessonRef": "features/code-execution-and-files",
-    "trapTags": []
+    "trapTags": [
+      "wrong-feature",
+      "partial-fix"
+    ]
   },
   {
     "id": "ccao-f-x-011",
@@ -507,21 +604,21 @@
     "domain": "prompting",
     "type": "single",
     "stem": {
-      "en": "A business analyst is converting a sticky-note request from a stakeholder into a structured prompt for Claude. Which is the correct order of conversion steps? (1) Confirm the audience and the decision the response must support. (2) Submit the structured prompt to Claude. (3) Identify the underlying task hidden in the sticky-note language. (4) Specify the desired length, tone, and output format. (5) Add the supporting facts and constraints relevant to the task.",
-      "vi": "Một business analyst chuyển yêu cầu ghi vội trên giấy nhớ của stakeholder thành prompt có cấu trúc. Thứ tự đúng là gì? (1) Xác nhận người đọc và quyết định mà câu trả lời phải hỗ trợ. (2) Gửi prompt cho Claude. (3) Xác định tác vụ thật ẩn sau lời ghi vội. (4) Nêu độ dài, giọng văn, định dạng. (5) Thêm dữ kiện và ràng buộc liên quan."
+      "en": "A business analyst is converting a sticky-note request from a stakeholder into a structured prompt for Claude. Which is the correct order of conversion steps?",
+      "vi": "Một business analyst chuyển yêu cầu ghi vội trên giấy nhớ của stakeholder thành prompt có cấu trúc. Thứ tự đúng là gì?"
     },
     "options": [
       {
         "key": "A",
         "en": "3, 5, 1, 4, 2",
-        "vi": "Thêm dữ kiện (5) trước khi biết người đọc (1)",
-        "why": "Sai. Không biết người đọc thì không biết dữ kiện nào liên quan."
+        "vi": "3, 5, 1, 4, 2",
+        "why": "Sai. Thêm dữ kiện (5) trước khi biết người đọc (1): không biết người đọc thì không biết dữ kiện nào liên quan."
       },
       {
         "key": "B",
         "en": "1, 3, 5, 4, 2",
-        "vi": "Xác định người đọc (1) trước khi hiểu tác vụ (3)",
-        "why": "Sai. Phải biết việc gì đã."
+        "vi": "1, 3, 5, 4, 2",
+        "why": "Sai. Xác định người đọc (1) trước khi hiểu tác vụ (3): phải biết việc gì đã."
       },
       {
         "key": "C",
@@ -532,18 +629,42 @@
       {
         "key": "D",
         "en": "2, 3, 1, 5, 4",
-        "vi": "Gửi prompt (2) đầu tiên",
-        "why": "Sai. Gửi khi chưa có gì."
+        "vi": "2, 3, 1, 5, 4",
+        "why": "Sai. Gửi prompt (2) đầu tiên: gửi khi chưa có gì."
       }
     ],
     "answer": [
       "C"
     ],
     "keywords": [],
-    "tip": "",
-    "asks": "",
+    "tip": "Đề có \"biến yêu cầu ghi vội thành prompt\" thì chọn \"tác vụ → người đọc → dữ kiện → định dạng → gửi\".",
+    "asks": "Thứ tự dựng prompt có cấu trúc.",
     "lessonRef": "prompting/structure-and-format",
-    "trapTags": []
+    "trapTags": [
+      "misread-constraint"
+    ],
+    "steps": [
+      {
+        "en": "Confirm the audience and the decision the response must support.",
+        "vi": "Xác nhận người đọc và quyết định mà câu trả lời phải hỗ trợ."
+      },
+      {
+        "en": "Submit the structured prompt to Claude.",
+        "vi": "Gửi prompt cho Claude."
+      },
+      {
+        "en": "Identify the underlying task hidden in the sticky-note language.",
+        "vi": "Xác định tác vụ thật ẩn sau lời ghi vội."
+      },
+      {
+        "en": "Specify the desired length, tone, and output format.",
+        "vi": "Nêu độ dài, giọng văn, định dạng."
+      },
+      {
+        "en": "Add the supporting facts and constraints relevant to the task.",
+        "vi": "Thêm dữ kiện và ràng buộc liên quan."
+      }
+    ]
   },
   {
     "id": "ccao-f-x-012",
@@ -581,18 +702,25 @@
       {
         "key": "D",
         "en": "a structured table with one record per row and one metric per column, sorted by region",
-        "vi": "a structured table with one record per row and one metric per column, sorted by region",
+        "vi": "Bảng có cấu trúc, mỗi dòng một bản ghi, mỗi cột một chỉ số, sắp theo vùng",
         "why": "Đúng. Bảng có cấu trúc: mỗi dòng một bản ghi, mỗi cột một chỉ số, sắp theo vùng. Dữ liệu nhiều bản ghi cùng chỉ số thì bảng dễ so sánh nhất."
       }
     ],
     "answer": [
       "D"
     ],
-    "keywords": [],
-    "tip": "",
-    "asks": "",
+    "keywords": [
+      {
+        "stem": "summarize 200 weekly metric records across multiple regions",
+        "option": "a structured table with one record per row and one metric per column"
+      }
+    ],
+    "tip": "Đề có \"nhiều bản ghi cùng bộ chỉ số\" thì chọn \"bảng: dòng là bản ghi, cột là chỉ số\".",
+    "asks": "Chọn định dạng output cho dữ liệu nhiều bản ghi.",
     "lessonRef": "prompting/structure-and-format",
-    "trapTags": []
+    "trapTags": [
+      "plausible-but-unrelated"
+    ]
   },
   {
     "id": "ccao-f-x-013",
@@ -621,20 +749,20 @@
       {
         "key": "B",
         "en": "drafting an internal training summary from approved internal documentation",
-        "vi": "drafting an internal training summary from approved internal documentation",
+        "vi": "Soạn tóm tắt đào tạo nội bộ từ tài liệu nội bộ đã được duyệt",
         "why": "Đúng. Tóm tắt tài liệu đào tạo nội bộ từ tài liệu đã duyệt (B) và tổng hợp chủ đề từ phản hồi khách hàng đã duyệt theo quy tắc gộp dữ liệu (C): dữ liệu được phép, rủi ro thấp, không thay con người quyết định việc hệ trọng."
       },
       {
         "key": "C",
         "en": "synthesizing themes across approved customer feedback under aggregation rules",
-        "vi": "synthesizing themes across approved customer feedback under aggregation rules",
+        "vi": "Tổng hợp chủ đề từ phản hồi khách hàng đã được duyệt, theo quy tắc gộp dữ liệu",
         "why": "Đúng. Tóm tắt tài liệu đào tạo nội bộ từ tài liệu đã duyệt (B) và tổng hợp chủ đề từ phản hồi khách hàng đã duyệt theo quy tắc gộp dữ liệu (C): dữ liệu được phép, rủi ro thấp, không thay con người quyết định việc hệ trọng."
       },
       {
         "key": "D",
         "en": "drafting a legal summary an attorney reviews before sharing with a client",
         "vi": "Soạn tóm tắt pháp lý cho luật sư duyệt trước khi gửi khách",
-        "why": "Sai. Sai theo đề vì là tư vấn pháp lý gửi khách hàng, lĩnh vực rủi ro cao. (Có luật sư duyệt nên có thể tranh luận, nhưng đề coi đây là vùng hạn chế.)"
+        "why": "Sai. Tư vấn pháp lý gửi cho khách hàng là lĩnh vực rủi ro cao; dù có luật sư duyệt, đề xếp đây vào vùng cần hạn chế."
       },
       {
         "key": "E",
@@ -647,11 +775,23 @@
       "B",
       "C"
     ],
-    "keywords": [],
-    "tip": "",
-    "asks": "",
+    "keywords": [
+      {
+        "stem": "acceptable for the team to pursue",
+        "option": "drafting an internal training summary from approved internal documentation"
+      },
+      {
+        "stem": "proposed Claude use cases",
+        "option": "synthesizing themes across approved customer feedback under aggregation rules"
+      }
+    ],
+    "tip": "Đề có \"use case nào chấp nhận được\" thì chọn \"dữ liệu đã duyệt, rủi ro thấp, không quyết định thay người\".",
+    "asks": "Phân loại use case theo chính sách AI.",
     "lessonRef": "responsible-use/ai-policy",
-    "trapTags": []
+    "trapTags": [
+      "skip-governance",
+      "remove-human-review"
+    ]
   },
   {
     "id": "ccao-f-x-014",
@@ -671,7 +811,7 @@
       {
         "key": "A",
         "en": "Set up each Project with its own distinct memory context, knowledge sources, and instructions, and verify that information from one Project does not appear in the other Project’s responses.",
-        "vi": "Set up each Project with its own distinct memory context, knowledge sources, and instructions, and verify that information from one Project does not appear in the other Project’s responses.",
+        "vi": "Mỗi Project có bộ nhớ, nguồn tri thức và chỉ dẫn riêng, và kiểm tra rằng thông tin của Project này không xuất hiện trong câu trả lời của Project kia.",
         "why": "Đúng. Mỗi Project có bộ nhớ, nguồn tri thức và chỉ dẫn riêng, và kiểm tra rằng thông tin của Project này không xuất hiện trong câu trả lời của Project kia."
       },
       {
@@ -696,11 +836,19 @@
     "answer": [
       "A"
     ],
-    "keywords": [],
-    "tip": "",
-    "asks": "",
+    "keywords": [
+      {
+        "stem": "prevents context bleed between the two engagements",
+        "option": "its own distinct memory context, knowledge sources, and instructions"
+      }
+    ],
+    "tip": "Đề có \"hai khách hàng, tránh lẫn ngữ cảnh\" thì chọn \"mỗi khách một Project riêng hoàn toàn + kiểm tra chéo\".",
+    "asks": "Tách ngữ cảnh giữa các Project.",
     "lessonRef": "projects-skills/memory-and-incognito",
-    "trapTags": []
+    "trapTags": [
+      "wrong-layer",
+      "partial-fix"
+    ]
   },
   {
     "id": "ccao-f-x-015",
@@ -738,18 +886,25 @@
       {
         "key": "D",
         "en": "a prompt that names a topic but does not state the task, audience, or required output structure",
-        "vi": "a prompt that names a topic but does not state the task, audience, or required output structure",
+        "vi": "Prompt chỉ nêu chủ đề mà không nêu tác vụ, người đọc hay cấu trúc output cần có",
         "why": "Đúng. Prompt chỉ nêu chủ đề mà không nêu tác vụ, người đọc hay cấu trúc output. Thiếu cả ba thì Claude phải tự đoán mọi thứ."
       }
     ],
     "answer": [
       "D"
     ],
-    "keywords": [],
-    "tip": "",
-    "asks": "",
+    "keywords": [
+      {
+        "stem": "most often produces vague or off-target output",
+        "option": "does not state the task, audience, or required output structure"
+      }
+    ],
+    "tip": "Đề có \"output mơ hồ, lạc đề\" thì chọn \"prompt chỉ có chủ đề, thiếu tác vụ, người đọc, định dạng\".",
+    "asks": "Nguyên nhân output mơ hồ.",
     "lessonRef": "prompting/audience-and-context",
-    "trapTags": []
+    "trapTags": [
+      "partial-fix"
+    ]
   },
   {
     "id": "ccao-f-x-016",
@@ -787,18 +942,26 @@
       {
         "key": "D",
         "en": "The recommendation reflects selective use of the sources and should be re-prompted to address the transition costs and service-level concern.",
-        "vi": "The recommendation reflects selective use of the sources and should be re-prompted to address the transition costs and service-level concern.",
+        "vi": "Khuyến nghị dùng nguồn có chọn lọc và cần prompt lại để xử lý chi phí chuyển đổi và mối lo về mức dịch vụ.",
         "why": "Đúng. Khuyến nghị dùng nguồn có chọn lọc (bỏ thông tin bất lợi) và cần prompt lại để xử lý chi phí chuyển đổi và mối lo mức dịch vụ."
       }
     ],
     "answer": [
       "D"
     ],
-    "keywords": [],
-    "tip": "",
-    "asks": "",
+    "keywords": [
+      {
+        "stem": "neither of which appears in the recommendation",
+        "option": "reflects selective use of the sources"
+      }
+    ],
+    "tip": "Đề có \"nguồn có thông tin bất lợi mà kết luận bỏ qua\" thì chọn \"dùng nguồn chọn lọc, prompt lại để xử lý phần bị bỏ\".",
+    "asks": "Phát hiện việc dùng nguồn có chọn lọc.",
     "lessonRef": "reliability/verify-against-source",
-    "trapTags": []
+    "trapTags": [
+      "partial-fix",
+      "plausible-but-unrelated"
+    ]
   },
   {
     "id": "ccao-f-x-017",
@@ -836,18 +999,26 @@
       {
         "key": "D",
         "en": "Map each numbered requirement in the RFP to a section of the summary and confirm that each requirement is represented.",
-        "vi": "Map each numbered requirement in the RFP to a section of the summary and confirm that each requirement is represented.",
+        "vi": "Đối chiếu từng yêu cầu đánh số trong RFP với một phần của bản tóm tắt và xác nhận yêu cầu nào cũng có mặt.",
         "why": "Đúng. Đối chiếu từng yêu cầu đánh số trong RFP với một phần của bản tóm tắt và xác nhận yêu cầu nào cũng có mặt."
       }
     ],
     "answer": [
       "D"
     ],
-    "keywords": [],
-    "tip": "",
-    "asks": "",
+    "keywords": [
+      {
+        "stem": "The RFP lists twelve numbered requirements",
+        "option": "Map each numbered requirement in the RFP to a section of the summary"
+      }
+    ],
+    "tip": "Đề có \"nguồn có danh sách yêu cầu đánh số\" thì chọn \"đối chiếu từng mục, không lấy mẫu\".",
+    "asks": "Kiểm tra độ đầy đủ so với nguồn.",
     "lessonRef": "reliability/verify-against-source",
-    "trapTags": []
+    "trapTags": [
+      "partial-fix",
+      "ai-self-check"
+    ]
   },
   {
     "id": "ccao-f-x-018",
@@ -873,7 +1044,7 @@
       {
         "key": "B",
         "en": "Confirm the data classification of the source and the team's permission to use it.",
-        "vi": "Confirm the data classification of the source and the team's permission to use it.",
+        "vi": "Xác nhận mức phân loại dữ liệu của nguồn và quyền của nhóm được dùng nguồn đó.",
         "why": "Đúng. Xác nhận phân loại dữ liệu của nguồn và quyền của nhóm được dùng nó (B); xác nhận Connector có trong danh sách nhà cung cấp được IT phê duyệt (E). Hai bước này là điều kiện quản trị bắt buộc."
       },
       {
@@ -891,7 +1062,7 @@
       {
         "key": "E",
         "en": "Confirm the Connector is on the approved-vendor list maintained by IT.",
-        "vi": "Confirm the Connector is on the approved-vendor list maintained by IT.",
+        "vi": "Xác nhận Connector có trong danh sách nhà cung cấp được IT phê duyệt.",
         "why": "Đúng. Xác nhận phân loại dữ liệu của nguồn và quyền của nhóm được dùng nó (B); xác nhận Connector có trong danh sách nhà cung cấp được IT phê duyệt (E). Hai bước này là điều kiện quản trị bắt buộc."
       }
     ],
@@ -899,11 +1070,23 @@
       "B",
       "E"
     ],
-    "keywords": [],
-    "tip": "",
-    "asks": "",
+    "keywords": [
+      {
+        "stem": "BEFORE authorizing a new Connector",
+        "option": "Confirm the data classification of the source"
+      },
+      {
+        "stem": "planning steps before authorizing any connection",
+        "option": "Confirm the Connector is on the approved-vendor list"
+      }
+    ],
+    "tip": "Đề có \"việc phải xong trước khi cấp quyền Connector\" thì chọn \"phân loại dữ liệu + có trong danh sách phê duyệt\".",
+    "asks": "Điều kiện quản trị trước khi kết nối.",
     "lessonRef": "features/connectors",
-    "trapTags": []
+    "trapTags": [
+      "skip-governance",
+      "plausible-but-unrelated"
+    ]
   },
   {
     "id": "ccao-f-x-019",
@@ -929,13 +1112,13 @@
       {
         "key": "B",
         "en": "Verify the source of the Skill against the organization's approved-Skill list before enabling it within claude.ai or any Project the team uses for its work.",
-        "vi": "Verify the source of the Skill against the organization's approved-Skill list before enabling it within claude.ai or any Project the team uses for its work.",
+        "vi": "Đối chiếu nguồn của Skill với danh sách Skill được tổ chức phê duyệt trước khi bật trên claude.ai hoặc trong Project nhóm dùng.",
         "why": "Đúng. Đối chiếu nguồn của Skill với danh sách Skill được tổ chức phê duyệt (B) và xem quyền, năng lực Skill yêu cầu có phù hợp với nhiệm vụ không (C)."
       },
       {
         "key": "C",
         "en": "Review the permissions and capabilities the Skill requests and confirm that the requested access is appropriate for the task the Skill is intended to perform.",
-        "vi": "Review the permissions and capabilities the Skill requests and confirm that the requested access is appropriate for the task the Skill is intended to perform.",
+        "vi": "Xem các quyền và năng lực Skill yêu cầu, xác nhận quyền truy cập đó phù hợp với nhiệm vụ của Skill.",
         "why": "Đúng. Đối chiếu nguồn của Skill với danh sách Skill được tổ chức phê duyệt (B) và xem quyền, năng lực Skill yêu cầu có phù hợp với nhiệm vụ không (C)."
       },
       {
@@ -955,11 +1138,23 @@
       "B",
       "C"
     ],
-    "keywords": [],
-    "tip": "",
-    "asks": "",
+    "keywords": [
+      {
+        "stem": "provided by an unfamiliar third party",
+        "option": "Verify the source of the Skill against the organization's approved-Skill list"
+      },
+      {
+        "stem": "sound trust decision",
+        "option": "Review the permissions and capabilities the Skill requests"
+      }
+    ],
+    "tip": "Đề có \"Skill của bên thứ ba lạ\" thì chọn \"đối chiếu danh sách phê duyệt\" và \"xem quyền Skill yêu cầu\".",
+    "asks": "Kiểm tra độ tin cậy của Skill.",
     "lessonRef": "projects-skills/skills",
-    "trapTags": []
+    "trapTags": [
+      "skip-governance",
+      "plausible-but-unrelated"
+    ]
   },
   {
     "id": "ccao-f-x-020",
@@ -979,7 +1174,7 @@
       {
         "key": "A",
         "en": "Enable Memory and use the import capability to bring relevant context from the other AI service into Claude as a starting point for the project’s work.",
-        "vi": "Enable Memory and use the import capability to bring relevant context from the other AI service into Claude as a starting point for the project’s work.",
+        "vi": "Bật Memory và dùng tính năng import để đưa ngữ cảnh liên quan từ dịch vụ AI kia vào Claude làm điểm khởi đầu cho dự án.",
         "why": "Đúng. Bật Memory và dùng tính năng import để đưa ngữ cảnh liên quan từ dịch vụ AI kia vào Claude làm điểm khởi đầu."
       },
       {
@@ -1004,11 +1199,18 @@
     "answer": [
       "A"
     ],
-    "keywords": [],
-    "tip": "",
-    "asks": "",
+    "keywords": [
+      {
+        "stem": "reduces repetitive context-setting between sessions",
+        "option": "Enable Memory and use the import capability"
+      }
+    ],
+    "tip": "Đề có \"đỡ phải nhắc lại ngữ cảnh giữa các phiên\" thì chọn \"Memory (kèm import nếu chuyển từ dịch vụ khác)\".",
+    "asks": "Duy trì ngữ cảnh giữa các phiên.",
     "lessonRef": "projects-skills/memory-and-incognito",
-    "trapTags": []
+    "trapTags": [
+      "wrong-feature"
+    ]
   },
   {
     "id": "ccao-f-x-021",
@@ -1046,18 +1248,25 @@
       {
         "key": "D",
         "en": "an Artifact, which presents standalone editable content in a dedicated side panel for iteration",
-        "vi": "an Artifact, which presents standalone editable content in a dedicated side panel for iteration",
+        "vi": "Artifact, vì hiển thị nội dung độc lập, chỉnh sửa được trong một khung riêng để lặp lại",
         "why": "Đúng. Artifact, vì hiển thị nội dung độc lập, chỉnh sửa được trong một khung riêng để lặp lại và chia sẻ."
       }
     ],
     "answer": [
       "D"
     ],
-    "keywords": [],
-    "tip": "",
-    "asks": "",
+    "keywords": [
+      {
+        "stem": "the team will iterate on and share",
+        "option": "an Artifact, which presents standalone editable content"
+      }
+    ],
+    "tip": "Đề có \"prototype để chỉnh tiếp và chia sẻ\" thì chọn \"Artifact\".",
+    "asks": "Chọn tính năng cho sản phẩm cần chỉnh và chia sẻ.",
     "lessonRef": "features/artifacts",
-    "trapTags": []
+    "trapTags": [
+      "wrong-feature"
+    ]
   },
   {
     "id": "ccao-f-x-022",
@@ -1070,15 +1279,15 @@
     "domain": "ai-fluency",
     "type": "single",
     "stem": {
-      "en": "You are running an optimization pass on a recurring workflow. Which is the correct order of optimization steps? (1) Apply targeted optimization to the bottleneck step. (2) Roll out the optimized workflow to the broader team and document the change. (3) Identify the bottleneck step using measured time per step and queue length. (4) Map the current workflow steps, owners, and decision points. (5) Pilot the change with a small group and measure the effect against the prior baseline.",
-      "vi": "Bạn tối ưu một quy trình lặp lại. Thứ tự đúng là gì? (1) Tối ưu có mục tiêu ở bước nghẽn. (2) Triển khai rộng và ghi tài liệu. (3) Xác định bước nghẽn bằng thời gian đo được mỗi bước và độ dài hàng chờ. (4) Vẽ các bước hiện tại, người phụ trách và điểm quyết định. (5) Pilot với nhóm nhỏ và đo so với baseline."
+      "en": "You are running an optimization pass on a recurring workflow. Which is the correct order of optimization steps?",
+      "vi": "Bạn tối ưu một quy trình lặp lại. Thứ tự đúng là gì?"
     },
     "options": [
       {
         "key": "A",
         "en": "1, 4, 3, 5, 2",
-        "vi": "Tối ưu (1) trước khi vẽ và tìm nghẽn",
-        "why": "Sai. Chưa biết sửa chỗ nào."
+        "vi": "1, 4, 3, 5, 2",
+        "why": "Sai. Tối ưu (1) trước khi vẽ và tìm nghẽn: chưa biết sửa chỗ nào."
       },
       {
         "key": "B",
@@ -1089,24 +1298,48 @@
       {
         "key": "C",
         "en": "3, 4, 1, 5, 2",
-        "vi": "Tìm nghẽn (3) trước khi vẽ quy trình (4)",
-        "why": "Sai. Cần bản đồ các bước để đo."
+        "vi": "3, 4, 1, 5, 2",
+        "why": "Sai. Tìm nghẽn (3) trước khi vẽ quy trình (4): cần bản đồ các bước để đo."
       },
       {
         "key": "D",
         "en": "4, 1, 3, 5, 2",
-        "vi": "Tối ưu (1) trước khi tìm nghẽn (3)",
-        "why": "Sai. Tối ưu mù."
+        "vi": "4, 1, 3, 5, 2",
+        "why": "Sai. Tối ưu (1) trước khi tìm nghẽn (3): tối ưu mù."
       }
     ],
     "answer": [
       "B"
     ],
     "keywords": [],
-    "tip": "",
-    "asks": "",
+    "tip": "Đề có \"tối ưu quy trình lặp lại\" thì chọn \"vẽ quy trình → tìm nghẽn → sửa nghẽn → pilot đo → triển khai\".",
+    "asks": "Thứ tự tối ưu quy trình.",
     "lessonRef": "ai-fluency/delegation",
-    "trapTags": []
+    "trapTags": [
+      "change-everything"
+    ],
+    "steps": [
+      {
+        "en": "Apply targeted optimization to the bottleneck step.",
+        "vi": "Tối ưu có mục tiêu ở bước nghẽn."
+      },
+      {
+        "en": "Roll out the optimized workflow to the broader team and document the change.",
+        "vi": "Triển khai rộng và ghi tài liệu."
+      },
+      {
+        "en": "Identify the bottleneck step using measured time per step and queue length.",
+        "vi": "Xác định bước nghẽn bằng thời gian đo được mỗi bước và độ dài hàng chờ."
+      },
+      {
+        "en": "Map the current workflow steps, owners, and decision points.",
+        "vi": "Vẽ các bước hiện tại, người phụ trách và điểm quyết định."
+      },
+      {
+        "en": "Pilot the change with a small group and measure the effect against the prior baseline.",
+        "vi": "Pilot với nhóm nhỏ và đo so với baseline."
+      }
+    ]
   },
   {
     "id": "ccao-f-x-023",
@@ -1126,7 +1359,7 @@
       {
         "key": "A",
         "en": "Remove or redact the government identifier and the home address before submitting the prompt, since neither is necessary for a summary of the issue.",
-        "vi": "Remove or redact the government identifier and the home address before submitting the prompt, since neither is necessary for a summary of the issue.",
+        "vi": "Xoá hoặc che số định danh chính phủ và địa chỉ nhà trước khi gửi prompt, vì cả hai đều không cần cho bản tóm tắt sự cố.",
         "why": "Đúng. Xoá hoặc che số định danh và địa chỉ nhà trước khi gửi, vì cả hai không cần cho bản tóm tắt sự cố."
       },
       {
@@ -1139,7 +1372,7 @@
         "key": "C",
         "en": "Submit only the description of the issue and add the customer's name for context, since the description plus a name is sufficient to produce a summary.",
         "vi": "Chỉ gửi mô tả sự cố và thêm tên",
-        "why": "Sai. Theo key là chưa tốt bằng A; câu hỏi nhấn vào việc loại bỏ đúng hai trường nhạy cảm không cần thiết."
+        "why": "Sai. Thêm tên khách là thông tin bản tóm tắt sự cố không cần; đề nhấn vào việc loại đúng các trường nhạy cảm không cần thiết."
       },
       {
         "key": "D",
@@ -1151,11 +1384,19 @@
     "answer": [
       "A"
     ],
-    "keywords": [],
-    "tip": "",
-    "asks": "",
+    "keywords": [
+      {
+        "stem": "The summary the associate needs is about the issue",
+        "option": "Remove or redact the government identifier and the home address"
+      }
+    ],
+    "tip": "Đề có \"hồ sơ có dữ liệu định danh nhạy cảm, việc chỉ cần nội dung\" thì chọn \"che hoặc bỏ dữ liệu nhạy cảm trước khi gửi\".",
+    "asks": "Tối thiểu dữ liệu trong prompt.",
     "lessonRef": "responsible-use/data-minimization",
-    "trapTags": []
+    "trapTags": [
+      "partial-fix",
+      "plausible-but-unrelated"
+    ]
   },
   {
     "id": "ccao-f-x-024",
@@ -1181,7 +1422,7 @@
       {
         "key": "B",
         "en": "Decline the autonomous-approval design and propose Claude triage refunds into auto-approve (low-risk), human-approve (standard), and escalate-to-supervisor (high-risk) lanes.",
-        "vi": "Decline the autonomous-approval design and propose Claude triage refunds into auto-approve (low-risk), human-approve (standard), and escalate-to-supervisor (high-risk) lanes.",
+        "vi": "Từ chối thiết kế tự duyệt và đề xuất Claude phân luồng hoàn tiền: tự duyệt (rủi ro thấp), người duyệt (chuẩn) và chuyển cấp trên (rủi ro cao).",
         "why": "Đúng. Từ chối thiết kế tự duyệt toàn bộ, đề xuất Claude phân luồng: tự duyệt (rủi ro thấp), người duyệt (chuẩn) và chuyển cấp trên (rủi ro cao). Vừa giảm thời gian vừa giữ con người ở chỗ rủi ro."
       },
       {
@@ -1200,11 +1441,19 @@
     "answer": [
       "B"
     ],
-    "keywords": [],
-    "tip": "",
-    "asks": "",
+    "keywords": [
+      {
+        "stem": "a small percentage of refunds in audits historically required correction",
+        "option": "triage refunds into auto-approve (low-risk), human-approve (standard), and escalate-to-supervisor (high-risk) lanes"
+      }
+    ],
+    "tip": "Đề có \"khối lượng lớn, cần nhanh, vẫn có sai sót\" thì chọn \"phân luồng theo rủi ro, giữ người ở luồng rủi ro\".",
+    "asks": "Giữ giám sát của con người theo mức rủi ro.",
     "lessonRef": "responsible-use/human-oversight",
-    "trapTags": []
+    "trapTags": [
+      "remove-human-review",
+      "excessive-review"
+    ]
   },
   {
     "id": "ccao-f-x-025",
@@ -1217,15 +1466,15 @@
     "domain": "models-context",
     "type": "single",
     "stem": {
-      "en": "You are a knowledge worker transitioning from a long, drifting conversation into a fresh focused session. Which is the correct order of transition steps? (1) Begin a new chat and paste the summary as its starting context. (2) Summarize the goals, key decisions, and open questions from the long conversation. (3) Identify which references should persist beyond the current chat. (4) Move persistent references into a Project’s knowledge base or attach them as needed. (5) Confirm the new chat is on-task before continuing the work.",
-      "vi": "Bạn chuyển từ một cuộc hội thoại dài, lan man sang một phiên mới tập trung. Thứ tự đúng là gì? (1) Mở chat mới và dán bản tóm tắt làm ngữ cảnh đầu. (2) Tóm tắt mục tiêu, quyết định chính và câu hỏi còn mở từ cuộc hội thoại dài. (3) Xác định tài liệu tham chiếu nào cần giữ lâu dài. (4) Đưa các tài liệu đó vào knowledge base của Project hoặc đính kèm. (5) Kiểm tra chat mới đúng hướng trước khi làm tiếp."
+      "en": "You are a knowledge worker transitioning from a long, drifting conversation into a fresh focused session. Which is the correct order of transition steps?",
+      "vi": "Bạn chuyển từ một cuộc hội thoại dài, lan man sang một phiên mới tập trung. Thứ tự đúng là gì?"
     },
     "options": [
       {
         "key": "A",
         "en": "1, 2, 3, 4, 5",
-        "vi": "Mở chat mới (1) trước khi có tóm tắt",
-        "why": "Sai. Không có gì để dán."
+        "vi": "1, 2, 3, 4, 5",
+        "why": "Sai. Mở chat mới (1) trước khi có tóm tắt: không có gì để dán."
       },
       {
         "key": "B",
@@ -1236,24 +1485,48 @@
       {
         "key": "C",
         "en": "2, 4, 3, 1, 5",
-        "vi": "Đưa tài liệu vào Project (4) trước khi xác định tài liệu nào (3)",
-        "why": "Sai. Sai thứ tự."
+        "vi": "2, 4, 3, 1, 5",
+        "why": "Sai. Đưa tài liệu vào Project (4) trước khi xác định tài liệu nào (3): sai thứ tự."
       },
       {
         "key": "D",
         "en": "3, 2, 4, 1, 5",
-        "vi": "Chọn tài liệu (3) trước khi tóm tắt (2)",
-        "why": "Sai. Theo key, tóm tắt trước mới thấy tài liệu nào còn cần."
+        "vi": "3, 2, 4, 1, 5",
+        "why": "Sai. Chọn tài liệu (3) trước khi tóm tắt (2): phải tóm tắt trước mới thấy tài liệu nào còn cần."
       }
     ],
     "answer": [
       "B"
     ],
     "keywords": [],
-    "tip": "",
-    "asks": "",
+    "tip": "Đề có \"chuyển từ chat dài sang phiên mới\" thì chọn \"tóm tắt → chọn tài liệu giữ lại → đưa vào Project → mở chat mới → kiểm tra\".",
+    "asks": "Thứ tự chuyển sang phiên mới.",
     "lessonRef": "models-context/long-conversations",
-    "trapTags": []
+    "trapTags": [
+      "partial-fix"
+    ],
+    "steps": [
+      {
+        "en": "Begin a new chat and paste the summary as its starting context.",
+        "vi": "Mở chat mới và dán bản tóm tắt làm ngữ cảnh đầu."
+      },
+      {
+        "en": "Summarize the goals, key decisions, and open questions from the long conversation.",
+        "vi": "Tóm tắt mục tiêu, quyết định chính và câu hỏi còn mở từ cuộc hội thoại dài."
+      },
+      {
+        "en": "Identify which references should persist beyond the current chat.",
+        "vi": "Xác định tài liệu tham chiếu nào cần giữ lâu dài."
+      },
+      {
+        "en": "Move persistent references into a Project’s knowledge base or attach them as needed.",
+        "vi": "Đưa các tài liệu đó vào knowledge base của Project hoặc đính kèm."
+      },
+      {
+        "en": "Confirm the new chat is on-task before continuing the work.",
+        "vi": "Kiểm tra chat mới đúng hướng trước khi làm tiếp."
+      }
+    ]
   },
   {
     "id": "ccao-f-x-026",

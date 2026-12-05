@@ -140,7 +140,13 @@ for (const { file, certSlug, kind, domain: fileDomain, range } of files) {
           const so = src.opts.find((x) => x.k === o.key);
           if (so && norm(so.t) !== norm(o.en)) err(`đáp án ${o.key}: chữ tiếng Anh khác bản gốc`);
         }
-        if (norm(src.q) !== norm(q.stem.en)) err("stem.en khác đề gốc");
+        // Câu sắp xếp đã làm giàu: các bước (1)…(n) tách ra `steps`, phần đầu đề giữ trong stem.en.
+        if (q.steps) {
+          if (!norm(src.q).startsWith(norm(q.stem.en))) err("stem.en không khớp phần đầu đề gốc");
+          q.steps.forEach((s, i) => {
+            if (!norm(src.q).includes(`(${i + 1}) ${norm(s.en)}`)) err(`bước ${i + 1}: chữ tiếng Anh khác đề gốc`);
+          });
+        } else if (norm(src.q) !== norm(q.stem.en)) err("stem.en khác đề gốc");
       }
     }
     if (!q.id) err("thiếu id");
