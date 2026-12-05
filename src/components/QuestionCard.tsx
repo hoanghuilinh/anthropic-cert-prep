@@ -21,12 +21,15 @@ const ID_TITLE: Record<Question["source"], string> = {
   ai: "Câu do Claude tự viết",
 };
 
+const POSITION_LABELS = ["A", "B", "C", "D", "E", "F"] as const;
+
 export function QuestionCard({
   q,
   domain,
   showViGlobal,
   onAnswered,
   review,
+  order,
 }: {
   q: Question;
   domain?: Domain;
@@ -34,6 +37,11 @@ export function QuestionCard({
   onAnswered?: (correct: boolean, picked: OptionKey[]) => void;
   /** Chế độ xem lại (sau khi thi): hiện sẵn lựa chọn đã nộp và toàn bộ giải thích. */
   review?: OptionKey[];
+  /**
+   * Thứ tự hiển thị đáp án (Thi thử xáo đáp án). Khi có, chữ cái hiển thị theo vị trí
+   * (A, B, C…) thay vì mã gốc; dữ liệu chấm điểm vẫn dùng mã gốc.
+   */
+  order?: OptionKey[];
 }) {
   const [picked, setPicked] = useState<OptionKey[]>(review ?? []);
   const [checked, setChecked] = useState(review !== undefined);
@@ -43,6 +51,11 @@ export function QuestionCard({
   const showVi = viOverride ?? showViGlobal;
 
   const isMulti = q.type === "multi";
+  const options = order
+    ? order.map((k) => q.options.find((o) => o.key === k)).filter((o): o is Question["options"][number] => !!o)
+    : q.options;
+  const labelOf = (key: OptionKey) => (order ? POSITION_LABELS[options.findIndex((o) => o.key === key)] : key);
+  const answerLabels = q.answer.map(labelOf).sort().join(", ");
   const correct = picked.length === q.answer.length && q.answer.every((k) => picked.includes(k));
 
   const check = (keys: OptionKey[]) => {
@@ -103,7 +116,7 @@ export function QuestionCard({
       )}
 
       <ul className="options">
-        {q.options.map((o) => {
+        {options.map((o) => {
           const isPicked = picked.includes(o.key);
           const isAnswer = q.answer.includes(o.key);
           const state = checked ? (isAnswer ? "is-correct" : isPicked ? "is-wrong" : "is-dim") : isPicked ? "is-picked" : "";
@@ -116,7 +129,7 @@ export function QuestionCard({
                 aria-pressed={isPicked}
                 disabled={checked}
               >
-                <span className={`option-key${isMulti ? " is-square" : ""}`}>{o.key}</span>
+                <span className={`option-key${isMulti ? " is-square" : ""}`}>{labelOf(o.key)}</span>
                 <span className="option-body">
                   <span className="en">
                     <RichText text={o.en} marks={isAnswer ? optionMarks : []} />
@@ -147,8 +160,8 @@ export function QuestionCard({
             {correct
               ? "Chính xác!"
               : picked.length === 0
-                ? `Bỏ trống. Đáp án: ${q.answer.join(", ")}`
-                : `Chưa đúng. Đáp án: ${q.answer.join(", ")}`}
+                ? `Bỏ trống. Đáp án: ${answerLabels}`
+                : `Chưa đúng. Đáp án: ${answerLabels}`}
           </p>
 
           <dl className="result-grid">

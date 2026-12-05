@@ -84,13 +84,16 @@ export function computeStats(cert: Cert, questions: Pick<Question, "id" | "domai
 
   const answered = latest.size;
   const coverage = questions.length ? answered / questions.length : 0;
-  // Độ chính xác có trọng số theo tỷ trọng domain trong ngân hàng (giống cách ra đề thi thử).
+  // Độ chính xác có trọng số theo tỷ lệ đích của domain (Domain.weight, giống cách ra đề thi thử);
+  // chứng chỉ chưa có trọng số thì theo số câu mỗi domain trong ngân hàng.
+  const weightOf = new Map(cert.domains.map((d) => [d.id, d.weight]));
   let wSum = 0;
   let accSum = 0;
   for (const d of domains) {
     if (d.percent === null) continue;
-    wSum += d.total;
-    accSum += d.total * (d.percent / 100);
+    const w = weightOf.get(d.id) ?? d.total;
+    wSum += w;
+    accSum += w * (d.percent / 100);
   }
   const accuracy = wSum ? accSum / wSum : 0;
 

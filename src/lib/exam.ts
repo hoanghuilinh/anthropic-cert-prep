@@ -1,4 +1,4 @@
-import type { Cert, OptionKey, Question, QuestionSetId, TrapTag } from "./types.ts";
+import type { Cert, Domain, OptionKey, Question, QuestionSetId, TrapTag } from "./types.ts";
 
 /** Trường cần để chấm điểm (đủ với cả Question lẫn QuestionMeta). */
 export type Scorable = Pick<Question, "id" | "domain" | "answer" | "trapTags">;
@@ -21,6 +21,11 @@ export interface ExamSession {
   /** Bộ đề dùng để chọn câu ("all" hoặc mã bộ đề). Bản ghi cũ không có trường này = tất cả. */
   set?: QuestionSetId | "all";
   ids: string[];
+  /**
+   * Thứ tự hiển thị đáp án của từng câu (xáo khi bắt đầu, để không nhớ vị trí).
+   * Bài làm cũ không có trường này = thứ tự gốc. Đáp án lưu theo mã gốc.
+   */
+  order?: Record<string, OptionKey[]>;
   answers: Record<string, OptionKey[]>;
   flags: string[];
   startedAt: number;
@@ -39,7 +44,7 @@ export interface ExamRecord {
   seconds: number;
 }
 
-function shuffle<T>(arr: T[]): T[] {
+export function shuffle<T>(arr: T[]): T[] {
   const a = [...arr];
   for (let i = a.length - 1; i > 0; i--) {
     const j = Math.floor(Math.random() * (i + 1));
@@ -49,27 +54,52 @@ function shuffle<T>(arr: T[]): T[] {
 }
 
 /**
- * Chọn câu theo tỷ lệ domain của ngân hàng câu hỏi (phân bổ phần dư lớn nhất),
- * rồi xáo thứ tự để các domain xen kẽ nhau.
+ * Chọn câu theo tỷ lệ domain rồi xáo thứ tự để các domain xen kẽ nhau.
+ * Tỷ lệ: trọng số đích của domain (Domain.weight, giống đề thật) nếu có, nếu không thì
+ * theo số câu mỗi domain trong pool. Chia bằng phần dư lớn nhất; domain không đủ câu thì
+ * lấy hết và chia phần thiếu cho các domain còn lại theo cùng tỷ lệ.
  */
-export function pickQuestions<T extends Pick<Question, "domain">>(pool: T[], count: number): T[] {
+export function pickQuestions<T extends Pick<Question, "domain">>(
+  pool: T[],
+  count: number,
+  domains: Pick<Domain, "id" | "weight">[] = [],
+): T[] {
   const n = Math.min(count, pool.length);
   const byDomain = new Map<string, T[]>();
   for (const q of pool) byDomain.set(q.domain, [...(byDomain.get(q.domain) ?? []), q]);
+  const weightOf = new Map(domains.map((d) => [d.id, d.weight]));
+  const useWeights = [...byDomain.keys()].every((id) => (weightOf.get(id) ?? 0) > 0);
 
-  const quotas = [...byDomain].map(([domain, qs]) => {
-    const exact = (qs.length / pool.length) * n;
-    return { domain, qs, take: Math.floor(exact), rest: exact - Math.floor(exact) };
-  });
-  let left = n - quotas.reduce((s, x) => s + x.take, 0);
-  for (const x of [...quotas].sort((a, b) => b.rest - a.rest)) {
-    if (left <= 0) break;
-    if (x.take < x.qs.length) {
-      x.take++;
-      left--;
+  const groups = [...byDomain].map(([domain, qs]) => ({
+    domain,
+    qs,
+    weight: useWeights ? weightOf.get(domain)! : qs.length,
+    take: 0,
+  }));
+  let left = n;
+  let open = groups;
+  // Mỗi vòng chia phần còn lại cho các domain còn chỗ; vòng sau chỉ xử lý phần bị giới hạn bởi số câu.
+  while (left > 0 && open.length > 0) {
+    const total = open.reduce((s, g) => s + g.weight, 0);
+    const shares = open.map((g) => {
+      const exact = (g.weight / total) * left;
+      const take = Math.min(Math.floor(exact), g.qs.length - g.take);
+      return { g, take, rest: exact - Math.floor(exact) };
+    });
+    let given = shares.reduce((s, x) => s + x.take, 0);
+    for (const x of shares) x.g.take += x.take;
+    for (const x of [...shares].sort((a, b) => b.rest - a.rest)) {
+      if (given >= left) break;
+      if (x.g.take < x.g.qs.length) {
+        x.g.take++;
+        given++;
+      }
     }
+    if (given === 0) break;
+    left -= given;
+    open = open.filter((g) => g.take < g.qs.length);
   }
-  return shuffle(quotas.flatMap((x) => shuffle(x.qs).slice(0, x.take)));
+  return shuffle(groups.flatMap((g) => shuffle(g.qs).slice(0, g.take)));
 }
 
 export function isCorrect(q: Pick<Question, "answer">, picked: OptionKey[] = []): boolean {

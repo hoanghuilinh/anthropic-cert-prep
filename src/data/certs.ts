@@ -1,7 +1,8 @@
 import type { Cert, CertCode } from "@/lib/types.ts";
 
 // Ưu tiên: CCAO-F làm trước, 4 chứng chỉ còn lại để "Sắp có".
-// Domain CCAO-F rút từ phân tích đề (docs/ccao-f-analysis.md), xếp theo tỷ lệ giảm dần.
+// Domain CCAO-F rút từ phân tích đề (docs/ccao-f-analysis.md), xếp theo tỷ lệ giảm dần;
+// weight là tỷ lệ của domain trong bộ 810 câu team (bỏ nhóm "Khác"), dùng cho Thi thử.
 // Domain của 4 chứng chỉ còn lại vẫn là bản TẠM.
 export const CERTS: Cert[] = [
   {
@@ -11,13 +12,13 @@ export const CERTS: Cert[] = [
     tier: "Foundations",
     status: "active",
     domains: [
-      { id: "projects-skills", name: { en: "Projects, Skills & memory", vi: "Project, Skill và ghi nhớ" } },
-      { id: "reliability", name: { en: "Verifying accuracy", vi: "Kiểm chứng và độ tin cậy" } },
-      { id: "features", name: { en: "Features & tools", vi: "Tính năng và công cụ" } },
-      { id: "prompting", name: { en: "Prompting & output design", vi: "Viết prompt và trình bày kết quả" } },
-      { id: "responsible-use", name: { en: "Responsible use & data", vi: "Sử dụng có trách nhiệm và dữ liệu" } },
-      { id: "models-context", name: { en: "Models & context", vi: "Chọn model và quản lý context" } },
-      { id: "ai-fluency", name: { en: "AI Fluency (4D)", vi: "AI Fluency (4D)" } },
+      { id: "projects-skills", name: { en: "Projects, Skills & memory", vi: "Project, Skill và ghi nhớ" }, weight: 18.9 },
+      { id: "reliability", name: { en: "Verifying accuracy", vi: "Kiểm chứng và độ tin cậy" }, weight: 17.3 },
+      { id: "features", name: { en: "Features & tools", vi: "Tính năng và công cụ" }, weight: 16.9 },
+      { id: "prompting", name: { en: "Prompting & output design", vi: "Viết prompt và trình bày kết quả" }, weight: 16.0 },
+      { id: "responsible-use", name: { en: "Responsible use & data", vi: "Sử dụng có trách nhiệm và dữ liệu" }, weight: 11.1 },
+      { id: "models-context", name: { en: "Models & context", vi: "Chọn model và quản lý context" }, weight: 8.3 },
+      { id: "ai-fluency", name: { en: "AI Fluency (4D)", vi: "AI Fluency (4D)" }, weight: 7.4 },
     ],
   },
   {

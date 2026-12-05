@@ -10,6 +10,7 @@ import {
   isCorrect,
   pickQuestions,
   scoreExam,
+  shuffle,
   type ExamPresetId,
   type ExamRecord,
   type ExamSession,
@@ -66,12 +67,13 @@ export function Exam({ cert, questions }: { cert: Cert; questions: QuestionMeta[
 
   const start = async () => {
     const p = EXAM_PRESETS.find((x) => x.id === preset)!;
-    const picked = pickQuestions(pool, p.count);
+    const picked = pickQuestions(pool, p.count, cert.domains);
     // Tải đủ đề trước khi bắt đầu tính giờ.
     setPreparing(true);
     setPrepFailed(false);
+    let loaded: Question[];
     try {
-      await loadQuestions(picked.map((q) => q.id));
+      loaded = await loadQuestions(picked.map((q) => q.id));
     } catch {
       setPrepFailed(true);
       return;
@@ -84,6 +86,8 @@ export function Exam({ cert, questions }: { cert: Cert; questions: QuestionMeta[
       preset,
       set: qset,
       ids: picked.map((q) => q.id),
+      // Xáo thứ tự đáp án từng câu; chữ cái hiển thị theo vị trí mới.
+      order: Object.fromEntries(loaded.map((q) => [q.id, shuffle(q.options.map((o) => o.key))])),
       answers: {},
       flags: [],
       startedAt: now,
@@ -222,7 +226,7 @@ export function Exam({ cert, questions }: { cert: Cert; questions: QuestionMeta[
       )}
 
       <ul className="rules">
-        <li>Câu hỏi chọn ngẫu nhiên, chia theo tỷ lệ các domain.</li>
+        <li>Câu hỏi chọn ngẫu nhiên, chia theo tỷ lệ domain ước lượng từ đề thật; thứ tự đáp án cũng được xáo.</li>
         <li>Không hiện đáp án trong lúc làm. Có thể đánh dấu câu để xem lại trước khi nộp.</li>
         <li>Hết giờ bài tự nộp. Mốc đạt tham khảo: {PASS_PERCENT}%.</li>
         <li>Bài đang làm được lưu trên máy này; tải lại trang vẫn làm tiếp được.</li>
@@ -299,6 +303,10 @@ function Running({
   const id = session.ids[index];
   const q = byId.get(id)!;
   const picked = session.answers[id] ?? [];
+  const order = session.order?.[id];
+  const options = order
+    ? order.map((k) => q.options.find((o) => o.key === k)).filter((o): o is Question["options"][number] => !!o)
+    : q.options;
   const flagged = session.flags.includes(id);
   const answeredCount = session.ids.filter((x) => (session.answers[x] ?? []).length > 0).length;
   const unanswered = session.ids.length - answeredCount;
@@ -397,12 +405,12 @@ function Running({
           )}
         </div>
         <ul className="options">
-          {q.options.map((o) => {
+          {options.map((o, i) => {
             const on = picked.includes(o.key);
             return (
               <li key={o.key}>
                 <button type="button" className={`option${on ? " is-picked" : ""}`} aria-pressed={on} onClick={() => choose(o.key)}>
-                  <span className={`option-key${q.type === "multi" ? " is-square" : ""}`}>{o.key}</span>
+                  <span className={`option-key${q.type === "multi" ? " is-square" : ""}`}>{order ? "ABCDEF"[i] : o.key}</span>
                   <span className="option-body">
                     <span className="en">
                       <RichText text={o.en} />
@@ -569,6 +577,7 @@ function Result({
                   domain={cert.domains.find((d) => d.id === x.q.domain)}
                   showViGlobal={showVi}
                   review={x.picked}
+                  order={session.order?.[x.id]}
                 />
               )}
             </li>

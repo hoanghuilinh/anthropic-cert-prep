@@ -114,6 +114,11 @@ export type TrapTag = keyof typeof TRAP_TAGS;
 export interface Domain {
   id: string;
   name: Bilingual;
+  /**
+   * Tỷ lệ đích của domain trong đề thật (phần trăm, ước lượng). Thi thử chia câu theo
+   * tỷ lệ này; thiếu thì chia theo số câu của domain trong bộ đề.
+   */
+  weight?: number;
 }
 
 export interface Cert {
