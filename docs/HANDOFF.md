@@ -109,21 +109,21 @@ Dành cho một phiên Claude Code mới (máy khác hoặc tài khoản khác),
 - [x] **Câu hỏi nhắc tới model mặc định** (`eb281a2`): sửa câu ai-054 (đáp án đúng không còn là "mặc định Sonnet" mà là chọn model theo việc), mẹo nhớ ai-030, ai-094; câu team 005, 133 giữ đáp án, mẹo nhớ thêm ghi chú "ứng dụng hiện để Opus mặc định, đề vẫn coi Sonnet là lựa chọn hằng ngày". Các câu team khác dùng "Sonnet default" là chữ gốc của đề, giữ nguyên.
 - [x] **Link nguồn trong câu hỏi** (`fa08b00`): thay 131 link bị chuyển hướng trong trường `sources`; 3 link `strengthen-guardrails` nay trỏ "Reduce hallucinations". Chưa kiểm tra được các link `privacy.claude.com` và `www-cdn.anthropic.com` (môi trường chưa cho phép hai host này; phiên trước đã xác nhận còn sống).
 - [x] **Duyệt giao diện trên web thật** (`05ef0a5`).
-- [ ] **Chưa có eslint** (không có `eslint.config.*`, không có `npm run lint`). Hiện chỉ có `tsc` qua build.
+- [x] **eslint:** `npm run lint` với `eslint.config.mjs` (cấu hình Next.js core-web-vitals và TypeScript). Còn 12 cảnh báo React Compiler (đọc localStorage trong effect, `Date.now()` khi render), là chủ ý; muốn hết thì chuyển phần lưu trữ sang `useSyncExternalStore`.
 
 ## 5. Đề xuất (theo thứ tự ưu tiên)
 
 1. **Khi team gửi câu mới (811+):** thêm file nguồn trong `data/source/`, mở rộng `enrich:prepare` để đọc file đó.
 2. **Chứng chỉ tiếp theo:** chỉ khi người dùng bảo bắt đầu. Hỏi link nxskillup, rồi làm theo quyết định 5.
 3. **Đăng nhập để đồng bộ tiến độ** giữa nhiều máy (hiện chỉ có localStorage). Cần chọn dịch vụ backend (ví dụ Supabase) và có thể phát sinh chi phí.
-4. **Thêm eslint** (chưa có `eslint.config.*` và `npm run lint`).
-5. **Ôn câu sai, Luyện tập:** cân nhắc xáo đáp án như Thi thử (hiện giữ thứ tự gốc để khớp với số câu team).
+4. **Ôn câu sai, Luyện tập:** cân nhắc xáo đáp án như Thi thử (hiện giữ thứ tự gốc để khớp với số câu team).
 
 ## 6. Công cụ hay dùng
 
 ```bash
 npm run validate      # kiểm tra câu hỏi, bài học (chạy tự động trong build)
 npm run build         # build production (cần trước khi commit dữ liệu)
+npm run lint          # eslint; 12 cảnh báo set-state-in-effect và purity là chủ ý
 npm run audit:vi      # đo bản tiếng Việt có làm lộ đáp án qua độ dài không
 npm run enrich:prepare -- 21 45   # tạo nháp một lô câu team
 npm run enrich:progress           # cập nhật docs/ENRICHMENT-PROGRESS.md
