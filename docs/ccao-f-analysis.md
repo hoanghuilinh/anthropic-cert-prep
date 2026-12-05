@@ -59,6 +59,8 @@ Kế hoạch lên 300 câu (ccao-f-ai-101…300, 8 lô × 25 câu). Đích theo 
 
 Lô 4 (25 câu, ccao-f-ai-101…125): thêm Skill có script, quyền chia sẻ Project, phạm vi memory theo Project, tạo tệp PowerPoint, Research kèm connector, prompt cho tài liệu dài, nói lý do đằng sau chỉ dẫn, Usage Policy (đánh giá giả), tuyển dụng công bằng, lưu đệm tài liệu Project để tiết kiệm hạn mức, ba phần của Description và Diligence. Đáp án đúng dài nhất: 3/18 câu chọn 1.
 
+Rà lại 100 câu cũ (ccao-f-ai-001…100): viết lại phương án sai cho hợp lý và dài tương đương (trước đó 69/74 câu chọn 1 có đáp án đúng dài nhất, nhiều phương án sai lạc đề hiển nhiên). Giữ nguyên đề, đáp án đúng và ý nghĩa. Sau khi sửa, cả 125 câu: đáp án đúng dài nhất ở 8/92 câu chọn 1 (không tính câu thứ tự).
+
 Lô 3 (45 câu, ccao-f-056…100) nâng ngân hàng lên 100 câu, khớp tỷ lệ domain của bộ tham khảo (20/18/18/17/11/9/7), 20 câu chọn 2 đáp án, 6 câu sắp xếp thứ tự, đáp án đúng của câu chọn 1 chia đều 20/20/20/20, và mọi thuật ngữ trong bảng thuật ngữ đều có ít nhất một câu liên kết.
 
 Lô 2 (20 câu, ccao-f-036…055) thêm 3 câu sắp xếp thứ tự (dạng `steps`) và 4 câu chọn 2 đáp án; tổng hiện có 55 câu, đáp án đúng của câu chọn 1 được cân đều A/B/C/D.
