@@ -108,7 +108,7 @@ export const RESPONSIBLE_USE: Lesson[] = [
     keyPoints: [
       "Khi chính sách hoặc bên nhận yêu cầu khai báo dùng AI, hãy khai báo đúng.",
       "AI không chịu trách nhiệm thay cho tổ chức; một người cụ thể phải xem lại và đứng sau nội dung.",
-      "Một đoạn ngắn nêu AI được dùng thế nào và ai đã xem lại là cách khai báo gọn.",
+      "AI diligence statement là một đoạn ngắn nêu AI đã làm gì, người đã làm gì và đã kiểm chứng kết quả thế nào; đó là cách khai báo gọn và minh bạch.",
     ],
     whenToUse: [
       "Hồ sơ tài trợ, bài nộp, báo cáo công khai có yêu cầu khai báo.",
@@ -157,7 +157,7 @@ export const RESPONSIBLE_USE: Lesson[] = [
       "Câu lệnh nằm trong nội dung bên ngoài = prompt injection; coi là dữ liệu.",
     ],
     terms: ["prompt-injection", "xml-tags"],
-    sources: [S.pe],
+    sources: [S.injection, S.pe],
   },
 ];
 
@@ -165,12 +165,14 @@ export const MODELS_CONTEXT: Lesson[] = [
   {
     slug: "models-context/choosing-a-model",
     domain: "models-context",
-    title: "Chọn Haiku, Sonnet hay Opus",
+    title: "Chọn model: Haiku, Sonnet, Opus hay Fable",
     summary: "Chọn model theo độ khó, mức quan trọng, khối lượng và yêu cầu tốc độ, chi phí.",
     keyPoints: [
-      "Haiku: nhanh, tiết kiệm; hợp với việc đơn giản, khối lượng lớn, sai sót dễ sửa (phân loại, gắn nhãn hàng loạt).",
-      "Sonnet: cân bằng; mặc định hợp lý cho soạn thảo và phân tích thường ngày.",
-      "Opus: mạnh nhất cho việc phức tạp, nhiều bước suy luận, hệ quả lớn; chậm và tốn hơn.",
+      "Menu model hiện có bốn dòng, từ nhẹ tới mạnh: Haiku, Sonnet, Opus, Fable. Model càng mạnh càng tốn hạn mức cho mỗi token.",
+      "Haiku: nhanh nhất, tiết kiệm; hợp với việc đơn giản, khối lượng lớn, sai sót dễ sửa (phân loại, gắn nhãn hàng loạt).",
+      "Sonnet: cân bằng tốc độ và chất lượng; hợp với việc đã có brief rõ (soạn thảo, phân tích thường ngày). Đề thi thường coi Sonnet là lựa chọn hằng ngày.",
+      "Opus: cho việc dài, mơ hồ, nhiều bước, hệ quả lớn; là model mặc định trên gói Pro, Max, Ultra, Team và là điểm khởi đầu Anthropic khuyên cho công việc tri thức. Fable: mạnh nhất, dành cho việc khó và dài nhất.",
+      "Kết quả chưa đạt: kiểm tra prompt và file trước, rồi đổi một thiết lập mỗi lần, bắt đầu bằng effort; vẫn chưa đạt mới lên model mạnh hơn. Muốn tiết kiệm hạn mức: giảm effort trước.",
       "Có thể kết hợp: model nhanh cho bước rà soát sơ bộ, model mạnh và người xem lại cho quyết định quan trọng.",
     ],
     whenToUse: [
@@ -188,9 +190,10 @@ export const MODELS_CONTEXT: Lesson[] = [
       "Model nhẹ cho phân tích hợp đồng phức tạp sau khi prompt đã tốt mà vẫn hời hợt.",
     ],
     recap: [
-      "Đơn giản + nhiều: Haiku. Thường ngày: Sonnet. Phức tạp + quan trọng: Opus.",
+      "Đơn giản + nhiều: Haiku. Brief rõ, thường ngày: Sonnet. Dài, mơ hồ, quan trọng: Opus, khó nhất: Fable.",
+      "Chưa đạt: sửa prompt → tăng effort → mới đổi model.",
     ],
-    terms: ["haiku", "sonnet", "opus"],
+    terms: ["haiku", "sonnet", "opus", "fable", "effort"],
     sources: [S.models, S.modelsDoc],
   },
   {
@@ -199,7 +202,8 @@ export const MODELS_CONTEXT: Lesson[] = [
     title: "Effort và extended thinking",
     summary: "Điều chỉnh mức suy nghĩ cho tương xứng với độ khó của việc.",
     keyPoints: [
-      "Effort là thiết lập mức Claude suy nghĩ cho mỗi câu trả lời; extended thinking cho Claude suy nghĩ kỹ hơn trước khi trả lời.",
+      "Effort là thiết lập mức Claude suy nghĩ cho mỗi câu trả lời: Low, Medium cho việc thường; High cân bằng; Extra high, Max cho việc khó nhất. Effort cao hơn thì kỹ hơn nhưng chậm hơn và tốn hạn mức hơn.",
+      "Thinking (extended thinking) cho Claude suy nghĩ trước khi trả lời; đây là thiết lập riêng với effort. Ở các model mới nhất thinking luôn bật, nên muốn Claude nghĩ ít hơn thì giảm effort.",
       "Việc nhiều ràng buộc, nhiều bước (xếp lịch, lập tiến độ, so sánh tài liệu phức tạp) được lợi từ mức suy nghĩ cao hơn.",
       "Việc đơn giản (sửa chính tả, rút gọn tiêu đề) để effort thấp: nhanh hơn và đỡ tốn hạn mức.",
       "Khi prompt đã rõ mà kết quả vẫn nông: nâng model hoặc tăng effort thay vì lặp lại cùng tiêu chí.",
@@ -235,7 +239,7 @@ export const MODELS_CONTEXT: Lesson[] = [
       "Context window là giới hạn lượng nội dung Claude xử lý được trong một cuộc chat; nội dung tính bằng token.",
       "Tài liệu dài tốn nhiều token và còn nằm trong cuộc chat cho các lượt sau, nên tốn hạn mức nhanh hơn.",
       "Chat quá dài có thể chậm và làm các quyết định từ đầu bị lấn át.",
-      "Cách xử lý: nhờ Claude tổng kết các điểm đã thống nhất, xem lại, rồi mở chat mới từ bản tổng kết; chỉ mang theo tài liệu còn cần; để tài liệu ổn định trong Project.",
+      "Cách xử lý: nhờ Claude tổng kết các điểm đã thống nhất, xem lại, rồi mở chat mới từ bản tổng kết; chỉ mang theo tài liệu còn cần; để tài liệu ổn định trong Project (nội dung Project được cache nên dùng lại tốn ít hạn mức hơn).",
     ],
     whenToUse: [
       "Một cuộc chat kéo dài nhiều tuần, nhiều bản nháp.",
@@ -272,6 +276,8 @@ export const AI_FLUENCY: Lesson[] = [
       "Description: mô tả rõ cho AI cần làm gì, cho ai, định dạng và ràng buộc nào.",
       "Discernment: đánh giá đầu ra của AI: có đúng, đủ, có căn cứ, lập luận có hợp lý không.",
       "Diligence: dùng AI có trách nhiệm: minh bạch khi cần, có người chịu trách nhiệm về kết quả.",
+      "Mỗi D có các thành phần con hay gặp trong đề. Delegation: Problem, Platform Awareness và Task Delegation. Description và Discernment: Product (đầu ra), Process (cách làm), Performance (cách AI cư xử khi cộng tác). Diligence: Creation, Transparency, Deployment.",
+      "Description và Discernment tạo thành vòng lặp: mô tả, đánh giá kết quả, rồi mô tả lại rõ hơn.",
     ],
     whenToUse: [
       "Câu hỏi yêu cầu xếp một hành động vào một trong bốn năng lực.",

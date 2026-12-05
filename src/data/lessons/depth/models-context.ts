@@ -25,7 +25,8 @@ export const MODELS_CONTEXT: Record<string, LessonDepth> = {
       { trap: "Model nhẹ cho việc quan trọng, nhiều bước.", spot: "Đề có \"board\", \"high-stakes\", \"depth matters more than speed\": model mạnh." },
     ],
     confusions: [
-      { with: "Effort", diff: "Đổi model là đổi năng lực nền; đổi effort là điều chỉnh mức suy nghĩ trong cùng một model. Khi kết quả nông, có thể thử một trong hai." },
+      { with: "Effort", diff: "Đổi model là đổi năng lực nền và chi phí mỗi token; đổi effort là điều chỉnh mức suy nghĩ trong cùng một model. Hướng dẫn chính thức: đổi một thiết lập mỗi lần, thử effort trước rồi mới đổi model." },
+      { with: "Chi phí mỗi token và chi phí mỗi việc", diff: "Model mạnh tốn hơn cho mỗi token, nhưng với việc dài và khó thường xong trong ít lượt hơn, nên chi phí cho cả việc có thể thấp hơn." },
     ],
     checklist: [
       "Việc có cần nhiều bước suy luận không?",

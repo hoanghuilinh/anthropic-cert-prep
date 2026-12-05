@@ -10,7 +10,7 @@ export const FEATURES: Lesson[] = [
     keyPoints: [
       "Dữ liệu huấn luyện có mốc thời gian; thông tin mới (giá, quy định, sự kiện tuần này) cần công cụ tra cứu.",
       "Web search: tra nhanh một vài dữ kiện hiện tại, có link nguồn.",
-      "Research: Claude tìm hiểu nhiều nguồn trong nhiều bước rồi trả về báo cáo có trích dẫn; mất thời gian hơn.",
+      "Research (gói trả phí, cần bật web search): Claude chạy nhiều lượt tìm kiếm nối tiếp trên web và các connector đã bật (Gmail, Calendar, Drive...) rồi trả về báo cáo có trích dẫn; mất vài phút và tốn hạn mức hơn.",
       "Kể cả khi có trích dẫn, vẫn mở nguồn để kiểm tra chi tiết quan trọng; ưu tiên nguồn chính thức và còn hiệu lực.",
     ],
     whenToUse: [
@@ -19,7 +19,7 @@ export const FEATURES: Lesson[] = [
     ],
     whenNot: [
       "Viết lại, tóm tắt file đã tải lên, nghĩ ý tưởng: không cần tra cứu.",
-      "Thông tin nội bộ (lịch, tài liệu công ty): dùng connector hoặc tải file lên, không phải web.",
+      "Thông tin nội bộ (lịch, tài liệu công ty): dùng connector hoặc tải file lên; web search không thấy được dữ liệu nội bộ.",
     ],
     example: {
       situation: "Một cố vấn cần tổng quan có trích dẫn về quy định tái chế mới ở sáu quốc gia cho buổi họp ngày mai.",
@@ -44,8 +44,8 @@ export const FEATURES: Lesson[] = [
     title: "Connector và MCP",
     summary: "Cho Claude dùng dữ liệu ở dịch vụ khác một cách có kiểm soát.",
     keyPoints: [
-      "Connector cho Claude truy cập dữ liệu ở dịch vụ khác (ví dụ Google Drive, lịch, email) để dùng trong cuộc chat.",
-      "Claude truy cập theo quyền của tài khoản đã kết nối; quản trị viên tổ chức có thể kiểm soát connector nào được phép.",
+      "Connector cho Claude truy cập dữ liệu ở dịch vụ khác (ví dụ Google Drive, lịch, email) và có thể thao tác trên đó (tạo, sửa) để dùng trong cuộc chat.",
+      "Claude kế thừa quyền của từng người ở dịch vụ gốc: thứ bạn không có quyền xem thì connector cũng không thấy. Trên gói Team, Enterprise, Owner bật connector cho tổ chức (mỗi người vẫn tự xác thực) và có thể giới hạn hành động: cho phép, cần duyệt, hoặc chặn.",
       "MCP (Model Context Protocol) là chuẩn mở để kết nối Claude với công cụ và nguồn dữ liệu; connector tuỳ chỉnh thường dựa trên MCP.",
       "Kết nối công cụ mới cần theo quy trình duyệt tích hợp của tổ chức.",
     ],

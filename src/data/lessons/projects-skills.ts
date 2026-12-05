@@ -10,7 +10,7 @@ export const PROJECTS_SKILLS: Lesson[] = [
     keyPoints: [
       "Project là không gian làm việc cho một mảng việc: gom instructions, Project knowledge (file tham chiếu) và danh sách cuộc chat riêng.",
       "Instructions và knowledge áp dụng cho mọi cuộc chat mở trong Project, nên kết quả nhất quán giữa các lần làm.",
-      "Khi tài liệu trong Project rất nhiều, Project có thể dùng retrieval (RAG) để lấy những đoạn liên quan nhất cho từng câu hỏi thay vì đọc hết.",
+      "Trên gói trả phí, khi tài liệu gần chạm giới hạn context window, Project tự chuyển sang retrieval (RAG): chỉ lấy đoạn liên quan nhất cho từng câu hỏi, nhờ đó chứa được nhiều tài liệu hơn.",
       "Project không tự động làm việc thay bạn (không tự gửi email, không tự chạy theo lịch) và không bảo đảm kết quả luôn đúng.",
     ],
     whenToUse: [
@@ -86,7 +86,7 @@ export const PROJECTS_SKILLS: Lesson[] = [
       "Một nguồn duy nhất: một Project dùng chung tốt hơn mỗi người một bản sao, vì bản sao sẽ dần lệch nhau.",
       "Trình tự lập: xác định mục đích và người dùng, thêm tài liệu và instructions, thử với việc thật, rồi mới chia sẻ.",
       "Mẫu dùng chung cần người phụ trách, ghi lại thay đổi kèm lý do, thử trước khi áp dụng và công bố một bản chuẩn.",
-      "Trên gói Team hoặc Enterprise, Project có thể chia sẻ với đồng nghiệp trong tổ chức.",
+      "Trên gói Team hoặc Enterprise, Project có thể chia sẻ với đồng nghiệp với quyền Can view (dùng) hoặc Can edit (sửa instructions, knowledge). Chat của mỗi người trong Project vẫn riêng tư nếu họ không tự chia sẻ.",
     ],
     whenToUse: [
       "Nhiều người làm cùng một loại sản phẩm (bản tin, đề xuất, báo cáo) cho khách hàng.",
@@ -119,8 +119,8 @@ export const PROJECTS_SKILLS: Lesson[] = [
     title: "Skill: đóng gói quy trình lặp lại",
     summary: "Khi nào chọn Skill thay vì Project hay gõ lại hướng dẫn, và vì sao mô tả của Skill quan trọng.",
     keyPoints: [
-      "Skill là gói hướng dẫn (có thể kèm file) cho một quy trình lặp lại; Claude dùng khi việc đang làm cần đến nó.",
-      "Skill dùng được ở nhiều cuộc chat, kể cả ngoài một Project cụ thể, và có thể chia sẻ cho nhóm.",
+      "Skill là thư mục chứa hướng dẫn (có thể kèm script và tài nguyên) cho một quy trình lặp lại. Claude chỉ nạp Skill khi việc đang làm cần đến, nên không làm đầy context. Skill cần bật code execution.",
+      "Skill dùng được ở nhiều cuộc chat, kể cả ngoài một Project cụ thể, và có thể chia sẻ cho nhóm; trên gói Team, Enterprise, Owner có thể cấp Skill cho cả tổ chức.",
       "Claude dựa vào phần mô tả của Skill để biết khi nào dùng. Mô tả mơ hồ thì Skill ít được dùng.",
       "Khi quy trình thay đổi, cập nhật Skill rồi chạy thử.",
     ],
@@ -156,10 +156,10 @@ export const PROJECTS_SKILLS: Lesson[] = [
     title: "Memory, chat search, preferences và incognito",
     summary: "Chọn đúng cách để Claude nhớ (hoặc không nhớ) thông tin giữa các cuộc chat.",
     keyPoints: [
-      "Personal preferences: thiết lập chung bạn tự viết (vai trò, văn phong, định dạng), áp dụng cho các cuộc chat.",
-      "Memory: Claude nhớ thông tin về bạn và công việc giữa các cuộc chat; bạn có thể xem lại, sửa hoặc xoá điều đã nhớ.",
-      "Chat search: Claude tìm lại nội dung trong các cuộc chat trước để tiếp tục công việc.",
-      "Incognito chat: không lưu vào lịch sử và không dùng cho Memory. Nó không làm một việc bị chính sách cấm trở nên được phép.",
+      "Personal preferences (trong Settings mới tên là \"Instructions for Claude\"): thiết lập chung bạn tự viết (vai trò, văn phong, định dạng), áp dụng cho mọi cuộc chat.",
+      "Memory: Claude nhớ thông tin về bạn và công việc giữa các cuộc chat; bạn có thể xem lại, sửa hoặc xoá điều đã nhớ. Mỗi Project có memory riêng, không lẫn sang Project khác.",
+      "Chat search (gói trả phí): Claude tìm lại nội dung trong các cuộc chat trước để tiếp tục công việc; trong một Project thì chỉ tìm trong Project đó.",
+      "Incognito chat: không lưu vào lịch sử, không dùng và không thêm vào Memory, chỉ mở được ngoài Project. Chat vẫn được lưu giữ ít nhất 30 ngày, và không làm một việc bị chính sách cấm trở nên được phép. Muốn bỏ qua Memory mà vẫn giữ chat: tắt Memory trong menu \"+\" trước tin nhắn đầu.",
     ],
     whenToUse: [
       "Lặp lại thông tin về bản thân ở mọi chat: preferences hoặc Memory.",

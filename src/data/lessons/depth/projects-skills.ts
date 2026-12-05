@@ -139,7 +139,7 @@ export const PROJECTS_SKILLS: Record<string, LessonDepth> = {
   "projects-skills/memory-and-incognito": {
     why: [
       "Bốn tính năng này trả lời bốn câu hỏi khác nhau. Preferences: bạn muốn Claude luôn trả lời thế nào. Memory: Claude nên nhớ gì về bạn và công việc giữa các cuộc chat. Chat search: Claude có thể tìm lại điều đã bàn ở chat cũ không. Incognito: cuộc chat này có nên được lưu và ghi nhớ không.",
-      "Memory hữu ích vì giảm việc lặp lại bối cảnh, nhưng điều gì được nhớ cũng có thể xuất hiện ở cuộc chat khác. Vì vậy Memory có thể xem lại và chỉnh sửa, và nội dung bảo mật hợp với incognito hơn.",
+      "Memory hữu ích vì giảm việc lặp lại bối cảnh, nhưng điều gì được nhớ cũng có thể xuất hiện ở cuộc chat khác. Vì vậy Memory có thể xem lại và chỉnh sửa, và việc một lần không muốn được ghi nhớ hợp với incognito hơn.",
       "Incognito thay đổi việc lưu trữ, không thay đổi quy tắc. Thông tin mà chính sách công ty cấm đưa vào công cụ AI thì vẫn bị cấm trong incognito.",
     ],
     contrasts: [
@@ -161,7 +161,8 @@ export const PROJECTS_SKILLS: Record<string, LessonDepth> = {
     ],
     confusions: [
       { with: "Chat search và Memory", diff: "Chat search tra lại nội dung cụ thể trong chat cũ; Memory là những điều Claude nhớ về bạn để dùng ở các chat sau." },
-      { with: "Incognito và Project riêng", diff: "Project riêng vẫn lưu cuộc chat; incognito không lưu vào lịch sử và không dùng cho Memory." },
+      { with: "Incognito và Project riêng", diff: "Project riêng vẫn lưu cuộc chat; incognito không lưu vào lịch sử và không dùng cho Memory (và không mở được trong Project)." },
+      { with: "Incognito và tắt Memory cho một chat", diff: "Incognito không lưu chat vào lịch sử; tắt Memory trong menu \"+\" thì chat vẫn được lưu, chỉ không dùng và không thêm vào Memory." },
     ],
     checklist: [
       "Thông tin này áp dụng cho mọi chat (preferences / Memory) hay chỉ một mảng việc (Project)?",
