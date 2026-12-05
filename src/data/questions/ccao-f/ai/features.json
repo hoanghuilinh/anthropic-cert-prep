@@ -770,7 +770,7 @@
       {
         "key": "C",
         "en": "Enable the approved Google Calendar connector and give Claude the client's availability.",
-        "vi": "Bật connector Google Calendar đã duyệt và cung cấp cho Claude thời gian rảnh của khách hàng.",
+        "vi": "Bật connector Google Calendar đã duyệt và đưa Claude thời gian rảnh của khách hàng.",
         "why": "Đúng. Connector cho Claude đọc lịch thật trong phạm vi được cấp, kết hợp với thông tin khách đã báo."
       },
       {
@@ -1249,7 +1249,7 @@
       {
         "key": "A",
         "en": "Use the Google Drive connector so Claude reads the current doc from Drive, not an old uploaded copy.",
-        "vi": "Dùng connector Google Drive để Claude đọc bản hiện tại trên Drive, không dựa vào bản sao cũ đã tải lên.",
+        "vi": "Dùng connector Google Drive để Claude đọc bản hiện tại trên Drive, không dùng bản cũ tải lên.",
         "why": "Đúng. Connector cho Claude đọc tài liệu ngay tại nguồn, tránh bản sao lỗi thời."
       },
       {
@@ -1716,7 +1716,7 @@
       {
         "key": "C",
         "en": "Rerun Research stating the decision, the two cities, the time frame, and the factors she needs.",
-        "vi": "Chạy lại Research và nêu rõ quyết định, hai thành phố, khung thời gian và các yếu tố cô cần.",
+        "vi": "Chạy lại Research và nêu rõ quyết định, hai thành phố, thời hạn, các yếu tố cô cần.",
         "why": "Đúng. Research cũng cần prompt rõ: mục tiêu, phạm vi và tiêu chí cụ thể."
       },
       {
@@ -2704,7 +2704,7 @@
       {
         "key": "B",
         "en": "Ask Claude in this chat to restore the version from three edits ago, still in the conversation.",
-        "vi": "Nhờ Claude khôi phục ngay trong chat này bản của ba lần sửa trước, bản đó vẫn còn trong hội thoại.",
+        "vi": "Nhờ Claude khôi phục ngay trong chat này bản của ba lần sửa trước, vẫn còn trong hội thoại.",
         "why": "Đúng. Các bản trước vẫn nằm trong cuộc trò chuyện; nhờ Claude khôi phục đúng bản đó là cách nhanh và giữ được các chỉnh sửa tốt."
       },
       {
@@ -2768,7 +2768,7 @@
       {
         "key": "C",
         "en": "A Project with the layout, competitor list, and instructions, using web search in a new chat each week.",
-        "vi": "Một Project có bố cục, danh sách đối thủ và instructions, dùng web search trong một chat mới mỗi tuần.",
+        "vi": "Một Project chứa bố cục, danh sách đối thủ, instructions; mỗi tuần dùng web search ở chat mới.",
         "why": "Đúng. Project giữ phần cố định; web search lấy tin mới mỗi tuần."
       },
       {

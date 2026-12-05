@@ -70,7 +70,7 @@
       {
         "key": "A",
         "en": "Let Claude's categories go to technicians, fix mistakes as they surface, and audit a monthly sample.",
-        "vi": "Cho các phân loại của Claude đi thẳng tới kỹ thuật viên, sửa lỗi khi chúng xuất hiện, và kiểm tra một mẫu mỗi tháng.",
+        "vi": "Cho phân loại của Claude đi thẳng tới kỹ thuật viên, sửa lỗi khi phát hiện và kiểm tra một mẫu mỗi tháng.",
         "why": "Đúng. Mức giám sát nên tương xứng rủi ro: việc nội bộ, dễ sửa thì không cần duyệt từng mục."
       },
       {
@@ -194,7 +194,7 @@
       {
         "key": "B",
         "en": "Check whether the recommendation actually follows from the data provided, flagging unsupported leaps.",
-        "vi": "Kiểm tra xem khuyến nghị có thật sự suy ra từ dữ liệu đã cung cấp không, và đánh dấu những chỗ suy diễn thiếu căn cứ.",
+        "vi": "Kiểm tra khuyến nghị có thật sự suy ra từ dữ liệu đã cung cấp không, đánh dấu chỗ suy diễn thiếu căn cứ.",
         "why": "Đúng. Discernment là đánh giá chất lượng, lập luận và căn cứ của đầu ra AI."
       },
       {

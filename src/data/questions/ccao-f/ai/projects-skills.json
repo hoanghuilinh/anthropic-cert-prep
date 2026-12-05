@@ -18,7 +18,7 @@
       {
         "key": "B",
         "en": "Update the Project instructions and replace the old rubric file, then test one evaluation.",
-        "vi": "Cập nhật instructions của Project và thay file tiêu chí cũ, rồi thử một bản đánh giá.",
+        "vi": "Sửa instructions của Project, thay file tiêu chí cũ, rồi thử một bản đánh giá.",
         "why": "Đúng. Instructions và tài liệu của Project áp dụng cho mọi cuộc trò chuyện trong đó, nên sửa tại nguồn rồi kiểm tra lại là cách triệt để."
       },
       {
@@ -280,7 +280,7 @@
       {
         "key": "D",
         "en": "Assign an owner, log and test changes, and publish one approved baseline.",
-        "vi": "Giao một người phụ trách, ghi lại và thử nghiệm thay đổi, rồi công bố một bản chuẩn đã duyệt.",
+        "vi": "Giao một người phụ trách, ghi lại và thử thay đổi, rồi công bố một bản chuẩn đã duyệt.",
         "why": "Đúng. Mẫu dùng chung cần người sở hữu, lịch sử phiên bản và bước kiểm thử để mọi nhóm dùng cùng một chuẩn."
       }
     ],
@@ -692,7 +692,7 @@
       {
         "key": "A",
         "en": "Chat search, so Claude can find the earlier chat and reuse the agreed numbers.",
-        "vi": "Tìm kiếm chat, để Claude có thể tìm lại chat trước đó và dùng lại các con số đã thống nhất.",
+        "vi": "Tìm kiếm chat, để Claude tìm lại chat trước và dùng lại các con số đã thống nhất.",
         "why": "Đúng. Chat search cho Claude tìm nội dung trong các cuộc chat trước để tiếp tục công việc."
       },
       {
@@ -1155,7 +1155,7 @@
       {
         "key": "D",
         "en": "Review what Memory stored, remove the client details, and use incognito for confidential work.",
-        "vi": "Xem lại những gì Memory đã lưu, xoá các chi tiết về khách hàng, và dùng incognito cho công việc bảo mật.",
+        "vi": "Xem lại những gì Memory đã lưu, xoá chi tiết về khách hàng, dùng incognito cho việc bảo mật.",
         "why": "Đúng. Memory xem và sửa được; incognito phù hợp với nội dung không nên được ghi nhớ."
       }
     ],
@@ -1261,7 +1261,7 @@
       {
         "key": "B",
         "en": "Package the procedure as a Skill with its instructions and checking script, so Claude loads it when variance work comes up.",
-        "vi": "Đóng gói quy trình thành một Skill gồm instructions và script kiểm tra, để Claude nạp nó khi có việc phân tích chênh lệch.",
+        "vi": "Đóng gói quy trình thành một Skill gồm instructions và script kiểm tra, để Claude nạp khi có việc phân tích chênh lệch.",
         "why": "Đúng. Skill dành cho quy trình lặp lại có chỉ dẫn và tệp kèm (kể cả script); Claude nạp Skill khi tác vụ liên quan, ở bất kỳ chat nào."
       },
       {
@@ -1819,7 +1819,7 @@
       {
         "key": "D",
         "en": "Name a successor, give them edit access, and hand over what the instructions cover and why.",
-        "vi": "Chọn người kế nhiệm, cấp quyền chỉnh sửa, và bàn giao những gì instructions bao gồm cùng lý do.",
+        "vi": "Chọn người kế nhiệm, cấp quyền chỉnh sửa, bàn giao nội dung instructions cùng lý do.",
         "why": "Đúng. Project dùng chung cần người phụ trách rõ ràng để tiếp tục bảo trì."
       }
     ],
@@ -1870,7 +1870,7 @@
       {
         "key": "B",
         "en": "Put the rules in the instructions of a shared team Project, so every agent works from the same version.",
-        "vi": "Đưa các quy tắc vào instructions của một Project chung của nhóm, để mọi nhân viên làm việc từ cùng một phiên bản.",
+        "vi": "Đưa quy tắc vào instructions của một Project chung, để mọi nhân viên làm việc từ cùng một phiên bản.",
         "why": "Đúng. Quy tắc chung cho cả nhóm nên nằm ở một chỗ dùng chung, cập nhật một lần cho tất cả."
       },
       {
@@ -2002,7 +2002,7 @@
       {
         "key": "C",
         "en": "A Project for that client, holding the files and instructions for this ongoing account.",
-        "vi": "Một Project cho khách hàng đó, chứa file và instructions của tài khoản đang triển khai này.",
+        "vi": "Một Project cho khách hàng đó, chứa file và instructions của tài khoản đang triển khai.",
         "why": "Đúng. Project dành cho công việc liên tục gắn với một bộ tài liệu và ngữ cảnh riêng."
       },
       {
@@ -2779,7 +2779,7 @@
       {
         "key": "C",
         "en": "An approved connector to the CRM, since a Skill gives instructions but not access to live data.",
-        "vi": "Một connector đã duyệt tới CRM, vì Skill cung cấp chỉ dẫn chứ không cấp quyền truy cập dữ liệu trực tiếp.",
+        "vi": "Một connector đã duyệt tới CRM, vì Skill chỉ đưa chỉ dẫn chứ không cấp quyền truy cập dữ liệu.",
         "why": "Đúng. Skill đóng gói cách làm; lấy dữ liệu từ hệ thống khác cần connector."
       },
       {
@@ -3105,7 +3105,7 @@
       {
         "key": "C",
         "en": "Add two or three past winning proposals to the knowledge and tell the instructions to match their style.",
-        "vi": "Thêm hai hoặc ba hồ sơ đã thắng trước đây vào knowledge và ghi trong instructions là phải theo phong cách của chúng.",
+        "vi": "Thêm hai, ba hồ sơ đã thắng trước đây vào knowledge, ghi trong instructions là theo phong cách của chúng.",
         "why": "Đúng. Ví dụ thật trong Project, kèm chỉ dẫn dùng chúng, giúp mọi chat theo cùng phong cách."
       },
       {
@@ -3292,7 +3292,7 @@
       {
         "key": "A",
         "en": "Agree on one standard, merge into a single Skill with a clear owner, and retire the other.",
-        "vi": "Thống nhất một chuẩn, gộp thành một Skill có người phụ trách rõ ràng, và loại Skill còn lại.",
+        "vi": "Thống nhất một chuẩn, gộp thành một Skill có người phụ trách rõ ràng, loại Skill còn lại.",
         "why": "Đúng. Một nguồn chuẩn có chủ sở hữu tránh mâu thuẫn."
       },
       {

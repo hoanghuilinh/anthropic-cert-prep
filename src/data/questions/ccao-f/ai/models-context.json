@@ -293,7 +293,7 @@
       {
         "key": "D",
         "en": "Match each task to a model: Haiku for simple bulk work, Opus for complex, high-stakes work.",
-        "vi": "Chọn model theo từng việc: Haiku cho việc đơn giản khối lượng lớn, Opus cho việc phức tạp, rủi ro cao.",
+        "vi": "Chọn model theo việc: Haiku cho việc đơn giản khối lượng lớn, Opus cho việc khó, rủi ro cao.",
         "why": "Đúng. Không có model hợp với mọi việc; chọn theo độ khó và mức quan trọng, và thử tăng effort trước khi đổi sang model mạnh hơn."
       }
     ],
@@ -409,7 +409,7 @@
       {
         "key": "C",
         "en": "Longer content means more tokens to process, and it stays in context for later messages.",
-        "vi": "Nội dung dài hơn nghĩa là có nhiều token cần xử lý hơn, và nó còn nằm lại trong ngữ cảnh cho các tin nhắn sau.",
+        "vi": "Nội dung dài hơn là nhiều token cần xử lý hơn, và nó còn nằm lại trong ngữ cảnh cho tin nhắn sau.",
         "why": "Đúng. Hạn mức và context window tính theo token; tài liệu dài tốn nhiều token và được xử lý lại trong các lượt tiếp theo."
       },
       {
@@ -534,7 +534,7 @@
       {
         "key": "B",
         "en": "Plan a three-team move around shared equipment, lease dates, and staff leave constraints.",
-        "vi": "Lập kế hoạch dời ba nhóm với ràng buộc về thiết bị dùng chung, ngày thuê và nghỉ phép nhân viên.",
+        "vi": "Lập kế hoạch dời ba nhóm với ràng buộc về thiết bị dùng chung, ngày thuê, nghỉ phép nhân viên.",
         "why": "Đúng. Nhiều ràng buộc đan xen cần suy luận nhiều bước."
       },
       {
@@ -993,7 +993,7 @@
       {
         "key": "B",
         "en": "Extended thinking, then review the thinking Claude shows before it gives its answer.",
-        "vi": "Extended thinking, rồi xem lại phần suy luận mà Claude hiển thị trước khi nó đưa ra câu trả lời.",
+        "vi": "Extended thinking, rồi xem lại phần suy luận Claude hiển thị trước khi nó trả lời.",
         "why": "Đúng. Extended thinking cho Claude suy luận kỹ hơn và hiển thị quá trình suy nghĩ để người dùng xem."
       },
       {
@@ -1046,7 +1046,7 @@
       {
         "key": "A",
         "en": "Everything in the conversation: her messages, uploaded files, and Claude's own replies.",
-        "vi": "Mọi thứ trong cuộc trò chuyện: tin nhắn của cô, các tệp tải lên, và cả các câu trả lời của chính Claude.",
+        "vi": "Mọi thứ trong cuộc trò chuyện: tin nhắn của cô, tệp tải lên, và cả câu trả lời của Claude.",
         "why": "Đúng. Toàn bộ nội dung cuộc trò chuyện, gồm cả câu trả lời của Claude, đều nằm trong context window."
       },
       {
@@ -1440,7 +1440,7 @@
       {
         "key": "D",
         "en": "Current Claude models can read images, so she can choose a model based on task difficulty and speed.",
-        "vi": "Các model Claude hiện nay đều đọc được ảnh, nên cô có thể chọn model theo độ khó của việc và tốc độ.",
+        "vi": "Các model Claude hiện nay đều đọc được ảnh, nên cô chọn model theo độ khó của việc và tốc độ.",
         "why": "Đúng. Khả năng đọc ảnh có ở các model hiện nay; chọn model theo yêu cầu công việc."
       }
     ],

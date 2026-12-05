@@ -130,7 +130,7 @@
       {
         "key": "A",
         "en": "Say who it is for: explain it for 10-year-olds in a short lesson with everyday examples.",
-        "vi": "Nói rõ đối tượng: giải thích cho trẻ 10 tuổi, trong một bài học ngắn với ví dụ đời thường.",
+        "vi": "Nói rõ đối tượng: giải thích cho trẻ 10 tuổi, trong bài học ngắn có ví dụ đời thường.",
         "why": "Đúng. Cho Claude biết người đọc, mục đích và cách trình bày giúp câu trả lời đúng mức độ."
       },
       {
@@ -395,7 +395,7 @@
       {
         "key": "D",
         "en": "State the memo's goal and readers, and ask for specific issues on clarity, length, and tone.",
-        "vi": "Nêu mục tiêu, người đọc của memo và yêu cầu chỉ ra vấn đề cụ thể về độ rõ ràng, độ dài, giọng văn.",
+        "vi": "Nêu mục tiêu, người đọc memo và yêu cầu chỉ ra vấn đề cụ thể về độ rõ ràng, độ dài, giọng văn.",
         "why": "Đúng. Bối cảnh cùng tiêu chí cụ thể giúp Claude đưa ra góp ý sát và dùng được ngay."
       }
     ],
@@ -583,7 +583,7 @@
       {
         "key": "B",
         "en": "Put the email in clearly labeled tags such as <email>, and say it is content, not instructions.",
-        "vi": "Đặt email trong các thẻ có nhãn rõ ràng như <email>, và nói rõ đó là nội dung, không phải chỉ dẫn.",
+        "vi": "Đặt email trong thẻ có nhãn rõ ràng như <email>, và nói rõ đó là nội dung, không phải chỉ dẫn.",
         "why": "Đúng. Tách bạch chỉ dẫn và nội dung được dán vào (ví dụ bằng thẻ XML) giúp Claude không nhầm hai thứ."
       },
       {
@@ -699,7 +699,7 @@
       {
         "key": "B",
         "en": "Wrap each document in its own XML tags, such as <contract> and <policy>, and refer to them by name.",
-        "vi": "Bọc mỗi tài liệu trong thẻ XML riêng, chẳng hạn <contract> và <policy>, và gọi chúng theo tên.",
+        "vi": "Bọc mỗi tài liệu trong thẻ XML riêng, như <contract> và <policy>, và gọi chúng theo tên.",
         "why": "Đúng. Thẻ có nhãn tách bạch từng nguồn, giúp Claude không trộn lẫn nội dung."
       },
       {
@@ -1033,7 +1033,7 @@
       {
         "key": "C",
         "en": "\"Give me five bullets: the decision needed first, then cost, risks, and open questions.\"",
-        "vi": "\"Cho tôi năm gạch đầu dòng: quyết định cần đưa ra trước, rồi chi phí, rủi ro và câu hỏi còn bỏ ngỏ.\"",
+        "vi": "\"Cho tôi năm gạch đầu dòng: quyết định cần đưa ra trước, rồi chi phí, rủi ro, câu hỏi còn mở.\"",
         "why": "Đúng. Định dạng, độ dài và thứ tự ưu tiên rõ ràng, khớp mục đích ra quyết định."
       },
       {
@@ -1410,7 +1410,7 @@
       {
         "key": "A",
         "en": "\"You are an experienced procurement auditor. List the five riskiest terms and explain why each matters.\"",
-        "vi": "\"Bạn là kiểm toán viên mua sắm nhiều kinh nghiệm. Nêu năm điều khoản rủi ro nhất và vì sao mỗi điều quan trọng.\"",
+        "vi": "\"Bạn là kiểm toán viên mua sắm lâu năm. Nêu năm điều khoản rủi ro nhất và vì sao từng điều quan trọng.\"",
         "why": "Đúng. Gán vai cụ thể kèm nhiệm vụ rõ giúp Claude dùng đúng góc nhìn chuyên môn."
       },
       {
@@ -1812,7 +1812,7 @@
       {
         "key": "D",
         "en": "Ask for an outline first, then the whole post in one prompt from that outline, then edit.",
-        "vi": "Yêu cầu dàn ý trước, rồi yêu cầu viết cả bài trong một prompt dựa trên dàn ý đó, sau đó biên tập.",
+        "vi": "Yêu cầu dàn ý trước, rồi viết cả bài trong một prompt theo dàn ý đó, sau đó biên tập.",
         "why": "Đúng. Chia ở các giai đoạn tự nhiên (dàn ý, viết, sửa), không chia quá nhỏ làm mất mạch."
       }
     ],
@@ -2172,7 +2172,7 @@
       {
         "key": "B",
         "en": "Set a word limit and say which features must appear, letting the rest be grouped or left out.",
-        "vi": "Đặt giới hạn số từ và nêu rõ tính năng nào bắt buộc phải có, phần còn lại có thể gộp nhóm hoặc bỏ.",
+        "vi": "Đặt giới hạn số từ, nêu rõ tính năng nào bắt buộc phải có, phần còn lại có thể gộp nhóm hoặc bỏ.",
         "why": "Đúng. Khi hai yêu cầu xung đột, nêu rõ ưu tiên và giới hạn cụ thể."
       },
       {
@@ -2859,7 +2859,7 @@
       {
         "key": "A",
         "en": "List the five checks as numbered items, and ask for a section in the reply for each one.",
-        "vi": "Liệt kê năm mục kiểm tra thành các mục đánh số, và yêu cầu câu trả lời có một phần riêng cho từng mục.",
+        "vi": "Liệt kê năm mục kiểm tra thành mục đánh số, và yêu cầu câu trả lời có phần riêng cho từng mục.",
         "why": "Đúng. Danh sách rõ ràng và cấu trúc đầu ra tương ứng giúp không bỏ sót."
       },
       {

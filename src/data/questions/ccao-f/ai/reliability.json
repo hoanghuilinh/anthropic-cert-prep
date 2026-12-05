@@ -203,7 +203,7 @@
       {
         "key": "A",
         "en": "Build a checklist of every mandatory item from the standard and compare the procedure to it.",
-        "vi": "Lập danh sách kiểm tra mọi mục bắt buộc trong tiêu chuẩn rồi đối chiếu quy trình với danh sách đó.",
+        "vi": "Lập danh sách mọi mục bắt buộc trong tiêu chuẩn rồi đối chiếu quy trình với danh sách đó.",
         "why": "Đúng. Checklist rút từ tài liệu gốc cho phép phát hiện có hệ thống mọi mục còn thiếu."
       },
       {
@@ -333,7 +333,7 @@
       {
         "key": "C",
         "en": "Correct that section against the source, and keep the faithful sections in normal review.",
-        "vi": "Sửa phần đó theo bản gốc, và để các phần trung thực tiếp tục đi qua quy trình rà soát thông thường.",
+        "vi": "Sửa phần đó theo bản gốc, để các phần trung thực đi tiếp qua quy trình rà soát thông thường.",
         "why": "Đúng. Xử lý đúng chỗ sai lệch so với nguồn, giữ nhịp cho phần còn lại."
       },
       {
@@ -1033,7 +1033,7 @@
       {
         "key": "D",
         "en": "Recalculate each share from the original export with code, checking if people could pick several.",
-        "vi": "Tính lại từng tỷ lệ từ dữ liệu xuất gốc bằng code, và kiểm tra xem người trả lời có thể chọn nhiều đáp án không.",
+        "vi": "Tính lại từng tỷ lệ bằng code từ dữ liệu xuất gốc, kiểm tra người trả lời có được chọn nhiều đáp án không.",
         "why": "Đúng. Tính lại từ nguồn bằng code cho số chính xác; tổng vượt 100% có thể do lỗi hoặc do câu hỏi chọn nhiều."
       }
     ],
@@ -1074,7 +1074,7 @@
       {
         "key": "A",
         "en": "Check whether the source is still current and find the latest official version first.",
-        "vi": "Kiểm tra xem nguồn có còn hiện hành không và trước hết tìm phiên bản chính thức mới nhất.",
+        "vi": "Kiểm tra nguồn có còn hiện hành không và trước hết tìm bản chính thức mới nhất.",
         "why": "Đúng. Nguồn chính thức nhưng cũ vẫn có thể sai với hiện tại; cần kiểm tra ngày và tìm bản mới nhất."
       },
       {
@@ -1467,7 +1467,7 @@
       {
         "key": "A",
         "en": "It is false: with no connected tool, Claude cannot send emails or save files, so she must send it.",
-        "vi": "Sai: khi không có công cụ nào được kết nối, Claude không thể gửi email hay lưu file, nên cô ấy phải tự gửi.",
+        "vi": "Sai: không có công cụ nào được kết nối thì Claude không gửi email hay lưu file được, cô phải tự gửi.",
         "why": "Đúng. Claude đôi khi khẳng định sai là đã làm việc bên ngoài; không có công cụ thì không thể làm."
       },
       {
@@ -1856,7 +1856,7 @@
       {
         "key": "A",
         "en": "Look up each study in an academic database or by its DOI to confirm it exists and says what is claimed.",
-        "vi": "Tra từng nghiên cứu trong cơ sở dữ liệu học thuật hoặc qua DOI để xác nhận nó có thật và đúng như được nói.",
+        "vi": "Tra từng nghiên cứu trong cơ sở dữ liệu học thuật hoặc qua DOI để xác nhận nó có thật và đúng như nói.",
         "why": "Đúng. Claude có thể tạo trích dẫn trông như thật nhưng không tồn tại; phải kiểm từng nguồn."
       },
       {
@@ -2521,7 +2521,7 @@
       {
         "key": "A",
         "en": "The answer reflects general patterns, not her company's policy; she should check the actual policy document.",
-        "vi": "Câu trả lời phản ánh các mẫu chung, không phải chính sách của công ty cô ấy; cô ấy nên kiểm tra tài liệu chính sách thực tế.",
+        "vi": "Câu trả lời phản ánh mẫu chung, không phải chính sách công ty cô; cô nên kiểm tra tài liệu chính sách thực tế.",
         "why": "Đúng. Không có tài liệu thì Claude không biết chính sách riêng; câu trả lời cụ thể có thể là đoán."
       },
       {
@@ -2596,7 +2596,7 @@
       {
         "key": "C",
         "en": "The answer comes from training data that may be out of date; she should check the official release notes.",
-        "vi": "Câu trả lời đến từ dữ liệu huấn luyện có thể đã cũ; cô nên kiểm tra ghi chú phát hành chính thức.",
+        "vi": "Câu trả lời đến từ dữ liệu huấn luyện có thể đã cũ; cô nên xem ghi chú phát hành chính thức.",
         "why": "Đúng. Thông tin dễ thay đổi cần kiểm nguồn chính thức hoặc dùng web search."
       },
       {
@@ -2665,7 +2665,7 @@
       {
         "key": "D",
         "en": "Rewrite it to match the study, such as \"green tea drinkers reported lower stress,\" not cause and effect.",
-        "vi": "Viết lại cho khớp nghiên cứu, như \"người uống trà xanh báo cáo ít căng thẳng hơn\", chứ không phải quan hệ nhân quả.",
+        "vi": "Viết lại cho khớp nghiên cứu, như \"người uống trà xanh báo cáo ít căng thẳng hơn\", không nói nhân quả.",
         "why": "Đúng. Bản tóm tắt phải giữ đúng mức độ của kết luận gốc."
       }
     ],
@@ -2845,7 +2845,7 @@
       {
         "key": "B",
         "en": "Have people grade a sample, compare with Claude's grades on it, and refine the rubric until they agree.",
-        "vi": "Cho người chấm một mẫu, so sánh với điểm của Claude trên mẫu đó, và chỉnh thang chấm cho đến khi hai bên khớp nhau.",
+        "vi": "Cho người chấm một mẫu, so với điểm của Claude trên mẫu đó, và chỉnh thang chấm đến khi hai bên khớp.",
         "why": "Đúng. Hiệu chỉnh người chấm AI với người chấm thật trên mẫu trước khi dùng cho cả bộ."
       },
       {
@@ -3163,7 +3163,7 @@
       {
         "key": "D",
         "en": "Clarify that N/A is only for fields not in the document, show where each field appears, and retest.",
-        "vi": "Nói rõ N/A chỉ dành cho trường không có trong tài liệu, chỉ ra mỗi trường xuất hiện ở đâu, rồi thử lại.",
+        "vi": "Nói rõ N/A chỉ dành cho trường không có trong tài liệu, chỉ ra mỗi trường nằm ở đâu, rồi thử lại.",
         "why": "Đúng. Sửa chỉ dẫn quá chặt cho cụ thể, rồi kiểm thử lại."
       }
     ],
@@ -3364,7 +3364,7 @@
       {
         "key": "D",
         "en": "Claude can state false details fluently and confidently, so confidence alone is not evidence.",
-        "vi": "Claude có thể nêu những chi tiết sai một cách trôi chảy và tự tin, nên chỉ riêng sự tự tin không phải là bằng chứng.",
+        "vi": "Claude có thể nêu chi tiết sai một cách trôi chảy, tự tin, nên chỉ riêng sự tự tin không phải bằng chứng.",
         "why": "Đúng. Câu trả lời sai có thể nghe rất thuyết phục; cần kiểm với nguồn."
       }
     ],
@@ -3421,7 +3421,7 @@
       {
         "key": "C",
         "en": "\"Group all comments into positive and negative themes, with counts and a sample quote for each.\"",
-        "vi": "\"Nhóm mọi bình luận thành các chủ đề tích cực và tiêu cực, kèm số lượng và một trích dẫn mẫu cho mỗi chủ đề.\"",
+        "vi": "\"Nhóm mọi bình luận thành chủ đề tích cực và tiêu cực, kèm số lượng và một trích dẫn mẫu mỗi chủ đề.\"",
         "why": "Đúng. Yêu cầu bao quát cả hai chiều có số liệu giúp bản tóm tắt trung thực và kiểm được."
       },
       {

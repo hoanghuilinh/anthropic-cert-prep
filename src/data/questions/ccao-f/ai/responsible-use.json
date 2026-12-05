@@ -81,7 +81,7 @@
       {
         "key": "B",
         "en": "Submit the use to the compliance office, describing who gets the notices and the risks.",
-        "vi": "Gửi trường hợp sử dụng này cho bộ phận tuân thủ, mô tả ai sẽ nhận các thông báo và những rủi ro liên quan.",
+        "vi": "Gửi trường hợp sử dụng này cho bộ phận tuân thủ, mô tả ai nhận thông báo và các rủi ro liên quan.",
         "why": "Đúng. Làm theo đúng quy trình của tổ chức, kèm thông tin về người bị ảnh hưởng và rủi ro để bên có thẩm quyền quyết định."
       },
       {
@@ -338,7 +338,7 @@
       {
         "key": "C",
         "en": "State the AI assistance as the guidelines require, with a named person standing behind it.",
-        "vi": "Công bố việc có sự hỗ trợ của AI theo yêu cầu của hướng dẫn, với một người cụ thể đứng ra chịu trách nhiệm.",
+        "vi": "Công bố có sự hỗ trợ của AI theo yêu cầu của hướng dẫn, với một người cụ thể chịu trách nhiệm.",
         "why": "Đúng. Minh bạch theo yêu cầu và có người chịu trách nhiệm là hai trụ cột của việc dùng AI có trách nhiệm."
       },
       {
@@ -918,7 +918,7 @@
       {
         "key": "B",
         "en": "Under commercial terms, Anthropic does not train on this data by default; company data rules still apply.",
-        "vi": "Theo điều khoản thương mại, Anthropic mặc định không huấn luyện trên dữ liệu này; các quy định về dữ liệu của công ty vẫn áp dụng.",
+        "vi": "Theo điều khoản thương mại, Anthropic mặc định không huấn luyện trên dữ liệu này; quy định dữ liệu của công ty vẫn áp dụng.",
         "why": "Đúng. Dữ liệu trên gói thương mại không dùng để huấn luyện theo mặc định; nhân viên vẫn phải theo chính sách nội bộ."
       },
       {
@@ -987,7 +987,7 @@
       {
         "key": "C",
         "en": "Replace the age-related wording with job-related requirements, and have HR review it before posting.",
-        "vi": "Thay từ ngữ về tuổi bằng yêu cầu gắn với công việc, và để phòng nhân sự xem lại trước khi đăng.",
+        "vi": "Thay từ ngữ về tuổi bằng yêu cầu gắn với công việc, để phòng nhân sự xem lại trước khi đăng.",
         "why": "Đúng. \"Trẻ\" có thể phân biệt theo tuổi; sửa thành tiêu chí công việc và để người có chuyên môn duyệt."
       },
       {
@@ -1120,7 +1120,7 @@
       {
         "key": "C",
         "en": "Have an organization admin export the audit logs and share them with compliance as the policy allows.",
-        "vi": "Để admin của tổ chức xuất audit log và chia sẻ cho nhóm tuân thủ theo mức mà chính sách cho phép.",
+        "vi": "Để admin tổ chức xuất audit log và chia sẻ cho nhóm tuân thủ theo mức chính sách cho phép.",
         "why": "Đúng. Gói Enterprise có audit log để admin xem hoạt động phục vụ kiểm soát."
       },
       {
@@ -1722,7 +1722,7 @@
       {
         "key": "D",
         "en": "Have qualified staff review each answer before sending, and tell customers that AI is used.",
-        "vi": "Để nhân viên có chuyên môn duyệt từng câu trả lời trước khi gửi, và cho khách hàng biết rằng có dùng AI.",
+        "vi": "Để nhân viên có chuyên môn duyệt từng câu trả lời trước khi gửi, và báo khách hàng có dùng AI.",
         "why": "Đúng. Lĩnh vực ảnh hưởng quyền lợi (bảo hiểm, tài chính, pháp lý) cần người có chuyên môn rà soát và công khai việc dùng AI."
       }
     ],
