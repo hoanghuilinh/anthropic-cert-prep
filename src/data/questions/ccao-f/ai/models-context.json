@@ -1338,6 +1338,10 @@
       {
         "title": "How do usage and length limits work?",
         "url": "https://support.claude.com/en/articles/11647753-how-do-usage-and-length-limits-work"
+      },
+      {
+        "title": "Context windows",
+        "url": "https://platform.claude.com/docs/en/build-with-claude/context-windows"
       }
     ],
     "source": "ai"

@@ -2699,13 +2699,13 @@
         "key": "A",
         "en": "Describe the earlier version from memory and ask Claude to rebuild it from scratch.",
         "vi": "Mô tả bản trước theo trí nhớ và nhờ Claude dựng lại từ đầu.",
-        "why": "Sai. Dễ thiếu chi tiết; không cần vì có sẵn các phiên bản."
+        "why": "Sai. Dễ thiếu chi tiết; bản trước vẫn còn trong cuộc trò chuyện."
       },
       {
         "key": "B",
-        "en": "Use the artifact's version history to view and switch back to the earlier version.",
-        "vi": "Dùng lịch sử phiên bản của artifact để xem và quay lại bản trước.",
-        "why": "Đúng. Artifact giữ các phiên bản trong cuộc trò chuyện để xem và quay lại."
+        "en": "Ask Claude in this chat to restore the version from three edits ago, still in the conversation.",
+        "vi": "Nhờ Claude trong chat này khôi phục bản của ba lần sửa trước, vẫn còn trong cuộc trò chuyện.",
+        "why": "Đúng. Các bản trước vẫn nằm trong cuộc trò chuyện; nhờ Claude khôi phục đúng bản đó là cách nhanh và giữ được các chỉnh sửa tốt."
       },
       {
         "key": "C",
@@ -2715,8 +2715,8 @@
       },
       {
         "key": "D",
-        "en": "Ask Claude to undo all of the changes, which always returns it to the very first version.",
-        "vi": "Nhờ Claude huỷ mọi thay đổi, việc này luôn đưa về bản đầu tiên.",
+        "en": "Ask Claude to undo all of the changes, which always takes the artifact back to its very first version.",
+        "vi": "Nhờ Claude huỷ mọi thay đổi, việc này luôn đưa artifact về bản đầu tiên.",
         "why": "Sai. Cô cần bản ba lần sửa trước, không phải bản đầu."
       }
     ],
@@ -2726,10 +2726,10 @@
     "keywords": [
       {
         "stem": "she prefers how the quiz looked three edits ago",
-        "option": "switch back to the earlier version"
+        "option": "restore the version from three edits ago"
       }
     ],
-    "tip": "Đề có \"muốn quay lại bản artifact trước\" thì chọn lịch sử phiên bản.",
+    "tip": "Đề có \"muốn quay lại bản artifact trước\" thì chọn \"nhờ Claude khôi phục bản đó trong cùng chat\", không dựng lại từ đầu.",
     "asks": "Quay lại phiên bản trước của artifact.",
     "lessonRef": "features/artifacts",
     "trapTags": [
