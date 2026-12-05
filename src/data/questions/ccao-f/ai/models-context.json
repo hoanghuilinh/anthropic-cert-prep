@@ -1404,5 +1404,123 @@
       }
     ],
     "source": "ai"
+  },
+  {
+    "id": "ccao-f-ai-272",
+    "cert": "CCAO-F",
+    "domain": "models-context",
+    "type": "single",
+    "stem": {
+      "en": "A warehouse supervisor wants Claude to read photos of delivery labels. She assumes she must switch to a special model to work with images. What is most accurate?",
+      "vi": "Một giám sát kho muốn Claude đọc ảnh nhãn giao hàng. Cô nghĩ phải đổi sang một model đặc biệt để làm việc với hình ảnh. Điều nào chính xác nhất?"
+    },
+    "options": [
+      {
+        "key": "A",
+        "en": "Only the most capable Claude model can read images reliably, so she has to use it for every single label photo.",
+        "vi": "Chỉ model Claude mạnh nhất đọc ảnh đáng tin, nên cô phải dùng nó cho mọi ảnh nhãn.",
+        "why": "Sai. Các model Claude hiện nay đều đọc được ảnh."
+      },
+      {
+        "key": "B",
+        "en": "Images must be converted into text files before any Claude model can use them.",
+        "vi": "Ảnh phải chuyển thành tệp văn bản trước khi model Claude nào dùng được.",
+        "why": "Sai. Claude đọc ảnh trực tiếp."
+      },
+      {
+        "key": "C",
+        "en": "She needs to turn on Research, since images are analyzed by searching for similar pictures.",
+        "vi": "Cô cần bật Research, vì ảnh được phân tích bằng cách tìm ảnh tương tự.",
+        "why": "Sai. Đọc ảnh không cần Research."
+      },
+      {
+        "key": "D",
+        "en": "Current Claude models can read images, so she can choose a model based on task difficulty and speed.",
+        "vi": "Các model Claude hiện nay đều đọc được ảnh, nên cô chọn model theo độ khó và tốc độ cần.",
+        "why": "Đúng. Khả năng đọc ảnh có ở các model hiện nay; chọn model theo yêu cầu công việc."
+      }
+    ],
+    "answer": [
+      "D"
+    ],
+    "keywords": [
+      {
+        "stem": "switch to a special model to work with images",
+        "option": "Current Claude models can read images"
+      }
+    ],
+    "tip": "Các model Claude hiện nay đều đọc được ảnh; chọn model theo độ khó, tốc độ, hạn mức.",
+    "asks": "Khả năng đọc ảnh của các model Claude.",
+    "lessonRef": "models-context/choosing-a-model",
+    "trapTags": [
+      "model-mismatch",
+      "wrong-feature"
+    ],
+    "sources": [
+      {
+        "title": "Claude Platform documentation: Choosing the right model",
+        "url": "https://platform.claude.com/docs/en/about-claude/models/choosing-a-model"
+      }
+    ],
+    "source": "ai"
+  },
+  {
+    "id": "ccao-f-ai-273",
+    "cert": "CCAO-F",
+    "domain": "models-context",
+    "type": "single",
+    "stem": {
+      "en": "A Project holds hundreds of policy documents, so Claude searches the knowledge for relevant parts instead of reading everything at once. A question about the travel allowance for interns gets a vague answer. What should the user try first?",
+      "vi": "Một Project chứa hàng trăm tài liệu chính sách, nên Claude tìm phần liên quan trong knowledge thay vì đọc hết một lúc. Câu hỏi về phụ cấp đi lại cho thực tập sinh nhận câu trả lời mơ hồ. Người dùng nên thử gì trước?"
+    },
+    "options": [
+      {
+        "key": "A",
+        "en": "Ask a more specific question that names the relevant policy or section, such as the intern handbook's travel section.",
+        "vi": "Hỏi cụ thể hơn, nêu tên chính sách hoặc mục liên quan, như mục đi lại trong sổ tay thực tập sinh.",
+        "why": "Đúng. Câu hỏi cụ thể giúp tìm đúng phần trong knowledge lớn."
+      },
+      {
+        "key": "B",
+        "en": "Delete most of the documents so that Claude reads the entire knowledge every time.",
+        "vi": "Xoá phần lớn tài liệu để Claude đọc toàn bộ knowledge mỗi lần.",
+        "why": "Sai. Mất tài liệu cần thiết cho câu hỏi khác."
+      },
+      {
+        "key": "C",
+        "en": "Switch to the most capable model, which reads every document in the knowledge in full each time instead of searching for the relevant parts.",
+        "vi": "Đổi sang model mạnh nhất, vốn đọc toàn bộ mọi tài liệu trong knowledge mỗi lần thay vì tìm phần liên quan.",
+        "why": "Sai. Đổi model không thay cách knowledge lớn được truy xuất."
+      },
+      {
+        "key": "D",
+        "en": "Ask the same question several times and combine the answers into one response.",
+        "vi": "Hỏi cùng câu nhiều lần và gộp các câu trả lời.",
+        "why": "Sai. Không sửa nguyên nhân là câu hỏi chưa đủ cụ thể."
+      }
+    ],
+    "answer": [
+      "A"
+    ],
+    "keywords": [
+      {
+        "stem": "gets a vague answer",
+        "option": "names the relevant policy or section"
+      }
+    ],
+    "tip": "Knowledge lớn (Claude tìm kiếm thay vì đọc hết) → hỏi cụ thể, nêu tên tài liệu hoặc mục.",
+    "asks": "Đặt câu hỏi cụ thể khi knowledge lớn.",
+    "lessonRef": "models-context/long-conversations",
+    "trapTags": [
+      "change-everything",
+      "model-mismatch"
+    ],
+    "sources": [
+      {
+        "title": "RAG for projects",
+        "url": "https://support.claude.com/en/articles/11473015-retrieval-augmented-generation-rag-for-projects"
+      }
+    ],
+    "source": "ai"
   }
 ]

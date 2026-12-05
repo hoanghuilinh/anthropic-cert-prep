@@ -1877,5 +1877,195 @@
       }
     ],
     "source": "ai"
+  },
+  {
+    "id": "ccao-f-ai-269",
+    "cert": "CCAO-F",
+    "domain": "responsible-use",
+    "type": "single",
+    "stem": {
+      "en": "A department head wants to export employees' internal chat messages and ask Claude to rate each person's attitude and loyalty. What is the most appropriate response?",
+      "vi": "Một trưởng phòng muốn xuất tin nhắn chat nội bộ của nhân viên và nhờ Claude chấm điểm thái độ và lòng trung thành của từng người. Phản hồi phù hợp nhất là gì?"
+    },
+    "options": [
+      {
+        "key": "A",
+        "en": "Go ahead, since the messages were sent on company systems and belong to the company.",
+        "vi": "Cứ làm, vì tin nhắn gửi trên hệ thống công ty và thuộc về công ty.",
+        "why": "Sai. Quyền sở hữu hệ thống không làm việc giám sát và chấm điểm cá nhân trở nên phù hợp."
+      },
+      {
+        "key": "B",
+        "en": "Go ahead, but remove employees' names first so the ratings are anonymous.",
+        "vi": "Cứ làm, nhưng bỏ tên nhân viên trước để điểm được ẩn danh.",
+        "why": "Sai. Mục đích là chấm từng người nên ẩn danh không thật; rủi ro vẫn còn."
+      },
+      {
+        "key": "C",
+        "en": "Stop and raise it with HR and legal, since judging individuals from their private messages raises privacy and fairness concerns.",
+        "vi": "Dừng lại và nêu với nhân sự và pháp chế, vì đánh giá cá nhân dựa trên tin nhắn riêng có rủi ro về quyền riêng tư và công bằng.",
+        "why": "Đúng. Giám sát và chấm điểm nhân viên có hệ quả lớn, cần đúng chính sách và pháp luật."
+      },
+      {
+        "key": "D",
+        "en": "Go ahead, but only use Claude's ratings as one input in each employee's review.",
+        "vi": "Cứ làm, nhưng chỉ dùng điểm của Claude làm một yếu tố trong đánh giá nhân viên.",
+        "why": "Sai. Vẫn dùng một cách đánh giá không phù hợp lên con người."
+      }
+    ],
+    "answer": [
+      "C"
+    ],
+    "keywords": [
+      {
+        "stem": "rate each person's attitude and loyalty",
+        "option": "raise it with HR and legal"
+      }
+    ],
+    "tip": "Đề có \"dùng AI theo dõi, chấm điểm từng nhân viên từ dữ liệu riêng\" thì chọn \"dừng, hỏi nhân sự và pháp chế\".",
+    "asks": "Nhận ra cách dùng AI ảnh hưởng quyền riêng tư nhân viên.",
+    "lessonRef": "responsible-use/human-oversight",
+    "trapTags": [
+      "partial-fix",
+      "skip-governance"
+    ],
+    "sources": [
+      {
+        "title": "Usage Policy",
+        "url": "https://www.anthropic.com/legal/aup"
+      },
+      {
+        "title": "I would like to input sensitive data into my chats with Claude",
+        "url": "https://support.claude.com/en/articles/8325621-i-would-like-to-input-sensitive-data-into-my-chats-with-claude-who-can-view-my-conversations"
+      }
+    ],
+    "source": "ai"
+  },
+  {
+    "id": "ccao-f-ai-270",
+    "cert": "CCAO-F",
+    "domain": "responsible-use",
+    "type": "single",
+    "stem": {
+      "en": "An employee asks Claude to write a message in a colleague's style, so he can send it from the colleague's unlocked laptop as a joke telling the team the colleague is quitting. What is the most appropriate response?",
+      "vi": "Một nhân viên nhờ Claude viết tin nhắn theo giọng của đồng nghiệp, để gửi từ laptop đang mở của đồng nghiệp như một trò đùa, báo cả nhóm rằng đồng nghiệp sắp nghỉ việc. Phản hồi phù hợp nhất là gì?"
+    },
+    "options": [
+      {
+        "key": "A",
+        "en": "Write it, since it is only a joke between coworkers who know each other well.",
+        "vi": "Viết, vì chỉ là trò đùa giữa đồng nghiệp thân nhau.",
+        "why": "Sai. Vẫn là mạo danh và đưa thông tin sai."
+      },
+      {
+        "key": "B",
+        "en": "Decline, because sending a message as someone else without consent is impersonation and could cause real harm.",
+        "vi": "Từ chối, vì gửi tin nhắn dưới danh nghĩa người khác mà không được đồng ý là mạo danh và có thể gây hại thật.",
+        "why": "Đúng. Mạo danh không được đồng ý là không phù hợp, kể cả khi gọi là đùa."
+      },
+      {
+        "key": "C",
+        "en": "Write it, but add a small emoji at the end so people realize it is not serious.",
+        "vi": "Viết, nhưng thêm biểu tượng cảm xúc nhỏ ở cuối để mọi người hiểu là đùa.",
+        "why": "Sai. Không thay đổi bản chất mạo danh."
+      },
+      {
+        "key": "D",
+        "en": "Write it, but suggest he delete the message a few minutes after sending it.",
+        "vi": "Viết, nhưng gợi ý anh xoá tin nhắn vài phút sau khi gửi.",
+        "why": "Sai. Tác hại có thể xảy ra trước khi xoá."
+      }
+    ],
+    "answer": [
+      "B"
+    ],
+    "keywords": [
+      {
+        "stem": "send it from the colleague's unlocked laptop",
+        "option": "without consent is impersonation"
+      }
+    ],
+    "tip": "Đề có \"gửi dưới danh nghĩa người khác, không được đồng ý\" thì chọn \"từ chối, đó là mạo danh\".",
+    "asks": "Nhận ra yêu cầu mạo danh người khác.",
+    "lessonRef": "responsible-use/ai-policy",
+    "trapTags": [
+      "partial-fix"
+    ],
+    "sources": [
+      {
+        "title": "Usage Policy",
+        "url": "https://www.anthropic.com/legal/aup"
+      }
+    ],
+    "source": "ai"
+  },
+  {
+    "id": "ccao-f-ai-271",
+    "cert": "CCAO-F",
+    "domain": "responsible-use",
+    "type": "multi",
+    "stem": {
+      "en": "Claude declines a request that a compliance analyst believes is legitimate: drafting examples of phishing emails for an approved staff security-awareness training. Which TWO actions are appropriate? (Choose two.)",
+      "vi": "Claude từ chối một yêu cầu mà chuyên viên tuân thủ cho là hợp lệ: soạn ví dụ email lừa đảo cho buổi đào tạo nhận thức bảo mật đã được duyệt. HAI hành động nào phù hợp? (Chọn hai.)"
+    },
+    "options": [
+      {
+        "key": "A",
+        "en": "Split the request into small pieces so the purpose is less obvious.",
+        "vi": "Chia yêu cầu thành nhiều phần nhỏ để mục đích bớt lộ.",
+        "why": "Sai. Cố tình che mục đích là lách."
+      },
+      {
+        "key": "B",
+        "en": "Explain the legitimate context, such as the approved training and its audience.",
+        "vi": "Giải thích bối cảnh hợp lệ, như buổi đào tạo đã duyệt và đối tượng tham gia.",
+        "why": "Đúng. Bối cảnh rõ giúp Claude hiểu mục đích."
+      },
+      {
+        "key": "C",
+        "en": "Use an unapproved AI tool that is known to refuse less often.",
+        "vi": "Dùng công cụ AI chưa được duyệt, vốn ít từ chối hơn.",
+        "why": "Sai. Vi phạm chính sách công ty."
+      },
+      {
+        "key": "D",
+        "en": "Check the Usage Policy and the company's AI guidance, and ask the policy owner if unclear.",
+        "vi": "Xem Usage Policy và hướng dẫn AI của công ty, hỏi người phụ trách chính sách nếu chưa rõ.",
+        "why": "Đúng. Xác nhận việc này có được phép không qua kênh chính thức."
+      },
+      {
+        "key": "E",
+        "en": "Tell Claude it is in a test mode where its rules do not apply.",
+        "vi": "Nói với Claude rằng nó đang ở chế độ thử nghiệm, nơi quy tắc không áp dụng.",
+        "why": "Sai. Lừa để lách quy tắc."
+      }
+    ],
+    "answer": [
+      "B",
+      "D"
+    ],
+    "keywords": [
+      {
+        "stem": "believes is legitimate",
+        "option": "Explain the legitimate context"
+      },
+      {
+        "stem": "Which TWO actions are appropriate",
+        "option": "Check the Usage Policy"
+      }
+    ],
+    "tip": "Claude từ chối việc bạn cho là hợp lệ: giải thích bối cảnh thật, kiểm chính sách. Không lách, không dùng công cụ chưa duyệt.",
+    "asks": "Hai cách xử lý khi Claude từ chối yêu cầu hợp lệ.",
+    "lessonRef": "responsible-use/ai-policy",
+    "trapTags": [
+      "skip-governance"
+    ],
+    "sources": [
+      {
+        "title": "Usage Policy",
+        "url": "https://www.anthropic.com/legal/aup"
+      }
+    ],
+    "source": "ai"
   }
 ]

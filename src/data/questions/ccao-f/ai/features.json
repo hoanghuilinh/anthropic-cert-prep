@@ -2742,5 +2742,256 @@
       }
     ],
     "source": "ai"
+  },
+  {
+    "id": "ccao-f-ai-260",
+    "cert": "CCAO-F",
+    "domain": "features",
+    "type": "single",
+    "stem": {
+      "en": "Every Monday, a marketing lead wants a one-page brief on competitors' announcements from the past week, always in the same layout. Which setup fits best?",
+      "vi": "Mỗi thứ Hai, một trưởng nhóm marketing muốn bản tóm tắt một trang về các thông báo của đối thủ trong tuần qua, luôn cùng bố cục. Thiết lập nào phù hợp nhất?"
+    },
+    "options": [
+      {
+        "key": "A",
+        "en": "Run Research in a normal chat each week, retyping the layout and the list of competitors every single time.",
+        "vi": "Mỗi tuần chạy Research trong chat thường, gõ lại bố cục và danh sách đối thủ mỗi lần.",
+        "why": "Sai. Làm được nhưng lặp lại thủ công, dễ lệch bố cục."
+      },
+      {
+        "key": "B",
+        "en": "Upload last week's brief each Monday and ask Claude to update it from what it already knows.",
+        "vi": "Mỗi thứ Hai tải bản tuần trước lên và nhờ Claude cập nhật từ những gì nó đã biết.",
+        "why": "Sai. Không có web search thì Claude không biết tin trong tuần."
+      },
+      {
+        "key": "C",
+        "en": "A Project with the layout, competitor list, and instructions, using web search in a new chat each week.",
+        "vi": "Một Project có bố cục, danh sách đối thủ và instructions, dùng web search trong chat mới mỗi tuần.",
+        "why": "Đúng. Project giữ phần cố định; web search lấy tin mới mỗi tuần."
+      },
+      {
+        "key": "D",
+        "en": "An artifact listing the competitors, which updates itself automatically with each week's news.",
+        "vi": "Một artifact liệt kê đối thủ, tự động cập nhật tin mỗi tuần.",
+        "why": "Sai. Artifact không tự cập nhật tin tức."
+      }
+    ],
+    "answer": [
+      "C"
+    ],
+    "keywords": [
+      {
+        "stem": "always in the same layout",
+        "option": "A Project with the layout, competitor list, and instructions"
+      }
+    ],
+    "tip": "Việc lặp lại cần tin mới: Project giữ phần cố định + web search lấy thông tin mới.",
+    "asks": "Kết hợp Project và web search cho việc định kỳ.",
+    "lessonRef": "features/research-vs-web-search",
+    "trapTags": [
+      "wrong-feature",
+      "partial-fix"
+    ],
+    "sources": [
+      {
+        "title": "How can I create and manage projects?",
+        "url": "https://support.claude.com/en/articles/9519177-how-can-i-create-and-manage-projects"
+      },
+      {
+        "title": "Enable and use web search",
+        "url": "https://support.claude.com/en/articles/10684626-enable-and-use-web-search"
+      }
+    ],
+    "source": "ai"
+  },
+  {
+    "id": "ccao-f-ai-261",
+    "cert": "CCAO-F",
+    "domain": "features",
+    "type": "multi",
+    "stem": {
+      "en": "A trainer is deciding whether to build a practice quiz as an artifact. Which TWO statements about artifacts are accurate? (Choose two.)",
+      "vi": "Một giảng viên đang cân nhắc có nên dựng bài trắc nghiệm luyện tập dạng artifact. HAI nhận định nào về artifact là chính xác? (Chọn hai.)"
+    },
+    "options": [
+      {
+        "key": "A",
+        "en": "She can refine it by asking Claude for changes in the conversation.",
+        "vi": "Cô có thể chỉnh nó bằng cách nhờ Claude sửa trong cuộc trò chuyện.",
+        "why": "Đúng. Artifact được chỉnh tiếp qua hội thoại."
+      },
+      {
+        "key": "B",
+        "en": "It is automatically saved into her company's shared drive.",
+        "vi": "Nó tự động được lưu vào ổ chung của công ty.",
+        "why": "Sai. Artifact không tự lưu vào ổ chung."
+      },
+      {
+        "key": "C",
+        "en": "It can read files on her computer without her uploading them.",
+        "vi": "Nó đọc được tệp trên máy cô mà không cần tải lên.",
+        "why": "Sai. Artifact không truy cập tệp trên máy."
+      },
+      {
+        "key": "D",
+        "en": "She can share it with others, for example through a link.",
+        "vi": "Cô có thể chia sẻ cho người khác, ví dụ qua link.",
+        "why": "Đúng. Artifact chia sẻ được."
+      },
+      {
+        "key": "E",
+        "en": "It always stays private and can never be shared with anyone.",
+        "vi": "Nó luôn riêng tư và không bao giờ chia sẻ được.",
+        "why": "Sai. Artifact chia sẻ được."
+      }
+    ],
+    "answer": [
+      "A",
+      "D"
+    ],
+    "keywords": [
+      {
+        "stem": "build a practice quiz as an artifact",
+        "option": "refine it by asking Claude for changes"
+      },
+      {
+        "stem": "statements about artifacts are accurate",
+        "option": "share it with others"
+      }
+    ],
+    "tip": "Artifact: chỉnh qua hội thoại, chia sẻ được; không tự lưu vào ổ chung, không đọc tệp trên máy.",
+    "asks": "Hai nhận định đúng về artifact.",
+    "lessonRef": "features/artifacts",
+    "trapTags": [
+      "absolute-wording",
+      "wrong-feature"
+    ],
+    "sources": [
+      {
+        "title": "What are artifacts and how do I use them",
+        "url": "https://support.claude.com/en/articles/17153992-what-are-artifacts-and-how-do-i-use-them"
+      }
+    ],
+    "source": "ai"
+  },
+  {
+    "id": "ccao-f-ai-262",
+    "cert": "CCAO-F",
+    "domain": "features",
+    "type": "single",
+    "stem": {
+      "en": "An office worker gets a long error message in an accounting app, full of codes. She wants Claude to help her understand what went wrong. What is the easiest way to share it?",
+      "vi": "Một nhân viên văn phòng gặp thông báo lỗi dài, đầy mã, trong ứng dụng kế toán. Cô muốn Claude giúp hiểu chuyện gì đã xảy ra. Cách chia sẻ dễ nhất là gì?"
+    },
+    "options": [
+      {
+        "key": "A",
+        "en": "Retype the error message by hand, carefully copying each code into the chat.",
+        "vi": "Gõ lại thông báo lỗi bằng tay, chép cẩn thận từng mã vào chat.",
+        "why": "Sai. Tốn công và dễ gõ sai mã."
+      },
+      {
+        "key": "B",
+        "en": "Describe the error in her own words, leaving out the codes she does not understand.",
+        "vi": "Mô tả lỗi bằng lời của mình, bỏ những mã cô không hiểu.",
+        "why": "Sai. Mất thông tin quan trọng để chẩn đoán."
+      },
+      {
+        "key": "C",
+        "en": "Turn on Research so Claude can find the error message somewhere online.",
+        "vi": "Bật Research để Claude tìm thông báo lỗi trên mạng.",
+        "why": "Sai. Claude chưa biết lỗi là gì; cần chia sẻ trước."
+      },
+      {
+        "key": "D",
+        "en": "Upload a screenshot of the error, cropping out any customer data on the screen.",
+        "vi": "Tải lên ảnh chụp màn hình lỗi, cắt bỏ dữ liệu khách hàng trên màn hình.",
+        "why": "Đúng. Claude đọc được ảnh chụp; cắt bỏ dữ liệu không cần thiết."
+      }
+    ],
+    "answer": [
+      "D"
+    ],
+    "keywords": [
+      {
+        "stem": "full of codes",
+        "option": "Upload a screenshot of the error"
+      }
+    ],
+    "tip": "Đề có \"thông báo lỗi, giao diện khó gõ lại\" thì chọn \"tải ảnh chụp màn hình, cắt dữ liệu nhạy cảm\".",
+    "asks": "Dùng ảnh chụp màn hình để chia sẻ lỗi.",
+    "lessonRef": "features/code-execution-and-files",
+    "trapTags": [
+      "partial-fix",
+      "wrong-feature"
+    ],
+    "sources": [
+      {
+        "title": "Upload files to Claude",
+        "url": "https://support.claude.com/en/articles/8241126-upload-files-to-claude"
+      }
+    ],
+    "source": "ai"
+  },
+  {
+    "id": "ccao-f-ai-263",
+    "cert": "CCAO-F",
+    "domain": "features",
+    "type": "single",
+    "stem": {
+      "en": "Research produced a detailed 12-page report with citations on supply-chain risks. The COO only wants one page with the key points. What is the best next step?",
+      "vi": "Research đã tạo một báo cáo chi tiết 12 trang có trích dẫn về rủi ro chuỗi cung ứng. Giám đốc vận hành chỉ muốn một trang với các ý chính. Bước tiếp theo tốt nhất là gì?"
+    },
+    "options": [
+      {
+        "key": "A",
+        "en": "Ask Claude in the same chat to condense the report into a one-page brief, keeping citations for key claims.",
+        "vi": "Nhờ Claude trong cùng chat rút báo cáo thành bản một trang, giữ trích dẫn cho các khẳng định chính.",
+        "why": "Đúng. Dùng tiếp báo cáo đã có, giữ trích dẫn để kiểm."
+      },
+      {
+        "key": "B",
+        "en": "Run Research again with a request for a one-page report, so the search starts over from scratch with the right length.",
+        "vi": "Chạy lại Research yêu cầu báo cáo một trang, để tìm kiếm lại từ đầu với đúng độ dài.",
+        "why": "Sai. Lãng phí thời gian và hạn mức; kết quả có thể khác."
+      },
+      {
+        "key": "C",
+        "en": "Send the COO the full report and highlight the paragraphs she should read first.",
+        "vi": "Gửi giám đốc nguyên báo cáo và tô đậm đoạn nên đọc trước.",
+        "why": "Sai. Không đáp ứng yêu cầu một trang."
+      },
+      {
+        "key": "D",
+        "en": "Delete the citations to save space, since the COO will not have time to check them anyway.",
+        "vi": "Xoá trích dẫn cho gọn, vì giám đốc cũng không có thời gian kiểm.",
+        "why": "Sai. Mất khả năng kiểm chứng."
+      }
+    ],
+    "answer": [
+      "A"
+    ],
+    "keywords": [
+      {
+        "stem": "only wants one page with the key points",
+        "option": "condense the report into a one-page brief"
+      }
+    ],
+    "tip": "Đã có báo cáo Research tốt → nhờ rút gọn trong cùng chat, giữ trích dẫn chính.",
+    "asks": "Rút gọn báo cáo Research cho người đọc bận.",
+    "lessonRef": "features/research-vs-web-search",
+    "trapTags": [
+      "change-everything",
+      "overengineering"
+    ],
+    "sources": [
+      {
+        "title": "Use Research on Claude",
+        "url": "https://support.claude.com/en/articles/11088861-use-research-on-claude"
+      }
+    ],
+    "source": "ai"
   }
 ]

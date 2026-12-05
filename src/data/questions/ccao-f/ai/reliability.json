@@ -2884,5 +2884,252 @@
       }
     ],
     "source": "ai"
+  },
+  {
+    "id": "ccao-f-ai-256",
+    "cert": "CCAO-F",
+    "domain": "reliability",
+    "type": "single",
+    "stem": {
+      "en": "A team's prompt for summarizing support tickets failed on one case, so they edited the prompt and confirmed that this case now works. What should they do before rolling out the new version?",
+      "vi": "Prompt tóm tắt ticket hỗ trợ của một nhóm bị lỗi ở một trường hợp, nên họ sửa prompt và xác nhận trường hợp này giờ đã ổn. Họ nên làm gì trước khi triển khai bản mới?"
+    },
+    "options": [
+      {
+        "key": "A",
+        "en": "Roll it out now, since the only known failure has been fixed and confirmed.",
+        "vi": "Triển khai ngay, vì lỗi duy nhất đã biết đã được sửa và xác nhận.",
+        "why": "Sai. Bản sửa có thể làm hỏng các trường hợp trước đây đạt."
+      },
+      {
+        "key": "B",
+        "en": "Ask Claude whether the change could break anything else and roll out if it says no.",
+        "vi": "Hỏi Claude thay đổi có làm hỏng gì khác không và triển khai nếu nó nói không.",
+        "why": "Sai. Cần chạy thử thật, không dựa vào Claude tự đánh giá."
+      },
+      {
+        "key": "C",
+        "en": "Test the edited prompt on a handful of brand-new tickets that the team has not seen before.",
+        "vi": "Thử prompt đã sửa với vài ticket hoàn toàn mới mà nhóm chưa từng thấy.",
+        "why": "Sai. Có ích nhưng thiếu: chưa biết các trường hợp cũ có còn đạt không."
+      },
+      {
+        "key": "D",
+        "en": "Rerun the full existing test set to check that the cases that passed before still pass.",
+        "vi": "Chạy lại toàn bộ bộ thử hiện có để kiểm tra các trường hợp từng đạt vẫn đạt.",
+        "why": "Đúng. Sửa một lỗi có thể gây lỗi khác; chạy lại cả bộ thử để phát hiện."
+      }
+    ],
+    "answer": [
+      "D"
+    ],
+    "keywords": [
+      {
+        "stem": "confirmed that this case now works",
+        "option": "Rerun the full existing test set"
+      }
+    ],
+    "tip": "Sửa prompt xong → chạy lại cả bộ thử, không chỉ trường hợp vừa sửa.",
+    "asks": "Chạy lại bộ thử sau khi sửa prompt.",
+    "lessonRef": "reliability/testing-prompts",
+    "trapTags": [
+      "partial-fix",
+      "ai-self-check"
+    ],
+    "sources": [
+      {
+        "title": "Develop tests",
+        "url": "https://platform.claude.com/docs/en/test-and-evaluate/develop-tests"
+      }
+    ],
+    "source": "ai"
+  },
+  {
+    "id": "ccao-f-ai-257",
+    "cert": "CCAO-F",
+    "domain": "reliability",
+    "type": "single",
+    "stem": {
+      "en": "For three months, Claude's summaries of supplier contracts have been accurate, so the procurement team has stopped checking them. A new contract type with unusual penalty clauses is coming next month. What is the best approach?",
+      "vi": "Ba tháng nay, bản tóm tắt hợp đồng nhà cung cấp của Claude đều chính xác, nên nhóm mua sắm đã thôi kiểm tra. Tháng sau sẽ có một loại hợp đồng mới với điều khoản phạt bất thường. Cách làm tốt nhất là gì?"
+    },
+    "options": [
+      {
+        "key": "A",
+        "en": "Keep proportionate spot checks on routine contracts, and review the new contract type in full.",
+        "vi": "Duy trì kiểm tra ngẫu nhiên tương xứng với hợp đồng thường lệ, và rà soát đầy đủ loại hợp đồng mới.",
+        "why": "Đúng. Kết quả tốt trước đây không đảm bảo cho loại đầu vào mới; mức kiểm tra theo rủi ro."
+      },
+      {
+        "key": "B",
+        "en": "Continue without checks, since three months of accurate summaries show the process is reliable.",
+        "vi": "Tiếp tục không kiểm tra, vì ba tháng tóm tắt chính xác chứng tỏ quy trình đáng tin.",
+        "why": "Sai. Thành tích cũ không bao trùm loại hợp đồng mới."
+      },
+      {
+        "key": "C",
+        "en": "Go back to having lawyers read every contract in full, and stop using Claude for summaries.",
+        "vi": "Quay lại để luật sư đọc toàn bộ mọi hợp đồng, và thôi dùng Claude để tóm tắt.",
+        "why": "Sai. Quá mức với hợp đồng thường lệ."
+      },
+      {
+        "key": "D",
+        "en": "Ask Claude to add a warning to any summary where it is less sure, and check only those.",
+        "vi": "Nhờ Claude thêm cảnh báo vào bản nào nó kém chắc chắn, và chỉ kiểm những bản đó.",
+        "why": "Sai. Claude có thể sai mà vẫn tự tin; không thay được kiểm tra theo rủi ro."
+      }
+    ],
+    "answer": [
+      "A"
+    ],
+    "keywords": [
+      {
+        "stem": "has stopped checking them",
+        "option": "Keep proportionate spot checks"
+      }
+    ],
+    "tip": "Đề có \"lâu nay đúng nên bỏ kiểm tra\" + \"đầu vào mới\" thì chọn \"kiểm tra ngẫu nhiên tương xứng + rà soát kỹ phần mới\".",
+    "asks": "Duy trì kiểm tra tương xứng, tránh tin tưởng quá mức.",
+    "lessonRef": "reliability/verify-against-source",
+    "trapTags": [
+      "remove-human-review",
+      "excessive-review"
+    ],
+    "sources": [
+      {
+        "title": "Claude is providing incorrect or misleading responses",
+        "url": "https://support.claude.com/en/articles/8525154-claude-is-providing-incorrect-or-misleading-responses-what-s-going-on"
+      }
+    ],
+    "source": "ai"
+  },
+  {
+    "id": "ccao-f-ai-258",
+    "cert": "CCAO-F",
+    "domain": "reliability",
+    "type": "multi",
+    "stem": {
+      "en": "Claude built a budget spreadsheet with formulas for a department. Which TWO checks best catch formula errors before it is used? (Choose two.)",
+      "vi": "Claude đã dựng bảng tính ngân sách có công thức cho một phòng ban. HAI cách kiểm tra nào phát hiện lỗi công thức tốt nhất trước khi dùng? (Chọn hai.)"
+    },
+    "options": [
+      {
+        "key": "A",
+        "en": "Ask Claude to confirm that all of the formulas are correct.",
+        "vi": "Nhờ Claude xác nhận mọi công thức đều đúng.",
+        "why": "Sai. Claude tự xác nhận không thay kiểm tra thật."
+      },
+      {
+        "key": "B",
+        "en": "Calculate a few rows by hand and compare with the spreadsheet's results.",
+        "vi": "Tự tính vài dòng và so với kết quả của bảng tính.",
+        "why": "Đúng. Kiểm bằng phép tính độc lập."
+      },
+      {
+        "key": "C",
+        "en": "Check that the cells look neatly formatted and labeled.",
+        "vi": "Kiểm tra các ô có định dạng, nhãn gọn gàng không.",
+        "why": "Sai. Trình bày đẹp không nói lên công thức đúng."
+      },
+      {
+        "key": "D",
+        "en": "Trust it, since the sheet uses formulas rather than typed numbers.",
+        "vi": "Tin tưởng, vì bảng dùng công thức chứ không phải số gõ tay.",
+        "why": "Sai. Công thức vẫn có thể sai."
+      },
+      {
+        "key": "E",
+        "en": "Check that each total's formula covers all the rows it should, including the last ones.",
+        "vi": "Kiểm tra công thức của mỗi ô tổng có bao đủ các dòng cần tính, kể cả các dòng cuối.",
+        "why": "Đúng. Phạm vi thiếu dòng là lỗi phổ biến."
+      }
+    ],
+    "answer": [
+      "B",
+      "E"
+    ],
+    "keywords": [
+      {
+        "stem": "catch formula errors",
+        "option": "Calculate a few rows by hand"
+      },
+      {
+        "stem": "before it is used",
+        "option": "covers all the rows it should"
+      }
+    ],
+    "tip": "Kiểm công thức: tự tính vài dòng để so, kiểm phạm vi ô của công thức tổng.",
+    "asks": "Hai cách kiểm tra công thức trong bảng tính.",
+    "lessonRef": "reliability/verify-against-source",
+    "trapTags": [
+      "ai-self-check",
+      "plausible-but-unrelated"
+    ],
+    "sources": [
+      {
+        "title": "Create and edit files with Claude",
+        "url": "https://support.claude.com/en/articles/12111783-create-and-edit-files-with-claude"
+      }
+    ],
+    "source": "ai"
+  },
+  {
+    "id": "ccao-f-ai-259",
+    "cert": "CCAO-F",
+    "domain": "reliability",
+    "type": "single",
+    "stem": {
+      "en": "Claude extracted due dates from invoices issued by a US supplier and listed one as 4 March. The invoice shows \"03/04/2026.\" The accountant's team normally writes dates as day/month. What should she do?",
+      "vi": "Claude trích ngày đến hạn từ hoá đơn của một nhà cung cấp Mỹ và ghi một ngày là 4 tháng 3. Hoá đơn ghi \"03/04/2026.\" Nhóm kế toán của cô thường viết ngày theo ngày/tháng. Cô nên làm gì?"
+    },
+    "options": [
+      {
+        "key": "A",
+        "en": "Change it to 3 April, since her team always writes the day first.",
+        "vi": "Đổi thành 3 tháng 4, vì nhóm cô luôn viết ngày trước.",
+        "why": "Sai. Hoá đơn Mỹ thường viết tháng trước; không suy theo thói quen của nhóm."
+      },
+      {
+        "key": "B",
+        "en": "Confirm the supplier's date convention, and ask Claude to output dates in an unambiguous format such as 2026-03-04.",
+        "vi": "Xác nhận cách ghi ngày của nhà cung cấp, và yêu cầu Claude xuất ngày theo dạng không mơ hồ như 2026-03-04.",
+        "why": "Đúng. Ngày dạng số dễ mơ hồ; kiểm quy ước nguồn và yêu cầu định dạng rõ ràng."
+      },
+      {
+        "key": "C",
+        "en": "Accept it, since Claude has already worked out the correct reading of the date.",
+        "vi": "Chấp nhận, vì Claude đã tự xác định cách đọc đúng.",
+        "why": "Sai. Có mơ hồ thì phải kiểm."
+      },
+      {
+        "key": "D",
+        "en": "Ask Claude to list both possible dates for every invoice and pay on the earlier one.",
+        "vi": "Nhờ Claude ghi cả hai ngày có thể cho mọi hoá đơn và thanh toán theo ngày sớm hơn.",
+        "why": "Sai. Né vấn đề thay vì xác định đúng."
+      }
+    ],
+    "answer": [
+      "B"
+    ],
+    "keywords": [
+      {
+        "stem": "The invoice shows \"03/04/2026.\"",
+        "option": "unambiguous format such as 2026-03-04"
+      }
+    ],
+    "tip": "Đề có \"ngày dạng 03/04\" thì kiểm quy ước của nguồn và yêu cầu định dạng không mơ hồ (YYYY-MM-DD).",
+    "asks": "Xử lý ngày tháng mơ hồ khi trích dữ liệu.",
+    "lessonRef": "reliability/verify-against-source",
+    "trapTags": [
+      "misread-constraint",
+      "partial-fix"
+    ],
+    "sources": [
+      {
+        "title": "Claude is providing incorrect or misleading responses",
+        "url": "https://support.claude.com/en/articles/8525154-claude-is-providing-incorrect-or-misleading-responses-what-s-going-on"
+      }
+    ],
+    "source": "ai"
   }
 ]

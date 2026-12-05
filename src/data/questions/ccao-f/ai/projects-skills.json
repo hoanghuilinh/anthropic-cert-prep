@@ -3215,5 +3215,333 @@
       }
     ],
     "source": "ai"
+  },
+  {
+    "id": "ccao-f-ai-251",
+    "cert": "CCAO-F",
+    "domain": "projects-skills",
+    "type": "single",
+    "stem": {
+      "en": "A finance manager prepares the same weekly cash report in a Project that holds the template and instructions. For two months she has kept adding each new week to one very long chat, and responses are getting slower and less focused. What should she do?",
+      "vi": "Một quản lý tài chính làm báo cáo dòng tiền hằng tuần trong một Project có sẵn mẫu và instructions. Hai tháng nay cô cứ thêm mỗi tuần vào một chat rất dài, và câu trả lời ngày càng chậm, kém tập trung. Cô nên làm gì?"
+    },
+    "options": [
+      {
+        "key": "A",
+        "en": "Keep the single chat, but paste the template again at the start of each new week's message.",
+        "vi": "Giữ một chat, nhưng dán lại mẫu ở đầu tin nhắn mỗi tuần mới.",
+        "why": "Sai. Chat vẫn dài thêm; mẫu đã có sẵn trong Project."
+      },
+      {
+        "key": "B",
+        "en": "Start a new chat inside the Project for each week, since the template and instructions apply there anyway.",
+        "vi": "Mở chat mới trong Project cho mỗi tuần, vì mẫu và instructions vẫn áp dụng ở đó.",
+        "why": "Đúng. Project giữ phần dùng chung; mỗi tuần một chat giúp ngữ cảnh gọn."
+      },
+      {
+        "key": "C",
+        "en": "Move the work out of the Project into normal chats, which handle long histories better.",
+        "vi": "Chuyển việc ra khỏi Project sang chat thường, vốn xử lý lịch sử dài tốt hơn.",
+        "why": "Sai. Mất mẫu và instructions của Project."
+      },
+      {
+        "key": "D",
+        "en": "Ask Claude to summarize the last two months in detail, and then keep working in that same long chat from now on.",
+        "vi": "Nhờ Claude tóm tắt chi tiết hai tháng qua rồi tiếp tục làm trong cùng chat đó.",
+        "why": "Sai. Chat vẫn dài; tóm tắt không làm nhẹ lịch sử đã có."
+      }
+    ],
+    "answer": [
+      "B"
+    ],
+    "keywords": [
+      {
+        "stem": "one very long chat",
+        "option": "Start a new chat inside the Project for each week"
+      }
+    ],
+    "tip": "Việc định kỳ trong Project: mỗi lần một chat mới. Phần dùng chung đã nằm trong Project.",
+    "asks": "Dùng chat mới trong Project cho việc định kỳ.",
+    "lessonRef": "projects-skills/what-are-projects",
+    "trapTags": [
+      "partial-fix",
+      "wrong-layer"
+    ],
+    "sources": [
+      {
+        "title": "What are projects?",
+        "url": "https://support.claude.com/en/articles/9517075-what-are-projects"
+      },
+      {
+        "title": "Usage limit best practices",
+        "url": "https://support.claude.com/en/articles/9797557-usage-limit-best-practices"
+      }
+    ],
+    "source": "ai"
+  },
+  {
+    "id": "ccao-f-ai-252",
+    "cert": "CCAO-F",
+    "domain": "projects-skills",
+    "type": "single",
+    "stem": {
+      "en": "Two departments each built their own \"report writing\" Skill, with different section orders and tone rules. Employees who have both turned on get inconsistent reports. What is the best fix?",
+      "vi": "Hai phòng ban mỗi bên tạo một Skill \"viết báo cáo\" riêng, khác nhau về thứ tự các phần và quy tắc giọng văn. Nhân viên bật cả hai thì nhận báo cáo không nhất quán. Cách khắc phục tốt nhất là gì?"
+    },
+    "options": [
+      {
+        "key": "A",
+        "en": "Agree on one standard, merge into a single Skill with a clear owner, and retire the other.",
+        "vi": "Thống nhất một chuẩn, gộp thành một Skill có người phụ trách rõ ràng, và gỡ Skill còn lại.",
+        "why": "Đúng. Một nguồn chuẩn có chủ sở hữu tránh mâu thuẫn."
+      },
+      {
+        "key": "B",
+        "en": "Keep both Skills, but rename them so that employees can tell the two apart more easily.",
+        "vi": "Giữ cả hai Skill, nhưng đổi tên để nhân viên dễ phân biệt hơn.",
+        "why": "Sai. Hai chuẩn mâu thuẫn vẫn còn."
+      },
+      {
+        "key": "C",
+        "en": "Ask employees to describe the section order they want at the start of every report request.",
+        "vi": "Nhờ nhân viên mô tả thứ tự phần mong muốn ở đầu mỗi yêu cầu viết báo cáo.",
+        "why": "Sai. Mỗi người một kiểu, mất lợi ích của Skill."
+      },
+      {
+        "key": "D",
+        "en": "Add a line to each Skill telling Claude to ignore the other department's Skill.",
+        "vi": "Thêm một dòng vào mỗi Skill bảo Claude bỏ qua Skill của phòng kia.",
+        "why": "Sai. Chỉ dẫn mâu thuẫn nhau, không giải quyết gốc."
+      }
+    ],
+    "answer": [
+      "A"
+    ],
+    "keywords": [
+      {
+        "stem": "get inconsistent reports",
+        "option": "merge into a single Skill with a clear owner"
+      }
+    ],
+    "tip": "Đề có \"hai Skill chồng chéo, mâu thuẫn\" thì chọn \"thống nhất, gộp thành một, có chủ sở hữu\".",
+    "asks": "Xử lý Skill trùng lặp, mâu thuẫn.",
+    "lessonRef": "projects-skills/shared-templates",
+    "trapTags": [
+      "partial-fix",
+      "skip-governance"
+    ],
+    "sources": [
+      {
+        "title": "Provision and manage skills for your organization",
+        "url": "https://support.claude.com/en/articles/13119606-provision-and-manage-skills-for-your-organization"
+      },
+      {
+        "title": "What are Skills?",
+        "url": "https://support.claude.com/en/articles/12512176-what-are-skills"
+      }
+    ],
+    "source": "ai"
+  },
+  {
+    "id": "ccao-f-ai-253",
+    "cert": "CCAO-F",
+    "domain": "projects-skills",
+    "type": "multi",
+    "stem": {
+      "en": "A new team member asks how Project instructions work. Which TWO statements are accurate? (Choose two.)",
+      "vi": "Một thành viên mới hỏi instructions của Project hoạt động thế nào. HAI nhận định nào chính xác? (Chọn hai.)"
+    },
+    "options": [
+      {
+        "key": "A",
+        "en": "They apply to every chat started inside that Project.",
+        "vi": "Chúng áp dụng cho mọi chat mở trong Project đó.",
+        "why": "Đúng. Instructions là chỉ dẫn chung cho các chat của Project."
+      },
+      {
+        "key": "B",
+        "en": "They also apply to normal chats outside the Project.",
+        "vi": "Chúng cũng áp dụng cho chat thường bên ngoài Project.",
+        "why": "Sai. Chỉ áp dụng trong Project."
+      },
+      {
+        "key": "C",
+        "en": "People with edit access can change them, and new responses follow the updated version.",
+        "vi": "Người có quyền chỉnh sửa có thể thay đổi, và câu trả lời mới sẽ theo bản cập nhật.",
+        "why": "Đúng. Instructions sửa được và có hiệu lực cho câu trả lời sau đó."
+      },
+      {
+        "key": "D",
+        "en": "They only apply to the first chat created in the Project.",
+        "vi": "Chúng chỉ áp dụng cho chat đầu tiên tạo trong Project.",
+        "why": "Sai. Áp dụng cho mọi chat của Project."
+      },
+      {
+        "key": "E",
+        "en": "They are locked once the Project has been shared.",
+        "vi": "Chúng bị khoá sau khi Project được chia sẻ.",
+        "why": "Sai. Vẫn sửa được nếu có quyền."
+      }
+    ],
+    "answer": [
+      "A",
+      "C"
+    ],
+    "keywords": [
+      {
+        "stem": "how Project instructions work",
+        "option": "apply to every chat started inside that Project"
+      },
+      {
+        "stem": "Which TWO statements are accurate",
+        "option": "new responses follow the updated version"
+      }
+    ],
+    "tip": "Instructions của Project: áp dụng cho mọi chat trong Project, người có quyền sửa được, có hiệu lực cho câu trả lời sau.",
+    "asks": "Hai nhận định đúng về instructions của Project.",
+    "lessonRef": "projects-skills/project-instructions",
+    "trapTags": [
+      "absolute-wording"
+    ],
+    "sources": [
+      {
+        "title": "How can I create and manage projects?",
+        "url": "https://support.claude.com/en/articles/9519177-how-can-i-create-and-manage-projects"
+      }
+    ],
+    "source": "ai"
+  },
+  {
+    "id": "ccao-f-ai-254",
+    "cert": "CCAO-F",
+    "domain": "projects-skills",
+    "type": "single",
+    "stem": {
+      "en": "A team's old Project has outdated files and messy instructions. The lead decides to replace it with a new Project. In which order should she do this?",
+      "vi": "Project cũ của một nhóm có tệp lỗi thời và instructions lộn xộn. Trưởng nhóm quyết định thay bằng Project mới. Cô nên làm theo thứ tự nào?"
+    },
+    "steps": [
+      {
+        "en": "Archive the old Project once the team has moved over.",
+        "vi": "Lưu trữ Project cũ khi cả nhóm đã chuyển sang."
+      },
+      {
+        "en": "Create the new Project with current files and clear instructions.",
+        "vi": "Tạo Project mới với tệp hiện hành và instructions rõ ràng."
+      },
+      {
+        "en": "Share the new Project with the team and announce the switch.",
+        "vi": "Chia sẻ Project mới cho nhóm và thông báo việc chuyển đổi."
+      },
+      {
+        "en": "Test the new Project with the team's common requests.",
+        "vi": "Thử Project mới với các yêu cầu thường gặp của nhóm."
+      }
+    ],
+    "options": [
+      {
+        "key": "A",
+        "en": "2, 3, 4, 1",
+        "vi": "2, 3, 4, 1",
+        "why": "Sai. Chia sẻ (3) trước khi thử (4) thì cả nhóm gặp lỗi chưa được phát hiện."
+      },
+      {
+        "key": "B",
+        "en": "1, 2, 4, 3",
+        "vi": "1, 2, 4, 3",
+        "why": "Sai. Lưu trữ Project cũ (1) trước khi có bản thay thế làm gián đoạn công việc."
+      },
+      {
+        "key": "C",
+        "en": "2, 4, 1, 3",
+        "vi": "2, 4, 1, 3",
+        "why": "Sai. Lưu trữ Project cũ (1) trước khi nhóm chuyển sang."
+      },
+      {
+        "key": "D",
+        "en": "2, 4, 3, 1",
+        "vi": "2, 4, 3, 1",
+        "why": "Đúng. Tạo → thử → chia sẻ và thông báo → lưu trữ bản cũ."
+      }
+    ],
+    "answer": [
+      "D"
+    ],
+    "keywords": [],
+    "tip": "Thay Project: tạo mới → thử → chia sẻ, thông báo → lưu trữ bản cũ.",
+    "asks": "Thứ tự thay một Project cũ.",
+    "lessonRef": "projects-skills/shared-templates",
+    "trapTags": [
+      "misread-constraint"
+    ],
+    "sources": [
+      {
+        "title": "How can I create and manage projects?",
+        "url": "https://support.claude.com/en/articles/9519177-how-can-i-create-and-manage-projects"
+      },
+      {
+        "title": "Manage project visibility and sharing",
+        "url": "https://support.claude.com/en/articles/9519189-manage-project-visibility-and-sharing"
+      }
+    ],
+    "source": "ai"
+  },
+  {
+    "id": "ccao-f-ai-255",
+    "cert": "CCAO-F",
+    "domain": "projects-skills",
+    "type": "single",
+    "stem": {
+      "en": "A Vietnamese sales team's Project contains product documents written only in English. Team members want to ask questions and get answers in Vietnamese. What is the simplest approach?",
+      "vi": "Project của một nhóm bán hàng Việt Nam chứa tài liệu sản phẩm chỉ viết bằng tiếng Anh. Thành viên nhóm muốn hỏi và nhận câu trả lời bằng tiếng Việt. Cách đơn giản nhất là gì?"
+    },
+    "options": [
+      {
+        "key": "A",
+        "en": "Translate every document into Vietnamese first, since Claude can only answer in the documents' language.",
+        "vi": "Dịch mọi tài liệu sang tiếng Việt trước, vì Claude chỉ trả lời được bằng ngôn ngữ của tài liệu.",
+        "why": "Sai. Claude dùng được tài liệu tiếng Anh để trả lời bằng tiếng Việt."
+      },
+      {
+        "key": "B",
+        "en": "Keep two Projects, one in English and one in Vietnamese, with separate copies of each file.",
+        "vi": "Duy trì hai Project, một tiếng Anh một tiếng Việt, mỗi bên một bản tệp riêng.",
+        "why": "Sai. Tốn công bảo trì, dễ lệch phiên bản."
+      },
+      {
+        "key": "C",
+        "en": "Keep the English files and add an instruction to answer in Vietnamese, keeping product names in English.",
+        "vi": "Giữ tệp tiếng Anh và thêm instruction trả lời bằng tiếng Việt, giữ tên sản phẩm bằng tiếng Anh.",
+        "why": "Đúng. Claude đọc tài liệu tiếng Anh và trả lời bằng tiếng Việt; instruction giữ cách trình bày thống nhất."
+      },
+      {
+        "key": "D",
+        "en": "Ask the team to write all of their questions in English, so that the answers always match the documents' wording.",
+        "vi": "Nhờ nhóm đặt mọi câu hỏi bằng tiếng Anh, để câu trả lời luôn khớp với cách viết của tài liệu.",
+        "why": "Sai. Không cần thiết, gây khó cho người dùng."
+      }
+    ],
+    "answer": [
+      "C"
+    ],
+    "keywords": [
+      {
+        "stem": "get answers in Vietnamese",
+        "option": "add an instruction to answer in Vietnamese"
+      }
+    ],
+    "tip": "Tài liệu một ngôn ngữ, cần trả lời ngôn ngữ khác → không cần dịch tài liệu; thêm instruction về ngôn ngữ trả lời.",
+    "asks": "Trả lời bằng tiếng Việt từ tài liệu tiếng Anh.",
+    "lessonRef": "projects-skills/project-instructions",
+    "trapTags": [
+      "overengineering"
+    ],
+    "sources": [
+      {
+        "title": "How can I create and manage projects?",
+        "url": "https://support.claude.com/en/articles/9519177-how-can-i-create-and-manage-projects"
+      }
+    ],
+    "source": "ai"
   }
 ]

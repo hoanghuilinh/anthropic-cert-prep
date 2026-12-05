@@ -1151,5 +1151,129 @@
       }
     ],
     "source": "ai"
+  },
+  {
+    "id": "ccao-f-ai-274",
+    "cert": "CCAO-F",
+    "domain": "ai-fluency",
+    "type": "single",
+    "stem": {
+      "en": "Before opening Claude, a city planner writes down which decision her analysis must support, what information she already has, and what a useful result would look like. In the AI Fluency Framework, which competency is she mainly showing?",
+      "vi": "Trước khi mở Claude, một chuyên viên quy hoạch đô thị ghi ra quyết định mà phân tích cần hỗ trợ, thông tin cô đã có, và một kết quả hữu ích trông thế nào. Trong AI Fluency Framework, cô chủ yếu đang thể hiện năng lực nào?"
+    },
+    "options": [
+      {
+        "key": "A",
+        "en": "Platform awareness: understanding which features Claude has and what each one can do.",
+        "vi": "Platform awareness: hiểu Claude có những tính năng nào và mỗi tính năng làm được gì.",
+        "why": "Sai. Cô đang làm rõ công việc, chưa xét công cụ."
+      },
+      {
+        "key": "B",
+        "en": "Product description: telling Claude exactly what format and content the output should have.",
+        "vi": "Product description: nói cho Claude chính xác định dạng và nội dung output cần có.",
+        "why": "Sai. Cô chưa giao tiếp với Claude."
+      },
+      {
+        "key": "C",
+        "en": "Problem awareness: clearly understanding the goal and the work before deciding how AI could help.",
+        "vi": "Problem awareness: hiểu rõ mục tiêu và công việc trước khi quyết định AI giúp được gì.",
+        "why": "Đúng. Làm rõ vấn đề trước khi dùng AI là Problem awareness trong Delegation."
+      },
+      {
+        "key": "D",
+        "en": "Product discernment: evaluating whether the finished analysis actually meets the needs of the decision.",
+        "vi": "Product discernment: đánh giá phân tích hoàn chỉnh có thật sự đáp ứng nhu cầu ra quyết định không.",
+        "why": "Sai. Chưa có output để đánh giá."
+      }
+    ],
+    "answer": [
+      "C"
+    ],
+    "keywords": [
+      {
+        "stem": "which decision her analysis must support",
+        "option": "clearly understanding the goal and the work"
+      }
+    ],
+    "tip": "Problem awareness: hiểu rõ việc cần làm, mục tiêu, thế nào là kết quả tốt, trước khi dùng AI.",
+    "asks": "Nhận ra Problem awareness.",
+    "lessonRef": "ai-fluency/delegation",
+    "trapTags": [
+      "plausible-but-unrelated"
+    ],
+    "sources": [
+      {
+        "title": "AI Fluency: Delegation",
+        "url": "https://www.anthropic.com/ai-fluency/ai-fluency-delegation"
+      },
+      {
+        "title": "AI Fluency Key Terminology Cheat Sheet",
+        "url": "https://www-cdn.anthropic.com/4286688a2f9d88c74d98f740778a9fc81fb18ba7.pdf"
+      }
+    ],
+    "source": "ai"
+  },
+  {
+    "id": "ccao-f-ai-275",
+    "cert": "CCAO-F",
+    "domain": "ai-fluency",
+    "type": "single",
+    "stem": {
+      "en": "A researcher has Claude scan and summarize 40 articles for a first overview, while she conducts the expert interviews herself and makes the final judgments about what to recommend. In the AI Fluency Framework, which competency does this split mainly reflect?",
+      "vi": "Một nhà nghiên cứu để Claude đọc lướt và tóm tắt 40 bài báo cho bức tranh tổng quan ban đầu, còn cô tự phỏng vấn chuyên gia và tự đưa ra nhận định cuối cùng về khuyến nghị. Trong AI Fluency Framework, cách chia việc này chủ yếu phản ánh năng lực nào?"
+    },
+    "options": [
+      {
+        "key": "A",
+        "en": "Transparency diligence: being open with others about where AI was used in the research.",
+        "vi": "Transparency diligence: công khai với người khác AI đã được dùng ở đâu trong nghiên cứu.",
+        "why": "Sai. Không nói về việc công khai."
+      },
+      {
+        "key": "B",
+        "en": "Task delegation: dividing work between human and AI based on each one's strengths.",
+        "vi": "Task delegation: chia việc giữa người và AI dựa trên thế mạnh của mỗi bên.",
+        "why": "Đúng. Giao việc tổng hợp cho AI, giữ phần cần phán đoán và quan hệ con người cho mình là Task delegation."
+      },
+      {
+        "key": "C",
+        "en": "Process discernment: evaluating the steps Claude took to produce its article summaries.",
+        "vi": "Process discernment: đánh giá các bước Claude dùng để tạo bản tóm tắt bài báo.",
+        "why": "Sai. Không đánh giá quá trình của Claude."
+      },
+      {
+        "key": "D",
+        "en": "Performance description: telling Claude how to behave while working on the summaries.",
+        "vi": "Performance description: nói cho Claude cách hành xử khi làm bản tóm tắt.",
+        "why": "Sai. Không mô tả cách AI hành xử."
+      }
+    ],
+    "answer": [
+      "B"
+    ],
+    "keywords": [
+      {
+        "stem": "while she conducts the expert interviews herself",
+        "option": "dividing work between human and AI"
+      }
+    ],
+    "tip": "Task delegation: chia việc người–AI theo thế mạnh; AI tổng hợp khối lượng lớn, người giữ phán đoán.",
+    "asks": "Nhận ra Task delegation.",
+    "lessonRef": "ai-fluency/delegation",
+    "trapTags": [
+      "plausible-but-unrelated"
+    ],
+    "sources": [
+      {
+        "title": "AI Fluency: Delegation",
+        "url": "https://www.anthropic.com/ai-fluency/ai-fluency-delegation"
+      },
+      {
+        "title": "The 4 Ds of AI Fluency: behavioral indicators",
+        "url": "https://academy.claude.com/tutorials/the-4-ds-of-ai-fluency-behavioral-indicators"
+      }
+    ],
+    "source": "ai"
   }
 ]
