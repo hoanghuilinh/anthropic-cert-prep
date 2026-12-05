@@ -1066,5 +1066,260 @@
       }
     ],
     "source": "ai"
+  },
+  {
+    "id": "ccao-f-ai-115",
+    "cert": "CCAO-F",
+    "domain": "prompting",
+    "type": "single",
+    "stem": {
+      "en": "A help-center writer's prompt says, \"Don't use jargon.\" Claude's articles still contain technical terms that new customers find confusing. Following Anthropic's prompting guidance, how should she rewrite the instruction?",
+      "vi": "Prompt của một người viết bài trung tâm trợ giúp ghi \"Đừng dùng biệt ngữ.\" Các bài Claude viết vẫn có thuật ngữ kỹ thuật khiến khách hàng mới khó hiểu. Theo hướng dẫn viết prompt của Anthropic, cô nên viết lại chỉ dẫn thế nào?"
+    },
+    "options": [
+      {
+        "key": "A",
+        "en": "\"NEVER use jargon. This is extremely important.\"",
+        "vi": "\"TUYỆT ĐỐI KHÔNG dùng biệt ngữ. Điều này cực kỳ quan trọng.\"",
+        "why": "Sai. Nhấn mạnh bằng chữ in hoa vẫn chỉ nói điều không nên làm; model mới còn dễ phản ứng thái quá."
+      },
+      {
+        "key": "B",
+        "en": "\"Avoid jargon, technical terms, acronyms, industry buzzwords, and any complex words a customer might not already know.\"",
+        "vi": "\"Tránh biệt ngữ, thuật ngữ kỹ thuật, từ viết tắt, từ thời thượng trong ngành và mọi từ phức tạp khách hàng có thể chưa biết.\"",
+        "why": "Sai. Danh sách cấm dài hơn nhưng vẫn không mô tả kết quả mong muốn."
+      },
+      {
+        "key": "C",
+        "en": "\"Write in plain language a first-time customer would understand, and explain any technical term in one short sentence.\"",
+        "vi": "\"Viết bằng ngôn ngữ đơn giản mà khách hàng lần đầu cũng hiểu, và giải thích mọi thuật ngữ kỹ thuật bằng một câu ngắn.\"",
+        "why": "Đúng. Nói rõ điều cần làm (người đọc, cách viết) hiệu quả hơn chỉ nói điều cần tránh."
+      },
+      {
+        "key": "D",
+        "en": "\"Use the vocabulary that you think is best for this article.\"",
+        "vi": "\"Dùng từ ngữ mà bạn thấy phù hợp nhất cho bài này.\"",
+        "why": "Sai. Bỏ hẳn chỉ dẫn, không nói người đọc là ai."
+      }
+    ],
+    "answer": [
+      "C"
+    ],
+    "keywords": [
+      {
+        "stem": "new customers find confusing",
+        "option": "plain language a first-time customer would understand"
+      }
+    ],
+    "tip": "Đề có \"chỉ dẫn kiểu 'đừng...' không hiệu quả\" thì chọn \"nói rõ nên làm gì, cho ai đọc\".",
+    "asks": "Viết lại chỉ dẫn phủ định thành chỉ dẫn khẳng định.",
+    "lessonRef": "prompting/audience-and-context",
+    "trapTags": [
+      "outdated-practice",
+      "partial-fix"
+    ],
+    "sources": [
+      {
+        "title": "Claude Platform documentation: Prompting best practices",
+        "url": "https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices"
+      },
+      {
+        "title": "My prompt isn't giving me a helpful answer",
+        "url": "https://support.claude.com/en/articles/7996857-my-prompt-isn-t-giving-me-a-helpful-answer"
+      }
+    ],
+    "source": "ai"
+  },
+  {
+    "id": "ccao-f-ai-116",
+    "cert": "CCAO-F",
+    "domain": "prompting",
+    "type": "multi",
+    "stem": {
+      "en": "A contracts officer gives Claude a 60-page supply agreement and asks which clauses allow either party to end the contract early. Which TWO techniques from Anthropic's long-document guidance are most likely to improve the answer? (Choose two.)",
+      "vi": "Một chuyên viên hợp đồng đưa cho Claude một hợp đồng cung ứng dài 60 trang và hỏi những điều khoản nào cho phép một bên chấm dứt hợp đồng sớm. HAI kỹ thuật nào trong hướng dẫn xử lý tài liệu dài của Anthropic dễ cải thiện câu trả lời nhất? (Chọn hai.)"
+    },
+    "options": [
+      {
+        "key": "A",
+        "en": "Put the question at the very top and repeat it after every few pages of the agreement.",
+        "vi": "Đặt câu hỏi ở đầu và lặp lại sau mỗi vài trang hợp đồng.",
+        "why": "Sai. Hướng dẫn khuyên đặt tài liệu dài trước, câu hỏi ở cuối, không phải lặp câu hỏi."
+      },
+      {
+        "key": "B",
+        "en": "Split the agreement into 60 separate chats, one page per chat.",
+        "vi": "Chia hợp đồng thành 60 chat riêng, mỗi chat một trang.",
+        "why": "Sai. Mất liên kết giữa các điều khoản và tốn công vô ích."
+      },
+      {
+        "key": "C",
+        "en": "Place the agreement first in the prompt and the question at the end.",
+        "vi": "Đặt hợp đồng ở đầu prompt và câu hỏi ở cuối.",
+        "why": "Đúng. Với tài liệu dài, để tài liệu trước và câu hỏi sau thường cho kết quả tốt hơn."
+      },
+      {
+        "key": "D",
+        "en": "Ask Claude to first pull out the passages relevant to early termination, then answer using those passages.",
+        "vi": "Yêu cầu Claude trước tiên trích các đoạn liên quan đến chấm dứt sớm, rồi trả lời dựa trên các đoạn đó.",
+        "why": "Đúng. Trích đoạn liên quan trước giúp Claude tập trung và câu trả lời bám tài liệu."
+      },
+      {
+        "key": "E",
+        "en": "Ask for a one-word answer so Claude focuses only on what matters.",
+        "vi": "Yêu cầu trả lời một từ để Claude chỉ tập trung vào điều quan trọng.",
+        "why": "Sai. Câu hỏi cần liệt kê điều khoản; một từ không đủ và không kiểm chứng được."
+      }
+    ],
+    "answer": [
+      "C",
+      "D"
+    ],
+    "keywords": [
+      {
+        "stem": "a 60-page supply agreement",
+        "option": "Place the agreement first in the prompt"
+      },
+      {
+        "stem": "which clauses allow either party to end the contract early",
+        "option": "first pull out the passages relevant to early termination"
+      }
+    ],
+    "tip": "Tài liệu dài: tài liệu đặt trước, câu hỏi để cuối; yêu cầu trích đoạn liên quan trước rồi mới trả lời.",
+    "asks": "Hai kỹ thuật prompt cho tài liệu dài.",
+    "lessonRef": "prompting/structure-and-format",
+    "trapTags": [
+      "overengineering",
+      "plausible-but-unrelated"
+    ],
+    "sources": [
+      {
+        "title": "Claude Platform documentation: Prompting best practices",
+        "url": "https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices"
+      }
+    ],
+    "source": "ai"
+  },
+  {
+    "id": "ccao-f-ai-117",
+    "cert": "CCAO-F",
+    "domain": "prompting",
+    "type": "single",
+    "stem": {
+      "en": "An office manager is organizing a company offsite for the first time. She is not sure which details matter, and her first prompt, \"Plan our offsite,\" produced a generic plan. What is the most effective next prompt?",
+      "vi": "Một quản lý văn phòng lần đầu tổ chức chuyến offsite của công ty. Cô không chắc chi tiết nào quan trọng, và prompt đầu tiên \"Lên kế hoạch offsite cho chúng tôi\" cho ra một kế hoạch chung chung. Prompt tiếp theo hiệu quả nhất là gì?"
+    },
+    "options": [
+      {
+        "key": "A",
+        "en": "\"Make the plan much more detailed and professional, with a full day-by-day schedule, a budget, and venue options.\"",
+        "vi": "\"Làm kế hoạch chi tiết và chuyên nghiệp hơn nhiều, có lịch từng ngày, ngân sách và các lựa chọn địa điểm.\"",
+        "why": "Sai. Claude vẫn thiếu thông tin thật về công ty nên chỉ thêm chi tiết chung chung."
+      },
+      {
+        "key": "B",
+        "en": "\"Give me ten different offsite plans so I can pick one.\"",
+        "vi": "\"Cho tôi mười kế hoạch offsite khác nhau để tôi chọn.\"",
+        "why": "Sai. Nhiều phương án chung chung vẫn không dựa trên nhu cầu thật."
+      },
+      {
+        "key": "C",
+        "en": "\"Plan our offsite using the best practices you know.\"",
+        "vi": "\"Lên kế hoạch offsite theo những cách làm tốt nhất bạn biết.\"",
+        "why": "Sai. Không bổ sung bối cảnh nào mới."
+      },
+      {
+        "key": "D",
+        "en": "\"Our goal is team bonding for 40 people. Before drafting, ask me up to five questions you need answered.\"",
+        "vi": "\"Mục tiêu là gắn kết đội ngũ cho 40 người. Trước khi soạn, hãy hỏi tôi tối đa năm câu bạn cần biết.\"",
+        "why": "Đúng. Khi người dùng chưa rõ cần cung cấp gì, để Claude hỏi lại giúp lấp bối cảnh còn thiếu."
+      }
+    ],
+    "answer": [
+      "D"
+    ],
+    "keywords": [
+      {
+        "stem": "She is not sure which details matter",
+        "option": "ask me up to five questions"
+      }
+    ],
+    "tip": "Đề có \"người dùng chưa biết cần cung cấp gì\" thì chọn \"nêu mục tiêu và để Claude hỏi lại trước khi làm\".",
+    "asks": "Prompt tiếp theo khi chưa rõ cần bối cảnh gì.",
+    "lessonRef": "prompting/iterative-refinement",
+    "trapTags": [
+      "plausible-but-unrelated",
+      "partial-fix"
+    ],
+    "sources": [
+      {
+        "title": "My prompt isn't giving me a helpful answer",
+        "url": "https://support.claude.com/en/articles/7996857-my-prompt-isn-t-giving-me-a-helpful-answer"
+      },
+      {
+        "title": "Claude Platform documentation: Prompting best practices",
+        "url": "https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices"
+      }
+    ],
+    "source": "ai"
+  },
+  {
+    "id": "ccao-f-ai-118",
+    "cert": "CCAO-F",
+    "domain": "prompting",
+    "type": "single",
+    "stem": {
+      "en": "A utility company's phone system reads Claude-drafted replies aloud with text-to-speech. The drafts often contain bullet symbols, slashes, and abbreviations that sound wrong when spoken. Which change to the prompt is most effective?",
+      "vi": "Hệ thống điện thoại của một công ty điện nước đọc to các câu trả lời do Claude soạn bằng text-to-speech. Bản nháp thường có ký hiệu gạch đầu dòng, dấu gạch chéo và từ viết tắt nghe rất sai khi đọc lên. Thay đổi nào trong prompt hiệu quả nhất?"
+    },
+    "options": [
+      {
+        "key": "A",
+        "en": "Explain that replies are read aloud by text-to-speech, so they need full sentences with no symbols or abbreviations.",
+        "vi": "Giải thích rằng câu trả lời được đọc to bằng text-to-speech, nên cần câu đầy đủ, không ký hiệu hay viết tắt.",
+        "why": "Đúng. Cho Claude biết lý do đằng sau yêu cầu giúp nó hiểu mục tiêu và áp dụng đúng cả với trường hợp chưa liệt kê."
+      },
+      {
+        "key": "B",
+        "en": "Add \"IMPORTANT: NO BULLETS\" in capital letters three times at the top of the prompt.",
+        "vi": "Thêm \"QUAN TRỌNG: KHÔNG GẠCH ĐẦU DÒNG\" bằng chữ in hoa ba lần ở đầu prompt.",
+        "why": "Sai. Chỉ cấm một ký hiệu, không nói lý do; Claude vẫn có thể dùng dấu gạch chéo hay viết tắt."
+      },
+      {
+        "key": "C",
+        "en": "Switch to a more capable model, which is better at noticing on its own that replies will be spoken aloud.",
+        "vi": "Đổi sang model mạnh hơn, vốn giỏi hơn trong việc tự nhận ra câu trả lời sẽ được đọc lên.",
+        "why": "Sai. Model không thể biết bối cảnh mà prompt không nói."
+      },
+      {
+        "key": "D",
+        "en": "Ask Claude to try harder to write natural replies.",
+        "vi": "Yêu cầu Claude cố gắng viết câu trả lời tự nhiên hơn.",
+        "why": "Sai. Lời nhắc mơ hồ, không cho biết vì sao ký hiệu là vấn đề."
+      }
+    ],
+    "answer": [
+      "A"
+    ],
+    "keywords": [
+      {
+        "stem": "reads Claude-drafted replies aloud with text-to-speech",
+        "option": "Explain that replies are read aloud"
+      }
+    ],
+    "tip": "Đề có \"Claude không biết output dùng vào đâu\" thì chọn \"nói rõ bối cảnh và lý do của yêu cầu\".",
+    "asks": "Cung cấp lý do đằng sau chỉ dẫn định dạng.",
+    "lessonRef": "prompting/audience-and-context",
+    "trapTags": [
+      "outdated-practice",
+      "wrong-layer"
+    ],
+    "sources": [
+      {
+        "title": "Claude Platform documentation: Prompting best practices",
+        "url": "https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices"
+      }
+    ],
+    "source": "ai"
   }
 ]

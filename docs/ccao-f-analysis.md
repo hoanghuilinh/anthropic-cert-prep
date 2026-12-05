@@ -55,6 +55,10 @@ Mỗi câu gốc có kèm link tới tài liệu chính thức của Anthropic. 
 
 ## Phân bổ câu viết mới
 
+Kế hoạch lên 300 câu (ccao-f-ai-101…300, 8 lô × 25 câu). Đích theo domain: projects-skills 59, reliability 54, features 53, prompting 50, responsible-use 35, models-context 26, ai-fluency 23. Mỗi lô giữ khoảng 20% câu chọn 2 đáp án, 8% câu sắp xếp thứ tự, 15% câu "bước đầu / bước tiếp theo", đáp án đúng của câu chọn 1 chia đều A/B/C/D, và **đáp án đúng chỉ dài nhất ở khoảng 20% số câu** (như đề thật) để người học không đoán theo độ dài. Đáp án sai phải hợp lý (đúng kiểu bẫy trong `TRAP_TAGS`), không dùng phương án lạc đề hiển nhiên.
+
+Lô 4 (25 câu, ccao-f-ai-101…125): thêm Skill có script, quyền chia sẻ Project, phạm vi memory theo Project, tạo tệp PowerPoint, Research kèm connector, prompt cho tài liệu dài, nói lý do đằng sau chỉ dẫn, Usage Policy (đánh giá giả), tuyển dụng công bằng, lưu đệm tài liệu Project để tiết kiệm hạn mức, ba phần của Description và Diligence. Đáp án đúng dài nhất: 3/18 câu chọn 1.
+
 Lô 3 (45 câu, ccao-f-056…100) nâng ngân hàng lên 100 câu, khớp tỷ lệ domain của bộ tham khảo (20/18/18/17/11/9/7), 20 câu chọn 2 đáp án, 6 câu sắp xếp thứ tự, đáp án đúng của câu chọn 1 chia đều 20/20/20/20, và mọi thuật ngữ trong bảng thuật ngữ đều có ít nhất một câu liên kết.
 
 Lô 2 (20 câu, ccao-f-036…055) thêm 3 câu sắp xếp thứ tự (dạng `steps`) và 4 câu chọn 2 đáp án; tổng hiện có 55 câu, đáp án đúng của câu chọn 1 được cân đều A/B/C/D.

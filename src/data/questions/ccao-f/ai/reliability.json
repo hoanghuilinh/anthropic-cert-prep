@@ -1119,5 +1119,339 @@
       }
     ],
     "source": "ai"
+  },
+  {
+    "id": "ccao-f-ai-106",
+    "cert": "CCAO-F",
+    "domain": "reliability",
+    "type": "single",
+    "stem": {
+      "en": "Claude summarized an 80-page internal audit report and included three direct quotes. A manager plans to put those quotes in a board memo. What should she do before using them?",
+      "vi": "Claude tóm tắt một báo cáo kiểm toán nội bộ dài 80 trang và có kèm ba câu trích dẫn trực tiếp. Một quản lý định đưa các câu trích dẫn đó vào bản ghi nhớ gửi hội đồng quản trị. Cô nên làm gì trước khi dùng?"
+    },
+    "options": [
+      {
+        "key": "A",
+        "en": "Ask Claude for the page or section of each quote, then find and compare each one in the original report.",
+        "vi": "Yêu cầu Claude chỉ ra trang hoặc mục của từng câu, rồi tìm và so từng câu trong báo cáo gốc.",
+        "why": "Đúng. Câu trích dẫn sắp dùng chính thức phải được đối chiếu với nguồn gốc; vị trí trang giúp kiểm nhanh."
+      },
+      {
+        "key": "B",
+        "en": "Ask Claude, \"Are you sure these quotes are word for word?\" and use them in the memo if it confirms that they are.",
+        "vi": "Hỏi Claude \"Bạn chắc các câu này đúng nguyên văn chứ?\" và đưa vào bản ghi nhớ nếu nó xác nhận đúng.",
+        "why": "Sai. Để Claude tự xác nhận không thay được việc đối chiếu nguồn gốc."
+      },
+      {
+        "key": "C",
+        "en": "Generate the summary a second time and keep the quotes that appear in both versions.",
+        "vi": "Tạo bản tóm tắt lần thứ hai và giữ những câu xuất hiện ở cả hai bản.",
+        "why": "Sai. Hai lần giống nhau chỉ cho thấy nhất quán, không chứng minh câu đó có trong báo cáo."
+      },
+      {
+        "key": "D",
+        "en": "Turn on extended thinking and ask Claude to rewrite the summary more carefully.",
+        "vi": "Bật extended thinking và yêu cầu Claude viết lại tóm tắt cẩn thận hơn.",
+        "why": "Sai. Suy luận lâu hơn không thay thế bước kiểm với tài liệu gốc."
+      }
+    ],
+    "answer": [
+      "A"
+    ],
+    "keywords": [
+      {
+        "stem": "included three direct quotes",
+        "option": "compare each one in the original report"
+      }
+    ],
+    "tip": "Đề có \"trích dẫn sắp đưa vào tài liệu chính thức\" thì chọn \"đối chiếu từng câu với tài liệu gốc\".",
+    "asks": "Kiểm chứng trích dẫn trước khi dùng chính thức.",
+    "lessonRef": "reliability/verify-against-source",
+    "trapTags": [
+      "ai-self-check",
+      "wrong-layer"
+    ],
+    "sources": [
+      {
+        "title": "Claude is providing incorrect or misleading responses",
+        "url": "https://support.claude.com/en/articles/8525154-claude-is-providing-incorrect-or-misleading-responses-what-s-going-on"
+      },
+      {
+        "title": "Claude Platform documentation: Reduce hallucinations",
+        "url": "https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/reduce-hallucinations"
+      }
+    ],
+    "source": "ai"
+  },
+  {
+    "id": "ccao-f-ai-107",
+    "cert": "CCAO-F",
+    "domain": "reliability",
+    "type": "multi",
+    "stem": {
+      "en": "A support lead revised the prompt the team uses to classify incoming tickets. Before switching everyone to the new version, she wants to know whether it is actually better than the old one. Which TWO practices give the fairest comparison? (Choose two.)",
+      "vi": "Một trưởng nhóm hỗ trợ đã sửa prompt cả nhóm dùng để phân loại ticket đến. Trước khi chuyển mọi người sang bản mới, cô muốn biết nó có thật sự tốt hơn bản cũ không. HAI cách làm nào cho phép so sánh công bằng nhất? (Chọn hai.)"
+    },
+    "options": [
+      {
+        "key": "A",
+        "en": "Try the new prompt once on a typical ticket and adopt it if the result looks good.",
+        "vi": "Thử prompt mới một lần với một ticket điển hình và dùng luôn nếu kết quả trông ổn.",
+        "why": "Sai. Một lần thử không đủ đại diện và không có gì để so với bản cũ."
+      },
+      {
+        "key": "B",
+        "en": "Run both prompts on the same set of real tickets, including some unusual or difficult ones.",
+        "vi": "Chạy cả hai prompt trên cùng một bộ ticket thật, có cả vài ticket bất thường hoặc khó.",
+        "why": "Đúng. Cùng đầu vào, có cả trường hợp khó, thì mới so được hai phiên bản."
+      },
+      {
+        "key": "C",
+        "en": "Switch to a different model at the same time, so the team only has to update once.",
+        "vi": "Đổi sang model khác cùng lúc để nhóm chỉ phải cập nhật một lần.",
+        "why": "Sai. Đổi hai thứ cùng lúc thì không biết cải thiện đến từ prompt hay model."
+      },
+      {
+        "key": "D",
+        "en": "Score every output from both prompts against the same written criteria.",
+        "vi": "Chấm mọi output của cả hai prompt theo cùng một bộ tiêu chí viết sẵn.",
+        "why": "Đúng. Tiêu chí cố định giúp so sánh khách quan thay vì cảm tính."
+      },
+      {
+        "key": "E",
+        "en": "Test the new prompt only on the tickets the old prompt got wrong.",
+        "vi": "Chỉ thử prompt mới trên những ticket mà prompt cũ làm sai.",
+        "why": "Sai. Bộ thử thiên lệch; không biết bản mới có làm hỏng các ticket bản cũ từng làm đúng."
+      }
+    ],
+    "answer": [
+      "B",
+      "D"
+    ],
+    "keywords": [
+      {
+        "stem": "actually better than the old one",
+        "option": "Run both prompts on the same set of real tickets"
+      },
+      {
+        "stem": "fairest comparison",
+        "option": "against the same written criteria"
+      }
+    ],
+    "tip": "So sánh hai prompt: cùng bộ đầu vào thật (có ca khó) + cùng tiêu chí chấm, mỗi lần chỉ đổi một thứ.",
+    "asks": "Hai cách so sánh công bằng giữa hai phiên bản prompt.",
+    "lessonRef": "reliability/testing-prompts",
+    "trapTags": [
+      "change-everything",
+      "partial-fix"
+    ],
+    "sources": [
+      {
+        "title": "Develop tests",
+        "url": "https://platform.claude.com/docs/en/test-and-evaluate/develop-tests"
+      }
+    ],
+    "source": "ai"
+  },
+  {
+    "id": "ccao-f-ai-108",
+    "cert": "CCAO-F",
+    "domain": "reliability",
+    "type": "single",
+    "stem": {
+      "en": "Claude calculated the total cost of a training program as $4,850 from an uploaded budget sheet. The program manager replies, \"I think that's wrong, it should be $4,200,\" and Claude immediately agrees and changes its answer. What should the manager do next?",
+      "vi": "Claude tính tổng chi phí một chương trình đào tạo là 4.850 USD từ bảng ngân sách đã tải lên. Quản lý chương trình đáp lại \"Tôi nghĩ sai rồi, phải là 4.200 USD,\" và Claude lập tức đồng ý, đổi câu trả lời. Quản lý nên làm gì tiếp theo?"
+    },
+    "options": [
+      {
+        "key": "A",
+        "en": "Accept $4,200, because Claude has now confirmed the figure she expected.",
+        "vi": "Chấp nhận 4.200 USD vì Claude đã xác nhận đúng con số cô mong đợi.",
+        "why": "Sai. Claude có thể chiều theo người hỏi; việc nó đồng ý không chứng minh con số đúng."
+      },
+      {
+        "key": "B",
+        "en": "Ask Claude to recalculate with code execution, listing each line item, and check that against the sheet.",
+        "vi": "Yêu cầu Claude tính lại bằng code execution, liệt kê từng khoản mục, rồi đối chiếu với bảng.",
+        "why": "Đúng. Phép tính kiểm được từng dòng trên dữ liệu gốc mới cho biết con số nào đúng."
+      },
+      {
+        "key": "C",
+        "en": "Keep $4,850, because Claude's first answer, given before any pressure from the user, is usually the more reliable one.",
+        "vi": "Giữ 4.850 USD vì câu trả lời đầu của Claude, trước khi bị người dùng tác động, thường đáng tin hơn.",
+        "why": "Sai. Không có lý do để tin câu trả lời đầu hơn; cả hai đều cần kiểm."
+      },
+      {
+        "key": "D",
+        "en": "Start a new chat and ask the same question until two answers match.",
+        "vi": "Mở chat mới và hỏi lại cho đến khi hai câu trả lời trùng nhau.",
+        "why": "Sai. Trùng nhau không có nghĩa là đúng; vẫn chưa đối chiếu dữ liệu."
+      }
+    ],
+    "answer": [
+      "B"
+    ],
+    "keywords": [
+      {
+        "stem": "Claude immediately agrees and changes its answer",
+        "option": "listing each line item, and check that against the sheet"
+      }
+    ],
+    "tip": "Đề có \"Claude đổi ý ngay khi người dùng phản bác\" thì chọn \"tính lại có kiểm chứng trên dữ liệu gốc\", không chọn bên nào theo cảm tính.",
+    "asks": "Xử lý khi Claude chiều theo ý người dùng ở một con số.",
+    "lessonRef": "reliability/leading-questions",
+    "trapTags": [
+      "ai-self-check",
+      "plausible-but-unrelated"
+    ],
+    "sources": [
+      {
+        "title": "Claude is providing incorrect or misleading responses",
+        "url": "https://support.claude.com/en/articles/8525154-claude-is-providing-incorrect-or-misleading-responses-what-s-going-on"
+      },
+      {
+        "title": "Create and edit files with Claude",
+        "url": "https://support.claude.com/en/articles/12111783-create-and-edit-files-with-claude"
+      }
+    ],
+    "source": "ai"
+  },
+  {
+    "id": "ccao-f-ai-109",
+    "cert": "CCAO-F",
+    "domain": "reliability",
+    "type": "single",
+    "stem": {
+      "en": "A service desk manager wants to check whether a prompt that summarizes support tickets is good enough, and whether a small change makes it better. In which order should she carry out these steps?",
+      "vi": "Một quản lý service desk muốn kiểm tra prompt tóm tắt ticket hỗ trợ đã đủ tốt chưa, và một thay đổi nhỏ có làm nó tốt hơn không. Cô nên làm các bước sau theo thứ tự nào?"
+    },
+    "steps": [
+      {
+        "en": "Run the prompt on every ticket and score each output against the criteria.",
+        "vi": "Chạy prompt trên mọi ticket và chấm từng output theo tiêu chí."
+      },
+      {
+        "en": "Write down the criteria a good summary must meet.",
+        "vi": "Ghi ra các tiêu chí một bản tóm tắt tốt phải đạt."
+      },
+      {
+        "en": "Change one part of the prompt and run the same tickets again.",
+        "vi": "Đổi một phần của prompt và chạy lại cùng các ticket đó."
+      },
+      {
+        "en": "Gather 20 real tickets, including a few unusual or difficult ones.",
+        "vi": "Thu thập 20 ticket thật, có vài ticket bất thường hoặc khó."
+      },
+      {
+        "en": "Compare the two sets of scores before deciding which version to keep.",
+        "vi": "So hai bộ điểm trước khi quyết định giữ phiên bản nào."
+      }
+    ],
+    "options": [
+      {
+        "key": "A",
+        "en": "4, 2, 1, 3, 5",
+        "vi": "4, 2, 1, 3, 5",
+        "why": "Sai. Nên xác định tiêu chí trước để biết cần gom những loại ticket nào."
+      },
+      {
+        "key": "B",
+        "en": "2, 4, 3, 1, 5",
+        "vi": "2, 4, 3, 1, 5",
+        "why": "Sai. Đổi prompt (3) trước khi chấm bản gốc (1) thì không còn mốc để so."
+      },
+      {
+        "key": "C",
+        "en": "2, 1, 4, 3, 5",
+        "vi": "2, 1, 4, 3, 5",
+        "why": "Sai. Chấm (1) trước khi có bộ ticket (4): chưa có gì để chạy."
+      },
+      {
+        "key": "D",
+        "en": "2, 4, 1, 3, 5",
+        "vi": "2, 4, 1, 3, 5",
+        "why": "Đúng. Tiêu chí → bộ ticket thật → chạy và chấm bản gốc → đổi một phần, chạy lại → so điểm."
+      }
+    ],
+    "answer": [
+      "D"
+    ],
+    "keywords": [],
+    "tip": "Kiểm thử prompt: tiêu chí → bộ đầu vào thật → chấm bản gốc → đổi một thứ, chạy lại → so điểm.",
+    "asks": "Thứ tự kiểm thử và cải tiến một prompt.",
+    "lessonRef": "reliability/testing-prompts",
+    "trapTags": [
+      "change-everything"
+    ],
+    "sources": [
+      {
+        "title": "Develop tests",
+        "url": "https://platform.claude.com/docs/en/test-and-evaluate/develop-tests"
+      }
+    ],
+    "source": "ai"
+  },
+  {
+    "id": "ccao-f-ai-110",
+    "cert": "CCAO-F",
+    "domain": "reliability",
+    "type": "single",
+    "stem": {
+      "en": "Claude drafts product spec sheets from supplier datasheets. In one sheet it listed a battery capacity that does not appear anywhere in the attached datasheet. Which instruction would most directly prevent this in future sheets?",
+      "vi": "Claude soạn bảng thông số sản phẩm từ datasheet của nhà cung cấp. Trong một bảng, nó ghi dung lượng pin mà không hề có trong datasheet đính kèm. Chỉ dẫn nào ngăn lỗi này trực tiếp nhất cho các bảng sau?"
+    },
+    "options": [
+      {
+        "key": "A",
+        "en": "\"Be as detailed and complete as possible, and fill in every field of the template.\"",
+        "vi": "\"Hãy chi tiết và đầy đủ nhất có thể, điền mọi trường của mẫu.\"",
+        "why": "Sai. Ép điền mọi trường còn khuyến khích Claude tự bịa giá trị còn thiếu."
+      },
+      {
+        "key": "B",
+        "en": "\"Double-check your answer carefully before you reply.\"",
+        "vi": "\"Hãy kiểm tra kỹ câu trả lời trước khi gửi.\"",
+        "why": "Sai. Lời nhắc chung chung, không nói phải xử lý giá trị thiếu thế nào."
+      },
+      {
+        "key": "C",
+        "en": "\"Use only values from the attached datasheet, and write 'not stated' for any value it does not contain.\"",
+        "vi": "\"Chỉ dùng giá trị trong datasheet đính kèm, và ghi 'không có thông tin' cho giá trị nào datasheet không có.\"",
+        "why": "Đúng. Giới hạn nguồn và cho phép nói \"không có\" là cách giảm hallucination được Anthropic khuyến nghị."
+      },
+      {
+        "key": "D",
+        "en": "\"Use the highest effort setting so the spec sheet is more accurate.\"",
+        "vi": "\"Dùng mức effort cao nhất để bảng thông số chính xác hơn.\"",
+        "why": "Sai. Effort không phải công tắc chống bịa; cần chỉ dẫn về nguồn và giá trị thiếu."
+      }
+    ],
+    "answer": [
+      "C"
+    ],
+    "keywords": [
+      {
+        "stem": "does not appear anywhere in the attached datasheet",
+        "option": "write 'not stated' for any value it does not contain"
+      }
+    ],
+    "tip": "Đề có \"Claude điền thông tin không có trong tài liệu\" thì chọn \"chỉ dùng tài liệu, được phép ghi không có\".",
+    "asks": "Chỉ dẫn ngăn Claude bịa giá trị còn thiếu.",
+    "lessonRef": "reliability/reducing-hallucinations",
+    "trapTags": [
+      "ai-self-check",
+      "wrong-layer"
+    ],
+    "sources": [
+      {
+        "title": "Claude Platform documentation: Reduce hallucinations",
+        "url": "https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/reduce-hallucinations"
+      },
+      {
+        "title": "Claude is providing incorrect or misleading responses",
+        "url": "https://support.claude.com/en/articles/8525154-claude-is-providing-incorrect-or-misleading-responses-what-s-going-on"
+      }
+    ],
+    "source": "ai"
   }
 ]

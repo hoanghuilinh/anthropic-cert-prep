@@ -407,5 +407,129 @@
       }
     ],
     "source": "ai"
+  },
+  {
+    "id": "ccao-f-ai-124",
+    "cert": "CCAO-F",
+    "domain": "ai-fluency",
+    "type": "single",
+    "stem": {
+      "en": "Before sharing a business plan, a founder tells Claude: \"Act as a critical thinking partner. Challenge my assumptions and point out weak spots instead of agreeing with me.\" In the AI Fluency Framework, which part of Description is she using?",
+      "vi": "Trước khi chia sẻ kế hoạch kinh doanh, một nhà sáng lập nói với Claude: \"Hãy đóng vai người cùng tư duy phản biện. Thách thức các giả định của tôi và chỉ ra điểm yếu thay vì đồng ý với tôi.\" Trong AI Fluency Framework, cô đang dùng phần nào của Description?"
+    },
+    "options": [
+      {
+        "key": "A",
+        "en": "Product description: defining what the output should be, such as its format and audience.",
+        "vi": "Product description: xác định output cần là gì, như định dạng và người đọc.",
+        "why": "Sai. Cô không mô tả sản phẩm đầu ra mà mô tả cách Claude cư xử khi cộng tác."
+      },
+      {
+        "key": "B",
+        "en": "Performance description: defining how Claude should behave during the collaboration.",
+        "vi": "Performance description: xác định Claude nên cư xử thế nào trong quá trình cộng tác.",
+        "why": "Đúng. Yêu cầu Claude phản biện, không chiều theo là mô tả hành vi trong cộng tác."
+      },
+      {
+        "key": "C",
+        "en": "Process description: defining the steps Claude should follow to reach the result.",
+        "vi": "Process description: xác định các bước Claude cần theo để ra kết quả.",
+        "why": "Sai. Không có các bước hay cách tiếp cận cụ thể nào được nêu."
+      },
+      {
+        "key": "D",
+        "en": "Delegation: deciding which parts of the work Claude should do at all.",
+        "vi": "Delegation: quyết định phần việc nào nên giao cho Claude.",
+        "why": "Sai. Delegation là năng lực khác, không thuộc Description."
+      }
+    ],
+    "answer": [
+      "B"
+    ],
+    "keywords": [
+      {
+        "stem": "Challenge my assumptions",
+        "option": "how Claude should behave during the collaboration"
+      }
+    ],
+    "tip": "Description có 3 phần: Product (output là gì), Process (làm theo cách nào), Performance (Claude cư xử ra sao khi cộng tác).",
+    "asks": "Phân biệt ba phần của Description.",
+    "lessonRef": "ai-fluency/four-ds",
+    "trapTags": [
+      "plausible-but-unrelated"
+    ],
+    "sources": [
+      {
+        "title": "AI Fluency: Framework & Foundations",
+        "url": "https://academy.claude.com/courses/ai-fluency-framework-foundations"
+      },
+      {
+        "title": "AI Fluency Key Terminology Cheat Sheet",
+        "url": "https://www-cdn.anthropic.com/4286688a2f9d88c74d98f740778a9fc81fb18ba7.pdf"
+      }
+    ],
+    "source": "ai"
+  },
+  {
+    "id": "ccao-f-ai-125",
+    "cert": "CCAO-F",
+    "domain": "ai-fluency",
+    "type": "single",
+    "stem": {
+      "en": "A policy researcher used Claude to help draft a public report. Before publishing, she checks the claims she is unsure about and accepts that she, not Claude, answers for every statement in the final version. In the AI Fluency Framework, which part of Diligence does this show?",
+      "vi": "Một nhà nghiên cứu chính sách dùng Claude hỗ trợ soạn một báo cáo công khai. Trước khi xuất bản, cô kiểm tra các khẳng định mình chưa chắc và chấp nhận rằng chính cô, không phải Claude, chịu trách nhiệm cho mọi phát biểu trong bản cuối. Trong AI Fluency Framework, điều này thể hiện phần nào của Diligence?"
+    },
+    "options": [
+      {
+        "key": "A",
+        "en": "Creation diligence: choosing thoughtfully which AI systems to use for the report and how to work with them.",
+        "vi": "Creation diligence: cân nhắc chọn hệ thống AI nào cho báo cáo và cách làm việc với chúng.",
+        "why": "Sai. Đó là bước chọn công cụ và cách dùng, không phải chịu trách nhiệm cho sản phẩm cuối."
+      },
+      {
+        "key": "B",
+        "en": "Transparency diligence: being honest with others about the role AI played in the work.",
+        "vi": "Transparency diligence: trung thực với người khác về vai trò của AI trong công việc.",
+        "why": "Sai. Tình huống không nói về việc công bố vai trò của AI."
+      },
+      {
+        "key": "C",
+        "en": "Deployment diligence: taking responsibility for verifying and standing behind the outputs she shares.",
+        "vi": "Deployment diligence: chịu trách nhiệm kiểm chứng và đứng tên cho output mình chia sẻ.",
+        "why": "Đúng. Kiểm chứng và nhận trách nhiệm cho nội dung đem ra dùng là Deployment diligence."
+      },
+      {
+        "key": "D",
+        "en": "Delegation: deciding which tasks to hand to Claude in the first place.",
+        "vi": "Delegation: quyết định ngay từ đầu việc nào giao cho Claude.",
+        "why": "Sai. Delegation là năng lực khác, diễn ra trước khi làm việc."
+      }
+    ],
+    "answer": [
+      "C"
+    ],
+    "keywords": [
+      {
+        "stem": "she, not Claude, answers for every statement in the final version",
+        "option": "taking responsibility for verifying and standing behind the outputs"
+      }
+    ],
+    "tip": "Diligence có 3 phần: Creation (chọn công cụ, cách dùng), Transparency (công khai vai trò AI), Deployment (chịu trách nhiệm cho output đem dùng).",
+    "asks": "Phân biệt ba phần của Diligence.",
+    "lessonRef": "ai-fluency/four-ds",
+    "trapTags": [
+      "plausible-but-unrelated"
+    ],
+    "sources": [
+      {
+        "title": "AI Fluency: Framework & Foundations",
+        "url": "https://academy.claude.com/courses/ai-fluency-framework-foundations"
+      },
+      {
+        "title": "AI Fluency Key Terminology Cheat Sheet",
+        "url": "https://www-cdn.anthropic.com/4286688a2f9d88c74d98f740778a9fc81fb18ba7.pdf"
+      }
+    ],
+    "source": "ai"
   }
 ]

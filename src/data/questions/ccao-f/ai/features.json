@@ -1107,5 +1107,255 @@
       }
     ],
     "source": "ai"
+  },
+  {
+    "id": "ccao-f-ai-111",
+    "cert": "CCAO-F",
+    "domain": "features",
+    "type": "single",
+    "stem": {
+      "en": "A regional manager uploads a 15-page Word report and needs an editable PowerPoint deck of about ten slides that she will adjust herself before a meeting. Which approach fits best?",
+      "vi": "Một quản lý khu vực tải lên báo cáo Word dài 15 trang và cần một bộ slide PowerPoint khoảng mười trang chỉnh sửa được, cô sẽ tự chỉnh trước cuộc họp. Cách nào phù hợp nhất?"
+    },
+    "options": [
+      {
+        "key": "A",
+        "en": "Ask Claude to build the slides as an artifact, a web page she can view in the chat and present directly from there.",
+        "vi": "Yêu cầu Claude dựng slide thành một artifact, một trang web cô xem trong chat và trình chiếu trực tiếp từ đó.",
+        "why": "Sai. Artifact là trang xem trong Claude, không phải tệp PowerPoint cô có thể mở và sửa."
+      },
+      {
+        "key": "B",
+        "en": "Turn on Research so Claude can gather extra material for the slides.",
+        "vi": "Bật Research để Claude thu thập thêm tư liệu cho slide.",
+        "why": "Sai. Nội dung đã có trong báo cáo; Research không tạo tệp slide."
+      },
+      {
+        "key": "C",
+        "en": "Ask Claude to create the deck and email it to her and the meeting attendees.",
+        "vi": "Yêu cầu Claude tạo bộ slide và gửi email cho cô cùng những người dự họp.",
+        "why": "Sai. Claude trong chat không tự gửi email; nếu nó nói đã gửi thì đó là khẳng định sai."
+      },
+      {
+        "key": "D",
+        "en": "With file creation turned on, ask Claude to turn the report into a .pptx file, then download and edit it.",
+        "vi": "Bật tính năng tạo tệp, yêu cầu Claude chuyển báo cáo thành tệp .pptx, rồi tải về và chỉnh sửa.",
+        "why": "Đúng. Claude có thể tạo và sửa tệp Word, Excel, PowerPoint, PDF để tải về."
+      }
+    ],
+    "answer": [
+      "D"
+    ],
+    "keywords": [
+      {
+        "stem": "an editable PowerPoint deck",
+        "option": "turn the report into a .pptx file"
+      }
+    ],
+    "tip": "Đề có \"cần tệp Word/Excel/PowerPoint chỉnh sửa được\" thì chọn tính năng tạo tệp (file creation), không phải artifact.",
+    "asks": "Chọn tính năng tạo tệp PowerPoint chỉnh sửa được.",
+    "lessonRef": "features/code-execution-and-files",
+    "trapTags": [
+      "wrong-feature"
+    ],
+    "sources": [
+      {
+        "title": "Create and edit files with Claude",
+        "url": "https://support.claude.com/en/articles/12111783-create-and-edit-files-with-claude"
+      }
+    ],
+    "source": "ai"
+  },
+  {
+    "id": "ccao-f-ai-112",
+    "cert": "CCAO-F",
+    "domain": "features",
+    "type": "multi",
+    "stem": {
+      "en": "A training coordinator is deciding when to ask Claude for an artifact. Which TWO requests are the best fit for an artifact? (Choose two.)",
+      "vi": "Một điều phối viên đào tạo đang cân nhắc khi nào nên yêu cầu Claude tạo artifact. HAI yêu cầu nào phù hợp nhất với artifact? (Chọn hai.)"
+    },
+    "options": [
+      {
+        "key": "A",
+        "en": "A small interactive calculator that trainees can try right in the chat window.",
+        "vi": "Một máy tính tương tác nhỏ học viên có thể dùng thử ngay trong cửa sổ chat.",
+        "why": "Đúng. Artifact hợp với nội dung độc lập, tương tác, xem và dùng được ngay."
+      },
+      {
+        "key": "B",
+        "en": "A quick yes-or-no answer about whether Friday's session is still on.",
+        "vi": "Một câu trả lời có/không nhanh về việc buổi học thứ Sáu còn diễn ra không.",
+        "why": "Sai. Câu trả lời ngắn không cần artifact."
+      },
+      {
+        "key": "C",
+        "en": "Today's exchange rate for a training budget in another currency.",
+        "vi": "Tỷ giá hôm nay cho ngân sách đào tạo bằng ngoại tệ khác.",
+        "why": "Sai. Thông tin mới trong ngày cần web search, không phải artifact."
+      },
+      {
+        "key": "D",
+        "en": "Remembering each trainee's preferred language across future chats.",
+        "vi": "Ghi nhớ ngôn ngữ ưa thích của từng học viên qua các chat sau.",
+        "why": "Sai. Đó là việc của memory hoặc instructions, không phải artifact."
+      },
+      {
+        "key": "E",
+        "en": "A one-page process diagram that she will refine over several follow-up messages.",
+        "vi": "Một sơ đồ quy trình một trang mà cô sẽ chỉnh qua nhiều tin nhắn tiếp theo.",
+        "why": "Đúng. Artifact là nội dung đứng riêng, chỉnh tiếp qua hội thoại và chia sẻ được."
+      }
+    ],
+    "answer": [
+      "A",
+      "E"
+    ],
+    "keywords": [
+      {
+        "stem": "best fit for an artifact",
+        "option": "interactive calculator"
+      },
+      {
+        "stem": "when to ask Claude for an artifact",
+        "option": "process diagram"
+      }
+    ],
+    "tip": "Artifact: nội dung đứng riêng, tương tác hoặc trực quan, sẽ chỉnh nhiều lượt (app nhỏ, sơ đồ, tài liệu).",
+    "asks": "Hai yêu cầu hợp với artifact.",
+    "lessonRef": "features/artifacts",
+    "trapTags": [
+      "wrong-feature",
+      "plausible-but-unrelated"
+    ],
+    "sources": [
+      {
+        "title": "What are artifacts and how do I use them",
+        "url": "https://support.claude.com/en/articles/17153992-what-are-artifacts-and-how-do-i-use-them"
+      }
+    ],
+    "source": "ai"
+  },
+  {
+    "id": "ccao-f-ai-113",
+    "cert": "CCAO-F",
+    "domain": "features",
+    "type": "single",
+    "stem": {
+      "en": "A project team keeps its delivery plan in a Google Doc that several people edit every day. Team members upload a copy of the doc to Claude, but answers are often based on an outdated version. What is the best fix?",
+      "vi": "Một nhóm dự án lưu kế hoạch triển khai trong một Google Doc mà nhiều người sửa mỗi ngày. Thành viên tải bản sao tài liệu lên Claude, nhưng câu trả lời thường dựa trên phiên bản đã cũ. Cách khắc phục tốt nhất là gì?"
+    },
+    "options": [
+      {
+        "key": "A",
+        "en": "Use the Google Drive connector so Claude reads the current doc from Drive, not an old uploaded copy.",
+        "vi": "Dùng connector Google Drive để Claude đọc bản hiện tại trên Drive, không dựa vào bản sao tải lên từ trước.",
+        "why": "Đúng. Connector cho Claude đọc tài liệu ngay tại nguồn, tránh bản sao lỗi thời."
+      },
+      {
+        "key": "B",
+        "en": "Ask everyone to upload a fresh copy of the doc at the start of every chat and delete the older copies.",
+        "vi": "Yêu cầu mọi người tải bản sao mới ở đầu mỗi chat và xoá các bản cũ.",
+        "why": "Sai. Vẫn thủ công và dễ quên; không giải quyết tận gốc."
+      },
+      {
+        "key": "C",
+        "en": "Paste the whole delivery plan into the Project instructions.",
+        "vi": "Dán toàn bộ kế hoạch triển khai vào instructions của Project.",
+        "why": "Sai. Instructions dành cho quy tắc ổn định; nội dung đổi hằng ngày sẽ nhanh lỗi thời."
+      },
+      {
+        "key": "D",
+        "en": "Turn on web search so Claude can find the latest version of the doc.",
+        "vi": "Bật web search để Claude tìm phiên bản mới nhất của tài liệu.",
+        "why": "Sai. Tài liệu nội bộ không công khai; web search không truy cập được."
+      }
+    ],
+    "answer": [
+      "A"
+    ],
+    "keywords": [
+      {
+        "stem": "several people edit every day",
+        "option": "Google Drive connector"
+      }
+    ],
+    "tip": "Đề có \"tài liệu nội bộ thay đổi liên tục, bản tải lên bị cũ\" thì chọn connector tới nguồn.",
+    "asks": "Tránh dùng bản sao tài liệu lỗi thời.",
+    "lessonRef": "features/connectors",
+    "trapTags": [
+      "wrong-feature",
+      "partial-fix"
+    ],
+    "sources": [
+      {
+        "title": "Use Google Workspace connectors",
+        "url": "https://support.claude.com/en/articles/10166901-use-google-workspace-connectors"
+      }
+    ],
+    "source": "ai"
+  },
+  {
+    "id": "ccao-f-ai-114",
+    "cert": "CCAO-F",
+    "domain": "features",
+    "type": "single",
+    "stem": {
+      "en": "A strategy analyst needs a cited briefing that combines the company's internal market studies stored in Google Drive with recent public reports on three competitors. The work will draw on many sources. Which setup fits best?",
+      "vi": "Một chuyên viên chiến lược cần bản tóm lược có trích dẫn, kết hợp các nghiên cứu thị trường nội bộ lưu trên Google Drive với các báo cáo công khai gần đây về ba đối thủ. Công việc cần nhiều nguồn. Thiết lập nào phù hợp nhất?"
+    },
+    "options": [
+      {
+        "key": "A",
+        "en": "Web search only, asking Claude to look for the competitors' public reports.",
+        "vi": "Chỉ dùng web search, yêu cầu Claude tìm báo cáo công khai của đối thủ.",
+        "why": "Sai. Thiếu phần nghiên cứu nội bộ trên Google Drive."
+      },
+      {
+        "key": "B",
+        "en": "Research with the Google Drive connector enabled, so one cited report draws on both internal files and the web.",
+        "vi": "Research kèm connector Google Drive, để một báo cáo có trích dẫn lấy cả tệp nội bộ lẫn nguồn web.",
+        "why": "Đúng. Research tìm nhiều bước trên web và nguồn đã kết nối như Google Workspace, kèm trích dẫn."
+      },
+      {
+        "key": "C",
+        "en": "Upload every internal study into one chat and ask Claude to add what it already knows about the three competitors.",
+        "vi": "Tải mọi nghiên cứu nội bộ vào một chat và yêu cầu Claude bổ sung những gì nó đã biết về ba đối thủ.",
+        "why": "Sai. Kiến thức sẵn có có thể đã cũ và không có trích dẫn cho thông tin gần đây."
+      },
+      {
+        "key": "D",
+        "en": "A Project containing the internal studies, with web search and Research turned off.",
+        "vi": "Một Project chứa các nghiên cứu nội bộ, tắt web search và Research.",
+        "why": "Sai. Không lấy được báo cáo công khai gần đây."
+      }
+    ],
+    "answer": [
+      "B"
+    ],
+    "keywords": [
+      {
+        "stem": "combines the company's internal market studies stored in Google Drive with recent public reports",
+        "option": "Research with the Google Drive connector enabled"
+      }
+    ],
+    "tip": "Đề có \"nhiều nguồn, cả nội bộ lẫn công khai, cần trích dẫn\" thì chọn Research + connector.",
+    "asks": "Thiết lập cho báo cáo nhiều nguồn, nội bộ lẫn công khai.",
+    "lessonRef": "features/research-vs-web-search",
+    "trapTags": [
+      "partial-fix",
+      "wrong-feature"
+    ],
+    "sources": [
+      {
+        "title": "Use Research on Claude",
+        "url": "https://support.claude.com/en/articles/11088861-use-research-on-claude"
+      },
+      {
+        "title": "Use Google Workspace connectors",
+        "url": "https://support.claude.com/en/articles/10166901-use-google-workspace-connectors"
+      }
+    ],
+    "source": "ai"
   }
 ]

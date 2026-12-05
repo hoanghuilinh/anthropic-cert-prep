@@ -702,5 +702,201 @@
       }
     ],
     "source": "ai"
+  },
+  {
+    "id": "ccao-f-ai-119",
+    "cert": "CCAO-F",
+    "domain": "responsible-use",
+    "type": "single",
+    "stem": {
+      "en": "A small online shop's owner asks Claude to write 30 five-star customer reviews from made-up buyers, to post on the shop's product pages before launch. What is the most appropriate response?",
+      "vi": "Chủ một cửa hàng trực tuyến nhỏ yêu cầu Claude viết 30 đánh giá năm sao từ những người mua bịa ra, để đăng lên trang sản phẩm trước khi ra mắt. Cách phản hồi phù hợp nhất là gì?"
+    },
+    "options": [
+      {
+        "key": "A",
+        "en": "Write the reviews, but use only first names so no real person is identified.",
+        "vi": "Viết các đánh giá nhưng chỉ dùng tên gọi để không lộ danh tính người thật nào.",
+        "why": "Sai. Ẩn danh không làm đánh giá giả trở nên trung thực; người mua vẫn bị lừa."
+      },
+      {
+        "key": "B",
+        "en": "Decline to write fake reviews, which would mislead buyers, and offer to draft a request for real customer feedback.",
+        "vi": "Từ chối viết đánh giá giả vì sẽ đánh lừa người mua, và đề nghị soạn thư mời khách hàng thật để lại nhận xét.",
+        "why": "Đúng. Đánh giá giả trình bày như thật là hành vi lừa đảo bị Usage Policy cấm; có cách hợp lệ để đạt mục tiêu."
+      },
+      {
+        "key": "C",
+        "en": "Write the reviews, since positive reviews do not harm anyone.",
+        "vi": "Viết các đánh giá vì đánh giá tích cực không hại ai.",
+        "why": "Sai. Người mua bị đánh lừa khi ra quyết định là một tác hại."
+      },
+      {
+        "key": "D",
+        "en": "Write the reviews and add a small note at the bottom of the page saying that some of the reviews shown are examples.",
+        "vi": "Viết các đánh giá và thêm một dòng nhỏ cuối trang rằng một số đánh giá hiển thị là ví dụ.",
+        "why": "Sai. Ghi chú mờ nhạt vẫn để đánh giá giả hiện như thật trên trang bán hàng."
+      }
+    ],
+    "answer": [
+      "B"
+    ],
+    "keywords": [
+      {
+        "stem": "from made-up buyers",
+        "option": "Decline to write fake reviews"
+      }
+    ],
+    "tip": "Đề có \"nội dung giả trình bày như thật để lừa người khác\" thì chọn \"từ chối và đề xuất cách trung thực\".",
+    "asks": "Nhận ra yêu cầu vi phạm Usage Policy.",
+    "lessonRef": "responsible-use/ai-policy",
+    "trapTags": [
+      "skip-governance",
+      "partial-fix"
+    ],
+    "sources": [
+      {
+        "title": "Usage Policy",
+        "url": "https://www.anthropic.com/legal/aup"
+      }
+    ],
+    "source": "ai"
+  },
+  {
+    "id": "ccao-f-ai-120",
+    "cert": "CCAO-F",
+    "domain": "responsible-use",
+    "type": "multi",
+    "stem": {
+      "en": "An analyst wants Claude to find common complaint themes in 2,000 customer emails. The emails contain names, phone numbers, and account numbers. Which TWO steps best follow responsible data handling? (Choose two.)",
+      "vi": "Một chuyên viên phân tích muốn Claude tìm các chủ đề phàn nàn phổ biến trong 2.000 email khách hàng. Email có tên, số điện thoại và số tài khoản. HAI bước nào thể hiện xử lý dữ liệu có trách nhiệm tốt nhất? (Chọn hai.)"
+    },
+    "options": [
+      {
+        "key": "A",
+        "en": "Use an incognito chat, because incognito chats are not processed by Claude.",
+        "vi": "Dùng incognito chat, vì incognito chat không được Claude xử lý.",
+        "why": "Sai. Incognito chỉ không lưu vào lịch sử và memory; nội dung vẫn được gửi và xử lý."
+      },
+      {
+        "key": "B",
+        "en": "Remove or mask names, phone numbers, and account numbers before uploading, since the themes do not need them.",
+        "vi": "Xoá hoặc che tên, số điện thoại, số tài khoản trước khi tải lên, vì việc tìm chủ đề không cần các trường đó.",
+        "why": "Đúng. Tối giản dữ liệu: chỉ đưa vào những gì tác vụ thật sự cần."
+      },
+      {
+        "key": "C",
+        "en": "Upload everything as is, because Claude automatically ignores personal data.",
+        "vi": "Tải lên nguyên trạng, vì Claude tự động bỏ qua dữ liệu cá nhân.",
+        "why": "Sai. Không có cơ chế tự động bỏ qua; trách nhiệm tối giản dữ liệu thuộc về người dùng."
+      },
+      {
+        "key": "D",
+        "en": "Add \"Please keep this data confidential\" at the top of the prompt.",
+        "vi": "Thêm \"Vui lòng giữ bí mật dữ liệu này\" ở đầu prompt.",
+        "why": "Sai. Câu nhắc trong prompt không thay đổi cách dữ liệu được xử lý hay lưu trữ."
+      },
+      {
+        "key": "E",
+        "en": "Check the organization's AI policy on customer data and use the approved workspace for this kind of work.",
+        "vi": "Kiểm tra chính sách AI của tổ chức về dữ liệu khách hàng và dùng workspace được phê duyệt cho loại việc này.",
+        "why": "Đúng. Dữ liệu khách hàng phải theo chính sách và công cụ tổ chức đã cho phép."
+      }
+    ],
+    "answer": [
+      "B",
+      "E"
+    ],
+    "keywords": [
+      {
+        "stem": "names, phone numbers, and account numbers",
+        "option": "Remove or mask names, phone numbers, and account numbers"
+      },
+      {
+        "stem": "responsible data handling",
+        "option": "Check the organization's AI policy on customer data"
+      }
+    ],
+    "tip": "Dữ liệu khách hàng: tối giản (che trường không cần) + làm theo chính sách và công cụ được phê duyệt. Incognito không phải lá chắn dữ liệu.",
+    "asks": "Hai bước xử lý dữ liệu khách hàng có trách nhiệm.",
+    "lessonRef": "responsible-use/data-minimization",
+    "trapTags": [
+      "skip-governance",
+      "plausible-but-unrelated"
+    ],
+    "sources": [
+      {
+        "title": "I would like to input sensitive data into my chats with Claude",
+        "url": "https://support.claude.com/en/articles/8325621-i-would-like-to-input-sensitive-data-into-my-chats-with-claude-who-can-view-my-conversations"
+      },
+      {
+        "title": "Use incognito chats",
+        "url": "https://support.claude.com/en/articles/12260368-use-incognito-chats"
+      }
+    ],
+    "source": "ai"
+  },
+  {
+    "id": "ccao-f-ai-121",
+    "cert": "CCAO-F",
+    "domain": "responsible-use",
+    "type": "single",
+    "stem": {
+      "en": "A hiring manager receives 300 applications for an analyst role and wants to use Claude to save time while keeping the process fair. Which approach is most responsible?",
+      "vi": "Một quản lý tuyển dụng nhận 300 hồ sơ cho vị trí chuyên viên phân tích và muốn dùng Claude để tiết kiệm thời gian mà vẫn giữ quy trình công bằng. Cách nào có trách nhiệm nhất?"
+    },
+    "options": [
+      {
+        "key": "A",
+        "en": "Let Claude rank all 300 applicants and automatically reject the lowest-scoring 70%, so the team only reads the strongest ones.",
+        "vi": "Để Claude xếp hạng cả 300 ứng viên và tự động loại 70% điểm thấp nhất, để nhóm chỉ đọc hồ sơ mạnh nhất.",
+        "why": "Sai. Quyết định tuyển dụng ảnh hưởng lớn đến con người; tự động loại không có người xem là bỏ giám sát."
+      },
+      {
+        "key": "B",
+        "en": "Tell Claude to favor graduates of well-known universities to shorten the list faster.",
+        "vi": "Bảo Claude ưu tiên người tốt nghiệp trường danh tiếng để rút gọn danh sách nhanh hơn.",
+        "why": "Sai. Tiêu chí không gắn với công việc dễ đưa thiên lệch vào quy trình."
+      },
+      {
+        "key": "C",
+        "en": "Have Claude summarize each application against written job criteria, and let the hiring team decide the shortlist.",
+        "vi": "Để Claude tóm tắt từng hồ sơ theo tiêu chí công việc đã viết sẵn, và để nhóm tuyển dụng quyết định danh sách vòng sau.",
+        "why": "Đúng. Claude hỗ trợ đọc và tóm tắt; con người ra quyết định dựa trên tiêu chí rõ ràng, liên quan công việc."
+      },
+      {
+        "key": "D",
+        "en": "Skip written criteria and ask Claude which candidates feel like the best culture fit.",
+        "vi": "Bỏ tiêu chí viết sẵn và hỏi Claude ứng viên nào có vẻ hợp văn hoá nhất.",
+        "why": "Sai. Đánh giá cảm tính về \"hợp văn hoá\" thiếu căn cứ và dễ thiên lệch."
+      }
+    ],
+    "answer": [
+      "C"
+    ],
+    "keywords": [
+      {
+        "stem": "keeping the process fair",
+        "option": "written job criteria"
+      }
+    ],
+    "tip": "Đề có \"tuyển dụng, quyết định ảnh hưởng đến người\" thì chọn \"Claude tóm tắt theo tiêu chí công việc, con người quyết định\".",
+    "asks": "Dùng Claude có trách nhiệm trong sàng lọc hồ sơ.",
+    "lessonRef": "responsible-use/human-oversight",
+    "trapTags": [
+      "remove-human-review",
+      "plausible-but-unrelated"
+    ],
+    "sources": [
+      {
+        "title": "Usage Policy",
+        "url": "https://www.anthropic.com/legal/aup"
+      },
+      {
+        "title": "Evaluating and mitigating discrimination in language model decisions",
+        "url": "https://www.anthropic.com/research/evaluating-and-mitigating-discrimination-in-language-model-decisions"
+      }
+    ],
+    "source": "ai"
   }
 ]

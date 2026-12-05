@@ -573,5 +573,131 @@
       }
     ],
     "source": "ai"
+  },
+  {
+    "id": "ccao-f-ai-122",
+    "cert": "CCAO-F",
+    "domain": "models-context",
+    "type": "single",
+    "stem": {
+      "en": "A support team wants Claude to suggest short reply drafts to agents in real time while they chat with customers. The suggestions are simple, and agents notice any delay. Which setup fits best?",
+      "vi": "Một nhóm hỗ trợ muốn Claude gợi ý bản nháp trả lời ngắn cho nhân viên theo thời gian thực khi họ đang chat với khách hàng. Gợi ý đơn giản, và nhân viên nhận ra ngay nếu bị chậm. Thiết lập nào phù hợp nhất?"
+    },
+    "options": [
+      {
+        "key": "A",
+        "en": "The most capable model with extended thinking turned on, so every suggestion is as good as possible.",
+        "vi": "Model mạnh nhất, bật extended thinking, để mọi gợi ý tốt nhất có thể.",
+        "why": "Sai. Chậm và tốn hơn mức cần cho gợi ý đơn giản."
+      },
+      {
+        "key": "B",
+        "en": "The most capable model at the highest effort setting.",
+        "vi": "Model mạnh nhất ở mức effort cao nhất.",
+        "why": "Sai. Effort cao làm phản hồi chậm hơn, ngược với yêu cầu tốc độ."
+      },
+      {
+        "key": "C",
+        "en": "A mid-tier model with extended thinking turned on for every reply.",
+        "vi": "Model tầm trung, bật extended thinking cho mọi câu trả lời.",
+        "why": "Sai. Extended thinking thêm thời gian suy luận không cần cho việc đơn giản."
+      },
+      {
+        "key": "D",
+        "en": "A fast, lightweight model such as Haiku, without extended thinking.",
+        "vi": "Một model nhanh, nhẹ như Haiku, không bật extended thinking.",
+        "why": "Đúng. Việc đơn giản cần độ trễ thấp thì hợp với model nhẹ, nhanh."
+      }
+    ],
+    "answer": [
+      "D"
+    ],
+    "keywords": [
+      {
+        "stem": "agents notice any delay",
+        "option": "A fast, lightweight model"
+      }
+    ],
+    "tip": "Đề có \"đơn giản + cần nhanh, thời gian thực\" thì chọn model nhẹ (Haiku), không bật suy luận thêm.",
+    "asks": "Chọn model cho tác vụ đơn giản cần độ trễ thấp.",
+    "lessonRef": "models-context/choosing-a-model",
+    "trapTags": [
+      "model-mismatch",
+      "misread-constraint"
+    ],
+    "sources": [
+      {
+        "title": "Claude Platform documentation: Choosing the right model",
+        "url": "https://platform.claude.com/docs/en/about-claude/models/choosing-a-model"
+      },
+      {
+        "title": "Choosing the right Claude model",
+        "url": "https://academy.claude.com/tutorials/choosing-the-right-claude-model"
+      }
+    ],
+    "source": "ai"
+  },
+  {
+    "id": "ccao-f-ai-123",
+    "cert": "CCAO-F",
+    "domain": "models-context",
+    "type": "single",
+    "stem": {
+      "en": "A compliance analyst starts each new chat by uploading the same three long policy manuals before asking her question, and she often reaches her usage limit early in the week. What change would help most?",
+      "vi": "Một chuyên viên tuân thủ mở mỗi chat mới bằng cách tải lên cùng ba cuốn sổ tay chính sách dài rồi mới đặt câu hỏi, và cô thường chạm giới hạn sử dụng ngay đầu tuần. Thay đổi nào giúp nhiều nhất?"
+    },
+    "options": [
+      {
+        "key": "A",
+        "en": "Add the manuals to a Project's knowledge once and start her chats inside that Project.",
+        "vi": "Đưa các sổ tay vào tài liệu của một Project một lần và mở các chat bên trong Project đó.",
+        "why": "Đúng. Tài liệu trong Project được lưu đệm, nên dùng lại không tốn hạn mức như tải lại mỗi chat."
+      },
+      {
+        "key": "B",
+        "en": "Keep one very long chat for all her questions, so the manuals only ever need to be uploaded a single time.",
+        "vi": "Giữ một chat rất dài cho mọi câu hỏi để sổ tay chỉ cần tải lên đúng một lần.",
+        "why": "Sai. Chat càng dài, mỗi tin nhắn càng xử lý nhiều ngữ cảnh và càng tốn hạn mức."
+      },
+      {
+        "key": "C",
+        "en": "Switch to the most capable model so it answers in fewer messages.",
+        "vi": "Đổi sang model mạnh nhất để nó trả lời bằng ít tin nhắn hơn.",
+        "why": "Sai. Model mạnh hơn thường tốn hạn mức nhanh hơn."
+      },
+      {
+        "key": "D",
+        "en": "Upload the manuals twice in each chat so Claude pays closer attention to them.",
+        "vi": "Tải sổ tay hai lần trong mỗi chat để Claude chú ý hơn.",
+        "why": "Sai. Tăng gấp đôi lượng nội dung phải xử lý, tốn hạn mức hơn."
+      }
+    ],
+    "answer": [
+      "A"
+    ],
+    "keywords": [
+      {
+        "stem": "uploading the same three long policy manuals",
+        "option": "Add the manuals to a Project's knowledge once"
+      }
+    ],
+    "tip": "Đề có \"tải lại cùng tài liệu dài mỗi chat, hay hết hạn mức\" thì chọn \"đưa vào Project, chat trong Project\".",
+    "asks": "Giảm tiêu hao hạn mức khi dùng lại tài liệu dài.",
+    "lessonRef": "models-context/long-conversations",
+    "trapTags": [
+      "model-mismatch",
+      "plausible-but-unrelated"
+    ],
+    "sources": [
+      {
+        "title": "Usage limit best practices",
+        "url": "https://support.claude.com/en/articles/9797557-usage-limit-best-practices"
+      },
+      {
+        "title": "How can I create and manage projects?",
+        "url": "https://support.claude.com/en/articles/9519177-how-can-i-create-and-manage-projects"
+      }
+    ],
+    "source": "ai"
   }
 ]
