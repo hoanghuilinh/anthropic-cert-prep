@@ -1839,5 +1839,259 @@
       }
     ],
     "source": "ai"
+  },
+  {
+    "id": "ccao-f-ai-189",
+    "cert": "CCAO-F",
+    "domain": "prompting",
+    "type": "single",
+    "stem": {
+      "en": "A support lead asks Claude to analyze a complaint and then draft a reply. She wants to paste the reply straight into the ticketing system, but the analysis and the reply come back mixed together. Which prompt change helps most?",
+      "vi": "Một trưởng nhóm hỗ trợ nhờ Claude phân tích một lời phàn nàn rồi soạn phản hồi. Cô muốn dán phản hồi thẳng vào hệ thống ticket, nhưng phần phân tích và phản hồi trộn lẫn với nhau. Thay đổi prompt nào giúp nhiều nhất?"
+    },
+    "options": [
+      {
+        "key": "A",
+        "en": "Ask Claude to skip the analysis entirely and write only the reply.",
+        "vi": "Bảo Claude bỏ hẳn phần phân tích và chỉ viết phản hồi.",
+        "why": "Sai. Mất bước phân tích giúp phản hồi tốt hơn."
+      },
+      {
+        "key": "B",
+        "en": "Ask Claude to make the reply stand out from the analysis by writing the whole reply in capital letters.",
+        "vi": "Bảo Claude viết toàn bộ phản hồi bằng chữ in hoa để nó nổi bật so với phần phân tích.",
+        "why": "Sai. Phản hồi in hoa không dùng được cho khách hàng."
+      },
+      {
+        "key": "C",
+        "en": "Ask for the reply first and the analysis afterwards, without any separation.",
+        "vi": "Yêu cầu phản hồi trước, phân tích sau, không phân tách gì.",
+        "why": "Sai. Vẫn lẫn vào nhau, khó chép đúng phần."
+      },
+      {
+        "key": "D",
+        "en": "Ask Claude to put the analysis inside <analysis> tags and the reply inside <reply> tags.",
+        "vi": "Yêu cầu Claude đặt phân tích trong thẻ <analysis> và phản hồi trong thẻ <reply>.",
+        "why": "Đúng. Thẻ tách rõ các phần của output, dễ lấy đúng phần cần dùng."
+      }
+    ],
+    "answer": [
+      "D"
+    ],
+    "keywords": [
+      {
+        "stem": "the analysis and the reply come back mixed together",
+        "option": "<reply> tags"
+      }
+    ],
+    "tip": "Đề có \"output có nhiều phần, cần lấy riêng một phần\" thì chọn \"yêu cầu đặt mỗi phần trong thẻ riêng\".",
+    "asks": "Tách các phần của output bằng thẻ.",
+    "lessonRef": "prompting/structure-and-format",
+    "trapTags": [
+      "partial-fix",
+      "plausible-but-unrelated"
+    ],
+    "sources": [
+      {
+        "title": "Claude Platform documentation: Prompting best practices",
+        "url": "https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices"
+      }
+    ],
+    "source": "ai"
+  },
+  {
+    "id": "ccao-f-ai-190",
+    "cert": "CCAO-F",
+    "domain": "prompting",
+    "type": "single",
+    "stem": {
+      "en": "A brand manager wants a tagline for a new reusable water bottle and is not yet sure which tone will work best for the campaign. Which prompt is most effective?",
+      "vi": "Một quản lý thương hiệu muốn có slogan cho mẫu bình nước dùng lại mới và chưa chắc giọng điệu nào hợp nhất cho chiến dịch. Prompt nào hiệu quả nhất?"
+    },
+    "options": [
+      {
+        "key": "A",
+        "en": "\"Write the best possible tagline for our new reusable water bottle.\"",
+        "vi": "\"Viết slogan hay nhất có thể cho mẫu bình nước dùng lại mới của chúng tôi.\"",
+        "why": "Sai. Chỉ ra một phương án, không giúp so sánh giọng điệu."
+      },
+      {
+        "key": "B",
+        "en": "\"Give me three tagline options in clearly different tones, playful, premium, and eco-focused, each under eight words.\"",
+        "vi": "\"Cho tôi ba phương án slogan với giọng khác hẳn nhau: vui nhộn, cao cấp, hướng môi trường, mỗi câu dưới tám chữ.\"",
+        "why": "Đúng. Khi chưa chắc hướng, yêu cầu nhiều phương án khác biệt có giới hạn rõ giúp chọn lựa."
+      },
+      {
+        "key": "C",
+        "en": "\"Write a tagline. Make it creative, catchy, memorable, original, and powerful.\"",
+        "vi": "\"Viết một slogan. Hãy sáng tạo, bắt tai, dễ nhớ, độc đáo và mạnh mẽ.\"",
+        "why": "Sai. Nhiều tính từ chung chung, vẫn chỉ một phương án."
+      },
+      {
+        "key": "D",
+        "en": "\"Write twenty taglines that all use the same tone, so I can pick from many similar ones.\"",
+        "vi": "\"Viết hai mươi slogan cùng một giọng, để tôi chọn từ nhiều câu tương tự.\"",
+        "why": "Sai. Nhiều nhưng không khác biệt về giọng, đúng điều cô chưa quyết."
+      }
+    ],
+    "answer": [
+      "B"
+    ],
+    "keywords": [
+      {
+        "stem": "not yet sure which tone will work best",
+        "option": "three tagline options in clearly different tones"
+      }
+    ],
+    "tip": "Đề có \"chưa chắc hướng nào\" thì chọn \"vài phương án khác biệt rõ, có giới hạn cụ thể\".",
+    "asks": "Yêu cầu nhiều phương án để so sánh.",
+    "lessonRef": "prompting/brainstorming",
+    "trapTags": [
+      "partial-fix"
+    ],
+    "sources": [
+      {
+        "title": "Claude Platform documentation: Prompting best practices",
+        "url": "https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices"
+      }
+    ],
+    "source": "ai"
+  },
+  {
+    "id": "ccao-f-ai-191",
+    "cert": "CCAO-F",
+    "domain": "prompting",
+    "type": "multi",
+    "stem": {
+      "en": "A utility company needs Claude to draft an email telling customers about a change to their billing date. Which TWO details are most important to include in the prompt? (Choose two.)",
+      "vi": "Một công ty điện nước cần Claude soạn email thông báo cho khách hàng về việc đổi ngày lập hoá đơn. HAI chi tiết nào quan trọng nhất cần đưa vào prompt? (Chọn hai.)"
+    },
+    "options": [
+      {
+        "key": "A",
+        "en": "What exactly is changing, from which date, and who is affected.",
+        "vi": "Chính xác điều gì thay đổi, từ ngày nào và ai bị ảnh hưởng.",
+        "why": "Đúng. Dữ kiện cụ thể giúp Claude không phải đoán hay bịa."
+      },
+      {
+        "key": "B",
+        "en": "\"Please write an amazing email that everyone will love.\"",
+        "vi": "\"Hãy viết một email tuyệt vời mà ai cũng thích.\"",
+        "why": "Sai. Không có thông tin cụ thể."
+      },
+      {
+        "key": "C",
+        "en": "The action customers need to take, if any, and where to get help.",
+        "vi": "Khách hàng cần làm gì, nếu có, và liên hệ hỗ trợ ở đâu.",
+        "why": "Đúng. Lời kêu gọi hành động và kênh hỗ trợ là phần cốt lõi của thông báo."
+      },
+      {
+        "key": "D",
+        "en": "Permission for Claude to invent a reason for the change if none is given.",
+        "vi": "Cho phép Claude tự bịa lý do thay đổi nếu không được cung cấp.",
+        "why": "Sai. Khuyến khích nội dung sai trong thông báo chính thức."
+      },
+      {
+        "key": "E",
+        "en": "The same request repeated in capital letters so Claude takes it seriously.",
+        "vi": "Lặp lại yêu cầu bằng chữ in hoa để Claude coi trọng.",
+        "why": "Sai. Nhấn mạnh không thay thế thông tin."
+      }
+    ],
+    "answer": [
+      "A",
+      "C"
+    ],
+    "keywords": [
+      {
+        "stem": "change to their billing date",
+        "option": "What exactly is changing"
+      },
+      {
+        "stem": "most important to include in the prompt",
+        "option": "The action customers need to take"
+      }
+    ],
+    "tip": "Prompt cho thông báo khách hàng: dữ kiện chính xác (gì, khi nào, ai) + hành động cần làm và kênh hỗ trợ.",
+    "asks": "Hai chi tiết cốt lõi cho prompt thông báo khách hàng.",
+    "lessonRef": "prompting/audience-and-context",
+    "trapTags": [
+      "plausible-but-unrelated",
+      "outdated-practice"
+    ],
+    "sources": [
+      {
+        "title": "Claude Platform documentation: Prompting best practices",
+        "url": "https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices"
+      },
+      {
+        "title": "My prompt isn't giving me a helpful answer",
+        "url": "https://support.claude.com/en/articles/7996857-my-prompt-isn-t-giving-me-a-helpful-answer"
+      }
+    ],
+    "source": "ai"
+  },
+  {
+    "id": "ccao-f-ai-192",
+    "cert": "CCAO-F",
+    "domain": "prompting",
+    "type": "single",
+    "stem": {
+      "en": "After eight rounds of corrections, a planner's chat about a training schedule has become muddled. Claude now mixes old and new requirements, because the original request was unclear about dates and room limits. What is the most effective next step?",
+      "vi": "Sau tám lượt sửa, chat của một người lập kế hoạch về lịch đào tạo đã rối. Claude giờ trộn yêu cầu cũ và mới, vì yêu cầu ban đầu không rõ về ngày và giới hạn phòng. Bước tiếp theo hiệu quả nhất là gì?"
+    },
+    "options": [
+      {
+        "key": "A",
+        "en": "Write one clear prompt with all current requirements, including dates and room limits, and start a new chat.",
+        "vi": "Viết một prompt rõ ràng gồm mọi yêu cầu hiện tại, kể cả ngày và giới hạn phòng, rồi mở chat mới.",
+        "why": "Đúng. Khi yêu cầu gốc thiếu rõ ràng và chat đã rối, viết lại prompt hoàn chỉnh hiệu quả hơn sửa tiếp."
+      },
+      {
+        "key": "B",
+        "en": "Send a ninth correction that lists only the items Claude got wrong in its most recent reply, numbered for clarity.",
+        "vi": "Gửi lượt sửa thứ chín, đánh số rõ ràng, chỉ liệt kê những chỗ Claude sai trong câu trả lời mới nhất.",
+        "why": "Sai. Thêm một lớp sửa vào cuộc trò chuyện vốn đã lẫn yêu cầu cũ và mới."
+      },
+      {
+        "key": "C",
+        "en": "Ask Claude to try harder to remember all of the corrections made so far in the chat.",
+        "vi": "Bảo Claude cố gắng nhớ hết các lần sửa từ đầu chat.",
+        "why": "Sai. Lời nhắc không gỡ được yêu cầu mâu thuẫn trong lịch sử chat."
+      },
+      {
+        "key": "D",
+        "en": "Switch to a more capable model in the same chat so it can untangle the requirements itself.",
+        "vi": "Đổi sang model mạnh hơn trong cùng chat để nó tự gỡ rối các yêu cầu.",
+        "why": "Sai. Lịch sử mâu thuẫn vẫn còn; sửa sai tầng."
+      }
+    ],
+    "answer": [
+      "A"
+    ],
+    "keywords": [
+      {
+        "stem": "the original request was unclear about dates and room limits",
+        "option": "including dates and room limits"
+      }
+    ],
+    "tip": "Đề có \"sửa nhiều lượt, chat rối, yêu cầu gốc không rõ\" thì chọn \"viết lại một prompt hoàn chỉnh, mở chat mới\".",
+    "asks": "Khi nào nên viết lại prompt thay vì sửa tiếp.",
+    "lessonRef": "prompting/iterative-refinement",
+    "trapTags": [
+      "partial-fix",
+      "wrong-layer"
+    ],
+    "sources": [
+      {
+        "title": "My prompt isn't giving me a helpful answer",
+        "url": "https://support.claude.com/en/articles/7996857-my-prompt-isn-t-giving-me-a-helpful-answer"
+      },
+      {
+        "title": "Claude Platform documentation: Prompting best practices",
+        "url": "https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices"
+      }
+    ],
+    "source": "ai"
   }
 ]

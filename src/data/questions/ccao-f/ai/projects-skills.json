@@ -2238,5 +2238,321 @@
       }
     ],
     "source": "ai"
+  },
+  {
+    "id": "ccao-f-ai-176",
+    "cert": "CCAO-F",
+    "domain": "projects-skills",
+    "type": "single",
+    "stem": {
+      "en": "Working inside her \"Q3 Launch\" Project, a marketer asks Claude to find a pricing decision she made weeks ago in an ordinary chat outside any Project. Claude says it cannot find it. What is the most likely explanation?",
+      "vi": "Đang làm việc trong Project \"Q3 Launch\", một chuyên viên marketing nhờ Claude tìm một quyết định về giá cô đã đưa ra vài tuần trước trong một chat thường, nằm ngoài mọi Project. Claude nói không tìm thấy. Lời giải thích khả dĩ nhất là gì?"
+    },
+    "options": [
+      {
+        "key": "A",
+        "en": "Chat search only works for chats from the last few days, so older decisions are lost for good.",
+        "vi": "Tìm kiếm chat chỉ hoạt động với chat vài ngày gần đây, nên quyết định cũ đã mất hẳn.",
+        "why": "Sai. Không có giới hạn kiểu đó; vấn đề nằm ở phạm vi Project."
+      },
+      {
+        "key": "B",
+        "en": "Memory and chat search inside a Project are kept separate from chats outside it, so she should look outside the Project.",
+        "vi": "Memory và tìm kiếm chat trong Project được tách khỏi chat bên ngoài, nên cô nên tìm ở ngoài Project.",
+        "why": "Đúng. Mỗi Project có phạm vi memory và tìm kiếm riêng, tách khỏi chat thường."
+      },
+      {
+        "key": "C",
+        "en": "The decision was deleted automatically because it was made outside a Project.",
+        "vi": "Quyết định đã bị tự động xoá vì được đưa ra bên ngoài Project.",
+        "why": "Sai. Chat thường không bị xoá chỉ vì nằm ngoài Project."
+      },
+      {
+        "key": "D",
+        "en": "Claude needs extended thinking and a higher effort setting before it can search back through conversations that are several weeks old.",
+        "vi": "Claude cần bật extended thinking và mức effort cao hơn thì mới tìm lại được các cuộc trò chuyện từ vài tuần trước.",
+        "why": "Sai. Effort không thay đổi phạm vi tìm kiếm."
+      }
+    ],
+    "answer": [
+      "B"
+    ],
+    "keywords": [
+      {
+        "stem": "in an ordinary chat outside any Project",
+        "option": "kept separate from chats outside it"
+      }
+    ],
+    "tip": "Đề có \"trong Project không tìm được chat bên ngoài\" thì chọn \"memory và tìm kiếm tách theo Project\".",
+    "asks": "Phạm vi tìm kiếm chat theo Project.",
+    "lessonRef": "projects-skills/memory-and-incognito",
+    "trapTags": [
+      "plausible-but-unrelated",
+      "wrong-layer"
+    ],
+    "sources": [
+      {
+        "title": "Use chat search and memory",
+        "url": "https://support.claude.com/en/articles/11817273-use-claude-s-chat-search-and-memory-to-build-on-previous-context"
+      }
+    ],
+    "source": "ai"
+  },
+  {
+    "id": "ccao-f-ai-177",
+    "cert": "CCAO-F",
+    "domain": "projects-skills",
+    "type": "single",
+    "stem": {
+      "en": "An agency uses a Project to write weekly client updates. The content is accurate, but the layout changes from week to week, and clients have asked for a consistent format. What is the best change?",
+      "vi": "Một agency dùng Project để viết bản cập nhật hằng tuần cho khách hàng. Nội dung chính xác nhưng bố cục mỗi tuần một khác, và khách hàng đã yêu cầu định dạng thống nhất. Thay đổi nào tốt nhất?"
+    },
+    "options": [
+      {
+        "key": "A",
+        "en": "Ask whoever writes each week's update to describe the layout they want in detail in their very first message.",
+        "vi": "Nhờ người viết bản cập nhật mỗi tuần mô tả chi tiết bố cục mong muốn ngay trong tin nhắn đầu tiên.",
+        "why": "Sai. Mỗi người mô tả một kiểu, bố cục vẫn không thống nhất."
+      },
+      {
+        "key": "B",
+        "en": "Switch the Project to a more capable model, which keeps layouts more consistent on its own.",
+        "vi": "Đổi Project sang model mạnh hơn, vốn tự giữ bố cục nhất quán hơn.",
+        "why": "Sai. Không có mẫu nào để theo thì model nào cũng tự chọn bố cục."
+      },
+      {
+        "key": "C",
+        "en": "Ask Claude at the end of each chat to remember this week's layout for next time.",
+        "vi": "Cuối mỗi chat, bảo Claude nhớ bố cục tuần này cho lần sau.",
+        "why": "Sai. Chat mới không chắc mang theo bố cục đó; không phải cách thiết lập chuẩn."
+      },
+      {
+        "key": "D",
+        "en": "Add a template of the approved layout to the knowledge and tell the instructions to follow it.",
+        "vi": "Thêm mẫu bố cục đã duyệt vào knowledge và ghi trong instructions là phải theo mẫu đó.",
+        "why": "Đúng. Mẫu cố định trong Project, kèm chỉ dẫn dùng nó, áp dụng cho mọi chat của Project."
+      }
+    ],
+    "answer": [
+      "D"
+    ],
+    "keywords": [
+      {
+        "stem": "clients have asked for a consistent format",
+        "option": "template of the approved layout"
+      }
+    ],
+    "tip": "Đề có \"Project cho bố cục mỗi lần một khác\" thì chọn \"mẫu trong knowledge + instructions yêu cầu theo mẫu\".",
+    "asks": "Giữ định dạng nhất quán trong Project.",
+    "lessonRef": "projects-skills/project-instructions",
+    "trapTags": [
+      "wrong-layer",
+      "partial-fix"
+    ],
+    "sources": [
+      {
+        "title": "How can I create and manage projects?",
+        "url": "https://support.claude.com/en/articles/9519177-how-can-i-create-and-manage-projects"
+      }
+    ],
+    "source": "ai"
+  },
+  {
+    "id": "ccao-f-ai-178",
+    "cert": "CCAO-F",
+    "domain": "projects-skills",
+    "type": "multi",
+    "stem": {
+      "en": "A company is deciding what to turn into Skills. Which TWO are the best fits for a Skill? (Choose two.)",
+      "vi": "Một công ty đang cân nhắc nên biến những gì thành Skill. HAI thứ nào phù hợp nhất với Skill? (Chọn hai.)"
+    },
+    "options": [
+      {
+        "key": "A",
+        "en": "The brand guidelines for building slide decks, applied whenever anyone creates a presentation.",
+        "vi": "Bộ quy chuẩn thương hiệu khi làm slide, áp dụng mỗi khi có người tạo bài thuyết trình.",
+        "why": "Đúng. Quy trình lặp lại, dùng ở nhiều chat, có thể kèm mẫu."
+      },
+      {
+        "key": "B",
+        "en": "One client's signed contract, which a single account manager refers to.",
+        "vi": "Hợp đồng đã ký của một khách hàng, do một account manager tham khảo.",
+        "why": "Sai. Tài liệu của một khách hàng hợp với Project hơn."
+      },
+      {
+        "key": "C",
+        "en": "A data-cleaning routine for sales exports that includes a script to remove duplicates.",
+        "vi": "Quy trình làm sạch dữ liệu xuất từ hệ thống bán hàng, kèm script loại bản ghi trùng.",
+        "why": "Đúng. Quy trình có bước cố định và script là trường hợp điển hình của Skill."
+      },
+      {
+        "key": "D",
+        "en": "A user's preferred nickname and the time zone they work in.",
+        "vi": "Biệt danh ưa thích và múi giờ làm việc của một người dùng.",
+        "why": "Sai. Sở thích cá nhân thuộc personal preferences hoặc memory."
+      },
+      {
+        "key": "E",
+        "en": "Checking today's top news about competitors each morning.",
+        "vi": "Xem tin nổi bật hôm nay về đối thủ mỗi sáng.",
+        "why": "Sai. Thông tin mới cần web search; Skill không tự lấy tin."
+      }
+    ],
+    "answer": [
+      "A",
+      "C"
+    ],
+    "keywords": [
+      {
+        "stem": "best fits for a Skill",
+        "option": "brand guidelines for building slide decks"
+      },
+      {
+        "stem": "what to turn into Skills",
+        "option": "data-cleaning routine"
+      }
+    ],
+    "tip": "Skill: quy trình lặp lại dùng ở nhiều chat, có thể kèm mẫu hoặc script. Tài liệu một khách hàng → Project; sở thích cá nhân → preferences.",
+    "asks": "Hai thứ phù hợp để làm Skill.",
+    "lessonRef": "projects-skills/skills",
+    "trapTags": [
+      "wrong-feature"
+    ],
+    "sources": [
+      {
+        "title": "What are Skills?",
+        "url": "https://support.claude.com/en/articles/12512176-what-are-skills"
+      },
+      {
+        "title": "Use Skills in Claude",
+        "url": "https://support.claude.com/en/articles/12512180-use-skills-in-claude"
+      }
+    ],
+    "source": "ai"
+  },
+  {
+    "id": "ccao-f-ai-179",
+    "cert": "CCAO-F",
+    "domain": "projects-skills",
+    "type": "single",
+    "stem": {
+      "en": "An HR coordinator is preparing a Project to answer new hires' questions during their first month. She is about to share it with every new employee. Which file should she remove from the Project knowledge first?",
+      "vi": "Một điều phối viên nhân sự đang chuẩn bị Project để trả lời câu hỏi của nhân viên mới trong tháng đầu. Cô sắp chia sẻ nó cho mọi nhân viên mới. Cô nên gỡ tệp nào khỏi knowledge của Project trước?"
+    },
+    "options": [
+      {
+        "key": "A",
+        "en": "A spreadsheet with every employee's salary and home address, added by mistake for reference.",
+        "vi": "Bảng tính có lương và địa chỉ nhà của mọi nhân viên, được thêm nhầm để tham khảo.",
+        "why": "Đúng. Dữ liệu cá nhân nhạy cảm không cần cho tác vụ và sẽ lộ với mọi người được chia sẻ."
+      },
+      {
+        "key": "B",
+        "en": "The current employee handbook, which covers leave rules, office hours, and the expense claim process.",
+        "vi": "Sổ tay nhân viên hiện hành, gồm quy định nghỉ phép, giờ làm việc và quy trình thanh toán chi phí.",
+        "why": "Sai. Đây chính là nội dung nhân viên mới cần."
+      },
+      {
+        "key": "C",
+        "en": "A list of IT accounts each new hire needs and how to request them.",
+        "vi": "Danh sách tài khoản CNTT mỗi người mới cần và cách đăng ký.",
+        "why": "Sai. Thông tin hữu ích, không nhạy cảm."
+      },
+      {
+        "key": "D",
+        "en": "The office map showing meeting rooms, kitchens, and fire exits.",
+        "vi": "Sơ đồ văn phòng có phòng họp, bếp và lối thoát hiểm.",
+        "why": "Sai. Thông tin hữu ích cho người mới."
+      }
+    ],
+    "answer": [
+      "A"
+    ],
+    "keywords": [
+      {
+        "stem": "She is about to share it with every new employee",
+        "option": "salary and home address"
+      }
+    ],
+    "tip": "Đề có \"Project sắp chia sẻ rộng\" thì kiểm tra và gỡ dữ liệu cá nhân nhạy cảm không cần thiết.",
+    "asks": "Tối giản dữ liệu trong knowledge của Project dùng chung.",
+    "lessonRef": "projects-skills/what-are-projects",
+    "trapTags": [
+      "misread-constraint"
+    ],
+    "sources": [
+      {
+        "title": "How can I create and manage projects?",
+        "url": "https://support.claude.com/en/articles/9519177-how-can-i-create-and-manage-projects"
+      },
+      {
+        "title": "I would like to input sensitive data into my chats with Claude",
+        "url": "https://support.claude.com/en/articles/8325621-i-would-like-to-input-sensitive-data-into-my-chats-with-claude-who-can-view-my-conversations"
+      }
+    ],
+    "source": "ai"
+  },
+  {
+    "id": "ccao-f-ai-180",
+    "cert": "CCAO-F",
+    "domain": "projects-skills",
+    "type": "single",
+    "stem": {
+      "en": "A product team agreed on several naming and pricing decisions in one long chat inside their Project. When teammates start new chats in the same Project, Claude does not reliably reflect those decisions. What is the most effective fix?",
+      "vi": "Một nhóm sản phẩm đã thống nhất vài quyết định về đặt tên và giá trong một chat dài thuộc Project của họ. Khi đồng đội mở chat mới trong cùng Project, Claude không phản ánh ổn định các quyết định đó. Cách khắc phục hiệu quả nhất là gì?"
+    },
+    "options": [
+      {
+        "key": "A",
+        "en": "Ask everyone to keep working in that one long chat, so the decisions stay in view for Claude.",
+        "vi": "Nhờ mọi người tiếp tục làm trong chat dài đó, để các quyết định luôn nằm trong tầm nhìn của Claude.",
+        "why": "Sai. Chat càng dài càng chậm và dễ lẫn; không phải cách chia sẻ cho cả nhóm."
+      },
+      {
+        "key": "B",
+        "en": "Ask each teammate to scroll back through the old chat and copy what they need.",
+        "vi": "Nhờ từng người kéo lại chat cũ và chép phần mình cần.",
+        "why": "Sai. Thủ công, dễ sót, mỗi người chép một kiểu."
+      },
+      {
+        "key": "C",
+        "en": "Write the agreed decisions into a short decisions document and add it to the Project knowledge.",
+        "vi": "Ghi các quyết định đã thống nhất vào một tài liệu ngắn và thêm vào knowledge của Project.",
+        "why": "Đúng. Knowledge của Project có sẵn ở mọi chat trong Project; quyết định quan trọng nên nằm ở đó."
+      },
+      {
+        "key": "D",
+        "en": "Turn on Memory for each teammate so Claude can pick up the decisions from their own personal chats over time.",
+        "vi": "Bật Memory cho từng người để dần dần Claude nắm được các quyết định từ chat cá nhân của họ.",
+        "why": "Sai. Memory là của từng người, không đảm bảo cả nhóm thấy cùng quyết định."
+      }
+    ],
+    "answer": [
+      "C"
+    ],
+    "keywords": [
+      {
+        "stem": "When teammates start new chats in the same Project",
+        "option": "add it to the Project knowledge"
+      }
+    ],
+    "tip": "Đề có \"quyết định nằm trong một chat, chat mới không biết\" thì chọn \"ghi vào tài liệu trong knowledge của Project\".",
+    "asks": "Chia sẻ quyết định giữa các chat trong Project.",
+    "lessonRef": "projects-skills/what-are-projects",
+    "trapTags": [
+      "wrong-feature",
+      "partial-fix"
+    ],
+    "sources": [
+      {
+        "title": "What are projects?",
+        "url": "https://support.claude.com/en/articles/9517075-what-are-projects"
+      },
+      {
+        "title": "How can I create and manage projects?",
+        "url": "https://support.claude.com/en/articles/9519177-how-can-i-create-and-manage-projects"
+      }
+    ],
+    "source": "ai"
   }
 ]

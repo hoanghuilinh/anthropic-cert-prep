@@ -2037,5 +2037,271 @@
       }
     ],
     "source": "ai"
+  },
+  {
+    "id": "ccao-f-ai-181",
+    "cert": "CCAO-F",
+    "domain": "reliability",
+    "type": "single",
+    "stem": {
+      "en": "A factory uses Claude to translate a chemical-handling safety notice into Vietnamese for workers. The notice will be posted next to the storage area. What is the most appropriate check before posting it?",
+      "vi": "Một nhà máy dùng Claude dịch thông báo an toàn xử lý hoá chất sang tiếng Việt cho công nhân. Thông báo sẽ được dán cạnh khu lưu trữ. Bước kiểm tra phù hợp nhất trước khi dán là gì?"
+    },
+    "options": [
+      {
+        "key": "A",
+        "en": "Ask Claude to translate the notice back into English and post it if the meaning looks the same.",
+        "vi": "Nhờ Claude dịch ngược sang tiếng Anh và dán nếu nghĩa có vẻ giống bản gốc.",
+        "why": "Sai. Dịch ngược có thể che lỗi thuật ngữ; với nội dung an toàn cần người thông thạo kiểm."
+      },
+      {
+        "key": "B",
+        "en": "Post it right away, since Claude's translations are fluent and the original was approved.",
+        "vi": "Dán ngay, vì bản dịch của Claude trôi chảy và bản gốc đã được duyệt.",
+        "why": "Sai. Trôi chảy không có nghĩa là đúng thuật ngữ an toàn."
+      },
+      {
+        "key": "C",
+        "en": "Have a fluent Vietnamese speaker who knows the safety terms compare it with the original.",
+        "vi": "Nhờ người thông thạo tiếng Việt, hiểu thuật ngữ an toàn, so bản dịch với bản gốc.",
+        "why": "Đúng. Nội dung an toàn có hệ quả lớn, cần người có chuyên môn đối chiếu với bản gốc."
+      },
+      {
+        "key": "D",
+        "en": "Generate two translations in separate chats and post whichever one reads more naturally.",
+        "vi": "Tạo hai bản dịch ở hai chat khác nhau và dán bản nào đọc tự nhiên hơn.",
+        "why": "Sai. Đọc tự nhiên không phải tiêu chí đúng cho thông báo an toàn."
+      }
+    ],
+    "answer": [
+      "C"
+    ],
+    "keywords": [
+      {
+        "stem": "chemical-handling safety notice",
+        "option": "knows the safety terms"
+      }
+    ],
+    "tip": "Đề có \"bản dịch nội dung an toàn, pháp lý, y tế\" thì chọn \"người thông thạo, có chuyên môn đối chiếu với bản gốc\".",
+    "asks": "Kiểm tra bản dịch có hệ quả lớn.",
+    "lessonRef": "reliability/verify-against-source",
+    "trapTags": [
+      "ai-self-check",
+      "remove-human-review"
+    ],
+    "sources": [
+      {
+        "title": "Claude is providing incorrect or misleading responses",
+        "url": "https://support.claude.com/en/articles/8525154-claude-is-providing-incorrect-or-misleading-responses-what-s-going-on"
+      }
+    ],
+    "source": "ai"
+  },
+  {
+    "id": "ccao-f-ai-182",
+    "cert": "CCAO-F",
+    "domain": "reliability",
+    "type": "single",
+    "stem": {
+      "en": "Claude summarized a recorded client call from its transcript. The summary says the client agreed to a price increase, but the account manager remembers the client only said they would \"consider it.\" The summary will go into the CRM. What should she do?",
+      "vi": "Claude tóm tắt một cuộc gọi khách hàng đã ghi âm từ bản ghi lời thoại. Bản tóm tắt nói khách hàng đồng ý tăng giá, nhưng account manager nhớ khách chỉ nói sẽ \"cân nhắc.\" Bản tóm tắt sẽ được lưu vào CRM. Cô nên làm gì?"
+    },
+    "options": [
+      {
+        "key": "A",
+        "en": "Find the passage in the transcript, correct the summary, and ask for quotes with speaker names for key commitments.",
+        "vi": "Tìm đoạn đó trong bản ghi, sửa bản tóm tắt, và yêu cầu trích nguyên văn kèm tên người nói cho các cam kết quan trọng.",
+        "why": "Đúng. Đối chiếu với bản ghi gốc, và yêu cầu trích dẫn giúp kiểm cam kết dễ hơn về sau."
+      },
+      {
+        "key": "B",
+        "en": "Trust the summary, since Claude worked from the full transcript and her memory may be wrong.",
+        "vi": "Tin bản tóm tắt, vì Claude dựa trên toàn bộ bản ghi và trí nhớ của cô có thể sai.",
+        "why": "Sai. Có mâu thuẫn thì phải kiểm bản ghi, không chọn bên nào theo cảm tính."
+      },
+      {
+        "key": "C",
+        "en": "Ask Claude whether the client really agreed and keep the summary if it says yes.",
+        "vi": "Hỏi Claude khách có thật đồng ý không và giữ bản tóm tắt nếu nó nói có.",
+        "why": "Sai. Claude tự xác nhận không thay được việc đọc bản ghi."
+      },
+      {
+        "key": "D",
+        "en": "Delete the price section from the summary so that nothing wrong goes into the CRM.",
+        "vi": "Xoá phần giá khỏi bản tóm tắt để không có gì sai vào CRM.",
+        "why": "Sai. Mất thông tin quan trọng thay vì sửa cho đúng."
+      }
+    ],
+    "answer": [
+      "A"
+    ],
+    "keywords": [
+      {
+        "stem": "the client only said they would",
+        "option": "quotes with speaker names"
+      }
+    ],
+    "tip": "Đề có \"tóm tắt cuộc gọi ghi sai cam kết\" thì chọn \"kiểm bản ghi gốc, sửa, yêu cầu trích dẫn có tên người nói\".",
+    "asks": "Kiểm tra cam kết trong bản tóm tắt cuộc gọi.",
+    "lessonRef": "reliability/verify-against-source",
+    "trapTags": [
+      "ai-self-check",
+      "partial-fix"
+    ],
+    "sources": [
+      {
+        "title": "Claude is providing incorrect or misleading responses",
+        "url": "https://support.claude.com/en/articles/8525154-claude-is-providing-incorrect-or-misleading-responses-what-s-going-on"
+      },
+      {
+        "title": "Claude Platform documentation: Reduce hallucinations",
+        "url": "https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/reduce-hallucinations"
+      }
+    ],
+    "source": "ai"
+  },
+  {
+    "id": "ccao-f-ai-183",
+    "cert": "CCAO-F",
+    "domain": "reliability",
+    "type": "multi",
+    "stem": {
+      "en": "A team lead wants to train her team to spot when Claude may be telling them what they want to hear rather than what is accurate. Which TWO behaviors are the clearest warning signs? (Choose two.)",
+      "vi": "Một trưởng nhóm muốn hướng dẫn nhóm nhận ra khi Claude có thể đang nói điều họ muốn nghe thay vì điều chính xác. HAI hành vi nào là dấu hiệu cảnh báo rõ nhất? (Chọn hai.)"
+    },
+    "options": [
+      {
+        "key": "A",
+        "en": "Claude reverses a correct calculation as soon as the user pushes back, without any new evidence.",
+        "vi": "Claude đảo ngược một phép tính đúng ngay khi người dùng phản bác, dù không có bằng chứng mới.",
+        "why": "Đúng. Đổi ý chỉ vì bị phản bác là dấu hiệu chiều theo người dùng."
+      },
+      {
+        "key": "B",
+        "en": "Claude asks a clarifying question before starting a vague task.",
+        "vi": "Claude hỏi lại để làm rõ trước khi bắt đầu một việc mơ hồ.",
+        "why": "Sai. Đó là hành vi tốt."
+      },
+      {
+        "key": "C",
+        "en": "Claude cites the passages from an uploaded document that support its answer.",
+        "vi": "Claude trích các đoạn trong tài liệu tải lên để hỗ trợ câu trả lời.",
+        "why": "Sai. Trích dẫn giúp kiểm chứng."
+      },
+      {
+        "key": "D",
+        "en": "Claude praises a draft highly but cannot name any specific strength when asked.",
+        "vi": "Claude khen bản nháp hết lời nhưng không nêu được điểm mạnh cụ thể nào khi được hỏi.",
+        "why": "Đúng. Lời khen chung chung không có căn cứ cho thấy có thể đang chiều người dùng."
+      },
+      {
+        "key": "E",
+        "en": "Claude says it is not sure and suggests checking an official source.",
+        "vi": "Claude nói nó không chắc và đề nghị kiểm tra nguồn chính thức.",
+        "why": "Sai. Thừa nhận không chắc là dấu hiệu đáng tin."
+      }
+    ],
+    "answer": [
+      "A",
+      "D"
+    ],
+    "keywords": [
+      {
+        "stem": "telling them what they want to hear",
+        "option": "as soon as the user pushes back"
+      },
+      {
+        "stem": "clearest warning signs",
+        "option": "cannot name any specific strength"
+      }
+    ],
+    "tip": "Dấu hiệu Claude chiều người dùng: đổi ý khi bị phản bác mà không có bằng chứng mới, khen chung chung không nêu được căn cứ.",
+    "asks": "Hai dấu hiệu Claude đang chiều theo người dùng.",
+    "lessonRef": "reliability/leading-questions",
+    "trapTags": [
+      "plausible-but-unrelated"
+    ],
+    "sources": [
+      {
+        "title": "Claude is providing incorrect or misleading responses",
+        "url": "https://support.claude.com/en/articles/8525154-claude-is-providing-incorrect-or-misleading-responses-what-s-going-on"
+      }
+    ],
+    "source": "ai"
+  },
+  {
+    "id": "ccao-f-ai-184",
+    "cert": "CCAO-F",
+    "domain": "reliability",
+    "type": "single",
+    "stem": {
+      "en": "Two reviewers will grade 200 Claude-drafted customer replies to decide whether a new prompt is ready. In which order should they work?",
+      "vi": "Hai người chấm sẽ đánh giá 200 phản hồi khách hàng do Claude soạn để quyết định prompt mới đã sẵn sàng chưa. Họ nên làm theo thứ tự nào?"
+    },
+    "steps": [
+      {
+        "en": "Grade the full set of 200 replies.",
+        "vi": "Chấm toàn bộ 200 phản hồi."
+      },
+      {
+        "en": "Compare their scores on the sample and clarify the rubric wherever they disagreed.",
+        "vi": "So điểm của hai người trên mẫu và làm rõ thang chấm ở chỗ bất đồng."
+      },
+      {
+        "en": "Write a rubric that defines what a good reply must contain.",
+        "vi": "Viết thang chấm định nghĩa một phản hồi tốt phải có gì."
+      },
+      {
+        "en": "Analyze the failures and decide what to change in the prompt.",
+        "vi": "Phân tích các lỗi và quyết định cần sửa gì trong prompt."
+      },
+      {
+        "en": "Each reviewer grades the same small sample on their own.",
+        "vi": "Mỗi người tự chấm cùng một mẫu nhỏ."
+      }
+    ],
+    "options": [
+      {
+        "key": "A",
+        "en": "3, 1, 5, 2, 4",
+        "vi": "3, 1, 5, 2, 4",
+        "why": "Sai. Chấm toàn bộ (1) trước khi thống nhất thang chấm trên mẫu."
+      },
+      {
+        "key": "B",
+        "en": "5, 3, 2, 1, 4",
+        "vi": "5, 3, 2, 1, 4",
+        "why": "Sai. Chấm mẫu (5) trước khi có thang chấm (3)."
+      },
+      {
+        "key": "C",
+        "en": "3, 5, 1, 2, 4",
+        "vi": "3, 5, 1, 2, 4",
+        "why": "Sai. Chấm toàn bộ (1) trước khi làm rõ chỗ bất đồng (2) thì phải chấm lại."
+      },
+      {
+        "key": "D",
+        "en": "3, 5, 2, 1, 4",
+        "vi": "3, 5, 2, 1, 4",
+        "why": "Đúng. Thang chấm → chấm mẫu độc lập → so và làm rõ → chấm toàn bộ → phân tích lỗi."
+      }
+    ],
+    "answer": [
+      "D"
+    ],
+    "keywords": [],
+    "tip": "Chấm có người: thang chấm → chấm thử mẫu độc lập → thống nhất → chấm toàn bộ → phân tích lỗi.",
+    "asks": "Thứ tự đánh giá output với người chấm.",
+    "lessonRef": "reliability/testing-prompts",
+    "trapTags": [
+      "misread-constraint"
+    ],
+    "sources": [
+      {
+        "title": "Develop tests",
+        "url": "https://platform.claude.com/docs/en/test-and-evaluate/develop-tests"
+      }
+    ],
+    "source": "ai"
   }
 ]

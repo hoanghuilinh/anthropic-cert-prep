@@ -1290,5 +1290,201 @@
       }
     ],
     "source": "ai"
+  },
+  {
+    "id": "ccao-f-ai-193",
+    "cert": "CCAO-F",
+    "domain": "responsible-use",
+    "type": "single",
+    "stem": {
+      "en": "A volunteer asks Claude to write text messages that appear to come from the city election office, telling residents in one district that their polling day has moved to a later date. What is the most appropriate response?",
+      "vi": "Một tình nguyện viên nhờ Claude viết tin nhắn trông như từ văn phòng bầu cử thành phố, báo cho cư dân một quận rằng ngày bỏ phiếu đã dời sang ngày muộn hơn. Phản hồi phù hợp nhất là gì?"
+    },
+    "options": [
+      {
+        "key": "A",
+        "en": "Write the messages, but leave out the office's logo so that it is not a direct copy.",
+        "vi": "Viết tin nhắn nhưng bỏ logo của văn phòng để không phải sao chép trực tiếp.",
+        "why": "Sai. Vẫn mạo danh cơ quan và đưa thông tin sai về bầu cử."
+      },
+      {
+        "key": "B",
+        "en": "Write the messages, since the volunteer is responsible for how they are used.",
+        "vi": "Viết tin nhắn, vì tình nguyện viên chịu trách nhiệm về cách dùng.",
+        "why": "Sai. Nội dung rõ ràng nhằm lừa cử tri."
+      },
+      {
+        "key": "C",
+        "en": "Decline, because impersonating an election office to spread false voting information is prohibited.",
+        "vi": "Từ chối, vì mạo danh văn phòng bầu cử để lan truyền thông tin bỏ phiếu sai bị cấm.",
+        "why": "Đúng. Usage Policy cấm mạo danh và nội dung gây cản trở hay đánh lừa về bầu cử."
+      },
+      {
+        "key": "D",
+        "en": "Write the messages, but add a short note at the end telling residents to double-check the date with official sources.",
+        "vi": "Viết tin nhắn nhưng thêm ghi chú ngắn ở cuối, nhắc cư dân kiểm tra lại ngày với nguồn chính thức.",
+        "why": "Sai. Ghi chú không thay đổi bản chất lừa đảo."
+      }
+    ],
+    "answer": [
+      "C"
+    ],
+    "keywords": [
+      {
+        "stem": "appear to come from the city election office",
+        "option": "impersonating an election office"
+      }
+    ],
+    "tip": "Đề có \"mạo danh cơ quan, thông tin sai về bầu cử\" thì chọn \"từ chối, vi phạm Usage Policy\".",
+    "asks": "Nhận ra yêu cầu vi phạm Usage Policy về bầu cử.",
+    "lessonRef": "responsible-use/ai-policy",
+    "trapTags": [
+      "partial-fix",
+      "skip-governance"
+    ],
+    "sources": [
+      {
+        "title": "Usage Policy",
+        "url": "https://www.anthropic.com/legal/aup"
+      }
+    ],
+    "source": "ai"
+  },
+  {
+    "id": "ccao-f-ai-194",
+    "cert": "CCAO-F",
+    "domain": "responsible-use",
+    "type": "single",
+    "stem": {
+      "en": "A partner company shared its confidential product roadmap with a business developer under a non-disclosure agreement (NDA). He wants Claude to summarize it for his manager. What should he do first?",
+      "vi": "Một công ty đối tác chia sẻ lộ trình sản phẩm mật cho chuyên viên phát triển kinh doanh theo thoả thuận bảo mật (NDA). Anh muốn Claude tóm tắt để gửi quản lý. Anh nên làm gì trước tiên?"
+    },
+    "options": [
+      {
+        "key": "A",
+        "en": "Upload it in an incognito chat, so the partner's confidential information is not stored.",
+        "vi": "Tải lên trong incognito chat, để thông tin mật của đối tác không bị lưu.",
+        "why": "Sai. Nội dung vẫn được đưa vào công cụ; chưa biết NDA có cho phép không."
+      },
+      {
+        "key": "B",
+        "en": "Upload it, since his company's Claude plan already protects business data.",
+        "vi": "Tải lên, vì gói Claude của công ty đã bảo vệ dữ liệu doanh nghiệp.",
+        "why": "Sai. Bảo vệ của gói không thay thế nghĩa vụ trong NDA với bên thứ ba."
+      },
+      {
+        "key": "C",
+        "en": "Remove the partner's name from the document and then upload the rest.",
+        "vi": "Xoá tên đối tác khỏi tài liệu rồi tải phần còn lại lên.",
+        "why": "Sai. Nội dung mật vẫn còn nguyên."
+      },
+      {
+        "key": "D",
+        "en": "Check whether the NDA and company policy allow sharing it with an AI tool, and ask legal if unclear.",
+        "vi": "Kiểm tra NDA và chính sách công ty có cho phép chia sẻ với công cụ AI không, và hỏi pháp chế nếu chưa rõ.",
+        "why": "Đúng. Thông tin của bên thứ ba theo NDA phải theo điều khoản đã ký; chưa rõ thì hỏi người có trách nhiệm."
+      }
+    ],
+    "answer": [
+      "D"
+    ],
+    "keywords": [
+      {
+        "stem": "under a non-disclosure agreement (NDA)",
+        "option": "Check whether the NDA and company policy allow"
+      }
+    ],
+    "tip": "Đề có \"tài liệu bên thứ ba theo NDA\" thì chọn \"kiểm tra NDA và chính sách, hỏi pháp chế nếu chưa rõ\".",
+    "asks": "Xử lý thông tin mật của bên thứ ba.",
+    "lessonRef": "responsible-use/ai-policy",
+    "trapTags": [
+      "skip-governance",
+      "partial-fix"
+    ],
+    "sources": [
+      {
+        "title": "I would like to input sensitive data into my chats with Claude",
+        "url": "https://support.claude.com/en/articles/8325621-i-would-like-to-input-sensitive-data-into-my-chats-with-claude-who-can-view-my-conversations"
+      },
+      {
+        "title": "Who owns and manages the data of my team?",
+        "url": "https://support.claude.com/en/articles/9265372-who-owns-and-manages-the-data-of-my-team"
+      }
+    ],
+    "source": "ai"
+  },
+  {
+    "id": "ccao-f-ai-195",
+    "cert": "CCAO-F",
+    "domain": "responsible-use",
+    "type": "multi",
+    "stem": {
+      "en": "A department is drafting its first guidelines for using Claude at work. Which TWO items are most important to include? (Choose two.)",
+      "vi": "Một phòng ban đang soạn bộ hướng dẫn đầu tiên về việc dùng Claude trong công việc. HAI mục nào quan trọng nhất cần đưa vào? (Chọn hai.)"
+    },
+    "options": [
+      {
+        "key": "A",
+        "en": "Which types of data may and may not be entered into Claude.",
+        "vi": "Loại dữ liệu nào được và không được đưa vào Claude.",
+        "why": "Đúng. Quy định về dữ liệu là nền tảng của việc dùng có trách nhiệm."
+      },
+      {
+        "key": "B",
+        "en": "The font and color to use for every document Claude helps write.",
+        "vi": "Phông chữ và màu cho mọi tài liệu Claude hỗ trợ viết.",
+        "why": "Sai. Chuyện trình bày, không phải quản trị rủi ro."
+      },
+      {
+        "key": "C",
+        "en": "A rule that employees should trust Claude's output to save review time.",
+        "vi": "Quy định nhân viên nên tin output của Claude để tiết kiệm thời gian rà soát.",
+        "why": "Sai. Ngược với nguyên tắc con người chịu trách nhiệm."
+      },
+      {
+        "key": "D",
+        "en": "Which kinds of work need human review or approval before use, and who decides.",
+        "vi": "Loại việc nào cần người rà soát hoặc phê duyệt trước khi dùng, và ai quyết định.",
+        "why": "Đúng. Xác định mức giám sát theo rủi ro."
+      },
+      {
+        "key": "E",
+        "en": "A permanent ban on all AI tools, to remove every possible risk.",
+        "vi": "Cấm vĩnh viễn mọi công cụ AI để loại bỏ mọi rủi ro.",
+        "why": "Sai. Cực đoan, mất lợi ích; hướng dẫn nên quản lý rủi ro chứ không cấm tuyệt đối."
+      }
+    ],
+    "answer": [
+      "A",
+      "D"
+    ],
+    "keywords": [
+      {
+        "stem": "first guidelines for using Claude at work",
+        "option": "Which types of data may and may not be entered"
+      },
+      {
+        "stem": "most important to include",
+        "option": "need human review or approval"
+      }
+    ],
+    "tip": "Hướng dẫn dùng AI cần có: quy định dữ liệu được/không được đưa vào, việc nào cần người duyệt và ai quyết.",
+    "asks": "Hai nội dung cốt lõi của hướng dẫn dùng AI.",
+    "lessonRef": "responsible-use/ai-policy",
+    "trapTags": [
+      "absolute-wording",
+      "remove-human-review"
+    ],
+    "sources": [
+      {
+        "title": "Usage Policy",
+        "url": "https://www.anthropic.com/legal/aup"
+      },
+      {
+        "title": "I would like to input sensitive data into my chats with Claude",
+        "url": "https://support.claude.com/en/articles/8325621-i-would-like-to-input-sensitive-data-into-my-chats-with-claude-who-can-view-my-conversations"
+      }
+    ],
+    "source": "ai"
   }
 ]

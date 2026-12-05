@@ -973,5 +973,188 @@
       }
     ],
     "source": "ai"
+  },
+  {
+    "id": "ccao-f-ai-196",
+    "cert": "CCAO-F",
+    "domain": "models-context",
+    "type": "single",
+    "stem": {
+      "en": "A pricing analyst asks Claude to recommend one of three discount structures, using sales data, margin targets, and competitor prices she provides. Before presenting the recommendation, she wants to examine how Claude weighed the trade-offs. Which setting helps most?",
+      "vi": "Một chuyên viên định giá nhờ Claude đề xuất một trong ba cơ cấu chiết khấu, dựa trên dữ liệu bán hàng, mục tiêu biên lợi nhuận và giá đối thủ cô cung cấp. Trước khi trình bày, cô muốn xem Claude đã cân nhắc các đánh đổi thế nào. Thiết lập nào giúp nhiều nhất?"
+    },
+    "options": [
+      {
+        "key": "A",
+        "en": "Web search, so Claude can find how other companies chose their discount structures.",
+        "vi": "Web search, để Claude tìm cách các công ty khác chọn cơ cấu chiết khấu.",
+        "why": "Sai. Dữ liệu cần thiết đã có; cô muốn xem lập luận của Claude."
+      },
+      {
+        "key": "B",
+        "en": "Extended thinking, then review the thinking Claude shows before it gives its answer.",
+        "vi": "Extended thinking, rồi xem phần suy luận Claude hiển thị trước câu trả lời.",
+        "why": "Đúng. Extended thinking cho Claude suy luận kỹ hơn và hiển thị quá trình suy nghĩ để người dùng xem."
+      },
+      {
+        "key": "C",
+        "en": "The lightest model, so the recommendation comes back faster and can be checked sooner.",
+        "vi": "Model nhẹ nhất, để đề xuất trả về nhanh hơn và kiểm tra sớm hơn.",
+        "why": "Sai. Việc nhiều đánh đổi cần suy luận sâu hơn, không phải nhanh hơn."
+      },
+      {
+        "key": "D",
+        "en": "An incognito chat, so the pricing data is not saved in her chat history.",
+        "vi": "Một incognito chat, để dữ liệu giá không lưu vào lịch sử chat.",
+        "why": "Sai. Không giúp xem lập luận."
+      }
+    ],
+    "answer": [
+      "B"
+    ],
+    "keywords": [
+      {
+        "stem": "examine how Claude weighed the trade-offs",
+        "option": "review the thinking Claude shows"
+      }
+    ],
+    "tip": "Đề có \"muốn xem Claude suy luận thế nào với bài toán nhiều đánh đổi\" thì chọn extended thinking.",
+    "asks": "Dùng extended thinking để xem lập luận.",
+    "lessonRef": "models-context/effort-and-thinking",
+    "trapTags": [
+      "wrong-feature",
+      "model-mismatch"
+    ],
+    "sources": [
+      {
+        "title": "Change the model, effort and thinking settings",
+        "url": "https://support.claude.com/en/articles/8664678-change-the-model-effort-and-thinking-settings"
+      }
+    ],
+    "source": "ai"
+  },
+  {
+    "id": "ccao-f-ai-197",
+    "cert": "CCAO-F",
+    "domain": "models-context",
+    "type": "single",
+    "stem": {
+      "en": "During a training session, an employee asks what takes up space in a conversation's context window. Which answer is most accurate?",
+      "vi": "Trong một buổi đào tạo, một nhân viên hỏi những gì chiếm chỗ trong context window của một cuộc trò chuyện. Câu trả lời nào chính xác nhất?"
+    },
+    "options": [
+      {
+        "key": "A",
+        "en": "Everything in the conversation: her messages, uploaded files, and Claude's own replies.",
+        "vi": "Mọi thứ trong cuộc trò chuyện: tin nhắn của cô, tệp tải lên, và cả câu trả lời của Claude.",
+        "why": "Đúng. Toàn bộ nội dung cuộc trò chuyện, gồm cả câu trả lời của Claude, đều nằm trong context window."
+      },
+      {
+        "key": "B",
+        "en": "Only the files she uploads, since typed messages and replies are too small to count.",
+        "vi": "Chỉ tệp tải lên, vì tin nhắn gõ và câu trả lời quá nhỏ để tính.",
+        "why": "Sai. Tin nhắn và câu trả lời cũng tính."
+      },
+      {
+        "key": "C",
+        "en": "Only her own messages, since Claude's replies are stored somewhere outside the context window.",
+        "vi": "Chỉ tin nhắn của cô, vì câu trả lời của Claude được lưu ở ngoài context window.",
+        "why": "Sai. Câu trả lời của Claude cũng nằm trong ngữ cảnh."
+      },
+      {
+        "key": "D",
+        "en": "Only the most recent message, since earlier turns are cleared from the context automatically.",
+        "vi": "Chỉ tin nhắn gần nhất, vì các lượt trước tự động bị xoá khỏi ngữ cảnh.",
+        "why": "Sai. Các lượt trước vẫn nằm trong ngữ cảnh, nên chat dài mới tốn hơn."
+      }
+    ],
+    "answer": [
+      "A"
+    ],
+    "keywords": [
+      {
+        "stem": "what takes up space in a conversation's context window",
+        "option": "Everything in the conversation"
+      }
+    ],
+    "tip": "Context window chứa toàn bộ cuộc trò chuyện: tin nhắn, tệp, và câu trả lời của Claude.",
+    "asks": "Những gì nằm trong context window.",
+    "lessonRef": "models-context/long-conversations",
+    "trapTags": [
+      "plausible-but-unrelated"
+    ],
+    "sources": [
+      {
+        "title": "Context windows",
+        "url": "https://platform.claude.com/docs/en/build-with-claude/context-windows"
+      },
+      {
+        "title": "How do usage and length limits work?",
+        "url": "https://support.claude.com/en/articles/11647753-how-do-usage-and-length-limits-work"
+      }
+    ],
+    "source": "ai"
+  },
+  {
+    "id": "ccao-f-ai-198",
+    "cert": "CCAO-F",
+    "domain": "models-context",
+    "type": "single",
+    "stem": {
+      "en": "This week, a small team must write short tags for 300 product photos and draft five detailed strategy memos for leadership. Their usage is limited. How should they choose models?",
+      "vi": "Tuần này một nhóm nhỏ phải viết nhãn ngắn cho 300 ảnh sản phẩm và soạn năm bản ghi nhớ chiến lược chi tiết cho ban lãnh đạo. Hạn mức sử dụng có hạn. Họ nên chọn model thế nào?"
+    },
+    "options": [
+      {
+        "key": "A",
+        "en": "Use the most capable model for everything, so the tags and memos are both of the highest quality.",
+        "vi": "Dùng model mạnh nhất cho mọi việc, để cả nhãn lẫn bản ghi nhớ đạt chất lượng cao nhất.",
+        "why": "Sai. Lãng phí hạn mức cho việc đơn giản số lượng lớn."
+      },
+      {
+        "key": "B",
+        "en": "Use the lightest model for everything, so the limited usage lasts the whole week.",
+        "vi": "Dùng model nhẹ nhất cho mọi việc, để hạn mức đủ dùng cả tuần.",
+        "why": "Sai. Bản ghi nhớ chiến lược cần model mạnh hơn."
+      },
+      {
+        "key": "C",
+        "en": "Use a light, fast model such as Haiku for the tags, and a stronger model for the strategy memos.",
+        "vi": "Dùng model nhẹ, nhanh như Haiku cho nhãn, và model mạnh hơn cho bản ghi nhớ chiến lược.",
+        "why": "Đúng. Chọn model theo độ phức tạp của từng việc giúp cân bằng chất lượng và hạn mức."
+      },
+      {
+        "key": "D",
+        "en": "Write the memos by hand and skip the tags until the usage limit resets next week.",
+        "vi": "Tự viết bản ghi nhớ và bỏ qua nhãn cho đến khi hạn mức đặt lại tuần sau.",
+        "why": "Sai. Bỏ lỡ cách phân bổ hợp lý."
+      }
+    ],
+    "answer": [
+      "C"
+    ],
+    "keywords": [
+      {
+        "stem": "Their usage is limited",
+        "option": "a stronger model for the strategy memos"
+      }
+    ],
+    "tip": "Đề có \"nhiều việc đơn giản + vài việc phức tạp, hạn mức có hạn\" thì chọn \"model nhẹ cho việc đơn giản, model mạnh cho việc khó\".",
+    "asks": "Phân bổ model theo độ phức tạp công việc.",
+    "lessonRef": "models-context/choosing-a-model",
+    "trapTags": [
+      "model-mismatch"
+    ],
+    "sources": [
+      {
+        "title": "Claude Platform documentation: Choosing the right model",
+        "url": "https://platform.claude.com/docs/en/about-claude/models/choosing-a-model"
+      },
+      {
+        "title": "Choosing the right Claude model",
+        "url": "https://academy.claude.com/tutorials/choosing-the-right-claude-model"
+      }
+    ],
+    "source": "ai"
   }
 ]

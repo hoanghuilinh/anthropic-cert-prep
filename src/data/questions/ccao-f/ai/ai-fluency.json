@@ -779,5 +779,129 @@
       }
     ],
     "source": "ai"
+  },
+  {
+    "id": "ccao-f-ai-199",
+    "cert": "CCAO-F",
+    "domain": "ai-fluency",
+    "type": "single",
+    "stem": {
+      "en": "When sending a market analysis to a client, a consultant includes a note explaining which sections Claude helped draft and that she verified the figures herself. In the AI Fluency Framework, which part of Diligence is she mainly showing?",
+      "vi": "Khi gửi bản phân tích thị trường cho khách hàng, một chuyên viên tư vấn kèm ghi chú nêu những phần Claude đã hỗ trợ soạn và rằng cô đã tự kiểm tra số liệu. Trong AI Fluency Framework, cô chủ yếu đang thể hiện phần nào của Diligence?"
+    },
+    "options": [
+      {
+        "key": "A",
+        "en": "Creation diligence: being thoughtful about which AI tools to use and how to work with them.",
+        "vi": "Creation diligence: cân nhắc kỹ nên dùng công cụ AI nào và làm việc với chúng ra sao.",
+        "why": "Sai. Đây là bước trước khi làm, không phải khi chia sẻ."
+      },
+      {
+        "key": "B",
+        "en": "Process discernment: judging how Claude reasoned through the analysis.",
+        "vi": "Process discernment: đánh giá cách Claude lập luận trong bản phân tích.",
+        "why": "Sai. Đó thuộc Discernment."
+      },
+      {
+        "key": "C",
+        "en": "Task delegation: deciding which parts of the analysis Claude should draft.",
+        "vi": "Task delegation: quyết định phần nào của bản phân tích giao cho Claude.",
+        "why": "Sai. Đó thuộc Delegation."
+      },
+      {
+        "key": "D",
+        "en": "Transparency diligence: being honest with the people who need to know about AI's role.",
+        "vi": "Transparency diligence: trung thực với những người cần biết về vai trò của AI.",
+        "why": "Đúng. Nói rõ phần nào AI hỗ trợ cho khách hàng là Transparency diligence."
+      }
+    ],
+    "answer": [
+      "D"
+    ],
+    "keywords": [
+      {
+        "stem": "which sections Claude helped draft",
+        "option": "being honest with the people who need to know"
+      }
+    ],
+    "tip": "Diligence: Creation (chọn công cụ, cách dùng), Transparency (công khai vai trò AI), Deployment (chịu trách nhiệm output).",
+    "asks": "Nhận ra Transparency diligence.",
+    "lessonRef": "ai-fluency/four-ds",
+    "trapTags": [
+      "plausible-but-unrelated"
+    ],
+    "sources": [
+      {
+        "title": "Writing an AI diligence statement",
+        "url": "https://academy.claude.com/tutorials/writing-an-ai-diligence-statement"
+      },
+      {
+        "title": "AI Fluency Key Terminology Cheat Sheet",
+        "url": "https://www-cdn.anthropic.com/4286688a2f9d88c74d98f740778a9fc81fb18ba7.pdf"
+      }
+    ],
+    "source": "ai"
+  },
+  {
+    "id": "ccao-f-ai-200",
+    "cert": "CCAO-F",
+    "domain": "ai-fluency",
+    "type": "single",
+    "stem": {
+      "en": "A communications officer receives a Claude-drafted brochure. She checks whether the facts are accurate, whether it covers every point in the brief, and whether its tone suits the target readers. In the AI Fluency Framework, which part of Discernment is this?",
+      "vi": "Một chuyên viên truyền thông nhận tờ giới thiệu do Claude soạn. Cô kiểm tra dữ kiện có chính xác không, có đủ mọi ý trong brief không, và giọng văn có hợp người đọc mục tiêu không. Trong AI Fluency Framework, đây là phần nào của Discernment?"
+    },
+    "options": [
+      {
+        "key": "A",
+        "en": "Process discernment: judging the steps and reasoning Claude used to create the brochure.",
+        "vi": "Process discernment: đánh giá các bước và lập luận Claude dùng để tạo tờ giới thiệu.",
+        "why": "Sai. Cô đánh giá sản phẩm cuối, không phải quá trình."
+      },
+      {
+        "key": "B",
+        "en": "Product discernment: judging the accuracy, completeness, and fit of the final output.",
+        "vi": "Product discernment: đánh giá độ chính xác, đầy đủ và mức phù hợp của output cuối.",
+        "why": "Đúng. Kiểm tra output cuối theo các tiêu chí chất lượng là Product discernment."
+      },
+      {
+        "key": "C",
+        "en": "Performance discernment: judging how Claude behaved as a collaborator during the work.",
+        "vi": "Performance discernment: đánh giá cách Claude cư xử như người cộng tác trong quá trình làm việc.",
+        "why": "Sai. Không đánh giá hành vi cộng tác."
+      },
+      {
+        "key": "D",
+        "en": "Product description: defining what the brochure should look like before it is drafted.",
+        "vi": "Product description: xác định tờ giới thiệu nên như thế nào trước khi soạn.",
+        "why": "Sai. Đó là Description, diễn ra trước khi có output."
+      }
+    ],
+    "answer": [
+      "B"
+    ],
+    "keywords": [
+      {
+        "stem": "whether the facts are accurate",
+        "option": "judging the accuracy, completeness, and fit"
+      }
+    ],
+    "tip": "Discernment: Product (đánh giá output cuối), Process (đánh giá cách làm), Performance (đánh giá hành vi cộng tác).",
+    "asks": "Nhận ra Product discernment.",
+    "lessonRef": "ai-fluency/four-ds",
+    "trapTags": [
+      "plausible-but-unrelated"
+    ],
+    "sources": [
+      {
+        "title": "AI Fluency: Discernment",
+        "url": "https://www.anthropic.com/ai-fluency/discernment"
+      },
+      {
+        "title": "AI Fluency Key Terminology Cheat Sheet",
+        "url": "https://www-cdn.anthropic.com/4286688a2f9d88c74d98f740778a9fc81fb18ba7.pdf"
+      }
+    ],
+    "source": "ai"
   }
 ]

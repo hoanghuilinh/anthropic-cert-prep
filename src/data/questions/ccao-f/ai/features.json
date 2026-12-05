@@ -1940,5 +1940,254 @@
       }
     ],
     "source": "ai"
+  },
+  {
+    "id": "ccao-f-ai-185",
+    "cert": "CCAO-F",
+    "domain": "features",
+    "type": "single",
+    "stem": {
+      "en": "A marketing coordinator uploads a CSV of 3,000 event contacts. Many people appear more than once with small differences, such as extra spaces or different capitalization in their email addresses. She needs a clean list without duplicates. Which approach fits best?",
+      "vi": "Một điều phối viên marketing tải lên tệp CSV 3.000 liên hệ sự kiện. Nhiều người xuất hiện hơn một lần với khác biệt nhỏ, như thừa khoảng trắng hay viết hoa khác nhau trong email. Cô cần danh sách sạch, không trùng. Cách nào phù hợp nhất?"
+    },
+    "options": [
+      {
+        "key": "A",
+        "en": "Ask Claude to read through the rows and list the duplicates it notices in the chat.",
+        "vi": "Nhờ Claude đọc các dòng và liệt kê trong chat những bản ghi trùng nó nhận ra.",
+        "why": "Sai. Đọc bằng mắt hàng nghìn dòng dễ sót."
+      },
+      {
+        "key": "B",
+        "en": "Have Claude use code execution to normalize the emails, remove duplicates, and return a file, then spot-check it.",
+        "vi": "Để Claude dùng code execution chuẩn hoá email, loại bản ghi trùng và trả lại tệp, rồi kiểm tra ngẫu nhiên.",
+        "why": "Đúng. Xử lý dữ liệu lớn theo quy tắc cố định hợp với code; vẫn nên kiểm vài dòng."
+      },
+      {
+        "key": "C",
+        "en": "Turn on Research so Claude can look up which version of each contact is the current one.",
+        "vi": "Bật Research để Claude tra phiên bản nào của mỗi liên hệ là mới nhất.",
+        "why": "Sai. Đây là việc làm sạch dữ liệu có sẵn, không cần tìm nguồn ngoài."
+      },
+      {
+        "key": "D",
+        "en": "Paste the contacts into the chat in batches of 100 rows and ask Claude to clean up each batch separately before moving on.",
+        "vi": "Dán liên hệ vào chat từng đợt 100 dòng và nhờ Claude làm sạch từng đợt riêng trước khi sang đợt sau.",
+        "why": "Sai. Bản ghi trùng giữa các đợt sẽ bị bỏ sót, lại tốn công."
+      }
+    ],
+    "answer": [
+      "B"
+    ],
+    "keywords": [
+      {
+        "stem": "She needs a clean list without duplicates",
+        "option": "remove duplicates, and return a file"
+      }
+    ],
+    "tip": "Đề có \"làm sạch, loại trùng dữ liệu lớn\" thì chọn code execution, rồi kiểm tra ngẫu nhiên.",
+    "asks": "Dùng code execution để làm sạch dữ liệu.",
+    "lessonRef": "features/code-execution-and-files",
+    "trapTags": [
+      "wrong-feature",
+      "partial-fix"
+    ],
+    "sources": [
+      {
+        "title": "Create and edit files with Claude",
+        "url": "https://support.claude.com/en/articles/12111783-create-and-edit-files-with-claude"
+      }
+    ],
+    "source": "ai"
+  },
+  {
+    "id": "ccao-f-ai-186",
+    "cert": "CCAO-F",
+    "domain": "features",
+    "type": "single",
+    "stem": {
+      "en": "An executive assistant must turn about 50 meeting-note files on her computer into one organized folder: rename each file, group them by project, and write a short index document. Which option fits this task best?",
+      "vi": "Một trợ lý điều hành phải biến khoảng 50 tệp ghi chú cuộc họp trên máy tính thành một thư mục có tổ chức: đổi tên từng tệp, nhóm theo dự án và viết một tài liệu mục lục ngắn. Lựa chọn nào phù hợp nhất với việc này?"
+    },
+    "options": [
+      {
+        "key": "A",
+        "en": "Claude Cowork, given access to that folder, so it can carry out the multi-step file work while she reviews.",
+        "vi": "Claude Cowork, được cấp quyền thư mục đó, để thực hiện việc xử lý tệp nhiều bước trong khi cô xem lại.",
+        "why": "Đúng. Cowork dành cho việc nhiều bước với tệp trên máy; vẫn nên giới hạn quyền và xem lại."
+      },
+      {
+        "key": "B",
+        "en": "A normal chat, uploading the files one at a time and renaming them by hand from Claude's suggestions.",
+        "vi": "Chat thường, tải từng tệp lên và tự đổi tên theo gợi ý của Claude.",
+        "why": "Sai. Làm được nhưng rất thủ công với 50 tệp."
+      },
+      {
+        "key": "C",
+        "en": "Web search, so Claude can find a standard way that other assistants organize meeting notes.",
+        "vi": "Web search, để Claude tìm cách sắp xếp ghi chú họp chuẩn mà trợ lý khác dùng.",
+        "why": "Sai. Không thực hiện được việc đổi tên và sắp xếp tệp."
+      },
+      {
+        "key": "D",
+        "en": "An artifact that displays a list of the files, so she can see them all on one page.",
+        "vi": "Một artifact hiển thị danh sách tệp, để cô thấy tất cả trên một trang.",
+        "why": "Sai. Artifact không thao tác được với tệp trên máy."
+      }
+    ],
+    "answer": [
+      "A"
+    ],
+    "keywords": [
+      {
+        "stem": "about 50 meeting-note files on her computer",
+        "option": "carry out the multi-step file work"
+      }
+    ],
+    "tip": "Đề có \"việc nhiều bước với nhiều tệp trên máy\" thì chọn Cowork, giới hạn quyền và xem lại.",
+    "asks": "Chọn Cowork cho việc xử lý tệp nhiều bước.",
+    "lessonRef": "features/code-execution-and-files",
+    "trapTags": [
+      "wrong-feature"
+    ],
+    "sources": [
+      {
+        "title": "Claude Help Center: Get started with Claude Cowork",
+        "url": "https://support.claude.com/en/articles/13345190-get-started-with-claude-cowork"
+      },
+      {
+        "title": "Claude Help Center: Use Claude Cowork safely",
+        "url": "https://support.claude.com/en/articles/13364135-use-claude-cowork-safely"
+      }
+    ],
+    "source": "ai"
+  },
+  {
+    "id": "ccao-f-ai-187",
+    "cert": "CCAO-F",
+    "domain": "features",
+    "type": "multi",
+    "stem": {
+      "en": "A new employee asks what web search in Claude does. Which TWO statements are accurate? (Choose two.)",
+      "vi": "Một nhân viên mới hỏi web search trong Claude làm được gì. HAI nhận định nào chính xác? (Chọn hai.)"
+    },
+    "options": [
+      {
+        "key": "A",
+        "en": "It guarantees that every answer is accurate, because the information comes from the web.",
+        "vi": "Nó đảm bảo mọi câu trả lời chính xác, vì thông tin lấy từ web.",
+        "why": "Sai. Nguồn web có thể sai hoặc cũ; vẫn cần kiểm."
+      },
+      {
+        "key": "B",
+        "en": "Claude shows the sources it used, so you can open them and check the claims.",
+        "vi": "Claude hiện nguồn đã dùng, để bạn mở ra và kiểm tra khẳng định.",
+        "why": "Đúng. Trích dẫn giúp kiểm chứng."
+      },
+      {
+        "key": "C",
+        "en": "It lets Claude read pages behind company logins and paywalls.",
+        "vi": "Nó cho Claude đọc trang cần đăng nhập công ty và trang trả phí.",
+        "why": "Sai. Web search không vượt qua đăng nhập hay paywall."
+      },
+      {
+        "key": "D",
+        "en": "It is useful for information that may have changed after Claude's training data was collected.",
+        "vi": "Nó hữu ích cho thông tin có thể đã thay đổi sau khi dữ liệu huấn luyện của Claude được thu thập.",
+        "why": "Đúng. Web search bổ sung thông tin mới."
+      },
+      {
+        "key": "E",
+        "en": "It is always on in every chat and cannot be turned off.",
+        "vi": "Nó luôn bật trong mọi chat và không tắt được.",
+        "why": "Sai. Có thể bật hoặc tắt web search."
+      }
+    ],
+    "answer": [
+      "B",
+      "D"
+    ],
+    "keywords": [
+      {
+        "stem": "what web search in Claude does",
+        "option": "shows the sources it used"
+      },
+      {
+        "stem": "Which TWO statements are accurate",
+        "option": "information that may have changed"
+      }
+    ],
+    "tip": "Web search: lấy thông tin mới, có trích nguồn để kiểm; không đảm bảo đúng, không vượt đăng nhập, bật tắt được.",
+    "asks": "Hai nhận định đúng về web search.",
+    "lessonRef": "features/research-vs-web-search",
+    "trapTags": [
+      "absolute-wording"
+    ],
+    "sources": [
+      {
+        "title": "Enable and use web search",
+        "url": "https://support.claude.com/en/articles/10684626-enable-and-use-web-search"
+      }
+    ],
+    "source": "ai"
+  },
+  {
+    "id": "ccao-f-ai-188",
+    "cert": "CCAO-F",
+    "domain": "features",
+    "type": "single",
+    "stem": {
+      "en": "Claude built an interactive training-budget calculator as an artifact. It works well, but the manager wants one change: the travel cost field should accept amounts in euros as well as dollars. What is the best next request?",
+      "vi": "Claude đã dựng một máy tính ngân sách đào tạo dạng artifact. Nó chạy tốt, nhưng quản lý muốn sửa một chỗ: ô chi phí đi lại cần nhận cả euro lẫn đô la. Yêu cầu tiếp theo tốt nhất là gì?"
+    },
+    "options": [
+      {
+        "key": "A",
+        "en": "Ask Claude to rebuild the whole calculator from scratch, describing every existing feature again plus the change.",
+        "vi": "Nhờ Claude dựng lại toàn bộ máy tính từ đầu, mô tả lại mọi tính năng hiện có cùng thay đổi mới.",
+        "why": "Sai. Dễ làm hỏng phần đang chạy tốt và tốn công."
+      },
+      {
+        "key": "B",
+        "en": "Start a new chat and describe the calculator, including the change, from memory.",
+        "vi": "Mở chat mới và mô tả lại máy tính theo trí nhớ, kèm thay đổi.",
+        "why": "Sai. Mất artifact hiện có và dễ thiếu chi tiết."
+      },
+      {
+        "key": "C",
+        "en": "Ask Claude to update only the travel cost field to accept euros or dollars, keeping everything else.",
+        "vi": "Nhờ Claude chỉ sửa ô chi phí đi lại để nhận euro hoặc đô la, giữ nguyên mọi thứ khác.",
+        "why": "Đúng. Artifact chỉnh tiếp được qua hội thoại; yêu cầu thay đổi có mục tiêu giữ được phần đang tốt."
+      },
+      {
+        "key": "D",
+        "en": "Download the calculator and ask a developer to change the code by hand.",
+        "vi": "Tải máy tính về và nhờ lập trình viên sửa code thủ công.",
+        "why": "Sai. Không cần thiết; có thể chỉnh ngay trong cuộc trò chuyện."
+      }
+    ],
+    "answer": [
+      "C"
+    ],
+    "keywords": [
+      {
+        "stem": "the manager wants one change",
+        "option": "update only the travel cost field"
+      }
+    ],
+    "tip": "Đề có \"artifact tốt, cần sửa một chỗ\" thì chọn \"yêu cầu sửa đúng chỗ đó, giữ phần còn lại\".",
+    "asks": "Chỉnh sửa có mục tiêu một artifact.",
+    "lessonRef": "features/artifacts",
+    "trapTags": [
+      "change-everything",
+      "overengineering"
+    ],
+    "sources": [
+      {
+        "title": "What are artifacts and how do I use them",
+        "url": "https://support.claude.com/en/articles/17153992-what-are-artifacts-and-how-do-i-use-them"
+      }
+    ],
+    "source": "ai"
   }
 ]
