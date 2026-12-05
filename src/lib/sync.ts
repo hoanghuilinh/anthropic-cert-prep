@@ -99,8 +99,17 @@ async function syncOnce() {
     }
     setState({ phase: "idle", lastSync: Date.now() });
   } catch (e) {
-    setState({ phase: "error", error: e instanceof Error ? e.message : String(e) });
+    setState({ phase: "error", error: errorText(e) });
   }
+}
+
+/** Lỗi của Supabase là object thường ({ message, code, hint }), không phải Error. */
+function errorText(e: unknown): string {
+  if (e && typeof e === "object") {
+    const { message, code } = e as { message?: unknown; code?: unknown };
+    if (typeof message === "string" && message) return code ? `${message} (${String(code)})` : message;
+  }
+  return String(e);
 }
 
 let timer: ReturnType<typeof setTimeout> | undefined;
