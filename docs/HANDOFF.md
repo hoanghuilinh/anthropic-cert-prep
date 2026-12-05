@@ -111,7 +111,7 @@ Thêm: **Ôn câu sai xáo đáp án** mỗi vòng ôn (`seededShuffle` trong `s
 - [x] **Câu hỏi nhắc tới model mặc định** (`eb281a2`): sửa câu ai-054 (đáp án đúng không còn là "mặc định Sonnet" mà là chọn model theo việc), mẹo nhớ ai-030, ai-094; câu team 005, 133 giữ đáp án, mẹo nhớ thêm ghi chú "ứng dụng hiện để Opus mặc định, đề vẫn coi Sonnet là lựa chọn hằng ngày". Các câu team khác dùng "Sonnet default" là chữ gốc của đề, giữ nguyên.
 - [x] **Link nguồn trong câu hỏi** (`fa08b00`): thay 131 link bị chuyển hướng trong trường `sources`; 3 link `strengthen-guardrails` nay trỏ "Reduce hallucinations". Chưa kiểm tra được các link `privacy.claude.com` và `www-cdn.anthropic.com` (môi trường chưa cho phép hai host này; phiên trước đã xác nhận còn sống).
 - [x] **Duyệt giao diện trên web thật** (`05ef0a5`).
-- [x] **eslint:** `npm run lint` với `eslint.config.mjs` (cấu hình Next.js core-web-vitals và TypeScript). Còn 12 cảnh báo React Compiler (đọc localStorage trong effect, `Date.now()` khi render), là chủ ý; muốn hết thì chuyển phần lưu trữ sang `useSyncExternalStore`.
+- [x] **eslint:** `npm run lint` với `eslint.config.mjs` (cấu hình Next.js core-web-vitals và TypeScript). Sạch, 0 cảnh báo: dữ liệu trên máy đọc qua `useStoredValue`, `useStoredState`, `useSrsItems` (dùng `useSyncExternalStore`, tự cập nhật khi khoá đổi, cả ở tab khác), thời gian qua `useNow`, đều trong `src/lib/storage.ts`. Code mới nên dùng các hook này thay vì đọc localStorage trong effect hay gọi `Date.now()` khi render.
 
 ## 5. Đề xuất (theo thứ tự ưu tiên)
 
@@ -125,7 +125,7 @@ Thêm: **Ôn câu sai xáo đáp án** mỗi vòng ôn (`seededShuffle` trong `s
 ```bash
 npm run validate      # kiểm tra câu hỏi, bài học (chạy tự động trong build)
 npm run build         # build production (cần trước khi commit dữ liệu)
-npm run lint          # eslint; 12 cảnh báo set-state-in-effect và purity là chủ ý
+npm run lint          # eslint, phải sạch (0 cảnh báo)
 npm run audit:vi      # đo bản tiếng Việt có làm lộ đáp án qua độ dài không
 npm run enrich:prepare -- 21 45   # tạo nháp một lô câu team
 npm run enrich:progress           # cập nhật docs/ENRICHMENT-PROGRESS.md

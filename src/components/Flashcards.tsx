@@ -3,8 +3,8 @@
 import Link from "next/link";
 import { useCallback, useEffect, useMemo, useState } from "react";
 import { GLOSSARY, type GlossaryTerm } from "@/data/glossary.ts";
-import { STAGES, cardSrs, summarize, type ReviewItem } from "@/lib/review.ts";
-import { useStoredState } from "@/lib/storage.ts";
+import { STAGES, cardSrs, summarize } from "@/lib/review.ts";
+import { useSrsItems, useStoredState } from "@/lib/storage.ts";
 import type { Cert } from "@/lib/types.ts";
 
 /** Số thẻ mới đưa vào mỗi lượt học. */
@@ -19,7 +19,8 @@ export function Flashcards({ cert }: { cert: Cert }) {
   const slug = cert.code.toLowerCase();
   const prefix = `${slug}:`;
   const byId = useMemo(() => new Map(GLOSSARY.map((t) => [t.id, t])), []);
-  const [items, setItems] = useState<ReviewItem[] | null>(null);
+  const stored = useSrsItems("cards", prefix);
+  const items = useMemo(() => stored?.filter((x) => byId.has(x.qid.slice(prefix.length))) ?? null, [stored, prefix, byId]);
   const [front, setFront] = useStoredState<Front>("cards:front", "term");
   const [domain, setDomain] = useStoredState<string>("cards:domain", "");
   const [queue, setQueue] = useState<Card[] | null>(null);
@@ -28,11 +29,6 @@ export function Flashcards({ cert }: { cert: Cert }) {
   const [requeued, setRequeued] = useState<Set<string>>(new Set());
   const [tally, setTally] = useState({ known: 0, again: 0 });
 
-  const refresh = useCallback(() => setItems(cardSrs.items(prefix).filter((x) => byId.has(x.qid.slice(prefix.length)))), [prefix, byId]);
-  useEffect(() => {
-    refresh();
-    return cardSrs.onChange(refresh);
-  }, [refresh]);
 
   const card = queue?.[index];
 

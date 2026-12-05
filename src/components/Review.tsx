@@ -1,9 +1,9 @@
 "use client";
 
 import Link from "next/link";
-import { useCallback, useEffect, useMemo, useState } from "react";
-import { STAGES, backfillFromAttempts, getItems, onReviewChange, reviewAnswer, summarize, type ReviewItem } from "@/lib/review.ts";
-import { readJSON, recordAttempt, useStoredState, type Attempt, type LangMode } from "@/lib/storage.ts";
+import { useEffect, useMemo, useState } from "react";
+import { STAGES, backfillFromAttempts, reviewAnswer, summarize, type ReviewItem } from "@/lib/review.ts";
+import { readJSON, recordAttempt, useNow, useSrsItems, useStoredState, type Attempt, type LangMode } from "@/lib/storage.ts";
 import { prefetchQuestions, useQuestions } from "@/lib/questionLoader.ts";
 import type { Cert, QuestionMeta } from "@/lib/types.ts";
 import { seededShuffle } from "@/lib/exam.ts";
@@ -27,7 +27,8 @@ export function Review({ cert, questions }: { cert: Cert; questions: QuestionMet
   const allById = useMemo(() => new Map(questions.map((q) => [q.id, q])), [questions]);
   const byId = useMemo(() => new Map(filterBySet(questions, qset).map((q) => [q.id, q])), [questions, qset]);
   // Toàn bộ hàng ôn của chứng chỉ; null = chưa đọc localStorage xong.
-  const [allItems, setAllItems] = useState<ReviewItem[] | null>(null);
+  const stored = useSrsItems("review", prefix);
+  const allItems = useMemo(() => stored?.filter((x) => allById.has(x.qid)) ?? null, [stored, allById]);
   // Tính ngay theo bộ đang chọn để đổi bộ không bị lệch một lượt render.
   const items = useMemo(() => allItems?.filter((x) => byId.has(x.qid)) ?? null, [allItems, byId]);
   const [queue, setQueue] = useState<string[] | null>(null);
@@ -43,15 +44,10 @@ export function Review({ cert, questions }: { cert: Cert; questions: QuestionMet
     if (queue) prefetchQuestions(queue.slice(index + 1, index + 3));
   }, [queue, index]);
 
-  const refresh = useCallback(() => {
-    setAllItems(getItems(prefix).filter((x) => allById.has(x.qid)));
-  }, [prefix, allById]);
+  // Lần đầu dùng: dựng hàng ôn từ lịch sử trả lời (ghi vào localStorage, hàng ôn tự cập nhật).
+  useEffect(() => backfillFromAttempts(readJSON<Attempt[]>("attempts", [])), []);
 
-  useEffect(() => {
-    backfillFromAttempts(readJSON<Attempt[]>("attempts", []));
-    refresh();
-    return onReviewChange(refresh);
-  }, [refresh]);
+  const now = useNow();
 
   if (!items) return <p className="empty">Đang tải…</p>;
   const s = summarize(items);
@@ -263,10 +259,10 @@ export function Review({ cert, questions }: { cert: Cert; questions: QuestionMet
               const q = allById.get(x.qid)!;
               return (
                 <li key={x.qid}>
-                  <span className={`dot ${x.due <= Date.now() ? "bad" : "ok"}`} aria-hidden />
+                  <span className={`dot ${x.due <= now ? "bad" : "ok"}`} aria-hidden />
                   <span className="review-stem">{q.preview}</span>
                   <span className="queue-meta">
-                    {stageLabel(x.stage)} · {x.due <= Date.now() ? "đến hạn" : fmtDate(x.due)}
+                    {stageLabel(x.stage)} · {x.due <= now ? "đến hạn" : fmtDate(x.due)}
                   </span>
                 </li>
               );

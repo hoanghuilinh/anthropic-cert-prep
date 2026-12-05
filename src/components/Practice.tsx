@@ -5,7 +5,7 @@ import { useRouter, useSearchParams } from "next/navigation";
 import { useEffect, useMemo, useState } from "react";
 import { CERTS, certSlug } from "@/data/certs.ts";
 import { getLesson } from "@/data/lessons/index.ts";
-import { recordAttempt, useStoredState, type LangMode } from "@/lib/storage.ts";
+import { recordAttempt, useHydrated, useStoredState, type LangMode } from "@/lib/storage.ts";
 import { prefetchQuestions, useQuestions } from "@/lib/questionLoader.ts";
 import type { Cert, CertCode, QuestionMeta } from "@/lib/types.ts";
 import { CertPicker } from "./CertPicker.tsx";
@@ -48,19 +48,22 @@ export function Practice({
 
   // Nhảy tới một câu cụ thể qua ?q=<id> (trang Thuật ngữ dẫn sang đây).
   const qParam = params.get("q");
-  // Chưa nhảy xong thì chưa tải câu, tránh tải nhầm câu đầu danh sách.
-  const [jumping, setJumping] = useState(!!qParam);
+  // Nhảy một lần cho mỗi ?q=, sau khi đọc được bộ đề đã lưu. Chưa nhảy xong thì chưa tải câu,
+  // tránh tải nhầm câu đầu danh sách.
+  const hydrated = useHydrated();
+  const [jumpedTo, setJumpedTo] = useState<string | null>(null);
+  const jumping = !!qParam && jumpedTo !== qParam;
+  const jumpIndex = jumping ? questions.findIndex((x) => x.id === qParam) : -1;
+  // Câu cần tới không thuộc bộ đề đang chọn: chuyển sang tất cả bộ đề rồi mới nhảy.
+  const needAllSets =
+    jumping && hydrated && jumpIndex < 0 && qset !== "all" && certQuestions.some((x) => x.id === qParam);
+  if (jumping && hydrated && !needAllSets) {
+    setJumpedTo(qParam);
+    if (jumpIndex >= 0) setIndex(jumpIndex);
+  }
   useEffect(() => {
-    if (!qParam) return;
-    const i = questions.findIndex((x) => x.id === qParam);
-    if (i >= 0) setIndex(i);
-    // Câu cần tới không thuộc bộ đề đang chọn: chuyển sang tất cả bộ đề.
-    else if (qset !== "all" && certQuestions.some((x) => x.id === qParam)) {
-      setQset("all");
-      return;
-    }
-    setJumping(false);
-  }, [qParam, questions, qset, certQuestions, setQset]);
+    if (needAllSets) setQset("all");
+  }, [needAllSets, setQset]);
 
   // Câu đang xem: danh mục nhẹ có sẵn, nội dung đầy đủ tải khi cần (tải trước 2 câu kế tiếp).
   const meta = questions[index];

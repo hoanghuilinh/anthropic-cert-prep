@@ -71,6 +71,17 @@ export function readJSON<T>(key: string, fallback: T): T {
   }
 }
 
+/** Chuỗi JSON thô của một khoá (null nếu chưa có), dùng để so sánh rẻ xem dữ liệu có đổi không. */
+export function readRaw(key: string): string | null {
+  if (typeof window === "undefined") return null;
+  migrate();
+  try {
+    return window.localStorage.getItem(PREFIX + key);
+  } catch {
+    return null;
+  }
+}
+
 export function writeJSON(key: string, value: unknown): void {
   migrate();
   try {
@@ -78,6 +89,7 @@ export function writeJSON(key: string, value: unknown): void {
   } catch {
     // Hết dung lượng hoặc chế độ riêng tư: bỏ qua, app vẫn chạy.
   }
+  notify(key);
 }
 
 export function removeKey(key: string): void {
@@ -86,4 +98,29 @@ export function removeKey(key: string): void {
   } catch {
     // bỏ qua
   }
+  notify(key);
+}
+
+// ---- Theo dõi thay đổi (cho useSyncExternalStore) ----
+const listeners = new Map<string, Set<() => void>>();
+function notify(key: string) {
+  for (const cb of listeners.get(key) ?? []) cb();
+}
+
+/**
+ * Gọi `cb` mỗi khi khoá `key` đổi: ghi trong tab này (writeJSON, removeKey) hoặc ở tab khác
+ * (sự kiện storage). Trả về hàm huỷ đăng ký.
+ */
+export function subscribeKey(key: string, cb: () => void): () => void {
+  const set = listeners.get(key) ?? new Set();
+  listeners.set(key, set);
+  set.add(cb);
+  const onStorage = (e: StorageEvent) => {
+    if (e.key === null || e.key === PREFIX + key) cb();
+  };
+  window.addEventListener("storage", onStorage);
+  return () => {
+    set.delete(cb);
+    window.removeEventListener("storage", onStorage);
+  };
 }

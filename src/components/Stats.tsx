@@ -5,6 +5,7 @@ import { useEffect, useMemo, useState } from "react";
 import type { ExamRecord } from "@/lib/exam.ts";
 import { EXAM_PRESETS } from "@/lib/exam.ts";
 import { readJSON } from "@/lib/kv.ts";
+import { useNow } from "@/lib/storage.ts";
 import { STAGES, backfillFromAttempts, getItems, onReviewChange, type ReviewItem } from "@/lib/review.ts";
 import { MIN_DOMAIN_ANSWERS, RECENT_EXAMS, computeStats, type AttemptLike, type Stats as StatsData } from "@/lib/stats.ts";
 import { TRAP_TAGS, type Cert, type QuestionMeta } from "@/lib/types.ts";
@@ -250,6 +251,7 @@ function Readiness({ s }: { s: StatsData }) {
 }
 
 function Suggestions({ s, slug }: { s: StatsData; slug: string }) {
+  const now = useNow();
   const items: { text: string; href: string; cta: string }[] = [];
   if (s.review.due.length > 0)
     items.push({ text: `${s.review.due.length} câu sai đã đến hạn ôn hôm nay.`, href: `/review/${slug}`, cta: "Ôn câu sai" });
@@ -267,7 +269,7 @@ function Suggestions({ s, slug }: { s: StatsData; slug: string }) {
       cta: "Làm thử",
     });
   const lastExam = s.exams.at(-1);
-  if (!lastExam || Date.now() - lastExam.at > 7 * 86_400_000)
+  if (!lastExam || now - lastExam.at > 7 * 86_400_000)
     items.push({
       text: lastExam ? "Đã hơn 7 ngày chưa thi thử." : "Chưa có lần thi thử nào; điểm thi thử chiếm 50% mức sẵn sàng.",
       href: `/exam/${slug}`,

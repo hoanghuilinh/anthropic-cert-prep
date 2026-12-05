@@ -24,7 +24,7 @@ npm install
 npm run dev              # http://localhost:3000
 npm run validate         # kiểm tra câu hỏi, bài học (chạy tự động trong build)
 npm run build
-npm run lint             # eslint (cảnh báo React Compiler là chủ ý, xem eslint.config.mjs)
+npm run lint             # eslint, phải sạch; đọc localStorage qua hook trong src/lib/storage.ts
 npm run enrich:prepare -- 21 45   # tạo nháp một lô câu team
 npm run enrich:progress           # cập nhật docs/ENRICHMENT-PROGRESS.md
 npm run audit:vi                  # đo bản tiếng Việt có làm lộ đáp án qua độ dài không

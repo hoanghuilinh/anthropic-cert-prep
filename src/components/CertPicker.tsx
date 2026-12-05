@@ -40,15 +40,13 @@ export function CertPicker({
 
   useEffect(() => {
     if (!open) return;
-    setQuery("");
-    setActive(Math.max(0, certs.findIndex((c) => c.code === value)));
     input.current?.focus();
     const close = (e: MouseEvent) => {
       if (!root.current?.contains(e.target as Node)) setOpen(false);
     };
     document.addEventListener("mousedown", close);
     return () => document.removeEventListener("mousedown", close);
-  }, [open, certs, value]);
+  }, [open]);
 
   const pick = (c: Cert) => {
     if (c.status === "soon") return;
@@ -78,7 +76,13 @@ export function CertPicker({
         className="picker-trigger"
         aria-haspopup="listbox"
         aria-expanded={open}
-        onClick={() => setOpen((o) => !o)}
+        onClick={() => {
+          if (!open) {
+            setQuery("");
+            setActive(Math.max(0, certs.findIndex((c) => c.code === value)));
+          }
+          setOpen(!open);
+        }}
       >
         <CertBadge cert={current} />
         <span className="picker-text">

@@ -16,7 +16,7 @@ import {
   type ExamSession,
 } from "@/lib/exam.ts";
 import { removeKey } from "@/lib/kv.ts";
-import { readJSON, recordAttempt, useStoredState, writeJSON, type LangMode } from "@/lib/storage.ts";
+import { readJSON, recordAttempt, useHydrated, useNow, useStoredState, useStoredValue, writeJSON, type LangMode } from "@/lib/storage.ts";
 import { loadQuestions, useQuestions } from "@/lib/questionLoader.ts";
 import { TRAP_TAGS, type Cert, type OptionKey, type Question, type QuestionMeta } from "@/lib/types.ts";
 import { QuestionCard } from "./QuestionCard.tsx";
@@ -25,6 +25,8 @@ import { SetNote, SetPicker, setName, useQuestionSet } from "./SetPicker.tsx";
 import { filterBySet } from "@/data/questionSets.ts";
 import { RichText } from "./RichText.tsx";
 
+const NO_HISTORY: ExamRecord[] = [];
+
 type Phase = "loading" | "setup" | "running" | "result";
 
 export function Exam({ cert, questions }: { cert: Cert; questions: QuestionMeta[] }) {
@@ -32,7 +34,8 @@ export function Exam({ cert, questions }: { cert: Cert; questions: QuestionMeta[
   const [phase, setPhase] = useState<Phase>("loading");
   const [session, setSession] = useState<ExamSession | null>(null);
   const [preset, setPreset] = useState<ExamPresetId>(DEFAULT_PRESET);
-  const [history, setHistory] = useState<ExamRecord[]>([]);
+  const allHistory = useStoredValue<ExamRecord[]>("exam:history", NO_HISTORY);
+  const history = useMemo(() => allHistory.filter((r) => r.cert === cert.code), [allHistory, cert.code]);
   const [lang, setLang] = useStoredState<LangMode>("lang", "bilingual");
   const [preparing, setPreparing] = useState(false);
   const [prepFailed, setPrepFailed] = useState(false);
@@ -44,17 +47,21 @@ export function Exam({ cert, questions }: { cert: Cert; questions: QuestionMeta[
   // Nội dung đầy đủ của các câu trong bài (danh mục nhẹ không có đề và đáp án chi tiết).
   const full = useQuestions(session && (phase === "running" || phase === "result") ? session.ids : []);
 
-  // Đọc bài đang làm dở (nếu có) sau khi mount.
-  useEffect(() => {
+  // Đọc bài đang làm dở (nếu có) ngay khi đọc được localStorage (sau hydrate), mỗi chứng chỉ một lần.
+  const hydrated = useHydrated();
+  const [loadedKey, setLoadedKey] = useState<string | null>(null);
+  if (hydrated && loadedKey !== sessionKey) {
+    setLoadedKey(sessionKey);
     const saved = readJSON<ExamSession | null>(sessionKey, null);
-    setHistory(readJSON<ExamRecord[]>("exam:history", []).filter((r) => r.cert === cert.code));
     if (saved && saved.ids.every((id) => byId.has(id))) {
       setSession(saved);
       setPhase(saved.submittedAt ? "result" : "setup");
     } else {
+      setSession(null);
       setPhase("setup");
     }
-  }, [sessionKey, cert.code, byId]);
+  }
+  const now = useNow();
 
   const save = useCallback(
     (s: ExamSession | null) => {
@@ -105,7 +112,6 @@ export function Exam({ cert, questions }: { cert: Cert; questions: QuestionMeta[
       const all = readJSON<ExamRecord[]>("exam:history", []);
       all.push({ cert: cert.code, preset: done.preset, set: done.set ?? "all", at: done.submittedAt!, correct: result.correct, total: result.total, seconds: result.seconds });
       writeJSON("exam:history", all);
-      setHistory(all.filter((r) => r.cert === cert.code));
       for (const id of done.ids) {
         const q = byId.get(id)!;
         const picked = done.answers[id] ?? [];
@@ -175,10 +181,10 @@ export function Exam({ cert, questions }: { cert: Cert; questions: QuestionMeta[
         <div className="notice">
           <p>
             Bạn có một bài đang làm dở ({Object.keys(session.answers).length}/{session.ids.length} câu đã trả lời
-            {session.endsAt > Date.now() ? `, còn ${formatClock((session.endsAt - Date.now()) / 1000)}` : ", đã hết giờ"}).
+            {session.endsAt > now ? `, còn ${formatClock((session.endsAt - now) / 1000)}` : ", đã hết giờ"}).
           </p>
           <div className="row">
-            {session.endsAt > Date.now() ? (
+            {session.endsAt > now ? (
               <button type="button" className="btn" onClick={() => setPhase("running")}>
                 Làm tiếp
               </button>
