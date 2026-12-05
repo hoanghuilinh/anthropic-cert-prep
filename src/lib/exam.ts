@@ -1,5 +1,8 @@
 import type { Cert, OptionKey, Question, QuestionSetId, TrapTag } from "./types.ts";
 
+/** Trường cần để chấm điểm (đủ với cả Question lẫn QuestionMeta). */
+export type Scorable = Pick<Question, "id" | "domain" | "answer" | "trapTags">;
+
 /**
  * Cấu hình Thi thử. Chưa có số liệu chính thức về đề thi thật, nên đây là mặc định
  * tự chọn: khoảng 75 giây mỗi câu, mốc đạt tham khảo 70%.
@@ -49,9 +52,9 @@ function shuffle<T>(arr: T[]): T[] {
  * Chọn câu theo tỷ lệ domain của ngân hàng câu hỏi (phân bổ phần dư lớn nhất),
  * rồi xáo thứ tự để các domain xen kẽ nhau.
  */
-export function pickQuestions(pool: Question[], count: number): Question[] {
+export function pickQuestions<T extends Pick<Question, "domain">>(pool: T[], count: number): T[] {
   const n = Math.min(count, pool.length);
-  const byDomain = new Map<string, Question[]>();
+  const byDomain = new Map<string, T[]>();
   for (const q of pool) byDomain.set(q.domain, [...(byDomain.get(q.domain) ?? []), q]);
 
   const quotas = [...byDomain].map(([domain, qs]) => {
@@ -69,7 +72,7 @@ export function pickQuestions(pool: Question[], count: number): Question[] {
   return shuffle(quotas.flatMap((x) => shuffle(x.qs).slice(0, x.take)));
 }
 
-export function isCorrect(q: Question, picked: OptionKey[] = []): boolean {
+export function isCorrect(q: Pick<Question, "answer">, picked: OptionKey[] = []): boolean {
   return picked.length === q.answer.length && q.answer.every((k) => picked.includes(k));
 }
 
@@ -83,8 +86,9 @@ export interface ExamResult {
   traps: { tag: TrapTag; count: number }[];
 }
 
-export function scoreExam(session: ExamSession, questions: Question[], cert: Cert): ExamResult {
-  const qs = session.ids.map((id) => questions.find((q) => q.id === id)).filter((q): q is Question => !!q);
+export function scoreExam(session: ExamSession, questions: Scorable[], cert: Cert): ExamResult {
+  const byId = new Map(questions.map((q) => [q.id, q]));
+  const qs = session.ids.map((id) => byId.get(id)).filter((q): q is Scorable => !!q);
   const domain = new Map<string, { correct: number; total: number }>();
   const traps = new Map<TrapTag, number>();
   let correct = 0;

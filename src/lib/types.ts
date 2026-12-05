@@ -83,6 +83,15 @@ export interface Question {
   sources?: { title: string; url: string }[];
 }
 
+/**
+ * Phần nhẹ của một câu hỏi, gửi kèm trang để lọc, đếm, chọn đề và chấm điểm.
+ * Nội dung đầy đủ tải khi cần qua src/lib/questionLoader.ts (tệp tĩnh /data/q/<id>).
+ */
+export type QuestionMeta = Pick<Question, "id" | "source" | "set" | "domain" | "type" | "answer" | "lessonRef" | "trapTags"> & {
+  /** Đầu đề bài tiếng Anh, rút gọn, để hiện trong danh sách. */
+  preview: string;
+};
+
 export const TRAP_TAGS = {
   "absolute-wording": "Từ tuyệt đối (always, never, only)",
   "plausible-but-unrelated": "Nghe hợp lý nhưng không giải quyết đúng vấn đề",

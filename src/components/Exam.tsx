@@ -16,26 +16,32 @@ import {
 } from "@/lib/exam.ts";
 import { removeKey } from "@/lib/kv.ts";
 import { readJSON, recordAttempt, useStoredState, writeJSON, type LangMode } from "@/lib/storage.ts";
-import { TRAP_TAGS, type Cert, type OptionKey, type Question } from "@/lib/types.ts";
+import { loadQuestions, useQuestions } from "@/lib/questionLoader.ts";
+import { TRAP_TAGS, type Cert, type OptionKey, type Question, type QuestionMeta } from "@/lib/types.ts";
 import { QuestionCard } from "./QuestionCard.tsx";
+import { QuestionLoading } from "./QuestionLoading.tsx";
 import { SetNote, SetPicker, setName, useQuestionSet } from "./SetPicker.tsx";
 import { filterBySet } from "@/data/questionSets.ts";
 import { RichText } from "./RichText.tsx";
 
 type Phase = "loading" | "setup" | "running" | "result";
 
-export function Exam({ cert, questions }: { cert: Cert; questions: Question[] }) {
+export function Exam({ cert, questions }: { cert: Cert; questions: QuestionMeta[] }) {
   const sessionKey = `exam:session:${cert.code}`;
   const [phase, setPhase] = useState<Phase>("loading");
   const [session, setSession] = useState<ExamSession | null>(null);
   const [preset, setPreset] = useState<ExamPresetId>(DEFAULT_PRESET);
   const [history, setHistory] = useState<ExamRecord[]>([]);
   const [lang, setLang] = useStoredState<LangMode>("lang", "bilingual");
+  const [preparing, setPreparing] = useState(false);
+  const [prepFailed, setPrepFailed] = useState(false);
 
   const byId = useMemo(() => new Map(questions.map((q) => [q.id, q])), [questions]);
   // Bộ đề chỉ quyết định nguồn chọn câu; chấm điểm và bài làm dở dùng toàn bộ câu của chứng chỉ.
   const [qset, setQset] = useQuestionSet();
   const pool = useMemo(() => filterBySet(questions, qset), [questions, qset]);
+  // Nội dung đầy đủ của các câu trong bài (danh mục nhẹ không có đề và đáp án chi tiết).
+  const full = useQuestions(session && (phase === "running" || phase === "result") ? session.ids : []);
 
   // Đọc bài đang làm dở (nếu có) sau khi mount.
   useEffect(() => {
@@ -58,9 +64,20 @@ export function Exam({ cert, questions }: { cert: Cert; questions: Question[] })
     [sessionKey],
   );
 
-  const start = () => {
+  const start = async () => {
     const p = EXAM_PRESETS.find((x) => x.id === preset)!;
     const picked = pickQuestions(pool, p.count);
+    // Tải đủ đề trước khi bắt đầu tính giờ.
+    setPreparing(true);
+    setPrepFailed(false);
+    try {
+      await loadQuestions(picked.map((q) => q.id));
+    } catch {
+      setPrepFailed(true);
+      return;
+    } finally {
+      setPreparing(false);
+    }
     const now = Date.now();
     save({
       cert: cert.code,
@@ -109,11 +126,15 @@ export function Exam({ cert, questions }: { cert: Cert; questions: Question[] })
     </div>
   );
 
+  if ((phase === "running" || phase === "result") && session && !full.ready) {
+    return <QuestionLoading failed={full.failed} onRetry={full.retry} />;
+  }
+
   if (phase === "running" && session) {
     return (
       <Running
         session={session}
-        byId={byId}
+        byId={full.questions}
         cert={cert}
         showVi={lang === "bilingual"}
         langToggle={langToggle}
@@ -128,7 +149,7 @@ export function Exam({ cert, questions }: { cert: Cert; questions: Question[] })
       <Result
         session={session}
         questions={questions}
-        byId={byId}
+        byId={full.questions}
         cert={cert}
         showVi={lang === "bilingual"}
         langToggle={langToggle}
@@ -194,6 +215,12 @@ export function Exam({ cert, questions }: { cert: Cert; questions: Question[] })
         ))}
       </div>
 
+      {prepFailed && (
+        <p className="notice" role="alert">
+          Không tải được đề. Hãy kiểm tra kết nối mạng rồi bấm Bắt đầu lại.
+        </p>
+      )}
+
       <ul className="rules">
         <li>Câu hỏi chọn ngẫu nhiên, chia theo tỷ lệ các domain.</li>
         <li>Không hiện đáp án trong lúc làm. Có thể đánh dấu câu để xem lại trước khi nộp.</li>
@@ -202,8 +229,8 @@ export function Exam({ cert, questions }: { cert: Cert; questions: Question[] })
       </ul>
 
       <div className="row">
-        <button type="button" className="btn" onClick={start} disabled={!!inProgress || pool.length === 0}>
-          Bắt đầu
+        <button type="button" className="btn" onClick={start} disabled={!!inProgress || pool.length === 0 || preparing}>
+          {preparing ? "Đang chuẩn bị đề…" : "Bắt đầu"}
         </button>
         {langToggle}
       </div>
@@ -435,7 +462,7 @@ function Result({
   onNew,
 }: {
   session: ExamSession;
-  questions: Question[];
+  questions: QuestionMeta[];
   byId: Map<string, Question>;
   cert: Cert;
   showVi: boolean;

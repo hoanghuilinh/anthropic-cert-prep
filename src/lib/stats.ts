@@ -51,7 +51,7 @@ export interface DomainStat {
   percent: number | null;
 }
 
-export function computeStats(cert: Cert, questions: Question[], attempts: AttemptLike[], exams: ExamRecord[], review: ReviewItem[]) {
+export function computeStats(cert: Cert, questions: Pick<Question, "id" | "domain" | "trapTags">[], attempts: AttemptLike[], exams: ExamRecord[], review: ReviewItem[]) {
   const byId = new Map(questions.map((q) => [q.id, q]));
   const mine = attempts.filter((a) => byId.has(a.qid)).sort((a, b) => a.at - b.at);
 

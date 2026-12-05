@@ -6,9 +6,11 @@ import { useEffect, useMemo, useState } from "react";
 import { CERTS, certSlug } from "@/data/certs.ts";
 import { getLesson } from "@/data/lessons/index.ts";
 import { recordAttempt, useStoredState, type LangMode } from "@/lib/storage.ts";
-import type { Cert, CertCode, Question } from "@/lib/types.ts";
+import { prefetchQuestions, useQuestions } from "@/lib/questionLoader.ts";
+import type { Cert, CertCode, QuestionMeta } from "@/lib/types.ts";
 import { CertPicker } from "./CertPicker.tsx";
 import { QuestionCard } from "./QuestionCard.tsx";
+import { QuestionLoading } from "./QuestionLoading.tsx";
 import { SetNote, SetPicker, useQuestionSet } from "./SetPicker.tsx";
 import { filterBySet } from "@/data/questionSets.ts";
 
@@ -18,7 +20,7 @@ export function Practice({
   counts,
 }: {
   cert: Cert;
-  questions: Question[];
+  questions: QuestionMeta[];
   counts: Record<CertCode, number>;
 }) {
   const router = useRouter();
@@ -46,15 +48,28 @@ export function Practice({
 
   // Nhảy tới một câu cụ thể qua ?q=<id> (trang Thuật ngữ dẫn sang đây).
   const qParam = params.get("q");
+  // Chưa nhảy xong thì chưa tải câu, tránh tải nhầm câu đầu danh sách.
+  const [jumping, setJumping] = useState(!!qParam);
   useEffect(() => {
     if (!qParam) return;
     const i = questions.findIndex((x) => x.id === qParam);
     if (i >= 0) setIndex(i);
     // Câu cần tới không thuộc bộ đề đang chọn: chuyển sang tất cả bộ đề.
-    else if (qset !== "all" && certQuestions.some((x) => x.id === qParam)) setQset("all");
+    else if (qset !== "all" && certQuestions.some((x) => x.id === qParam)) {
+      setQset("all");
+      return;
+    }
+    setJumping(false);
   }, [qParam, questions, qset, certQuestions, setQset]);
 
-  const q = questions[index];
+  // Câu đang xem: danh mục nhẹ có sẵn, nội dung đầy đủ tải khi cần (tải trước 2 câu kế tiếp).
+  const meta = questions[index];
+  const loaded = useQuestions(meta && !jumping ? [meta.id] : []);
+  const q = meta && loaded.questions.get(meta.id);
+  useEffect(() => {
+    if (jumping) return;
+    prefetchQuestions(questions.slice(index + 1, index + 3).map((x) => x.id));
+  }, [questions, index, jumping]);
   const setDomain = (id: string) => {
     setIndex(0);
     setScore({ done: 0, correct: 0 });
@@ -116,7 +131,7 @@ export function Practice({
         </p>
       )}
 
-      {!q ? (
+      {!meta ? (
         <p className="empty">{certQuestions.length ? "Bộ lọc này chưa có câu hỏi." : "Chứng chỉ này chưa có câu hỏi."}</p>
       ) : (
         <>
@@ -132,16 +147,20 @@ export function Practice({
             <span style={{ width: `${((index + 1) / questions.length) * 100}%` }} />
           </div>
 
-          <QuestionCard
-            key={q.id}
-            q={q}
-            domain={cert.domains.find((d) => d.id === q.domain)}
-            showViGlobal={lang === "bilingual"}
-            onAnswered={(correct, picked) => {
-              setScore((s) => ({ done: s.done + 1, correct: s.correct + (correct ? 1 : 0) }));
-              recordAttempt({ qid: q.id, correct, picked, at: Date.now() });
-            }}
-          />
+          {q ? (
+            <QuestionCard
+              key={q.id}
+              q={q}
+              domain={cert.domains.find((d) => d.id === q.domain)}
+              showViGlobal={lang === "bilingual"}
+              onAnswered={(correct, picked) => {
+                setScore((s) => ({ done: s.done + 1, correct: s.correct + (correct ? 1 : 0) }));
+                recordAttempt({ qid: q.id, correct, picked, at: Date.now() });
+              }}
+            />
+          ) : (
+            <QuestionLoading failed={loaded.failed} onRetry={loaded.retry} />
+          )}
 
           <nav className="pager">
             <button type="button" className="btn btn-ghost" disabled={index === 0} onClick={() => setIndex(index - 1)}>

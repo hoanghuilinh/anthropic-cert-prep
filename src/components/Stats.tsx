@@ -7,14 +7,14 @@ import { EXAM_PRESETS } from "@/lib/exam.ts";
 import { readJSON } from "@/lib/kv.ts";
 import { STAGES, backfillFromAttempts, getItems, onReviewChange, type ReviewItem } from "@/lib/review.ts";
 import { MIN_DOMAIN_ANSWERS, RECENT_EXAMS, computeStats, type AttemptLike, type Stats as StatsData } from "@/lib/stats.ts";
-import { TRAP_TAGS, type Cert, type Question } from "@/lib/types.ts";
+import { TRAP_TAGS, type Cert, type QuestionMeta } from "@/lib/types.ts";
 import { filterBySet } from "@/data/questionSets.ts";
 import { SetNote, SetPicker, setName, useQuestionSet } from "./SetPicker.tsx";
 
 const pct = (x: number) => `${Math.round(x * 100)}%`;
 const fmtDate = (t: number) => new Date(t).toLocaleDateString("vi-VN", { day: "2-digit", month: "2-digit" });
 
-export function Stats({ cert, questions }: { cert: Cert; questions: Question[] }) {
+export function Stats({ cert, questions }: { cert: Cert; questions: QuestionMeta[] }) {
   const slug = cert.code.toLowerCase();
   const [data, setData] = useState<{ attempts: AttemptLike[]; exams: ExamRecord[]; review: ReviewItem[] } | null>(null);
 

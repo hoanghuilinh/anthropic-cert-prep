@@ -4,8 +4,10 @@ import Link from "next/link";
 import { useCallback, useEffect, useMemo, useState } from "react";
 import { STAGES, backfillFromAttempts, getItems, onReviewChange, reviewAnswer, summarize, type ReviewItem } from "@/lib/review.ts";
 import { readJSON, recordAttempt, useStoredState, type Attempt, type LangMode } from "@/lib/storage.ts";
-import type { Cert, Question } from "@/lib/types.ts";
+import { prefetchQuestions, useQuestions } from "@/lib/questionLoader.ts";
+import type { Cert, QuestionMeta } from "@/lib/types.ts";
 import { QuestionCard } from "./QuestionCard.tsx";
+import { QuestionLoading } from "./QuestionLoading.tsx";
 import { SetNote, SetPicker, useQuestionSet } from "./SetPicker.tsx";
 import { filterBySet } from "@/data/questionSets.ts";
 
@@ -17,7 +19,7 @@ const stageLabel = (i: number) => `Mốc ${STAGES[i]} ngày`;
 
 type Outcome = { qid: string; correct: boolean; after: ReviewItem };
 
-export function Review({ cert, questions }: { cert: Cert; questions: Question[] }) {
+export function Review({ cert, questions }: { cert: Cert; questions: QuestionMeta[] }) {
   const prefix = cert.code.toLowerCase() + "-";
   // Bộ đề (dùng chung với Luyện tập, Thi thử, Thống kê): chỉ ôn các câu thuộc bộ đang chọn.
   const [qset, setQset] = useQuestionSet();
@@ -31,6 +33,12 @@ export function Review({ cert, questions }: { cert: Cert; questions: Question[] 
   const [index, setIndex] = useState(0);
   const [outcomes, setOutcomes] = useState<Outcome[]>([]);
   const [lang, setLang] = useStoredState<LangMode>("lang", "bilingual");
+  // Câu đang ôn: tải nội dung đầy đủ khi cần, tải trước 2 câu kế tiếp.
+  const currentId = queue && index < queue.length ? queue[index] : null;
+  const loaded = useQuestions(currentId ? [currentId] : []);
+  useEffect(() => {
+    if (queue) prefetchQuestions(queue.slice(index + 1, index + 3));
+  }, [queue, index]);
 
   const refresh = useCallback(() => {
     setAllItems(getItems(prefix).filter((x) => allById.has(x.qid)));
@@ -67,6 +75,7 @@ export function Review({ cert, questions }: { cert: Cert; questions: Question[] 
   if (queue && index < queue.length) {
     const qid = queue[index];
     const q = allById.get(qid)!;
+    const full = loaded.questions.get(qid);
     const before = items.find((x) => x.qid === qid);
     const outcome = outcomes.find((o) => o.qid === qid);
     return (
@@ -85,18 +94,22 @@ export function Review({ cert, questions }: { cert: Cert; questions: Question[] 
           <span style={{ width: `${((index + 1) / queue.length) * 100}%` }} />
         </div>
 
-        <QuestionCard
-          key={qid}
-          q={q}
-          domain={cert.domains.find((d) => d.id === q.domain)}
-          showViGlobal={lang === "bilingual"}
-          onAnswered={(correct, picked) => {
-            const at = Date.now();
-            recordAttempt({ qid, correct, picked, at, mode: "review" });
-            const after = reviewAnswer(qid, correct, at);
-            setOutcomes((o) => [...o, { qid, correct, after }]);
-          }}
-        />
+        {full ? (
+          <QuestionCard
+            key={qid}
+            q={full}
+            domain={cert.domains.find((d) => d.id === q.domain)}
+            showViGlobal={lang === "bilingual"}
+            onAnswered={(correct, picked) => {
+              const at = Date.now();
+              recordAttempt({ qid, correct, picked, at, mode: "review" });
+              const after = reviewAnswer(qid, correct, at);
+              setOutcomes((o) => [...o, { qid, correct, after }]);
+            }}
+          />
+        ) : (
+          <QuestionLoading failed={loaded.failed} onRetry={loaded.retry} />
+        )}
 
         {outcome && (
           <p className={`srs-note ${outcome.correct ? "ok" : "bad"}`} aria-live="polite">
@@ -246,7 +259,7 @@ export function Review({ cert, questions }: { cert: Cert; questions: Question[] 
               return (
                 <li key={x.qid}>
                   <span className={`dot ${x.due <= Date.now() ? "bad" : "ok"}`} aria-hidden />
-                  <span className="review-stem">{q.stem.en}</span>
+                  <span className="review-stem">{q.preview}</span>
                   <span className="queue-meta">
                     {stageLabel(x.stage)} · {x.due <= Date.now() ? "đến hạn" : fmtDate(x.due)}
                   </span>

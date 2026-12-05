@@ -1,8 +1,7 @@
 "use client";
 
-import { QUESTION_SETS, setOf, type QuestionSetFilter } from "@/data/questionSets.ts";
+import { QUESTION_SETS, setOf, type QuestionSetFilter, type SetFields } from "@/data/questionSets.ts";
 import { useStoredState } from "@/lib/storage.ts";
-import type { Question } from "@/lib/types.ts";
 
 /** Bộ đề đang chọn, lưu trên máy và dùng chung cho Luyện tập, Thi thử, Ôn câu sai và Thống kê. */
 export function useQuestionSet() {
@@ -20,7 +19,7 @@ export function SetPicker({
   emptyLabel = "sắp có",
   showTarget = true,
 }: {
-  questions: Question[];
+  questions: SetFields[];
   value: QuestionSetFilter;
   onChange: (next: QuestionSetFilter) => void;
   emptyLabel?: string;

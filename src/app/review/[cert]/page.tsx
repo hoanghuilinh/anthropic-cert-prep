@@ -3,7 +3,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { Review } from "@/components/Review.tsx";
 import { CERTS, certSlug, getCert } from "@/data/certs.ts";
-import { QUESTIONS } from "@/data/questions/index.ts";
+import { QUESTION_META } from "@/data/questions/index.ts";
 
 export function generateStaticParams() {
   return CERTS.map((c) => ({ cert: certSlug(c.code) }));
@@ -27,5 +27,5 @@ export default async function ReviewPage({ params }: { params: Promise<{ cert: s
       </div>
     );
   }
-  return <Review cert={cert} questions={QUESTIONS[cert.code]} />;
+  return <Review cert={cert} questions={QUESTION_META[cert.code]} />;
 }

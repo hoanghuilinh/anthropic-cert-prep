@@ -4,7 +4,7 @@ import { Suspense } from "react";
 import { notFound } from "next/navigation";
 import { Practice } from "@/components/Practice.tsx";
 import { CERTS, certSlug, getCert } from "@/data/certs.ts";
-import { QUESTIONS } from "@/data/questions/index.ts";
+import { QUESTION_META } from "@/data/questions/index.ts";
 import type { CertCode } from "@/lib/types.ts";
 
 export function generateStaticParams() {
@@ -30,10 +30,10 @@ export default async function PracticePage({ params }: { params: Promise<{ cert:
     );
   }
 
-  const counts = Object.fromEntries(CERTS.map((c) => [c.code, QUESTIONS[c.code].length])) as Record<CertCode, number>;
+  const counts = Object.fromEntries(CERTS.map((c) => [c.code, QUESTION_META[c.code].length])) as Record<CertCode, number>;
   return (
     <Suspense fallback={<p className="empty">Đang tải…</p>}>
-      <Practice cert={cert} questions={QUESTIONS[cert.code]} counts={counts} />
+      <Practice cert={cert} questions={QUESTION_META[cert.code]} counts={counts} />
     </Suspense>
   );
 }

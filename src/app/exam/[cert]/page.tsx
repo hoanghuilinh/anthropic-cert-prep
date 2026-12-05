@@ -3,7 +3,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { Exam } from "@/components/Exam.tsx";
 import { CERTS, certSlug, getCert } from "@/data/certs.ts";
-import { QUESTIONS } from "@/data/questions/index.ts";
+import { QUESTION_META } from "@/data/questions/index.ts";
 
 export function generateStaticParams() {
   return CERTS.map((c) => ({ cert: certSlug(c.code) }));
@@ -17,7 +17,7 @@ export async function generateMetadata({ params }: { params: Promise<{ cert: str
 export default async function ExamPage({ params }: { params: Promise<{ cert: string }> }) {
   const cert = getCert((await params).cert);
   if (!cert) notFound();
-  if (cert.status === "soon" || QUESTIONS[cert.code].length === 0) {
+  if (cert.status === "soon" || QUESTION_META[cert.code].length === 0) {
     return (
       <div className="placeholder">
         <h1>{cert.code}: Sắp có</h1>
@@ -27,5 +27,5 @@ export default async function ExamPage({ params }: { params: Promise<{ cert: str
       </div>
     );
   }
-  return <Exam cert={cert} questions={QUESTIONS[cert.code]} />;
+  return <Exam cert={cert} questions={QUESTION_META[cert.code]} />;
 }

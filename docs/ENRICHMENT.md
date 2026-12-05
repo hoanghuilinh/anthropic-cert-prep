@@ -36,4 +36,4 @@ Lô mẫu chuẩn: `src/data/questions/ccao-f/team/0001-0020.json`.
 
 ## Lưu ý kích thước
 
-Mỗi câu đã làm giàu khoảng 6 KB (có cả giải thích gốc). Khi đủ 810 câu (~5 MB), các trang Luyện tập / Thi thử đang nhận toàn bộ câu hỏi qua props sẽ nặng. Khi vượt khoảng 200 câu team, nên chuyển sang tải theo domain hoặc theo lô (ví dụ đọc JSON tĩnh từ `public/` khi cần).
+Mỗi câu đã làm giàu khoảng 6 KB (có cả giải thích gốc). Vì vậy các trang Luyện tập, Thi thử, Ôn câu sai và Thống kê không nhận nội dung câu qua props: trang chỉ nhận danh mục nhẹ `QUESTION_META` (id, bộ đề, domain, đáp án, bài học, kiểu bẫy, đầu đề rút gọn), còn nội dung đầy đủ được tạo sẵn lúc build thành tệp tĩnh `/data/q/<id>` (`src/app/data/q/[id]/route.ts`) và tải khi cần qua `src/lib/questionLoader.ts` (tải trước 2 câu kế tiếp; Thi thử tải đủ đề trước khi bắt đầu tính giờ). Mỗi trang khoảng 420 KB HTML với 1228 câu (trước đây 5,7 MB). Thêm câu mới không cần sửa gì thêm; nếu thêm trường vào `QuestionMeta` thì trang sẽ nặng thêm theo số câu.

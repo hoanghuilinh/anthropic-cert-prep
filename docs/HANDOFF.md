@@ -28,11 +28,10 @@ Dành cho một phiên Claude Code mới trên máy khác, không có bộ nhớ
 
 ## Việc tiếp theo (theo thứ tự ưu tiên)
 
-1. **Tối ưu tải dữ liệu.** Trang Luyện tập và Thi thử đang nhận toàn bộ 1228 câu qua props; bản build của `/practice/ccao-f` khoảng 5,7 MB HTML. Nên chuyển sang tải theo bộ đề hoặc domain khi cần (ví dụ JSON tĩnh trong `public/`), xem mục "Lưu ý kích thước" trong `docs/ENRICHMENT.md`.
-2. Cân nhắc tỷ lệ domain của Thi thử: hiện chọn theo tỷ lệ số câu mỗi domain trong bộ đề đang lọc; so với tỷ lệ trong `docs/ccao-f-analysis.md`.
-3. Khi team gửi câu mới (811+): thêm file nguồn trong `data/source/`, mở rộng `enrich:prepare` để đọc file đó.
-4. Chứng chỉ tiếp theo (chỉ khi người dùng bảo bắt đầu): hỏi link nguồn bộ chính, rồi làm theo cấu trúc ở quyết định 5.
-5. Đăng nhập để đồng bộ tiến độ giữa nhiều máy.
+1. Cân nhắc tỷ lệ domain của Thi thử: hiện chọn theo tỷ lệ số câu mỗi domain trong bộ đề đang lọc; so với tỷ lệ trong `docs/ccao-f-analysis.md`.
+2. Khi team gửi câu mới (811+): thêm file nguồn trong `data/source/`, mở rộng `enrich:prepare` để đọc file đó.
+3. Chứng chỉ tiếp theo (chỉ khi người dùng bảo bắt đầu): hỏi link nguồn bộ chính, rồi làm theo cấu trúc ở quyết định 5.
+4. Đăng nhập để đồng bộ tiến độ giữa nhiều máy.
 
 ## Cài trên máy mới
 

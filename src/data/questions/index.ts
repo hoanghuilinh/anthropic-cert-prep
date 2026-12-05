@@ -1,4 +1,4 @@
-import type { CertCode, Question } from "@/lib/types.ts";
+import type { CertCode, Question, QuestionMeta } from "@/lib/types.ts";
 // CCAO-F, câu Claude tự viết: mỗi domain một file trong ccao-f/ai/
 import aiProjects from "./ccao-f/ai/projects-skills.json";
 import aiReliability from "./ccao-f/ai/reliability.json";
@@ -33,3 +33,41 @@ export const QUESTIONS: Record<CertCode, Question[]> = {
   "CCAR-F": ccarF as Question[],
   "CCAR-P": ccarP as Question[],
 };
+
+/** Mọi câu của mọi chứng chỉ theo id (id duy nhất toàn bộ dữ liệu). Dùng cho tệp tĩnh /data/q/<id>. */
+export const QUESTION_BY_ID: Map<string, Question> = new Map(
+  Object.values(QUESTIONS)
+    .flat()
+    .map((q) => [q.id, q]),
+);
+
+const PREVIEW_CHARS = 100;
+
+function preview(text: string): string {
+  if (text.length <= PREVIEW_CHARS) return text;
+  const cut = text.slice(0, PREVIEW_CHARS);
+  return cut.slice(0, cut.lastIndexOf(" ") > 60 ? cut.lastIndexOf(" ") : PREVIEW_CHARS).trimEnd() + "…";
+}
+
+export function toMeta(q: Question): QuestionMeta {
+  const m: QuestionMeta = {
+    id: q.id,
+    source: q.source,
+    domain: q.domain,
+    type: q.type,
+    answer: q.answer,
+    lessonRef: q.lessonRef,
+    trapTags: q.trapTags,
+    preview: preview(q.stem.en),
+  };
+  if (q.set) m.set = q.set;
+  return m;
+}
+
+/**
+ * Danh mục nhẹ của từng chứng chỉ, truyền cho các trang Luyện tập, Thi thử, Ôn câu sai, Thống kê
+ * thay vì toàn bộ câu hỏi (trước đây mỗi trang nặng khoảng 5,7 MB).
+ */
+export const QUESTION_META = Object.fromEntries(
+  Object.entries(QUESTIONS).map(([code, qs]) => [code, qs.map(toMeta)]),
+) as Record<CertCode, QuestionMeta[]>;

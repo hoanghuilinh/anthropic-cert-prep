@@ -35,10 +35,13 @@ export const QUESTION_SETS: QuestionSet[] = [
 /** Giá trị bộ lọc: một bộ đề hoặc tất cả. */
 export type QuestionSetFilter = QuestionSetId | "all";
 
-export function setOf(q: Question): QuestionSetId {
+/** Trường cần để xếp câu vào bộ đề (đủ với cả Question lẫn QuestionMeta). */
+export type SetFields = Pick<Question, "source" | "set">;
+
+export function setOf(q: SetFields): QuestionSetId {
   return q.set ?? (q.source === "ai" ? "claude" : q.source === "extra" ? "extra" : "core");
 }
 
-export function filterBySet(questions: Question[], filter: QuestionSetFilter): Question[] {
+export function filterBySet<T extends SetFields>(questions: T[], filter: QuestionSetFilter): T[] {
   return filter === "all" ? questions : questions.filter((q) => setOf(q) === filter);
 }
