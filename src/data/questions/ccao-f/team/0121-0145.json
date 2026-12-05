@@ -929,7 +929,7 @@
         "option": "more thorough but slower and uses more of the limit"
       }
     ],
-    "tip": "Đề có \"chọn model và effort\" thì nhớ: model là trần năng lực, effort là mức cố gắng; mặc định Sonnet, effort cao thì chậm và tốn giới hạn hơn.",
+    "tip": "Đề có \"chọn model và effort\" thì nhớ: model là trần năng lực, effort là mức cố gắng; mặc định Sonnet, effort cao thì chậm và tốn giới hạn hơn. (Ứng dụng hiện để Opus làm mặc định trên gói trả phí, nhưng đề vẫn coi Sonnet là lựa chọn hằng ngày.)",
     "asks": "Hiểu đúng quan hệ giữa model, effort và giới hạn sử dụng.",
     "lessonRef": "models-context/effort-and-thinking",
     "trapTags": [

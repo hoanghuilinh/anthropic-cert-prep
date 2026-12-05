@@ -47,7 +47,7 @@
         "option": "simple per record"
       }
     ],
-    "tip": "Đề có \"khối lượng lớn + đơn giản + cần nhanh, rẻ\" thì chọn Haiku. \"Quan trọng, nhiều bước suy luận\" thì chọn Opus. Còn lại mặc định Sonnet.",
+    "tip": "Đề có \"khối lượng lớn + đơn giản + cần nhanh, rẻ\" thì chọn Haiku. \"Quan trọng, nhiều bước suy luận\" thì chọn Opus. Việc thường ngày có brief rõ thì Sonnet là đủ.",
     "asks": "Dòng model phù hợp cho việc phân loại hàng loạt, đơn giản.",
     "lessonRef": "models-context/choosing-a-model",
     "trapTags": [
@@ -268,7 +268,7 @@
     "domain": "models-context",
     "type": "single",
     "stem": {
-      "en": "A new team is setting a default model for everyday drafting, summarizing, and analysis. Some tasks are very simple and a few are high-stakes and complex. Which guidance is most sensible?",
+      "en": "A new team is writing model guidance for everyday drafting, summarizing, and analysis. Some tasks are very simple and a few are high-stakes and complex. Which guidance is most sensible?",
       "vi": "Một nhóm mới đang chọn model mặc định cho việc soạn thảo, tóm tắt và phân tích hằng ngày. Một số việc rất đơn giản, một vài việc quan trọng và phức tạp. Hướng dẫn nào hợp lý nhất?"
     },
     "options": [
@@ -292,9 +292,9 @@
       },
       {
         "key": "D",
-        "en": "Default to Sonnet, using Haiku for simple bulk work and Opus for complex, high-stakes work.",
-        "vi": "Mặc định dùng Sonnet, Haiku cho việc đơn giản khối lượng lớn và Opus cho việc phức tạp, rủi ro cao.",
-        "why": "Đúng. Sonnet cân bằng cho việc thường ngày; điều chỉnh lên hoặc xuống theo độ khó và mức quan trọng."
+        "en": "Match each task to a model: Haiku for simple bulk work, Opus for complex, high-stakes work.",
+        "vi": "Chọn model theo từng việc: Haiku cho việc đơn giản khối lượng lớn, Opus cho việc phức tạp, rủi ro cao.",
+        "why": "Đúng. Không có model hợp với mọi việc; chọn theo độ khó và mức quan trọng, và thử tăng effort trước khi đổi sang model mạnh hơn."
       }
     ],
     "answer": [
@@ -303,10 +303,10 @@
     "keywords": [
       {
         "stem": "everyday drafting, summarizing, and analysis",
-        "option": "Default to Sonnet"
+        "option": "Match each task to a model"
       }
     ],
-    "tip": "Mặc định Sonnet; đơn giản, số lượng lớn thì Haiku; phức tạp, quan trọng thì Opus. \"Cho mọi việc\" là bẫy.",
+    "tip": "Chọn model theo từng việc: đơn giản, số lượng lớn thì Haiku; phức tạp, quan trọng thì Opus. \"Cho mọi việc\" là bẫy.",
     "asks": "Nguyên tắc chọn model mặc định và khi nào đổi model.",
     "lessonRef": "models-context/choosing-a-model",
     "trapTags": [
@@ -357,7 +357,7 @@
         "key": "D",
         "en": "Opus, because the task is complex, high-stakes, and one-off.",
         "vi": "Opus, vì việc phức tạp, quan trọng và chỉ làm một lần.",
-        "why": "Đúng. Việc khó, hệ quả lớn, khối lượng ít: hợp với model mạnh nhất."
+        "why": "Đúng. Việc khó, hệ quả lớn, làm một lần: hợp với model mạnh như Opus."
       }
     ],
     "answer": [

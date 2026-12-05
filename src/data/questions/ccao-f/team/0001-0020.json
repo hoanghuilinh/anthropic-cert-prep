@@ -315,7 +315,7 @@
         "option": "default for most everyday drafting and analysis"
       }
     ],
-    "tip": "Các dòng model là đánh đổi, không phải bậc thang: mặc định Sonnet, quan trọng và phức tạp thì Opus, khối lượng lớn và đơn giản thì Haiku.",
+    "tip": "Các dòng model là đánh đổi, không phải bậc thang: mặc định Sonnet, quan trọng và phức tạp thì Opus, khối lượng lớn và đơn giản thì Haiku. (Ứng dụng hiện để Opus làm mặc định trên gói trả phí, nhưng đề vẫn coi Sonnet là lựa chọn hằng ngày.)",
     "asks": "Nguyên tắc chọn giữa Haiku, Sonnet và Opus.",
     "lessonRef": "models-context/choosing-a-model",
     "trapTags": [
