@@ -10,7 +10,8 @@
     "typecheck": "tsc --noEmit",
     "validate": "node --experimental-strip-types --no-warnings scripts/validate-questions.ts",
     "enrich:prepare": "node --experimental-strip-types --no-warnings scripts/enrich/prepare-batch.ts",
-    "enrich:progress": "node --experimental-strip-types --no-warnings scripts/enrich/progress.ts"
+    "enrich:progress": "node --experimental-strip-types --no-warnings scripts/enrich/progress.ts",
+    "audit:vi": "node scripts/audit-vi-length.mjs"
   },
   "dependencies": {
     "next": "16.5.0",

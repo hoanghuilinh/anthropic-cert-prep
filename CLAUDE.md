@@ -26,6 +26,7 @@ npm run validate         # kiểm tra câu hỏi, bài học (chạy tự độn
 npm run build
 npm run enrich:prepare -- 21 45   # tạo nháp một lô câu team
 npm run enrich:progress           # cập nhật docs/ENRICHMENT-PROGRESS.md
+npm run audit:vi                  # đo bản tiếng Việt có làm lộ đáp án qua độ dài không
 ```
 
 ## Cấu trúc
@@ -42,7 +43,7 @@ npm run enrich:progress           # cập nhật docs/ENRICHMENT-PROGRESS.md
 - `data/source/ccao-f-810.json`: 810 câu gốc của team (dữ liệu thô, xem `data/source/README.md`).
 - `data/source/ccao-f-extra-118.json`: 118 câu gốc của bộ sưu tầm (dữ liệu thô).
 - `data/drafts/`: nháp lô đang làm giàu (không vào app).
-- `scripts/validate-questions.ts`, `scripts/enrich/`.
+- `scripts/validate-questions.ts`, `scripts/enrich/`, `scripts/audit-vi-length.mjs`.
 - `docs/`: `HANDOFF.md`, `NUMBERING.md`, `ENRICHMENT.md`, `ENRICHMENT-PROGRESS.md`, `ccao-f-analysis.md`.
 
 ## Schema câu hỏi (rút gọn, xem `src/lib/types.ts`)

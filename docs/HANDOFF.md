@@ -1,13 +1,19 @@
-# Bàn giao (cập nhật 2026-12-05)
+# Bàn giao (cập nhật 2026-12-05, cuối ngày)
 
-Dành cho một phiên Claude Code mới trên máy khác, không có bộ nhớ hay hội thoại trước. Đọc `CLAUDE.md` trước, rồi file này.
+Dành cho một phiên Claude Code mới (máy khác hoặc tài khoản khác), không có bộ nhớ hay hội thoại trước. Đọc `CLAUDE.md` trước, rồi file này. Mọi thứ cần biết đều nằm trong repo; không phụ thuộc vào bộ nhớ (memory) của phiên cũ.
 
-## Trạng thái hiện tại
+## 1. Trạng thái hiện tại
 
-- Web: https://anthropic-cert-prep.vercel.app/ (tự deploy khi push `main`, không có biến môi trường).
-- CCAO-F có đủ tính năng: Luyện tập (lọc theo domain `?domain=`, theo bài `?lesson=`, nhảy tới câu `?q=`), Thi thử (20 câu / 25 phút hoặc 40 câu / 50 phút, mốc tham khảo 70%), Ôn câu sai (lặp lại 1/3/7 ngày), Flashcard thuật ngữ, Bài học (29 bài, 3–5 phút), Thuật ngữ (52), Thống kê (mức sẵn sàng có công thức minh bạch). Tiến độ lưu ở localStorage.
-- Bộ lọc bộ đề (`SetPicker`) có ở Luyện tập, Thi thử, Ôn câu sai và Thống kê; lựa chọn dùng chung giữa các trang, lịch sử thi ghi lại bộ đề.
-- Ngân hàng câu CCAO-F: **1228 câu**, chia ba bộ đề (`src/data/questionSets.ts`):
+- Web: https://anthropic-cert-prep.vercel.app/ (tự deploy khi push `main`, không có biến môi trường). Repo public: https://github.com/hoanghuilinh/anthropic-cert-prep.
+- CCAO-F có đủ tính năng:
+  - **Luyện tập:** lọc theo domain `?domain=`, theo bài `?lesson=`, nhảy tới câu `?q=`.
+  - **Thi thử:** 20 câu / 25 phút hoặc 40 câu / 50 phút, mốc tham khảo 70%.
+  - **Ôn câu sai:** lặp lại ngắt quãng 1/3/7 ngày.
+  - **Flashcard** thuật ngữ, **Bài học** (29 bài, 3–5 phút), **Thuật ngữ** (52).
+  - **Thống kê:** mức sẵn sàng, có công thức minh bạch.
+  - Tiến độ học lưu ở localStorage.
+- Bộ lọc bộ đề (`SetPicker`) có ở Luyện tập, Thi thử, Ôn câu sai và Thống kê. Lựa chọn dùng chung giữa các trang; lịch sử thi ghi lại bộ đề.
+- Ngân hàng câu CCAO-F có **1228 câu**, chia ba bộ đề (`src/data/questionSets.ts`):
 
   | Bộ đề | Số câu | Id | Ghi chú |
   |---|---|---|---|
@@ -15,25 +21,95 @@ Dành cho một phiên Claude Code mới trên máy khác, không có bộ nhớ
   | Bộ đề sưu tầm | 118 | `ccao-f-x-001…118` | Đã làm giàu đủ. |
   | Claude biên soạn | 300 | `ccao-f-ai-001…300` | Đủ mục tiêu, đúng đích domain. Phân bổ, chuẩn chất lượng và ghi chú từng lô: `docs/ccao-f-analysis.md`. |
 
-- Dữ liệu thô: `data/source/ccao-f-810.json` (810 câu team), `data/source/ccao-f-extra-118.json` (118 câu sưu tầm).
+- Dữ liệu thô: `data/source/ccao-f-810.json` (810 câu team) và `data/source/ccao-f-extra-118.json` (118 câu sưu tầm).
 - Bốn chứng chỉ còn lại (CCAR-F, CCAR-P, CCDV-F, CCDV-P) đang để "Sắp có".
 
-## Quyết định đã chốt
+## 2. Đã làm trong phiên 2026-12-05
 
-1. Bộ 810 câu là của team người dùng, nhãn "Đề thi thực" chỉ là nhãn nội bộ; công ty cho phép công bố miễn phí. Được đưa nguyên văn vào repo.
-2. Đánh số: câu team giữ số gốc (`ccao-f-001…810`), câu team thêm sau từ 811; câu Claude viết dùng `ccao-f-ai-…` (câu viết thêm sau từ 301); câu sưu tầm dùng `ccao-f-x-…`. Không đánh số lại, không dùng lại số. Chi tiết: `docs/NUMBERING.md`.
-3. Làm giàu câu team: giữ nghĩa, đáp án và chữ tiếng Anh gốc; chỉ sửa lỗi hiển thị và ghi `original.notes`. Chuẩn: `docs/ENRICHMENT.md`.
-4. Bộ Claude biên soạn phải giống đề thật: phương án sai hợp lý, đáp án đúng chia đều A/B/C/D, đáp án đúng chỉ dài nhất ở khoảng 15–20% câu chọn 1 (hiện 34/221).
-5. Làm xong CCAO-F rồi mới sang chứng chỉ khác. Mỗi chứng chỉ sau có cùng cấu trúc ba bộ đề: bộ chính (người dùng sẽ đưa link nguồn), bộ Claude biên soạn (khoảng 300 câu), bộ sưu tầm (từ file HTML người dùng đã có).
+| Commit | Nội dung |
+|---|---|
+| `49af11f` … `1628726` | Bộ Claude biên soạn, câu 176–300 (mỗi lô 25 câu một commit). Bộ đạt 300 câu. |
+| `c8bb138` | Duyệt bộ Claude: sửa câu ai-239 (tính năng không có trong tài liệu chính thức), thêm nguồn cho ai-247. |
+| `3a040b4` | **Tối ưu tải dữ liệu.** Các trang Luyện tập, Thi thử, Ôn câu sai, Thống kê chỉ nhận danh mục nhẹ `QUESTION_META`. Nội dung đầy đủ là tệp tĩnh `/data/q/<id>` (`src/app/data/q/[id]/route.ts`), tải khi cần qua `src/lib/questionLoader.ts`. Mỗi trang giảm từ 5,7 MB xuống khoảng 420 KB. Chi tiết: mục "Lưu ý kích thước" trong `docs/ENRICHMENT.md`. |
+| `ceb8c2f` | **Duyệt toàn bộ 1228 câu**, xem chi tiết bên dưới. |
+| `9bf0858` | Câu 574: bản gốc chỉ có tiếng Việt. Đã viết `stem.en` và `options[].en` bằng tiếng Anh (dịch từ bản Việt, ghi trong `original.notes`). Validator bỏ qua việc so chữ gốc cho riêng câu này (`EN_TRANSLATED_FROM_VI` trong `scripts/validate-questions.ts`). |
+| (commit bàn giao) | Thêm `npm run audit:vi` (`scripts/audit-vi-length.mjs`) và viết lại file này. |
 
-## Việc tiếp theo (theo thứ tự ưu tiên)
+**Kết quả duyệt 1228 câu (`ceb8c2f`):**
 
-1. Cân nhắc tỷ lệ domain của Thi thử: hiện chọn theo tỷ lệ số câu mỗi domain trong bộ đề đang lọc; so với tỷ lệ trong `docs/ccao-f-analysis.md`.
-2. Khi team gửi câu mới (811+): thêm file nguồn trong `data/source/`, mở rộng `enrich:prepare` để đọc file đó.
-3. Chứng chỉ tiếp theo (chỉ khi người dùng bảo bắt đầu): hỏi link nguồn bộ chính, rồi làm theo cấu trúc ở quyết định 5.
-4. Đăng nhập để đồng bộ tiến độ giữa nhiều máy.
+- **Lỗi lớn:** bản tiếng Việt của đáp án sai bị rút gọn, còn đáp án đúng thì dịch đủ, nên chọn câu tiếng Việt dài nhất là đoán được đáp án (bộ chính 65%, bộ Claude 54%, bộ sưu tầm 100%). Cách sửa:
+  - Dịch lại đầy đủ mọi đáp án của 861 câu, và cả đề của bộ sưu tầm.
+  - Cân lại 148 câu mà đáp án đúng vẫn dài hơn hẳn.
+  - Kết quả: tỷ lệ "đáp án đúng dài hơn mọi đáp án sai trên 10%" giờ ngang với bản tiếng Anh. Kiểm tra lại bất cứ lúc nào bằng `npm run audit:vi`.
+- **Giải thích:** viết lại 321 giải thích (`why`) quá ngắn thành 1–2 câu nói rõ vì sao.
+- **Link nguồn:** 112/112 link còn sống (HTTP 200).
+- **Chuẩn mới** đã ghi vào `docs/ENRICHMENT.md`: dịch mọi đáp án với cùng mức chi tiết; `why` khoảng 15–40 từ.
 
-## Cài trên máy mới
+## 3. Quyết định đã chốt
+
+1. Bộ 810 câu là của team người dùng; nhãn "Đề thi thực" chỉ là nhãn nội bộ. Công ty cho phép công bố miễn phí, nên được đưa nguyên văn vào repo.
+2. **Đánh số** (chi tiết: `docs/NUMBERING.md`). Không đánh số lại, không dùng lại số.
+   - Câu team giữ số gốc (`ccao-f-001…810`); câu team thêm sau bắt đầu từ 811.
+   - Câu Claude viết dùng `ccao-f-ai-…`; câu viết thêm sau bắt đầu từ 301.
+   - Câu sưu tầm dùng `ccao-f-x-…`.
+3. **Câu team và câu sưu tầm:** giữ nghĩa, đáp án và chữ tiếng Anh gốc. Validator so `options[].en` với dữ liệu thô và báo lỗi nếu khác, nên kể cả lỗi chính tả trong bản gốc cũng giữ nguyên (ví dụ x-061 "team member’s store"). Chỉ sửa lỗi hiển thị và ghi vào `original.notes`. Chuẩn: `docs/ENRICHMENT.md`.
+4. **Bộ Claude biên soạn** phải tốt nhất và giống đề thật, vì người học có thể dựa vào bộ này nhiều nhất:
+   - Phương án sai hợp lý.
+   - Đáp án đúng chia đều A/B/C/D.
+   - Đáp án đúng chỉ dài nhất ở khoảng 15–20% câu chọn 1.
+   - Kiểm chứng sự thật theo tài liệu chính thức của Anthropic.
+   - Được đề xuất thêm câu (vượt 300) hoặc tính năng giống đề thật nếu có lý do.
+5. **Làm xong CCAO-F rồi mới sang chứng chỉ khác.** Không tự bắt đầu chứng chỉ khác. Mỗi chứng chỉ sau có cùng cấu trúc:
+   - **Bộ chính:** Claude lấy bằng trình duyệt từ trang nxskillup.ntq.solutions (người dùng sẽ đưa link khi tới lúc), giống bộ 810 câu CCAO-F.
+   - **Bộ Claude biên soạn:** khoảng 300 câu.
+   - **Bộ sưu tầm:** từ file HTML người dùng có (`Downloads/Claude Cert Practice.html` trên máy người dùng: CCAR-F 182, CCAR-P 119, Developer Foundation 85, Developer Professional 208 câu). Nếu không thấy file thì hỏi người dùng.
+6. **Câu gốc chỉ có tiếng Việt:** viết bản tiếng Anh, ghi vào `original.notes`, và thêm số câu vào `EN_TRANSLATED_FROM_VI` (đã làm với câu 574).
+
+## 4. Việc chưa làm, cần kiểm tra
+
+- [ ] **Kiểm tra web thật** sau các deploy `ceb8c2f` và `9bf0858`:
+  - Mở `/practice/ccao-f?q=ccao-f-574` ở chế độ "Luyện đọc tiếng Anh".
+  - Mở vài câu bộ sưu tầm (ví dụ `?q=ccao-f-x-004`), xem bản dịch mới.
+- [ ] **Độ dài bản dịch còn chênh nhẹ:** tính cả chênh rất nhỏ thì đáp án đúng tiếng Việt vẫn dài nhất nhiều hơn tiếng Anh (bộ chính 213/602 so với 117/602; bộ Claude 79/221 so với 32/221). `npm run audit:vi` còn liệt kê khoảng 10 câu mà chỉ bản tiếng Việt lộ đáp án (chênh trên 10%). Có thể cân lại các câu đó.
+- [ ] **Câu bộ sưu tầm có đáp án dễ tranh cãi:** x-065, x-076, x-077, x-078, x-107. Đã đọc lại; đáp án theo bản gốc và giải thích hợp lý, nên giữ nguyên. Nếu người học báo lỗi thì xem lại.
+- [ ] **Câu 327 (team):** đề chọn nhiều nhưng có câu "Each correct answer presents a complete solution" (chữ gốc). Giữ nguyên theo quy tắc.
+- [ ] **Chưa duyệt nội dung 29 bài học và 52 thuật ngữ:** đúng sự thật theo tài liệu Anthropic, bản dịch, link.
+- [ ] **Chưa duyệt toàn bộ giao diện trên web thật:** mọi trang, giao diện mobile, chế độ tối.
+- [ ] **Chưa có eslint** (không có `eslint.config.*`, không có `npm run lint`). Hiện chỉ có `tsc` qua build.
+
+## 5. Đề xuất (theo thứ tự ưu tiên)
+
+1. **Duyệt bài học và thuật ngữ:** cùng mức kỹ như đã duyệt câu hỏi. Kiểm chứng tính năng và giới hạn theo trang Help Center và docs chính thức.
+2. **Duyệt giao diện trên web thật:** desktop và mobile, chế độ Song ngữ và chỉ tiếng Anh, Thi thử (bắt đầu, làm dở, tải lại trang, nộp, xem lại), Ôn câu sai, Thống kê.
+3. **Đưa kiểm tra độ dài vào validator** (cảnh báo, chưa chặn build). Mục đích: lô câu sau, kể cả chứng chỉ khác, không lặp lại lỗi bản dịch làm lộ đáp án. Logic đã có trong `scripts/audit-vi-length.mjs`.
+4. **Tỷ lệ domain của Thi thử:** hiện chọn theo tỷ lệ số câu mỗi domain trong bộ đề đang lọc. Nên so với tỷ lệ đích trong `docs/ccao-f-analysis.md` và cân nhắc dùng tỷ lệ đích.
+5. **Xáo thứ tự đáp án ở Thi thử:** để học viên không nhớ vị trí. Lưu ý: một số `why` của bộ sưu tầm nhắc chữ cái đáp án ("(B)", "(D)"), cần sửa các chỗ đó trước.
+6. **Khi team gửi câu mới (811+):** thêm file nguồn trong `data/source/`, mở rộng `enrich:prepare` để đọc file đó.
+7. **Chứng chỉ tiếp theo:** chỉ khi người dùng bảo bắt đầu. Hỏi link nxskillup, rồi làm theo quyết định 5.
+8. **Đăng nhập để đồng bộ tiến độ** giữa nhiều máy (hiện chỉ có localStorage).
+
+## 6. Công cụ hay dùng
+
+```bash
+npm run validate      # kiểm tra câu hỏi, bài học (chạy tự động trong build)
+npm run build         # build production (cần trước khi commit dữ liệu)
+npm run audit:vi      # đo bản tiếng Việt có làm lộ đáp án qua độ dài không
+npm run enrich:prepare -- 21 45   # tạo nháp một lô câu team
+npm run enrich:progress           # cập nhật docs/ENRICHMENT-PROGRESS.md
+npx next start -p 3100            # chạy bản build để thử trên trình duyệt
+```
+
+**Cách làm việc với khối lượng lớn** (đã dùng khi dịch lại 861 câu):
+
+1. Viết script tách các câu cần sửa thành lô 40–50 câu (JSON) trong thư mục tạm.
+2. Viết một file hướng dẫn chung, giao mỗi lô cho một subagent. Subagent chỉ ghi file kết quả, không sửa repo.
+3. Ghép kết quả bằng script, có kiểm tra (đủ key, dấu câu, không gạch ngang dài).
+4. Đo lại, chạy `npm run validate` và `npm run build`, rồi commit.
+
+**Lưu ý kỹ thuật:**
+- File dữ liệu dùng xuống dòng LF hoặc CRLF tuỳ file. Khi sửa bằng script, giữ nguyên kiểu xuống dòng và thụt lề 2 dấu cách.
+
+## 7. Cài trên máy mới
 
 1. Cài Node.js LTS (22.6 trở lên) và Git.
 2. ```bash
@@ -45,14 +121,14 @@ Dành cho một phiên Claude Code mới trên máy khác, không có bộ nhớ
 3. Mở http://localhost:3000.
 4. Mỗi lần làm: `git pull` trước, push khi xong.
 
-## PROMPT để dán vào phiên Claude Code mới
+## 8. PROMPT để dán vào phiên Claude Code mới
 
 ```
-Đây là dự án anthropic-cert-prep: web miễn phí luyện thi chứng chỉ Claude cho người Việt (Next.js + TypeScript, deploy Vercel). Hãy luôn trả lời bằng tiếng Việt.
+Đây là dự án anthropic-cert-prep: web miễn phí luyện thi chứng chỉ Claude cho người Việt (Next.js 16 + TypeScript, deploy Vercel tự động khi push main). Repo: https://github.com/hoanghuilinh/anthropic-cert-prep. Hãy luôn trả lời bằng tiếng Việt, giữ thuật ngữ tiếng Anh.
 
-Bắt đầu bằng: git pull. Sau đó đọc CLAUDE.md và docs/HANDOFF.md để nắm trạng thái và việc tiếp theo.
+Bắt đầu bằng: git pull. Sau đó đọc CLAUDE.md và docs/HANDOFF.md (đặc biệt mục 3 "Quyết định đã chốt", mục 4 "Việc chưa làm, cần kiểm tra" và mục 5 "Đề xuất").
 
-Việc hôm nay: <ghi việc cần làm, ví dụ "làm mục 1 trong Việc tiếp theo: tối ưu tải dữ liệu cho trang Luyện tập và Thi thử">.
+Việc hôm nay: <ghi việc cần làm, ví dụ "làm mục 4: kiểm tra web thật sau deploy, rồi làm đề xuất 1: duyệt 29 bài học và 52 thuật ngữ">.
 
-Quy tắc: mọi thay đổi dữ liệu phải qua npm run validate và npm run build trước khi commit; commit nhỏ theo từng phần và push ngay sau khi build sạch. Sau mỗi phần, báo ngắn: đã làm gì, commit nào, đã push chưa, có gì cần tôi quyết định.
+Quy tắc: mọi thay đổi dữ liệu phải qua npm run validate và npm run build trước khi commit; commit nhỏ theo từng phần và push ngay sau khi build sạch; không tự bắt đầu chứng chỉ khác. Sau mỗi phần, báo ngắn: đã làm gì, commit nào, đã push chưa, có gì cần tôi quyết định. Khi xong việc, cập nhật docs/HANDOFF.md.
 ```
