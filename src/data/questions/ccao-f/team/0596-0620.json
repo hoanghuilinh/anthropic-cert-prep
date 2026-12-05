@@ -18,25 +18,25 @@
       {
         "key": "A",
         "en": "Comments that disagree with the main finding should be removed, so the final report gives leadership one clear message",
-        "vi": "Nên bỏ các góp ý trái với phát hiện chính để báo cáo có một thông điệp rõ ràng.",
+        "vi": "Nên bỏ các góp ý trái với phát hiện chính, để báo cáo cuối cùng cho ban lãnh đạo một thông điệp rõ ràng",
         "why": "Sai. Giấu bằng chứng bác bỏ nhận định; thông điệp rõ dựa trên bằng chứng chọn lọc là gây hiểu lầm."
       },
       {
         "key": "B",
         "en": "The summary makes an unsupported age-based generalization and overlooks the contradicting evidence about unclear role expectations",
-        "vi": "Bản tóm tắt khái quát hoá theo tuổi không có căn cứ và bỏ qua bằng chứng trái chiều về kỳ vọng vai trò không rõ.",
+        "vi": "Bản tóm tắt đưa ra một khái quát hoá theo độ tuổi không có căn cứ và bỏ qua bằng chứng trái chiều về kỳ vọng vai trò không rõ ràng",
         "why": "Đúng. Nhận định không khớp nguồn, và vấn đề thật bị thay bằng một định kiến."
       },
       {
         "key": "C",
         "en": "The summary is acceptable, since broad demographic patterns help leadership more than a review of individual comments",
-        "vi": "Bản tóm tắt chấp nhận được, vì xu hướng nhân khẩu học giúp lãnh đạo hơn là xem từng góp ý.",
+        "vi": "Bản tóm tắt chấp nhận được, vì các xu hướng nhân khẩu học rộng giúp ích cho lãnh đạo hơn là việc xem xét từng góp ý riêng lẻ",
         "why": "Sai. Xu hướng chỉ có ích khi bằng chứng hỗ trợ; ở đây không, lại có thể gây đối xử bất công."
       },
       {
         "key": "D",
         "en": "Claude left out the percentage of comments from each age group, so the summary cannot show how widespread the pattern is",
-        "vi": "Claude thiếu tỷ lệ góp ý theo nhóm tuổi nên không cho thấy mức độ phổ biến.",
+        "vi": "Claude bỏ sót tỷ lệ phần trăm góp ý của từng nhóm tuổi, nên bản tóm tắt không thể cho thấy xu hướng này phổ biến đến mức nào",
         "why": "Sai. Thêm số chỉ làm chính xác hơn một nhận định dữ liệu không hỗ trợ."
       }
     ],
@@ -90,25 +90,25 @@
       {
         "key": "A",
         "en": "Keep adding to the same chat, since every earlier message stays fully available to Claude however long the conversation becomes",
-        "vi": "Tiếp tục thêm vào chat đó, vì mọi tin nhắn trước vẫn đầy đủ với Claude dù dài đến đâu.",
+        "vi": "Tiếp tục thêm vào cùng chat đó, vì mọi tin nhắn trước vẫn luôn đầy đủ với Claude dù cuộc trò chuyện dài đến đâu",
         "why": "Sai. Ngữ cảnh có giới hạn; câu trả lời mơ hồ cho thấy chi tiết đầu đã kém sẵn có."
       },
       {
         "key": "B",
         "en": "Delete the chat and start again from scratch, carrying over none of the documents or earlier decisions",
-        "vi": "Xoá chat và làm lại từ đầu, không mang theo tài liệu hay quyết định nào.",
+        "vi": "Xoá chat và làm lại từ đầu, không mang theo tài liệu hay quyết định nào trước đó",
         "why": "Sai. Vứt bỏ quyết định và tài liệu nhóm còn cần."
       },
       {
         "key": "C",
         "en": "Put the reference documents in a Project, and start a new chat there with a short summary of current decisions",
-        "vi": "Đưa tài liệu tham khảo vào một Project và mở chat mới ở đó với bản tóm tắt ngắn các quyết định hiện tại.",
+        "vi": "Đưa các tài liệu tham khảo vào một Project, và mở một chat mới ở đó với bản tóm tắt ngắn các quyết định hiện tại",
         "why": "Đúng. Tài liệu có chỗ ở bền vững, chat mới mang theo điều quan trọng, bỏ phần rác."
       },
       {
         "key": "D",
         "en": "Turn on memory, so that Claude recalls the early documents in full detail and drops the abandoned options from the chat",
-        "vi": "Bật memory để Claude nhớ đầy đủ tài liệu đầu và bỏ các phương án đã bỏ.",
+        "vi": "Bật memory, để Claude nhớ lại các tài liệu đầu tiên với đầy đủ chi tiết và bỏ các phương án đã bị loại khỏi chat",
         "why": "Sai. Memory không được thiết kế để giữ trọn tài liệu hay dọn một cuộc trò chuyện."
       }
     ],
@@ -166,25 +166,25 @@
       {
         "key": "A",
         "en": "Read the draft and confirm the recipient and the date before approving the send.",
-        "vi": "Đọc bản nháp và xác nhận người nhận cùng ngày trước khi đồng ý gửi.",
+        "vi": "Đọc bản nháp và xác nhận người nhận cùng ngày giao hàng trước khi đồng ý cho gửi.",
         "why": "Đúng. Bước xin phép chính là lúc người duyệt; kiểm trước khi hành động rời khỏi tay mình."
       },
       {
         "key": "B",
         "en": "Approve the request, then review the sent email and send a correction if needed.",
-        "vi": "Đồng ý gửi, rồi xem email đã gửi và gửi đính chính nếu cần.",
+        "vi": "Đồng ý cho gửi, rồi xem lại email đã gửi và gửi đính chính nếu cần.",
         "why": "Sai. Gửi rồi thì đã tới hộp thư người nhận; xem sau chỉ ghi nhận lỗi."
       },
       {
         "key": "C",
         "en": "Ask Claude to recheck its own draft and approve once it reports no errors.",
-        "vi": "Nhờ Claude tự kiểm lại bản nháp và đồng ý khi nó báo không có lỗi.",
+        "vi": "Nhờ Claude tự kiểm tra lại bản nháp của nó và đồng ý gửi khi nó báo không có lỗi.",
         "why": "Sai. Chỉ lặp lại phán đoán của model."
       },
       {
         "key": "D",
         "en": "Send the draft to the company's legal team for review before it goes out.",
-        "vi": "Gửi bản nháp cho bộ phận pháp chế duyệt trước.",
+        "vi": "Gửi bản nháp cho bộ phận pháp chế của công ty duyệt trước khi email được gửi đi.",
         "why": "Sai. Xác nhận ngày giao hàng là việc rủi ro thấp; tự đọc kỹ là đủ."
       }
     ],
@@ -235,7 +235,7 @@
         "key": "A",
         "en": "Save the steps in a note and paste them into each new conversation.",
         "vi": "Lưu các bước vào ghi chú và dán vào mỗi cuộc trò chuyện mới.",
-        "why": "Sai. Vẫn là làm tay lặp lại."
+        "why": "Sai. Lưu quy trình vào ghi chú rồi dán vào từng cuộc trò chuyện vẫn là làm tay lặp lại, đúng cái cô muốn bỏ, nên chưa phải cách lưu để quy trình tự áp dụng."
       },
       {
         "key": "B",
@@ -302,26 +302,26 @@
       {
         "key": "A",
         "en": "Request a revised recommendation that addresses the equipment-transfer costs and longer collection journeys, explains their effect on the trade-offs, and incorporates that evidence before the cooperative relies on it",
-        "vi": "Yêu cầu đề xuất sửa lại có xét chi phí chuyển thiết bị và quãng đường thu gom dài hơn, giải thích ảnh hưởng tới đánh đổi, và đưa bằng chứng đó vào trước khi hợp tác xã dựa vào.",
+        "vi": "Yêu cầu một đề xuất sửa lại có xét đến chi phí chuyển thiết bị và quãng đường thu gom dài hơn, giải thích ảnh hưởng của chúng tới các đánh đổi, và đưa bằng chứng đó vào trước khi hợp tác xã dựa vào đề xuất",
         "why": "Đúng. Phân tích phải cân cả mặt trái trong chính nguồn đã dùng."
       },
       {
         "key": "B",
         "en": "Approve the packing-station recommendation for use, and add an appendix that sets out the equipment-transfer costs and longer collection journeys for readers who want the detail",
-        "vi": "Duyệt đề xuất để dùng và thêm phụ lục nêu chi phí chuyển thiết bị và quãng đường thu gom.",
+        "vi": "Duyệt đề xuất về các trạm đóng gói để dùng, và thêm một phụ lục nêu chi phí chuyển thiết bị và quãng đường thu gom dài hơn cho những độc giả muốn xem chi tiết",
         "why": "Sai. Phụ lục ghi nhận nhưng lập luận chính vẫn chọn lọc."
       },
       {
         "key": "C",
         "en": "Accept the conclusion, since the passages Claude selected all accurately support centralization",
-        "vi": "Chấp nhận kết luận vì các đoạn Claude chọn đều hỗ trợ chính xác việc tập trung hoá.",
+        "vi": "Chấp nhận kết luận, vì các đoạn Claude chọn đều hỗ trợ chính xác cho việc tập trung hoá",
         "why": "Sai. Trích đúng vẫn có thể cộng lại thành lập luận một chiều."
       },
       {
         "key": "D",
         "en": "Ask Claude to add more supporting evidence on the operating savings and to express stronger confidence in centralization, so that the recommendation is better justified when the cooperative's board reviews it next month",
-        "vi": "Nhờ Claude thêm bằng chứng tiết kiệm và nói chắc hơn về tập trung hoá.",
-        "why": "Sai. Mất cân bằng càng lớn."
+        "vi": "Nhờ Claude thêm bằng chứng ủng hộ về khoản tiết kiệm vận hành và thể hiện sự chắc chắn mạnh hơn về việc tập trung hoá, để đề xuất có cơ sở tốt hơn khi hội đồng của hợp tác xã xem xét vào tháng tới",
+        "why": "Sai. Thêm bằng chứng tiết kiệm và tỏ ra tự tin hơn chỉ làm lập luận lệch thêm, trong khi chi phí chuyển thiết bị và quãng đường thu gom dài hơn vẫn bị bỏ qua."
       }
     ],
     "answer": [
@@ -375,7 +375,7 @@
         "key": "A",
         "en": "State the new metric name in the first message of each chat.",
         "vi": "Nêu tên chỉ số mới ở tin nhắn đầu của mỗi chat.",
-        "why": "Sai. Cách vá tay phải lặp mãi."
+        "why": "Sai. Nhắc tên mới ở tin nhắn đầu mỗi chat chỉ là cách vá thủ công phải lặp lại mãi, trong khi tên cũ vẫn nằm trong custom instructions của Project và tiếp tục chi phối mọi chat."
       },
       {
         "key": "B",
@@ -442,25 +442,25 @@
       {
         "key": "A",
         "en": "Compare the combined pack with the confirmed list of steps and the three written limits, one item at a time, to find anything dropped or changed.",
-        "vi": "So bộ hồ sơ gộp với danh sách bước đã xác nhận và ba giới hạn, từng mục một, để tìm phần bị bỏ hay bị đổi.",
+        "vi": "So sánh bộ hồ sơ đã gộp với danh sách các bước đã xác nhận và ba giới hạn bằng văn bản, từng mục một, để tìm bất cứ phần nào bị bỏ hoặc bị thay đổi.",
         "why": "Đúng. Việc gộp cũng là một bước; kế hoạch đã viết là danh sách kiểm cuối."
       },
       {
         "key": "B",
         "en": "Read the combined pack from start to finish and judge from memory whether it covers everything, since she reviewed every output herself as it arrived.",
-        "vi": "Đọc từ đầu tới cuối và dựa vào trí nhớ để đánh giá đã đủ chưa, vì đã kiểm từng đầu ra.",
+        "vi": "Đọc bộ hồ sơ đã gộp từ đầu đến cuối và dựa vào trí nhớ để đánh giá xem nó đã bao quát đủ mọi thứ chưa, vì cô đã tự kiểm tra từng đầu ra khi nó được gửi đến.",
         "why": "Sai. Phần thiếu khó thấy vì không có gì trên trang chỉ ra nó."
       },
       {
         "key": "C",
         "en": "Start a new chat, run all six steps again with a more capable model and a higher effort level, then send whichever pack reads better.",
-        "vi": "Mở chat mới, chạy lại cả sáu bước bằng model mạnh hơn, effort cao hơn, rồi gửi bản đọc hay hơn.",
+        "vi": "Mở một chat mới, chạy lại cả sáu bước với một model mạnh hơn và mức effort cao hơn, rồi gửi bộ hồ sơ nào đọc hay hơn.",
         "why": "Sai. Bỏ công đã kiểm, bản mới vẫn chưa được so với kế hoạch."
       },
       {
         "key": "D",
         "en": "Ask Claude to confirm that the pack contains all six outputs and meets the three limits, then add a line stating that the pack was checked.",
-        "vi": "Nhờ Claude xác nhận bộ hồ sơ có đủ sáu đầu ra và đạt ba giới hạn, rồi ghi dòng đã kiểm.",
+        "vi": "Nhờ Claude xác nhận rằng bộ hồ sơ có đủ sáu đầu ra và đáp ứng ba giới hạn, rồi thêm một dòng nêu rằng bộ hồ sơ đã được kiểm tra.",
         "why": "Sai. Claude tự xác nhận; dòng \"đã kiểm\" sẽ không đúng sự thật."
       }
     ],
@@ -510,25 +510,25 @@
       {
         "key": "A",
         "en": "Round the figure up to 20 percent, so that executives can take in the size of the improvement more easily",
-        "vi": "Làm tròn lên 20% để lãnh đạo dễ nắm mức cải thiện.",
+        "vi": "Làm tròn con số lên 20%, để các lãnh đạo nắm được quy mô cải thiện dễ dàng hơn",
         "why": "Sai. Phóng đại mà con số gốc vẫn chưa được kiểm."
       },
       {
         "key": "B",
         "en": "Keep the figure as it is, since a precise percentage drawn from a report is unlikely to have been calculated incorrectly",
-        "vi": "Giữ nguyên vì con số chính xác lấy từ báo cáo khó mà tính sai.",
+        "vi": "Giữ nguyên con số, vì một tỷ lệ phần trăm chính xác lấy từ một báo cáo khó có khả năng bị tính sai",
         "why": "Sai. Chính xác về mặt chữ số không phải là đúng."
       },
       {
         "key": "C",
         "en": "Check the source report, the calculation method, the reporting period, and the comparison baseline behind the 18 percent figure",
-        "vi": "Kiểm báo cáo nguồn, cách tính, kỳ báo cáo và mốc so sánh đằng sau con số 18%.",
+        "vi": "Kiểm tra báo cáo nguồn, phương pháp tính, kỳ báo cáo và mốc so sánh đằng sau con số 18%",
         "why": "Đúng. Phần trăm thay đổi phụ thuộc vào so cái gì với cái gì."
       },
       {
         "key": "D",
         "en": "Ask Claude whether it is confident in the calculation, and keep the figure in the update if it confirms the result",
-        "vi": "Hỏi Claude có chắc về phép tính không, giữ con số nếu nó xác nhận.",
+        "vi": "Hỏi Claude xem nó có tự tin về phép tính hay không, và giữ con số trong bản cập nhật nếu nó xác nhận kết quả",
         "why": "Sai. Sự tự tin của Claude không phải kiểm chứng."
       }
     ],
@@ -582,25 +582,25 @@
       {
         "key": "A",
         "en": "Open the two cited government pages and read what they actually say.",
-        "vi": "Mở hai trang chính phủ được trích và đọc xem thực sự chúng nói gì.",
+        "vi": "Mở hai trang web chính phủ được trích dẫn và đọc xem chúng thực sự nói gì.",
         "why": "Đúng. Quyết định tốn kém, khó đảo ngược: đọc nguồn có thẩm quyền trước khi hành động."
       },
       {
         "key": "B",
         "en": "Run the same question through Research to get a broader multi-source report.",
-        "vi": "Chạy cùng câu hỏi qua Research để có báo cáo nhiều nguồn hơn.",
+        "vi": "Chạy cùng câu hỏi qua Research để có một báo cáo nhiều nguồn rộng hơn.",
         "why": "Sai. Vẫn là tổng hợp của model; nguồn quan trọng đã có sẵn."
       },
       {
         "key": "C",
         "en": "Ask the question again in a new chat and proceed if the answers match.",
-        "vi": "Hỏi lại ở chat mới và làm nếu hai câu trả lời khớp.",
-        "why": "Sai. Nhất quán không phải là đúng."
+        "vi": "Hỏi lại cùng câu hỏi trong một chat mới và tiến hành nếu các câu trả lời khớp nhau.",
+        "why": "Sai. Hỏi lại trong chat mới chỉ cho biết model có nhất quán hay không, không cho biết đúng hay sai; cùng một cách hiểu lầm có thể lặp lại, và việc in lại nhãn rất tốn kém nên cần đọc nguồn chính thức."
       },
       {
         "key": "D",
         "en": "Turn on extended thinking and ask again so Claude reasons through the rule.",
-        "vi": "Bật extended thinking và hỏi lại để Claude suy luận kỹ quy định.",
+        "vi": "Bật extended thinking và hỏi lại để Claude suy luận kỹ về quy định đó.",
         "why": "Sai. Suy luận sâu hơn không xác nhận được trang web nói gì."
       }
     ],
@@ -650,25 +650,25 @@
       {
         "key": "A",
         "en": "Tell clients the quotes are AI-generated and ask them to confirm the figures before accepting.",
-        "vi": "Báo khách rằng báo giá do AI tạo và nhờ họ xác nhận con số trước khi chấp nhận.",
+        "vi": "Cho khách hàng biết các báo giá do AI tạo ra và nhờ họ xác nhận các con số trước khi chấp nhận.",
         "why": "Sai. Đẩy khâu kiểm chất lượng của công ty sang khách."
       },
       {
         "key": "B",
         "en": "Say that the team prepares quotes as before, with some AI help on formatting and layout.",
-        "vi": "Nói nhóm vẫn soạn báo giá như trước, có AI hỗ trợ định dạng và bố cục.",
+        "vi": "Nói rằng nhóm vẫn soạn báo giá như trước, với một chút hỗ trợ của AI về định dạng và bố cục.",
         "why": "Sai. Nói giảm vai trò của Claude cũng là tuyên bố không chính xác."
       },
       {
         "key": "C",
         "en": "Describe the process as an AI tool drafting each quote, with the team approving it before sending.",
-        "vi": "Mô tả quy trình là công cụ AI soạn từng báo giá, và nhóm duyệt trước khi gửi.",
+        "vi": "Mô tả quy trình là một công cụ AI soạn từng báo giá, và nhóm duyệt báo giá đó trước khi gửi.",
         "why": "Đúng. Nói đúng cả hai nửa: AI tăng tốc soạn, người chịu trách nhiệm điều gửi đi."
       },
       {
         "key": "D",
         "en": "Say that our AI generates and sends quotes instantly, and the team audits a sample each week.",
-        "vi": "Nói AI tạo và gửi báo giá ngay lập tức, nhóm kiểm mẫu hằng tuần.",
+        "vi": "Nói rằng AI của chúng tôi tạo và gửi báo giá ngay lập tức, và nhóm kiểm tra một mẫu mỗi tuần.",
         "why": "Sai. Mô tả một quy trình khác, không đúng sự thật."
       }
     ],
@@ -714,25 +714,25 @@
       {
         "key": "A",
         "en": "Re-share the Google Doc with broader permissions so Claude can see everything.",
-        "vi": "Chia sẻ lại Google Doc với quyền rộng hơn để Claude thấy mọi thứ.",
+        "vi": "Chia sẻ lại Google Doc với quyền rộng hơn để Claude có thể thấy mọi thứ.",
         "why": "Sai. Quyền không phải rào cản; Claude đã đọc được phần chữ."
       },
       {
         "key": "B",
         "en": "Add the document to a Project's knowledge instead of attaching it in chat.",
-        "vi": "Thêm tài liệu vào knowledge của Project thay vì đính kèm trong chat.",
+        "vi": "Thêm tài liệu vào knowledge của một Project thay vì đính kèm trong chat.",
         "why": "Sai. Ở đó cũng chỉ trích chữ, biểu đồ vẫn không đọc được."
       },
       {
         "key": "C",
         "en": "Save the chart as an image file and upload it into the chat.",
-        "vi": "Lưu biểu đồ thành file ảnh và tải lên chat.",
+        "vi": "Lưu biểu đồ thành một file ảnh và tải lên chat.",
         "why": "Đúng. Connector Drive chỉ trích chữ; ảnh tải trực tiếp thì Claude phân tích được."
       },
       {
         "key": "D",
         "en": "Ask Claude to read the document again, naming the page with the chart.",
-        "vi": "Nhờ Claude đọc lại tài liệu, nêu trang có biểu đồ.",
+        "vi": "Nhờ Claude đọc lại tài liệu, nêu rõ trang có biểu đồ.",
         "why": "Sai. Biểu đồ chưa bao giờ được trích ra, không phải do sơ ý."
       }
     ],
@@ -782,25 +782,25 @@
       {
         "key": "A",
         "en": "Recommendation tasks do not benefit from examples or constraints, so generic output is expected for this kind of request",
-        "vi": "Việc khuyến nghị không được lợi gì từ ví dụ hay ràng buộc, nên đầu ra chung chung là bình thường.",
+        "vi": "Các tác vụ khuyến nghị không được lợi gì từ ví dụ hay ràng buộc, nên đầu ra chung chung là điều được dự kiến với loại yêu cầu này",
         "why": "Sai. Ngữ cảnh và tiêu chí chính là thứ biến lời khuyên chung thành khuyến nghị cụ thể."
       },
       {
         "key": "B",
         "en": "The output format was wrong, and format is the main factor that determines how specific the recommendations are",
-        "vi": "Định dạng đầu ra sai, và định dạng quyết định độ cụ thể của khuyến nghị.",
+        "vi": "Định dạng đầu ra bị sai, và định dạng là yếu tố chính quyết định mức độ cụ thể của các khuyến nghị",
         "why": "Sai. Định dạng đổi cách trình bày, không đổi độ cụ thể."
       },
       {
         "key": "C",
         "en": "The prompt lacks the project-specific context, constraints, and success criteria Claude needs to produce targeted recommendations",
-        "vi": "Prompt thiếu ngữ cảnh dự án, ràng buộc và tiêu chí thành công mà Claude cần để đưa khuyến nghị nhắm đúng.",
+        "vi": "Prompt thiếu ngữ cảnh riêng của dự án, các ràng buộc và tiêu chí thành công mà Claude cần để đưa ra các khuyến nghị nhắm đúng mục tiêu",
         "why": "Đúng. Đầu vào cụ thể thì đầu ra mới cụ thể."
       },
       {
         "key": "D",
         "en": "Claude needs a larger context window, even though the prompt supplied very little project information to fill it with",
-        "vi": "Claude cần cửa sổ ngữ cảnh lớn hơn, dù prompt có rất ít thông tin dự án.",
+        "vi": "Claude cần một context window lớn hơn, dù prompt cung cấp rất ít thông tin về dự án để lấp đầy nó",
         "why": "Sai. Prompt còn xa mới chạm giới hạn ngữ cảnh."
       }
     ],
@@ -854,25 +854,25 @@
       {
         "key": "A",
         "en": "Can I trace each consequential factual claim to a credible source or the supplied project material?",
-        "vi": "Tôi có truy được từng nhận định quan trọng về một nguồn đáng tin hoặc tài liệu dự án đã cung cấp không?",
+        "vi": "Tôi có thể truy được từng nhận định thực tế quan trọng về một nguồn đáng tin cậy hoặc tài liệu dự án đã cung cấp không?",
         "why": "Đúng. Kiểm chứng là xem bằng chứng có hỗ trợ nhận định không, không phải cách trình bày."
       },
       {
         "key": "B",
         "en": "Does the briefing use the same terminology, section structure, and narrative style as the previous approved project reports that leadership already accepted?",
-        "vi": "Bản brief có dùng cùng thuật ngữ, cấu trúc và văn phong với các báo cáo đã được lãnh đạo chấp nhận không?",
+        "vi": "Bản brief có dùng cùng thuật ngữ, cấu trúc mục và văn phong tường thuật như các báo cáo dự án đã được duyệt trước đây mà lãnh đạo đã chấp nhận không?",
         "why": "Sai. Nhất quán về trình bày không nói dữ kiện đúng."
       },
       {
         "key": "C",
         "en": "Does the briefing use decisive language throughout and avoid expressions of uncertainty?",
-        "vi": "Bản brief có dùng ngôn ngữ dứt khoát và tránh diễn đạt không chắc chắn không?",
+        "vi": "Bản brief có dùng ngôn ngữ dứt khoát xuyên suốt và tránh các diễn đạt thể hiện sự không chắc chắn không?",
         "why": "Sai. Giọng tự tin là thứ người duyệt không nên dựa vào."
       },
       {
         "key": "D",
         "en": "Does the briefing have enough sections and pages to appear comprehensive?",
-        "vi": "Bản brief có đủ mục và đủ trang để trông toàn diện không?",
+        "vi": "Bản brief có đủ số mục và số trang để trông có vẻ toàn diện không?",
         "why": "Sai. Độ dài không phải bằng chứng nhận định nào được hỗ trợ."
       }
     ],
@@ -925,25 +925,25 @@
       {
         "key": "A",
         "en": "Freeze every department's current instructions, so that later policy changes cannot create more inconsistency",
-        "vi": "Đóng băng instructions hiện tại của mọi phòng để thay đổi chính sách sau này không gây thêm lệch.",
+        "vi": "Đóng băng instructions hiện tại của mọi phòng ban, để những thay đổi chính sách sau này không tạo thêm sự thiếu nhất quán",
         "why": "Sai. Khoá chặt bốn bản không nhất quán và không cập nhật được."
       },
       {
         "key": "B",
         "en": "Let each department keep its preferred instructions, since local flexibility matters more than consistency across the reporting process",
-        "vi": "Để mỗi phòng giữ instructions ưa thích vì linh hoạt cục bộ quan trọng hơn nhất quán.",
+        "vi": "Để mỗi phòng ban giữ instructions mà họ ưa thích, vì sự linh hoạt cục bộ quan trọng hơn tính nhất quán trong toàn quy trình báo cáo",
         "why": "Sai. Chính sự linh hoạt này gây ra lệch trong quy trình chịu quản lý."
       },
       {
         "key": "C",
         "en": "Ask Claude to compare the four versions, and adopt whichever set of instructions appears to be the most complete",
-        "vi": "Nhờ Claude so bốn bản và chọn bản trông đầy đủ nhất.",
+        "vi": "Nhờ Claude so sánh bốn phiên bản, và chọn bộ instructions nào trông đầy đủ nhất",
         "why": "Sai. Trông đầy đủ chưa chắc khớp chính sách hiện hành; vẫn không có người chịu trách nhiệm."
       },
       {
         "key": "D",
         "en": "Assign an accountable owner, approve one shared baseline, document each revision, and review it against current policy",
-        "vi": "Giao người chịu trách nhiệm, duyệt một bản chuẩn chung, ghi lại từng lần sửa, và rà soát theo chính sách hiện hành.",
+        "vi": "Giao một người chịu trách nhiệm, duyệt một bản chuẩn chung, ghi lại từng lần sửa đổi, và rà soát nó theo chính sách hiện hành",
         "why": "Đúng. Giải quyết cả sự lệch hiện tại lẫn nguyên nhân, có hồ sơ cho kiểm toán."
       }
     ],
@@ -997,25 +997,25 @@
       {
         "key": "A",
         "en": "Use a Project for brand guidance, Research for current external evidence, and check material claims",
-        "vi": "Dùng Project cho hướng dẫn thương hiệu, Research cho bằng chứng bên ngoài hiện hành, và kiểm các nhận định quan trọng.",
+        "vi": "Dùng một Project cho hướng dẫn thương hiệu, dùng Research cho bằng chứng bên ngoài hiện hành, và kiểm tra các nhận định quan trọng",
         "why": "Đúng. Mỗi loại đầu vào đúng công cụ, và kiểm trước khi lên lãnh đạo."
       },
       {
         "key": "B",
         "en": "Ask Claude to draft the full launch plan from general knowledge first, then share the brand requirements for a final revision pass",
-        "vi": "Nhờ Claude soạn cả kế hoạch từ kiến thức chung trước, rồi đưa yêu cầu thương hiệu cho lượt sửa cuối.",
+        "vi": "Nhờ Claude soạn toàn bộ kế hoạch ra mắt từ kiến thức chung trước, rồi mới đưa các yêu cầu thương hiệu cho một lượt sửa cuối",
         "why": "Sai. Bỏ qua cả hướng dẫn thương hiệu lẫn thông tin thị trường hiện hành."
       },
       {
         "key": "C",
         "en": "Save the team's internal and external assumptions in memory, and reuse them across chats as the stable basis for later planning work",
-        "vi": "Lưu giả định nội bộ và bên ngoài vào memory và dùng lại làm nền ổn định.",
+        "vi": "Lưu các giả định nội bộ và bên ngoài của nhóm vào memory, và dùng lại chúng qua các chat làm nền tảng ổn định cho công việc lập kế hoạch sau này",
         "why": "Sai. Memory là ngữ cảnh cá nhân, không phải nguồn bằng chứng chung và hiện hành."
       },
       {
         "key": "D",
         "en": "Use only the internal brand documents, since outside research could introduce competitor and regulatory claims that conflict with the team's preferred strategy",
-        "vi": "Chỉ dùng tài liệu thương hiệu nội bộ vì nghiên cứu bên ngoài có thể mâu thuẫn chiến lược.",
+        "vi": "Chỉ dùng các tài liệu thương hiệu nội bộ, vì nghiên cứu bên ngoài có thể đưa vào những nhận định về đối thủ và quy định mâu thuẫn với chiến lược nhóm ưa thích",
         "why": "Sai. Né bằng chứng không làm chiến lược an toàn hơn."
       }
     ],
@@ -1069,25 +1069,25 @@
       {
         "key": "A",
         "en": "Ask each staff member to add a line to every request that tells Claude not to guess and to send uncovered cases to the claims team.",
-        "vi": "Nhờ mỗi nhân viên thêm dòng bảo Claude đừng đoán và chuyển trường hợp ngoài điều khoản cho nhóm bồi thường.",
+        "vi": "Nhờ mỗi nhân viên thêm một dòng vào mọi yêu cầu, bảo Claude đừng đoán và chuyển các trường hợp ngoài điều khoản cho nhóm xử lý bồi thường.",
         "why": "Sai. Làm tay, hỏng mỗi khi có người quên."
       },
       {
         "key": "B",
         "en": "Switch the Project's chats to Opus at a higher effort level, so Claude reasons more carefully about cases the terms leave open.",
-        "vi": "Chuyển chat của Project sang Opus effort cao hơn để suy luận kỹ hơn.",
+        "vi": "Chuyển các chat của Project sang Opus ở mức effort cao hơn, để Claude suy luận cẩn thận hơn về những trường hợp điều khoản bỏ ngỏ.",
         "why": "Sai. Model không biết chính sách công ty; suy luận không phải vấn đề."
       },
       {
         "key": "C",
         "en": "Add a Project instruction to answer only from the warranty terms and to refer any case they do not cover to the claims team.",
-        "vi": "Thêm Project instruction chỉ trả lời từ điều khoản bảo hành và chuyển mọi trường hợp điều khoản không có cho nhóm bồi thường.",
+        "vi": "Thêm một Project instruction yêu cầu chỉ trả lời từ các điều khoản bảo hành và chuyển mọi trường hợp điều khoản không bao quát cho nhóm xử lý bồi thường.",
         "why": "Đúng. Định trước một hành động duy nhất cho trường hợp không có trong knowledge."
       },
       {
         "key": "D",
         "en": "Add earlier warranty terms and past dealer emails to the Project's knowledge, so Claude has more material for unusual cases.",
-        "vi": "Thêm điều khoản cũ và email đại lý cũ vào knowledge để Claude có thêm tư liệu.",
+        "vi": "Thêm các điều khoản bảo hành cũ và các email đại lý trước đây vào knowledge của Project, để Claude có thêm tư liệu cho các trường hợp bất thường.",
         "why": "Sai. Knowledge kém tin cậy hơn, có thể trích bản đã thay thế."
       }
     ],
@@ -1137,25 +1137,25 @@
       {
         "key": "A",
         "en": "Rewrite the first request to ask for each state's rebate amount and deadline from current web sources, with a source for each figure and unconfirmed items marked.",
-        "vi": "Viết lại yêu cầu đầu: xin mức hoàn tiền và hạn nộp của từng bang từ nguồn web hiện hành, có nguồn cho từng con số và đánh dấu mục chưa xác nhận.",
+        "vi": "Viết lại yêu cầu đầu tiên để xin mức hoàn tiền và hạn nộp của từng bang từ các nguồn web hiện hành, có nguồn cho từng con số và đánh dấu các mục chưa được xác nhận.",
         "why": "Đúng. Bước nghiên cứu cần nguồn hiện hành và nguồn cho từng nhận định để kiểm được."
       },
       {
         "key": "B",
         "en": "Send the first request again with Opus and a higher effort level, so that Claude reasons more carefully about each state's rebate amount and application deadline.",
-        "vi": "Gửi lại yêu cầu đầu bằng Opus effort cao hơn để suy luận kỹ hơn.",
-        "why": "Sai. Yêu cầu vẫn không xin nguồn."
+        "vi": "Gửi lại yêu cầu đầu tiên bằng Opus ở mức effort cao hơn, để Claude suy luận cẩn thận hơn về mức hoàn tiền và hạn nộp hồ sơ của từng bang.",
+        "why": "Sai. Chạy lại bằng model mạnh hơn và effort cao hơn chỉ giúp suy luận kỹ hơn, còn yêu cầu vẫn không đòi nguồn nên cô vẫn không có gì để đối chiếu số tiền và hạn nộp."
       },
       {
         "key": "C",
         "en": "Rewrite the first request to set a formal tone, a 150-word limit, and a table with one row per state, so that the overview is easier to review.",
-        "vi": "Viết lại với giọng trang trọng, giới hạn 150 chữ và bảng mỗi bang một dòng.",
+        "vi": "Viết lại yêu cầu đầu tiên với giọng trang trọng, giới hạn 150 chữ và một bảng mỗi bang một dòng, để bản tổng quan dễ được rà soát hơn.",
         "why": "Sai. Đổi hình thức, không làm con số nào kiểm được."
       },
       {
         "key": "D",
         "en": "Keep the first request and add a follow-up that asks Claude to confirm each rebate amount and deadline is accurate before she sends the second request.",
-        "vi": "Giữ yêu cầu đầu và thêm câu hỏi tiếp nhờ Claude xác nhận các con số chính xác.",
+        "vi": "Giữ nguyên yêu cầu đầu tiên và thêm một câu hỏi tiếp theo nhờ Claude xác nhận từng mức hoàn tiền và hạn nộp là chính xác trước khi cô gửi yêu cầu thứ hai.",
         "why": "Sai. Ý kiến thứ hai từ cùng nguồn, không phải nguồn thứ hai."
       }
     ],
@@ -1205,25 +1205,25 @@
       {
         "key": "A",
         "en": "Reword the payback conclusion more gently so the board does not reject the retrofit.",
-        "vi": "Diễn đạt kết luận hoàn vốn nhẹ nhàng hơn để hội đồng không bác dự án.",
+        "vi": "Diễn đạt kết luận về hoàn vốn nhẹ nhàng hơn để hội đồng không bác bỏ dự án cải tạo.",
         "why": "Sai. Đổi phát hiện chứ không đổi cách trình bày."
       },
       {
         "key": "B",
         "en": "Cut the method section, lead with the decision, and keep every payback figure and caveat.",
-        "vi": "Bỏ phần phương pháp, mở đầu bằng quyết định, và giữ mọi con số hoàn vốn cùng điều kiện kèm theo.",
+        "vi": "Cắt phần phương pháp, mở đầu bằng quyết định, và giữ mọi con số hoàn vốn cùng các điều kiện kèm theo.",
         "why": "Đúng. Đổi độ dài, thứ tự, mức chi tiết; giữ nguyên số liệu và cảnh báo."
       },
       {
         "key": "C",
         "en": "Leave out the energy price caveat, which only a specialist would follow.",
-        "vi": "Bỏ cảnh báo về giá năng lượng vì chỉ chuyên gia mới hiểu.",
+        "vi": "Bỏ cảnh báo về giá năng lượng, vì chỉ chuyên gia mới theo kịp.",
         "why": "Sai. Bỏ điều kiện có thể đổi quyết định, thành gây hiểu lầm."
       },
       {
         "key": "D",
         "en": "Keep the full report intact and add a plain-language glossary of the technical terms.",
-        "vi": "Giữ nguyên báo cáo và thêm bảng thuật ngữ dễ hiểu.",
+        "vi": "Giữ nguyên toàn bộ báo cáo và thêm một bảng thuật ngữ bằng ngôn ngữ dễ hiểu cho các thuật ngữ kỹ thuật.",
         "why": "Sai. Bắt hội đồng tự dịch tài liệu chuyên gia."
       }
     ],
@@ -1435,25 +1435,25 @@
       {
         "key": "A",
         "en": "Let the most experienced member approve all actions informally, so decisions move quickly through the procurement team",
-        "vi": "Để thành viên giàu kinh nghiệm nhất duyệt mọi hành động không chính thức để quyết định đi nhanh.",
+        "vi": "Để thành viên giàu kinh nghiệm nhất duyệt mọi hành động một cách không chính thức, để các quyết định đi nhanh qua nhóm mua sắm",
         "why": "Sai. Bỏ qua cơ cấu thẩm quyền thật và không để lại hồ sơ."
       },
       {
         "key": "B",
         "en": "Match Project access and approvals to job authority, restrict sources to what is needed, and log consequential review decisions",
-        "vi": "Gắn quyền truy cập và phê duyệt trong Project với thẩm quyền công việc, giới hạn nguồn ở mức cần, và ghi log các quyết định duyệt hệ trọng.",
+        "vi": "Gắn quyền truy cập và phê duyệt trong Project với thẩm quyền công việc, giới hạn các nguồn ở mức cần thiết, và ghi log các quyết định duyệt có hệ quả quan trọng",
         "why": "Đúng. Kiểm soát qua vai trò, cấu hình và hồ sơ, không dựa vào phán đoán của Claude."
       },
       {
         "key": "C",
         "en": "Give every Project member the same broad access, so collaboration stays simple and no one waits on approvals from others",
-        "vi": "Cho mọi thành viên cùng quyền rộng để cộng tác đơn giản.",
+        "vi": "Cho mọi thành viên Project cùng một quyền truy cập rộng, để việc cộng tác luôn đơn giản và không ai phải chờ người khác duyệt",
         "why": "Sai. Người chỉ được phân tích lại có thể tác động hợp đồng."
       },
       {
         "key": "D",
         "en": "Add a project instruction telling Claude to act responsibly with procurement data and to decline any request that seems to exceed a user's authority",
-        "vi": "Thêm instruction bảo Claude dùng dữ liệu mua sắm có trách nhiệm và từ chối yêu cầu vượt thẩm quyền.",
+        "vi": "Thêm một instruction cho dự án bảo Claude hành xử có trách nhiệm với dữ liệu mua sắm và từ chối mọi yêu cầu có vẻ vượt quá thẩm quyền của người dùng",
         "why": "Sai. Claude không xác minh được thẩm quyền; instruction không thay được kiểm soát truy cập."
       }
     ],
@@ -1507,25 +1507,25 @@
       {
         "key": "A",
         "en": "Appropriate with safeguards: managers select Opus and the highest effort level, because a more capable model gives more accurate answers about pay rules.",
-        "vi": "Phù hợp có biện pháp bảo vệ: quản lý chọn Opus và effort cao nhất, vì model mạnh hơn trả lời chính xác hơn về quy định lương.",
+        "vi": "Phù hợp có biện pháp bảo vệ: các quản lý chọn Opus và mức effort cao nhất, vì một model mạnh hơn cho câu trả lời chính xác hơn về quy định lương.",
         "why": "Sai. Suy luận kỹ hơn không cho Claude biết quy định đã đổi."
       },
       {
         "key": "B",
         "en": "Inappropriate: pay rules carry legal consequences, so managers should not use Claude for any wage or overtime question and should phone payroll each time.",
-        "vi": "Không phù hợp: quy định lương có hệ quả pháp lý, nên không dùng Claude cho câu hỏi nào về lương và gọi bộ phận lương mỗi lần.",
+        "vi": "Không phù hợp: quy định lương có hệ quả pháp lý, nên các quản lý không được dùng Claude cho bất kỳ câu hỏi nào về lương hay làm thêm giờ và phải gọi điện cho bộ phận tính lương mỗi lần.",
         "why": "Sai. Bỏ một trợ giúp hữu ích trong khi có biện pháp giải quyết được."
       },
       {
         "key": "C",
         "en": "Fully appropriate: wage and overtime rules are published law, so Claude's general knowledge is a reliable source for managers who approve weekly timesheets.",
-        "vi": "Hoàn toàn phù hợp: quy định lương là luật công bố, nên kiến thức chung của Claude đáng tin.",
+        "vi": "Hoàn toàn phù hợp: quy định về lương tối thiểu và làm thêm giờ là luật đã được công bố, nên kiến thức chung của Claude là nguồn đáng tin cậy cho các quản lý duyệt bảng chấm công hằng tuần.",
         "why": "Sai. Luật được công bố không có nghĩa trí nhớ của Claude là hiện hành."
       },
       {
         "key": "D",
         "en": "Appropriate with safeguards: Claude answers only from the payroll team's current rate sheet, and managers send payroll any question the sheet does not cover.",
-        "vi": "Phù hợp có biện pháp bảo vệ: Claude chỉ trả lời từ bảng mức lương hiện hành của nhóm tính lương, và quản lý chuyển câu hỏi bảng không có cho bộ phận lương.",
+        "vi": "Phù hợp có biện pháp bảo vệ: Claude chỉ trả lời từ bảng mức lương hiện hành của nhóm tính lương, và các quản lý chuyển cho bộ phận tính lương mọi câu hỏi mà bảng không bao quát.",
         "why": "Đúng. Vấn đề là nguồn câu trả lời; đổi nguồn sang tài liệu được duy trì."
       }
     ],
@@ -1575,31 +1575,31 @@
       {
         "key": "A",
         "en": "Identify which registration tasks need human judgment, empathy, or accountable decisions, determine which responsibilities staff must retain, and define Claude's assistance around those boundaries",
-        "vi": "Xác định việc đăng ký nào cần phán đoán, sự đồng cảm hay quyết định có người chịu trách nhiệm, trách nhiệm nào nhân viên phải giữ, và định nghĩa hỗ trợ của Claude quanh ranh giới đó.",
+        "vi": "Xác định những việc đăng ký nào cần phán đoán của con người, sự đồng cảm hoặc các quyết định có người chịu trách nhiệm, xác định nhân viên phải giữ lại những trách nhiệm nào, và định nghĩa phần hỗ trợ của Claude quanh các ranh giới đó",
         "why": "Đúng. Ranh giới giữa hỗ trợ hữu ích và vai trò của người."
       },
       {
         "key": "B",
         "en": "Keep the registration tasks currently handled by senior staff with people, and delegate the routine registration tasks currently handled by junior staff to Claude after a short trial",
-        "vi": "Giữ việc của nhân viên cấp cao cho người, giao việc thường lệ của nhân viên cấp dưới cho Claude sau một đợt thử ngắn.",
+        "vi": "Giữ những việc đăng ký hiện do nhân viên cấp cao đảm nhận cho con người, và giao những việc đăng ký thường lệ hiện do nhân viên cấp dưới đảm nhận cho Claude sau một đợt thử ngắn",
         "why": "Sai. Cấp bậc không phân loại được tính chất công việc."
       },
       {
         "key": "C",
         "en": "Assess which registration steps Claude processes accurately from the existing forms during testing, and delegate every step that reaches the department's agreed accuracy target to Claude so that staff can focus on other work",
-        "vi": "Đánh giá bước nào Claude xử lý chính xác khi thử, và giao mọi bước đạt mục tiêu độ chính xác cho Claude.",
+        "vi": "Đánh giá những bước đăng ký nào Claude xử lý chính xác từ các biểu mẫu hiện có trong lúc thử nghiệm, và giao cho Claude mọi bước đạt mục tiêu độ chính xác đã thống nhất của phòng, để nhân viên tập trung vào việc khác",
         "why": "Sai. Độ chính xác cho biết Claude làm được gì, không phải nên sở hữu gì."
       },
       {
         "key": "D",
         "en": "Delegate the registration steps that save the most staff time, and add a monthly sample review of Claude's outputs to catch any errors that reach participants",
-        "vi": "Giao các bước tiết kiệm nhiều thời gian nhất và kiểm mẫu hằng tháng để bắt lỗi tới người tham gia.",
+        "vi": "Giao những bước đăng ký tiết kiệm nhiều thời gian nhân viên nhất, và thêm một đợt kiểm tra mẫu đầu ra của Claude hằng tháng để bắt mọi lỗi đến được người tham gia",
         "why": "Sai. Kiểm mẫu đến sau khi kết quả đã ảnh hưởng người khác."
       },
       {
         "key": "E",
         "en": "Assess how reversible a registration mistake would be and what consequences it could have for participants, and keep staff responsible wherever the potential impact is high",
-        "vi": "Đánh giá lỗi đăng ký đảo ngược được tới đâu và hậu quả với người tham gia, giữ nhân viên chịu trách nhiệm ở chỗ tác động cao.",
+        "vi": "Đánh giá một lỗi đăng ký có thể đảo ngược được đến đâu và có thể gây hậu quả gì cho người tham gia, và giữ nhân viên chịu trách nhiệm ở bất cứ chỗ nào tác động tiềm tàng cao",
         "why": "Đúng. Khả năng đảo ngược và hậu quả quyết định mức giao việc an toàn."
       }
     ],
@@ -1658,25 +1658,25 @@
       {
         "key": "A",
         "en": "In the instructions of a Project dedicated to this client, where the engagement lead can maintain them for every conversation",
-        "vi": "Trong instructions của một Project dành riêng cho khách này, nơi trưởng nhóm duy trì cho mọi cuộc trò chuyện.",
+        "vi": "Trong instructions của một Project dành riêng cho khách hàng này, nơi trưởng nhóm dự án có thể duy trì chúng cho mọi cuộc trò chuyện",
         "why": "Đúng. Nhất quán trong hợp đồng, tách khỏi khách khác, sửa ở một chỗ."
       },
       {
         "key": "B",
         "en": "In the final message of each client conversation, after Claude has already produced a first draft for review",
-        "vi": "Trong tin nhắn cuối của mỗi cuộc trò chuyện, sau khi Claude đã có bản nháp đầu.",
+        "vi": "Trong tin nhắn cuối của mỗi cuộc trò chuyện với khách hàng, sau khi Claude đã tạo xong bản nháp đầu để duyệt",
         "why": "Sai. Mọi bản nháp đầu đều bỏ qua quy tắc; làm lại thành thường lệ."
       },
       {
         "key": "C",
         "en": "In each consultant's memory, so that Claude recalls the conventions whenever that consultant works on any client's material",
-        "vi": "Trong memory của từng tư vấn viên để Claude nhớ quy ước khi họ làm cho bất kỳ khách nào.",
+        "vi": "Trong memory của từng tư vấn viên, để Claude nhớ các quy ước bất cứ khi nào tư vấn viên đó làm việc với tài liệu của bất kỳ khách hàng nào",
         "why": "Sai. Memory là cá nhân, không giới hạn theo khách, không sửa tập trung được."
       },
       {
         "key": "D",
         "en": "In an uploaded reference report for the client, with the conventions mixed into the body of the report's content",
-        "vi": "Trong một báo cáo tham khảo tải lên, với quy ước trộn trong nội dung.",
+        "vi": "Trong một báo cáo tham khảo được tải lên cho khách hàng, với các quy ước được trộn vào phần thân nội dung của báo cáo",
         "why": "Sai. Quy ước trộn trong nội dung khó được nhận ra là yêu cầu."
       }
     ],

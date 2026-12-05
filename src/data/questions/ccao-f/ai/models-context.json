@@ -12,25 +12,25 @@
       {
         "key": "A",
         "en": "Haiku: the job is large, repetitive, and simple per record.",
-        "vi": "Haiku: việc khối lượng lớn, lặp lại và đơn giản ở từng bản ghi.",
+        "vi": "Haiku: công việc khối lượng lớn, lặp lại và đơn giản với từng bản ghi.",
         "why": "Đúng. Haiku nhanh và tiết kiệm, hợp với việc lặp lại đơn giản, khối lượng lớn, sai sót dễ sửa."
       },
       {
         "key": "B",
         "en": "Opus, since the strongest model should be used for every task.",
-        "vi": "Opus, vì nên dùng model mạnh nhất cho mọi việc.",
+        "vi": "Opus, vì nên dùng model mạnh nhất cho mọi loại công việc.",
         "why": "Sai. \"Every task\" là bẫy tuyệt đối; dùng model mạnh nhất cho việc đơn giản hàng loạt tốn thời gian và chi phí không cần thiết."
       },
       {
         "key": "C",
         "en": "Sonnet with extended thinking on, to reason carefully about each record.",
-        "vi": "Sonnet bật extended thinking, để suy luận kỹ từng bản ghi.",
+        "vi": "Sonnet có bật extended thinking, để suy luận cẩn thận về từng bản ghi một.",
         "why": "Sai. Quy tắc đơn giản, lỗi hiếm sửa được; suy luận thêm làm chậm và tốn mà không cần."
       },
       {
         "key": "D",
         "en": "Avoid AI and have staff code every record manually.",
-        "vi": "Không dùng AI, để nhân viên gán mã thủ công từng bản ghi.",
+        "vi": "Không dùng AI và để nhân viên gán mã thủ công từng bản ghi.",
         "why": "Sai. Đây đúng là kiểu việc Claude làm tốt; làm tay 12.000 bản ghi không hợp lý."
       }
     ],
@@ -81,19 +81,19 @@
       {
         "key": "B",
         "en": "Delete some clauses from the documents so the comparison has less text to process.",
-        "vi": "Xoá bớt điều khoản khỏi tài liệu để việc so sánh có ít chữ hơn.",
+        "vi": "Xoá bớt một số điều khoản khỏi các tài liệu để việc so sánh có ít văn bản hơn cần xử lý.",
         "why": "Sai. Bỏ nội dung thì có thể bỏ sót chính chỗ thay đổi."
       },
       {
         "key": "C",
         "en": "Move the chat to a stronger model, or turn up effort so Claude reasons more.",
-        "vi": "Chuyển chat sang model mạnh hơn, hoặc tăng effort để Claude suy luận kỹ hơn.",
+        "vi": "Chuyển chat sang một model mạnh hơn, hoặc tăng effort để Claude suy luận nhiều hơn.",
         "why": "Đúng. Khi prompt đã tốt mà việc cần suy luận sâu, nâng model hoặc effort là bước hợp lý."
       },
       {
         "key": "D",
         "en": "Ask for a shorter answer so the model can focus on fewer differences.",
-        "vi": "Yêu cầu câu trả lời ngắn hơn để model tập trung vào ít khác biệt hơn.",
+        "vi": "Yêu cầu câu trả lời ngắn hơn để model có thể tập trung vào ít điểm khác biệt hơn.",
         "why": "Sai. Câu trả lời ngắn hơn không giúp phát hiện thay đổi tinh vi."
       }
     ],
@@ -138,7 +138,7 @@
       {
         "key": "A",
         "en": "Have Claude write a recap of agreed points, review it, and open a new conversation seeded with it.",
-        "vi": "Nhờ Claude viết bản tổng kết các điểm đã thống nhất, xem lại, rồi mở cuộc trò chuyện mới bắt đầu từ bản đó.",
+        "vi": "Nhờ Claude viết bản tóm tắt các điểm đã thống nhất, xem lại rồi mở cuộc trò chuyện mới bắt đầu từ bản đó.",
         "why": "Đúng. Bản tổng kết đã kiểm tra giữ lại điều quan trọng trong một context gọn hơn."
       },
       {
@@ -150,19 +150,19 @@
       {
         "key": "C",
         "en": "Keep working in the same chat, since it already holds every decision made so far.",
-        "vi": "Tiếp tục trong chat cũ, vì nó đã chứa mọi quyết định cho đến nay.",
+        "vi": "Tiếp tục làm trong cùng chat đó, vì nó đã chứa mọi quyết định đã đưa ra cho đến nay.",
         "why": "Sai. Chat càng dài càng chậm và dễ mâu thuẫn với quyết định cũ."
       },
       {
         "key": "D",
         "en": "Copy the full conversation into every new message so that no earlier decision is ever lost or forgotten.",
-        "vi": "Chép toàn bộ hội thoại vào mỗi tin nhắn mới để không quyết định nào bị mất hay quên.",
+        "vi": "Chép toàn bộ cuộc hội thoại vào mỗi tin nhắn mới để không quyết định nào trước đó bị mất hay bị quên.",
         "why": "Sai. Làm ngữ cảnh càng dài hơn, khiến vấn đề tệ thêm."
       },
       {
         "key": "E",
         "en": "Change to the smallest model so replies come back faster in the long chat.",
-        "vi": "Đổi sang model nhỏ nhất để trả lời nhanh hơn trong chat dài.",
+        "vi": "Đổi sang model nhỏ nhất để câu trả lời quay lại nhanh hơn trong chat dài.",
         "why": "Sai. Nhanh hơn nhưng không giải quyết mâu thuẫn do ngữ cảnh quá dài."
       }
     ],
@@ -275,25 +275,25 @@
       {
         "key": "A",
         "en": "Use Haiku for everything to save cost, and ask people to double-check the harder tasks.",
-        "vi": "Dùng Haiku cho mọi việc để tiết kiệm, và nhờ mọi người kiểm tra lại các việc khó.",
+        "vi": "Dùng Haiku cho mọi việc để tiết kiệm chi phí, và nhờ mọi người kiểm tra lại các việc khó hơn.",
         "why": "Sai. Việc phức tạp, rủi ro cao cần model mạnh hơn, không chỉ kiểm tra lại."
       },
       {
         "key": "B",
         "en": "Use Opus for everything, since the most capable model gives the best result on every kind of task.",
-        "vi": "Dùng Opus cho mọi việc, vì model mạnh nhất cho kết quả tốt nhất ở mọi loại việc.",
+        "vi": "Dùng Opus cho mọi việc, vì model mạnh nhất cho ra kết quả tốt nhất ở mọi loại công việc.",
         "why": "Sai. Lãng phí và chậm với việc đơn giản; \"every\" là từ tuyệt đối."
       },
       {
         "key": "C",
         "en": "Let each person choose any model they like, as long as they stick with it for all tasks.",
-        "vi": "Để mỗi người tự chọn model, miễn là dùng cố định cho mọi việc.",
+        "vi": "Để mỗi người tự chọn bất kỳ model nào họ thích, miễn là dùng cố định model đó cho mọi công việc.",
         "why": "Sai. Không dựa trên độ phức tạp của việc."
       },
       {
         "key": "D",
         "en": "Default to Sonnet, using Haiku for simple bulk work and Opus for complex, high-stakes work.",
-        "vi": "Mặc định dùng Sonnet, dùng Haiku cho việc đơn giản số lượng lớn và Opus cho việc phức tạp, rủi ro cao.",
+        "vi": "Mặc định dùng Sonnet, Haiku cho việc đơn giản khối lượng lớn và Opus cho việc phức tạp, rủi ro cao.",
         "why": "Đúng. Sonnet cân bằng cho việc thường ngày; điều chỉnh lên hoặc xuống theo độ khó và mức quan trọng."
       }
     ],
@@ -397,25 +397,25 @@
       {
         "key": "A",
         "en": "Claude deliberately slows down on long files, and slower replies count more against the limit.",
-        "vi": "Claude cố ý chạy chậm với tệp dài, và trả lời chậm thì tính vào hạn mức nhiều hơn.",
+        "vi": "Claude cố ý chạy chậm với các tệp dài, và các câu trả lời chậm hơn thì bị tính vào hạn mức nhiều hơn.",
         "why": "Sai. Hạn mức phụ thuộc lượng nội dung xử lý, không phải tốc độ."
       },
       {
         "key": "B",
         "en": "Usage limits count the number of attachments, not how much content they contain.",
-        "vi": "Hạn mức tính theo số tệp đính kèm, không theo lượng nội dung bên trong.",
+        "vi": "Hạn mức sử dụng được tính theo số lượng tệp đính kèm, không phải theo lượng nội dung chúng chứa.",
         "why": "Sai. Lượng nội dung (token) mới là yếu tố chính."
       },
       {
         "key": "C",
         "en": "Longer content means more tokens to process, and it stays in context for later messages.",
-        "vi": "Nội dung dài hơn nghĩa là nhiều token cần xử lý hơn, và nó còn nằm trong ngữ cảnh cho các tin nhắn sau.",
+        "vi": "Nội dung dài hơn nghĩa là có nhiều token cần xử lý hơn, và nó còn nằm lại trong ngữ cảnh cho các tin nhắn sau.",
         "why": "Đúng. Hạn mức và context window tính theo token; tài liệu dài tốn nhiều token và được xử lý lại trong các lượt tiếp theo."
       },
       {
         "key": "D",
         "en": "Short emails are processed for free, so only the manual chats count against the limit.",
-        "vi": "Email ngắn được xử lý miễn phí, nên chỉ các chat có sổ tay mới tính hạn mức.",
+        "vi": "Các email ngắn được xử lý miễn phí, nên chỉ những chat có sổ tay mới bị tính vào hạn mức.",
         "why": "Sai. Mọi nội dung đều tính; chỉ là email ngắn tốn ít hơn."
       }
     ],
@@ -459,19 +459,19 @@
       {
         "key": "A",
         "en": "Have Claude recap the current draft and open decisions, review it, then start a fresh conversation from it.",
-        "vi": "Nhờ Claude tóm tắt bản nháp hiện tại và các quyết định còn mở, xem lại, rồi bắt đầu chat mới từ bản tóm tắt.",
+        "vi": "Nhờ Claude tóm tắt bản nháp hiện tại và các quyết định còn bỏ ngỏ, xem lại bản tóm tắt, rồi bắt đầu một cuộc trò chuyện mới từ đó.",
         "why": "Đúng. Mang theo phần quan trọng, bỏ phần cũ, giữ context gọn."
       },
       {
         "key": "B",
         "en": "Re-upload every old draft in the new chat so Claude can see how the text evolved.",
-        "vi": "Tải lại mọi bản nháp cũ trong chat mới để Claude thấy văn bản đã thay đổi thế nào.",
+        "vi": "Tải lại mọi bản nháp cũ trong chat mới để Claude thấy văn bản đã thay đổi như thế nào.",
         "why": "Sai. Lại làm đầy ngữ cảnh bằng nội dung không còn cần."
       },
       {
         "key": "C",
         "en": "Keep going in the same chat and ask Claude to pay closer attention to recent messages.",
-        "vi": "Tiếp tục chat cũ và bảo Claude chú ý hơn tới các tin nhắn gần đây.",
+        "vi": "Tiếp tục trong cùng chat và bảo Claude chú ý hơn đến các tin nhắn gần đây.",
         "why": "Sai. Lời nhắc không giải quyết việc ngữ cảnh sắp đầy."
       },
       {
@@ -483,7 +483,7 @@
       {
         "key": "E",
         "en": "Paste the entire old conversation into the new chat so nothing at all is lost along the way.",
-        "vi": "Dán toàn bộ hội thoại cũ vào chat mới để không mất gì cả.",
+        "vi": "Dán toàn bộ cuộc trò chuyện cũ vào chat mới để không mất gì cả trong quá trình chuyển.",
         "why": "Sai. Chuyển nguyên vấn đề sang chat mới."
       }
     ],
@@ -528,25 +528,25 @@
       {
         "key": "A",
         "en": "Fix the spelling and punctuation in a two-line message to a colleague.",
-        "vi": "Sửa chính tả và dấu câu trong tin nhắn hai dòng gửi đồng nghiệp.",
+        "vi": "Sửa lỗi chính tả và dấu câu trong một tin nhắn hai dòng gửi cho đồng nghiệp.",
         "why": "Sai. Việc đơn giản, không cần suy luận thêm."
       },
       {
         "key": "B",
         "en": "Plan a three-team move around shared equipment, lease dates, and staff leave constraints.",
-        "vi": "Lập kế hoạch chuyển chỗ cho ba nhóm theo ràng buộc về thiết bị dùng chung, ngày thuê và lịch nghỉ của nhân viên.",
+        "vi": "Lập kế hoạch dời ba nhóm với ràng buộc về thiết bị dùng chung, ngày thuê và nghỉ phép nhân viên.",
         "why": "Đúng. Nhiều ràng buộc đan xen cần suy luận nhiều bước."
       },
       {
         "key": "C",
         "en": "Translate a short thank-you note from English into French for a client.",
-        "vi": "Dịch một lời cảm ơn ngắn từ tiếng Anh sang tiếng Pháp cho khách hàng.",
-        "why": "Sai. Việc đơn giản."
+        "vi": "Dịch một lời cảm ơn ngắn từ tiếng Anh sang tiếng Pháp gửi cho khách hàng.",
+        "why": "Sai. Dịch một lời cảm ơn ngắn sang tiếng Pháp là việc đơn giản, không có nhiều ràng buộc đan xen nên extended thinking không đem lại lợi ích đáng kể."
       },
       {
         "key": "D",
         "en": "Find the latest public holiday dates for next year in the three countries where the teams work.",
-        "vi": "Tìm ngày nghỉ lễ mới nhất của năm sau ở ba nước nơi các nhóm làm việc.",
+        "vi": "Tìm các ngày nghỉ lễ công cộng mới nhất cho năm sau ở cả ba quốc gia mà các nhóm đang làm việc.",
         "why": "Sai. Cần thông tin mới (web search), không phải suy luận nhiều bước."
       }
     ],
@@ -587,19 +587,19 @@
       {
         "key": "A",
         "en": "The most capable model with extended thinking turned on, so every suggestion is as good as possible.",
-        "vi": "Model mạnh nhất, bật extended thinking, để mọi gợi ý tốt nhất có thể.",
+        "vi": "Model mạnh nhất với extended thinking được bật, để mọi gợi ý đều tốt nhất có thể.",
         "why": "Sai. Chậm và tốn hơn mức cần cho gợi ý đơn giản."
       },
       {
         "key": "B",
         "en": "The most capable model at the highest effort setting.",
-        "vi": "Model mạnh nhất ở mức effort cao nhất.",
+        "vi": "Model mạnh nhất ở mức thiết lập effort cao nhất.",
         "why": "Sai. Effort cao làm phản hồi chậm hơn, ngược với yêu cầu tốc độ."
       },
       {
         "key": "C",
         "en": "A mid-tier model with extended thinking turned on for every reply.",
-        "vi": "Model tầm trung, bật extended thinking cho mọi câu trả lời.",
+        "vi": "Một model tầm trung với extended thinking được bật cho mọi câu trả lời.",
         "why": "Sai. Extended thinking thêm thời gian suy luận không cần cho việc đơn giản."
       },
       {
@@ -650,25 +650,25 @@
       {
         "key": "A",
         "en": "Add the manuals to a Project's knowledge once and start her chats inside that Project.",
-        "vi": "Đưa các sổ tay vào tài liệu của một Project một lần và mở các chat bên trong Project đó.",
+        "vi": "Đưa các sổ tay vào knowledge của một Project một lần rồi mở các chat của cô trong Project đó.",
         "why": "Đúng. Tài liệu trong Project được lưu đệm, nên dùng lại không tốn hạn mức như tải lại mỗi chat."
       },
       {
         "key": "B",
         "en": "Keep one very long chat for all her questions, so the manuals only ever need to be uploaded a single time.",
-        "vi": "Giữ một chat rất dài cho mọi câu hỏi để sổ tay chỉ cần tải lên đúng một lần.",
+        "vi": "Giữ duy nhất một chat rất dài cho mọi câu hỏi của cô, để các sổ tay chỉ phải tải lên đúng một lần.",
         "why": "Sai. Chat càng dài, mỗi tin nhắn càng xử lý nhiều ngữ cảnh và càng tốn hạn mức."
       },
       {
         "key": "C",
         "en": "Switch to the most capable model so it answers in fewer messages.",
-        "vi": "Đổi sang model mạnh nhất để nó trả lời bằng ít tin nhắn hơn.",
+        "vi": "Chuyển sang model mạnh nhất để nó trả lời bằng ít tin nhắn hơn.",
         "why": "Sai. Model mạnh hơn thường tốn hạn mức nhanh hơn."
       },
       {
         "key": "D",
         "en": "Upload the manuals twice in each chat so Claude pays closer attention to them.",
-        "vi": "Tải sổ tay hai lần trong mỗi chat để Claude chú ý hơn.",
+        "vi": "Tải các sổ tay lên hai lần trong mỗi chat để Claude chú ý đến chúng hơn.",
         "why": "Sai. Tăng gấp đôi lượng nội dung phải xử lý, tốn hạn mức hơn."
       }
     ],
@@ -987,26 +987,26 @@
       {
         "key": "A",
         "en": "Web search, so Claude can find how other companies chose their discount structures.",
-        "vi": "Web search, để Claude tìm cách các công ty khác chọn cơ cấu chiết khấu.",
+        "vi": "Web search, để Claude tìm xem các công ty khác đã chọn cơ cấu chiết khấu của họ như thế nào.",
         "why": "Sai. Dữ liệu cần thiết đã có; cô muốn xem lập luận của Claude."
       },
       {
         "key": "B",
         "en": "Extended thinking, then review the thinking Claude shows before it gives its answer.",
-        "vi": "Extended thinking, rồi xem phần suy luận Claude hiển thị trước câu trả lời.",
+        "vi": "Extended thinking, rồi xem lại phần suy luận mà Claude hiển thị trước khi nó đưa ra câu trả lời.",
         "why": "Đúng. Extended thinking cho Claude suy luận kỹ hơn và hiển thị quá trình suy nghĩ để người dùng xem."
       },
       {
         "key": "C",
         "en": "The lightest model, so the recommendation comes back faster and can be checked sooner.",
-        "vi": "Model nhẹ nhất, để đề xuất trả về nhanh hơn và kiểm tra sớm hơn.",
+        "vi": "Model nhẹ nhất, để đề xuất được trả về nhanh hơn và có thể được kiểm tra sớm hơn.",
         "why": "Sai. Việc nhiều đánh đổi cần suy luận sâu hơn, không phải nhanh hơn."
       },
       {
         "key": "D",
         "en": "An incognito chat, so the pricing data is not saved in her chat history.",
-        "vi": "Một incognito chat, để dữ liệu giá không lưu vào lịch sử chat.",
-        "why": "Sai. Không giúp xem lập luận."
+        "vi": "Một incognito chat, để dữ liệu giá không bị lưu vào lịch sử chat của cô.",
+        "why": "Sai. Chat ẩn danh chỉ giúp dữ liệu giá không lưu vào lịch sử, không giúp cô xem Claude cân nhắc các đánh đổi ra sao, vốn là điều cô cần."
       }
     ],
     "answer": [
@@ -1046,25 +1046,25 @@
       {
         "key": "A",
         "en": "Everything in the conversation: her messages, uploaded files, and Claude's own replies.",
-        "vi": "Mọi thứ trong cuộc trò chuyện: tin nhắn của cô, tệp tải lên, và cả câu trả lời của Claude.",
+        "vi": "Mọi thứ trong cuộc trò chuyện: tin nhắn của cô, các tệp tải lên, và cả các câu trả lời của chính Claude.",
         "why": "Đúng. Toàn bộ nội dung cuộc trò chuyện, gồm cả câu trả lời của Claude, đều nằm trong context window."
       },
       {
         "key": "B",
         "en": "Only the files she uploads, since typed messages and replies are too small to count.",
-        "vi": "Chỉ tệp tải lên, vì tin nhắn gõ và câu trả lời quá nhỏ để tính.",
+        "vi": "Chỉ các tệp cô tải lên, vì tin nhắn gõ vào và câu trả lời quá nhỏ để được tính.",
         "why": "Sai. Tin nhắn và câu trả lời cũng tính."
       },
       {
         "key": "C",
         "en": "Only her own messages, since Claude's replies are stored somewhere outside the context window.",
-        "vi": "Chỉ tin nhắn của cô, vì câu trả lời của Claude được lưu ở ngoài context window.",
+        "vi": "Chỉ tin nhắn của chính cô, vì các câu trả lời của Claude được lưu ở đâu đó bên ngoài context window.",
         "why": "Sai. Câu trả lời của Claude cũng nằm trong ngữ cảnh."
       },
       {
         "key": "D",
         "en": "Only the most recent message, since earlier turns are cleared from the context automatically.",
-        "vi": "Chỉ tin nhắn gần nhất, vì các lượt trước tự động bị xoá khỏi ngữ cảnh.",
+        "vi": "Chỉ tin nhắn gần nhất, vì các lượt trước đó bị tự động xoá khỏi ngữ cảnh.",
         "why": "Sai. Các lượt trước vẫn nằm trong ngữ cảnh, nên chat dài mới tốn hơn."
       }
     ],
@@ -1108,26 +1108,26 @@
       {
         "key": "A",
         "en": "Use the most capable model for everything, so the tags and memos are both of the highest quality.",
-        "vi": "Dùng model mạnh nhất cho mọi việc, để cả nhãn lẫn bản ghi nhớ đạt chất lượng cao nhất.",
+        "vi": "Dùng model mạnh nhất cho mọi việc, để cả các nhãn lẫn các bản ghi nhớ đều đạt chất lượng cao nhất.",
         "why": "Sai. Lãng phí hạn mức cho việc đơn giản số lượng lớn."
       },
       {
         "key": "B",
         "en": "Use the lightest model for everything, so the limited usage lasts the whole week.",
-        "vi": "Dùng model nhẹ nhất cho mọi việc, để hạn mức đủ dùng cả tuần.",
+        "vi": "Dùng model nhẹ nhất cho mọi việc, để hạn mức sử dụng có thể đủ dùng suốt cả tuần.",
         "why": "Sai. Bản ghi nhớ chiến lược cần model mạnh hơn."
       },
       {
         "key": "C",
         "en": "Use a light, fast model such as Haiku for the tags, and a stronger model for the strategy memos.",
-        "vi": "Dùng model nhẹ, nhanh như Haiku cho nhãn, và model mạnh hơn cho bản ghi nhớ chiến lược.",
+        "vi": "Dùng một model nhẹ, nhanh như Haiku cho các nhãn, và một model mạnh hơn cho các bản ghi nhớ chiến lược.",
         "why": "Đúng. Chọn model theo độ phức tạp của từng việc giúp cân bằng chất lượng và hạn mức."
       },
       {
         "key": "D",
         "en": "Write the memos by hand and skip the tags until the usage limit resets next week.",
-        "vi": "Tự viết bản ghi nhớ và bỏ qua nhãn cho đến khi hạn mức đặt lại tuần sau.",
-        "why": "Sai. Bỏ lỡ cách phân bổ hợp lý."
+        "vi": "Tự viết các bản ghi nhớ bằng tay và bỏ qua phần nhãn cho đến khi hạn mức sử dụng được đặt lại vào tuần sau.",
+        "why": "Sai. Tự viết memo rồi bỏ qua việc gắn thẻ đến tuần sau là bỏ lỡ cách phân bổ hợp lý: model nhẹ làm 300 thẻ vẫn tiết kiệm hạn mức, còn model mạnh dành cho các memo chiến lược."
       }
     ],
     "answer": [
@@ -1189,7 +1189,7 @@
         "key": "D",
         "en": "Only the lightest model is connected to live financial data, so she should switch to it.",
         "vi": "Chỉ model nhẹ nhất được kết nối dữ liệu tài chính trực tiếp, nên cô nên đổi sang nó.",
-        "why": "Sai. Không có chuyện đó."
+        "why": "Sai. Không có model nào tự có tỷ giá hôm nay; việc chuyển sang model nhẹ không giải quyết được, tỷ giá vẫn cần một nguồn trực tiếp như web search hoặc ngân hàng."
       }
     ],
     "answer": [
@@ -1296,25 +1296,25 @@
       {
         "key": "A",
         "en": "Start over in a new chat with the same request, since the reply is now broken.",
-        "vi": "Làm lại trong chat mới với cùng yêu cầu, vì câu trả lời đã hỏng.",
+        "vi": "Làm lại trong một chat mới với cùng yêu cầu đó, vì câu trả lời giờ đã hỏng.",
         "why": "Sai. Mất phần đã viết và có thể bị dừng ở chỗ tương tự."
       },
       {
         "key": "B",
         "en": "Switch to the most capable model, which has no practical limit on how long a single reply can be.",
-        "vi": "Đổi sang model mạnh nhất, vốn gần như không giới hạn độ dài của một câu trả lời.",
+        "vi": "Chuyển sang model mạnh nhất, vốn gần như không giới hạn độ dài của một câu trả lời đơn lẻ.",
         "why": "Sai. Model nào cũng có giới hạn độ dài một lần trả lời."
       },
       {
         "key": "C",
         "en": "Ask Claude to continue from where it stopped, or to write the manual one section at a time.",
-        "vi": "Nhờ Claude viết tiếp từ chỗ dừng, hoặc viết từng phần một.",
+        "vi": "Nhờ Claude viết tiếp từ chỗ nó đã dừng, hoặc viết cuốn sổ tay từng phần một.",
         "why": "Đúng. Câu trả lời dài có thể chạm giới hạn độ dài; viết tiếp hoặc chia phần là cách xử lý."
       },
       {
         "key": "D",
         "en": "Turn on extended thinking, so Claude can plan the manual and fit it into one reply.",
-        "vi": "Bật extended thinking để Claude lên kế hoạch và viết gọn trong một câu trả lời.",
+        "vi": "Bật extended thinking, để Claude có thể lên kế hoạch cho cuốn sổ tay và viết gọn nó trong một câu trả lời.",
         "why": "Sai. Không giải quyết giới hạn độ dài output."
       }
     ],
@@ -1422,25 +1422,25 @@
       {
         "key": "A",
         "en": "Only the most capable Claude model can read images reliably, so she has to use it for every single label photo.",
-        "vi": "Chỉ model Claude mạnh nhất đọc ảnh đáng tin, nên cô phải dùng nó cho mọi ảnh nhãn.",
+        "vi": "Chỉ model Claude mạnh nhất mới đọc ảnh đáng tin cậy, nên cô phải dùng nó cho từng tấm ảnh nhãn một.",
         "why": "Sai. Các model Claude hiện nay đều đọc được ảnh."
       },
       {
         "key": "B",
         "en": "Images must be converted into text files before any Claude model can use them.",
-        "vi": "Ảnh phải chuyển thành tệp văn bản trước khi model Claude nào dùng được.",
-        "why": "Sai. Claude đọc ảnh trực tiếp."
+        "vi": "Ảnh phải được chuyển thành file văn bản trước khi bất kỳ model Claude nào dùng được.",
+        "why": "Sai. Claude đọc ảnh trực tiếp, nên chị không cần chuyển ảnh nhãn giao hàng thành tệp văn bản trước khi dùng."
       },
       {
         "key": "C",
         "en": "She needs to turn on Research, since images are analyzed by searching for similar pictures.",
-        "vi": "Cô cần bật Research, vì ảnh được phân tích bằng cách tìm ảnh tương tự.",
-        "why": "Sai. Đọc ảnh không cần Research."
+        "vi": "Cô cần bật Research, vì ảnh được phân tích bằng cách tìm những hình ảnh tương tự.",
+        "why": "Sai. Research dùng để tổng hợp thông tin từ nhiều nguồn, không phải cách đọc ảnh; Claude đọc ảnh nhãn trực tiếp mà không cần tìm ảnh tương tự."
       },
       {
         "key": "D",
         "en": "Current Claude models can read images, so she can choose a model based on task difficulty and speed.",
-        "vi": "Các model Claude hiện nay đều đọc được ảnh, nên cô chọn model theo độ khó và tốc độ cần.",
+        "vi": "Các model Claude hiện nay đều đọc được ảnh, nên cô có thể chọn model theo độ khó của việc và tốc độ.",
         "why": "Đúng. Khả năng đọc ảnh có ở các model hiện nay; chọn model theo yêu cầu công việc."
       }
     ],
@@ -1481,7 +1481,7 @@
       {
         "key": "A",
         "en": "Ask a more specific question that names the relevant policy or section, such as the intern handbook's travel section.",
-        "vi": "Hỏi cụ thể hơn, nêu tên chính sách hoặc mục liên quan, như mục đi lại trong sổ tay thực tập sinh.",
+        "vi": "Hỏi cụ thể hơn, nêu tên chính sách hoặc mục liên quan, chẳng hạn mục đi lại trong sổ tay thực tập sinh.",
         "why": "Đúng. Câu hỏi cụ thể giúp tìm đúng phần trong knowledge lớn."
       },
       {
@@ -1493,13 +1493,13 @@
       {
         "key": "C",
         "en": "Switch to the most capable model, which reads every document in the knowledge in full each time instead of searching for the relevant parts.",
-        "vi": "Đổi sang model mạnh nhất, vốn đọc toàn bộ mọi tài liệu trong knowledge mỗi lần thay vì tìm phần liên quan.",
+        "vi": "Đổi sang model mạnh nhất, vốn đọc toàn bộ từng tài liệu trong knowledge mỗi lần thay vì tìm những phần liên quan.",
         "why": "Sai. Đổi model không thay cách knowledge lớn được truy xuất."
       },
       {
         "key": "D",
         "en": "Ask the same question several times and combine the answers into one response.",
-        "vi": "Hỏi cùng câu nhiều lần và gộp các câu trả lời.",
+        "vi": "Hỏi cùng một câu nhiều lần rồi gộp các câu trả lời thành một câu trả lời duy nhất.",
         "why": "Sai. Không sửa nguyên nhân là câu hỏi chưa đủ cụ thể."
       }
     ],
@@ -1603,14 +1603,14 @@
       {
         "key": "A",
         "en": "Whichever model has the newest-sounding name.",
-        "vi": "Model nào có tên nghe mới nhất.",
-        "why": "Sai. Tên không nói lên độ phù hợp."
+        "vi": "Model nào có cái tên nghe mới nhất.",
+        "why": "Sai. Một cái tên nghe mới không cho biết model có hợp với độ khó hay tốc độ cần thiết của từng việc, nên không phải tiêu chí chọn model."
       },
       {
         "key": "B",
         "en": "How complex the task is and how much reasoning it needs.",
-        "vi": "Việc phức tạp đến đâu và cần suy luận nhiều thế nào.",
-        "why": "Đúng. Việc khó cần model mạnh hơn."
+        "vi": "Việc phức tạp đến đâu và cần suy luận nhiều đến mức nào.",
+        "why": "Đúng. Độ phức tạp và lượng suy luận của việc quyết định cần model mạnh hay nhẹ, nên đây là yếu tố chính khi lập hướng dẫn chọn model."
       },
       {
         "key": "C",
@@ -1621,13 +1621,13 @@
       {
         "key": "D",
         "en": "How fast the answers are needed and how much usage the task will consume.",
-        "vi": "Cần câu trả lời nhanh đến đâu và việc tốn bao nhiêu hạn mức.",
+        "vi": "Cần câu trả lời nhanh đến đâu và việc đó sẽ tốn bao nhiêu hạn mức sử dụng.",
         "why": "Đúng. Tốc độ và chi phí sử dụng là yếu tố đánh đổi chính."
       },
       {
         "key": "E",
         "en": "Using one model for everything, so no one has to think about it.",
-        "vi": "Dùng một model cho mọi việc để khỏi phải nghĩ.",
+        "vi": "Dùng một model cho mọi việc, để không ai phải suy nghĩ về chuyện này.",
         "why": "Sai. Bỏ qua cân bằng chất lượng, tốc độ, hạn mức."
       }
     ],

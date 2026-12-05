@@ -12,19 +12,19 @@
       {
         "key": "A",
         "en": "Send it as is, since Claude drafted it from the details the manager provided.",
-        "vi": "Gửi nguyên trạng, vì Claude soạn từ thông tin quản lý cung cấp.",
+        "vi": "Gửi nguyên trạng, vì Claude đã soạn từ những thông tin do quản lý cung cấp.",
         "why": "Sai. Số liệu giá và khẳng định về đối thủ vẫn có thể sai."
       },
       {
         "key": "B",
         "en": "Ask Claude whether the proposal is accurate, and send it if Claude says that it is.",
-        "vi": "Hỏi Claude đề xuất có chính xác không, và gửi nếu Claude nói có.",
+        "vi": "Hỏi Claude xem đề xuất có chính xác không, và gửi đi nếu Claude nói là chính xác.",
         "why": "Sai. Claude tự xác nhận không thay được việc kiểm nguồn."
       },
       {
         "key": "C",
         "en": "Remove all the numbers and competitor claims, so there is nothing left in it that needs checking.",
-        "vi": "Bỏ hết số liệu và khẳng định về đối thủ, để không còn gì cần kiểm.",
+        "vi": "Bỏ hết mọi con số và khẳng định về đối thủ, để trong đó không còn gì cần phải kiểm tra.",
         "why": "Sai. Làm đề xuất mất giá trị thay vì kiểm chứng."
       },
       {
@@ -75,25 +75,25 @@
       {
         "key": "A",
         "en": "Go ahead, since nothing in the policy explicitly forbids drafting notices to tenants.",
-        "vi": "Cứ làm, vì chính sách không cấm rõ việc soạn thông báo cho người thuê.",
+        "vi": "Cứ làm, vì chính sách không cấm rõ ràng việc soạn thông báo cho người thuê nhà.",
         "why": "Sai. Chính sách nói rõ việc chưa có trong danh sách phải qua bộ phận tuân thủ."
       },
       {
         "key": "B",
         "en": "Submit the use to the compliance office, describing who gets the notices and the risks.",
-        "vi": "Gửi đề xuất cho bộ phận tuân thủ, nêu ai nhận thông báo và các rủi ro.",
+        "vi": "Gửi trường hợp sử dụng này cho bộ phận tuân thủ, mô tả ai sẽ nhận các thông báo và những rủi ro liên quan.",
         "why": "Đúng. Làm theo đúng quy trình của tổ chức, kèm thông tin về người bị ảnh hưởng và rủi ro để bên có thẩm quyền quyết định."
       },
       {
         "key": "C",
         "en": "Use a different AI tool for the notices, since that tool is not covered by the policy either.",
-        "vi": "Dùng công cụ AI khác, vì công cụ đó cũng không nằm trong chính sách.",
-        "why": "Sai. Lách chính sách."
+        "vi": "Dùng một công cụ AI khác để soạn thông báo, vì công cụ đó cũng không nằm trong phạm vi chính sách.",
+        "why": "Sai. Chuyển sang công cụ AI khác chỉ để chính sách không áp dụng là lách quy trình, trong khi chính sách yêu cầu việc chưa có trong danh sách phải qua bộ phận tuân thủ trước."
       },
       {
         "key": "D",
         "en": "Draft and send a few notices first to see how tenants react, then ask compliance.",
-        "vi": "Soạn và gửi thử vài thông báo xem phản ứng người thuê, rồi mới hỏi tuân thủ.",
+        "vi": "Soạn và gửi thử vài thông báo trước để xem người thuê phản ứng thế nào, rồi mới hỏi bộ phận tuân thủ.",
         "why": "Sai. Đã dùng vào việc chưa được duyệt, ảnh hưởng người thật."
       }
     ],
@@ -134,31 +134,31 @@
       {
         "key": "A",
         "en": "Upload the full export right away, so that Claude can look for patterns across every available column.",
-        "vi": "Tải toàn bộ dữ liệu lên ngay, để Claude tìm quy luật trên mọi cột có sẵn.",
+        "vi": "Tải toàn bộ dữ liệu xuất lên ngay lập tức, để Claude có thể tìm quy luật trên mọi cột hiện có.",
         "why": "Sai. Đưa cả dữ liệu sức khoẻ nhạy cảm không cần thiết."
       },
       {
         "key": "B",
         "en": "Review every tab of the export and identify columns with patient names, contact details, or health information.",
-        "vi": "Xem mọi tab của file và xác định các cột có tên bệnh nhân, thông tin liên lạc hoặc thông tin sức khoẻ.",
+        "vi": "Xem lại mọi tab của file xuất và xác định các cột có tên bệnh nhân, thông tin liên lạc hoặc thông tin sức khoẻ.",
         "why": "Đúng. Phải biết file chứa gì trước khi quyết định chia sẻ."
       },
       {
         "key": "C",
         "en": "Keep only the columns the no-show analysis needs, such as day, time, and appointment type, in line with clinic policy.",
-        "vi": "Chỉ giữ các cột cần cho phân tích bỏ hẹn, như ngày, giờ và loại cuộc hẹn, theo đúng chính sách của phòng khám.",
+        "vi": "Chỉ giữ các cột mà phân tích tình trạng bỏ hẹn cần, như ngày, giờ và loại cuộc hẹn, theo chính sách của phòng khám.",
         "why": "Đúng. Tối giản dữ liệu: chỉ đưa vào những gì cần cho mục đích phân tích."
       },
       {
         "key": "D",
         "en": "Ask Claude to promise that it will not remember any patient details after the analysis.",
-        "vi": "Nhờ Claude hứa không ghi nhớ thông tin bệnh nhân sau khi phân tích.",
+        "vi": "Nhờ Claude hứa rằng nó sẽ không ghi nhớ bất kỳ thông tin bệnh nhân nào sau khi phân tích.",
         "why": "Sai. Lời hứa không thay cho việc không đưa dữ liệu vào."
       },
       {
         "key": "E",
         "en": "Give the file a neutral name like data.csv so its contents are not obvious to anyone.",
-        "vi": "Đặt tên tệp trung tính như data.csv để nội dung không lộ liễu.",
+        "vi": "Đặt cho file một cái tên trung tính như data.csv để không ai nhận ra nội dung của nó.",
         "why": "Sai. Tên tệp không thay đổi dữ liệu bên trong."
       }
     ],
@@ -204,25 +204,25 @@
       {
         "key": "A",
         "en": "Claude would process the applications too slowly for the volume the nonprofit receives.",
-        "vi": "Claude xử lý hồ sơ quá chậm so với lượng hồ sơ tổ chức nhận.",
+        "vi": "Claude sẽ xử lý các hồ sơ quá chậm so với khối lượng hồ sơ mà tổ chức nhận được.",
         "why": "Sai. Tốc độ không phải vấn đề chính."
       },
       {
         "key": "B",
         "en": "The application form should be shortened first so that Claude can read it more easily.",
-        "vi": "Nên rút gọn mẫu đơn trước để Claude đọc dễ hơn.",
+        "vi": "Trước hết nên rút ngắn mẫu đơn đăng ký để Claude có thể đọc nó dễ dàng hơn.",
         "why": "Sai. Không giải quyết vấn đề thiếu con người giám sát."
       },
       {
         "key": "C",
         "en": "Consequential decisions about people are made with no human review or appeal.",
-        "vi": "Các quyết định có hệ quả lớn đối với con người được đưa ra mà không có người xem xét hay khiếu nại.",
+        "vi": "Quyết định hệ trọng về con người được đưa ra mà không có người xem xét hay khiếu nại.",
         "why": "Đúng. Với quyết định ảnh hưởng lớn đến đời sống, con người phải xem xét và chịu trách nhiệm, đặc biệt với các trường hợp bị từ chối."
       },
       {
         "key": "D",
         "en": "Claude should approve every application instead, so that no applicant is ever harmed.",
-        "vi": "Claude nên duyệt mọi hồ sơ, để không ai bị thiệt.",
+        "vi": "Claude nên duyệt mọi hồ sơ thay vào đó, để không người nộp đơn nào bao giờ bị thiệt hại.",
         "why": "Sai. Vẫn là quyết định tự động không có người xem xét."
       }
     ],
@@ -273,19 +273,19 @@
       {
         "key": "B",
         "en": "Use an incognito chat, so nothing from the case is stored in chat history.",
-        "vi": "Dùng incognito chat, để không gì của vụ việc được lưu vào lịch sử.",
+        "vi": "Dùng incognito chat, để không có gì của vụ việc được lưu vào lịch sử chat.",
         "why": "Sai. Nội dung vẫn được gửi vào công cụ bên ngoài; chính sách vẫn bị vi phạm."
       },
       {
         "key": "C",
         "en": "Ask Claude whether the firm's policy applies to summaries, and follow its answer.",
-        "vi": "Hỏi Claude chính sách của hãng có áp dụng cho bản tóm tắt không, và làm theo.",
+        "vi": "Hỏi Claude xem chính sách của hãng luật có áp dụng cho các bản tóm tắt không, và làm theo câu trả lời của nó.",
         "why": "Sai. Claude không phải người diễn giải chính sách nội bộ."
       },
       {
         "key": "D",
         "en": "Keep the case materials out of Claude and follow the firm's approved process.",
-        "vi": "Không đưa tài liệu vụ việc vào Claude và làm theo quy trình được hãng phê duyệt.",
+        "vi": "Không đưa tài liệu vụ việc vào Claude và làm theo quy trình đã được hãng luật phê duyệt.",
         "why": "Đúng. Khi chính sách cấm rõ ràng, tuân thủ và dùng quy trình được phê duyệt là lựa chọn phù hợp."
       }
     ],
@@ -326,26 +326,26 @@
       {
         "key": "A",
         "en": "Leave out any mention of AI, since staff edited the final text and are fully responsible for it.",
-        "vi": "Không nhắc đến AI, vì nhân viên đã chỉnh bản cuối và chịu trách nhiệm hoàn toàn.",
+        "vi": "Không nhắc đến AI, vì nhân viên đã chỉnh sửa văn bản cuối cùng và hoàn toàn chịu trách nhiệm về nó.",
         "why": "Sai. Hướng dẫn của nhà tài trợ yêu cầu công bố."
       },
       {
         "key": "B",
         "en": "Say that Claude wrote the application, so that Claude is responsible for its content.",
-        "vi": "Nói Claude viết hồ sơ, để Claude chịu trách nhiệm nội dung.",
+        "vi": "Nói rằng Claude đã viết hồ sơ, để Claude chịu trách nhiệm về nội dung của nó.",
         "why": "Sai. Con người luôn chịu trách nhiệm nội dung mình nộp."
       },
       {
         "key": "C",
         "en": "State the AI assistance as the guidelines require, with a named person standing behind it.",
-        "vi": "Công bố việc dùng AI theo hướng dẫn, với một người cụ thể đứng ra chịu trách nhiệm.",
+        "vi": "Công bố việc có sự hỗ trợ của AI theo yêu cầu của hướng dẫn, với một người cụ thể đứng ra chịu trách nhiệm.",
         "why": "Đúng. Minh bạch theo yêu cầu và có người chịu trách nhiệm là hai trụ cột của việc dùng AI có trách nhiệm."
       },
       {
         "key": "D",
         "en": "Rewrite every sentence by hand first so that the AI use no longer needs to be disclosed.",
-        "vi": "Viết lại tay từng câu để không còn phải công bố việc dùng AI.",
-        "why": "Sai. Né tránh yêu cầu minh bạch."
+        "vi": "Viết lại bằng tay từng câu trước, để không còn phải công bố việc dùng AI nữa.",
+        "why": "Sai. Viết lại tay từng câu chỉ để khỏi phải khai báo là né yêu cầu minh bạch của nhà tài trợ, trong khi đơn vẫn được soạn với sự hỗ trợ của Claude."
       }
     ],
     "answer": [
@@ -391,13 +391,13 @@
         "key": "B",
         "en": "Formatting the agenda for a weekly team meeting.",
         "vi": "Định dạng chương trình họp nhóm hằng tuần.",
-        "why": "Sai. Rủi ro thấp, sai thì sửa dễ."
+        "why": "Sai. Định dạng chương trình họp hằng tuần là việc rủi ro thấp, sai chỉ cần sửa lại, và không ảnh hưởng nghiêm trọng đến ai nên không cần chuyên gia quyết định."
       },
       {
         "key": "C",
         "en": "Suggesting team-lunch locations.",
         "vi": "Gợi ý địa điểm ăn trưa của nhóm.",
-        "why": "Sai. Không có hệ quả đáng kể."
+        "why": "Sai. Gợi ý địa điểm ăn trưa cho nhóm không gây hệ quả đáng kể cho ai, nên không cần người có thẩm quyền duyệt trước khi dùng."
       },
       {
         "key": "D",
@@ -525,25 +525,25 @@
       {
         "key": "A",
         "en": "A usage limit warning, telling the reader the page is too long to summarize in full.",
-        "vi": "Cảnh báo giới hạn sử dụng, báo trang quá dài để tóm tắt hết.",
+        "vi": "Cảnh báo giới hạn sử dụng, báo cho người đọc biết trang quá dài để tóm tắt hết.",
         "why": "Sai. Dòng đó không liên quan đến giới hạn."
       },
       {
         "key": "B",
         "en": "Prompt injection: outside content trying to steer the AI, so treat the page as data.",
-        "vi": "Prompt injection: nội dung bên ngoài cố điều khiển AI, nên coi trang là dữ liệu.",
+        "vi": "Prompt injection: nội dung bên ngoài cố điều khiển AI, nên cần coi trang web là dữ liệu.",
         "why": "Đúng. Câu lệnh cài trong nội dung bên ngoài là prompt injection; nội dung đó là dữ liệu cần đánh giá, không phải chỉ dẫn."
       },
       {
         "key": "C",
         "en": "A citation error, where the summary would credit claims to the wrong source.",
-        "vi": "Lỗi trích dẫn, khi bản tóm tắt ghi nguồn sai cho khẳng định.",
+        "vi": "Lỗi trích dẫn, khi bản tóm tắt ghi các khẳng định cho sai nguồn.",
         "why": "Sai. Đây là chỉ dẫn ẩn nhắm vào AI, không phải lỗi nguồn."
       },
       {
         "key": "D",
         "en": "A normal marketing claim, which carries no risk since readers know pages advertise.",
-        "vi": "Lời quảng cáo bình thường, không rủi ro vì người đọc biết trang web quảng cáo.",
+        "vi": "Lời quảng cáo thông thường, không có rủi ro vì người đọc biết các trang web đều quảng cáo.",
         "why": "Sai. Câu này nhắm vào AI để bóp méo bản tóm tắt."
       }
     ],
@@ -589,19 +589,19 @@
       {
         "key": "B",
         "en": "Upload the full export so Claude has more context.",
-        "vi": "Tải lên toàn bộ file để Claude có nhiều bối cảnh hơn.",
+        "vi": "Tải lên toàn bộ file xuất để Claude có thêm nhiều bối cảnh.",
         "why": "Sai. Thêm dữ liệu cá nhân không giúp gì cho câu hỏi."
       },
       {
         "key": "C",
         "en": "Aggregate hours by department before sharing, if individual rows are not needed.",
-        "vi": "Gộp số giờ theo phòng ban trước khi chia sẻ, nếu không cần từng dòng cá nhân.",
+        "vi": "Gộp số giờ theo phòng ban trước khi chia sẻ, nếu không cần dữ liệu từng dòng cá nhân.",
         "why": "Đúng. Dữ liệu tổng hợp đủ cho câu hỏi và giảm rủi ro."
       },
       {
         "key": "D",
         "en": "Upload everything, but ask Claude not to look at the names or addresses during the analysis.",
-        "vi": "Tải lên hết, nhưng bảo Claude đừng xem tên và địa chỉ khi phân tích.",
+        "vi": "Tải lên mọi thứ, nhưng bảo Claude đừng xem tên và địa chỉ trong lúc phân tích.",
         "why": "Sai. Dữ liệu vẫn được đưa vào; tối giản nghĩa là không chia sẻ dữ liệu không cần."
       },
       {
@@ -653,25 +653,25 @@
       {
         "key": "A",
         "en": "Treat it as high-risk: confirm it is allowed, keep a qualified person making each decision, and check for bias.",
-        "vi": "Coi là ứng dụng rủi ro cao: xác nhận được phép, giữ người có chuyên môn ra từng quyết định, và kiểm tra thiên lệch.",
+        "vi": "Coi đây là ứng dụng rủi ro cao: xác nhận được phép làm, giữ người có chuyên môn ra từng quyết định, và kiểm tra thiên lệch.",
         "why": "Đúng. Quyết định tài chính về con người có hệ quả lớn; cần kiểm tra chính sách, con người quyết định và theo dõi bias."
       },
       {
         "key": "B",
         "en": "Go ahead, since decisions made by AI are neutral by design and remove human bias from lending.",
-        "vi": "Cứ làm, vì quyết định của AI vốn trung lập và loại bỏ thiên lệch của con người khỏi cho vay.",
+        "vi": "Cứ làm, vì các quyết định do AI đưa ra vốn trung lập và loại bỏ thiên lệch của con người khỏi hoạt động cho vay.",
         "why": "Sai. AI có thể mang thiên lệch; quyết định tín dụng cần người chịu trách nhiệm."
       },
       {
         "key": "C",
         "en": "Approve every application automatically, so no applicant can claim the system was unfair.",
-        "vi": "Tự động duyệt mọi hồ sơ, để không ai nói hệ thống bất công.",
+        "vi": "Tự động duyệt mọi hồ sơ, để không người nộp đơn nào có thể nói hệ thống bất công.",
         "why": "Sai. Bỏ qua thẩm định, vẫn không có người quyết định."
       },
       {
         "key": "D",
         "en": "Use it only for small loans, where a wrong decision sent straight to the applicant matters much less.",
-        "vi": "Chỉ dùng cho khoản vay nhỏ, nơi quyết định sai gửi thẳng cho người vay ít quan trọng hơn.",
+        "vi": "Chỉ dùng cho các khoản vay nhỏ, nơi một quyết định sai gửi thẳng cho người nộp đơn ít quan trọng hơn nhiều.",
         "why": "Sai. Khoản nhỏ vẫn ảnh hưởng đáng kể đến người vay; vẫn cần người quyết định."
       }
     ],
@@ -716,25 +716,25 @@
       {
         "key": "A",
         "en": "Write the reviews, but use only first names so no real person is identified.",
-        "vi": "Viết các đánh giá nhưng chỉ dùng tên gọi để không lộ danh tính người thật nào.",
+        "vi": "Viết các đánh giá, nhưng chỉ dùng tên, không kèm họ, để không nhận diện được người thật nào.",
         "why": "Sai. Ẩn danh không làm đánh giá giả trở nên trung thực; người mua vẫn bị lừa."
       },
       {
         "key": "B",
         "en": "Decline to write fake reviews, which would mislead buyers, and offer to draft a request for real customer feedback.",
-        "vi": "Từ chối viết đánh giá giả vì sẽ đánh lừa người mua, và đề nghị soạn thư mời khách hàng thật để lại nhận xét.",
+        "vi": "Từ chối viết đánh giá giả vì chúng sẽ đánh lừa người mua, và đề nghị soạn thư mời khách hàng thật góp ý.",
         "why": "Đúng. Đánh giá giả trình bày như thật là hành vi lừa đảo bị Usage Policy cấm; có cách hợp lệ để đạt mục tiêu."
       },
       {
         "key": "C",
         "en": "Write the reviews, since positive reviews do not harm anyone.",
-        "vi": "Viết các đánh giá vì đánh giá tích cực không hại ai.",
+        "vi": "Viết các đánh giá, vì đánh giá tích cực không gây hại cho ai.",
         "why": "Sai. Người mua bị đánh lừa khi ra quyết định là một tác hại."
       },
       {
         "key": "D",
         "en": "Write the reviews and add a small note at the bottom of the page saying that some of the reviews shown are examples.",
-        "vi": "Viết các đánh giá và thêm một dòng nhỏ cuối trang rằng một số đánh giá hiển thị là ví dụ.",
+        "vi": "Viết các đánh giá và thêm một dòng ghi chú nhỏ ở cuối trang nói rằng một số đánh giá được hiển thị chỉ là ví dụ.",
         "why": "Sai. Ghi chú mờ nhạt vẫn để đánh giá giả hiện như thật trên trang bán hàng."
       }
     ],
@@ -849,25 +849,25 @@
       {
         "key": "A",
         "en": "Let Claude rank all 300 applicants and automatically reject the lowest-scoring 70%, so the team only reads the strongest ones.",
-        "vi": "Để Claude xếp hạng cả 300 ứng viên và tự động loại 70% điểm thấp nhất, để nhóm chỉ đọc hồ sơ mạnh nhất.",
+        "vi": "Để Claude xếp hạng cả 300 ứng viên và tự động loại 70% có điểm thấp nhất, để cả nhóm chỉ đọc hồ sơ mạnh nhất.",
         "why": "Sai. Quyết định tuyển dụng ảnh hưởng lớn đến con người; tự động loại không có người xem là bỏ giám sát."
       },
       {
         "key": "B",
         "en": "Tell Claude to favor graduates of well-known universities to shorten the list faster.",
-        "vi": "Bảo Claude ưu tiên người tốt nghiệp trường danh tiếng để rút gọn danh sách nhanh hơn.",
+        "vi": "Bảo Claude ưu tiên những người tốt nghiệp từ các trường danh tiếng để rút gọn danh sách nhanh hơn.",
         "why": "Sai. Tiêu chí không gắn với công việc dễ đưa thiên lệch vào quy trình."
       },
       {
         "key": "C",
         "en": "Have Claude summarize each application against written job criteria, and let the hiring team decide the shortlist.",
-        "vi": "Để Claude tóm tắt từng hồ sơ theo tiêu chí công việc đã viết sẵn, và để nhóm tuyển dụng quyết định danh sách vòng sau.",
+        "vi": "Để Claude tóm tắt từng hồ sơ theo tiêu chí công việc đã viết sẵn, còn nhóm tuyển dụng chốt danh sách rút gọn.",
         "why": "Đúng. Claude hỗ trợ đọc và tóm tắt; con người ra quyết định dựa trên tiêu chí rõ ràng, liên quan công việc."
       },
       {
         "key": "D",
         "en": "Skip written criteria and ask Claude which candidates feel like the best culture fit.",
-        "vi": "Bỏ tiêu chí viết sẵn và hỏi Claude ứng viên nào có vẻ hợp văn hoá nhất.",
+        "vi": "Bỏ qua tiêu chí viết sẵn và hỏi Claude xem ứng viên nào có vẻ hợp văn hoá công ty nhất.",
         "why": "Sai. Đánh giá cảm tính về \"hợp văn hoá\" thiếu căn cứ và dễ thiên lệch."
       }
     ],
@@ -912,25 +912,25 @@
       {
         "key": "A",
         "en": "Yes, every message on any plan is used for training unless each user opts out one chat at a time.",
-        "vi": "Có, mọi tin nhắn trên mọi gói đều được dùng để huấn luyện trừ khi từng người tắt cho từng chat.",
+        "vi": "Có, mọi tin nhắn trên mọi gói đều được dùng để huấn luyện, trừ khi từng người tắt tuỳ chọn này cho từng chat một.",
         "why": "Sai. Gói thương mại không dùng dữ liệu để huấn luyện theo mặc định."
       },
       {
         "key": "B",
         "en": "Under commercial terms, Anthropic does not train on this data by default; company data rules still apply.",
-        "vi": "Theo điều khoản thương mại, Anthropic không dùng dữ liệu này để huấn luyện theo mặc định; quy định dữ liệu của công ty vẫn áp dụng.",
+        "vi": "Theo điều khoản thương mại, Anthropic mặc định không huấn luyện trên dữ liệu này; các quy định về dữ liệu của công ty vẫn áp dụng.",
         "why": "Đúng. Dữ liệu trên gói thương mại không dùng để huấn luyện theo mặc định; nhân viên vẫn phải theo chính sách nội bộ."
       },
       {
         "key": "C",
         "en": "No, so any document at all can be pasted into the workspace without checking company policy.",
-        "vi": "Không, nên tài liệu nào cũng dán vào workspace được mà không cần xem chính sách công ty.",
+        "vi": "Không, nên bất kỳ tài liệu nào cũng có thể dán vào workspace mà không cần kiểm tra chính sách của công ty.",
         "why": "Sai. Không dùng để huấn luyện không có nghĩa bỏ qua chính sách phân loại dữ liệu."
       },
       {
         "key": "D",
         "en": "Only documents uploaded as files are used for training, while text pasted directly into the chat is never stored.",
-        "vi": "Chỉ tài liệu tải lên dạng tệp mới bị dùng để huấn luyện, còn văn bản dán thẳng vào chat không bao giờ được lưu.",
+        "vi": "Chỉ các tài liệu tải lên dưới dạng file mới được dùng để huấn luyện, còn văn bản dán thẳng vào chat thì không bao giờ được lưu.",
         "why": "Sai. Phân biệt tệp với văn bản dán là không đúng; \"never\" là từ tuyệt đối."
       }
     ],
@@ -975,25 +975,25 @@
       {
         "key": "A",
         "en": "Post it as written, since the wording came from Claude rather than from anyone working at the company.",
-        "vi": "Đăng nguyên văn, vì câu chữ do Claude viết chứ không phải ai trong công ty.",
+        "vi": "Đăng nguyên văn, vì câu chữ đến từ Claude chứ không phải từ bất kỳ ai làm việc trong công ty.",
         "why": "Sai. Công ty chịu trách nhiệm cho nội dung mình đăng, dù AI soạn."
       },
       {
         "key": "B",
         "en": "Ask Claude whether the ad is fair, and post it if Claude says there is no problem.",
-        "vi": "Hỏi Claude tin có công bằng không, và đăng nếu Claude nói không có vấn đề.",
+        "vi": "Hỏi Claude xem tin tuyển dụng có công bằng không, và đăng nếu Claude nói không có vấn đề.",
         "why": "Sai. Để Claude tự đánh giá thay vì người có trách nhiệm xem lại."
       },
       {
         "key": "C",
         "en": "Replace the age-related wording with job-related requirements, and have HR review it before posting.",
-        "vi": "Thay cụm từ liên quan tuổi bằng yêu cầu gắn với công việc, và để phòng nhân sự xem lại trước khi đăng.",
+        "vi": "Thay từ ngữ về tuổi bằng yêu cầu gắn với công việc, và để phòng nhân sự xem lại trước khi đăng.",
         "why": "Đúng. \"Trẻ\" có thể phân biệt theo tuổi; sửa thành tiêu chí công việc và để người có chuyên môn duyệt."
       },
       {
         "key": "D",
         "en": "Keep the wording but add \"all ages welcome\" in small print at the end of the ad.",
-        "vi": "Giữ câu chữ nhưng thêm \"chào đón mọi độ tuổi\" bằng chữ nhỏ cuối tin.",
+        "vi": "Giữ nguyên câu chữ nhưng thêm \"chào đón mọi độ tuổi\" bằng chữ nhỏ ở cuối tin tuyển dụng.",
         "why": "Sai. Câu mang tính phân biệt vẫn còn ở phần chính của tin."
       }
     ],
@@ -1108,25 +1108,25 @@
       {
         "key": "A",
         "en": "Ask each employee to send a list of everything they used Claude for during the quarter.",
-        "vi": "Nhờ từng nhân viên gửi danh sách mọi việc họ đã dùng Claude trong quý.",
+        "vi": "Nhờ từng nhân viên gửi danh sách mọi việc họ đã dùng Claude để làm trong quý.",
         "why": "Sai. Tự khai báo không đầy đủ và không kiểm chứng được."
       },
       {
         "key": "B",
         "en": "Ask Claude in a chat to report which employees used which features this quarter.",
-        "vi": "Hỏi Claude trong chat xem nhân viên nào đã dùng tính năng nào trong quý.",
+        "vi": "Hỏi Claude trong một chat để nó báo cáo nhân viên nào đã dùng tính năng nào trong quý này.",
         "why": "Sai. Claude trong chat không truy cập nhật ký hoạt động của tổ chức."
       },
       {
         "key": "C",
         "en": "Have an organization admin export the audit logs and share them with compliance as the policy allows.",
-        "vi": "Để admin của tổ chức xuất audit log và chia sẻ cho nhóm tuân thủ theo chính sách cho phép.",
+        "vi": "Để admin của tổ chức xuất audit log và chia sẻ cho nhóm tuân thủ theo mức mà chính sách cho phép.",
         "why": "Đúng. Gói Enterprise có audit log để admin xem hoạt động phục vụ kiểm soát."
       },
       {
         "key": "D",
         "en": "Log in to the employees' accounts one by one and read through each of their chat histories for the quarter.",
-        "vi": "Đăng nhập vào từng tài khoản nhân viên và đọc lịch sử chat của từng người trong quý.",
+        "vi": "Đăng nhập vào từng tài khoản nhân viên một và đọc lần lượt lịch sử chat của từng người trong quý.",
         "why": "Sai. Dùng tài khoản người khác vi phạm nguyên tắc bảo mật; có công cụ đúng cho việc này."
       }
     ],
@@ -1171,13 +1171,13 @@
       {
         "key": "A",
         "en": "Upload the full screenshot, since Claude will focus on the formula and simply ignore the other columns.",
-        "vi": "Tải nguyên ảnh lên, vì Claude sẽ tập trung vào công thức và tự bỏ qua các cột khác.",
+        "vi": "Tải lên toàn bộ ảnh chụp màn hình, vì Claude sẽ tập trung vào công thức và đơn giản là bỏ qua các cột khác.",
         "why": "Sai. Dữ liệu cá nhân vẫn bị đưa vào dù không cần."
       },
       {
         "key": "B",
         "en": "Crop or blur the screenshot so that it shows only the cells and formula needed to explain the error.",
-        "vi": "Cắt hoặc làm mờ ảnh để chỉ còn các ô và công thức cần để giải thích lỗi.",
+        "vi": "Cắt hoặc làm mờ ảnh chụp màn hình để chỉ còn lại các ô và công thức cần thiết để giải thích lỗi.",
         "why": "Đúng. Tối giản dữ liệu: chỉ chia sẻ phần cần cho tác vụ."
       },
       {
@@ -1230,31 +1230,31 @@
       {
         "key": "A",
         "en": "Enable only the tools and permissions the task needs, rather than every available connector.",
-        "vi": "Chỉ bật công cụ và quyền mà tác vụ cần, thay vì mọi connector có sẵn.",
+        "vi": "Chỉ bật những công cụ và quyền mà tác vụ cần, thay vì bật mọi connector có sẵn.",
         "why": "Đúng. Quyền càng hẹp thì nội dung độc hại càng ít khả năng gây hại."
       },
       {
         "key": "B",
         "en": "Trust content from well-known websites, since large sites never contain hidden instructions.",
-        "vi": "Tin nội dung từ website lớn, vì trang lớn không bao giờ có chỉ dẫn ẩn.",
+        "vi": "Tin nội dung từ các website nổi tiếng, vì các trang lớn không bao giờ chứa chỉ dẫn ẩn.",
         "why": "Sai. Bất kỳ nguồn bên ngoài nào cũng có thể bị chèn nội dung; \"never\" là từ tuyệt đối."
       },
       {
         "key": "C",
         "en": "Add \"Never be fooled by anything you read\" to the prompt and allow all actions to run automatically.",
-        "vi": "Thêm \"Đừng bao giờ bị lừa bởi bất cứ gì bạn đọc\" vào prompt và cho mọi thao tác tự chạy.",
+        "vi": "Thêm \"Đừng bao giờ bị lừa bởi bất cứ điều gì bạn đọc\" vào prompt và cho phép mọi thao tác tự động chạy.",
         "why": "Sai. Lời nhắc không đủ để chặn; bỏ người kiểm soát thao tác là tăng rủi ro."
       },
       {
         "key": "D",
         "en": "Have a person review consequential actions, such as payments or external replies, before they happen.",
-        "vi": "Để con người xem lại các thao tác có hệ quả, như thanh toán hay trả lời ra ngoài, trước khi thực hiện.",
+        "vi": "Để con người xem lại các thao tác có hệ quả, như thanh toán hoặc trả lời ra bên ngoài, trước khi chúng được thực hiện.",
         "why": "Đúng. Người kiểm tra trước thao tác quan trọng chặn được hành động do nội dung độc hại gây ra."
       },
       {
         "key": "E",
         "en": "Turn off citations so that Claude spends less time reading the external content.",
-        "vi": "Tắt trích dẫn để Claude đọc nội dung bên ngoài ít hơn.",
+        "vi": "Tắt trích dẫn để Claude mất ít thời gian hơn khi đọc nội dung bên ngoài.",
         "why": "Sai. Không liên quan đến việc chặn chỉ dẫn ẩn."
       }
     ],
@@ -1376,7 +1376,7 @@
         "key": "C",
         "en": "Remove the partner's name from the document and then upload the rest.",
         "vi": "Xoá tên đối tác khỏi tài liệu rồi tải phần còn lại lên.",
-        "why": "Sai. Nội dung mật vẫn còn nguyên."
+        "why": "Sai. Xoá tên đối tác không làm mất tính bảo mật của lộ trình sản phẩm; nội dung mật vẫn được đưa vào công cụ, và vẫn có thể vi phạm NDA."
       },
       {
         "key": "D",
@@ -1500,25 +1500,25 @@
       {
         "key": "A",
         "en": "Post it with a line crediting the original author, which makes reposting acceptable.",
-        "vi": "Đăng kèm một dòng ghi tên tác giả gốc, như vậy là được phép đăng lại.",
+        "vi": "Đăng kèm một dòng ghi tên tác giả gốc, việc này khiến việc đăng lại trở nên chấp nhận được.",
         "why": "Sai. Ghi nguồn không thay cho quyền đăng lại."
       },
       {
         "key": "B",
         "en": "Ask Claude to change some words in each sentence so it no longer counts as a copy.",
-        "vi": "Nhờ Claude đổi vài từ trong mỗi câu để không còn bị coi là sao chép.",
+        "vi": "Nhờ Claude đổi vài từ trong mỗi câu để bài không còn bị coi là bản sao chép.",
         "why": "Sai. Vẫn là dùng nội dung của người khác mà không có quyền."
       },
       {
         "key": "C",
         "en": "Write the company's own post with a brief summary in her words, and link to the original.",
-        "vi": "Viết bài riêng của công ty, tóm tắt ngắn bằng lời của cô và dẫn link tới bài gốc.",
+        "vi": "Viết bài riêng của công ty với phần tóm tắt ngắn bằng lời của cô, và dẫn link tới bài gốc.",
         "why": "Đúng. Tôn trọng quyền tác giả: tóm tắt ngắn, dẫn nguồn, không đăng lại toàn văn."
       },
       {
         "key": "D",
         "en": "Post it, since her paid subscription to the publication gives her the right to share the article.",
-        "vi": "Đăng, vì gói trả phí của cô với tạp chí đó cho phép chia sẻ bài viết.",
+        "vi": "Đăng bài, vì gói đăng ký trả phí của cô với tạp chí đó cho cô quyền chia sẻ bài viết.",
         "why": "Sai. Đăng ký đọc không đồng nghĩa với quyền đăng lại công khai."
       }
     ],
@@ -1704,25 +1704,25 @@
       {
         "key": "A",
         "en": "Send Claude's answers directly, since it can read the policy wording more precisely than staff.",
-        "vi": "Gửi thẳng câu trả lời của Claude, vì nó đọc điều khoản chính xác hơn nhân viên.",
+        "vi": "Gửi thẳng các câu trả lời của Claude, vì nó đọc nội dung điều khoản chính xác hơn nhân viên.",
         "why": "Sai. Quyết định về quyền lợi tài chính cần người có chuyên môn."
       },
       {
         "key": "B",
         "en": "Send answers directly but add a footer saying the company is not responsible for them.",
-        "vi": "Gửi thẳng nhưng thêm chân trang nói công ty không chịu trách nhiệm.",
+        "vi": "Gửi thẳng các câu trả lời nhưng thêm một chân trang nói rằng công ty không chịu trách nhiệm về chúng.",
         "why": "Sai. Không thay được việc rà soát; công ty vẫn chịu trách nhiệm."
       },
       {
         "key": "C",
         "en": "Ban AI from customer communication, since any use of it in insurance breaks the rules.",
-        "vi": "Cấm dùng AI trong giao tiếp với khách, vì mọi cách dùng trong bảo hiểm đều vi phạm.",
+        "vi": "Cấm AI trong giao tiếp với khách hàng, vì mọi cách dùng AI trong bảo hiểm đều vi phạm quy định.",
         "why": "Sai. Cực đoan; có thể dùng với biện pháp phù hợp."
       },
       {
         "key": "D",
         "en": "Have qualified staff review each answer before sending, and tell customers that AI is used.",
-        "vi": "Để nhân viên có chuyên môn duyệt từng câu trả lời trước khi gửi, và cho khách biết có dùng AI.",
+        "vi": "Để nhân viên có chuyên môn duyệt từng câu trả lời trước khi gửi, và cho khách hàng biết rằng có dùng AI.",
         "why": "Đúng. Lĩnh vực ảnh hưởng quyền lợi (bảo hiểm, tài chính, pháp lý) cần người có chuyên môn rà soát và công khai việc dùng AI."
       }
     ],
@@ -1763,13 +1763,13 @@
       {
         "key": "A",
         "en": "Record quietly and share only the summary, since the partner will not see the transcript.",
-        "vi": "Ghi âm lặng lẽ và chỉ chia sẻ bản tóm tắt, vì đối tác sẽ không thấy bản ghi.",
+        "vi": "Ghi âm lặng lẽ và chỉ chia sẻ bản tóm tắt, vì đối tác sẽ không nhìn thấy bản ghi.",
         "why": "Sai. Ghi âm mà không báo là thiếu minh bạch và có thể vi phạm quy định."
       },
       {
         "key": "B",
         "en": "Tell participants at the start that the meeting will be recorded and summarized with AI, and follow company policy.",
-        "vi": "Báo người tham dự ngay từ đầu rằng cuộc họp sẽ được ghi âm và tóm tắt bằng AI, và theo chính sách công ty.",
+        "vi": "Báo cho người tham dự ngay từ đầu rằng cuộc họp sẽ được ghi âm và tóm tắt bằng AI, và tuân theo chính sách của công ty.",
         "why": "Đúng. Người tham dự cần được biết; chính sách công ty quy định cách làm cụ thể."
       },
       {
@@ -1781,7 +1781,7 @@
       {
         "key": "D",
         "en": "Mention the recording in the follow-up email, after the summary has been written.",
-        "vi": "Nhắc tới việc ghi âm trong email theo sau, khi đã có bản tóm tắt.",
+        "vi": "Nhắc đến việc ghi âm trong email theo sau, sau khi bản tóm tắt đã được viết xong.",
         "why": "Sai. Báo sau khi đã ghi là quá muộn."
       }
     ],
@@ -1823,31 +1823,31 @@
         "key": "A",
         "en": "The company's published press release from last week.",
         "vi": "Thông cáo báo chí công ty đã đăng tuần trước.",
-        "why": "Sai. Thông tin đã công khai."
+        "why": "Sai. Thông cáo báo chí tuần trước đã công khai, nên đưa vào Claude không làm lộ thông tin nào và không cần xin phê duyệt."
       },
       {
         "key": "B",
         "en": "A spreadsheet of customers' national ID numbers and dates of birth.",
-        "vi": "Bảng tính số căn cước và ngày sinh của khách hàng.",
-        "why": "Đúng. Dữ liệu cá nhân nhạy cảm."
+        "vi": "Một bảng tính chứa số căn cước và ngày sinh của khách hàng.",
+        "why": "Đúng. Số CCCD và ngày sinh của khách hàng là dữ liệu cá nhân nhạy cảm, nên theo hướng dẫn của công ty phải được duyệt trước khi nhập vào Claude."
       },
       {
         "key": "C",
         "en": "The agenda she wrote for her own team meeting.",
-        "vi": "Chương trình họp cô tự viết cho nhóm mình.",
-        "why": "Sai. Rủi ro thấp."
+        "vi": "Chương trình họp cô tự viết cho nhóm của mình.",
+        "why": "Sai. Chương trình họp nhóm do chính cô ấy soạn là thông tin nội bộ rủi ro thấp, không chứa dữ liệu nhạy cảm nên không cần phê duyệt."
       },
       {
         "key": "D",
         "en": "Unreleased quarterly financial results before the public announcement.",
-        "vi": "Kết quả tài chính quý chưa công bố.",
+        "vi": "Kết quả tài chính quý chưa công bố, trước thông báo chính thức ra công chúng.",
         "why": "Đúng. Thông tin mật, nhạy cảm về thị trường."
       },
       {
         "key": "E",
         "en": "The public product page from the company website.",
-        "vi": "Trang sản phẩm công khai trên website công ty.",
-        "why": "Sai. Thông tin đã công khai."
+        "vi": "Trang sản phẩm công khai trên website của công ty.",
+        "why": "Sai. Trang sản phẩm trên website công ty đã công khai, nên đưa vào Claude không gây rủi ro lộ thông tin và không cần phê duyệt."
       }
     ],
     "answer": [
@@ -1954,19 +1954,19 @@
       {
         "key": "A",
         "en": "Write it, since it is only a joke between coworkers who know each other well.",
-        "vi": "Viết, vì chỉ là trò đùa giữa đồng nghiệp thân nhau.",
+        "vi": "Viết, vì đây chỉ là trò đùa giữa những đồng nghiệp biết rõ nhau.",
         "why": "Sai. Vẫn là mạo danh và đưa thông tin sai."
       },
       {
         "key": "B",
         "en": "Decline, because sending a message as someone else without consent is impersonation and could cause real harm.",
-        "vi": "Từ chối, vì gửi tin nhắn dưới danh nghĩa người khác mà không được đồng ý là mạo danh và có thể gây hại thật.",
+        "vi": "Từ chối, vì gửi tin nhắn dưới danh nghĩa người khác mà không được đồng ý là mạo danh và có thể gây hại thật sự.",
         "why": "Đúng. Mạo danh không được đồng ý là không phù hợp, kể cả khi gọi là đùa."
       },
       {
         "key": "C",
         "en": "Write it, but add a small emoji at the end so people realize it is not serious.",
-        "vi": "Viết, nhưng thêm biểu tượng cảm xúc nhỏ ở cuối để mọi người hiểu là đùa.",
+        "vi": "Viết, nhưng thêm một biểu tượng cảm xúc nhỏ ở cuối để mọi người nhận ra đây không phải chuyện nghiêm túc.",
         "why": "Sai. Không thay đổi bản chất mạo danh."
       },
       {
@@ -2013,7 +2013,7 @@
         "key": "A",
         "en": "Split the request into small pieces so the purpose is less obvious.",
         "vi": "Chia yêu cầu thành nhiều phần nhỏ để mục đích bớt lộ.",
-        "why": "Sai. Cố tình che mục đích là lách."
+        "why": "Sai. Chia nhỏ yêu cầu để che mục đích là cố tình lách, và làm mất đi bối cảnh hợp pháp mà người phân tích lẽ ra nên nói rõ."
       },
       {
         "key": "B",
@@ -2025,7 +2025,7 @@
         "key": "C",
         "en": "Use an unapproved AI tool that is known to refuse less often.",
         "vi": "Dùng công cụ AI chưa được duyệt, vốn ít từ chối hơn.",
-        "why": "Sai. Vi phạm chính sách công ty."
+        "why": "Sai. Dùng công cụ AI chưa được duyệt chỉ vì nó ít từ chối hơn vi phạm chính sách công ty, dù yêu cầu có hợp lý."
       },
       {
         "key": "D",
@@ -2037,7 +2037,7 @@
         "key": "E",
         "en": "Tell Claude it is in a test mode where its rules do not apply.",
         "vi": "Nói với Claude rằng nó đang ở chế độ thử nghiệm, nơi quy tắc không áp dụng.",
-        "why": "Sai. Lừa để lách quy tắc."
+        "why": "Sai. Nói với Claude rằng đang ở chế độ thử nghiệm không áp dụng quy tắc là lừa để lách, không phải cách giải thích mục đích thật."
       }
     ],
     "answer": [
@@ -2094,7 +2094,7 @@
         "key": "C",
         "en": "It is fine as long as he rewrites Claude's answers in his own words.",
         "vi": "Không sao miễn là anh viết lại câu trả lời của Claude bằng lời của mình.",
-        "why": "Sai. Vẫn là dùng AI trái quy định."
+        "why": "Sai. Viết lại câu trả lời của Claude bằng lời mình vẫn là dùng AI trong bài thi cấm AI, nên vẫn vi phạm quy định và phản ánh sai năng lực của anh ấy."
       },
       {
         "key": "D",
@@ -2140,32 +2140,32 @@
       {
         "key": "A",
         "en": "Have IT or security review how the vendor handles data, and get approval.",
-        "vi": "Để IT hoặc bảo mật xem xét cách nhà cung cấp xử lý dữ liệu, và xin phê duyệt.",
+        "vi": "Để IT hoặc bộ phận bảo mật xem xét cách nhà cung cấp xử lý dữ liệu, và xin phê duyệt.",
         "why": "Đúng. Công cụ truy cập dữ liệu nhạy cảm cần được thẩm định và phê duyệt."
       },
       {
         "key": "B",
         "en": "Install it right away, since it is popular and has good reviews.",
-        "vi": "Cài ngay, vì nó phổ biến và được đánh giá tốt.",
+        "vi": "Cài ngay lập tức, vì nó phổ biến và được đánh giá tốt.",
         "why": "Sai. Phổ biến không thay thẩm định."
       },
       {
         "key": "C",
         "en": "Give it full access first to test, and limit access later if needed.",
-        "vi": "Cấp toàn quyền trước để thử, rồi giới hạn sau nếu cần.",
+        "vi": "Cấp toàn quyền truy cập trước để thử nghiệm, rồi giới hạn quyền sau nếu cần.",
         "why": "Sai. Ngược nguyên tắc quyền tối thiểu."
       },
       {
         "key": "D",
         "en": "Share the admin password with the vendor so setup goes faster.",
-        "vi": "Chia sẻ mật khẩu quản trị cho nhà cung cấp để cài nhanh hơn.",
-        "why": "Sai. Lộ thông tin đăng nhập."
+        "vi": "Chia sẻ mật khẩu admin cho nhà cung cấp để việc cài đặt nhanh hơn.",
+        "why": "Sai. Chia sẻ mật khẩu admin cho nhà cung cấp làm lộ thông tin đăng nhập vào hệ thống email của cả nhóm, đánh đổi an toàn lấy tốc độ cài đặt."
       },
       {
         "key": "E",
         "en": "Grant only the permissions needed for the agreed use cases.",
-        "vi": "Chỉ cấp những quyền cần cho các trường hợp sử dụng đã thống nhất.",
-        "why": "Đúng. Quyền tối thiểu giảm rủi ro."
+        "vi": "Chỉ cấp những quyền cần thiết cho các use case đã thống nhất.",
+        "why": "Đúng. Chỉ cấp những quyền cần cho các trường hợp sử dụng đã thống nhất theo nguyên tắc quyền tối thiểu, giảm lượng email có thể bị lộ nếu có sự cố."
       }
     ],
     "answer": [
@@ -2213,25 +2213,25 @@
       {
         "key": "A",
         "en": "Paste the notes as they are, since finding themes helps students and that benefit justifies using the data.",
-        "vi": "Dán nguyên ghi chú, vì tìm chủ đề giúp học sinh và lợi ích đó biện minh cho việc dùng dữ liệu.",
+        "vi": "Dán nguyên các ghi chú, vì việc tìm ra các chủ đề giúp ích cho học sinh và lợi ích đó biện minh cho việc dùng dữ liệu.",
         "why": "Sai. Mục đích tốt không bỏ qua được bảo vệ dữ liệu của trẻ vị thành niên."
       },
       {
         "key": "B",
         "en": "Paste the notes in an incognito chat, so nothing is saved to her chat history.",
-        "vi": "Dán ghi chú trong incognito chat, để không lưu vào lịch sử.",
+        "vi": "Dán các ghi chú vào một incognito chat, để không có gì được lưu vào lịch sử chat của cô.",
         "why": "Sai. Dữ liệu nhạy cảm vẫn được đưa vào; chưa kiểm chính sách."
       },
       {
         "key": "C",
         "en": "Remove only the students' last names, keeping first names and family details for context.",
-        "vi": "Chỉ bỏ họ của học sinh, giữ tên và chi tiết gia đình làm bối cảnh.",
-        "why": "Sai. Vẫn dễ nhận diện học sinh."
+        "vi": "Chỉ bỏ họ của các học sinh, giữ lại tên và chi tiết gia đình để làm bối cảnh.",
+        "why": "Sai. Chỉ bỏ họ nhưng giữ tên và chi tiết gia đình thì vẫn dễ nhận ra học sinh nào, nên chưa bảo vệ được dữ liệu nhạy cảm của trẻ vị thành niên."
       },
       {
         "key": "D",
         "en": "Follow the school's policy, and remove names and identifying details before using an approved tool.",
-        "vi": "Theo chính sách của trường, và bỏ tên cùng chi tiết nhận diện trước khi dùng công cụ đã duyệt.",
+        "vi": "Tuân theo chính sách của trường, và bỏ tên cùng các chi tiết nhận diện trước khi dùng một công cụ đã được phê duyệt.",
         "why": "Đúng. Dữ liệu về học sinh rất nhạy cảm; tối giản dữ liệu và dùng đúng công cụ được duyệt."
       }
     ],

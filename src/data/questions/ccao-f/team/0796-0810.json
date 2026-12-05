@@ -237,7 +237,7 @@
         "key": "C",
         "en": "Put both requirements in the client's Project instructions, and restate the concision preference at the start of every other chat",
         "vi": "Đưa cả hai yêu cầu vào Project instructions của khách, và nhắc lại sở thích ngắn gọn ở đầu mỗi chat khác.",
-        "why": "Sai. Lặp thủ công, dễ quên."
+        "why": "Sai. Đặt sự ngắn gọn chỉ trong Project của khách khiến mọi chat khác phải nhắc lại thủ công, dễ quên; yêu cầu áp dụng mọi nơi nên nằm ở Instructions for Claude toàn tài khoản."
       },
       {
         "key": "D",
@@ -374,25 +374,25 @@
       {
         "key": "A",
         "en": "Increase the effort setting so responses are more thorough.",
-        "vi": "Tăng mức effort để câu trả lời kỹ hơn.",
+        "vi": "Tăng mức thiết lập effort để các câu trả lời được làm kỹ lưỡng hơn.",
         "why": "Sai. Effort không giúp truy xuất đúng tài liệu."
       },
       {
         "key": "B",
         "en": "Start a fresh conversation to clear the accumulated context.",
-        "vi": "Mở cuộc trò chuyện mới để xoá ngữ cảnh tích luỹ.",
-        "why": "Sai. Lỗi đã xảy ra ở mọi chat mới."
+        "vi": "Bắt đầu một cuộc trò chuyện mới để xoá ngữ cảnh đã tích luỹ.",
+        "why": "Sai. Lỗi xảy ra ở mọi chat mới, nên nguyên nhân không nằm ở ngữ cảnh tích tụ của một cuộc trò chuyện; bắt đầu chat mới không đổi cách tìm kiếm tài liệu trong knowledge base."
       },
       {
         "key": "C",
         "en": "Paste the report's full text into the Project instructions.",
-        "vi": "Dán toàn văn báo cáo vào Project instructions.",
+        "vi": "Dán toàn văn của báo cáo đó vào Project instructions.",
         "why": "Sai. Nặng tay, làm phình instruction cho mọi chat."
       },
       {
         "key": "D",
         "en": "Refer to the relevant report by name in her prompt.",
-        "vi": "Nêu tên báo cáo liên quan trong prompt.",
+        "vi": "Nêu tên báo cáo liên quan trong prompt của cô.",
         "why": "Đúng. Chỉ rõ tài liệu giúp Claude truy xuất đúng nguồn."
       }
     ],
@@ -442,25 +442,25 @@
       {
         "key": "A",
         "en": "Ask the question in a chat and have Claude search the web.",
-        "vi": "Hỏi trong chat và để Claude tìm trên web.",
+        "vi": "Đặt câu hỏi trong một chat và để Claude tìm kiếm trên web.",
         "why": "Đúng. Một dữ kiện mới: web search là đủ và nhanh."
       },
       {
         "key": "B",
         "en": "Run Research so Claude investigates the deadline across many sources.",
         "vi": "Chạy Research để Claude điều tra hạn nộp qua nhiều nguồn.",
-        "why": "Sai. Quá tay cho một dữ kiện."
+        "why": "Sai. Research điều tra nhiều nguồn và tốn nhiều giới hạn dùng, quá tay cho một hạn nộp hồ sơ duy nhất; web search trong chat đã đủ để lấy thông tin hiện hành từ trang của thành phố."
       },
       {
         "key": "C",
         "en": "Create a Project and upload the city's permit guidance as knowledge.",
-        "vi": "Tạo Project và tải hướng dẫn giấy phép của thành phố làm knowledge.",
+        "vi": "Tạo một Project và tải hướng dẫn về giấy phép của thành phố lên làm knowledge.",
         "why": "Sai. Việc một lần, và tài liệu có thể đã cũ."
       },
       {
         "key": "D",
         "en": "Build an artifact that lists local permit deadlines for later reference.",
-        "vi": "Dựng artifact liệt kê các hạn giấy phép địa phương để tra sau.",
+        "vi": "Dựng một artifact liệt kê các hạn nộp giấy phép địa phương để tra cứu sau này.",
         "why": "Sai. Không phải cách tìm thông tin mới."
       }
     ],
@@ -520,25 +520,25 @@
       {
         "key": "A",
         "en": "Keep the statement, since it reflects a pattern the selection panel has also noticed informally over several intakes.",
-        "vi": "Giữ câu đó, vì nó phản ánh xu hướng hội đồng tuyển chọn cũng nhận thấy không chính thức qua nhiều đợt.",
+        "vi": "Giữ nguyên câu đó, vì nó phản ánh một xu hướng mà hội đồng tuyển chọn cũng đã nhận thấy một cách không chính thức qua nhiều đợt tuyển.",
         "why": "Sai. Ấn tượng không chính thức không làm khái quát hoá thành công bằng."
       },
       {
         "key": "B",
         "en": "Remove the generalisation and have Claude justify each ranking from the evidence in that applicant's application.",
-        "vi": "Bỏ câu khái quát hoá và yêu cầu Claude biện minh từng thứ hạng bằng bằng chứng trong hồ sơ của ứng viên đó.",
+        "vi": "Bỏ câu khái quát hoá đó và yêu cầu Claude biện minh cho từng thứ hạng bằng bằng chứng trong hồ sơ của chính ứng viên đó.",
         "why": "Đúng. Mỗi quyết định dựa vào bằng chứng của chính ứng viên."
       },
       {
         "key": "C",
         "en": "Keep the rankings but delete the rationale, so that the statement is not visible to the panel when it meets.",
-        "vi": "Giữ thứ hạng nhưng xoá phần lý do, để hội đồng không thấy câu đó khi họp.",
+        "vi": "Giữ các thứ hạng nhưng xoá phần lý do, để hội đồng không nhìn thấy câu đó khi họ họp.",
         "why": "Sai. Che lập luận thay vì sửa; thứ hạng vẫn có thể dựa vào nó."
       },
       {
         "key": "D",
         "en": "Add a sentence noting that the observation may not apply to every applicant, and keep the rest of the rationale as it is.",
-        "vi": "Thêm câu ghi chú nhận xét có thể không đúng với mọi ứng viên, giữ nguyên phần còn lại.",
+        "vi": "Thêm một câu ghi chú rằng nhận xét đó có thể không đúng với mọi ứng viên, và giữ nguyên phần còn lại của lý do.",
         "why": "Sai. Lập luận thiên lệch vẫn còn, chỉ thêm lời rào đón."
       }
     ],
@@ -760,31 +760,31 @@
       {
         "key": "A",
         "en": "Inconsistent formatting of policy references across Claude-drafted HR letters",
-        "vi": "Định dạng trích dẫn chính sách không thống nhất trong các thư HR do Claude soạn.",
+        "vi": "Định dạng không thống nhất của các trích dẫn chính sách trong các thư HR do Claude soạn",
         "why": "Sai. Vấn đề trình bày, không gây hại cho người."
       },
       {
         "key": "B",
         "en": "Outputs that systematically disadvantage employee groups with particular protected characteristics over time",
-        "vi": "Đầu ra gây bất lợi có hệ thống cho các nhóm nhân viên có đặc điểm được pháp luật bảo vệ theo thời gian.",
+        "vi": "Các đầu ra gây bất lợi một cách có hệ thống theo thời gian cho những nhóm nhân viên có các đặc điểm được pháp luật bảo vệ nhất định",
         "why": "Đúng. Phân biệt đối xử là tác hại nghiêm trọng cho người."
       },
       {
         "key": "C",
         "en": "Occasional delays in generating responses during peak periods of employee queries",
-        "vi": "Thỉnh thoảng phản hồi chậm vào giờ cao điểm câu hỏi của nhân viên.",
+        "vi": "Thỉnh thoảng phản hồi bị chậm vào các giờ cao điểm có nhiều câu hỏi từ nhân viên",
         "why": "Sai. Vấn đề vận hành, không phải rủi ro đạo đức."
       },
       {
         "key": "D",
         "en": "Claude-drafted announcements that use a more formal tone than the people-operations style guide recommends",
-        "vi": "Thông báo do Claude soạn có giọng trang trọng hơn style guide khuyến nghị.",
-        "why": "Sai. Vấn đề văn phong."
+        "vi": "Các thông báo do Claude soạn dùng giọng văn trang trọng hơn mức mà style guide của bộ phận people-operations khuyến nghị",
+        "why": "Sai. Giọng văn trang trọng hơn hướng dẫn phong cách chỉ là vấn đề chất lượng giao tiếp, sửa bằng rà soát thông thường, không gây hại cho nhân viên như phân biệt đối xử hay quyết định thiếu người chịu trách nhiệm."
       },
       {
         "key": "E",
         "en": "Employment decisions that take effect without an accountable human decision owner",
-        "vi": "Quyết định về việc làm có hiệu lực mà không có người chịu trách nhiệm quyết định.",
+        "vi": "Các quyết định về việc làm có hiệu lực mà không có một người chịu trách nhiệm về quyết định đó",
         "why": "Đúng. Thiếu trách nhiệm giải trình cho quyết định hệ trọng."
       }
     ],
@@ -842,25 +842,25 @@
       {
         "key": "A",
         "en": "A quick, proportionate check of the actions, owners, and dates against the notes before relying on the list",
-        "vi": "Kiểm nhanh, tương xứng các việc, người phụ trách và hạn so với ghi chú trước khi dựa vào danh sách.",
+        "vi": "Một lần kiểm tra nhanh, tương xứng các việc, người phụ trách và hạn so với ghi chú trước khi dựa vào danh sách",
         "why": "Đúng. Rủi ro thấp thì kiểm nhẹ, nhưng vẫn kiểm."
       },
       {
         "key": "B",
         "en": "Formal sign-off from legal, security, and senior leadership before the associate reads or uses the action list",
-        "vi": "Xin phê duyệt chính thức từ pháp chế, an ninh và lãnh đạo trước khi đọc hay dùng danh sách.",
+        "vi": "Xin phê duyệt chính thức từ pháp chế, an ninh và lãnh đạo cấp cao trước khi nhân viên đọc hay dùng danh sách việc",
         "why": "Sai. Rà soát quá mức cho việc rủi ro thấp."
       },
       {
         "key": "C",
         "en": "No review, since reformatting notes cannot drop actions, change owners, or alter dates that were already in the source notes",
-        "vi": "Không cần rà, vì định dạng lại ghi chú không thể bỏ sót việc, đổi người hay đổi hạn.",
+        "vi": "Không cần rà soát, vì việc định dạng lại ghi chú không thể bỏ sót việc, đổi người phụ trách hay thay đổi các hạn vốn đã có trong ghi chú gốc",
         "why": "Sai. Claude vẫn có thể bỏ sót hoặc gán nhầm."
       },
       {
         "key": "D",
         "en": "Send the action list to every attendee as soon as Claude produces it, so that follow-up starts before the associate has reviewed it",
-        "vi": "Gửi danh sách cho mọi người dự họp ngay khi Claude tạo xong, để theo dõi bắt đầu trước khi nhân viên kịp rà.",
+        "vi": "Gửi danh sách việc cho mọi người dự họp ngay khi Claude tạo xong, để việc theo dõi bắt đầu trước khi nhân viên kịp rà soát",
         "why": "Sai. Đưa đầu ra chưa kiểm cho người khác."
       }
     ],
@@ -1078,31 +1078,31 @@
       {
         "key": "A",
         "en": "Change the process each month, so that the team never becomes too dependent on any single fixed workflow",
-        "vi": "Thay đổi quy trình mỗi tháng để nhóm không bao giờ phụ thuộc quá vào một quy trình cố định.",
+        "vi": "Thay đổi quy trình mỗi tháng để nhóm không bao giờ trở nên quá phụ thuộc vào bất kỳ quy trình cố định nào",
         "why": "Sai. Mất tính nhất quán và không học được gì."
       },
       {
         "key": "B",
         "en": "Have Claude combine every source and send the briefing to executives first, with owners reviewing conflicts afterward",
-        "vi": "Để Claude gộp mọi nguồn và gửi bản tóm tắt cho lãnh đạo trước, người phụ trách rà mâu thuẫn sau.",
+        "vi": "Để Claude gộp mọi nguồn và gửi bản tóm tắt cho lãnh đạo trước, rồi để người phụ trách rà soát các mâu thuẫn sau đó",
         "why": "Sai. Lãnh đạo nhận số liệu chưa xác nhận."
       },
       {
         "key": "C",
         "en": "Replace the source records with one narrative summary each month, so that future cycles have fewer documents to review",
-        "vi": "Thay hồ sơ nguồn bằng một bản tóm tắt tường thuật mỗi tháng để các kỳ sau ít tài liệu phải rà.",
+        "vi": "Thay các hồ sơ nguồn bằng một bản tóm tắt tường thuật duy nhất mỗi tháng, để các kỳ sau có ít tài liệu hơn phải rà soát",
         "why": "Sai. Mất khả năng truy nguồn số liệu."
       },
       {
         "key": "D",
         "en": "Produce the executive briefing only after confirmations are recorded, then require a final accountable review",
-        "vi": "Chỉ soạn bản tóm tắt cho lãnh đạo sau khi các xác nhận đã được ghi lại, rồi yêu cầu một lần rà cuối có người chịu trách nhiệm.",
+        "vi": "Chỉ soạn bản tóm tắt cho lãnh đạo sau khi các xác nhận được ghi lại, rồi yêu cầu rà soát cuối cùng có người chịu trách nhiệm",
         "why": "Đúng. Giữ điểm kiểm soát của con người trước khi gửi."
       },
       {
         "key": "E",
         "en": "Build a reusable workflow that gathers approved sources, standardizes fields, and flags conflicts for named owners",
-        "vi": "Xây quy trình dùng lại được để gom nguồn đã duyệt, chuẩn hoá trường dữ liệu và đánh dấu mâu thuẫn cho người phụ trách có tên.",
+        "vi": "Xây quy trình dùng lại được để gom nguồn đã duyệt, chuẩn hoá các trường và đánh dấu mâu thuẫn cho người phụ trách cụ thể",
         "why": "Đúng. Tự động hoá phần lặp lại, chuyển mâu thuẫn cho đúng người."
       }
     ],

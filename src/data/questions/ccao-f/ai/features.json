@@ -267,25 +267,25 @@
       {
         "key": "A",
         "en": "Publish, since four of the five statistics she checked were correct and the error was minor.",
-        "vi": "Đăng bài, vì bốn trong năm số liệu cô kiểm đều đúng và lỗi chỉ nhỏ.",
+        "vi": "Đăng bài, vì bốn trong năm số liệu cô đã kiểm tra đều đúng, còn lỗi kia chỉ là lỗi nhỏ.",
         "why": "Sai. Một lỗi đã thấy cho thấy các số chưa kiểm cũng có thể sai."
       },
       {
         "key": "B",
         "en": "Remove every statistic that includes a year, so no date in the story can be wrong.",
-        "vi": "Bỏ mọi số liệu có kèm năm, để không ngày tháng nào trong bài có thể sai.",
+        "vi": "Bỏ mọi số liệu có kèm năm, để không còn mốc thời gian nào trong bài có thể bị sai.",
         "why": "Sai. Làm bài mất thông tin thay vì kiểm chứng."
       },
       {
         "key": "C",
         "en": "Open the remaining sources and confirm each statistic and its year, fixing any mismatch.",
-        "vi": "Mở các nguồn còn lại, xác nhận từng số liệu và năm của nó, sửa mọi chỗ lệch.",
+        "vi": "Mở các nguồn còn lại, xác nhận từng số liệu cùng năm của nó, và sửa mọi chỗ không khớp.",
         "why": "Đúng. Research tìm và gắn nguồn nhanh nhưng vẫn có thể ghi sai; thông tin sẽ công bố cần được đối chiếu từng chỗ."
       },
       {
         "key": "D",
         "en": "Run Research again and use whichever version of the report looks more polished.",
-        "vi": "Chạy lại Research và dùng phiên bản báo cáo nào trông chỉn chu hơn.",
+        "vi": "Chạy lại Research và dùng bất kỳ phiên bản báo cáo nào trông chỉn chu hơn.",
         "why": "Sai. Trông chỉn chu không có nghĩa là đúng; vẫn phải đối chiếu nguồn."
       }
     ],
@@ -443,13 +443,13 @@
       {
         "key": "A",
         "en": "Rewrite a paragraph I wrote so that it is easier to read.",
-        "vi": "Viết lại một đoạn tôi đã viết cho dễ đọc hơn.",
+        "vi": "Viết lại một đoạn văn tôi đã viết sao cho dễ đọc hơn.",
         "why": "Sai. Chỉ dùng văn bản đã có, không cần thông tin mới."
       },
       {
         "key": "B",
         "en": "Check whether a supplier announced a price change this week.",
-        "vi": "Kiểm tra xem một nhà cung cấp có thông báo đổi giá trong tuần này không.",
+        "vi": "Kiểm tra xem tuần này nhà cung cấp có thông báo đổi giá không.",
         "why": "Đúng. Thông tin mới tuần này nằm ngoài dữ liệu huấn luyện."
       },
       {
@@ -461,7 +461,7 @@
       {
         "key": "D",
         "en": "Brainstorm names for our internal newsletter that launches next month.",
-        "vi": "Brainstorm tên cho bản tin nội bộ sẽ ra mắt tháng sau.",
+        "vi": "Brainstorm tên cho bản tin nội bộ của chúng tôi, sẽ ra mắt vào tháng sau.",
         "why": "Sai. \"Tháng sau\" không có nghĩa cần tin mới; brainstorm không cần web search."
       },
       {
@@ -570,25 +570,25 @@
       {
         "key": "A",
         "en": "Have IT build and approve a custom connector using MCP (Model Context Protocol).",
-        "vi": "Để IT xây và duyệt một connector tuỳ chỉnh dùng MCP (Model Context Protocol).",
+        "vi": "Để IT xây dựng và duyệt một connector tuỳ chỉnh dùng MCP (Model Context Protocol).",
         "why": "Đúng. MCP là chuẩn mở để kết nối Claude với công cụ và nguồn dữ liệu; connector tuỳ chỉnh phù hợp khi chưa có sẵn."
       },
       {
         "key": "B",
         "en": "Copy the relevant tickets into chats by hand each morning, removing any personal details.",
-        "vi": "Chép thủ công các ticket liên quan vào chat mỗi sáng, xoá thông tin cá nhân.",
+        "vi": "Mỗi sáng chép thủ công các ticket liên quan vào chat, đồng thời xoá mọi thông tin cá nhân.",
         "why": "Sai. Làm được nhưng tốn công lặp lại; có cách bền vững hơn khi IT sẵn sàng hỗ trợ."
       },
       {
         "key": "C",
         "en": "Turn on web search so Claude can look up the tickets in the system.",
-        "vi": "Bật web search để Claude tra ticket trong hệ thống.",
+        "vi": "Bật web search để Claude có thể tra các ticket trong hệ thống.",
         "why": "Sai. Hệ thống nội bộ không truy cập được qua web search."
       },
       {
         "key": "D",
         "en": "Export all tickets once and upload them to a Project as a permanent reference.",
-        "vi": "Xuất toàn bộ ticket một lần và tải vào một Project làm tài liệu cố định.",
+        "vi": "Xuất toàn bộ ticket một lần và tải lên một Project làm tài liệu tham chiếu cố định.",
         "why": "Sai. Ticket mới phát sinh liên tục nên bản xuất một lần nhanh chóng lỗi thời."
       }
     ],
@@ -758,25 +758,25 @@
       {
         "key": "A",
         "en": "Ask Claude to estimate the manager's usual schedule from past emails she pastes in.",
-        "vi": "Yêu cầu Claude ước đoán lịch thường lệ của sếp từ các email cũ cô dán vào.",
+        "vi": "Yêu cầu Claude ước đoán lịch thường lệ của sếp từ các email cũ mà cô dán vào.",
         "why": "Sai. Ước đoán không phản ánh lịch hẹn thật tuần tới."
       },
       {
         "key": "B",
         "en": "Turn on Research so Claude can search for the manager's calendar and the client's availability.",
-        "vi": "Bật Research để Claude tìm lịch của sếp và thời gian rảnh của khách hàng.",
+        "vi": "Bật Research để Claude có thể tìm kiếm lịch của sếp cô và thời gian rảnh của khách hàng.",
         "why": "Sai. Lịch nội bộ không có trên web; cần connector đã được duyệt."
       },
       {
         "key": "C",
         "en": "Enable the approved Google Calendar connector and give Claude the client's availability.",
-        "vi": "Bật connector Google Calendar đã được duyệt và cung cấp cho Claude thời gian rảnh của khách.",
+        "vi": "Bật connector Google Calendar đã duyệt và cung cấp cho Claude thời gian rảnh của khách hàng.",
         "why": "Đúng. Connector cho Claude đọc lịch thật trong phạm vi được cấp, kết hợp với thông tin khách đã báo."
       },
       {
         "key": "D",
         "en": "Upload a screenshot of last month's calendar and ask Claude to assume it repeats.",
-        "vi": "Tải ảnh chụp lịch tháng trước và bảo Claude coi như lịch lặp lại.",
+        "vi": "Tải lên ảnh chụp màn hình lịch tháng trước và bảo Claude giả định lịch sẽ lặp lại.",
         "why": "Sai. Lịch cũ không phản ánh các cuộc hẹn tuần tới."
       }
     ],
@@ -817,7 +817,7 @@
       {
         "key": "A",
         "en": "Trust it, because the summary is detailed and its section headings match the intranet's usual layout.",
-        "vi": "Tin, vì bản tóm tắt chi tiết và các tiêu đề mục khớp bố cục thường thấy của intranet.",
+        "vi": "Tin tưởng nó, vì bản tóm tắt rất chi tiết và các tiêu đề mục khớp với bố cục quen thuộc của intranet.",
         "why": "Sai. Chi tiết và nghe hợp lý không chứng minh Claude đã đọc trang; có thể là nội dung bịa."
       },
       {
@@ -829,13 +829,13 @@
       {
         "key": "C",
         "en": "Paste the link again together with her login details so Claude can open the page.",
-        "vi": "Dán lại link kèm thông tin đăng nhập để Claude mở được trang.",
+        "vi": "Dán lại link kèm thông tin đăng nhập của cô để Claude có thể mở trang.",
         "why": "Sai. Không đưa thông tin đăng nhập vào chat; Claude cũng không đăng nhập hộ được."
       },
       {
         "key": "D",
         "en": "Ask Claude whether it really read the page, and accept the summary if it says it did.",
-        "vi": "Hỏi Claude có thật đã đọc trang không, và chấp nhận nếu nó nói có.",
+        "vi": "Hỏi Claude xem nó có thật sự đã đọc trang không, và chấp nhận bản tóm tắt nếu nó nói có.",
         "why": "Sai. Để Claude tự xác nhận không thay được việc kiểm tra nguồn."
       }
     ],
@@ -876,25 +876,25 @@
       {
         "key": "A",
         "en": "Ask Claude to find the tax authority's official announcement, then open it to confirm the date.",
-        "vi": "Yêu cầu Claude tìm thông báo chính thức của cơ quan thuế, rồi mở ra xác nhận ngày.",
+        "vi": "Yêu cầu Claude tìm thông báo chính thức của cơ quan thuế, rồi mở ra để xác nhận ngày.",
         "why": "Đúng. Thông tin đưa tới khách hàng cần nguồn chính thức, và người dùng vẫn mở nguồn để xác nhận."
       },
       {
         "key": "B",
         "en": "Use the blog's date, since web search found it and the blog post was published recently.",
-        "vi": "Dùng ngày trong blog, vì web search tìm ra và bài blog mới đăng gần đây.",
+        "vi": "Dùng ngày trong blog, vì web search đã tìm ra nó và bài blog mới được đăng gần đây.",
         "why": "Sai. Blog cá nhân không phải nguồn chính thức cho thông tin pháp lý."
       },
       {
         "key": "C",
         "en": "Turn off web search and ask again, since Claude's built-in knowledge of tax rules is more stable.",
-        "vi": "Tắt web search và hỏi lại, vì kiến thức sẵn có của Claude về thuế ổn định hơn.",
+        "vi": "Tắt web search và hỏi lại, vì kiến thức sẵn có của Claude về quy định thuế ổn định hơn.",
         "why": "Sai. Hạn mới có thể chưa có trong kiến thức huấn luyện."
       },
       {
         "key": "D",
         "en": "Ask Claude to check two more blogs and use the date that most of them agree on.",
-        "vi": "Nhờ Claude xem thêm hai blog và dùng ngày mà đa số đồng ý.",
+        "vi": "Nhờ Claude xem thêm hai blog nữa và dùng ngày mà đa số trong đó đồng ý.",
         "why": "Sai. Nhiều nguồn không chính thức đồng ý vẫn không thay được nguồn chính thức."
       }
     ],
@@ -1004,19 +1004,19 @@
       {
         "key": "A",
         "en": "Upload all 40 reports again in a new chat so Claude starts with a clean context.",
-        "vi": "Tải lại cả 40 báo cáo trong chat mới để Claude bắt đầu với ngữ cảnh sạch.",
+        "vi": "Tải lại cả 40 báo cáo trong một chat mới để Claude bắt đầu với ngữ cảnh sạch.",
         "why": "Sai. Chat mới sẽ lại đầy ngay vì vẫn đưa 38 báo cáo không liên quan."
       },
       {
         "key": "B",
         "en": "Paste the reports as plain text instead of files, since text takes up less space.",
-        "vi": "Dán báo cáo dạng văn bản thay vì tệp, vì văn bản chiếm ít chỗ hơn.",
+        "vi": "Dán các báo cáo dưới dạng văn bản thường thay vì tệp, vì văn bản chiếm ít chỗ hơn.",
         "why": "Sai. Nội dung vẫn dài như cũ; số token không giảm đáng kể."
       },
       {
         "key": "C",
         "en": "Switch to the smallest model, which handles long conversations more efficiently.",
-        "vi": "Đổi sang model nhỏ nhất, vốn xử lý chat dài hiệu quả hơn.",
+        "vi": "Đổi sang model nhỏ nhất, vì nó xử lý các cuộc trò chuyện dài hiệu quả hơn.",
         "why": "Sai. Model nhỏ không giải quyết việc đưa quá nhiều nội dung không liên quan."
       },
       {
@@ -1249,13 +1249,13 @@
       {
         "key": "A",
         "en": "Use the Google Drive connector so Claude reads the current doc from Drive, not an old uploaded copy.",
-        "vi": "Dùng connector Google Drive để Claude đọc bản hiện tại trên Drive, không dựa vào bản sao tải lên từ trước.",
+        "vi": "Dùng connector Google Drive để Claude đọc bản hiện tại trên Drive, không dựa vào bản sao cũ đã tải lên.",
         "why": "Đúng. Connector cho Claude đọc tài liệu ngay tại nguồn, tránh bản sao lỗi thời."
       },
       {
         "key": "B",
         "en": "Ask everyone to upload a fresh copy of the doc at the start of every chat and delete the older copies.",
-        "vi": "Yêu cầu mọi người tải bản sao mới ở đầu mỗi chat và xoá các bản cũ.",
+        "vi": "Yêu cầu mọi người tải lên một bản sao mới của tài liệu ở đầu mỗi chat và xoá các bản sao cũ hơn.",
         "why": "Sai. Vẫn thủ công và dễ quên; không giải quyết tận gốc."
       },
       {
@@ -1267,7 +1267,7 @@
       {
         "key": "D",
         "en": "Turn on web search so Claude can find the latest version of the doc.",
-        "vi": "Bật web search để Claude tìm phiên bản mới nhất của tài liệu.",
+        "vi": "Bật web search để Claude có thể tìm phiên bản mới nhất của tài liệu.",
         "why": "Sai. Tài liệu nội bộ không công khai; web search không truy cập được."
       }
     ],
@@ -1390,7 +1390,7 @@
         "key": "D",
         "en": "Describe the whiteboards from memory and ask Claude to turn her description into a summary.",
         "vi": "Tự mô tả lại các bảng theo trí nhớ và nhờ Claude biến mô tả đó thành bản tóm tắt.",
-        "why": "Sai. Dễ sót ý; ảnh gốc đã có sẵn."
+        "why": "Sai. Mô tả ba tấm bảng từ trí nhớ dễ sót hoặc sai ý, trong khi ảnh chụp gốc đã có sẵn để Claude đọc và chép lại chính xác hơn."
       }
     ],
     "answer": [
@@ -1430,25 +1430,25 @@
       {
         "key": "A",
         "en": "Publish the artifact to get a public link, since only people who receive the link will open it.",
-        "vi": "Publish artifact để lấy link công khai, vì chỉ ai nhận link mới mở.",
+        "vi": "Publish artifact để lấy link công khai, vì chỉ những người nhận được link mới mở được.",
         "why": "Sai. Link công khai ai có cũng mở được; dữ liệu nội bộ có thể lọt ra ngoài."
       },
       {
         "key": "B",
         "en": "Take screenshots of the artifact and post them in a large public channel where the colleague is a member.",
-        "vi": "Chụp màn hình artifact và đăng vào một kênh công khai đông người có đồng nghiệp tham gia.",
+        "vi": "Chụp màn hình artifact và đăng vào một kênh công khai đông người mà đồng nghiệp là thành viên.",
         "why": "Sai. Đưa dữ liệu nội bộ vào nơi nhiều người không liên quan thấy được."
       },
       {
         "key": "C",
         "en": "Copy the underlying figures into a personal email account and forward them to the colleague.",
-        "vi": "Chép số liệu gốc vào email cá nhân rồi chuyển tiếp cho đồng nghiệp.",
+        "vi": "Chép các số liệu gốc vào một tài khoản email cá nhân rồi chuyển tiếp cho đồng nghiệp.",
         "why": "Sai. Đưa dữ liệu công việc ra tài khoản cá nhân, ngoài kiểm soát của công ty."
       },
       {
         "key": "D",
         "en": "Share it within the organization, for example through a shared Project, rather than as a public link.",
-        "vi": "Chia sẻ trong phạm vi tổ chức, ví dụ qua Project dùng chung, thay vì link công khai.",
+        "vi": "Chia sẻ trong phạm vi tổ chức, ví dụ qua một Project dùng chung, thay vì bằng link công khai.",
         "why": "Đúng. Nội dung có dữ liệu nội bộ nên chỉ chia sẻ trong tổ chức."
       }
     ],
@@ -1506,7 +1506,7 @@
         "key": "C",
         "en": "List the speakers confirmed this week for an upcoming industry conference.",
         "vi": "Liệt kê diễn giả được xác nhận tuần này cho một hội nghị ngành sắp tới.",
-        "why": "Sai. Thông tin mới cần tra cứu."
+        "why": "Sai. Danh sách diễn giả mới xác nhận trong tuần là thông tin mới, không có sẵn trong dữ liệu huấn luyện của Claude và không tra cứu được khi web search đang tắt."
       },
       {
         "key": "D",
@@ -1518,7 +1518,7 @@
         "key": "E",
         "en": "Check whether a supplier's website announced new prices yesterday.",
         "vi": "Kiểm tra website nhà cung cấp có công bố giá mới hôm qua không.",
-        "why": "Sai. Cần truy cập web."
+        "why": "Sai. Muốn biết website nhà cung cấp hôm qua có công bố giá mới hay không thì phải truy cập trang web, mà khi web search tắt Claude không làm được."
       }
     ],
     "answer": [
@@ -1566,25 +1566,25 @@
       {
         "key": "A",
         "en": "Give Cowork access only to the invoice folder, and review its plan before it moves or deletes anything.",
-        "vi": "Chỉ cho Cowork truy cập thư mục hoá đơn, và xem kế hoạch của nó trước khi nó di chuyển hay xoá gì.",
+        "vi": "Chỉ cho Cowork vào thư mục hoá đơn, và xem lại kế hoạch của nó trước khi nó di chuyển hay xoá bất cứ thứ gì.",
         "why": "Đúng. Cấp quyền tối thiểu cần thiết và theo dõi các thao tác khó hoàn tác."
       },
       {
         "key": "B",
         "en": "Give Cowork access to her whole home folder, so it can find every invoice wherever it is saved.",
-        "vi": "Cho Cowork truy cập toàn bộ thư mục người dùng, để nó tìm được mọi hoá đơn dù lưu ở đâu.",
+        "vi": "Cho Cowork truy cập toàn bộ thư mục người dùng của cô, để nó tìm được mọi hoá đơn dù được lưu ở đâu.",
         "why": "Sai. Cấp quyền rộng hơn cần thiết, gồm cả tệp nhân sự và cá nhân."
       },
       {
         "key": "C",
         "en": "Let Cowork run unattended overnight with full access, since renaming and sorting files is a low-risk task.",
-        "vi": "Để Cowork tự chạy qua đêm với toàn quyền, vì đổi tên và sắp xếp tệp là việc rủi ro thấp.",
+        "vi": "Để Cowork chạy không cần giám sát qua đêm với toàn quyền truy cập, vì đổi tên và sắp xếp tệp là việc rủi ro thấp.",
         "why": "Sai. Đổi tên, di chuyển hàng loạt có thể khó hoàn tác; không nên cấp toàn quyền rồi bỏ mặc."
       },
       {
         "key": "D",
         "en": "Copy the HR files into the invoice folder first, so all the documents are handled in one pass.",
-        "vi": "Chép tệp nhân sự vào thư mục hoá đơn trước, để xử lý mọi tài liệu trong một lần.",
+        "vi": "Chép các tệp nhân sự vào thư mục hoá đơn trước, để mọi tài liệu được xử lý trong một lần.",
         "why": "Sai. Đưa thêm dữ liệu nhạy cảm vào phạm vi công việc không cần."
       }
     ],
@@ -1704,25 +1704,25 @@
       {
         "key": "A",
         "en": "Run the same request again, since a second Research run usually finds a different set of sources.",
-        "vi": "Chạy lại cùng yêu cầu, vì lần Research thứ hai thường tìm được bộ nguồn khác.",
+        "vi": "Chạy lại cùng yêu cầu đó, vì lần Research thứ hai thường tìm được một bộ nguồn khác.",
         "why": "Sai. Yêu cầu không đổi thì báo cáo vẫn chung chung."
       },
       {
         "key": "B",
         "en": "Switch to a quick web search, since Research is too slow for business decisions.",
-        "vi": "Chuyển sang web search nhanh, vì Research quá chậm cho quyết định kinh doanh.",
+        "vi": "Chuyển sang web search nhanh, vì Research quá chậm cho các quyết định kinh doanh.",
         "why": "Sai. Câu hỏi nhiều nguồn vẫn hợp với Research; vấn đề là phạm vi."
       },
       {
         "key": "C",
         "en": "Rerun Research stating the decision, the two cities, the time frame, and the factors she needs.",
-        "vi": "Chạy lại Research nêu rõ quyết định, hai thành phố, khung thời gian và các yếu tố cô cần.",
+        "vi": "Chạy lại Research và nêu rõ quyết định, hai thành phố, khung thời gian và các yếu tố cô cần.",
         "why": "Đúng. Research cũng cần prompt rõ: mục tiêu, phạm vi và tiêu chí cụ thể."
       },
       {
         "key": "D",
         "en": "Ask Claude to shorten the existing report to one page without adding anything new.",
-        "vi": "Nhờ Claude rút báo cáo hiện có còn một trang, không thêm gì mới.",
+        "vi": "Nhờ Claude rút gọn báo cáo hiện có còn một trang mà không thêm gì mới.",
         "why": "Sai. Ngắn hơn nhưng vẫn không trả lời câu hỏi của cô."
       }
     ],
@@ -1763,25 +1763,25 @@
       {
         "key": "A",
         "en": "Ask Claude to edit the uploaded file, add the column with a formula, and return the file.",
-        "vi": "Nhờ Claude sửa tệp đã tải lên, thêm cột có công thức và trả lại tệp.",
+        "vi": "Nhờ Claude sửa tệp đã tải lên, thêm cột bằng công thức và trả lại tệp.",
         "why": "Đúng. Claude có thể sửa tệp đã tải lên và trả lại tệp; nên kiểm vài dòng kết quả."
       },
       {
         "key": "B",
         "en": "Ask Claude to list the tax amount for each claim in the chat, so she can type them in herself.",
-        "vi": "Nhờ Claude liệt kê số thuế từng khoản trong chat để cô tự gõ vào.",
+        "vi": "Nhờ Claude liệt kê số thuế của từng khoản trong chat, để cô tự gõ vào.",
         "why": "Sai. Gõ tay dễ sai và không có công thức."
       },
       {
         "key": "C",
         "en": "Ask Claude to build a brand-new spreadsheet from scratch based on its own idea of an expense report.",
-        "vi": "Nhờ Claude dựng bảng tính hoàn toàn mới theo ý nó về một báo cáo chi phí.",
-        "why": "Sai. Mất bố cục gốc mà cô cần giữ."
+        "vi": "Nhờ Claude dựng một bảng tính hoàn toàn mới từ đầu theo ý riêng của nó về một báo cáo chi phí.",
+        "why": "Sai. Tạo bảng tính mới theo ý Claude sẽ mất bố cục gốc của bảng chi phí hiện có, trong khi cô cần giữ nguyên bố cục và chỉ thêm cột thuế."
       },
       {
         "key": "D",
         "en": "Ask Claude to create an artifact chart of the tax amounts to share with the team.",
-        "vi": "Nhờ Claude tạo artifact biểu đồ số thuế để chia sẻ với nhóm.",
+        "vi": "Nhờ Claude tạo một artifact biểu đồ các số thuế để chia sẻ với nhóm.",
         "why": "Sai. Biểu đồ không phải tệp bảng tính đã cập nhật."
       }
     ],
@@ -1822,31 +1822,31 @@
       {
         "key": "A",
         "en": "Summarize this week's unread emails from a key client and list the requests in them.",
-        "vi": "Tóm tắt các email chưa đọc tuần này từ một khách hàng quan trọng và liệt kê các yêu cầu trong đó.",
+        "vi": "Tóm tắt các email chưa đọc trong tuần này từ một khách hàng quan trọng và liệt kê các yêu cầu trong đó.",
         "why": "Đúng. Email nằm trong Gmail; connector cho Claude đọc trực tiếp."
       },
       {
         "key": "B",
         "en": "Rewrite a paragraph the user has already pasted into the chat.",
-        "vi": "Viết lại một đoạn người dùng đã dán vào chat.",
-        "why": "Sai. Nội dung đã có trong chat."
+        "vi": "Viết lại một đoạn văn mà người dùng đã dán sẵn vào chat.",
+        "why": "Sai. Đoạn văn đã được dán vào chat nên Claude có sẵn nội dung, không cần connector để lấy dữ liệu từ Gmail hay Google Drive."
       },
       {
         "key": "C",
         "en": "Explain the difference between a budget and a forecast.",
-        "vi": "Giải thích khác biệt giữa ngân sách và dự báo.",
+        "vi": "Giải thích sự khác biệt giữa ngân sách và dự báo.",
         "why": "Sai. Câu hỏi kiến thức, không cần dữ liệu nội bộ."
       },
       {
         "key": "D",
         "en": "Find last quarter's board deck in the shared drive and pull out its key figures.",
-        "vi": "Tìm bộ slide họp hội đồng quý trước trong ổ chung và trích các số liệu chính.",
+        "vi": "Tìm bộ slide họp hội đồng của quý trước trong ổ dùng chung và trích ra các số liệu chính.",
         "why": "Đúng. Tài liệu nằm trong Google Drive."
       },
       {
         "key": "E",
         "en": "Calculate averages from a CSV file the user just uploaded to the chat.",
-        "vi": "Tính trung bình từ tệp CSV người dùng vừa tải lên chat.",
+        "vi": "Tính các giá trị trung bình từ một file CSV mà người dùng vừa tải lên chat.",
         "why": "Sai. Tệp đã có trong chat; dùng code execution."
       }
     ],
@@ -1895,25 +1895,25 @@
       {
         "key": "A",
         "en": "\"Use the most popular websites, since widely read sources are usually the most accurate and current.\"",
-        "vi": "\"Dùng các website phổ biến nhất, vì nguồn nhiều người đọc thường chính xác và cập nhật nhất.\"",
+        "vi": "\"Dùng các website phổ biến nhất, vì những nguồn được nhiều người đọc thường là chính xác và cập nhật nhất.\"",
         "why": "Sai. Phổ biến không có nghĩa là chính thức hay chính xác."
       },
       {
         "key": "B",
         "en": "\"Answer from your training data instead of searching, to avoid unreliable websites.\"",
-        "vi": "\"Trả lời từ dữ liệu huấn luyện thay vì tìm kiếm, để tránh website không đáng tin.\"",
+        "vi": "\"Trả lời từ dữ liệu huấn luyện của bạn thay vì tìm kiếm, để tránh các website không đáng tin.\"",
         "why": "Sai. Quy định hiện hành có thể đã thay đổi sau dữ liệu huấn luyện."
       },
       {
         "key": "C",
         "en": "\"Search more websites this time and include at least twenty sources in the answer.\"",
-        "vi": "\"Lần này tìm nhiều website hơn và đưa ít nhất hai mươi nguồn vào câu trả lời.\"",
+        "vi": "\"Lần này hãy tìm trên nhiều website hơn và đưa ít nhất hai mươi nguồn vào câu trả lời.\"",
         "why": "Sai. Nhiều nguồn hơn không đảm bảo nguồn chính thức."
       },
       {
         "key": "D",
         "en": "\"Use official regulator and government sources, cite each one, and say if none can be found.\"",
-        "vi": "\"Dùng nguồn chính thức của cơ quan quản lý và chính phủ, trích từng nguồn, và nói rõ nếu không tìm được.\"",
+        "vi": "\"Dùng nguồn chính thức của cơ quan quản lý và chính phủ, trích dẫn từng nguồn, nói rõ nếu không tìm được.\"",
         "why": "Đúng. Nêu loại nguồn mong muốn và yêu cầu trích dẫn giúp kiểm chứng dễ hơn."
       }
     ],
@@ -1954,25 +1954,25 @@
       {
         "key": "A",
         "en": "Ask Claude to read through the rows and list the duplicates it notices in the chat.",
-        "vi": "Nhờ Claude đọc các dòng và liệt kê trong chat những bản ghi trùng nó nhận ra.",
+        "vi": "Nhờ Claude đọc qua các dòng và liệt kê trong chat những bản ghi trùng mà nó nhận ra.",
         "why": "Sai. Đọc bằng mắt hàng nghìn dòng dễ sót."
       },
       {
         "key": "B",
         "en": "Have Claude use code execution to normalize the emails, remove duplicates, and return a file, then spot-check it.",
-        "vi": "Để Claude dùng code execution chuẩn hoá email, loại bản ghi trùng và trả lại tệp, rồi kiểm tra ngẫu nhiên.",
+        "vi": "Để Claude dùng code execution để chuẩn hoá email, loại bỏ bản ghi trùng và trả lại một tệp, rồi kiểm tra ngẫu nhiên.",
         "why": "Đúng. Xử lý dữ liệu lớn theo quy tắc cố định hợp với code; vẫn nên kiểm vài dòng."
       },
       {
         "key": "C",
         "en": "Turn on Research so Claude can look up which version of each contact is the current one.",
-        "vi": "Bật Research để Claude tra phiên bản nào của mỗi liên hệ là mới nhất.",
+        "vi": "Bật Research để Claude có thể tra xem phiên bản nào của mỗi liên hệ là bản hiện hành.",
         "why": "Sai. Đây là việc làm sạch dữ liệu có sẵn, không cần tìm nguồn ngoài."
       },
       {
         "key": "D",
         "en": "Paste the contacts into the chat in batches of 100 rows and ask Claude to clean up each batch separately before moving on.",
-        "vi": "Dán liên hệ vào chat từng đợt 100 dòng và nhờ Claude làm sạch từng đợt riêng trước khi sang đợt sau.",
+        "vi": "Dán các liên hệ vào chat theo từng đợt 100 dòng và nhờ Claude làm sạch riêng từng đợt trước khi chuyển sang đợt tiếp theo.",
         "why": "Sai. Bản ghi trùng giữa các đợt sẽ bị bỏ sót, lại tốn công."
       }
     ],
@@ -2013,25 +2013,25 @@
       {
         "key": "A",
         "en": "Claude Cowork, given access to that folder, so it can carry out the multi-step file work while she reviews.",
-        "vi": "Claude Cowork, được cấp quyền thư mục đó, để thực hiện việc xử lý tệp nhiều bước trong khi cô xem lại.",
+        "vi": "Claude Cowork, được cấp quyền vào thư mục đó, để nó làm công việc xử lý tệp nhiều bước trong lúc cô xem lại.",
         "why": "Đúng. Cowork dành cho việc nhiều bước với tệp trên máy; vẫn nên giới hạn quyền và xem lại."
       },
       {
         "key": "B",
         "en": "A normal chat, uploading the files one at a time and renaming them by hand from Claude's suggestions.",
-        "vi": "Chat thường, tải từng tệp lên và tự đổi tên theo gợi ý của Claude.",
+        "vi": "Một chat thường, trong đó cô tải từng tệp lên một lần và tự đổi tên thủ công theo các gợi ý của Claude.",
         "why": "Sai. Làm được nhưng rất thủ công với 50 tệp."
       },
       {
         "key": "C",
         "en": "Web search, so Claude can find a standard way that other assistants organize meeting notes.",
-        "vi": "Web search, để Claude tìm cách sắp xếp ghi chú họp chuẩn mà trợ lý khác dùng.",
+        "vi": "Web search, để Claude tìm ra một cách chuẩn mà các trợ lý khác vẫn dùng để sắp xếp ghi chú họp.",
         "why": "Sai. Không thực hiện được việc đổi tên và sắp xếp tệp."
       },
       {
         "key": "D",
         "en": "An artifact that displays a list of the files, so she can see them all on one page.",
-        "vi": "Một artifact hiển thị danh sách tệp, để cô thấy tất cả trên một trang.",
+        "vi": "Một artifact hiển thị danh sách các tệp, để cô có thể xem tất cả cùng lúc trên một trang.",
         "why": "Sai. Artifact không thao tác được với tệp trên máy."
       }
     ],
@@ -2075,31 +2075,31 @@
       {
         "key": "A",
         "en": "It guarantees that every answer is accurate, because the information comes from the web.",
-        "vi": "Nó đảm bảo mọi câu trả lời chính xác, vì thông tin lấy từ web.",
+        "vi": "Nó đảm bảo mọi câu trả lời đều chính xác, vì thông tin lấy từ web.",
         "why": "Sai. Nguồn web có thể sai hoặc cũ; vẫn cần kiểm."
       },
       {
         "key": "B",
         "en": "Claude shows the sources it used, so you can open them and check the claims.",
-        "vi": "Claude hiện nguồn đã dùng, để bạn mở ra và kiểm tra khẳng định.",
-        "why": "Đúng. Trích dẫn giúp kiểm chứng."
+        "vi": "Claude hiển thị các nguồn nó đã dùng, để bạn mở ra và kiểm tra các khẳng định.",
+        "why": "Đúng. Khi Claude hiển thị nguồn đã dùng, người dùng mở được từng nguồn để đối chiếu, nên kiểm chứng được các khẳng định thay vì tin ngay."
       },
       {
         "key": "C",
         "en": "It lets Claude read pages behind company logins and paywalls.",
-        "vi": "Nó cho Claude đọc trang cần đăng nhập công ty và trang trả phí.",
+        "vi": "Nó cho phép Claude đọc các trang cần đăng nhập công ty và các trang trả phí.",
         "why": "Sai. Web search không vượt qua đăng nhập hay paywall."
       },
       {
         "key": "D",
         "en": "It is useful for information that may have changed after Claude's training data was collected.",
-        "vi": "Nó hữu ích cho thông tin có thể đã thay đổi sau khi dữ liệu huấn luyện của Claude được thu thập.",
+        "vi": "Nó hữu ích với thông tin có thể đã thay đổi sau khi dữ liệu huấn luyện của Claude được thu thập.",
         "why": "Đúng. Web search bổ sung thông tin mới."
       },
       {
         "key": "E",
         "en": "It is always on in every chat and cannot be turned off.",
-        "vi": "Nó luôn bật trong mọi chat và không tắt được.",
+        "vi": "Nó luôn bật trong mọi chat và không thể tắt.",
         "why": "Sai. Có thể bật hoặc tắt web search."
       }
     ],
@@ -2203,26 +2203,26 @@
       {
         "key": "A",
         "en": "An artifact with the report, which the director can open in the browser and edit there.",
-        "vi": "Một artifact chứa báo cáo, để giám đốc mở trên trình duyệt và sửa ở đó.",
+        "vi": "Một artifact chứa báo cáo, để giám đốc mở trên trình duyệt và chỉnh sửa ngay tại đó.",
         "why": "Sai. Giám đốc cần tệp Word để sửa bằng track changes."
       },
       {
         "key": "B",
         "en": "A Word document file of the report that she can download, review, and pass on.",
-        "vi": "Một tệp Word của báo cáo để cô tải về, xem lại và chuyển tiếp.",
+        "vi": "Một file Word của báo cáo mà cô có thể tải về, xem lại và chuyển tiếp.",
         "why": "Đúng. Claude tạo được tệp Word chỉnh sửa được; vẫn nên xem lại trước khi chuyển."
       },
       {
         "key": "C",
         "en": "The report as plain text in the chat, which the director can retype into a document later.",
-        "vi": "Báo cáo dạng văn bản thường trong chat, để giám đốc gõ lại vào tài liệu sau.",
-        "why": "Sai. Tốn công, dễ sai khi gõ lại."
+        "vi": "Báo cáo dưới dạng văn bản thường trong chat, để giám đốc gõ lại vào một tài liệu sau.",
+        "why": "Sai. Văn bản thuần trong chat buộc giám đốc phải gõ lại vào tài liệu, tốn công, dễ sai và không có sẵn tệp Word để sửa bằng track changes."
       },
       {
         "key": "D",
         "en": "A screenshot of the report, so the formatting stays exactly the same on every computer.",
-        "vi": "Ảnh chụp báo cáo, để định dạng giữ nguyên trên mọi máy.",
-        "why": "Sai. Ảnh không chỉnh sửa được."
+        "vi": "Ảnh chụp màn hình báo cáo, để định dạng giữ nguyên y hệt trên mọi máy tính.",
+        "why": "Sai. Ảnh chụp chỉ là hình, giám đốc không thể chỉnh sửa hay dùng track changes trên đó, trong khi cô cần một tệp Word chỉnh sửa được."
       }
     ],
     "answer": [
@@ -2261,7 +2261,7 @@
       {
         "key": "A",
         "en": "\"Use as many sources as you possibly can.\"",
-        "vi": "\"Dùng càng nhiều nguồn càng tốt.\"",
+        "vi": "\"Hãy dùng càng nhiều nguồn càng tốt.\"",
         "why": "Sai. Số lượng không thay cho định hướng."
       },
       {
@@ -2273,19 +2273,19 @@
       {
         "key": "C",
         "en": "The decision the report supports and the factors that matter most, such as regulation and competitors.",
-        "vi": "Quyết định mà báo cáo phục vụ và các yếu tố quan trọng nhất, như quy định pháp lý và đối thủ.",
+        "vi": "Quyết định mà báo cáo phục vụ và các yếu tố quan trọng nhất, chẳng hạn quy định pháp lý và đối thủ cạnh tranh.",
         "why": "Đúng. Mục đích và yếu tố cần xét giúp Research tập trung."
       },
       {
         "key": "D",
         "en": "\"Skip the citations so the report is shorter and easier to read.\"",
-        "vi": "\"Bỏ trích dẫn để báo cáo ngắn và dễ đọc hơn.\"",
-        "why": "Sai. Mất khả năng kiểm chứng."
+        "vi": "\"Bỏ phần trích dẫn để báo cáo ngắn hơn và dễ đọc hơn.\"",
+        "why": "Sai. Bỏ trích dẫn làm báo cáo không còn kiểm chứng được nguồn, trong khi một báo cáo hỗ trợ quyết định gia nhập thị trường cần nguồn rõ ràng; ngắn hơn không đáng đánh đổi."
       },
       {
         "key": "E",
         "en": "The time frame to cover and the kinds of sources she trusts, such as government statistics.",
-        "vi": "Khung thời gian cần xét và loại nguồn cô tin cậy, như thống kê của chính phủ.",
+        "vi": "Khung thời gian cần xét và loại nguồn mà cô tin cậy, chẳng hạn số liệu thống kê của chính phủ.",
         "why": "Đúng. Giới hạn thời gian và loại nguồn giúp báo cáo phù hợp và đáng tin hơn."
       }
     ],
@@ -2331,25 +2331,25 @@
       {
         "key": "A",
         "en": "Approve it right away, since Claude has already checked which files are duplicates.",
-        "vi": "Duyệt ngay, vì Claude đã kiểm tra tệp nào bị trùng.",
+        "vi": "Duyệt ngay lập tức, vì Claude đã kiểm tra tệp nào bị trùng.",
         "why": "Sai. Xoá vĩnh viễn hàng trăm tệp cần người xem lại."
       },
       {
         "key": "B",
         "en": "Cancel the whole cleanup, since Cowork should never be used on shared folders.",
-        "vi": "Huỷ toàn bộ việc dọn dẹp, vì không bao giờ nên dùng Cowork với thư mục dùng chung.",
+        "vi": "Huỷ toàn bộ việc dọn dẹp, vì không bao giờ nên dùng Cowork với các thư mục dùng chung.",
         "why": "Sai. Quá cực đoan; chỉ cần kiểm soát bước rủi ro."
       },
       {
         "key": "C",
         "en": "Ask Claude to delete the files in small groups so that any mistake affects fewer files.",
-        "vi": "Nhờ Claude xoá theo từng nhóm nhỏ để lỡ sai thì ít tệp bị ảnh hưởng hơn.",
+        "vi": "Nhờ Claude xoá các tệp theo từng nhóm nhỏ để nếu có sai sót thì ít tệp bị ảnh hưởng hơn.",
         "why": "Sai. Vẫn xoá vĩnh viễn mà chưa ai kiểm."
       },
       {
         "key": "D",
         "en": "Review the list, make sure a backup exists, and have the files moved to a folder rather than deleted.",
-        "vi": "Xem danh sách, đảm bảo có bản sao lưu, và cho chuyển tệp vào một thư mục thay vì xoá.",
+        "vi": "Xem lại danh sách, đảm bảo đã có bản sao lưu, và cho chuyển các tệp vào một thư mục thay vì xoá.",
         "why": "Đúng. Bước không đảo ngược được cần người xem, có sao lưu và chọn cách ít phá huỷ hơn."
       }
     ],
@@ -2390,25 +2390,25 @@
       {
         "key": "A",
         "en": "Ask Claude to create the line chart from the CSV with code execution and give her an image file.",
-        "vi": "Nhờ Claude dùng code execution tạo biểu đồ đường từ CSV và đưa cô tệp ảnh.",
+        "vi": "Nhờ Claude tạo biểu đồ đường từ file CSV bằng code execution và đưa cho cô một tệp ảnh.",
         "why": "Đúng. Code execution vẽ biểu đồ từ dữ liệu thật và xuất tệp dùng được ngay."
       },
       {
         "key": "B",
         "en": "Ask Claude to describe in words what the chart would look like, then draw it herself.",
-        "vi": "Nhờ Claude mô tả bằng lời biểu đồ trông thế nào, rồi tự vẽ.",
+        "vi": "Nhờ Claude mô tả bằng lời biểu đồ sẽ trông thế nào, rồi cô tự vẽ.",
         "why": "Sai. Tốn công, không tận dụng công cụ."
       },
       {
         "key": "C",
         "en": "Turn on web search so Claude can find a similar website-traffic chart online that she can adapt to her own numbers.",
-        "vi": "Bật web search để Claude tìm biểu đồ lưu lượng website tương tự trên mạng cho cô chỉnh theo số liệu của mình.",
+        "vi": "Bật web search để Claude tìm trên mạng một biểu đồ lưu lượng website tương tự mà cô có thể chỉnh theo số liệu của mình.",
         "why": "Sai. Biểu đồ phải dùng dữ liệu của cô."
       },
       {
         "key": "D",
         "en": "Ask Claude to estimate the trend from a quick look at the numbers and sketch it in text.",
-        "vi": "Nhờ Claude ước lượng xu hướng qua cái nhìn nhanh vào số liệu và phác bằng ký tự.",
+        "vi": "Nhờ Claude ước lượng xu hướng qua một cái nhìn nhanh vào các con số và phác hoạ nó bằng ký tự văn bản.",
         "why": "Sai. Không chính xác, không dùng được trong slide."
       }
     ],
@@ -2448,25 +2448,25 @@
       {
         "key": "A",
         "en": "Let them go out right away, since the connector has already been approved by IT.",
-        "vi": "Cho gửi ngay, vì connector đã được IT duyệt.",
+        "vi": "Cho gửi đi ngay lập tức, vì connector đã được IT duyệt.",
         "why": "Sai. Duyệt connector không có nghĩa từng lời mời đều đúng."
       },
       {
         "key": "B",
         "en": "Ask Claude to double-check that all of the details are right, and send them if it says yes.",
-        "vi": "Nhờ Claude kiểm tra lại mọi chi tiết đều đúng, và gửi nếu nó nói có.",
+        "vi": "Nhờ Claude kiểm tra lại xem mọi chi tiết đã đúng chưa, và gửi nếu nó trả lời là đúng.",
         "why": "Sai. Claude tự xác nhận không thay việc người kiểm."
       },
       {
         "key": "C",
         "en": "Review the attendees, dates, and time zones in each invite before approving the send.",
-        "vi": "Xem lại người tham dự, ngày và múi giờ trong từng lời mời trước khi duyệt gửi.",
+        "vi": "Xem lại người tham dự, ngày và múi giờ trong từng lời mời trước khi duyệt cho gửi.",
         "why": "Đúng. Hành động gửi ra ngoài qua connector cần người kiểm trước, nhất là khi có múi giờ."
       },
       {
         "key": "D",
         "en": "Disconnect the connector and send all 12 invites by hand from his calendar instead.",
-        "vi": "Ngắt connector và tự gửi cả 12 lời mời từ lịch của mình.",
+        "vi": "Ngắt connector và tự gửi cả 12 lời mời bằng tay từ lịch của mình.",
         "why": "Sai. Bỏ lợi ích công cụ thay vì kiểm soát bước rủi ro."
       }
     ],
@@ -2507,25 +2507,25 @@
       {
         "key": "A",
         "en": "Claude can produce the photo if she turns on Research, which gives access to image tools.",
-        "vi": "Claude tạo được ảnh nếu cô bật Research, vì Research mở quyền dùng công cụ tạo ảnh.",
+        "vi": "Claude tạo được bức ảnh nếu cô bật Research, vì Research cấp quyền truy cập các công cụ tạo ảnh.",
         "why": "Sai. Research dùng để tìm và tổng hợp thông tin, không tạo ảnh."
       },
       {
         "key": "B",
         "en": "Claude can produce the photo after she uploads a picture of the sneaker as a reference.",
-        "vi": "Claude tạo được ảnh sau khi cô tải lên ảnh mẫu giày để tham khảo.",
+        "vi": "Claude tạo được bức ảnh sau khi cô tải lên ảnh chụp đôi giày làm ảnh tham khảo.",
         "why": "Sai. Claude đọc được ảnh nhưng không tạo ảnh chân thực."
       },
       {
         "key": "C",
         "en": "Claude cannot help with images at all, so this request should go elsewhere entirely.",
-        "vi": "Claude không hỗ trợ gì về hình ảnh, nên cần chuyển hẳn yêu cầu đi nơi khác.",
+        "vi": "Claude hoàn toàn không hỗ trợ được gì về hình ảnh, nên yêu cầu này cần chuyển hẳn sang nơi khác.",
         "why": "Sai. Claude vẫn đọc ảnh, tạo sơ đồ và viết brief được."
       },
       {
         "key": "D",
         "en": "Claude does not generate photorealistic images, but can write a detailed brief for a designer or image tool.",
-        "vi": "Claude không tạo ảnh chân thực, nhưng có thể viết brief chi tiết cho designer hoặc công cụ tạo ảnh.",
+        "vi": "Claude không tạo ảnh chân thực như ảnh chụp, nhưng có thể viết một bản brief chi tiết cho designer hoặc công cụ tạo ảnh.",
         "why": "Đúng. Claude hỗ trợ khâu ý tưởng và brief; ảnh chân thực cần công cụ khác."
       }
     ],
@@ -2570,25 +2570,25 @@
       {
         "key": "A",
         "en": "Upload the PDF itself, so Claude can read both the text and the charts.",
-        "vi": "Tải lên chính tệp PDF, để Claude đọc được cả chữ lẫn biểu đồ.",
+        "vi": "Tải lên chính file PDF, để Claude đọc được cả văn bản lẫn biểu đồ.",
         "why": "Đúng. Claude đọc được nội dung hình ảnh trong PDF; chép chữ sẽ mất biểu đồ."
       },
       {
         "key": "B",
         "en": "Copy the text from the PDF into the chat, since Claude works best with plain text.",
-        "vi": "Chép chữ từ PDF vào chat, vì Claude làm tốt nhất với văn bản thường.",
+        "vi": "Chép văn bản từ file PDF vào chat, vì Claude làm việc tốt nhất với văn bản thường.",
         "why": "Sai. Mất toàn bộ thông tin trong biểu đồ."
       },
       {
         "key": "C",
         "en": "Describe each chart in her own words, so Claude does not misread any of the numbers.",
-        "vi": "Tự mô tả từng biểu đồ bằng lời, để Claude không đọc nhầm số.",
+        "vi": "Tự mô tả từng biểu đồ bằng lời của mình, để Claude không đọc nhầm bất kỳ con số nào.",
         "why": "Sai. Tốn công và dễ sai; Claude đọc trực tiếp được."
       },
       {
         "key": "D",
         "en": "Turn on web search, so Claude can find the same report online with the charts included.",
-        "vi": "Bật web search, để Claude tìm bản báo cáo trên mạng có kèm biểu đồ.",
+        "vi": "Bật web search, để Claude tìm cùng bản báo cáo đó trên mạng có kèm các biểu đồ.",
         "why": "Sai. Cô đã có tệp; báo cáo có thể không công khai."
       }
     ],
@@ -2636,7 +2636,7 @@
         "key": "B",
         "en": "Drafting a polite reply to a customer complaint.",
         "vi": "Soạn phản hồi lịch sự cho một khiếu nại.",
-        "why": "Sai. Việc viết, không cần code."
+        "why": "Sai. Soạn thư trả lời khiếu nại lịch sự là việc viết, Claude làm trực tiếp bằng ngôn ngữ, không cần tính toán hay xử lý tệp bằng code execution."
       },
       {
         "key": "C",
@@ -2648,7 +2648,7 @@
         "key": "D",
         "en": "Summarizing the main points of a supplier's email.",
         "vi": "Tóm tắt ý chính trong email của nhà cung cấp.",
-        "why": "Sai. Việc đọc hiểu văn bản."
+        "why": "Sai. Tóm tắt email của nhà cung cấp là việc đọc hiểu văn bản, Claude làm trực tiếp mà không cần chạy code."
       },
       {
         "key": "E",
@@ -2698,25 +2698,25 @@
       {
         "key": "A",
         "en": "Describe the earlier version from memory and ask Claude to rebuild it from scratch.",
-        "vi": "Mô tả bản trước theo trí nhớ và nhờ Claude dựng lại từ đầu.",
+        "vi": "Mô tả bản trước đó theo trí nhớ rồi nhờ Claude dựng lại nó từ đầu.",
         "why": "Sai. Dễ thiếu chi tiết; bản trước vẫn còn trong cuộc trò chuyện."
       },
       {
         "key": "B",
         "en": "Ask Claude in this chat to restore the version from three edits ago, still in the conversation.",
-        "vi": "Nhờ Claude trong chat này khôi phục bản của ba lần sửa trước, vẫn còn trong cuộc trò chuyện.",
+        "vi": "Nhờ Claude khôi phục ngay trong chat này bản của ba lần sửa trước, bản đó vẫn còn trong hội thoại.",
         "why": "Đúng. Các bản trước vẫn nằm trong cuộc trò chuyện; nhờ Claude khôi phục đúng bản đó là cách nhanh và giữ được các chỉnh sửa tốt."
       },
       {
         "key": "C",
         "en": "Start a new chat and paste in her original request again to get the first version.",
-        "vi": "Mở chat mới và dán lại yêu cầu ban đầu để lấy bản đầu tiên.",
+        "vi": "Mở một chat mới và dán lại yêu cầu ban đầu của cô để lấy được bản đầu tiên.",
         "why": "Sai. Kết quả mới có thể khác, mất các chỉnh sửa tốt."
       },
       {
         "key": "D",
         "en": "Ask Claude to undo all of the changes, which always takes the artifact back to its very first version.",
-        "vi": "Nhờ Claude huỷ mọi thay đổi, việc này luôn đưa artifact về bản đầu tiên.",
+        "vi": "Nhờ Claude huỷ toàn bộ các thay đổi, việc này luôn đưa artifact trở về đúng bản đầu tiên của nó.",
         "why": "Sai. Cô cần bản ba lần sửa trước, không phải bản đầu."
       }
     ],
@@ -2756,25 +2756,25 @@
       {
         "key": "A",
         "en": "Run Research in a normal chat each week, retyping the layout and the list of competitors every single time.",
-        "vi": "Mỗi tuần chạy Research trong chat thường, gõ lại bố cục và danh sách đối thủ mỗi lần.",
+        "vi": "Mỗi tuần chạy Research trong một chat thường, gõ lại bố cục và danh sách đối thủ vào mỗi lần.",
         "why": "Sai. Làm được nhưng lặp lại thủ công, dễ lệch bố cục."
       },
       {
         "key": "B",
         "en": "Upload last week's brief each Monday and ask Claude to update it from what it already knows.",
-        "vi": "Mỗi thứ Hai tải bản tuần trước lên và nhờ Claude cập nhật từ những gì nó đã biết.",
+        "vi": "Mỗi thứ Hai tải bản brief của tuần trước lên và nhờ Claude cập nhật dựa trên những gì nó đã biết.",
         "why": "Sai. Không có web search thì Claude không biết tin trong tuần."
       },
       {
         "key": "C",
         "en": "A Project with the layout, competitor list, and instructions, using web search in a new chat each week.",
-        "vi": "Một Project có bố cục, danh sách đối thủ và instructions, dùng web search trong chat mới mỗi tuần.",
+        "vi": "Một Project có bố cục, danh sách đối thủ và instructions, dùng web search trong một chat mới mỗi tuần.",
         "why": "Đúng. Project giữ phần cố định; web search lấy tin mới mỗi tuần."
       },
       {
         "key": "D",
         "en": "An artifact listing the competitors, which updates itself automatically with each week's news.",
-        "vi": "Một artifact liệt kê đối thủ, tự động cập nhật tin mỗi tuần.",
+        "vi": "Một artifact liệt kê các đối thủ, tự động cập nhật theo tin tức của từng tuần.",
         "why": "Sai. Artifact không tự cập nhật tin tức."
       }
     ],
@@ -2838,13 +2838,13 @@
         "key": "D",
         "en": "She can share it with others, for example through a link.",
         "vi": "Cô có thể chia sẻ cho người khác, ví dụ qua link.",
-        "why": "Đúng. Artifact chia sẻ được."
+        "why": "Đúng. Artifact có thể chia sẻ với người khác, ví dụ qua đường link, nên cô có thể đưa bài quiz luyện tập cho cả nhóm học viên."
       },
       {
         "key": "E",
         "en": "It always stays private and can never be shared with anyone.",
         "vi": "Nó luôn riêng tư và không bao giờ chia sẻ được.",
-        "why": "Sai. Artifact chia sẻ được."
+        "why": "Sai. Khẳng định artifact luôn riêng tư và không bao giờ chia sẻ được là sai, vì artifact chia sẻ được, chẳng hạn qua link."
       }
     ],
     "answer": [
@@ -2889,25 +2889,25 @@
       {
         "key": "A",
         "en": "Retype the error message by hand, carefully copying each code into the chat.",
-        "vi": "Gõ lại thông báo lỗi bằng tay, chép cẩn thận từng mã vào chat.",
-        "why": "Sai. Tốn công và dễ gõ sai mã."
+        "vi": "Gõ lại thông báo lỗi bằng tay, cẩn thận chép từng mã một vào khung chat.",
+        "why": "Sai. Gõ lại một thông báo lỗi dài đầy mã vừa tốn công vừa dễ chép sai mã, làm Claude chẩn đoán trên thông tin sai; chụp màn hình dễ và chính xác hơn."
       },
       {
         "key": "B",
         "en": "Describe the error in her own words, leaving out the codes she does not understand.",
-        "vi": "Mô tả lỗi bằng lời của mình, bỏ những mã cô không hiểu.",
+        "vi": "Mô tả lỗi bằng lời của riêng mình, không nhắc đến những mã mà cô không hiểu rõ.",
         "why": "Sai. Mất thông tin quan trọng để chẩn đoán."
       },
       {
         "key": "C",
         "en": "Turn on Research so Claude can find the error message somewhere online.",
-        "vi": "Bật Research để Claude tìm thông báo lỗi trên mạng.",
+        "vi": "Bật Research để Claude có thể tìm thông báo lỗi đó ở đâu đó trên mạng.",
         "why": "Sai. Claude chưa biết lỗi là gì; cần chia sẻ trước."
       },
       {
         "key": "D",
         "en": "Upload a screenshot of the error, cropping out any customer data on the screen.",
-        "vi": "Tải lên ảnh chụp màn hình lỗi, cắt bỏ dữ liệu khách hàng trên màn hình.",
+        "vi": "Tải lên ảnh chụp thông báo lỗi, cắt bỏ mọi dữ liệu khách hàng trên màn hình.",
         "why": "Đúng. Claude đọc được ảnh chụp; cắt bỏ dữ liệu không cần thiết."
       }
     ],
@@ -2948,26 +2948,26 @@
       {
         "key": "A",
         "en": "Ask Claude in the same chat to condense the report into a one-page brief, keeping citations for key claims.",
-        "vi": "Nhờ Claude trong cùng chat rút báo cáo thành bản một trang, giữ trích dẫn cho các khẳng định chính.",
+        "vi": "Nhờ Claude trong cùng chat rút gọn báo cáo thành bản brief một trang, giữ trích dẫn cho các khẳng định chính.",
         "why": "Đúng. Dùng tiếp báo cáo đã có, giữ trích dẫn để kiểm."
       },
       {
         "key": "B",
         "en": "Run Research again with a request for a one-page report, so the search starts over from scratch with the right length.",
-        "vi": "Chạy lại Research yêu cầu báo cáo một trang, để tìm kiếm lại từ đầu với đúng độ dài.",
+        "vi": "Chạy lại Research với yêu cầu một báo cáo dài một trang, để quá trình tìm kiếm bắt đầu lại từ đầu với đúng độ dài.",
         "why": "Sai. Lãng phí thời gian và hạn mức; kết quả có thể khác."
       },
       {
         "key": "C",
         "en": "Send the COO the full report and highlight the paragraphs she should read first.",
-        "vi": "Gửi giám đốc nguyên báo cáo và tô đậm đoạn nên đọc trước.",
+        "vi": "Gửi cho giám đốc toàn bộ báo cáo và tô sáng những đoạn cô nên đọc trước.",
         "why": "Sai. Không đáp ứng yêu cầu một trang."
       },
       {
         "key": "D",
         "en": "Delete the citations to save space, since the COO will not have time to check them anyway.",
-        "vi": "Xoá trích dẫn cho gọn, vì giám đốc cũng không có thời gian kiểm.",
-        "why": "Sai. Mất khả năng kiểm chứng."
+        "vi": "Xoá các trích dẫn cho gọn, vì dù sao giám đốc cũng sẽ không có thời gian để kiểm tra chúng.",
+        "why": "Sai. Xoá trích dẫn làm mất khả năng kiểm chứng các điểm chính; dù COO ít thời gian, bản một trang vẫn nên giữ nguồn cho các khẳng định quan trọng."
       }
     ],
     "answer": [
@@ -3007,25 +3007,25 @@
       {
         "key": "A",
         "en": "Type the PDF's password into the chat so Claude can unlock the file itself.",
-        "vi": "Gõ mật khẩu PDF vào chat để Claude tự mở khoá tệp.",
+        "vi": "Gõ mật khẩu của file PDF vào chat để Claude có thể tự mở khoá file.",
         "why": "Sai. Không nên đưa mật khẩu vào chat; Claude cũng không mở khoá tệp như vậy."
       },
       {
         "key": "B",
         "en": "If policy allows this data in Claude, save an unprotected copy with only the needed pages and upload that.",
-        "vi": "Nếu chính sách cho phép đưa dữ liệu này vào Claude, lưu một bản không khoá chỉ gồm các trang cần và tải bản đó lên.",
+        "vi": "Nếu chính sách cho phép đưa dữ liệu này vào Claude, lưu bản không khoá chỉ có trang cần thiết rồi tải lên.",
         "why": "Đúng. Tệp có mật khẩu không đọc được; chỉ chia sẻ phần cần thiết và đúng chính sách."
       },
       {
         "key": "C",
         "en": "Upload the same file again a few times, since protected files sometimes open on retry.",
-        "vi": "Tải lại cùng tệp vài lần, vì tệp có khoá đôi khi mở được khi thử lại.",
-        "why": "Sai. Thử lại không gỡ được bảo vệ."
+        "vi": "Tải lại cùng tệp đó vài lần, vì các tệp có khoá đôi khi mở được khi thử lại.",
+        "why": "Sai. Tải cùng một tệp có mật khẩu lên nhiều lần không gỡ được lớp bảo vệ, nên Claude vẫn không đọc được nội dung."
       },
       {
         "key": "D",
         "en": "Turn on web search so Claude can download the same statement directly from the bank's website and read that copy.",
-        "vi": "Bật web search để Claude tải cùng sao kê đó trực tiếp từ website ngân hàng và đọc bản ấy.",
+        "vi": "Bật web search để Claude tự tải chính bản sao kê đó trực tiếp từ website của ngân hàng và đọc luôn bản sao ấy.",
         "why": "Sai. Web search không đăng nhập tài khoản ngân hàng."
       }
     ],
@@ -3070,31 +3070,31 @@
       {
         "key": "A",
         "en": "A briefing that compares data-privacy rules in five countries, with citations.",
-        "vi": "Bản tóm tắt so sánh quy định bảo vệ dữ liệu ở năm nước, có trích dẫn.",
+        "vi": "Một bản tóm tắt so sánh quy định về bảo vệ dữ liệu ở năm quốc gia, có trích dẫn.",
         "why": "Đúng. Cần tổng hợp nhiều nguồn, có trích dẫn."
       },
       {
         "key": "B",
         "en": "Today's exchange rate between the dollar and the dong.",
-        "vi": "Tỷ giá đô la và đồng hôm nay.",
+        "vi": "Tỷ giá hôm nay giữa đô la và đồng.",
         "why": "Sai. Tra nhanh một dữ kiện → web search."
       },
       {
         "key": "C",
         "en": "Rewriting a paragraph so it sounds more polite.",
-        "vi": "Viết lại một đoạn cho lịch sự hơn.",
-        "why": "Sai. Không cần công cụ."
+        "vi": "Viết lại một đoạn văn để nghe lịch sự hơn.",
+        "why": "Sai. Viết lại một đoạn cho lịch sự là việc đơn giản, Claude làm trực tiếp trong chat, không cần công cụ tổng hợp nhiều nguồn như Research."
       },
       {
         "key": "D",
         "en": "An analysis that combines the team's strategy documents with recent public news about competitors.",
-        "vi": "Phân tích kết hợp tài liệu chiến lược của nhóm với tin công khai gần đây về đối thủ.",
+        "vi": "Một bản phân tích kết hợp các tài liệu chiến lược của nhóm với tin tức công khai gần đây về các đối thủ.",
         "why": "Đúng. Research tổng hợp được cả nguồn nội bộ đã kết nối và nguồn web."
       },
       {
         "key": "E",
         "en": "Solving a scheduling puzzle using only the constraints in the message.",
-        "vi": "Giải bài toán xếp lịch chỉ dựa trên các ràng buộc trong tin nhắn.",
+        "vi": "Giải một bài toán xếp lịch chỉ dựa trên các ràng buộc có trong tin nhắn.",
         "why": "Sai. Không cần nguồn ngoài; extended thinking phù hợp hơn."
       }
     ],
@@ -3144,25 +3144,25 @@
       {
         "key": "A",
         "en": "Click the link a few more times, since generated files sometimes take a while to appear.",
-        "vi": "Bấm link thêm vài lần, vì tệp được tạo đôi khi cần thời gian mới xuất hiện.",
+        "vi": "Bấm vào link thêm vài lần nữa, vì các tệp được tạo ra đôi khi cần thời gian mới xuất hiện.",
         "why": "Sai. Tính năng chưa bật thì không có tệp thật."
       },
       {
         "key": "B",
         "en": "Ask Claude to send the file to her email address instead of providing a link.",
-        "vi": "Nhờ Claude gửi tệp qua email thay vì đưa link.",
+        "vi": "Nhờ Claude gửi tệp đến địa chỉ email của cô thay vì đưa ra một link.",
         "why": "Sai. Claude không gửi email được nếu không có công cụ kết nối."
       },
       {
         "key": "C",
         "en": "Ask Claude to try harder, since it has already confirmed that the file was created.",
-        "vi": "Nhờ Claude cố hơn, vì nó đã xác nhận là tệp đã được tạo.",
+        "vi": "Nhờ Claude cố gắng hơn, vì nó đã xác nhận rằng tệp đã được tạo.",
         "why": "Sai. Claude có thể khẳng định sai khi không có công cụ."
       },
       {
         "key": "D",
         "en": "Ask the admin to enable code execution and file creation, then repeat the request.",
-        "vi": "Nhờ admin bật code execution và tạo tệp, rồi yêu cầu lại.",
+        "vi": "Nhờ admin bật code execution và tính năng tạo tệp, rồi yêu cầu lại.",
         "why": "Đúng. Không có tính năng tạo tệp thì link không có thật; cần bật đúng tính năng."
       }
     ],
@@ -3282,26 +3282,26 @@
       {
         "key": "A",
         "en": "Share the link, since only people inside her company could ever open it.",
-        "vi": "Chia sẻ link, vì chỉ người trong công ty mới mở được.",
+        "vi": "Chia sẻ link, vì chỉ những người bên trong công ty cô mới có thể mở được.",
         "why": "Sai. Nội dung mật vẫn đến người không cần biết; không nên giả định phạm vi."
       },
       {
         "key": "B",
         "en": "Share the link and ask the colleague not to scroll up to the earlier messages.",
-        "vi": "Chia sẻ link và dặn đồng nghiệp đừng kéo lên xem tin nhắn trước.",
+        "vi": "Chia sẻ link và dặn đồng nghiệp đừng kéo lên xem các tin nhắn trước đó.",
         "why": "Sai. Lời dặn không bảo vệ được dữ liệu."
       },
       {
         "key": "C",
         "en": "Remember that a shared chat shows the conversation's content, and share only the useful part without client data.",
-        "vi": "Nhớ rằng chat được chia sẻ hiển thị nội dung cuộc trò chuyện, và chỉ chia sẻ phần hữu ích không có dữ liệu khách hàng.",
+        "vi": "Nhớ rằng một chat được chia sẻ sẽ hiển thị nội dung của cuộc trò chuyện, và chỉ chia sẻ phần hữu ích mà không có dữ liệu của khách hàng.",
         "why": "Đúng. Chia sẻ chat là chia sẻ nội dung; chỉ đưa phần cần, bỏ dữ liệu mật."
       },
       {
         "key": "D",
         "en": "Share the link, then delete the chat once the colleague has read it.",
-        "vi": "Chia sẻ link, rồi xoá chat khi đồng nghiệp đã đọc.",
-        "why": "Sai. Dữ liệu đã lộ trước khi xoá."
+        "vi": "Chia sẻ link, rồi xoá chat sau khi đồng nghiệp đã đọc xong.",
+        "why": "Sai. Xoá chat sau khi đồng nghiệp đã đọc thì số liệu doanh thu chưa công bố của khách hàng đã lộ rồi; cần tránh chia sẻ dữ liệu mật ngay từ đầu."
       }
     ],
     "answer": [

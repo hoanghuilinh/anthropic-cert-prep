@@ -12,25 +12,25 @@
       {
         "key": "A",
         "en": "Deciding that library staff, not Claude, will choose which of the suggested titles go on the final list.",
-        "vi": "Quyết định để nhân viên thư viện, không phải Claude, chọn đầu sách nào vào danh sách cuối.",
+        "vi": "Quyết định rằng nhân viên thư viện, chứ không phải Claude, sẽ chọn những đầu sách nào trong số được gợi ý vào danh sách cuối cùng.",
         "why": "Sai. Đó là Delegation (chia việc giữa người và AI)."
       },
       {
         "key": "B",
         "en": "Checking whether every book Claude suggests actually exists and fits the stated level.",
-        "vi": "Kiểm tra mọi cuốn Claude gợi ý có thật và đúng trình độ không.",
+        "vi": "Kiểm tra xem mọi cuốn sách Claude gợi ý có thật sự tồn tại và phù hợp với trình độ đã nêu hay không.",
         "why": "Sai. Đó là Discernment (đánh giá output)."
       },
       {
         "key": "C",
         "en": "Specifying the readers' age group, reading level, themes, and the details to show for each book.",
-        "vi": "Nêu rõ độ tuổi, trình độ đọc, chủ đề của người đọc, và thông tin cần hiện cho mỗi cuốn.",
+        "vi": "Nêu rõ độ tuổi, trình độ đọc, các chủ đề của người đọc, và những thông tin cần hiển thị cho mỗi cuốn sách.",
         "why": "Đúng. Description là mô tả rõ cho AI cần làm gì, cho ai, theo cách nào."
       },
       {
         "key": "D",
         "en": "Noting on the published list that it was prepared with the help of an AI tool.",
-        "vi": "Ghi chú trên danh sách công bố rằng nó được soạn với sự hỗ trợ của AI.",
+        "vi": "Ghi chú trên danh sách được công bố rằng nó được soạn với sự hỗ trợ của một công cụ AI.",
         "why": "Sai. Đó là Diligence (minh bạch về vai trò AI)."
       }
     ],
@@ -70,25 +70,25 @@
       {
         "key": "A",
         "en": "Let Claude's categories go to technicians, fix mistakes as they surface, and audit a monthly sample.",
-        "vi": "Cho phân loại của Claude đi thẳng tới kỹ thuật viên, sửa lỗi khi phát sinh, và kiểm tra mẫu hằng tháng.",
+        "vi": "Cho các phân loại của Claude đi thẳng tới kỹ thuật viên, sửa lỗi khi chúng xuất hiện, và kiểm tra một mẫu mỗi tháng.",
         "why": "Đúng. Mức giám sát nên tương xứng rủi ro: việc nội bộ, dễ sửa thì không cần duyệt từng mục."
       },
       {
         "key": "B",
         "en": "Add a second supervisor so that each approval is double-checked and the six hours are shared between them.",
-        "vi": "Thêm một giám sát nữa để mỗi lần duyệt được kiểm hai lần và chia nhau sáu giờ.",
+        "vi": "Thêm một giám sát viên thứ hai để mỗi lần duyệt được kiểm tra hai lần và sáu giờ được chia sẻ giữa hai người.",
         "why": "Sai. Tăng thêm kiểm tra cho việc rủi ro thấp, dễ sửa."
       },
       {
         "key": "C",
         "en": "Stop using Claude and have the supervisor categorize each request by hand instead.",
-        "vi": "Bỏ dùng Claude và để giám sát tự phân loại từng yêu cầu.",
+        "vi": "Ngừng dùng Claude và thay vào đó để giám sát viên tự phân loại từng yêu cầu bằng tay.",
         "why": "Sai. Bỏ lợi ích trong khi rủi ro thấp."
       },
       {
         "key": "D",
         "en": "Keep approving each category, because AI output should always be checked item by item.",
-        "vi": "Tiếp tục duyệt từng mục, vì output AI luôn phải được kiểm từng cái.",
+        "vi": "Tiếp tục duyệt từng phân loại, vì đầu ra của AI luôn phải được kiểm tra từng mục một.",
         "why": "Sai. Mức giám sát nên tương xứng rủi ro; \"always\" là từ tuyệt đối."
       }
     ],
@@ -188,26 +188,26 @@
       {
         "key": "A",
         "en": "Accept the recommendation, because the analysis covered six months of data and looks thorough.",
-        "vi": "Chấp nhận khuyến nghị, vì phân tích bao quát sáu tháng dữ liệu và trông kỹ lưỡng.",
+        "vi": "Chấp nhận khuyến nghị, vì phân tích bao quát sáu tháng dữ liệu và trông có vẻ kỹ lưỡng.",
         "why": "Sai. Trông kỹ lưỡng không có nghĩa là đúng."
       },
       {
         "key": "B",
         "en": "Check whether the recommendation actually follows from the data provided, flagging unsupported leaps.",
-        "vi": "Kiểm tra khuyến nghị có thực sự suy ra từ dữ liệu không, đánh dấu chỗ suy diễn thiếu căn cứ.",
+        "vi": "Kiểm tra xem khuyến nghị có thật sự suy ra từ dữ liệu đã cung cấp không, và đánh dấu những chỗ suy diễn thiếu căn cứ.",
         "why": "Đúng. Discernment là đánh giá chất lượng, lập luận và căn cứ của đầu ra AI."
       },
       {
         "key": "C",
         "en": "Rewrite the prompt so that it includes the team's goals, its budget constraints, and the blog's target audience.",
-        "vi": "Viết lại prompt có mục tiêu của nhóm, ràng buộc ngân sách và người đọc mục tiêu của blog.",
-        "why": "Sai. Đó là Description."
+        "vi": "Viết lại prompt sao cho gồm các mục tiêu của nhóm, các ràng buộc ngân sách và đối tượng người đọc mục tiêu của blog.",
+        "why": "Sai. Viết lại prompt với mục tiêu, giới hạn ngân sách và đối tượng độc giả là cung cấp bối cảnh cho Claude, thuộc năng lực Description, không phải đánh giá kết quả đã có."
       },
       {
         "key": "D",
         "en": "Decide that the final budget decision stays with the leadership team rather than with Claude.",
-        "vi": "Quyết định để ban lãnh đạo, không phải Claude, ra quyết định ngân sách cuối cùng.",
-        "why": "Sai. Đó là Delegation."
+        "vi": "Quyết định rằng quyết định ngân sách cuối cùng thuộc về ban lãnh đạo chứ không thuộc về Claude.",
+        "why": "Sai. Quyết định ngân sách cuối cùng thuộc về ban lãnh đạo là phân chia việc giữa người và AI, thuộc năng lực Delegation, không phải kiểm tra lập luận của Claude."
       }
     ],
     "answer": [
@@ -246,26 +246,26 @@
       {
         "key": "A",
         "en": "Adding a short statement of how AI was used and who reviewed and is accountable for it.",
-        "vi": "Thêm một đoạn ngắn nêu cách đã dùng AI và ai đã xem lại, chịu trách nhiệm nội dung.",
+        "vi": "Thêm một đoạn ngắn nêu cách AI đã được dùng và ai đã xem lại cũng như chịu trách nhiệm về nó.",
         "why": "Đúng. Diligence là dùng AI có trách nhiệm: minh bạch và có người chịu trách nhiệm."
       },
       {
         "key": "B",
         "en": "Writing a detailed prompt that sets out the report's audience, format, and tone.",
-        "vi": "Viết prompt chi tiết nêu người đọc, định dạng và giọng văn của báo cáo.",
-        "why": "Sai. Đó là Description."
+        "vi": "Viết một prompt chi tiết nêu rõ người đọc, định dạng và giọng văn của báo cáo.",
+        "why": "Sai. Viết prompt chi tiết về đối tượng, định dạng và giọng văn là mô tả điều cần Claude làm, thuộc Description, không phải trách nhiệm về cách dùng AI trong báo cáo công khai."
       },
       {
         "key": "C",
         "en": "Deciding which sections of the report Claude should draft and which ones staff should write.",
-        "vi": "Quyết định phần nào của báo cáo Claude soạn và phần nào nhân viên viết.",
-        "why": "Sai. Đó là Delegation."
+        "vi": "Quyết định những phần nào của báo cáo Claude nên soạn và những phần nào nhân viên nên viết.",
+        "why": "Sai. Quyết định phần nào Claude soạn và phần nào nhân viên viết là chia việc giữa người và AI, thuộc Delegation, không phải minh bạch và chịu trách nhiệm."
       },
       {
         "key": "D",
         "en": "Checking whether Claude's conclusions actually follow from the data in the report.",
-        "vi": "Kiểm tra kết luận của Claude có thực sự suy ra từ dữ liệu trong báo cáo không.",
-        "why": "Sai. Đó là Discernment."
+        "vi": "Kiểm tra xem các kết luận của Claude có thật sự suy ra được từ dữ liệu trong báo cáo hay không.",
+        "why": "Sai. Kiểm tra kết luận của Claude có theo từ dữ liệu hay không là đánh giá đầu ra, thuộc Discernment, không phải công khai việc dùng AI và người chịu trách nhiệm."
       }
     ],
     "answer": [
@@ -304,25 +304,25 @@
       {
         "key": "A",
         "en": "Let Claude send every reply directly, including dispute responses, to keep turnaround fast.",
-        "vi": "Để Claude gửi thẳng mọi phản hồi, kể cả thư tranh chấp, để xử lý nhanh.",
+        "vi": "Để Claude gửi thẳng mọi phản hồi, kể cả các thư trả lời tranh chấp, để giữ thời gian xử lý nhanh.",
         "why": "Sai. Thư tranh chấp hợp đồng có hệ quả lớn, cần người xử lý."
       },
       {
         "key": "B",
         "en": "Stop using Claude for renewals entirely, because a few of the emails are sensitive.",
-        "vi": "Bỏ hẳn dùng Claude cho gia hạn, vì vài email nhạy cảm.",
+        "vi": "Ngừng hẳn việc dùng Claude cho các thư gia hạn, vì một vài email trong số đó nhạy cảm.",
         "why": "Sai. Bỏ lợi ích ở phần lớn email thường lệ."
       },
       {
         "key": "C",
         "en": "Have Claude handle the dispute emails, since they take the longest, and let staff write the routine ones.",
-        "vi": "Để Claude xử lý thư tranh chấp vì chúng tốn thời gian nhất, còn nhân viên viết các thư thường lệ.",
+        "vi": "Để Claude xử lý các email tranh chấp, vì chúng tốn nhiều thời gian nhất, và để nhân viên viết các email thường lệ.",
         "why": "Sai. Chia ngược: việc rủi ro cao giao cho AI, việc đơn giản giao cho người."
       },
       {
         "key": "D",
         "en": "Have Claude draft routine replies for quick checks, and route dispute emails to an account manager.",
-        "vi": "Để Claude soạn phản hồi thường lệ để kiểm nhanh, và chuyển thư tranh chấp cho account manager.",
+        "vi": "Để Claude soạn các phản hồi thường lệ để được kiểm nhanh, và chuyển các email tranh chấp cho một account manager.",
         "why": "Đúng. Giao việc lặp lại, rủi ro thấp cho AI; giữ việc cần phán đoán, có hệ quả cho con người."
       }
     ],
@@ -421,25 +421,25 @@
       {
         "key": "A",
         "en": "Product description: defining what the output should be, such as its format and audience.",
-        "vi": "Product description: xác định output cần là gì, như định dạng và người đọc.",
+        "vi": "Product description: xác định output cần là gì, chẳng hạn định dạng và đối tượng người đọc.",
         "why": "Sai. Cô không mô tả sản phẩm đầu ra mà mô tả cách Claude cư xử khi cộng tác."
       },
       {
         "key": "B",
         "en": "Performance description: defining how Claude should behave during the collaboration.",
-        "vi": "Performance description: xác định Claude nên cư xử thế nào trong quá trình cộng tác.",
+        "vi": "Performance description: xác định Claude nên cư xử thế nào trong suốt quá trình cộng tác.",
         "why": "Đúng. Yêu cầu Claude phản biện, không chiều theo là mô tả hành vi trong cộng tác."
       },
       {
         "key": "C",
         "en": "Process description: defining the steps Claude should follow to reach the result.",
-        "vi": "Process description: xác định các bước Claude cần theo để ra kết quả.",
+        "vi": "Process description: xác định các bước Claude cần làm theo để đạt được kết quả.",
         "why": "Sai. Không có các bước hay cách tiếp cận cụ thể nào được nêu."
       },
       {
         "key": "D",
         "en": "Delegation: deciding which parts of the work Claude should do at all.",
-        "vi": "Delegation: quyết định phần việc nào nên giao cho Claude.",
+        "vi": "Delegation: quyết định xem phần việc nào Claude nên làm, ngay từ đầu.",
         "why": "Sai. Delegation là năng lực khác, không thuộc Description."
       }
     ],
@@ -551,19 +551,19 @@
       {
         "key": "B",
         "en": "Problem awareness: understanding the goals and the work itself before involving AI.",
-        "vi": "Problem awareness: hiểu mục tiêu và bản chất công việc trước khi đưa AI vào.",
+        "vi": "Problem awareness: hiểu mục tiêu và bản chất của công việc trước khi đưa AI vào.",
         "why": "Sai. Ở đây cô tìm hiểu công cụ, không phải bản chất bài toán."
       },
       {
         "key": "C",
         "en": "Task delegation: dividing specific pieces of the work between people and AI.",
-        "vi": "Task delegation: chia các phần việc cụ thể giữa người và AI.",
+        "vi": "Task delegation: chia các phần việc cụ thể giữa con người và AI.",
         "why": "Sai. Cô chưa chia việc; đây là bước tìm hiểu trước đó."
       },
       {
         "key": "D",
         "en": "Discernment: judging the quality of the outputs that the AI produces.",
-        "vi": "Discernment: đánh giá chất lượng output AI tạo ra.",
+        "vi": "Discernment: đánh giá chất lượng của các output mà AI tạo ra.",
         "why": "Sai. Discernment là năng lực khác, diễn ra sau khi có output."
       }
     ],
@@ -688,7 +688,7 @@
         "key": "D",
         "en": "Diligence: taking responsibility for the outputs that are shared with others.",
         "vi": "Diligence: chịu trách nhiệm cho output được chia sẻ với người khác.",
-        "why": "Sai. Diligence là năng lực khác."
+        "why": "Sai. Diligence là chịu trách nhiệm về đầu ra chia sẻ với người khác, còn cô đang hướng dẫn Claude làm theo các bước liệt kê giả định, ước tính chi phí và nêu rủi ro, tức Process description."
       }
     ],
     "answer": [
@@ -800,13 +800,13 @@
         "key": "B",
         "en": "Process discernment: judging how Claude reasoned through the analysis.",
         "vi": "Process discernment: đánh giá cách Claude lập luận trong bản phân tích.",
-        "why": "Sai. Đó thuộc Discernment."
+        "why": "Sai. Process discernment là đánh giá cách Claude suy luận, thuộc Discernment; ghi chú cho khách về phần Claude hỗ trợ là nói rõ vai trò của AI, thuộc Diligence."
       },
       {
         "key": "C",
         "en": "Task delegation: deciding which parts of the analysis Claude should draft.",
         "vi": "Task delegation: quyết định phần nào của bản phân tích giao cho Claude.",
-        "why": "Sai. Đó thuộc Delegation."
+        "why": "Sai. Task delegation là quyết định phần nào Claude soạn, thuộc Delegation; việc cô báo cho khách biết phần nào AI hỗ trợ và cô đã tự kiểm số liệu thuộc Diligence."
       },
       {
         "key": "D",
@@ -930,7 +930,7 @@
         "key": "C",
         "en": "Product discernment: judging whether Claude's finished analysis is accurate and complete.",
         "vi": "Product discernment: đánh giá phân tích Claude hoàn thành có chính xác, đầy đủ không.",
-        "why": "Sai. Chưa có output để đánh giá."
+        "why": "Sai. Product discernment là đánh giá sản phẩm Claude đã làm xong, còn cô đang xem công cụ hiện tại làm được gì trước khi bắt đầu, nên chưa có sản phẩm nào để đánh giá."
       },
       {
         "key": "D",
@@ -1048,7 +1048,7 @@
         "key": "B",
         "en": "Process description: setting out the steps Claude should follow to complete the task.",
         "vi": "Process description: nêu các bước Claude cần làm để hoàn thành việc.",
-        "why": "Sai. Cô không đưa các bước làm."
+        "why": "Sai. Process description là đưa ra các bước Claude cần làm theo; manager chỉ yêu cầu Claude thẳng thắn, thách thức giả định và đặt câu hỏi khi lập luận hở, tức là mô tả cách cộng tác."
       },
       {
         "key": "C",
@@ -1122,7 +1122,7 @@
         "key": "D",
         "en": "Platform awareness: knowing what Claude can and cannot do before starting the report.",
         "vi": "Platform awareness: biết Claude làm được và không làm được gì trước khi bắt đầu.",
-        "why": "Sai. Đó thuộc Delegation."
+        "why": "Sai. Platform awareness là biết công cụ làm được và không làm được gì trước khi bắt đầu, thuộc Delegation; kiểm từng số liệu và đứng tên kết luận trước khi công bố là Diligence."
       }
     ],
     "answer": [
@@ -1172,7 +1172,7 @@
         "key": "B",
         "en": "Product description: telling Claude exactly what format and content the output should have.",
         "vi": "Product description: nói cho Claude chính xác định dạng và nội dung output cần có.",
-        "why": "Sai. Cô chưa giao tiếp với Claude."
+        "why": "Sai. Product description là nói với Claude định dạng và nội dung đầu ra; cô mới ghi ra quyết định cần hỗ trợ và kết quả hữu ích khi chưa mở Claude, nên chưa giao tiếp với Claude."
       },
       {
         "key": "C",
@@ -1184,7 +1184,7 @@
         "key": "D",
         "en": "Product discernment: evaluating whether the finished analysis actually meets the needs of the decision.",
         "vi": "Product discernment: đánh giá phân tích hoàn chỉnh có thật sự đáp ứng nhu cầu ra quyết định không.",
-        "why": "Sai. Chưa có output để đánh giá."
+        "why": "Sai. Product discernment là đánh giá phân tích đã hoàn thành có đáp ứng nhu cầu hay không; lúc này cô chưa bắt đầu nên chưa có kết quả nào để đánh giá."
       }
     ],
     "answer": [
@@ -1228,7 +1228,7 @@
         "key": "A",
         "en": "Transparency diligence: being open with others about where AI was used in the research.",
         "vi": "Transparency diligence: công khai với người khác AI đã được dùng ở đâu trong nghiên cứu.",
-        "why": "Sai. Không nói về việc công khai."
+        "why": "Sai. Transparency diligence là cởi mở với người khác về việc đã dùng AI; ở đây cô chỉ chia việc, giao tóm tắt 40 bài cho Claude còn phỏng vấn và phán đoán cuối cùng cô giữ."
       },
       {
         "key": "B",
@@ -1246,7 +1246,7 @@
         "key": "D",
         "en": "Performance description: telling Claude how to behave while working on the summaries.",
         "vi": "Performance description: nói cho Claude cách hành xử khi làm bản tóm tắt.",
-        "why": "Sai. Không mô tả cách AI hành xử."
+        "why": "Sai. Performance description là nói Claude nên hành xử thế nào khi làm việc; cô không đưa chỉ dẫn về hành vi mà quyết định phần nào giao cho AI, phần nào tự làm."
       }
     ],
     "answer": [
@@ -1301,13 +1301,13 @@
       {
         "key": "C",
         "en": "Automation: having the AI do one specific, well-defined task on instruction.",
-        "vi": "Automation: để AI làm một việc cụ thể, được xác định rõ theo lệnh.",
+        "vi": "Automation: để AI làm một việc cụ thể, được xác định rõ, theo chỉ dẫn.",
         "why": "Sai. Đây là chuỗi nhiều bước AI tự tiến hành."
       },
       {
         "key": "D",
         "en": "Delegation: deciding the goal of the work before choosing any AI tool.",
-        "vi": "Delegation: xác định mục tiêu công việc trước khi chọn công cụ AI.",
+        "vi": "Delegation: xác định mục tiêu của công việc trước khi chọn bất kỳ công cụ AI nào.",
         "why": "Sai. Đó là năng lực, không phải chế độ tương tác."
       }
     ],
@@ -1370,7 +1370,7 @@
         "key": "D",
         "en": "Deployment diligence: taking responsibility for the forecast before sharing it.",
         "vi": "Deployment diligence: chịu trách nhiệm về dự báo trước khi chia sẻ.",
-        "why": "Sai. Đó thuộc Diligence."
+        "why": "Sai. Deployment diligence là chịu trách nhiệm trước khi chia sẻ dự báo, thuộc Diligence; cô đang soi giả định về tỷ lệ nghỉ việc trong lập luận của Claude, tức Process discernment."
       }
     ],
     "answer": [

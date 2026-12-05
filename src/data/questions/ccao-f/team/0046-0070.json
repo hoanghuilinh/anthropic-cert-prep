@@ -231,25 +231,25 @@
       {
         "key": "A",
         "en": "Add a Project instruction telling Claude to ignore guest names and booking numbers, so the identifiers never appear in the drafted replies.",
-        "vi": "Thêm một Project instruction bảo Claude bỏ qua tên khách và mã đặt phòng, để các thông tin định danh này không xuất hiện trong thư trả lời.",
+        "vi": "Thêm một Project instruction bảo Claude bỏ qua tên khách và mã đặt phòng, để các thông tin định danh này không bao giờ xuất hiện trong các thư trả lời được soạn.",
         "why": "Sai. Lúc đó thông tin định danh đã được đưa cho Claude rồi; chính sách kiểm soát điều gì được chia sẻ, không phải điều gì xuất hiện ở đầu ra."
       },
       {
         "key": "B",
         "en": "Ask the policy owner to write a new rule for guest complaints, because the policy does not yet say how this workflow should be handled.",
-        "vi": "Đề nghị người sở hữu chính sách viết quy định mới cho khiếu nại của khách, vì chính sách chưa nói quy trình này phải xử lý thế nào.",
+        "vi": "Đề nghị người sở hữu chính sách viết một quy định mới cho các khiếu nại của khách, vì chính sách chưa nói quy trình này phải được xử lý thế nào.",
         "why": "Sai. Chính sách đã nêu rõ dữ liệu nào và phải làm gì; đây không phải khoảng trống chính sách."
       },
       {
         "key": "C",
         "en": "Rewrite the team guide to match the updated policy and tell the agents what changed, so the daily procedure and the current rule agree.",
-        "vi": "Viết lại hướng dẫn của nhóm cho khớp với chính sách đã cập nhật và báo cho nhân viên điều gì đã thay đổi, để quy trình hằng ngày và quy định hiện hành thống nhất.",
+        "vi": "Viết lại hướng dẫn của nhóm cho khớp với chính sách đã cập nhật và báo cho nhân viên biết điều gì đã thay đổi, để quy trình hằng ngày và quy định hiện hành thống nhất với nhau.",
         "why": "Đúng. Nguyên nhân là hướng dẫn viết trước khi chính sách đổi; sửa hướng dẫn và thông báo thay đổi là sửa đúng gốc."
       },
       {
         "key": "D",
         "en": "Have every agent retake the full AI policy training this month, since agents are responsible for following the current policy as written.",
-        "vi": "Yêu cầu mọi nhân viên học lại toàn bộ khoá chính sách AI trong tháng này, vì nhân viên có trách nhiệm theo chính sách hiện hành.",
+        "vi": "Yêu cầu mọi nhân viên học lại toàn bộ khoá đào tạo chính sách AI trong tháng này, vì nhân viên có trách nhiệm tuân theo chính sách hiện hành như đã được viết.",
         "why": "Sai. Có ích nhưng chỉ là một phần; nếu hướng dẫn vẫn ghi bước cũ, nhân viên sẽ tiếp tục làm theo hướng dẫn."
       }
     ],
@@ -545,25 +545,25 @@
       {
         "key": "A",
         "en": "Use Opus for all 300 descriptions so that every product, including the templated ones, gets the strongest reasoning available",
-        "vi": "Dùng Opus cho cả 300 mô tả để mọi sản phẩm, kể cả loại theo mẫu, đều được suy luận mạnh nhất",
+        "vi": "Dùng Opus cho cả 300 mô tả, để mọi sản phẩm, kể cả các sản phẩm theo mẫu, đều có khả năng suy luận mạnh nhất hiện có",
         "why": "Sai. Opus làm tốt sản phẩm cao cấp, nhưng dùng cho 280 mô tả theo mẫu là tốn chi phí và thời gian cho việc không cần suy luận sâu."
       },
       {
         "key": "B",
         "en": "Use Sonnet for everything as a single balanced default so the team manages only one model",
-        "vi": "Dùng Sonnet cho tất cả như một mặc định cân bằng để nhóm chỉ phải quản lý một model",
+        "vi": "Dùng Sonnet cho mọi mô tả như một mặc định cân bằng duy nhất, để nhóm chỉ phải quản lý một model",
         "why": "Sai. Đơn giản nhưng tốn hơn mức cần cho phần việc thường ngày, mà vẫn có thể thiếu tinh tế ở sản phẩm cao cấp."
       },
       {
         "key": "C",
         "en": "Use Haiku for every description and add a manual editing pass to bring nuance to the premium items afterward",
-        "vi": "Dùng Haiku cho mọi mô tả và thêm một lượt sửa tay để bổ sung sự tinh tế cho sản phẩm cao cấp",
+        "vi": "Dùng Haiku cho mọi mô tả và thêm một lượt chỉnh sửa thủ công sau đó để bổ sung sắc thái cho các sản phẩm cao cấp",
         "why": "Sai. Đẩy phần việc khó sang con người mỗi tuần và vẫn có thể bỏ sót chi tiết thông số."
       },
       {
         "key": "D",
         "en": "Use Haiku for the templated descriptions and a more capable model for the twenty premium items, with review criteria that fit each group",
-        "vi": "Dùng Haiku cho mô tả theo mẫu và một model mạnh hơn cho hai mươi sản phẩm cao cấp, kèm tiêu chí xem lại phù hợp từng nhóm",
+        "vi": "Dùng Haiku cho các mô tả theo mẫu và một model mạnh hơn cho hai mươi sản phẩm cao cấp, kèm tiêu chí rà soát hợp với từng nhóm",
         "why": "Đúng. Chia việc theo nhu cầu: phần lớn khối lượng đi model nhanh, rẻ; phần cần tinh tế đi model mạnh hơn; tiêu chí xem lại xác nhận cách chia có hiệu quả."
       }
     ],
@@ -617,25 +617,25 @@
       {
         "key": "A",
         "en": "Review the Project whenever users report a poor or outdated answer, and update the affected sources and instructions at that point so the fix targets real problems",
-        "vi": "Rà soát Project mỗi khi người dùng báo câu trả lời kém hoặc lỗi thời, và cập nhật nguồn, instructions liên quan lúc đó để sửa đúng vấn đề thật",
+        "vi": "Rà soát Project mỗi khi người dùng báo một câu trả lời kém hoặc lỗi thời, và cập nhật các nguồn cùng instructions bị ảnh hưởng vào lúc đó, để việc sửa nhắm đúng các vấn đề thật",
         "why": "Sai. Quy định lỗi thời vẫn có thể cho câu trả lời trôi chảy mà không ai báo; chờ phàn nàn nghĩa là lỗi đã lan ra trước khi được kiểm tra."
       },
       {
         "key": "B",
         "en": "Review the Project instructions and references against current policies and terminology on a regular schedule, and update the configuration whenever verified source or requirement changes occur",
-        "vi": "Định kỳ đối chiếu Project instructions và tài liệu tham chiếu với chính sách, thuật ngữ hiện hành, và cập nhật cấu hình mỗi khi nguồn hoặc yêu cầu thay đổi đã được xác minh",
+        "vi": "Định kỳ đối chiếu Project instructions và các tài liệu tham chiếu với chính sách và thuật ngữ hiện hành, và cập nhật cấu hình mỗi khi có thay đổi về nguồn hoặc yêu cầu đã được xác minh",
         "why": "Đúng. Kết quả trông hữu ích chưa chứng minh tài liệu còn đúng; rà soát chủ động theo lịch và cập nhật từ nguồn chính thức giữ Project khớp với quy định."
       },
       {
         "key": "C",
         "en": "Add each new rule document to Project knowledge as soon as it is published, and keep the earlier versions there for historical reference and comparison",
-        "vi": "Thêm mỗi văn bản quy định mới vào Project knowledge ngay khi ban hành, và giữ các bản cũ để tham khảo, so sánh",
+        "vi": "Thêm mỗi văn bản quy định mới vào Project knowledge ngay khi nó được ban hành, và giữ các phiên bản cũ ở đó để tham khảo và so sánh lịch sử",
         "why": "Sai. Giữ bản cũ cạnh bản mới tạo mâu thuẫn, Claude có thể dùng nhầm quy định đã hết hiệu lực."
       },
       {
         "key": "D",
         "en": "Ask Claude periodically to check the Project's documents and instructions for anything that looks outdated, and update whatever it flags as stale once a month so the configuration stays current",
-        "vi": "Định kỳ nhờ Claude kiểm tra tài liệu và instructions của Project xem có gì lỗi thời, và mỗi tháng cập nhật những gì nó đánh dấu",
+        "vi": "Định kỳ nhờ Claude kiểm tra tài liệu và instructions của Project xem có gì trông có vẻ lỗi thời, và mỗi tháng một lần cập nhật bất cứ thứ gì nó đánh dấu là cũ, để cấu hình luôn mới",
         "why": "Sai. Claude chỉ so được các tài liệu với nhau và với kiến thức chung, không thấy thay đổi chính sách chưa đưa vào Project."
       }
     ],
@@ -689,25 +689,25 @@
       {
         "key": "A",
         "en": "Assign Claude the role of an experienced facilities planner so that it treats each part of the multi-question request more thoroughly and carefully",
-        "vi": "Giao cho Claude vai một chuyên gia quy hoạch cơ sở vật chất giàu kinh nghiệm để nó xử lý từng phần của yêu cầu kỹ lưỡng hơn",
+        "vi": "Giao cho Claude vai một chuyên gia quy hoạch cơ sở vật chất giàu kinh nghiệm để nó xử lý từng phần của yêu cầu nhiều câu hỏi này kỹ lưỡng và cẩn thận hơn",
         "why": "Sai. Vai trò ảnh hưởng tới độ sâu hay giọng văn, nhưng prompt vẫn không nói rõ phải trả lời đủ cả năm câu."
       },
       {
         "key": "B",
         "en": "Number the five questions in the prompt and require one clearly labeled answer for each numbered question in Claude's response",
-        "vi": "Đánh số năm câu hỏi trong prompt và yêu cầu mỗi câu hỏi có một câu trả lời được gắn nhãn rõ trong phản hồi",
+        "vi": "Đánh số năm câu hỏi trong prompt và yêu cầu mỗi câu hỏi được đánh số có một câu trả lời được gắn nhãn rõ ràng trong phản hồi của Claude",
         "why": "Đúng. Đánh số cho Claude danh sách cần trả lời rõ ràng, và câu trả lời gắn nhãn giúp người đọc thấy ngay câu nào bị thiếu."
       },
       {
         "key": "C",
         "en": "Ask Claude for a longer, more detailed response so that the fifth question also gets covered this time",
-        "vi": "Yêu cầu Claude trả lời dài và chi tiết hơn để lần này câu thứ năm cũng được trả lời",
+        "vi": "Yêu cầu Claude trả lời dài hơn và chi tiết hơn để lần này câu hỏi thứ năm cũng được trả lời",
         "why": "Sai. Câu trả lời dài hơn có thể chỉ thêm chi tiết cho bốn câu cũ mà vẫn bỏ câu thứ năm."
       },
       {
         "key": "D",
         "en": "Ask Claude to organize its answer under headings of its own choosing so that the response is easier for the facilities planners to follow and review",
-        "vi": "Yêu cầu Claude tự chọn tiêu đề để sắp xếp câu trả lời cho dễ theo dõi và xem lại",
+        "vi": "Yêu cầu Claude tự chọn các tiêu đề để sắp xếp câu trả lời, để phản hồi dễ theo dõi và xem lại hơn đối với các nhà quy hoạch cơ sở vật chất",
         "why": "Sai. Tiêu đề Claude tự chọn không nhất thiết khớp với năm câu hỏi, nên vẫn có thể bỏ sót một câu."
       }
     ],
@@ -1157,25 +1157,25 @@
       {
         "key": "A",
         "en": "Switch to Opus and raise the effort level before sending the prompt, so that Claude reads the schedule closely and answers all eight questions.",
-        "vi": "Chuyển sang Opus và tăng effort trước khi gửi prompt, để Claude đọc kỹ lịch và trả lời đủ tám câu hỏi.",
+        "vi": "Chuyển sang Opus và tăng effort trước khi gửi prompt, để Claude đọc kỹ lịch và trả lời đủ cả tám câu hỏi.",
         "why": "Sai. Model mạnh hơn suy luận tốt hơn trên tài liệu có sẵn, nhưng không tạo ra được quy định hoàn phí mà lịch không có."
       },
       {
         "key": "B",
         "en": "Tell Claude to answer only from the attached schedule, and to write \"to be confirmed\" under any question that the schedule does not cover.",
-        "vi": "Bảo Claude chỉ trả lời dựa trên lịch đính kèm, và ghi \"cần xác nhận\" dưới câu hỏi nào lịch không đề cập.",
+        "vi": "Bảo Claude chỉ trả lời dựa trên lịch đính kèm, và ghi \"cần xác nhận\" dưới bất kỳ câu hỏi nào mà lịch không đề cập.",
         "why": "Đúng. Chỉ rõ nguồn và cách xử lý khi nguồn không có câu trả lời làm chỗ thiếu hiện rõ, thay vì bị lấp bằng câu trả lời bịa nghe hợp lý."
       },
       {
         "key": "C",
         "en": "Add a closing line asking Claude to check each answer for accuracy and to state that the FAQ has been verified against the schedule.",
-        "vi": "Thêm dòng cuối bảo Claude kiểm tra độ chính xác của từng câu trả lời và ghi rằng FAQ đã được đối chiếu với lịch.",
+        "vi": "Thêm một dòng cuối bảo Claude kiểm tra độ chính xác của từng câu trả lời và nêu rằng FAQ đã được đối chiếu với lịch.",
         "why": "Sai. Claude tự xác nhận không phải kiểm tra độc lập, và dòng \"đã đối chiếu\" có thể nằm ngay trên câu trả lời không có căn cứ."
       },
       {
         "key": "D",
         "en": "Tell Claude to act as an experienced property manager who knows how garage renovations usually affect tenants, so that every answer is complete and confident.",
-        "vi": "Bảo Claude đóng vai quản lý bất động sản giàu kinh nghiệm, biết việc cải tạo bãi xe thường ảnh hưởng người thuê thế nào, để mọi câu trả lời đầy đủ và tự tin.",
+        "vi": "Bảo Claude đóng vai một quản lý bất động sản giàu kinh nghiệm, biết việc cải tạo bãi xe thường ảnh hưởng đến người thuê thế nào, để mọi câu trả lời đều đầy đủ và tự tin.",
         "why": "Sai. Vai trò không thêm dữ kiện về bãi xe này, còn đòi câu trả lời đầy đủ, tự tin càng khiến Claude dễ đoán."
       }
     ],
@@ -1309,25 +1309,25 @@
       {
         "key": "A",
         "en": "Ask Claude to review the question set for bias and fairness, and approve the set once Claude reports that every question is neutral and job-related",
-        "vi": "Nhờ Claude rà soát bộ câu hỏi về thiên kiến và công bằng, và duyệt khi Claude báo mọi câu hỏi đều trung lập và liên quan tới công việc",
+        "vi": "Nhờ Claude rà soát bộ câu hỏi về thiên kiến và tính công bằng, và duyệt bộ câu hỏi khi Claude báo rằng mọi câu hỏi đều trung lập và liên quan tới công việc",
         "why": "Sai. Claude có thể giúp phát hiện câu chữ có vấn đề, nhưng báo cáo của nó không thay cho đánh giá của nhà tuyển dụng."
       },
       {
         "key": "B",
         "en": "Add tailored follow-up questions drawn from each candidate's resume after the shared set, so that every candidate is also assessed on the specific experience they actually bring to the role",
-        "vi": "Thêm câu hỏi phụ riêng theo hồ sơ của từng ứng viên sau bộ câu hỏi chung, để mỗi người được đánh giá theo kinh nghiệm thực tế của họ",
+        "vi": "Thêm các câu hỏi phụ riêng, lấy từ hồ sơ của từng ứng viên, sau bộ câu hỏi chung, để mỗi ứng viên còn được đánh giá theo kinh nghiệm cụ thể mà họ thực sự mang tới cho vị trí",
         "why": "Sai. Không kiểm tra được bộ câu hỏi chung có công bằng không, lại phá vỡ quy trình giống nhau mà đề mô tả."
       },
       {
         "key": "C",
         "en": "Keep every question general and avoid role-specific detail, so that no candidate's background, prior industry, or previous job title gives them an advantage in the interview",
-        "vi": "Giữ mọi câu hỏi chung chung, tránh chi tiết riêng của vị trí, để không ứng viên nào có lợi thế nhờ xuất thân, ngành cũ hay chức danh trước đây",
+        "vi": "Giữ mọi câu hỏi ở mức chung chung và tránh chi tiết riêng của vị trí, để không ứng viên nào có lợi thế trong buổi phỏng vấn nhờ xuất thân, ngành trước đây hay chức danh công việc cũ",
         "why": "Sai. Bỏ chi tiết về vị trí làm phỏng vấn kém liên quan mà không công bằng hơn; năng lực liên quan công việc vẫn cần được đánh giá."
       },
       {
         "key": "D",
         "en": "Check that each question applies equally to all candidates, avoids assumptions about their backgrounds, and assesses qualifications that genuinely relate to the role",
-        "vi": "Kiểm tra mỗi câu hỏi áp dụng như nhau cho mọi ứng viên, không giả định về xuất thân của họ, và đánh giá năng lực thực sự liên quan tới vị trí",
+        "vi": "Kiểm tra rằng mỗi câu hỏi áp dụng như nhau cho mọi ứng viên, tránh các giả định về xuất thân của họ, và đánh giá những năng lực thực sự liên quan tới vị trí",
         "why": "Đúng. Câu chữ giống nhau vẫn có thể chứa giả định bất công; con người cần rà nội dung từng câu về mức liên quan và áp dụng như nhau."
       }
     ],
@@ -1610,25 +1610,25 @@
       {
         "key": "A",
         "en": "Set risk-based review tiers, verify material claims fully, sample low-risk content, and track recurring error patterns",
-        "vi": "Đặt các mức kiểm tra theo rủi ro, xác minh đầy đủ nhận định quan trọng, kiểm tra mẫu phần rủi ro thấp, và theo dõi các kiểu lỗi lặp lại",
+        "vi": "Đặt các mức kiểm tra theo rủi ro, xác minh đầy đủ các nhận định quan trọng, kiểm tra mẫu phần nội dung rủi ro thấp, và theo dõi các kiểu lỗi lặp lại",
         "why": "Đúng. Dồn sức kiểm tra vào nhận định có thể đổi khuyến nghị, phần rủi ro thấp kiểm tra mẫu, và kiểu lỗi lặp lại giúp cải thiện theo thời gian."
       },
       {
         "key": "B",
         "en": "Remove human review from routine summaries, since cutting review effort was the goal of the automation",
-        "vi": "Bỏ bước con người xem lại với bản tóm tắt thường kỳ, vì giảm công kiểm tra là mục tiêu của việc tự động hoá",
+        "vi": "Bỏ bước con người xem lại đối với các bản tóm tắt thường kỳ, vì giảm công sức kiểm tra là mục tiêu của việc tự động hoá",
         "why": "Sai. Lỗi quan trọng sẽ tới khuyến nghị cho khách mà không qua kiểm tra nào."
       },
       {
         "key": "C",
         "en": "Review every sentence with equal intensity, so that no statement in any summary receives less scrutiny than any other statement",
-        "vi": "Kiểm tra mọi câu với cùng mức độ, để không nhận định nào được xem xét ít hơn nhận định khác",
+        "vi": "Kiểm tra mọi câu với cùng một mức độ như nhau, để không nhận định nào trong bất kỳ bản tóm tắt nào được xem xét ít hơn nhận định khác",
         "why": "Sai. Đây chính là cách đang làm và vẫn bỏ sót lỗi quan trọng; chia đều sức làm nhận định quan trọng bị kiểm tra mỏng."
       },
       {
         "key": "D",
         "en": "Have Claude label each statement as accurate or uncertain, and let reviewers check only the statements it marks as uncertain",
-        "vi": "Để Claude gắn nhãn mỗi nhận định là chính xác hay chưa chắc, và người duyệt chỉ kiểm tra những câu được đánh dấu chưa chắc",
+        "vi": "Để Claude gắn nhãn mỗi nhận định là chính xác hay chưa chắc chắn, và để người duyệt chỉ kiểm tra những nhận định mà nó đánh dấu là chưa chắc chắn",
         "why": "Sai. Nhãn Claude tự gắn không phải bảo đảm độc lập; lỗi quan trọng được gắn \"chính xác\" sẽ không ai kiểm tra."
       }
     ],
@@ -1781,25 +1781,25 @@
       {
         "key": "B",
         "en": "Ask Claude to confirm that it has understood the request before answering.",
-        "vi": "Bảo Claude xác nhận đã hiểu yêu cầu trước khi trả lời.",
+        "vi": "Bảo Claude xác nhận rằng nó đã hiểu yêu cầu trước khi trả lời.",
         "why": "Sai. Thêm một lượt trao đổi mà không làm rõ cấu trúc cần có."
       },
       {
         "key": "C",
         "en": "List the three required parts as numbered items in the prompt and ask for a heading for each.",
-        "vi": "Liệt kê ba phần bắt buộc thành các mục đánh số trong prompt và yêu cầu mỗi phần một tiêu đề.",
+        "vi": "Liệt kê ba phần bắt buộc thành các mục đánh số trong prompt và yêu cầu mỗi phần có một tiêu đề.",
         "why": "Đúng. Đánh số làm từng phần hiện rõ, nên Claude khó bỏ sót."
       },
       {
         "key": "D",
         "en": "Give the required output structure as a short template showing the three sections.",
-        "vi": "Đưa cấu trúc đầu ra bắt buộc dưới dạng một mẫu ngắn có ba mục.",
+        "vi": "Đưa cấu trúc đầu ra bắt buộc dưới dạng một mẫu ngắn cho thấy ba mục.",
         "why": "Đúng. Mẫu cho Claude thấy chính xác ba mục cần điền."
       },
       {
         "key": "E",
         "en": "Attach the report twice so that Claude has it in context for each part of the answer.",
-        "vi": "Đính kèm báo cáo hai lần để Claude có nó trong bối cảnh cho từng phần của câu trả lời.",
+        "vi": "Đính kèm báo cáo hai lần để Claude có nó trong context cho từng phần của câu trả lời.",
         "why": "Sai. Lặp đầu vào không thay đổi gì ở cấu trúc đầu ra."
       }
     ],
@@ -1845,25 +1845,25 @@
       {
         "key": "A",
         "en": "Switch to a more capable model so the rejected wording stops reappearing.",
-        "vi": "Chuyển sang model mạnh hơn để những câu chữ đã bị loại không xuất hiện lại.",
+        "vi": "Chuyển sang một model mạnh hơn để những câu chữ đã bị loại không còn xuất hiện lại.",
         "why": "Sai. Model mạnh hơn không tự mang bối cảnh giữa các chat; vấn đề là thông tin chưa được lưu ở chỗ mọi chat đều thấy."
       },
       {
         "key": "B",
         "en": "Move the work into a Project and save the brand rules and decisions as project knowledge.",
-        "vi": "Chuyển công việc vào một Project và lưu quy định thương hiệu cùng các quyết định vào project knowledge.",
+        "vi": "Chuyển công việc vào một Project và lưu quy định thương hiệu cùng các quyết định làm project knowledge.",
         "why": "Đúng. Project knowledge được dùng trong mọi chat của Project, nên mỗi vòng có thể mở chat mới gọn gàng mà vẫn mang theo quy định và nhật ký quyết định."
       },
       {
         "key": "C",
         "en": "Run all remaining feedback cycles in one continuous chat so the history is never lost.",
-        "vi": "Chạy mọi vòng góp ý còn lại trong một chat liên tục để lịch sử không bao giờ mất.",
+        "vi": "Chạy mọi vòng góp ý còn lại trong một chat liên tục để lịch sử không bao giờ bị mất.",
         "why": "Sai. Sau nhiều tuần, chat đầy bối cảnh, tốn usage nhanh và các quyết định đầu khó được dùng lại chính xác."
       },
       {
         "key": "D",
         "en": "Create a Project and record the brand rules and decisions in its name and description.",
-        "vi": "Tạo một Project và ghi quy định thương hiệu cùng các quyết định vào tên và mô tả của Project.",
+        "vi": "Tạo một Project và ghi quy định thương hiệu cùng các quyết định vào tên và phần mô tả của Project.",
         "why": "Sai. Tên và mô tả Project là nhãn cho con người; Claude không đọc chúng nên không ảnh hưởng tới câu trả lời."
       }
     ],
