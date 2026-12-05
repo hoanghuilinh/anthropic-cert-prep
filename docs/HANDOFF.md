@@ -1,4 +1,4 @@
-# Bàn giao (cập nhật 2026-12-05, cuối ngày)
+# Bàn giao (cập nhật 2026-12-05, phiên tối)
 
 Dành cho một phiên Claude Code mới (máy khác hoặc tài khoản khác), không có bộ nhớ hay hội thoại trước. Đọc `CLAUDE.md` trước, rồi file này. Mọi thứ cần biết đều nằm trong repo; không phụ thuộc vào bộ nhớ (memory) của phiên cũ.
 
@@ -9,7 +9,7 @@ Dành cho một phiên Claude Code mới (máy khác hoặc tài khoản khác),
   - **Luyện tập:** lọc theo domain `?domain=`, theo bài `?lesson=`, nhảy tới câu `?q=`.
   - **Thi thử:** 20 câu / 25 phút hoặc 40 câu / 50 phút, mốc tham khảo 70%.
   - **Ôn câu sai:** lặp lại ngắt quãng 1/3/7 ngày.
-  - **Flashcard** thuật ngữ, **Bài học** (29 bài, 3–5 phút), **Thuật ngữ** (52).
+  - **Flashcard** thuật ngữ, **Bài học** (29 bài, 3–5 phút), **Thuật ngữ** (53).
   - **Thống kê:** mức sẵn sàng, có công thức minh bạch.
   - Tiến độ học lưu ở localStorage.
 - Bộ lọc bộ đề (`SetPicker`) có ở Luyện tập, Thi thử, Ôn câu sai và Thống kê. Lựa chọn dùng chung giữa các trang; lịch sử thi ghi lại bộ đề.
@@ -45,6 +45,28 @@ Dành cho một phiên Claude Code mới (máy khác hoặc tài khoản khác),
 - **Link nguồn:** 112/112 link còn sống (HTTP 200).
 - **Chuẩn mới** đã ghi vào `docs/ENRICHMENT.md`: dịch mọi đáp án với cùng mức chi tiết; `why` khoảng 15–40 từ.
 
+## 2b. Phiên tối 2026-12-05: kiểm tra web, duyệt bài học và thuật ngữ
+
+| Commit | Nội dung |
+|---|---|
+| (không có commit) | **Kiểm tra web thật** sau `ceb8c2f` và `9bf0858`: câu 574 ở chế độ "Luyện đọc tiếng Anh" và x-004 song ngữ hiển thị đúng, nộp đáp án và giải thích đúng; dữ liệu `/data/q/<id>` trên web khớp repo; 37 trang (8 trang chính + 29 bài học) đều HTTP 200, không lỗi JS. |
+| `2400c95` | **Duyệt 29 bài học** theo Help Center, Claude Docs và Claude Academy hiện hành (xem bên dưới). |
+| `cb2b6c3` | **Duyệt 52 thuật ngữ:** sửa 14 định nghĩa, thêm thuật ngữ **Fable** (nay 53), sửa link. |
+
+**Điểm chính đã sửa:**
+
+- **Model:** tài liệu hiện có bốn dòng Haiku, Sonnet, Opus, **Fable** (mạnh nhất). Opus là mặc định trên gói Pro, Max, Ultra, Team và là điểm khởi đầu Anthropic khuyên. Khi kết quả chưa đạt: sửa prompt, rồi tăng effort, rồi mới đổi model. Bộ câu team lại hay coi Sonnet là "mặc định hằng ngày", nên bài học nêu cả hai cách nhìn. Bài đổi tiêu đề thành "Chọn model: Haiku, Sonnet, Opus hay Fable" (slug giữ nguyên).
+- **Effort và thinking:** effort có các mức Low tới Max; thinking là thiết lập riêng, luôn bật ở các model mới nhất.
+- **Projects:** RAG chỉ trên gói trả phí, tự bật khi gần giới hạn context; chia sẻ có quyền Can view, Can edit; chat trong Project vẫn riêng tư.
+- **Skills:** là thư mục hướng dẫn, chỉ nạp khi cần, cần bật code execution; Owner gói Team, Enterprise cấp Skill cho cả tổ chức.
+- **Memory, incognito:** mỗi Project có memory riêng; chat search trong Project chỉ tìm trong Project đó; incognito chỉ mở ngoài Project, vẫn lưu giữ ít nhất 30 ngày; tắt Memory cho một chat qua menu "+". Personal preferences nay tên là "Instructions for Claude".
+- **Research, connector:** Research dùng cả connector đã bật, cần bật web search; connector kế thừa quyền của từng người và có thể thao tác (tạo, sửa); Owner giới hạn hành động.
+- **4D:** thêm các thành phần con (Problem, Platform Awareness, Task Delegation; Product, Process, Performance; Creation, Transparency, Deployment) và vòng lặp Description-Discernment.
+- **Link:** 6 link bị chuyển hướng đã thay bằng địa chỉ mới; `strengthen-guardrails` nay trỏ sang "Reduce hallucinations"; thêm nguồn "Mitigate jailbreaks and prompt injections".
+- **Nhóm Prompting và Reliability:** khớp tài liệu, không cần sửa.
+
+**Môi trường cloud:** đã tạo môi trường riêng `anthropic-cert-prep` cho phép truy cập web Vercel và các trang tài liệu Anthropic (support.claude.com, platform.claude.com, academy.claude.com, www.anthropic.com, claude.com...). Môi trường mặc định chặn các host này.
+
 ## 3. Quyết định đã chốt
 
 1. Bộ 810 câu là của team người dùng; nhãn "Đề thi thực" chỉ là nhãn nội bộ. Công ty cho phép công bố miễn phí, nên được đưa nguyên văn vào repo.
@@ -67,26 +89,25 @@ Dành cho một phiên Claude Code mới (máy khác hoặc tài khoản khác),
 
 ## 4. Việc chưa làm, cần kiểm tra
 
-- [ ] **Kiểm tra web thật** sau các deploy `ceb8c2f` và `9bf0858`:
-  - Mở `/practice/ccao-f?q=ccao-f-574` ở chế độ "Luyện đọc tiếng Anh".
-  - Mở vài câu bộ sưu tầm (ví dụ `?q=ccao-f-x-004`), xem bản dịch mới.
+- [x] **Kiểm tra web thật** sau các deploy `ceb8c2f` và `9bf0858` (phiên tối 2026-12-05).
 - [ ] **Độ dài bản dịch còn chênh nhẹ:** tính cả chênh rất nhỏ thì đáp án đúng tiếng Việt vẫn dài nhất nhiều hơn tiếng Anh (bộ chính 213/602 so với 117/602; bộ Claude 79/221 so với 32/221). `npm run audit:vi` còn liệt kê khoảng 10 câu mà chỉ bản tiếng Việt lộ đáp án (chênh trên 10%). Có thể cân lại các câu đó.
 - [ ] **Câu bộ sưu tầm có đáp án dễ tranh cãi:** x-065, x-076, x-077, x-078, x-107. Đã đọc lại; đáp án theo bản gốc và giải thích hợp lý, nên giữ nguyên. Nếu người học báo lỗi thì xem lại.
 - [ ] **Câu 327 (team):** đề chọn nhiều nhưng có câu "Each correct answer presents a complete solution" (chữ gốc). Giữ nguyên theo quy tắc.
-- [ ] **Chưa duyệt nội dung 29 bài học và 52 thuật ngữ:** đúng sự thật theo tài liệu Anthropic, bản dịch, link.
+- [x] **Duyệt nội dung 29 bài học và 52 thuật ngữ** (`2400c95`, `cb2b6c3`).
+- [ ] **Câu hỏi nhắc tới model mặc định:** một số giải thích (bộ team, bộ Claude) nói "Sonnet là mặc định hằng ngày", còn Help Center hiện nói Opus là mặc định trên gói trả phí. Câu team giữ nguyên chữ gốc; có thể xem lại giải thích tiếng Việt và câu bộ Claude cho khớp.
+- [ ] **Link nguồn trong câu hỏi** có thể còn dùng địa chỉ cũ bị chuyển hướng (vẫn mở được). Có thể thay hàng loạt theo bảng đổi link ở mục 2b.
 - [ ] **Chưa duyệt toàn bộ giao diện trên web thật:** mọi trang, giao diện mobile, chế độ tối.
 - [ ] **Chưa có eslint** (không có `eslint.config.*`, không có `npm run lint`). Hiện chỉ có `tsc` qua build.
 
 ## 5. Đề xuất (theo thứ tự ưu tiên)
 
-1. **Duyệt bài học và thuật ngữ:** cùng mức kỹ như đã duyệt câu hỏi. Kiểm chứng tính năng và giới hạn theo trang Help Center và docs chính thức.
-2. **Duyệt giao diện trên web thật:** desktop và mobile, chế độ Song ngữ và chỉ tiếng Anh, Thi thử (bắt đầu, làm dở, tải lại trang, nộp, xem lại), Ôn câu sai, Thống kê.
-3. **Đưa kiểm tra độ dài vào validator** (cảnh báo, chưa chặn build). Mục đích: lô câu sau, kể cả chứng chỉ khác, không lặp lại lỗi bản dịch làm lộ đáp án. Logic đã có trong `scripts/audit-vi-length.mjs`.
-4. **Tỷ lệ domain của Thi thử:** hiện chọn theo tỷ lệ số câu mỗi domain trong bộ đề đang lọc. Nên so với tỷ lệ đích trong `docs/ccao-f-analysis.md` và cân nhắc dùng tỷ lệ đích.
-5. **Xáo thứ tự đáp án ở Thi thử:** để học viên không nhớ vị trí. Lưu ý: một số `why` của bộ sưu tầm nhắc chữ cái đáp án ("(B)", "(D)"), cần sửa các chỗ đó trước.
-6. **Khi team gửi câu mới (811+):** thêm file nguồn trong `data/source/`, mở rộng `enrich:prepare` để đọc file đó.
-7. **Chứng chỉ tiếp theo:** chỉ khi người dùng bảo bắt đầu. Hỏi link nxskillup, rồi làm theo quyết định 5.
-8. **Đăng nhập để đồng bộ tiến độ** giữa nhiều máy (hiện chỉ có localStorage).
+1. **Duyệt giao diện trên web thật:** desktop và mobile, chế độ Song ngữ và chỉ tiếng Anh, Thi thử (bắt đầu, làm dở, tải lại trang, nộp, xem lại), Ôn câu sai, Thống kê.
+2. **Đưa kiểm tra độ dài vào validator** (cảnh báo, chưa chặn build). Mục đích: lô câu sau, kể cả chứng chỉ khác, không lặp lại lỗi bản dịch làm lộ đáp án. Logic đã có trong `scripts/audit-vi-length.mjs`.
+3. **Tỷ lệ domain của Thi thử:** hiện chọn theo tỷ lệ số câu mỗi domain trong bộ đề đang lọc. Nên so với tỷ lệ đích trong `docs/ccao-f-analysis.md` và cân nhắc dùng tỷ lệ đích.
+4. **Xáo thứ tự đáp án ở Thi thử:** để học viên không nhớ vị trí. Lưu ý: một số `why` của bộ sưu tầm nhắc chữ cái đáp án ("(B)", "(D)"), cần sửa các chỗ đó trước.
+5. **Khi team gửi câu mới (811+):** thêm file nguồn trong `data/source/`, mở rộng `enrich:prepare` để đọc file đó.
+6. **Chứng chỉ tiếp theo:** chỉ khi người dùng bảo bắt đầu. Hỏi link nxskillup, rồi làm theo quyết định 5.
+7. **Đăng nhập để đồng bộ tiến độ** giữa nhiều máy (hiện chỉ có localStorage).
 
 ## 6. Công cụ hay dùng
 
