@@ -384,7 +384,7 @@
       {
         "key": "A",
         "en": "Attach the prior newsletter, and ask Claude to match its tone and structure while incorporating the new key messages for the three named regions.",
-        "vi": "Đính kèm bản tin trước, và yêu cầu Claude theo giọng văn và cấu trúc của nó, đồng thời đưa vào các thông điệp chính mới cho ba vùng đã nêu tên.",
+        "vi": "Đính kèm bản tin trước, yêu cầu Claude theo giọng văn và cấu trúc của nó, đồng thời đưa vào thông điệp chính mới cho ba vùng đã nêu.",
         "why": "Đúng. Đính kèm bản tin cũ, yêu cầu Claude theo giọng văn và cấu trúc của nó, đồng thời đưa thông điệp mới cho ba vùng có nêu tên. Ví dụ mẫu + nội dung mới cụ thể là cách mạnh nhất."
       },
       {
@@ -1784,7 +1784,7 @@
       {
         "key": "A",
         "en": "Use Claude to synthesize stakeholder inputs and existing process documentation into a structured list of requirements with traceability to each source.",
-        "vi": "Dùng Claude để tổng hợp ý kiến của stakeholder và tài liệu quy trình hiện có thành một danh sách yêu cầu có cấu trúc, truy vết được về từng nguồn.",
+        "vi": "Dùng Claude tổng hợp ý kiến của stakeholder và tài liệu quy trình hiện có thành danh sách yêu cầu có cấu trúc, truy vết được về từng nguồn.",
         "why": "Đúng. Dùng Claude tổng hợp ý kiến stakeholder và tài liệu quy trình thành danh sách yêu cầu có cấu trúc, mỗi yêu cầu truy vết được về nguồn."
       },
       {
@@ -2385,7 +2385,7 @@
       {
         "key": "B",
         "en": "codifying the recurring prompt into a Project with the relevant references and instructions",
-        "vi": "đóng gói prompt lặp lại vào một Project kèm các tài liệu tham chiếu và instructions liên quan",
+        "vi": "đóng gói prompt lặp lại vào Project kèm tài liệu tham chiếu và instructions liên quan",
         "why": "Đúng. Đóng gói prompt lặp lại vào một Project, kèm tài liệu tham chiếu và chỉ dẫn liên quan. Mỗi lần chạy không phải dựng lại ngữ cảnh, kết quả nhất quán hơn."
       },
       {
@@ -2849,7 +2849,7 @@
       {
         "key": "D",
         "en": "Pinpoint the specific claim that appears to be unsupported by available evidence.",
-        "vi": "Chỉ ra chính xác khẳng định cụ thể nào có vẻ không được bằng chứng sẵn có hỗ trợ.",
+        "vi": "Chỉ ra chính xác khẳng định nào có vẻ không được bằng chứng sẵn có hỗ trợ.",
         "why": "Đúng. Chỉ ra chính xác khẳng định nào có vẻ không có bằng chứng hỗ trợ. Phải khoanh vùng trước rồi mới quyết định sửa, sinh lại hay báo cáo."
       }
     ],
@@ -4157,7 +4157,7 @@
       {
         "key": "D",
         "en": "Flag the conflicts in the requirements document, document the source for each side, and route the conflicts back to the originating stakeholders for resolution.",
-        "vi": "Đánh dấu các mâu thuẫn trong tài liệu yêu cầu, ghi lại nguồn của từng bên, và chuyển các mâu thuẫn trở lại cho chính các stakeholder đã nêu ra để giải quyết.",
+        "vi": "Đánh dấu các mâu thuẫn trong tài liệu yêu cầu, ghi lại nguồn của từng bên, và chuyển chúng lại cho chính các stakeholder đã nêu để giải quyết.",
         "why": "Đúng. Đánh dấu mâu thuẫn trong tài liệu yêu cầu, ghi nguồn của từng bên, và chuyển lại cho chính các stakeholder đó giải quyết."
       }
     ],
