@@ -2434,5 +2434,313 @@
       }
     ],
     "source": "ai"
+  },
+  {
+    "id": "ccao-f-ai-235",
+    "cert": "CCAO-F",
+    "domain": "features",
+    "type": "single",
+    "stem": {
+      "en": "A sales rep uses an approved connector that lets Claude create and send calendar invites. Claude has prepared invites for 12 client meetings across three time zones. What should he do before they are sent?",
+      "vi": "Một nhân viên bán hàng dùng connector đã duyệt cho phép Claude tạo và gửi lời mời lịch. Claude đã chuẩn bị lời mời cho 12 cuộc họp với khách hàng ở ba múi giờ. Anh nên làm gì trước khi gửi?"
+    },
+    "options": [
+      {
+        "key": "A",
+        "en": "Let them go out right away, since the connector has already been approved by IT.",
+        "vi": "Cho gửi ngay, vì connector đã được IT duyệt.",
+        "why": "Sai. Duyệt connector không có nghĩa từng lời mời đều đúng."
+      },
+      {
+        "key": "B",
+        "en": "Ask Claude to double-check that all of the details are right, and send them if it says yes.",
+        "vi": "Nhờ Claude kiểm tra lại mọi chi tiết đều đúng, và gửi nếu nó nói có.",
+        "why": "Sai. Claude tự xác nhận không thay việc người kiểm."
+      },
+      {
+        "key": "C",
+        "en": "Review the attendees, dates, and time zones in each invite before approving the send.",
+        "vi": "Xem lại người tham dự, ngày và múi giờ trong từng lời mời trước khi duyệt gửi.",
+        "why": "Đúng. Hành động gửi ra ngoài qua connector cần người kiểm trước, nhất là khi có múi giờ."
+      },
+      {
+        "key": "D",
+        "en": "Disconnect the connector and send all 12 invites by hand from his calendar instead.",
+        "vi": "Ngắt connector và tự gửi cả 12 lời mời từ lịch của mình.",
+        "why": "Sai. Bỏ lợi ích công cụ thay vì kiểm soát bước rủi ro."
+      }
+    ],
+    "answer": [
+      "C"
+    ],
+    "keywords": [
+      {
+        "stem": "across three time zones",
+        "option": "Review the attendees, dates, and time zones"
+      }
+    ],
+    "tip": "Đề có \"Claude sắp gửi, đăng, tạo gì đó ra ngoài qua connector\" thì chọn \"người xem lại chi tiết trước khi duyệt\".",
+    "asks": "Kiểm tra hành động qua connector trước khi thực hiện.",
+    "lessonRef": "features/connectors",
+    "trapTags": [
+      "remove-human-review",
+      "ai-self-check"
+    ],
+    "sources": [
+      {
+        "title": "Use connectors to extend Claude's capabilities",
+        "url": "https://support.claude.com/en/articles/11176164-use-connectors-to-extend-claude-s-capabilities"
+      }
+    ],
+    "source": "ai"
+  },
+  {
+    "id": "ccao-f-ai-236",
+    "cert": "CCAO-F",
+    "domain": "features",
+    "type": "single",
+    "stem": {
+      "en": "A marketer asks Claude for a photorealistic image of a new sneaker on a city street for an ad. Which response best reflects what Claude can do?",
+      "vi": "Một chuyên viên marketing nhờ Claude tạo ảnh chân thực của mẫu giày mới trên phố cho quảng cáo. Câu trả lời nào phản ánh đúng nhất khả năng của Claude?"
+    },
+    "options": [
+      {
+        "key": "A",
+        "en": "Claude can produce the photo if she turns on Research, which gives access to image tools.",
+        "vi": "Claude tạo được ảnh nếu cô bật Research, vì Research mở quyền dùng công cụ tạo ảnh.",
+        "why": "Sai. Research dùng để tìm và tổng hợp thông tin, không tạo ảnh."
+      },
+      {
+        "key": "B",
+        "en": "Claude can produce the photo after she uploads a picture of the sneaker as a reference.",
+        "vi": "Claude tạo được ảnh sau khi cô tải lên ảnh mẫu giày để tham khảo.",
+        "why": "Sai. Claude đọc được ảnh nhưng không tạo ảnh chân thực."
+      },
+      {
+        "key": "C",
+        "en": "Claude cannot help with images at all, so this request should go elsewhere entirely.",
+        "vi": "Claude không hỗ trợ gì về hình ảnh, nên cần chuyển hẳn yêu cầu đi nơi khác.",
+        "why": "Sai. Claude vẫn đọc ảnh, tạo sơ đồ và viết brief được."
+      },
+      {
+        "key": "D",
+        "en": "Claude does not generate photorealistic images, but can write a detailed brief for a designer or image tool.",
+        "vi": "Claude không tạo ảnh chân thực, nhưng có thể viết brief chi tiết cho designer hoặc công cụ tạo ảnh.",
+        "why": "Đúng. Claude hỗ trợ khâu ý tưởng và brief; ảnh chân thực cần công cụ khác."
+      }
+    ],
+    "answer": [
+      "D"
+    ],
+    "keywords": [
+      {
+        "stem": "photorealistic image of a new sneaker",
+        "option": "does not generate photorealistic images"
+      }
+    ],
+    "tip": "Claude đọc được ảnh, vẽ biểu đồ hoặc sơ đồ bằng code, nhưng không tạo ảnh chân thực.",
+    "asks": "Giới hạn của Claude với việc tạo ảnh.",
+    "lessonRef": "features/artifacts",
+    "trapTags": [
+      "wrong-feature",
+      "absolute-wording"
+    ],
+    "sources": [
+      {
+        "title": "Create and edit files with Claude",
+        "url": "https://support.claude.com/en/articles/12111783-create-and-edit-files-with-claude"
+      },
+      {
+        "title": "What are artifacts and how do I use them",
+        "url": "https://support.claude.com/en/articles/17153992-what-are-artifacts-and-how-do-i-use-them"
+      }
+    ],
+    "source": "ai"
+  },
+  {
+    "id": "ccao-f-ai-237",
+    "cert": "CCAO-F",
+    "domain": "features",
+    "type": "single",
+    "stem": {
+      "en": "An analyst wants Claude to explain the trends in a 30-page market report. Most of the key findings are in charts, not in the text. How should she give Claude the report?",
+      "vi": "Một chuyên viên phân tích muốn Claude giải thích xu hướng trong một báo cáo thị trường 30 trang. Phần lớn phát hiện chính nằm trong biểu đồ, không nằm trong chữ. Cô nên đưa báo cáo cho Claude thế nào?"
+    },
+    "options": [
+      {
+        "key": "A",
+        "en": "Upload the PDF itself, so Claude can read both the text and the charts.",
+        "vi": "Tải lên chính tệp PDF, để Claude đọc được cả chữ lẫn biểu đồ.",
+        "why": "Đúng. Claude đọc được nội dung hình ảnh trong PDF; chép chữ sẽ mất biểu đồ."
+      },
+      {
+        "key": "B",
+        "en": "Copy the text from the PDF into the chat, since Claude works best with plain text.",
+        "vi": "Chép chữ từ PDF vào chat, vì Claude làm tốt nhất với văn bản thường.",
+        "why": "Sai. Mất toàn bộ thông tin trong biểu đồ."
+      },
+      {
+        "key": "C",
+        "en": "Describe each chart in her own words, so Claude does not misread any of the numbers.",
+        "vi": "Tự mô tả từng biểu đồ bằng lời, để Claude không đọc nhầm số.",
+        "why": "Sai. Tốn công và dễ sai; Claude đọc trực tiếp được."
+      },
+      {
+        "key": "D",
+        "en": "Turn on web search, so Claude can find the same report online with the charts included.",
+        "vi": "Bật web search, để Claude tìm bản báo cáo trên mạng có kèm biểu đồ.",
+        "why": "Sai. Cô đã có tệp; báo cáo có thể không công khai."
+      }
+    ],
+    "answer": [
+      "A"
+    ],
+    "keywords": [
+      {
+        "stem": "Most of the key findings are in charts",
+        "option": "read both the text and the charts"
+      }
+    ],
+    "tip": "Đề có \"thông tin nằm trong biểu đồ, hình\" thì chọn \"tải nguyên tệp lên\", không chép chữ.",
+    "asks": "Đưa tài liệu có biểu đồ cho Claude.",
+    "lessonRef": "features/code-execution-and-files",
+    "trapTags": [
+      "partial-fix",
+      "wrong-feature"
+    ],
+    "sources": [
+      {
+        "title": "Upload files to Claude",
+        "url": "https://support.claude.com/en/articles/8241126-upload-files-to-claude"
+      }
+    ],
+    "source": "ai"
+  },
+  {
+    "id": "ccao-f-ai-238",
+    "cert": "CCAO-F",
+    "domain": "features",
+    "type": "multi",
+    "stem": {
+      "en": "A small business owner wants to know when to rely on Claude's code execution. Which TWO tasks benefit most from it? (Choose two.)",
+      "vi": "Một chủ doanh nghiệp nhỏ muốn biết khi nào nên dùng code execution của Claude. HAI việc nào được lợi nhiều nhất? (Chọn hai.)"
+    },
+    "options": [
+      {
+        "key": "A",
+        "en": "Brainstorming names for a new café.",
+        "vi": "Nghĩ tên cho một quán cà phê mới.",
+        "why": "Sai. Việc sáng tạo, không cần tính toán."
+      },
+      {
+        "key": "B",
+        "en": "Drafting a polite reply to a customer complaint.",
+        "vi": "Soạn phản hồi lịch sự cho một khiếu nại.",
+        "why": "Sai. Việc viết, không cần code."
+      },
+      {
+        "key": "C",
+        "en": "Calculating monthly profit margins from 18 months of sales and cost data.",
+        "vi": "Tính biên lợi nhuận hằng tháng từ dữ liệu doanh thu và chi phí 18 tháng.",
+        "why": "Đúng. Tính toán trên nhiều dữ liệu cần chính xác."
+      },
+      {
+        "key": "D",
+        "en": "Summarizing the main points of a supplier's email.",
+        "vi": "Tóm tắt ý chính trong email của nhà cung cấp.",
+        "why": "Sai. Việc đọc hiểu văn bản."
+      },
+      {
+        "key": "E",
+        "en": "Turning a messy exported CSV into a clean Excel file with one sheet per store.",
+        "vi": "Biến tệp CSV xuất ra lộn xộn thành tệp Excel sạch, mỗi cửa hàng một sheet.",
+        "why": "Đúng. Xử lý và xuất tệp là việc của code execution."
+      }
+    ],
+    "answer": [
+      "C",
+      "E"
+    ],
+    "keywords": [
+      {
+        "stem": "benefit most from it",
+        "option": "Calculating monthly profit margins"
+      },
+      {
+        "stem": "when to rely on Claude's code execution",
+        "option": "clean Excel file"
+      }
+    ],
+    "tip": "Code execution: tính toán trên dữ liệu, làm sạch, chuyển đổi, xuất tệp, vẽ biểu đồ. Không cần cho việc viết hay ý tưởng.",
+    "asks": "Hai việc nên dùng code execution.",
+    "lessonRef": "features/code-execution-and-files",
+    "trapTags": [
+      "overengineering"
+    ],
+    "sources": [
+      {
+        "title": "Create and edit files with Claude",
+        "url": "https://support.claude.com/en/articles/12111783-create-and-edit-files-with-claude"
+      }
+    ],
+    "source": "ai"
+  },
+  {
+    "id": "ccao-f-ai-239",
+    "cert": "CCAO-F",
+    "domain": "features",
+    "type": "single",
+    "stem": {
+      "en": "A trainer has been refining a quiz artifact with Claude. After several changes, she prefers how the quiz looked three edits ago. What is the simplest way to get it back?",
+      "vi": "Một giảng viên đã chỉnh một artifact bài trắc nghiệm cùng Claude. Sau vài lần sửa, cô thích bản của ba lần sửa trước hơn. Cách đơn giản nhất để lấy lại là gì?"
+    },
+    "options": [
+      {
+        "key": "A",
+        "en": "Describe the earlier version from memory and ask Claude to rebuild it from scratch.",
+        "vi": "Mô tả bản trước theo trí nhớ và nhờ Claude dựng lại từ đầu.",
+        "why": "Sai. Dễ thiếu chi tiết; không cần vì có sẵn các phiên bản."
+      },
+      {
+        "key": "B",
+        "en": "Use the artifact's version history to view and switch back to the earlier version.",
+        "vi": "Dùng lịch sử phiên bản của artifact để xem và quay lại bản trước.",
+        "why": "Đúng. Artifact giữ các phiên bản trong cuộc trò chuyện để xem và quay lại."
+      },
+      {
+        "key": "C",
+        "en": "Start a new chat and paste in her original request again to get the first version.",
+        "vi": "Mở chat mới và dán lại yêu cầu ban đầu để lấy bản đầu tiên.",
+        "why": "Sai. Kết quả mới có thể khác, mất các chỉnh sửa tốt."
+      },
+      {
+        "key": "D",
+        "en": "Ask Claude to undo all of the changes, which always returns it to the very first version.",
+        "vi": "Nhờ Claude huỷ mọi thay đổi, việc này luôn đưa về bản đầu tiên.",
+        "why": "Sai. Cô cần bản ba lần sửa trước, không phải bản đầu."
+      }
+    ],
+    "answer": [
+      "B"
+    ],
+    "keywords": [
+      {
+        "stem": "she prefers how the quiz looked three edits ago",
+        "option": "switch back to the earlier version"
+      }
+    ],
+    "tip": "Đề có \"muốn quay lại bản artifact trước\" thì chọn lịch sử phiên bản.",
+    "asks": "Quay lại phiên bản trước của artifact.",
+    "lessonRef": "features/artifacts",
+    "trapTags": [
+      "change-everything"
+    ],
+    "sources": [
+      {
+        "title": "What are artifacts and how do I use them",
+        "url": "https://support.claude.com/en/articles/17153992-what-are-artifacts-and-how-do-i-use-them"
+      }
+    ],
+    "source": "ai"
   }
 ]

@@ -1690,5 +1690,192 @@
       }
     ],
     "source": "ai"
+  },
+  {
+    "id": "ccao-f-ai-244",
+    "cert": "CCAO-F",
+    "domain": "responsible-use",
+    "type": "single",
+    "stem": {
+      "en": "An insurance company plans to let Claude draft answers to customers' questions about whether their claims are covered. The answers would be sent directly to customers. What should the company put in place?",
+      "vi": "Một công ty bảo hiểm định để Claude soạn câu trả lời cho câu hỏi của khách về việc yêu cầu bồi thường có được chi trả không. Câu trả lời sẽ gửi thẳng cho khách. Công ty nên thiết lập gì?"
+    },
+    "options": [
+      {
+        "key": "A",
+        "en": "Send Claude's answers directly, since it can read the policy wording more precisely than staff.",
+        "vi": "Gửi thẳng câu trả lời của Claude, vì nó đọc điều khoản chính xác hơn nhân viên.",
+        "why": "Sai. Quyết định về quyền lợi tài chính cần người có chuyên môn."
+      },
+      {
+        "key": "B",
+        "en": "Send answers directly but add a footer saying the company is not responsible for them.",
+        "vi": "Gửi thẳng nhưng thêm chân trang nói công ty không chịu trách nhiệm.",
+        "why": "Sai. Không thay được việc rà soát; công ty vẫn chịu trách nhiệm."
+      },
+      {
+        "key": "C",
+        "en": "Ban AI from customer communication, since any use of it in insurance breaks the rules.",
+        "vi": "Cấm dùng AI trong giao tiếp với khách, vì mọi cách dùng trong bảo hiểm đều vi phạm.",
+        "why": "Sai. Cực đoan; có thể dùng với biện pháp phù hợp."
+      },
+      {
+        "key": "D",
+        "en": "Have qualified staff review each answer before sending, and tell customers that AI is used.",
+        "vi": "Để nhân viên có chuyên môn duyệt từng câu trả lời trước khi gửi, và cho khách biết có dùng AI.",
+        "why": "Đúng. Lĩnh vực ảnh hưởng quyền lợi (bảo hiểm, tài chính, pháp lý) cần người có chuyên môn rà soát và công khai việc dùng AI."
+      }
+    ],
+    "answer": [
+      "D"
+    ],
+    "keywords": [
+      {
+        "stem": "sent directly to customers",
+        "option": "qualified staff review each answer before sending"
+      }
+    ],
+    "tip": "Đề có \"AI trả lời khách về tài chính, bảo hiểm, pháp lý, y tế\" thì chọn \"người có chuyên môn duyệt + công khai dùng AI\".",
+    "asks": "Biện pháp khi dùng AI trong lĩnh vực rủi ro cao hướng tới khách hàng.",
+    "lessonRef": "responsible-use/human-oversight",
+    "trapTags": [
+      "remove-human-review",
+      "absolute-wording"
+    ],
+    "sources": [
+      {
+        "title": "Usage Policy",
+        "url": "https://www.anthropic.com/legal/aup"
+      }
+    ],
+    "source": "ai"
+  },
+  {
+    "id": "ccao-f-ai-245",
+    "cert": "CCAO-F",
+    "domain": "responsible-use",
+    "type": "single",
+    "stem": {
+      "en": "A project manager wants to record a meeting with an external partner and have Claude summarize the transcript afterwards. What should she do first?",
+      "vi": "Một quản lý dự án muốn ghi âm cuộc họp với đối tác bên ngoài và nhờ Claude tóm tắt bản ghi sau đó. Cô nên làm gì trước tiên?"
+    },
+    "options": [
+      {
+        "key": "A",
+        "en": "Record quietly and share only the summary, since the partner will not see the transcript.",
+        "vi": "Ghi âm lặng lẽ và chỉ chia sẻ bản tóm tắt, vì đối tác sẽ không thấy bản ghi.",
+        "why": "Sai. Ghi âm mà không báo là thiếu minh bạch và có thể vi phạm quy định."
+      },
+      {
+        "key": "B",
+        "en": "Tell participants at the start that the meeting will be recorded and summarized with AI, and follow company policy.",
+        "vi": "Báo người tham dự ngay từ đầu rằng cuộc họp sẽ được ghi âm và tóm tắt bằng AI, và theo chính sách công ty.",
+        "why": "Đúng. Người tham dự cần được biết; chính sách công ty quy định cách làm cụ thể."
+      },
+      {
+        "key": "C",
+        "en": "Record it, but delete the recording right after Claude has finished the summary.",
+        "vi": "Ghi âm, nhưng xoá bản ghi ngay sau khi Claude tóm tắt xong.",
+        "why": "Sai. Xoá sau không thay việc báo trước."
+      },
+      {
+        "key": "D",
+        "en": "Mention the recording in the follow-up email, after the summary has been written.",
+        "vi": "Nhắc tới việc ghi âm trong email theo sau, khi đã có bản tóm tắt.",
+        "why": "Sai. Báo sau khi đã ghi là quá muộn."
+      }
+    ],
+    "answer": [
+      "B"
+    ],
+    "keywords": [
+      {
+        "stem": "record a meeting with an external partner",
+        "option": "Tell participants at the start"
+      }
+    ],
+    "tip": "Ghi âm và dùng AI tóm tắt cuộc họp: báo người tham dự từ đầu và theo chính sách.",
+    "asks": "Minh bạch khi ghi âm và dùng AI tóm tắt cuộc họp.",
+    "lessonRef": "responsible-use/disclosure",
+    "trapTags": [
+      "skip-governance",
+      "partial-fix"
+    ],
+    "sources": [
+      {
+        "title": "I would like to input sensitive data into my chats with Claude",
+        "url": "https://support.claude.com/en/articles/8325621-i-would-like-to-input-sensitive-data-into-my-chats-with-claude-who-can-view-my-conversations"
+      }
+    ],
+    "source": "ai"
+  },
+  {
+    "id": "ccao-f-ai-246",
+    "cert": "CCAO-F",
+    "domain": "responsible-use",
+    "type": "multi",
+    "stem": {
+      "en": "A company's AI guidelines say employees need approval before entering certain data into Claude. Which TWO types of data most clearly need that approval? (Choose two.)",
+      "vi": "Hướng dẫn dùng AI của một công ty nói nhân viên cần được duyệt trước khi đưa một số loại dữ liệu vào Claude. HAI loại dữ liệu nào rõ ràng cần duyệt nhất? (Chọn hai.)"
+    },
+    "options": [
+      {
+        "key": "A",
+        "en": "The company's published press release from last week.",
+        "vi": "Thông cáo báo chí công ty đã đăng tuần trước.",
+        "why": "Sai. Thông tin đã công khai."
+      },
+      {
+        "key": "B",
+        "en": "A spreadsheet of customers' national ID numbers and dates of birth.",
+        "vi": "Bảng tính số căn cước và ngày sinh của khách hàng.",
+        "why": "Đúng. Dữ liệu cá nhân nhạy cảm."
+      },
+      {
+        "key": "C",
+        "en": "The agenda she wrote for her own team meeting.",
+        "vi": "Chương trình họp cô tự viết cho nhóm mình.",
+        "why": "Sai. Rủi ro thấp."
+      },
+      {
+        "key": "D",
+        "en": "Unreleased quarterly financial results before the public announcement.",
+        "vi": "Kết quả tài chính quý chưa công bố.",
+        "why": "Đúng. Thông tin mật, nhạy cảm về thị trường."
+      },
+      {
+        "key": "E",
+        "en": "The public product page from the company website.",
+        "vi": "Trang sản phẩm công khai trên website công ty.",
+        "why": "Sai. Thông tin đã công khai."
+      }
+    ],
+    "answer": [
+      "B",
+      "D"
+    ],
+    "keywords": [
+      {
+        "stem": "need approval before entering certain data",
+        "option": "national ID numbers"
+      },
+      {
+        "stem": "most clearly need that approval",
+        "option": "Unreleased quarterly financial results"
+      }
+    ],
+    "tip": "Cần duyệt trước: dữ liệu cá nhân nhạy cảm, thông tin mật chưa công bố. Thông tin đã công khai thì rủi ro thấp.",
+    "asks": "Hai loại dữ liệu cần duyệt trước khi đưa vào AI.",
+    "lessonRef": "responsible-use/data-minimization",
+    "trapTags": [
+      "excessive-review"
+    ],
+    "sources": [
+      {
+        "title": "I would like to input sensitive data into my chats with Claude",
+        "url": "https://support.claude.com/en/articles/8325621-i-would-like-to-input-sensitive-data-into-my-chats-with-claude-who-can-view-my-conversations"
+      }
+    ],
+    "source": "ai"
   }
 ]

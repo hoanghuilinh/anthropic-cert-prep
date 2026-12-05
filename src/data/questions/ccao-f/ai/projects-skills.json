@@ -2879,5 +2879,341 @@
       }
     ],
     "source": "ai"
+  },
+  {
+    "id": "ccao-f-ai-226",
+    "cert": "CCAO-F",
+    "domain": "projects-skills",
+    "type": "single",
+    "stem": {
+      "en": "A Project's instructions say \"Always follow the steps in Onboarding-Checklist-v2.\" Last month the team replaced that file with Onboarding-Checklist-v3 and deleted v2. Since then, Claude's answers about onboarding have been vague. What should the Project owner do?",
+      "vi": "Instructions của một Project ghi \"Luôn theo các bước trong Onboarding-Checklist-v2.\" Tháng trước nhóm đã thay tệp đó bằng Onboarding-Checklist-v3 và xoá v2. Từ đó, câu trả lời của Claude về onboarding trở nên mơ hồ. Người phụ trách Project nên làm gì?"
+    },
+    "options": [
+      {
+        "key": "A",
+        "en": "Upload v2 again next to v3, so the instructions can find the file they mention.",
+        "vi": "Tải lại v2 lên cạnh v3, để instructions tìm được tệp mà nó nhắc tới.",
+        "why": "Sai. Đưa lại bản cũ khiến hai quy trình mâu thuẫn."
+      },
+      {
+        "key": "B",
+        "en": "Update the instructions to point to v3, then test a few onboarding questions.",
+        "vi": "Sửa instructions để trỏ tới v3, rồi thử vài câu hỏi về onboarding.",
+        "why": "Đúng. Instructions phải khớp với knowledge hiện có; kiểm thử sau khi sửa."
+      },
+      {
+        "key": "C",
+        "en": "Ask team members to mention v3 by name in every onboarding question they ask.",
+        "vi": "Nhờ mọi người nhắc tên v3 trong mọi câu hỏi về onboarding.",
+        "why": "Sai. Đẩy việc cho người dùng thay vì sửa gốc."
+      },
+      {
+        "key": "D",
+        "en": "Switch the Project to a more capable model that can work out which file is meant.",
+        "vi": "Đổi Project sang model mạnh hơn để tự đoán tệp nào được nhắc tới.",
+        "why": "Sai. Sửa sai tầng; chỉ dẫn vẫn trỏ tới tệp không còn."
+      }
+    ],
+    "answer": [
+      "B"
+    ],
+    "keywords": [
+      {
+        "stem": "replaced that file with Onboarding-Checklist-v3",
+        "option": "Update the instructions to point to v3"
+      }
+    ],
+    "tip": "Đổi tệp trong knowledge thì kiểm tra instructions có nhắc tên tệp cũ không.",
+    "asks": "Giữ instructions khớp với knowledge sau khi thay tệp.",
+    "lessonRef": "projects-skills/project-instructions",
+    "trapTags": [
+      "partial-fix",
+      "wrong-layer"
+    ],
+    "sources": [
+      {
+        "title": "How can I create and manage projects?",
+        "url": "https://support.claude.com/en/articles/9519177-how-can-i-create-and-manage-projects"
+      }
+    ],
+    "source": "ai"
+  },
+  {
+    "id": "ccao-f-ai-227",
+    "cert": "CCAO-F",
+    "domain": "projects-skills",
+    "type": "single",
+    "stem": {
+      "en": "A recruiter's team keeps its interview guides in a Project. She opens a normal chat from the home screen and asks for the standard questions for a data analyst role, but Claude gives generic questions instead of the team's. What is the most likely reason?",
+      "vi": "Nhóm của một chuyên viên tuyển dụng lưu bộ hướng dẫn phỏng vấn trong một Project. Cô mở một chat thường từ màn hình chính và hỏi bộ câu hỏi chuẩn cho vị trí chuyên viên phân tích dữ liệu, nhưng Claude đưa câu hỏi chung chung thay vì của nhóm. Lý do khả dĩ nhất là gì?"
+    },
+    "options": [
+      {
+        "key": "A",
+        "en": "The chat was started outside the Project, so the Project's knowledge was not available in it.",
+        "vi": "Chat được mở bên ngoài Project, nên knowledge của Project không có trong đó.",
+        "why": "Đúng. Knowledge và instructions chỉ áp dụng cho chat mở trong Project."
+      },
+      {
+        "key": "B",
+        "en": "The interview guides are too long, so Claude ignores them unless they are pasted in again.",
+        "vi": "Bộ hướng dẫn quá dài nên Claude bỏ qua trừ khi được dán lại.",
+        "why": "Sai. Vấn đề là chat không thuộc Project."
+      },
+      {
+        "key": "C",
+        "en": "Memory is turned off, and the Project's files can only be read when Memory is on.",
+        "vi": "Memory đang tắt, mà tệp của Project chỉ đọc được khi bật Memory.",
+        "why": "Sai. Knowledge của Project không phụ thuộc Memory."
+      },
+      {
+        "key": "D",
+        "en": "Her access to the Project has expired, so she should ask the owner to share the Project with her again.",
+        "vi": "Quyền truy cập Project của cô đã hết hạn, nên cô cần nhờ chủ Project chia sẻ lại Project cho mình.",
+        "why": "Sai. Cô chưa mở chat trong Project nên chưa phải vấn đề quyền."
+      }
+    ],
+    "answer": [
+      "A"
+    ],
+    "keywords": [
+      {
+        "stem": "opens a normal chat from the home screen",
+        "option": "started outside the Project"
+      }
+    ],
+    "tip": "Đề có \"chat thường không biết tài liệu của Project\" thì chọn \"mở chat bên trong Project\".",
+    "asks": "Knowledge chỉ áp dụng cho chat trong Project.",
+    "lessonRef": "projects-skills/what-are-projects",
+    "trapTags": [
+      "plausible-but-unrelated"
+    ],
+    "sources": [
+      {
+        "title": "What are projects?",
+        "url": "https://support.claude.com/en/articles/9517075-what-are-projects"
+      },
+      {
+        "title": "How can I create and manage projects?",
+        "url": "https://support.claude.com/en/articles/9519177-how-can-i-create-and-manage-projects"
+      }
+    ],
+    "source": "ai"
+  },
+  {
+    "id": "ccao-f-ai-228",
+    "cert": "CCAO-F",
+    "domain": "projects-skills",
+    "type": "single",
+    "stem": {
+      "en": "An operations lead needs to update a Skill that 300 employees use for writing incident reports. In which order should she make the change?",
+      "vi": "Một trưởng nhóm vận hành cần cập nhật một Skill mà 300 nhân viên dùng để viết báo cáo sự cố. Cô nên thực hiện theo thứ tự nào?"
+    },
+    "steps": [
+      {
+        "en": "Replace the version used across the organization with the approved update.",
+        "vi": "Thay phiên bản dùng trong toàn tổ chức bằng bản cập nhật đã duyệt."
+      },
+      {
+        "en": "Make the changes in a separate test copy of the Skill.",
+        "vi": "Sửa trên một bản sao thử nghiệm riêng của Skill."
+      },
+      {
+        "en": "Tell users what changed and where to send feedback.",
+        "vi": "Báo cho người dùng điều gì đã thay đổi và gửi góp ý ở đâu."
+      },
+      {
+        "en": "Test the copy on several real incident examples and compare with the current version.",
+        "vi": "Thử bản sao với vài sự cố thật và so với phiên bản hiện tại."
+      },
+      {
+        "en": "Get the update reviewed by the people responsible for the process.",
+        "vi": "Nhờ người phụ trách quy trình duyệt bản cập nhật."
+      }
+    ],
+    "options": [
+      {
+        "key": "A",
+        "en": "2, 1, 4, 5, 3",
+        "vi": "2, 1, 4, 5, 3",
+        "why": "Sai. Thay bản dùng chung (1) trước khi thử và duyệt."
+      },
+      {
+        "key": "B",
+        "en": "2, 5, 4, 1, 3",
+        "vi": "2, 5, 4, 1, 3",
+        "why": "Sai. Duyệt (5) trước khi có kết quả thử (4) thì duyệt thiếu căn cứ."
+      },
+      {
+        "key": "C",
+        "en": "4, 2, 5, 1, 3",
+        "vi": "4, 2, 5, 1, 3",
+        "why": "Sai. Thử (4) trước khi có bản sửa (2)."
+      },
+      {
+        "key": "D",
+        "en": "2, 4, 5, 1, 3",
+        "vi": "2, 4, 5, 1, 3",
+        "why": "Đúng. Sửa trên bản sao → thử với ví dụ thật → duyệt → thay bản dùng chung → thông báo."
+      }
+    ],
+    "answer": [
+      "D"
+    ],
+    "keywords": [],
+    "tip": "Cập nhật Skill dùng chung: bản sao → thử → duyệt → triển khai → thông báo.",
+    "asks": "Thứ tự cập nhật một Skill dùng chung.",
+    "lessonRef": "projects-skills/shared-templates",
+    "trapTags": [
+      "misread-constraint"
+    ],
+    "sources": [
+      {
+        "title": "Provision and manage skills for your organization",
+        "url": "https://support.claude.com/en/articles/13119606-provision-and-manage-skills-for-your-organization"
+      },
+      {
+        "title": "What are Skills?",
+        "url": "https://support.claude.com/en/articles/12512176-what-are-skills"
+      }
+    ],
+    "source": "ai"
+  },
+  {
+    "id": "ccao-f-ai-229",
+    "cert": "CCAO-F",
+    "domain": "projects-skills",
+    "type": "single",
+    "stem": {
+      "en": "A grant writer wants Claude to match the style of her organization's past successful proposals whenever she drafts in her \"Grants\" Project. What setup works best?",
+      "vi": "Một người viết hồ sơ tài trợ muốn Claude theo phong cách của các hồ sơ thành công trước đây của tổ chức mỗi khi cô soạn trong Project \"Grants\". Thiết lập nào tốt nhất?"
+    },
+    "options": [
+      {
+        "key": "A",
+        "en": "Describe the style in a few adjectives, such as \"compelling and clear,\" in her first message each time.",
+        "vi": "Mô tả phong cách bằng vài tính từ như \"thuyết phục và rõ ràng\" trong tin nhắn đầu mỗi lần.",
+        "why": "Sai. Tính từ chung chung, lại phải lặp lại mỗi lần."
+      },
+      {
+        "key": "B",
+        "en": "Ask Claude to search the web for successful grant proposals and copy their style.",
+        "vi": "Nhờ Claude tìm trên web các hồ sơ tài trợ thành công và theo phong cách đó.",
+        "why": "Sai. Đó không phải phong cách của tổ chức cô."
+      },
+      {
+        "key": "C",
+        "en": "Add two or three past winning proposals to the knowledge and tell the instructions to match their style.",
+        "vi": "Thêm hai, ba hồ sơ đã thắng vào knowledge và ghi trong instructions là theo phong cách của chúng.",
+        "why": "Đúng. Ví dụ thật trong Project, kèm chỉ dẫn dùng chúng, giúp mọi chat theo cùng phong cách."
+      },
+      {
+        "key": "D",
+        "en": "Upload every proposal the organization has ever written, including the rejected ones, so Claude sees the full range.",
+        "vi": "Tải lên mọi hồ sơ tổ chức từng viết, kể cả hồ sơ bị từ chối, để Claude thấy đủ mọi kiểu.",
+        "why": "Sai. Lẫn ví dụ tốt và chưa tốt, làm mờ phong cách cần theo."
+      }
+    ],
+    "answer": [
+      "C"
+    ],
+    "keywords": [
+      {
+        "stem": "match the style of her organization's past successful proposals",
+        "option": "Add two or three past winning proposals"
+      }
+    ],
+    "tip": "Muốn giữ phong cách trong Project: vài ví dụ tốt trong knowledge + instructions yêu cầu theo chúng.",
+    "asks": "Dùng ví dụ trong knowledge để giữ phong cách.",
+    "lessonRef": "projects-skills/project-instructions",
+    "trapTags": [
+      "outdated-practice",
+      "overengineering"
+    ],
+    "sources": [
+      {
+        "title": "How can I create and manage projects?",
+        "url": "https://support.claude.com/en/articles/9519177-how-can-i-create-and-manage-projects"
+      },
+      {
+        "title": "Claude Platform documentation: Prompting best practices",
+        "url": "https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices"
+      }
+    ],
+    "source": "ai"
+  },
+  {
+    "id": "ccao-f-ai-230",
+    "cert": "CCAO-F",
+    "domain": "projects-skills",
+    "type": "multi",
+    "stem": {
+      "en": "A nurse educator uses Claude both for personal study and in her hospital team's shared Project. Which TWO items belong in her personal preferences rather than in the team Project? (Choose two.)",
+      "vi": "Một điều dưỡng giảng dạy dùng Claude cho việc tự học và trong Project chung của nhóm bệnh viện. HAI mục nào nên đặt trong personal preferences của cô thay vì Project của nhóm? (Chọn hai.)"
+    },
+    "options": [
+      {
+        "key": "A",
+        "en": "\"I am a nurse, so explain clinical terms at a professional level.\"",
+        "vi": "\"Tôi là điều dưỡng, hãy giải thích thuật ngữ lâm sàng ở mức chuyên môn.\"",
+        "why": "Đúng. Thông tin về bản thân, áp dụng cho mọi chat của cô."
+      },
+      {
+        "key": "B",
+        "en": "The ward's escalation policy for patient falls.",
+        "vi": "Quy trình báo cáo khi bệnh nhân té ngã của khoa.",
+        "why": "Sai. Quy định của nhóm thuộc Project."
+      },
+      {
+        "key": "C",
+        "en": "The team's template for shift handover notes.",
+        "vi": "Mẫu ghi chú bàn giao ca của nhóm.",
+        "why": "Sai. Tài liệu dùng chung thuộc Project."
+      },
+      {
+        "key": "D",
+        "en": "\"I prefer short answers with the key point first.\"",
+        "vi": "\"Tôi thích câu trả lời ngắn, ý chính trước.\"",
+        "why": "Đúng. Sở thích cá nhân áp dụng ở mọi nơi cô dùng Claude."
+      },
+      {
+        "key": "E",
+        "en": "The list of medicines approved for use on the ward.",
+        "vi": "Danh sách thuốc được phép dùng ở khoa.",
+        "why": "Sai. Tài liệu tham khảo của nhóm thuộc Project."
+      }
+    ],
+    "answer": [
+      "A",
+      "D"
+    ],
+    "keywords": [
+      {
+        "stem": "belong in her personal preferences",
+        "option": "I am a nurse"
+      },
+      {
+        "stem": "rather than in the team Project",
+        "option": "I prefer short answers"
+      }
+    ],
+    "tip": "Personal preferences: thông tin và sở thích của riêng bạn. Project: quy trình, mẫu, tài liệu của nhóm.",
+    "asks": "Phân biệt personal preferences và Project.",
+    "lessonRef": "projects-skills/memory-and-incognito",
+    "trapTags": [
+      "wrong-feature"
+    ],
+    "sources": [
+      {
+        "title": "Understanding Claude's personalization features",
+        "url": "https://support.claude.com/en/articles/10185728-understanding-claude-s-personalization-features"
+      },
+      {
+        "title": "What are projects?",
+        "url": "https://support.claude.com/en/articles/9517075-what-are-projects"
+      }
+    ],
+    "source": "ai"
   }
 ]

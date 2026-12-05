@@ -2633,5 +2633,256 @@
       }
     ],
     "source": "ai"
+  },
+  {
+    "id": "ccao-f-ai-231",
+    "cert": "CCAO-F",
+    "domain": "reliability",
+    "type": "single",
+    "stem": {
+      "en": "Claude summarizes a study for a wellness newsletter: \"Drinking green tea reduces stress.\" The editor checks the study and sees it only found that people who drink green tea report lower stress. What should she do?",
+      "vi": "Claude tóm tắt một nghiên cứu cho bản tin sức khoẻ: \"Uống trà xanh làm giảm căng thẳng.\" Biên tập viên kiểm tra nghiên cứu và thấy nó chỉ phát hiện người uống trà xanh báo cáo mức căng thẳng thấp hơn. Cô nên làm gì?"
+    },
+    "options": [
+      {
+        "key": "A",
+        "en": "Keep the sentence, since the study's finding points in the same direction and readers prefer simple messages.",
+        "vi": "Giữ nguyên câu, vì phát hiện của nghiên cứu cùng hướng và người đọc thích thông điệp đơn giản.",
+        "why": "Sai. Cùng hướng nhưng khẳng định quan hệ nhân quả mà nghiên cứu không chứng minh."
+      },
+      {
+        "key": "B",
+        "en": "Ask Claude whether its summary of the study is accurate and keep it if Claude agrees.",
+        "vi": "Hỏi Claude bản tóm tắt có chính xác không và giữ nếu Claude đồng ý.",
+        "why": "Sai. Đã có nguồn gốc để đối chiếu; không dựa vào Claude tự xác nhận."
+      },
+      {
+        "key": "C",
+        "en": "Remove the study from the newsletter, since summaries of research are always unreliable.",
+        "vi": "Bỏ nghiên cứu khỏi bản tin, vì tóm tắt nghiên cứu luôn không đáng tin.",
+        "why": "Sai. Cực đoan; chỉ cần sửa cho đúng."
+      },
+      {
+        "key": "D",
+        "en": "Rewrite it to match the study, such as \"green tea drinkers reported lower stress,\" not cause and effect.",
+        "vi": "Viết lại cho khớp nghiên cứu, như \"người uống trà xanh báo cáo ít căng thẳng hơn\", không nói nhân quả.",
+        "why": "Đúng. Bản tóm tắt phải giữ đúng mức độ của kết luận gốc."
+      }
+    ],
+    "answer": [
+      "D"
+    ],
+    "keywords": [
+      {
+        "stem": "report lower stress",
+        "option": "not cause and effect"
+      }
+    ],
+    "tip": "Đề có \"tóm tắt nói X gây ra Y, nguồn chỉ thấy liên quan\" thì sửa cho đúng mức độ của nguồn.",
+    "asks": "Giữ đúng mức độ kết luận của nguồn.",
+    "lessonRef": "reliability/verify-against-source",
+    "trapTags": [
+      "ai-self-check",
+      "absolute-wording"
+    ],
+    "sources": [
+      {
+        "title": "Claude is providing incorrect or misleading responses",
+        "url": "https://support.claude.com/en/articles/8525154-claude-is-providing-incorrect-or-misleading-responses-what-s-going-on"
+      },
+      {
+        "title": "Claude Platform documentation: Reduce hallucinations",
+        "url": "https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/reduce-hallucinations"
+      }
+    ],
+    "source": "ai"
+  },
+  {
+    "id": "ccao-f-ai-232",
+    "cert": "CCAO-F",
+    "domain": "reliability",
+    "type": "single",
+    "stem": {
+      "en": "After analyzing an uploaded sales spreadsheet, Claude reports that \"revenue grew 20% year over year.\" The figure seems high to the sales director, and the sheet has separate columns for gross and net revenue. What is the best next step?",
+      "vi": "Sau khi phân tích bảng tính bán hàng tải lên, Claude báo \"doanh thu tăng 20% so với cùng kỳ.\" Giám đốc bán hàng thấy con số có vẻ cao, và bảng có cột riêng cho doanh thu gộp và doanh thu thuần. Bước tiếp theo tốt nhất là gì?"
+    },
+    "options": [
+      {
+        "key": "A",
+        "en": "Ask Claude to show which columns and periods it used and how it calculated the figure, then check them.",
+        "vi": "Nhờ Claude cho biết đã dùng cột, kỳ nào và tính ra sao, rồi kiểm tra lại.",
+        "why": "Đúng. Xem cách tính giúp phát hiện dùng nhầm cột hay nhầm kỳ."
+      },
+      {
+        "key": "B",
+        "en": "Accept it, since Claude read the whole spreadsheet and is good at calculations.",
+        "vi": "Chấp nhận, vì Claude đã đọc cả bảng tính và tính toán giỏi.",
+        "why": "Sai. Có nghi vấn cụ thể thì phải kiểm."
+      },
+      {
+        "key": "C",
+        "en": "Ask Claude to recalculate and use whichever figure comes out lower, to stay cautious.",
+        "vi": "Nhờ Claude tính lại và dùng con số nào thấp hơn cho an toàn.",
+        "why": "Sai. Chọn số thấp hơn không làm nó đúng hơn."
+      },
+      {
+        "key": "D",
+        "en": "Delete the gross revenue column and upload the file again, so that Claude has only one revenue column to use.",
+        "vi": "Xoá cột doanh thu gộp và tải lại tệp, để Claude chỉ còn một cột doanh thu để dùng.",
+        "why": "Sai. Có thể làm mất dữ liệu cần dùng; chưa biết lỗi ở đâu."
+      }
+    ],
+    "answer": [
+      "A"
+    ],
+    "keywords": [
+      {
+        "stem": "separate columns for gross and net revenue",
+        "option": "show which columns and periods it used"
+      }
+    ],
+    "tip": "Đề có \"con số phân tích có vẻ sai\" thì chọn \"yêu cầu cho xem cách tính, cột, kỳ đã dùng\" rồi kiểm.",
+    "asks": "Kiểm tra cách tính của một con số phân tích.",
+    "lessonRef": "reliability/verify-against-source",
+    "trapTags": [
+      "partial-fix",
+      "change-everything"
+    ],
+    "sources": [
+      {
+        "title": "Claude is providing incorrect or misleading responses",
+        "url": "https://support.claude.com/en/articles/8525154-claude-is-providing-incorrect-or-misleading-responses-what-s-going-on"
+      }
+    ],
+    "source": "ai"
+  },
+  {
+    "id": "ccao-f-ai-233",
+    "cert": "CCAO-F",
+    "domain": "reliability",
+    "type": "multi",
+    "stem": {
+      "en": "A policy analyst asks Claude questions about a 40-page government report she uploaded. She wants to know which parts of each answer come from the report. Which TWO instructions help most? (Choose two.)",
+      "vi": "Một chuyên viên chính sách hỏi Claude về một báo cáo chính phủ 40 trang cô đã tải lên. Cô muốn biết phần nào trong mỗi câu trả lời đến từ báo cáo. HAI chỉ dẫn nào giúp nhiều nhất? (Chọn hai.)"
+    },
+    "options": [
+      {
+        "key": "A",
+        "en": "\"Always sound confident, so the answers are easy to use in a briefing.\"",
+        "vi": "\"Luôn trả lời thật tự tin để dễ dùng trong buổi báo cáo.\"",
+        "why": "Sai. Che đi mức độ chắc chắn thật."
+      },
+      {
+        "key": "B",
+        "en": "\"Label each point as coming from the report or from your general knowledge.\"",
+        "vi": "\"Ghi rõ mỗi ý đến từ báo cáo hay từ kiến thức chung của bạn.\"",
+        "why": "Đúng. Tách nguồn giúp biết phần nào cần kiểm thêm."
+      },
+      {
+        "key": "C",
+        "en": "\"If the report does not cover something, say so instead of filling the gap.\"",
+        "vi": "\"Nếu báo cáo không đề cập, hãy nói vậy thay vì tự lấp chỗ trống.\"",
+        "why": "Đúng. Cho phép nói không có thông tin, giảm bịa."
+      },
+      {
+        "key": "D",
+        "en": "\"Answer every question fully, even if the report is missing information.\"",
+        "vi": "\"Trả lời đầy đủ mọi câu, kể cả khi báo cáo thiếu thông tin.\"",
+        "why": "Sai. Khuyến khích tự lấp chỗ trống."
+      },
+      {
+        "key": "E",
+        "en": "\"Keep answers short, without mentioning sources.\"",
+        "vi": "\"Trả lời ngắn, không nhắc nguồn.\"",
+        "why": "Sai. Mất khả năng đối chiếu."
+      }
+    ],
+    "answer": [
+      "B",
+      "C"
+    ],
+    "keywords": [
+      {
+        "stem": "which parts of each answer come from the report",
+        "option": "Label each point as coming from the report"
+      },
+      {
+        "stem": "Which TWO instructions help most",
+        "option": "If the report does not cover something"
+      }
+    ],
+    "tip": "Muốn biết câu trả lời dựa vào đâu: yêu cầu ghi rõ nguồn từng ý + cho phép nói \"tài liệu không đề cập\".",
+    "asks": "Hai chỉ dẫn tách nội dung từ tài liệu với kiến thức chung.",
+    "lessonRef": "reliability/reducing-hallucinations",
+    "trapTags": [
+      "absolute-wording",
+      "misread-constraint"
+    ],
+    "sources": [
+      {
+        "title": "Claude Platform documentation: Reduce hallucinations",
+        "url": "https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/reduce-hallucinations"
+      }
+    ],
+    "source": "ai"
+  },
+  {
+    "id": "ccao-f-ai-234",
+    "cert": "CCAO-F",
+    "domain": "reliability",
+    "type": "single",
+    "stem": {
+      "en": "A team wants Claude to grade 500 chatbot replies against a rubric, instead of grading them all by hand. What should they do before relying on Claude's grades?",
+      "vi": "Một nhóm muốn Claude chấm 500 phản hồi chatbot theo thang chấm thay vì chấm tay toàn bộ. Họ nên làm gì trước khi dựa vào điểm của Claude?"
+    },
+    "options": [
+      {
+        "key": "A",
+        "en": "Ask Claude to explain its grading method in detail, and start using it if the explanation sounds sensible.",
+        "vi": "Nhờ Claude giải thích chi tiết cách chấm, và bắt đầu dùng nếu lời giải thích nghe hợp lý.",
+        "why": "Sai. Lời giải thích hợp lý không chứng minh điểm khớp với người chấm."
+      },
+      {
+        "key": "B",
+        "en": "Have people grade a sample, compare with Claude's grades on it, and refine the rubric until they agree.",
+        "vi": "Cho người chấm một mẫu, so với điểm của Claude trên mẫu đó và chỉnh thang chấm đến khi khớp.",
+        "why": "Đúng. Hiệu chỉnh người chấm AI với người chấm thật trên mẫu trước khi dùng cho cả bộ."
+      },
+      {
+        "key": "C",
+        "en": "Use the most capable model as the grader, which removes the need for any human check.",
+        "vi": "Dùng model mạnh nhất làm người chấm, nhờ đó không cần người kiểm nữa.",
+        "why": "Sai. Model nào cũng cần hiệu chỉnh với người chấm."
+      },
+      {
+        "key": "D",
+        "en": "Grade all 500 replies by hand anyway, since AI should not be used for evaluation at all.",
+        "vi": "Vẫn chấm tay cả 500 phản hồi, vì không nên dùng AI để đánh giá.",
+        "why": "Sai. Quá thận trọng; có thể dùng AI chấm nếu đã hiệu chỉnh."
+      }
+    ],
+    "answer": [
+      "B"
+    ],
+    "keywords": [
+      {
+        "stem": "before relying on Claude's grades",
+        "option": "compare with Claude's grades on it"
+      }
+    ],
+    "tip": "Dùng Claude chấm điểm: so với người chấm trên mẫu, chỉnh thang chấm đến khi khớp, rồi mới dùng cho cả bộ.",
+    "asks": "Hiệu chỉnh Claude khi dùng làm người chấm.",
+    "lessonRef": "reliability/testing-prompts",
+    "trapTags": [
+      "ai-self-check",
+      "excessive-review"
+    ],
+    "sources": [
+      {
+        "title": "Develop tests",
+        "url": "https://platform.claude.com/docs/en/test-and-evaluate/develop-tests"
+      }
+    ],
+    "source": "ai"
   }
 ]

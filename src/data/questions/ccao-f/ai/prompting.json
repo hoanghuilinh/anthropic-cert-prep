@@ -2343,5 +2343,256 @@
       }
     ],
     "source": "ai"
+  },
+  {
+    "id": "ccao-f-ai-240",
+    "cert": "CCAO-F",
+    "domain": "prompting",
+    "type": "single",
+    "stem": {
+      "en": "A customer-success team reuses one prompt for quarterly business reviews. Each time, people edit the client name, industry, and goals in different places and sometimes forget one, leaving the previous client's details in. What is the best improvement?",
+      "vi": "Một nhóm customer success dùng lại một prompt cho buổi đánh giá kinh doanh hằng quý. Mỗi lần, mọi người sửa tên khách hàng, ngành và mục tiêu ở nhiều chỗ, đôi khi quên một chỗ, để sót thông tin của khách hàng trước. Cải tiến nào tốt nhất?"
+    },
+    "options": [
+      {
+        "key": "A",
+        "en": "Ask Claude at the end of each review to check carefully whether any of the old client's details remain.",
+        "vi": "Cuối mỗi lần, nhờ Claude kiểm tra kỹ xem còn sót thông tin nào của khách hàng cũ không.",
+        "why": "Sai. Kiểm sau thay vì phòng từ đầu, và vẫn có thể sót."
+      },
+      {
+        "key": "B",
+        "en": "Write a fresh prompt from scratch each quarter, so no old details can carry over.",
+        "vi": "Mỗi quý viết prompt mới từ đầu, để không còn thông tin cũ.",
+        "why": "Sai. Mất lợi ích của prompt đã được tinh chỉnh."
+      },
+      {
+        "key": "C",
+        "en": "Turn the prompt into a template with clearly marked placeholders for the parts that change.",
+        "vi": "Biến prompt thành mẫu có chỗ trống đánh dấu rõ cho các phần thay đổi.",
+        "why": "Đúng. Tách phần cố định với phần thay đổi giúp điền đủ và không sót thông tin cũ."
+      },
+      {
+        "key": "D",
+        "en": "Remove the client details from the prompt, so Claude writes a general review for everyone.",
+        "vi": "Bỏ thông tin khách hàng khỏi prompt, để Claude viết bản chung cho mọi người.",
+        "why": "Sai. Mất tính cụ thể cần cho từng khách hàng."
+      }
+    ],
+    "answer": [
+      "C"
+    ],
+    "keywords": [
+      {
+        "stem": "sometimes forget one",
+        "option": "clearly marked placeholders"
+      }
+    ],
+    "tip": "Prompt dùng lại có phần thay đổi → mẫu có chỗ trống đánh dấu rõ (ví dụ {{tên_khách_hàng}}).",
+    "asks": "Biến prompt dùng lại thành mẫu có chỗ trống.",
+    "lessonRef": "prompting/structure-and-format",
+    "trapTags": [
+      "ai-self-check",
+      "change-everything"
+    ],
+    "sources": [
+      {
+        "title": "Claude Platform documentation: Prompting best practices",
+        "url": "https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices"
+      }
+    ],
+    "source": "ai"
+  },
+  {
+    "id": "ccao-f-ai-241",
+    "cert": "CCAO-F",
+    "domain": "prompting",
+    "type": "single",
+    "stem": {
+      "en": "A product lead has a launch plan and asks Claude \"Is this plan good?\" Claude replies that it looks solid. She wants to find weaknesses before the launch review. Which prompt is most useful?",
+      "vi": "Một trưởng nhóm sản phẩm có kế hoạch ra mắt và hỏi Claude \"Kế hoạch này có tốt không?\" Claude trả lời là có vẻ ổn. Cô muốn tìm điểm yếu trước buổi duyệt ra mắt. Prompt nào hữu ích nhất?"
+    },
+    "options": [
+      {
+        "key": "A",
+        "en": "\"Are you sure the plan is good? Please look at it again more carefully.\"",
+        "vi": "\"Bạn chắc kế hoạch tốt chứ? Hãy xem lại kỹ hơn.\"",
+        "why": "Sai. Vẫn câu hỏi có/không, dễ chỉ đổi giọng."
+      },
+      {
+        "key": "B",
+        "en": "\"Rewrite the whole plan so it is as strong as possible.\"",
+        "vi": "\"Viết lại toàn bộ kế hoạch cho mạnh nhất có thể.\"",
+        "why": "Sai. Cô cần biết điểm yếu, không phải bản mới."
+      },
+      {
+        "key": "C",
+        "en": "\"Rate the plan from 1 to 10 and tell me the score.\"",
+        "vi": "\"Chấm kế hoạch từ 1 đến 10 và cho tôi biết điểm.\"",
+        "why": "Sai. Một con số không chỉ ra điểm yếu cụ thể."
+      },
+      {
+        "key": "D",
+        "en": "\"List the three most likely reasons this launch could fail, and an early warning sign for each.\"",
+        "vi": "\"Liệt kê ba lý do có khả năng nhất khiến lần ra mắt thất bại, và dấu hiệu cảnh báo sớm cho mỗi lý do.\"",
+        "why": "Đúng. Hỏi cụ thể về rủi ro buộc Claude phân tích điểm yếu thay vì xác nhận."
+      }
+    ],
+    "answer": [
+      "D"
+    ],
+    "keywords": [
+      {
+        "stem": "She wants to find weaknesses",
+        "option": "most likely reasons this launch could fail"
+      }
+    ],
+    "tip": "Muốn tìm điểm yếu: hỏi \"lý do có thể thất bại\" cụ thể, đừng hỏi \"có tốt không\".",
+    "asks": "Yêu cầu phản biện cụ thể thay vì hỏi có/không.",
+    "lessonRef": "prompting/brainstorming",
+    "trapTags": [
+      "partial-fix",
+      "change-everything"
+    ],
+    "sources": [
+      {
+        "title": "Claude Platform documentation: Prompting best practices",
+        "url": "https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices"
+      }
+    ],
+    "source": "ai"
+  },
+  {
+    "id": "ccao-f-ai-242",
+    "cert": "CCAO-F",
+    "domain": "prompting",
+    "type": "multi",
+    "stem": {
+      "en": "Claude's draft of a board update missed the mark: the CFO wants the numbers first, but Claude led with a long story. Which TWO kinds of feedback will help Claude revise it best? (Choose two.)",
+      "vi": "Bản nháp cập nhật cho hội đồng quản trị của Claude chưa đạt: giám đốc tài chính muốn số liệu trước, nhưng Claude mở đầu bằng một câu chuyện dài. HAI kiểu góp ý nào giúp Claude sửa tốt nhất? (Chọn hai.)"
+    },
+    "options": [
+      {
+        "key": "A",
+        "en": "Point to the opening section and say the key figures must come first.",
+        "vi": "Chỉ vào phần mở đầu và nói các con số chính phải đặt lên trước.",
+        "why": "Đúng. Góp ý cụ thể vào phần cần sửa."
+      },
+      {
+        "key": "B",
+        "en": "\"This isn't right. Try again.\"",
+        "vi": "\"Chưa đúng. Thử lại đi.\"",
+        "why": "Sai. Không nói sai ở đâu."
+      },
+      {
+        "key": "C",
+        "en": "Regenerate the draft several times until one happens to start with numbers.",
+        "vi": "Tạo lại nhiều lần đến khi có bản tình cờ mở đầu bằng số.",
+        "why": "Sai. Không ổn định, tốn công."
+      },
+      {
+        "key": "D",
+        "en": "\"Make it better and more professional.\"",
+        "vi": "\"Viết hay hơn và chuyên nghiệp hơn.\"",
+        "why": "Sai. Chung chung."
+      },
+      {
+        "key": "E",
+        "en": "Explain why: the CFO reads only the first lines and decides from the figures.",
+        "vi": "Giải thích vì sao: giám đốc tài chính chỉ đọc vài dòng đầu và quyết định dựa vào số liệu.",
+        "why": "Đúng. Lý do giúp Claude áp dụng đúng ở cả những chỗ khác."
+      }
+    ],
+    "answer": [
+      "A",
+      "E"
+    ],
+    "keywords": [
+      {
+        "stem": "the CFO wants the numbers first",
+        "option": "the key figures must come first"
+      },
+      {
+        "stem": "help Claude revise it best",
+        "option": "Explain why"
+      }
+    ],
+    "tip": "Góp ý tốt: chỉ rõ chỗ cần sửa + giải thích lý do.",
+    "asks": "Hai kiểu góp ý hiệu quả khi sửa bản nháp.",
+    "lessonRef": "prompting/iterative-refinement",
+    "trapTags": [
+      "outdated-practice",
+      "partial-fix"
+    ],
+    "sources": [
+      {
+        "title": "Claude Platform documentation: Prompting best practices",
+        "url": "https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices"
+      },
+      {
+        "title": "My prompt isn't giving me a helpful answer",
+        "url": "https://support.claude.com/en/articles/7996857-my-prompt-isn-t-giving-me-a-helpful-answer"
+      }
+    ],
+    "source": "ai"
+  },
+  {
+    "id": "ccao-f-ai-243",
+    "cert": "CCAO-F",
+    "domain": "prompting",
+    "type": "single",
+    "stem": {
+      "en": "A travel company wants Claude to adapt its English booking-confirmation email for Vietnamese customers. A previous literal translation sounded stiff and used the wrong level of politeness. Which prompt works best?",
+      "vi": "Một công ty du lịch muốn Claude chuyển thể email xác nhận đặt chỗ tiếng Anh cho khách Việt Nam. Bản dịch sát chữ trước đó nghe cứng và dùng sai mức lịch sự. Prompt nào hiệu quả nhất?"
+    },
+    "options": [
+      {
+        "key": "A",
+        "en": "\"Adapt this for Vietnamese customers in a warm, polite tone, addressing them as 'Quý khách,' rather than translating word for word.\"",
+        "vi": "\"Chuyển thể cho khách Việt với giọng ấm áp, lịch sự, xưng 'Quý khách', thay vì dịch từng chữ.\"",
+        "why": "Đúng. Nêu người đọc, giọng điệu, cách xưng hô và cách chuyển thể."
+      },
+      {
+        "key": "B",
+        "en": "\"Translate this into Vietnamese as accurately and literally as possible, word by word.\"",
+        "vi": "\"Dịch sang tiếng Việt chính xác và sát chữ nhất có thể, từng chữ một.\"",
+        "why": "Sai. Lặp lại đúng vấn đề cũ."
+      },
+      {
+        "key": "C",
+        "en": "\"Translate this into Vietnamese. Make it sound good this time.\"",
+        "vi": "\"Dịch sang tiếng Việt. Lần này viết cho hay.\"",
+        "why": "Sai. Không nói thế nào là hay."
+      },
+      {
+        "key": "D",
+        "en": "\"Translate this into Vietnamese, then translate it back to English to check it.\"",
+        "vi": "\"Dịch sang tiếng Việt, rồi dịch ngược sang tiếng Anh để kiểm tra.\"",
+        "why": "Sai. Dịch ngược không giải quyết giọng điệu và cách xưng hô."
+      }
+    ],
+    "answer": [
+      "A"
+    ],
+    "keywords": [
+      {
+        "stem": "used the wrong level of politeness",
+        "option": "addressing them as 'Quý khách,'"
+      }
+    ],
+    "tip": "Chuyển thể ngôn ngữ: nêu người đọc, giọng điệu, cách xưng hô, và yêu cầu chuyển thể thay vì dịch sát chữ.",
+    "asks": "Prompt chuyển thể nội dung cho người đọc Việt.",
+    "lessonRef": "prompting/audience-and-context",
+    "trapTags": [
+      "outdated-practice",
+      "ai-self-check"
+    ],
+    "sources": [
+      {
+        "title": "Claude Platform documentation: Prompting best practices",
+        "url": "https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices"
+      }
+    ],
+    "source": "ai"
   }
 ]

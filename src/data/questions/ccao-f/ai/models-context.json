@@ -1282,5 +1282,127 @@
       }
     ],
     "source": "ai"
+  },
+  {
+    "id": "ccao-f-ai-247",
+    "cert": "CCAO-F",
+    "domain": "models-context",
+    "type": "single",
+    "stem": {
+      "en": "Claude is writing a long training manual, and its reply stops in the middle of a section. Nothing else seems wrong. What is the best next step?",
+      "vi": "Claude đang viết một cuốn hướng dẫn đào tạo dài, và câu trả lời dừng giữa một phần. Ngoài ra không có gì bất thường. Bước tiếp theo tốt nhất là gì?"
+    },
+    "options": [
+      {
+        "key": "A",
+        "en": "Start over in a new chat with the same request, since the reply is now broken.",
+        "vi": "Làm lại trong chat mới với cùng yêu cầu, vì câu trả lời đã hỏng.",
+        "why": "Sai. Mất phần đã viết và có thể bị dừng ở chỗ tương tự."
+      },
+      {
+        "key": "B",
+        "en": "Switch to the most capable model, which has no practical limit on how long a single reply can be.",
+        "vi": "Đổi sang model mạnh nhất, vốn gần như không giới hạn độ dài của một câu trả lời.",
+        "why": "Sai. Model nào cũng có giới hạn độ dài một lần trả lời."
+      },
+      {
+        "key": "C",
+        "en": "Ask Claude to continue from where it stopped, or to write the manual one section at a time.",
+        "vi": "Nhờ Claude viết tiếp từ chỗ dừng, hoặc viết từng phần một.",
+        "why": "Đúng. Câu trả lời dài có thể chạm giới hạn độ dài; viết tiếp hoặc chia phần là cách xử lý."
+      },
+      {
+        "key": "D",
+        "en": "Turn on extended thinking, so Claude can plan the manual and fit it into one reply.",
+        "vi": "Bật extended thinking để Claude lên kế hoạch và viết gọn trong một câu trả lời.",
+        "why": "Sai. Không giải quyết giới hạn độ dài output."
+      }
+    ],
+    "answer": [
+      "C"
+    ],
+    "keywords": [
+      {
+        "stem": "its reply stops in the middle of a section",
+        "option": "continue from where it stopped"
+      }
+    ],
+    "tip": "Đề có \"câu trả lời dài bị dừng giữa chừng\" thì chọn \"viết tiếp\" hoặc \"chia thành từng phần\".",
+    "asks": "Xử lý khi câu trả lời chạm giới hạn độ dài.",
+    "lessonRef": "models-context/long-conversations",
+    "trapTags": [
+      "model-mismatch",
+      "change-everything"
+    ],
+    "sources": [
+      {
+        "title": "How do usage and length limits work?",
+        "url": "https://support.claude.com/en/articles/11647753-how-do-usage-and-length-limits-work"
+      }
+    ],
+    "source": "ai"
+  },
+  {
+    "id": "ccao-f-ai-248",
+    "cert": "CCAO-F",
+    "domain": "models-context",
+    "type": "single",
+    "stem": {
+      "en": "A support team will run the same ticket-tagging prompt thousands of times a month. They are unsure whether a lighter model is good enough. What is the best way to decide?",
+      "vi": "Một nhóm hỗ trợ sẽ chạy cùng một prompt gắn nhãn ticket hàng nghìn lần mỗi tháng. Họ chưa chắc model nhẹ có đủ tốt không. Cách tốt nhất để quyết định là gì?"
+    },
+    "options": [
+      {
+        "key": "A",
+        "en": "Run a representative test set through each candidate model and choose the lightest one that meets the quality bar.",
+        "vi": "Chạy một bộ thử đại diện qua từng model ứng viên và chọn model nhẹ nhất đạt ngưỡng chất lượng.",
+        "why": "Đúng. Quyết định dựa trên kết quả thử thật, cân bằng chất lượng với tốc độ và hạn mức."
+      },
+      {
+        "key": "B",
+        "en": "Use the most capable model, since a stronger model is always the safest choice for any task.",
+        "vi": "Dùng model mạnh nhất, vì model mạnh hơn luôn là lựa chọn an toàn nhất cho mọi việc.",
+        "why": "Sai. Lãng phí với việc đơn giản lặp lại nhiều lần."
+      },
+      {
+        "key": "C",
+        "en": "Use the lightest model, since tagging is simple and testing would take too much time.",
+        "vi": "Dùng model nhẹ nhất, vì gắn nhãn đơn giản và thử nghiệm mất quá nhiều thời gian.",
+        "why": "Sai. Chưa kiểm thì không biết có đủ tốt."
+      },
+      {
+        "key": "D",
+        "en": "Ask each candidate model which one of them is best suited to tagging support tickets, then follow the most common answer given.",
+        "vi": "Hỏi từng model ứng viên xem model nào hợp nhất cho việc gắn nhãn ticket, rồi theo câu trả lời phổ biến nhất.",
+        "why": "Sai. Câu tự đánh giá không thay kết quả thử."
+      }
+    ],
+    "answer": [
+      "A"
+    ],
+    "keywords": [
+      {
+        "stem": "unsure whether a lighter model is good enough",
+        "option": "choose the lightest one that meets the quality bar"
+      }
+    ],
+    "tip": "Chưa chắc model nào đủ tốt → thử trên bộ dữ liệu đại diện, chọn model nhẹ nhất đạt ngưỡng.",
+    "asks": "Chọn model dựa trên kết quả thử.",
+    "lessonRef": "models-context/choosing-a-model",
+    "trapTags": [
+      "absolute-wording",
+      "ai-self-check"
+    ],
+    "sources": [
+      {
+        "title": "Claude Platform documentation: Choosing the right model",
+        "url": "https://platform.claude.com/docs/en/about-claude/models/choosing-a-model"
+      },
+      {
+        "title": "Choosing the right Claude model",
+        "url": "https://academy.claude.com/tutorials/choosing-the-right-claude-model"
+      }
+    ],
+    "source": "ai"
   }
 ]

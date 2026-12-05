@@ -1027,5 +1027,129 @@
       }
     ],
     "source": "ai"
+  },
+  {
+    "id": "ccao-f-ai-249",
+    "cert": "CCAO-F",
+    "domain": "ai-fluency",
+    "type": "single",
+    "stem": {
+      "en": "Before a strategy session, a manager tells Claude: \"Be direct, challenge my assumptions, and ask me a question whenever my reasoning has a gap.\" In the AI Fluency Framework, which part of Description is this?",
+      "vi": "Trước một buổi bàn chiến lược, một quản lý nói với Claude: \"Hãy thẳng thắn, phản biện giả định của tôi, và hỏi lại mỗi khi lập luận của tôi có lỗ hổng.\" Trong AI Fluency Framework, đây là phần nào của Description?"
+    },
+    "options": [
+      {
+        "key": "A",
+        "en": "Product description: defining what the final output should look like and contain.",
+        "vi": "Product description: xác định output cuối nên trông thế nào và có gì.",
+        "why": "Sai. Cô không mô tả sản phẩm đầu ra."
+      },
+      {
+        "key": "B",
+        "en": "Process description: setting out the steps Claude should follow to complete the task.",
+        "vi": "Process description: nêu các bước Claude cần làm để hoàn thành việc.",
+        "why": "Sai. Cô không đưa các bước làm."
+      },
+      {
+        "key": "C",
+        "en": "Performance description: defining how Claude should behave while working with her.",
+        "vi": "Performance description: xác định Claude nên hành xử thế nào khi làm việc với cô.",
+        "why": "Đúng. Mô tả cách cộng tác, thái độ của AI là Performance description."
+      },
+      {
+        "key": "D",
+        "en": "Performance discernment: evaluating how Claude behaved after the session has ended.",
+        "vi": "Performance discernment: đánh giá Claude đã hành xử thế nào sau khi buổi làm việc kết thúc.",
+        "why": "Sai. Đó là đánh giá, thuộc Discernment."
+      }
+    ],
+    "answer": [
+      "C"
+    ],
+    "keywords": [
+      {
+        "stem": "challenge my assumptions",
+        "option": "how Claude should behave while working with her"
+      }
+    ],
+    "tip": "Description: Product (output là gì), Process (làm theo bước nào), Performance (AI hành xử thế nào khi cộng tác).",
+    "asks": "Nhận ra Performance description.",
+    "lessonRef": "ai-fluency/four-ds",
+    "trapTags": [
+      "plausible-but-unrelated"
+    ],
+    "sources": [
+      {
+        "title": "The 4 Ds of AI Fluency: behavioral indicators",
+        "url": "https://academy.claude.com/tutorials/the-4-ds-of-ai-fluency-behavioral-indicators"
+      },
+      {
+        "title": "AI Fluency Key Terminology Cheat Sheet",
+        "url": "https://www-cdn.anthropic.com/4286688a2f9d88c74d98f740778a9fc81fb18ba7.pdf"
+      }
+    ],
+    "source": "ai"
+  },
+  {
+    "id": "ccao-f-ai-250",
+    "cert": "CCAO-F",
+    "domain": "ai-fluency",
+    "type": "single",
+    "stem": {
+      "en": "Before publishing a Claude-assisted industry report under her name, an analyst checks every statistic against its source and makes sure she can stand behind each conclusion. In the AI Fluency Framework, which part of Diligence is she mainly showing?",
+      "vi": "Trước khi xuất bản báo cáo ngành có Claude hỗ trợ dưới tên mình, một chuyên viên phân tích kiểm từng số liệu với nguồn và đảm bảo mình chịu trách nhiệm được với từng kết luận. Trong AI Fluency Framework, cô chủ yếu đang thể hiện phần nào của Diligence?"
+    },
+    "options": [
+      {
+        "key": "A",
+        "en": "Creation diligence: choosing which AI tools to use and how to work with them responsibly from the start.",
+        "vi": "Creation diligence: ngay từ đầu chọn công cụ AI nào và cách làm việc với chúng có trách nhiệm.",
+        "why": "Sai. Đây là khâu trước khi tạo nội dung."
+      },
+      {
+        "key": "B",
+        "en": "Deployment diligence: taking responsibility for verifying and vouching for the output she shares.",
+        "vi": "Deployment diligence: chịu trách nhiệm kiểm chứng và bảo đảm cho output mình chia sẻ.",
+        "why": "Đúng. Kiểm chứng và đứng tên chịu trách nhiệm trước khi công bố là Deployment diligence."
+      },
+      {
+        "key": "C",
+        "en": "Transparency diligence: telling readers clearly which parts of the report Claude helped with.",
+        "vi": "Transparency diligence: nói rõ với người đọc phần nào của báo cáo có Claude hỗ trợ.",
+        "why": "Sai. Cô đang kiểm chứng, không phải công khai vai trò AI."
+      },
+      {
+        "key": "D",
+        "en": "Platform awareness: knowing what Claude can and cannot do before starting the report.",
+        "vi": "Platform awareness: biết Claude làm được và không làm được gì trước khi bắt đầu.",
+        "why": "Sai. Đó thuộc Delegation."
+      }
+    ],
+    "answer": [
+      "B"
+    ],
+    "keywords": [
+      {
+        "stem": "stand behind each conclusion",
+        "option": "taking responsibility for verifying and vouching"
+      }
+    ],
+    "tip": "Diligence: Creation (chọn công cụ, cách dùng), Transparency (công khai vai trò AI), Deployment (kiểm chứng, chịu trách nhiệm output).",
+    "asks": "Nhận ra Deployment diligence.",
+    "lessonRef": "ai-fluency/four-ds",
+    "trapTags": [
+      "plausible-but-unrelated"
+    ],
+    "sources": [
+      {
+        "title": "Writing an AI diligence statement",
+        "url": "https://academy.claude.com/tutorials/writing-an-ai-diligence-statement"
+      },
+      {
+        "title": "AI Fluency Key Terminology Cheat Sheet",
+        "url": "https://www-cdn.anthropic.com/4286688a2f9d88c74d98f740778a9fc81fb18ba7.pdf"
+      }
+    ],
+    "source": "ai"
   }
 ]
