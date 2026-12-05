@@ -1635,7 +1635,7 @@
       {
         "key": "A",
         "en": "Change one identifiable prompt element at a time, record how the output changes, and compare each result with the original baseline draft before moving on to modify another element",
-        "vi": "Mỗi lần chỉ đổi một yếu tố prompt xác định được, ghi lại đầu ra thay đổi thế nào, và so sánh từng kết quả với bản nháp gốc làm mốc trước khi chuyển sang sửa yếu tố khác",
+        "vi": "Mỗi lần chỉ đổi một yếu tố prompt xác định được, ghi lại đầu ra thay đổi ra sao, và so từng kết quả với bản nháp gốc làm mốc trước khi sửa yếu tố khác",
         "why": "Đúng. Thay đổi tập trung cho thấy rõ quan hệ giữa chỉnh sửa và kết quả."
       },
       {

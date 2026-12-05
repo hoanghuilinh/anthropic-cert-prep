@@ -266,7 +266,7 @@
       {
         "key": "D",
         "en": "Explain that the order-system connection needs developer or Architect expertise, and share the workflow design.",
-        "vi": "Giải thích rằng việc kết nối hệ thống đơn hàng cần chuyên môn của developer hoặc Architect, và chia sẻ thiết kế workflow.",
+        "vi": "Giải thích rằng kết nối hệ thống đơn hàng cần chuyên môn của developer hoặc Architect, và chia sẻ thiết kế workflow.",
         "why": "Đúng. Thiết kế đã được chứng minh; phần xây tiếp cần bảo mật, phân quyền, tích hợp và người sở hữu kỹ thuật."
       }
     ],
@@ -680,7 +680,7 @@
       {
         "key": "A",
         "en": "Have Claude extract each stated need, group them into requirements, and flag conflicts and gaps for the stakeholders to confirm",
-        "vi": "Nhờ Claude trích từng nhu cầu được nêu, gom thành các yêu cầu, và đánh dấu mâu thuẫn cùng khoảng trống để các bên liên quan xác nhận",
+        "vi": "Nhờ Claude trích từng nhu cầu được nêu, gom thành yêu cầu, và đánh dấu mâu thuẫn, khoảng trống để các bên liên quan xác nhận",
         "why": "Đúng. Phân tích yêu cầu trước khi thiết kế, để báo cáo mới dựa trên nhu cầu đã thống nhất."
       },
       {

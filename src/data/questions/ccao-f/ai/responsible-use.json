@@ -134,7 +134,7 @@
       {
         "key": "A",
         "en": "Upload the full export right away, so that Claude can look for patterns across every available column.",
-        "vi": "Tải toàn bộ dữ liệu xuất lên ngay lập tức, để Claude có thể tìm quy luật trên mọi cột hiện có.",
+        "vi": "Tải ngay toàn bộ file dữ liệu xuất lên, để Claude có thể tìm quy luật trên tất cả các cột đang có trong file.",
         "why": "Sai. Đưa cả dữ liệu sức khoẻ nhạy cảm không cần thiết."
       },
       {

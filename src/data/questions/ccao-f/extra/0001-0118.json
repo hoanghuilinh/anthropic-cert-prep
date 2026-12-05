@@ -3848,7 +3848,7 @@
       {
         "key": "C",
         "en": "Define the report goals, gather inputs per section, draft each section in its own prompt, then synthesize the executive summary from the drafted sections.",
-        "vi": "Xác định mục tiêu báo cáo, thu thập đầu vào cho từng phần, soạn mỗi phần bằng một prompt riêng, rồi tổng hợp tóm tắt điều hành từ các phần đã soạn.",
+        "vi": "Xác định mục tiêu báo cáo, thu thập đầu vào từng phần, soạn mỗi phần bằng một prompt riêng, rồi tổng hợp tóm tắt điều hành từ các phần đã soạn.",
         "why": "Đúng. Xác định mục tiêu báo cáo, thu thập đầu vào theo từng phần, soạn mỗi phần bằng một prompt riêng, rồi tổng hợp phần tóm tắt điều hành từ các phần đã soạn."
       },
       {
@@ -7018,7 +7018,7 @@
       {
         "key": "C",
         "en": "match to the prior status report's structure, since the steering committee expects consistent reporting from period to period",
-        "vi": "mức độ khớp với cấu trúc của báo cáo tình trạng kỳ trước, vì ban chỉ đạo mong đợi báo cáo nhất quán giữa các kỳ",
+        "vi": "mức độ khớp với cấu trúc của báo cáo tình trạng kỳ trước, vì ban chỉ đạo mong đợi cách báo cáo nhất quán giữa các kỳ với nhau",
         "why": "Sai. Nhất quán hình thức không đảm bảo đúng."
       },
       {

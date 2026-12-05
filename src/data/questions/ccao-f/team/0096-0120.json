@@ -484,7 +484,7 @@
       {
         "key": "C",
         "en": "Opus, because weighing conflicting scenarios needs deep multi-step reasoning, and the stakes justify its added cost and latency",
-        "vi": "Opus, vì cân nhắc các kịch bản mâu thuẫn cần suy luận sâu nhiều bước, và rủi ro lớn xứng đáng với chi phí cùng độ trễ tăng thêm",
+        "vi": "Opus, vì cân nhắc các kịch bản mâu thuẫn cần suy luận sâu nhiều bước, và rủi ro lớn đáng với chi phí cùng độ trễ tăng thêm",
         "why": "Đúng. Việc cần suy luận phức tạp, hệ quả lớn, và chi phí không phải ràng buộc; vẫn cần kiểm tra giả định và số liệu đầu vào."
       },
       {

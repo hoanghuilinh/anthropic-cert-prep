@@ -2185,7 +2185,7 @@
       {
         "key": "C",
         "en": "Claude cites the passages from an uploaded document that support its answer.",
-        "vi": "Claude trích các đoạn trong tài liệu tải lên để hỗ trợ câu trả lời.",
+        "vi": "Claude trích dẫn các đoạn trong tài liệu đã tải lên để làm căn cứ cho câu trả lời của mình.",
         "why": "Sai. Trích dẫn đoạn trong tài liệu đã tải lên giúp người dùng kiểm chứng câu trả lời, nên không phải dấu hiệu chiều theo người dùng."
       },
       {
@@ -2197,7 +2197,7 @@
       {
         "key": "E",
         "en": "Claude says it is not sure and suggests checking an official source.",
-        "vi": "Claude nói nó không chắc và đề nghị kiểm tra nguồn chính thức.",
+        "vi": "Claude nói rằng nó không chắc chắn và đề nghị kiểm tra lại ở nguồn chính thức.",
         "why": "Sai. Thừa nhận không chắc là dấu hiệu đáng tin."
       }
     ],

@@ -1678,7 +1678,7 @@
       {
         "key": "D",
         "en": "Rewrite the instructions with clear priorities, stating when the one-page limit or full evidence wins and how to note uncertainty",
-        "vi": "Viết lại instructions với ưu tiên rõ ràng, nêu khi nào giới hạn một trang hay bằng chứng đầy đủ thắng thế và cách ghi chú điều chưa chắc",
+        "vi": "Viết lại instructions với ưu tiên rõ ràng: khi nào giới hạn một trang hay bằng chứng đầy đủ được ưu tiên, và cách ghi điều chưa chắc",
         "why": "Đúng. Gỡ mâu thuẫn để Claude không phải đoán quy tắc nào quan trọng hơn."
       }
     ],
