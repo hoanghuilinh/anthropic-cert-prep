@@ -52,7 +52,7 @@ npm run enrich:progress           # cập nhật docs/ENRICHMENT-PROGRESS.md
 ## Đánh số (chi tiết: `docs/NUMBERING.md`)
 
 - Câu team: `ccao-f-001` … `ccao-f-810` đúng số gốc; câu team thêm sau từ `ccao-f-811`.
-- Câu tự viết: `ccao-f-ai-001` … (100 câu hiện có, mục tiêu khoảng 300).
+- Câu tự viết: `ccao-f-ai-001` … `ccao-f-ai-300` (đủ 300 câu, theo đích domain trong `docs/ccao-f-analysis.md`).
 - Câu sưu tầm: `ccao-f-x-001` … `ccao-f-x-118`, giữ số gốc trong bộ.
 - Không đánh số lại, không dùng lại số.
 

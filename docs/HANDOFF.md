@@ -6,7 +6,7 @@ Dành cho một phiên Claude Code mới trên máy khác, không có bộ nhớ
 
 - Web: https://anthropic-cert-prep.vercel.app/ (tự deploy khi push `main`, không có biến môi trường).
 - CCAO-F có đủ tính năng: Luyện tập (lọc theo domain `?domain=`, theo bài `?lesson=`, nhảy tới câu `?q=`), Thi thử (20 câu / 25 phút hoặc 40 câu / 50 phút, mốc tham khảo 70%), Ôn câu sai (lặp lại 1/3/7 ngày), Flashcard thuật ngữ, Bài học (29 bài, 3–5 phút), Thuật ngữ (52), Thống kê (mức sẵn sàng có công thức minh bạch). Tiến độ lưu ở localStorage.
-- Ngân hàng câu CCAO-F trong app: **120 câu** = 20 câu team (số 1–20, đã làm giàu) + 100 câu Claude tự viết (`ccao-f-ai-001…100`).
+- Ngân hàng câu CCAO-F trong app: **1228 câu** = 810 câu team (đã làm giàu đủ) + 118 câu sưu tầm (`ccao-f-x-…`) + 300 câu Claude tự viết (`ccao-f-ai-001…300`, đã đủ mục tiêu; phân bổ và ghi chú từng lô trong `docs/ccao-f-analysis.md`).
 - `data/source/ccao-f-810.json`: đủ 810 câu gốc của team (dữ liệu thô, lỗi đã biết trong `data/source/README.md`).
 - Quy trình làm giàu và script đã sẵn sàng; lô mẫu chuẩn là `src/data/questions/ccao-f/team/0001-0020.json`. Tiến độ: `docs/ENRICHMENT-PROGRESS.md`.
 
@@ -17,14 +17,14 @@ Dành cho một phiên Claude Code mới trên máy khác, không có bộ nhớ
 3. 100 câu tự viết cũ đã đổi id; dữ liệu localStorage cũ được chuyển đổi tự động (`src/lib/kv.ts`, phiên bản 2).
 4. Làm giàu câu team: giữ nghĩa, đáp án và chữ tiếng Anh gốc; chỉ sửa lỗi hiển thị và ghi `original.notes`. Validator đối chiếu với bản gốc. Chuẩn: `docs/ENRICHMENT.md`.
 5. Câu team chỉ xuất hiện trong app khi đã làm giàu xong (câu thô không hiển thị).
-6. Mục tiêu dài hạn: 810 câu team + khoảng 300 câu team thêm sau + khoảng 300 câu tự viết (tính cả 100 câu hiện có).
+6. Mục tiêu dài hạn: 810 câu team + khoảng 300 câu team thêm sau + 300 câu tự viết (đã xong 2026-12-05).
 
 ## Việc tiếp theo (theo thứ tự ưu tiên)
 
 1. **Làm giàu câu team 21–810** theo lô 25–50 câu, mỗi lô một commit và push (`docs/ENRICHMENT.md`). Câu tiếp theo: xem `docs/ENRICHMENT-PROGRESS.md`.
 2. Khi đã có khoảng 200 câu team: tối ưu tải dữ liệu (đừng gửi toàn bộ câu hỏi qua props cho mỗi trang); xem mục "Lưu ý kích thước" trong `docs/ENRICHMENT.md`.
 3. Cân nhắc cập nhật tỷ lệ domain của Thi thử khi câu team chiếm đa số (hiện chọn theo tỷ lệ số câu mỗi domain trong ngân hàng).
-4. Viết thêm khoảng 200 câu tự viết (`ccao-f-ai-101…`), giữ chuẩn trong `CLAUDE.md`.
+4. ~~Viết thêm khoảng 200 câu tự viết~~: đã xong, bộ Claude biên soạn đủ 300 câu (2026-12-05).
 5. Khi team gửi câu mới (811+): thêm file nguồn mới trong `data/source/`, mở rộng script `enrich:prepare` để đọc file đó.
 6. Sau đó: chứng chỉ thứ hai (CCDV-F), đăng nhập để đồng bộ tiến độ giữa hai máy.
 
