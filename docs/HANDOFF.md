@@ -77,6 +77,8 @@ Dành cho một phiên Claude Code mới (máy khác hoặc tài khoản khác),
 | `d78acef` | Bỏ chữ cái "(B)", "(E)" trong 80 dòng giải thích bộ sưu tầm (cần trước khi xáo đáp án). |
 | `86bf812` | **Thi thử:** chia câu theo tỷ lệ domain đích (trước đây theo số câu trong ngân hàng, AI Fluency chiếm 12% so với đích 7%); domain thiếu câu thì phần thiếu chia cho domain khác. Mức sẵn sàng ở Thống kê dùng cùng trọng số. **Xáo đáp án** từng câu khi bắt đầu, nhãn A, B, C theo vị trí, đáp án vẫn lưu theo mã gốc; phần xem lại dùng cùng thứ tự. |
 
+Thêm: **Ôn câu sai xáo đáp án** mỗi vòng ôn (`seededShuffle` trong `src/lib/exam.ts`, cùng nhãn A, B, C theo vị trí như Thi thử); Luyện tập giữ thứ tự gốc.
+
 **Lưu ý khi thêm chứng chỉ mới:** khai báo `weight` cho từng domain trong `src/data/certs.ts` khi đã có số liệu đề thật; chưa có thì Thi thử chia theo số câu mỗi domain. Không viết chữ cái đáp án trong `why`, `tip` (Thi thử xáo đáp án).
 
 ## 3. Quyết định đã chốt
@@ -116,7 +118,7 @@ Dành cho một phiên Claude Code mới (máy khác hoặc tài khoản khác),
 1. **Khi team gửi câu mới (811+):** thêm file nguồn trong `data/source/`, mở rộng `enrich:prepare` để đọc file đó.
 2. **Chứng chỉ tiếp theo:** chỉ khi người dùng bảo bắt đầu. Hỏi link nxskillup, rồi làm theo quyết định 5.
 3. **Đăng nhập để đồng bộ tiến độ** giữa nhiều máy (hiện chỉ có localStorage). Cần chọn dịch vụ backend (ví dụ Supabase) và có thể phát sinh chi phí.
-4. **Ôn câu sai, Luyện tập:** cân nhắc xáo đáp án như Thi thử (hiện giữ thứ tự gốc để khớp với số câu team).
+4. ~~**Ôn câu sai, Luyện tập:** xáo đáp án~~: đã làm cho Ôn câu sai (mỗi vòng ôn xáo lại). Luyện tập cố ý giữ thứ tự gốc để khớp với đề gốc của team khi đối chiếu.
 
 ## 6. Công cụ hay dùng
 

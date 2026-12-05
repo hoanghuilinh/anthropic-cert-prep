@@ -6,6 +6,7 @@ import { STAGES, backfillFromAttempts, getItems, onReviewChange, reviewAnswer, s
 import { readJSON, recordAttempt, useStoredState, type Attempt, type LangMode } from "@/lib/storage.ts";
 import { prefetchQuestions, useQuestions } from "@/lib/questionLoader.ts";
 import type { Cert, QuestionMeta } from "@/lib/types.ts";
+import { seededShuffle } from "@/lib/exam.ts";
 import { QuestionCard } from "./QuestionCard.tsx";
 import { QuestionLoading } from "./QuestionLoading.tsx";
 import { SetNote, SetPicker, useQuestionSet } from "./SetPicker.tsx";
@@ -31,6 +32,8 @@ export function Review({ cert, questions }: { cert: Cert; questions: QuestionMet
   const items = useMemo(() => allItems?.filter((x) => byId.has(x.qid)) ?? null, [allItems, byId]);
   const [queue, setQueue] = useState<string[] | null>(null);
   const [index, setIndex] = useState(0);
+  // Seed xáo đáp án của từng câu trong lượt ôn, để người học không nhớ vị trí đáp án.
+  const [seeds, setSeeds] = useState<Record<string, number>>({});
   const [outcomes, setOutcomes] = useState<Outcome[]>([]);
   const [lang, setLang] = useStoredState<LangMode>("lang", "bilingual");
   // Câu đang ôn: tải nội dung đầy đủ khi cần, tải trước 2 câu kế tiếp.
@@ -66,6 +69,7 @@ export function Review({ cert, questions }: { cert: Cert; questions: QuestionMet
 
   const begin = (ids: string[]) => {
     setQueue(ids);
+    setSeeds(Object.fromEntries(ids.map((id) => [id, Math.floor(Math.random() * 2 ** 32)])));
     setIndex(0);
     setOutcomes([]);
     window.scrollTo({ top: 0 });
@@ -98,6 +102,7 @@ export function Review({ cert, questions }: { cert: Cert; questions: QuestionMet
           <QuestionCard
             key={qid}
             q={full}
+            order={seeds[qid] === undefined ? undefined : seededShuffle(full.options.map((o) => o.key), seeds[qid])}
             domain={cert.domains.find((d) => d.id === q.domain)}
             showViGlobal={lang === "bilingual"}
             onAnswered={(correct, picked) => {
