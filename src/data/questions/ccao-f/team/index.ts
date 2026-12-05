@@ -26,5 +26,6 @@ import batch0546 from "./0546-0570.json";
 import batch0571 from "./0571-0595.json";
 import batch0596 from "./0596-0620.json";
 import batch0621 from "./0621-0645.json";
+import batch0646 from "./0646-0670.json";
 
-export const CCAO_F_TEAM: Question[] = [batch0001, batch0021, batch0046, batch0071, batch0096, batch0121, batch0146, batch0171, batch0196, batch0221, batch0246, batch0271, batch0296, batch0321, batch0346, batch0371, batch0396, batch0421, batch0446, batch0471, batch0496, batch0521, batch0546, batch0571, batch0596, batch0621].flat() as Question[];
+export const CCAO_F_TEAM: Question[] = [batch0001, batch0021, batch0046, batch0071, batch0096, batch0121, batch0146, batch0171, batch0196, batch0221, batch0246, batch0271, batch0296, batch0321, batch0346, batch0371, batch0396, batch0421, batch0446, batch0471, batch0496, batch0521, batch0546, batch0571, batch0596, batch0621, batch0646].flat() as Question[];
