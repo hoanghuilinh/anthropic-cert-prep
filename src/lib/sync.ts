@@ -5,7 +5,8 @@
  *
  * - Bật khi có NEXT_PUBLIC_SUPABASE_URL và NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY; thiếu thì app
  *   chạy như cũ, chỉ lưu trên máy.
- * - Đăng nhập bằng link gửi qua email (không mật khẩu).
+ * - Đăng nhập bằng Google (khi đã bật provider Google trong Supabase) hoặc link gửi qua email.
+ *   Không đăng nhập vẫn học bình thường, tiến độ chỉ lưu trên máy.
  * - Mỗi người một dòng trong bảng public.progress (RLS: chỉ đọc, ghi dòng của mình), cột `data`
  *   là một Snapshot (xem syncMerge.ts). Mỗi lần đồng bộ: tải bản trên Supabase, gộp với bản trên
  *   máy, ghi kết quả vào cả hai nơi.
@@ -23,6 +24,11 @@ export const SYNC_ENABLED = Boolean(SB_URL && KEY);
 export interface SyncState {
   phase: "loading" | "signed-out" | "idle" | "syncing" | "error";
   email?: string;
+  /** Tên hiển thị và ảnh đại diện (đăng nhập Google mới có). */
+  name?: string;
+  avatar?: string;
+  /** Provider Google đã bật trong Supabase chưa (để hiện nút). */
+  google?: boolean;
   lastSync?: number;
   error?: string;
 }
@@ -127,13 +133,24 @@ export function startSync() {
     return;
   }
   started = true;
+  // Hỏi Supabase những cách đăng nhập đang bật (để chỉ hiện nút Google khi đã cấu hình).
+  fetch(`${SB_URL}/auth/v1/settings`, { headers: { apikey: KEY! } })
+    .then((r) => r.json())
+    .then((j: { external?: { google?: boolean } }) => setState({ google: Boolean(j.external?.google) }))
+    .catch(() => {});
   c.auth.onAuthStateChange((event, session) => {
     userId = session?.user.id ?? null;
     if (!session) {
-      setState({ phase: "signed-out", email: undefined, lastSync: undefined, error: undefined });
+      setState({ phase: "signed-out", email: undefined, name: undefined, avatar: undefined, lastSync: undefined, error: undefined });
       return;
     }
-    setState({ email: session.user.email ?? undefined, phase: state.phase === "syncing" ? "syncing" : "idle" });
+    const meta = session.user.user_metadata ?? {};
+    setState({
+      email: session.user.email ?? undefined,
+      name: (meta.full_name as string | undefined) || (meta.name as string | undefined) || undefined,
+      avatar: (meta.avatar_url as string | undefined) || (meta.picture as string | undefined) || undefined,
+      phase: state.phase === "syncing" ? "syncing" : "idle",
+    });
     // Không gọi Supabase ngay trong callback này (thư viện khuyên tránh), nên lùi một nhịp.
     if (event === "INITIAL_SESSION" || event === "SIGNED_IN") setTimeout(() => void syncNow(), 0);
   });
@@ -151,6 +168,17 @@ export function startSync() {
       void syncNow();
     }
   });
+}
+
+/** Đăng nhập bằng Google: chuyển sang trang Google rồi quay về đúng trang đang mở. */
+export async function signInWithGoogle(): Promise<string | null> {
+  const c = sb();
+  if (!c) return "Chưa cấu hình đăng nhập.";
+  const { error } = await c.auth.signInWithOAuth({
+    provider: "google",
+    options: { redirectTo: window.location.origin + window.location.pathname },
+  });
+  return error ? error.message : null;
 }
 
 /** Gửi link đăng nhập tới email. Link đưa người dùng về đúng trang đang mở. */

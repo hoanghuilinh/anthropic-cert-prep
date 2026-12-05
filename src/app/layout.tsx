@@ -1,7 +1,7 @@
 import type { Metadata, Viewport } from "next";
 import Link from "next/link";
 import { FlashcardNavLink, ReviewNavLink } from "@/components/DueCount.tsx";
-import { SyncButton } from "@/components/SyncButton.tsx";
+import { AccountMenu } from "@/components/AccountMenu.tsx";
 import "./globals.css";
 
 const DESCRIPTION =
@@ -56,12 +56,12 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
             <Link href="/stats/ccao-f" className="nav-link">
               Thống kê
             </Link>
-            <SyncButton />
+            <AccountMenu />
           </nav>
         </header>
         <main className="site-main">{children}</main>
         <footer className="site-foot">
-          Trang ôn luyện không chính thức, không liên kết với Anthropic. Câu hỏi và bài học do nhóm tự soạn; tiến độ học lưu trên trình duyệt của bạn; đăng nhập (nút Đồng bộ) để dùng chung tiến độ giữa các máy.
+          Trang ôn luyện không chính thức, không liên kết với Anthropic. Câu hỏi và bài học do nhóm tự soạn; tiến độ học lưu trên trình duyệt của bạn, đăng nhập để lưu vào tài khoản và học tiếp trên máy khác.
         </footer>
       </body>
     </html>
