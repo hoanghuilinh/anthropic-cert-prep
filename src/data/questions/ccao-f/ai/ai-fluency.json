@@ -531,5 +531,129 @@
       }
     ],
     "source": "ai"
+  },
+  {
+    "id": "ccao-f-ai-149",
+    "cert": "CCAO-F",
+    "domain": "ai-fluency",
+    "type": "single",
+    "stem": {
+      "en": "Before deciding how her team will use AI, an operations manager spends time learning what different AI tools can and cannot do, including their limits with live data and file types. In the AI Fluency Framework, which part of Delegation is this?",
+      "vi": "Trước khi quyết định nhóm sẽ dùng AI thế nào, một quản lý vận hành dành thời gian tìm hiểu các công cụ AI khác nhau làm được và không làm được gì, kể cả giới hạn với dữ liệu thời gian thực và loại tệp. Trong AI Fluency Framework, đây là phần nào của Delegation?"
+    },
+    "options": [
+      {
+        "key": "A",
+        "en": "Platform awareness: understanding the capabilities and limits of the available AI systems.",
+        "vi": "Platform awareness: hiểu năng lực và giới hạn của các hệ thống AI hiện có.",
+        "why": "Đúng. Tìm hiểu công cụ làm được gì, không làm được gì là Platform awareness."
+      },
+      {
+        "key": "B",
+        "en": "Problem awareness: understanding the goals and the work itself before involving AI.",
+        "vi": "Problem awareness: hiểu mục tiêu và bản chất công việc trước khi đưa AI vào.",
+        "why": "Sai. Ở đây cô tìm hiểu công cụ, không phải bản chất bài toán."
+      },
+      {
+        "key": "C",
+        "en": "Task delegation: dividing specific pieces of the work between people and AI.",
+        "vi": "Task delegation: chia các phần việc cụ thể giữa người và AI.",
+        "why": "Sai. Cô chưa chia việc; đây là bước tìm hiểu trước đó."
+      },
+      {
+        "key": "D",
+        "en": "Discernment: judging the quality of the outputs that the AI produces.",
+        "vi": "Discernment: đánh giá chất lượng output AI tạo ra.",
+        "why": "Sai. Discernment là năng lực khác, diễn ra sau khi có output."
+      }
+    ],
+    "answer": [
+      "A"
+    ],
+    "keywords": [
+      {
+        "stem": "what different AI tools can and cannot do",
+        "option": "understanding the capabilities and limits"
+      }
+    ],
+    "tip": "Delegation có 3 phần: Problem awareness (hiểu việc), Platform awareness (hiểu công cụ), Task delegation (chia việc).",
+    "asks": "Phân biệt ba phần của Delegation.",
+    "lessonRef": "ai-fluency/delegation",
+    "trapTags": [
+      "plausible-but-unrelated"
+    ],
+    "sources": [
+      {
+        "title": "AI Fluency: Delegation",
+        "url": "https://www.anthropic.com/ai-fluency/ai-fluency-delegation"
+      },
+      {
+        "title": "AI Fluency Key Terminology Cheat Sheet",
+        "url": "https://www-cdn.anthropic.com/4286688a2f9d88c74d98f740778a9fc81fb18ba7.pdf"
+      }
+    ],
+    "source": "ai"
+  },
+  {
+    "id": "ccao-f-ai-150",
+    "cert": "CCAO-F",
+    "domain": "ai-fluency",
+    "type": "single",
+    "stem": {
+      "en": "A financial analyst asks Claude to explain, step by step, how it arrived at a cash-flow forecast. She then checks whether each step of the reasoning is sound, and finds that one step assumes growth that the data does not support. In the AI Fluency Framework, which part of Discernment is she using?",
+      "vi": "Một chuyên viên tài chính nhờ Claude giải thích từng bước cách nó ra dự báo dòng tiền. Sau đó cô kiểm tra từng bước lập luận có vững không, và thấy một bước giả định mức tăng trưởng mà dữ liệu không ủng hộ. Trong AI Fluency Framework, cô đang dùng phần nào của Discernment?"
+    },
+    "options": [
+      {
+        "key": "A",
+        "en": "Product discernment: judging the final output's accuracy, quality, and fit for purpose.",
+        "vi": "Product discernment: đánh giá độ chính xác, chất lượng và mức phù hợp của output cuối.",
+        "why": "Sai. Cô đánh giá cách lập luận, không chỉ kết quả cuối."
+      },
+      {
+        "key": "B",
+        "en": "Performance discernment: judging how Claude behaves as a collaborator during the work.",
+        "vi": "Performance discernment: đánh giá cách Claude cư xử như một người cộng tác trong quá trình làm việc.",
+        "why": "Sai. Đó là về hành vi cộng tác, không phải các bước lập luận."
+      },
+      {
+        "key": "C",
+        "en": "Transparency diligence: telling others honestly about the role AI played.",
+        "vi": "Transparency diligence: trung thực với người khác về vai trò của AI.",
+        "why": "Sai. Đó thuộc Diligence, không phải Discernment."
+      },
+      {
+        "key": "D",
+        "en": "Process discernment: judging the reasoning and steps Claude used to reach the result.",
+        "vi": "Process discernment: đánh giá lập luận và các bước Claude dùng để ra kết quả.",
+        "why": "Đúng. Kiểm tra từng bước suy luận là Process discernment."
+      }
+    ],
+    "answer": [
+      "D"
+    ],
+    "keywords": [
+      {
+        "stem": "checks whether each step of the reasoning is sound",
+        "option": "judging the reasoning and steps Claude used"
+      }
+    ],
+    "tip": "Discernment có 3 phần: Product (đánh giá output), Process (đánh giá cách làm, lập luận), Performance (đánh giá hành vi cộng tác).",
+    "asks": "Phân biệt ba phần của Discernment.",
+    "lessonRef": "ai-fluency/four-ds",
+    "trapTags": [
+      "plausible-but-unrelated"
+    ],
+    "sources": [
+      {
+        "title": "AI Fluency: Discernment",
+        "url": "https://www.anthropic.com/ai-fluency/discernment"
+      },
+      {
+        "title": "AI Fluency Key Terminology Cheat Sheet",
+        "url": "https://www-cdn.anthropic.com/4286688a2f9d88c74d98f740778a9fc81fb18ba7.pdf"
+      }
+    ],
+    "source": "ai"
   }
 ]

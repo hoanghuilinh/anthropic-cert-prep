@@ -699,5 +699,137 @@
       }
     ],
     "source": "ai"
+  },
+  {
+    "id": "ccao-f-ai-147",
+    "cert": "CCAO-F",
+    "domain": "models-context",
+    "type": "single",
+    "stem": {
+      "en": "A coordinator sends Claude a dozen separate short messages each morning: one to fix a heading, one to shorten a paragraph, one to check a date, and so on, all about the same document. She often reaches her usage limit early. Which habit would help most?",
+      "vi": "Mỗi sáng một điều phối viên gửi Claude cả chục tin nhắn ngắn riêng lẻ: một tin sửa tiêu đề, một tin rút gọn đoạn văn, một tin kiểm tra ngày tháng, v.v., đều về cùng một tài liệu. Cô thường chạm giới hạn sử dụng sớm. Thói quen nào giúp nhiều nhất?"
+    },
+    "options": [
+      {
+        "key": "A",
+        "en": "Open a new chat for each small change, so every conversation stays short.",
+        "vi": "Mở chat mới cho mỗi thay đổi nhỏ, để cuộc trò chuyện nào cũng ngắn.",
+        "why": "Sai. Mỗi chat mới lại phải đưa tài liệu vào, còn tốn hơn."
+      },
+      {
+        "key": "B",
+        "en": "Switch to the most capable model so each change is handled in a single reply.",
+        "vi": "Đổi sang model mạnh nhất để mỗi thay đổi được xử lý trong một lần trả lời.",
+        "why": "Sai. Model mạnh hơn thường tốn hạn mức nhanh hơn."
+      },
+      {
+        "key": "C",
+        "en": "Group the related changes into one clear message instead of sending them one at a time.",
+        "vi": "Gộp các thay đổi liên quan vào một tin nhắn rõ ràng thay vì gửi từng cái.",
+        "why": "Đúng. Mỗi tin nhắn đều xử lý lại ngữ cảnh; gộp yêu cầu liên quan giúp tiết kiệm hạn mức."
+      },
+      {
+        "key": "D",
+        "en": "Turn on extended thinking so Claude catches more issues without being asked.",
+        "vi": "Bật extended thinking để Claude tự phát hiện thêm vấn đề mà không cần nhắc.",
+        "why": "Sai. Suy luận thêm tốn hạn mức hơn, không giảm."
+      }
+    ],
+    "answer": [
+      "C"
+    ],
+    "keywords": [
+      {
+        "stem": "a dozen separate short messages",
+        "option": "Group the related changes into one clear message"
+      }
+    ],
+    "tip": "Đề có \"nhiều tin nhắn nhỏ về cùng việc, hay hết hạn mức\" thì chọn \"gộp yêu cầu liên quan vào một tin\".",
+    "asks": "Thói quen giúp tiết kiệm hạn mức sử dụng.",
+    "lessonRef": "models-context/long-conversations",
+    "trapTags": [
+      "model-mismatch",
+      "plausible-but-unrelated"
+    ],
+    "sources": [
+      {
+        "title": "Usage limit best practices",
+        "url": "https://support.claude.com/en/articles/9797557-usage-limit-best-practices"
+      }
+    ],
+    "source": "ai"
+  },
+  {
+    "id": "ccao-f-ai-148",
+    "cert": "CCAO-F",
+    "domain": "models-context",
+    "type": "multi",
+    "stem": {
+      "en": "A researcher has worked with Claude in one chat for several weeks. Which TWO signs most clearly suggest it is time to summarize the work and continue in a new chat? (Choose two.)",
+      "vi": "Một nhà nghiên cứu đã làm việc với Claude trong một chat suốt vài tuần. HAI dấu hiệu nào cho thấy rõ nhất đã đến lúc tóm tắt công việc và chuyển sang chat mới? (Chọn hai.)"
+    },
+    "options": [
+      {
+        "key": "A",
+        "en": "Claude starts contradicting decisions the researcher made earlier in the same chat.",
+        "vi": "Claude bắt đầu mâu thuẫn với các quyết định nhà nghiên cứu đã đưa ra trước đó trong cùng chat.",
+        "why": "Đúng. Ngữ cảnh quá dài khiến chi tiết cũ dễ bị lẫn hoặc bỏ sót."
+      },
+      {
+        "key": "B",
+        "en": "The researcher wants the next section written in a slightly different tone.",
+        "vi": "Nhà nghiên cứu muốn phần tiếp theo viết với giọng hơi khác.",
+        "why": "Sai. Chỉ cần nêu yêu cầu mới trong chat hiện tại."
+      },
+      {
+        "key": "C",
+        "en": "Claude warns that the conversation is approaching its length limit.",
+        "vi": "Claude cảnh báo cuộc trò chuyện sắp chạm giới hạn độ dài.",
+        "why": "Đúng. Dấu hiệu trực tiếp rằng nên tóm tắt và bắt đầu chat mới."
+      },
+      {
+        "key": "D",
+        "en": "One recent reply contained a small typo.",
+        "vi": "Một câu trả lời gần đây có lỗi chính tả nhỏ.",
+        "why": "Sai. Lỗi lẻ tẻ không cho thấy vấn đề về độ dài ngữ cảnh."
+      },
+      {
+        "key": "E",
+        "en": "It is a new working day.",
+        "vi": "Đã sang một ngày làm việc mới.",
+        "why": "Sai. Thời gian trôi qua không phải lý do; độ dài và chất lượng mới là."
+      }
+    ],
+    "answer": [
+      "A",
+      "C"
+    ],
+    "keywords": [
+      {
+        "stem": "for several weeks",
+        "option": "contradicting decisions the researcher made earlier"
+      },
+      {
+        "stem": "time to summarize the work and continue in a new chat",
+        "option": "approaching its length limit"
+      }
+    ],
+    "tip": "Nên tóm tắt rồi sang chat mới khi: Claude mâu thuẫn quyết định cũ, chậm dần, hoặc cảnh báo sắp đầy.",
+    "asks": "Hai dấu hiệu nên chuyển sang chat mới.",
+    "lessonRef": "models-context/long-conversations",
+    "trapTags": [
+      "plausible-but-unrelated"
+    ],
+    "sources": [
+      {
+        "title": "Context windows",
+        "url": "https://platform.claude.com/docs/en/build-with-claude/context-windows"
+      },
+      {
+        "title": "Usage limit best practices",
+        "url": "https://support.claude.com/en/articles/9797557-usage-limit-best-practices"
+      }
+    ],
+    "source": "ai"
   }
 ]

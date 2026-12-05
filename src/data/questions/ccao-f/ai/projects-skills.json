@@ -1587,5 +1587,331 @@
       }
     ],
     "source": "ai"
+  },
+  {
+    "id": "ccao-f-ai-126",
+    "cert": "CCAO-F",
+    "domain": "projects-skills",
+    "type": "single",
+    "stem": {
+      "en": "A legal operations lead built a contract-review Skill that the compliance team has tested and approved. Leadership wants every employee in the company's Enterprise organization to use this same approved version. What is the best way to roll it out?",
+      "vi": "Một trưởng nhóm vận hành pháp chế đã tạo Skill rà soát hợp đồng và đã được nhóm tuân thủ thử nghiệm, phê duyệt. Ban lãnh đạo muốn mọi nhân viên trong tổ chức Enterprise của công ty dùng đúng phiên bản đã duyệt này. Cách triển khai tốt nhất là gì?"
+    },
+    "options": [
+      {
+        "key": "A",
+        "en": "Email the Skill's files to every employee and ask each person to upload them to their own account.",
+        "vi": "Gửi email các tệp của Skill cho mọi nhân viên và nhờ từng người tự tải lên tài khoản của mình.",
+        "why": "Sai. Mỗi người giữ một bản riêng, khó cập nhật và dễ có người dùng bản đã sửa đổi."
+      },
+      {
+        "key": "B",
+        "en": "Paste the Skill's instructions into a shared Project and tell everyone to do contract reviews only inside that Project.",
+        "vi": "Dán chỉ dẫn của Skill vào một Project chung và bảo mọi người chỉ rà soát hợp đồng trong Project đó.",
+        "why": "Sai. Mất phần tệp và script của Skill, và chỉ áp dụng khi người dùng ở trong Project đó."
+      },
+      {
+        "key": "C",
+        "en": "Ask an admin to provision the approved Skill for the whole organization, so everyone uses one version.",
+        "vi": "Nhờ admin cấp Skill đã duyệt cho cả tổ chức, để mọi người dùng cùng một phiên bản.",
+        "why": "Đúng. Trên gói Team và Enterprise, admin có thể cấp Skill cho toàn tổ chức và quản lý tập trung."
+      },
+      {
+        "key": "D",
+        "en": "Ask each team to rebuild the Skill from the lead's notes so it fits their own way of working.",
+        "vi": "Nhờ từng nhóm tự dựng lại Skill từ ghi chú của trưởng nhóm cho hợp cách làm của mình.",
+        "why": "Sai. Tạo ra nhiều phiên bản chưa được duyệt, ngược với yêu cầu dùng chung một bản."
+      }
+    ],
+    "answer": [
+      "C"
+    ],
+    "keywords": [
+      {
+        "stem": "use this same approved version",
+        "option": "provision the approved Skill"
+      }
+    ],
+    "tip": "Đề có \"cả tổ chức dùng chung một Skill đã duyệt\" thì chọn \"admin cấp Skill cho toàn tổ chức\".",
+    "asks": "Cách triển khai một Skill đã duyệt cho cả tổ chức.",
+    "lessonRef": "projects-skills/skills",
+    "trapTags": [
+      "partial-fix",
+      "skip-governance"
+    ],
+    "sources": [
+      {
+        "title": "Provision and manage skills for your organization",
+        "url": "https://support.claude.com/en/articles/13119606-provision-and-manage-skills-for-your-organization"
+      },
+      {
+        "title": "What are Skills?",
+        "url": "https://support.claude.com/en/articles/12512176-what-are-skills"
+      }
+    ],
+    "source": "ai"
+  },
+  {
+    "id": "ccao-f-ai-127",
+    "cert": "CCAO-F",
+    "domain": "projects-skills",
+    "type": "single",
+    "stem": {
+      "en": "A marketing specialist is moving to Claude from another AI assistant, where she spent months building up remembered context about her role, clients, and writing style. She wants Claude to start with that context instead of learning it all again. What should she do?",
+      "vi": "Một chuyên viên marketing chuyển sang Claude từ một trợ lý AI khác, nơi cô đã mất nhiều tháng tích luỹ ngữ cảnh được ghi nhớ về vai trò, khách hàng và văn phong của mình. Cô muốn Claude bắt đầu với ngữ cảnh đó thay vì học lại từ đầu. Cô nên làm gì?"
+    },
+    "options": [
+      {
+        "key": "A",
+        "en": "Use Claude's memory import to bring in the context exported from her previous assistant, then review it.",
+        "vi": "Dùng tính năng nhập memory của Claude để đưa vào ngữ cảnh xuất từ trợ lý cũ, rồi xem lại.",
+        "why": "Đúng. Claude cho phép nhập memory từ trợ lý AI khác; nên xem lại nội dung sau khi nhập."
+      },
+      {
+        "key": "B",
+        "en": "Start an incognito chat and paste her whole history from the other assistant into it.",
+        "vi": "Mở incognito chat và dán toàn bộ lịch sử từ trợ lý kia vào.",
+        "why": "Sai. Incognito không lưu vào memory nên ngữ cảnh sẽ mất khi đóng chat."
+      },
+      {
+        "key": "C",
+        "en": "Upload her old chat transcripts to every new chat so Claude can read her background each time.",
+        "vi": "Tải bản ghi các chat cũ vào mỗi chat mới để lần nào Claude cũng đọc được bối cảnh của cô.",
+        "why": "Sai. Lặp lại thủ công, tốn hạn mức, và không phải cách ghi nhớ lâu dài."
+      },
+      {
+        "key": "D",
+        "en": "Keep using Claude normally and wait several months for Memory to rebuild the same context.",
+        "vi": "Cứ dùng Claude bình thường và chờ vài tháng để Memory tự dựng lại ngữ cảnh như cũ.",
+        "why": "Sai. Có cách nhanh hơn là nhập memory, không cần chờ."
+      }
+    ],
+    "answer": [
+      "A"
+    ],
+    "keywords": [
+      {
+        "stem": "instead of learning it all again",
+        "option": "Use Claude's memory import"
+      }
+    ],
+    "tip": "Đề có \"chuyển từ trợ lý AI khác, muốn giữ ngữ cảnh đã ghi nhớ\" thì chọn \"nhập memory\".",
+    "asks": "Mang ngữ cảnh đã ghi nhớ từ trợ lý khác sang Claude.",
+    "lessonRef": "projects-skills/memory-and-incognito",
+    "trapTags": [
+      "wrong-feature",
+      "partial-fix"
+    ],
+    "sources": [
+      {
+        "title": "Claude Help Center: Import and export your memory from Claude",
+        "url": "https://support.claude.com/en/articles/12123587-import-and-export-your-memory-from-claude"
+      },
+      {
+        "title": "Use chat search and memory",
+        "url": "https://support.claude.com/en/articles/11817273-use-claude-s-chat-search-and-memory-to-build-on-previous-context"
+      }
+    ],
+    "source": "ai"
+  },
+  {
+    "id": "ccao-f-ai-128",
+    "cert": "CCAO-F",
+    "domain": "projects-skills",
+    "type": "multi",
+    "stem": {
+      "en": "During an internal workshop, staff ask how Skills behave in Claude. Which TWO statements are accurate? (Choose two.)",
+      "vi": "Trong một buổi workshop nội bộ, nhân viên hỏi Skill hoạt động thế nào trong Claude. HAI nhận định nào là chính xác? (Chọn hai.)"
+    },
+    "options": [
+      {
+        "key": "A",
+        "en": "A Skill runs automatically on a schedule, even when nobody is chatting with Claude.",
+        "vi": "Skill tự chạy theo lịch, kể cả khi không ai đang chat với Claude.",
+        "why": "Sai. Skill được dùng khi có tác vụ liên quan trong cuộc trò chuyện, không tự chạy theo lịch."
+      },
+      {
+        "key": "B",
+        "en": "Claude first sees only a Skill's short description and loads the full Skill when a task calls for it.",
+        "vi": "Ban đầu Claude chỉ thấy phần mô tả ngắn của Skill và nạp toàn bộ Skill khi tác vụ cần đến.",
+        "why": "Đúng. Cơ chế nạp dần giúp có nhiều Skill mà không làm đầy ngữ cảnh."
+      },
+      {
+        "key": "C",
+        "en": "Adding a Skill replaces the knowledge and instructions of any Project it is used in.",
+        "vi": "Thêm Skill sẽ thay thế tài liệu và instructions của Project nơi nó được dùng.",
+        "why": "Sai. Skill bổ sung quy trình, không thay thế nội dung Project."
+      },
+      {
+        "key": "D",
+        "en": "Skills depend on code execution, so that capability needs to be turned on for Skills to work.",
+        "vi": "Skill dựa vào code execution, nên cần bật khả năng đó thì Skill mới hoạt động.",
+        "why": "Đúng. Skill có thể chứa script và tệp, nên cần bật code execution."
+      },
+      {
+        "key": "E",
+        "en": "Each Skill can only be used inside the single Project where it was first created.",
+        "vi": "Mỗi Skill chỉ dùng được trong đúng Project nơi nó được tạo.",
+        "why": "Sai. Skill dùng được ở các chat khác nhau khi đã bật, không gắn với một Project."
+      }
+    ],
+    "answer": [
+      "B",
+      "D"
+    ],
+    "keywords": [
+      {
+        "stem": "how Skills behave",
+        "option": "loads the full Skill when a task calls for it"
+      },
+      {
+        "stem": "Which TWO statements are accurate",
+        "option": "Skills depend on code execution"
+      }
+    ],
+    "tip": "Skill: nạp dần (mô tả trước, nội dung khi cần), cần bật code execution, dùng được ở nhiều chat.",
+    "asks": "Hai đặc điểm đúng của Skill.",
+    "lessonRef": "projects-skills/skills",
+    "trapTags": [
+      "plausible-but-unrelated",
+      "absolute-wording"
+    ],
+    "sources": [
+      {
+        "title": "What are Skills?",
+        "url": "https://support.claude.com/en/articles/12512176-what-are-skills"
+      },
+      {
+        "title": "Use Skills in Claude",
+        "url": "https://support.claude.com/en/articles/12512180-use-skills-in-claude"
+      }
+    ],
+    "source": "ai"
+  },
+  {
+    "id": "ccao-f-ai-129",
+    "cert": "CCAO-F",
+    "domain": "projects-skills",
+    "type": "single",
+    "stem": {
+      "en": "A team lead owns the Project her whole department uses for client proposals, and she has been quietly maintaining its instructions and files. She is moving to another department next week. What should she do first?",
+      "vi": "Một trưởng nhóm sở hữu Project cả phòng dùng để soạn đề xuất cho khách hàng, và cô vẫn âm thầm duy trì instructions cùng các tệp của nó. Tuần sau cô chuyển sang phòng khác. Cô nên làm gì trước tiên?"
+    },
+    "options": [
+      {
+        "key": "A",
+        "en": "Make a private copy of the Project for herself, so the latest version is saved somewhere safe.",
+        "vi": "Tạo một bản sao Project riêng cho mình để phiên bản mới nhất được lưu ở nơi an toàn.",
+        "why": "Sai. Bản sao riêng không giúp phòng cũ duy trì Project."
+      },
+      {
+        "key": "B",
+        "en": "Lock the instructions by removing everyone's access until a new owner is chosen.",
+        "vi": "Khoá instructions bằng cách gỡ quyền của mọi người cho đến khi có người phụ trách mới.",
+        "why": "Sai. Làm gián đoạn công việc của cả phòng."
+      },
+      {
+        "key": "C",
+        "en": "Leave everything as it is, since the Project will keep working without anyone maintaining it.",
+        "vi": "Để nguyên mọi thứ, vì Project vẫn chạy mà không cần ai duy trì.",
+        "why": "Sai. Instructions và tệp sẽ lỗi thời khi quy định thay đổi mà không ai cập nhật."
+      },
+      {
+        "key": "D",
+        "en": "Name a successor, give them edit access, and hand over what the instructions cover and why.",
+        "vi": "Chọn người kế nhiệm, cấp quyền chỉnh sửa, và bàn giao nội dung instructions cùng lý do.",
+        "why": "Đúng. Project dùng chung cần người phụ trách rõ ràng để tiếp tục bảo trì."
+      }
+    ],
+    "answer": [
+      "D"
+    ],
+    "keywords": [
+      {
+        "stem": "She is moving to another department next week",
+        "option": "Name a successor, give them edit access"
+      }
+    ],
+    "tip": "Đề có \"người duy trì Project dùng chung sắp rời đi\" thì chọn \"chọn người kế nhiệm, cấp quyền sửa, bàn giao\".",
+    "asks": "Bàn giao trách nhiệm bảo trì Project dùng chung.",
+    "lessonRef": "projects-skills/shared-templates",
+    "trapTags": [
+      "partial-fix",
+      "overengineering"
+    ],
+    "sources": [
+      {
+        "title": "Manage project visibility and sharing",
+        "url": "https://support.claude.com/en/articles/9519189-manage-project-visibility-and-sharing"
+      },
+      {
+        "title": "How can I create and manage projects?",
+        "url": "https://support.claude.com/en/articles/9519177-how-can-i-create-and-manage-projects"
+      }
+    ],
+    "source": "ai"
+  },
+  {
+    "id": "ccao-f-ai-130",
+    "cert": "CCAO-F",
+    "domain": "projects-skills",
+    "type": "single",
+    "stem": {
+      "en": "A customer service team wants every agent's Claude-drafted replies to follow the same greeting, sign-off, and escalation wording. One agent suggests that each person simply tell Claude these rules so Memory picks them up. What is the better approach?",
+      "vi": "Một nhóm chăm sóc khách hàng muốn mọi phản hồi do Claude soạn của từng nhân viên theo cùng lời chào, lời kết và câu chuyển cấp. Một nhân viên đề xuất mỗi người tự nói các quy tắc này với Claude để Memory ghi nhớ. Cách nào tốt hơn?"
+    },
+    "options": [
+      {
+        "key": "A",
+        "en": "Have each agent tell Claude the rules once, since Memory will then apply them in every chat.",
+        "vi": "Để từng nhân viên nói quy tắc với Claude một lần, vì Memory sẽ áp dụng ở mọi chat.",
+        "why": "Sai. Memory là của từng người; mỗi người có thể ghi nhớ khác nhau và khó cập nhật đồng loạt."
+      },
+      {
+        "key": "B",
+        "en": "Put the rules in the instructions of a shared team Project, so every agent works from the same version.",
+        "vi": "Đưa quy tắc vào instructions của một Project chung của nhóm, để mọi người dùng cùng một phiên bản.",
+        "why": "Đúng. Quy tắc chung cho cả nhóm nên nằm ở một chỗ dùng chung, cập nhật một lần cho tất cả."
+      },
+      {
+        "key": "C",
+        "en": "Ask agents to add the rules to their personal preferences, each in their own words.",
+        "vi": "Nhờ nhân viên thêm quy tắc vào personal preferences, mỗi người tự diễn đạt.",
+        "why": "Sai. Mỗi người một cách viết, không đảm bảo câu chữ thống nhất."
+      },
+      {
+        "key": "D",
+        "en": "Let Claude choose the greeting and sign-off itself, since its default tone is already polite and professional.",
+        "vi": "Để Claude tự chọn lời chào và lời kết, vì giọng mặc định đã lịch sự và chuyên nghiệp.",
+        "why": "Sai. Không đảm bảo câu chữ bắt buộc như câu chuyển cấp."
+      }
+    ],
+    "answer": [
+      "B"
+    ],
+    "keywords": [
+      {
+        "stem": "follow the same greeting, sign-off, and escalation wording",
+        "option": "shared team Project"
+      }
+    ],
+    "tip": "Đề có \"quy tắc chung cho cả nhóm\" thì chọn Project dùng chung; Memory và preferences là của từng người.",
+    "asks": "Nơi đặt quy tắc chung cho cả nhóm.",
+    "lessonRef": "projects-skills/project-instructions",
+    "trapTags": [
+      "wrong-feature",
+      "partial-fix"
+    ],
+    "sources": [
+      {
+        "title": "How can I create and manage projects?",
+        "url": "https://support.claude.com/en/articles/9519177-how-can-i-create-and-manage-projects"
+      },
+      {
+        "title": "Use chat search and memory",
+        "url": "https://support.claude.com/en/articles/11817273-use-claude-s-chat-search-and-memory-to-build-on-previous-context"
+      }
+    ],
+    "source": "ai"
   }
 ]

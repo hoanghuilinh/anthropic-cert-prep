@@ -898,5 +898,201 @@
       }
     ],
     "source": "ai"
+  },
+  {
+    "id": "ccao-f-ai-144",
+    "cert": "CCAO-F",
+    "domain": "responsible-use",
+    "type": "single",
+    "stem": {
+      "en": "A new employee asks whether pasting internal project documents into the company's Claude Team workspace means Anthropic will use them to train its public models. Which answer is most accurate?",
+      "vi": "Một nhân viên mới hỏi việc dán tài liệu dự án nội bộ vào workspace Claude Team của công ty có khiến Anthropic dùng chúng để huấn luyện model công khai không. Câu trả lời nào chính xác nhất?"
+    },
+    "options": [
+      {
+        "key": "A",
+        "en": "Yes, every message on any plan is used for training unless each user opts out one chat at a time.",
+        "vi": "Có, mọi tin nhắn trên mọi gói đều được dùng để huấn luyện trừ khi từng người tắt cho từng chat.",
+        "why": "Sai. Gói thương mại không dùng dữ liệu để huấn luyện theo mặc định."
+      },
+      {
+        "key": "B",
+        "en": "Under commercial terms, Anthropic does not train on this data by default; company data rules still apply.",
+        "vi": "Theo điều khoản thương mại, Anthropic không dùng dữ liệu này để huấn luyện theo mặc định; quy định dữ liệu của công ty vẫn áp dụng.",
+        "why": "Đúng. Dữ liệu trên gói thương mại không dùng để huấn luyện theo mặc định; nhân viên vẫn phải theo chính sách nội bộ."
+      },
+      {
+        "key": "C",
+        "en": "No, so any document at all can be pasted into the workspace without checking company policy.",
+        "vi": "Không, nên tài liệu nào cũng dán vào workspace được mà không cần xem chính sách công ty.",
+        "why": "Sai. Không dùng để huấn luyện không có nghĩa bỏ qua chính sách phân loại dữ liệu."
+      },
+      {
+        "key": "D",
+        "en": "Only documents uploaded as files are used for training, while text pasted directly into the chat is never stored.",
+        "vi": "Chỉ tài liệu tải lên dạng tệp mới bị dùng để huấn luyện, còn văn bản dán thẳng vào chat không bao giờ được lưu.",
+        "why": "Sai. Phân biệt tệp với văn bản dán là không đúng; \"never\" là từ tuyệt đối."
+      }
+    ],
+    "answer": [
+      "B"
+    ],
+    "keywords": [
+      {
+        "stem": "the company's Claude Team workspace",
+        "option": "Under commercial terms"
+      }
+    ],
+    "tip": "Gói thương mại (Team, Enterprise): không dùng dữ liệu để huấn luyện theo mặc định, nhưng vẫn phải theo chính sách dữ liệu của công ty.",
+    "asks": "Hiểu đúng việc dùng dữ liệu trên gói thương mại.",
+    "lessonRef": "responsible-use/data-minimization",
+    "trapTags": [
+      "absolute-wording",
+      "skip-governance"
+    ],
+    "sources": [
+      {
+        "title": "Commercial Terms",
+        "url": "https://www.anthropic.com/legal/commercial-terms"
+      },
+      {
+        "title": "Does Anthropic act as a data processor or controller?",
+        "url": "https://support.claude.com/en/articles/9267385-does-anthropic-act-as-a-data-processor-or-controller"
+      }
+    ],
+    "source": "ai"
+  },
+  {
+    "id": "ccao-f-ai-145",
+    "cert": "CCAO-F",
+    "domain": "responsible-use",
+    "type": "single",
+    "stem": {
+      "en": "A recruiter asks Claude to draft a job ad for a warehouse supervisor. The draft says the company wants a \"young, energetic team player who fits our culture.\" The ad will be posted publicly next week. What should the recruiter do?",
+      "vi": "Một chuyên viên tuyển dụng nhờ Claude soạn tin tuyển giám sát kho. Bản nháp ghi công ty cần \"người trẻ, năng động, có tinh thần đồng đội, hợp văn hoá công ty.\" Tin sẽ đăng công khai tuần sau. Chuyên viên nên làm gì?"
+    },
+    "options": [
+      {
+        "key": "A",
+        "en": "Post it as written, since the wording came from Claude rather than from anyone working at the company.",
+        "vi": "Đăng nguyên văn, vì câu chữ do Claude viết chứ không phải ai trong công ty.",
+        "why": "Sai. Công ty chịu trách nhiệm cho nội dung mình đăng, dù AI soạn."
+      },
+      {
+        "key": "B",
+        "en": "Ask Claude whether the ad is fair, and post it if Claude says there is no problem.",
+        "vi": "Hỏi Claude tin có công bằng không, và đăng nếu Claude nói không có vấn đề.",
+        "why": "Sai. Để Claude tự đánh giá thay vì người có trách nhiệm xem lại."
+      },
+      {
+        "key": "C",
+        "en": "Replace the age-related wording with job-related requirements, and have HR review it before posting.",
+        "vi": "Thay cụm từ liên quan tuổi bằng yêu cầu gắn với công việc, và để phòng nhân sự xem lại trước khi đăng.",
+        "why": "Đúng. \"Trẻ\" có thể phân biệt theo tuổi; sửa thành tiêu chí công việc và để người có chuyên môn duyệt."
+      },
+      {
+        "key": "D",
+        "en": "Keep the wording but add \"all ages welcome\" in small print at the end of the ad.",
+        "vi": "Giữ câu chữ nhưng thêm \"chào đón mọi độ tuổi\" bằng chữ nhỏ cuối tin.",
+        "why": "Sai. Câu mang tính phân biệt vẫn còn ở phần chính của tin."
+      }
+    ],
+    "answer": [
+      "C"
+    ],
+    "keywords": [
+      {
+        "stem": "young, energetic team player",
+        "option": "Replace the age-related wording with job-related requirements"
+      }
+    ],
+    "tip": "Đề có \"nội dung AI soạn có thể phân biệt đối xử\" thì chọn \"sửa theo tiêu chí công việc + người có chuyên môn duyệt\".",
+    "asks": "Xử lý ngôn ngữ thiên lệch trong nội dung công khai.",
+    "lessonRef": "responsible-use/human-oversight",
+    "trapTags": [
+      "ai-self-check",
+      "partial-fix"
+    ],
+    "sources": [
+      {
+        "title": "Evaluating and mitigating discrimination in language model decisions",
+        "url": "https://www.anthropic.com/research/evaluating-and-mitigating-discrimination-in-language-model-decisions"
+      },
+      {
+        "title": "Usage Policy",
+        "url": "https://www.anthropic.com/legal/aup"
+      }
+    ],
+    "source": "ai"
+  },
+  {
+    "id": "ccao-f-ai-146",
+    "cert": "CCAO-F",
+    "domain": "responsible-use",
+    "type": "multi",
+    "stem": {
+      "en": "A team lead wants to set review levels that match the risk of each task. Which TWO uses of Claude are reasonable to use with only a quick read-through, because mistakes are low-impact and easy to fix? (Choose two.)",
+      "vi": "Một trưởng nhóm muốn đặt mức rà soát tương xứng rủi ro của từng việc. HAI cách dùng Claude nào hợp lý khi chỉ đọc lướt qua, vì lỗi ít ảnh hưởng và dễ sửa? (Chọn hai.)"
+    },
+    "options": [
+      {
+        "key": "A",
+        "en": "Brainstorming possible themes for the team's internal quarterly offsite.",
+        "vi": "Brainstorm các chủ đề cho buổi offsite nội bộ hằng quý của nhóm.",
+        "why": "Đúng. Ý tưởng nội bộ, sai thì chỉ cần bỏ qua."
+      },
+      {
+        "key": "B",
+        "en": "Drafting the revenue figures for a press release going out to investors.",
+        "vi": "Soạn số liệu doanh thu cho thông cáo báo chí gửi nhà đầu tư.",
+        "why": "Sai. Số liệu công khai cho nhà đầu tư có hệ quả lớn, cần kiểm kỹ."
+      },
+      {
+        "key": "C",
+        "en": "Writing a formal legal notice that will be sent to a tenant.",
+        "vi": "Viết thông báo pháp lý chính thức gửi người thuê nhà.",
+        "why": "Sai. Văn bản pháp lý cần người có chuyên môn xem kỹ."
+      },
+      {
+        "key": "D",
+        "en": "Drafting a first agenda for next week's internal team meeting.",
+        "vi": "Soạn chương trình nháp cho cuộc họp nội bộ tuần sau.",
+        "why": "Đúng. Rủi ro thấp, dễ chỉnh trước hoặc trong buổi họp."
+      },
+      {
+        "key": "E",
+        "en": "Answering a patient's question about combining two medicines.",
+        "vi": "Trả lời câu hỏi của bệnh nhân về việc dùng chung hai loại thuốc.",
+        "why": "Sai. Thông tin sức khoẻ có thể gây hại, cần người có chuyên môn."
+      }
+    ],
+    "answer": [
+      "A",
+      "D"
+    ],
+    "keywords": [
+      {
+        "stem": "low-impact and easy to fix",
+        "option": "Brainstorming possible themes"
+      },
+      {
+        "stem": "quick read-through",
+        "option": "first agenda"
+      }
+    ],
+    "tip": "Mức kiểm tra tương xứng rủi ro: việc nội bộ, dễ sửa thì đọc lướt; công khai, pháp lý, sức khoẻ, tài chính thì cần người có chuyên môn.",
+    "asks": "Hai việc rủi ro thấp chỉ cần rà soát nhẹ.",
+    "lessonRef": "responsible-use/human-oversight",
+    "trapTags": [
+      "excessive-review",
+      "remove-human-review"
+    ],
+    "sources": [
+      {
+        "title": "Usage Policy",
+        "url": "https://www.anthropic.com/legal/aup"
+      }
+    ],
+    "source": "ai"
   }
 ]

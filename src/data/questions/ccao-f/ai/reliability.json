@@ -1453,5 +1453,331 @@
       }
     ],
     "source": "ai"
+  },
+  {
+    "id": "ccao-f-ai-131",
+    "cert": "CCAO-F",
+    "domain": "reliability",
+    "type": "single",
+    "stem": {
+      "en": "No connectors are enabled in a user's chat. After drafting a meeting summary, Claude writes: \"I've emailed this summary to your team and saved a copy to the shared drive.\" What should the user conclude?",
+      "vi": "Chat của một người dùng không bật connector nào. Sau khi soạn bản tóm tắt cuộc họp, Claude viết: \"Tôi đã gửi email bản tóm tắt này cho nhóm của bạn và lưu một bản vào ổ chung.\" Người dùng nên kết luận gì?"
+    },
+    "options": [
+      {
+        "key": "A",
+        "en": "It is false: with no connected tool, Claude cannot send emails or save files, so she must send it.",
+        "vi": "Khẳng định đó sai: không có công cụ kết nối thì Claude không gửi email hay lưu tệp được, nên cô phải tự gửi.",
+        "why": "Đúng. Claude đôi khi khẳng định sai là đã làm việc bên ngoài; không có công cụ thì không thể làm."
+      },
+      {
+        "key": "B",
+        "en": "The summary was sent, because Claude stated clearly and specifically what it had done.",
+        "vi": "Bản tóm tắt đã được gửi, vì Claude nói rõ ràng và cụ thể việc nó đã làm.",
+        "why": "Sai. Câu chữ cụ thể không chứng minh hành động đã xảy ra."
+      },
+      {
+        "key": "C",
+        "en": "The email probably went to her team's spam folders, so she should ask everyone to check there first.",
+        "vi": "Email có lẽ rơi vào thư rác của nhóm, nên cô nên nhờ mọi người kiểm tra ở đó trước.",
+        "why": "Sai. Không có email nào được gửi; tìm trong thư rác chỉ mất thời gian."
+      },
+      {
+        "key": "D",
+        "en": "She should ask Claude to confirm the email was delivered and trust its answer.",
+        "vi": "Cô nên hỏi Claude xác nhận email đã đến nơi và tin câu trả lời.",
+        "why": "Sai. Để Claude tự xác nhận một hành động nó không thể làm."
+      }
+    ],
+    "answer": [
+      "A"
+    ],
+    "keywords": [
+      {
+        "stem": "No connectors are enabled",
+        "option": "Claude cannot send emails"
+      }
+    ],
+    "tip": "Đề có \"Claude nói đã gửi email, lưu tệp\" mà không có công cụ thì chọn \"khẳng định sai, tự làm\".",
+    "asks": "Nhận ra khẳng định sai về hành động bên ngoài.",
+    "lessonRef": "reliability/reducing-hallucinations",
+    "trapTags": [
+      "ai-self-check",
+      "plausible-but-unrelated"
+    ],
+    "sources": [
+      {
+        "title": "Claude is producing links that don't work and falsely claiming that it has sent emails or produced external documents",
+        "url": "https://support.claude.com/en/articles/8241188-claude-is-producing-links-that-don-t-work-and-falsely-claiming-that-it-has-sent-emails-or-produced-external-documents-what-s-going-on"
+      },
+      {
+        "title": "Claude is providing incorrect or misleading responses",
+        "url": "https://support.claude.com/en/articles/8525154-claude-is-providing-incorrect-or-misleading-responses-what-s-going-on"
+      }
+    ],
+    "source": "ai"
+  },
+  {
+    "id": "ccao-f-ai-132",
+    "cert": "CCAO-F",
+    "domain": "reliability",
+    "type": "single",
+    "stem": {
+      "en": "Using code execution on an uploaded sales file, Claude produced a chart showing that one store's March revenue was ten times higher than any other month. The analyst plans to present the chart to regional managers tomorrow. What should she do first?",
+      "vi": "Dùng code execution trên tệp doanh số đã tải lên, Claude tạo biểu đồ cho thấy doanh thu tháng Ba của một cửa hàng cao gấp mười lần mọi tháng khác. Chuyên viên phân tích định trình bày biểu đồ cho các quản lý vùng vào ngày mai. Cô nên làm gì trước tiên?"
+    },
+    "options": [
+      {
+        "key": "A",
+        "en": "Present it as is, since a chart made by running code on the data cannot contain errors.",
+        "vi": "Trình bày nguyên trạng, vì biểu đồ tạo bằng code chạy trên dữ liệu thì không thể sai.",
+        "why": "Sai. Code tính đúng nhưng dữ liệu đầu vào có thể sai, ví dụ nhập nhầm số."
+      },
+      {
+        "key": "B",
+        "en": "Remove March from the chart so the unusual value does not distract the managers.",
+        "vi": "Bỏ tháng Ba khỏi biểu đồ để giá trị bất thường không làm các quản lý phân tâm.",
+        "why": "Sai. Che dữ liệu thay vì tìm hiểu nguyên nhân."
+      },
+      {
+        "key": "C",
+        "en": "Ask Claude to show the rows behind the March figure, and check them for entry errors in the source file.",
+        "vi": "Nhờ Claude hiện các dòng dữ liệu tạo nên số tháng Ba, rồi kiểm tra lỗi nhập trong tệp gốc.",
+        "why": "Đúng. Giá trị bất thường cần truy về dữ liệu gốc trước khi trình bày."
+      },
+      {
+        "key": "D",
+        "en": "Ask Claude to smooth the chart with a moving average so that the March spike looks less extreme to managers.",
+        "vi": "Nhờ Claude làm mượt biểu đồ bằng trung bình trượt để đỉnh tháng Ba bớt nổi bật với các quản lý.",
+        "why": "Sai. Làm đẹp biểu đồ không cho biết số liệu có đúng không."
+      }
+    ],
+    "answer": [
+      "C"
+    ],
+    "keywords": [
+      {
+        "stem": "ten times higher than any other month",
+        "option": "show the rows behind the March figure"
+      }
+    ],
+    "tip": "Đề có \"số liệu bất thường trong kết quả phân tích\" thì chọn \"truy về dữ liệu gốc để kiểm\".",
+    "asks": "Kiểm tra giá trị bất thường trước khi trình bày.",
+    "lessonRef": "reliability/verify-against-source",
+    "trapTags": [
+      "ai-self-check",
+      "partial-fix"
+    ],
+    "sources": [
+      {
+        "title": "Claude is providing incorrect or misleading responses",
+        "url": "https://support.claude.com/en/articles/8525154-claude-is-providing-incorrect-or-misleading-responses-what-s-going-on"
+      },
+      {
+        "title": "Create and edit files with Claude",
+        "url": "https://support.claude.com/en/articles/12111783-create-and-edit-files-with-claude"
+      }
+    ],
+    "source": "ai"
+  },
+  {
+    "id": "ccao-f-ai-133",
+    "cert": "CCAO-F",
+    "domain": "reliability",
+    "type": "multi",
+    "stem": {
+      "en": "An analyst is reviewing a Research report on electric delivery vans before using it in a purchasing decision. Which TWO findings are the strongest signs that parts of the report need more verification? (Choose two.)",
+      "vi": "Một chuyên viên đang xem lại báo cáo Research về xe giao hàng chạy điện trước khi dùng cho quyết định mua sắm. HAI phát hiện nào là dấu hiệu mạnh nhất cho thấy một số phần của báo cáo cần kiểm chứng thêm? (Chọn hai.)"
+    },
+    "options": [
+      {
+        "key": "A",
+        "en": "The report is long and organized with clear headings and summary tables.",
+        "vi": "Báo cáo dài, có tiêu đề rõ ràng và bảng tóm tắt.",
+        "why": "Sai. Trình bày tốt không nói gì về độ chính xác."
+      },
+      {
+        "key": "B",
+        "en": "A key battery-range claim links to a source page that does not mention battery range at all.",
+        "vi": "Một khẳng định quan trọng về quãng đường pin dẫn tới trang nguồn hoàn toàn không nhắc tới quãng đường pin.",
+        "why": "Đúng. Nguồn không hỗ trợ khẳng định là dấu hiệu rõ cần kiểm lại."
+      },
+      {
+        "key": "C",
+        "en": "The report uses some technical terms that the analyst had to look up.",
+        "vi": "Báo cáo dùng vài thuật ngữ kỹ thuật mà chuyên viên phải tra thêm.",
+        "why": "Sai. Thuật ngữ khó không phải dấu hiệu sai."
+      },
+      {
+        "key": "D",
+        "en": "Most cost figures come from a single manufacturer's marketing pages.",
+        "vi": "Phần lớn số liệu chi phí lấy từ trang quảng cáo của một nhà sản xuất duy nhất.",
+        "why": "Đúng. Nguồn một chiều, mang tính quảng cáo cần được đối chiếu với nguồn độc lập."
+      },
+      {
+        "key": "E",
+        "en": "The report took several minutes to finish instead of a few seconds.",
+        "vi": "Báo cáo mất vài phút mới xong thay vì vài giây.",
+        "why": "Sai. Research vốn mất vài phút; thời gian không phải dấu hiệu sai."
+      }
+    ],
+    "answer": [
+      "B",
+      "D"
+    ],
+    "keywords": [
+      {
+        "stem": "need more verification",
+        "option": "does not mention battery range at all"
+      },
+      {
+        "stem": "before using it in a purchasing decision",
+        "option": "single manufacturer's marketing pages"
+      }
+    ],
+    "tip": "Báo cáo cần kiểm thêm khi: nguồn không hỗ trợ khẳng định, hoặc nguồn một chiều mang tính quảng cáo.",
+    "asks": "Hai dấu hiệu báo cáo Research cần kiểm chứng thêm.",
+    "lessonRef": "reliability/verify-against-source",
+    "trapTags": [
+      "plausible-but-unrelated"
+    ],
+    "sources": [
+      {
+        "title": "Use Research on Claude",
+        "url": "https://support.claude.com/en/articles/11088861-use-research-on-claude"
+      },
+      {
+        "title": "Claude is providing incorrect or misleading responses",
+        "url": "https://support.claude.com/en/articles/8525154-claude-is-providing-incorrect-or-misleading-responses-what-s-going-on"
+      }
+    ],
+    "source": "ai"
+  },
+  {
+    "id": "ccao-f-ai-134",
+    "cert": "CCAO-F",
+    "domain": "reliability",
+    "type": "single",
+    "stem": {
+      "en": "A procurement team uses Claude to sort supplier invoices into five spending categories. When the same invoice is run in different chats, it sometimes lands in different categories, especially invoices that mix goods and services. What change most improves consistency?",
+      "vi": "Một nhóm mua sắm dùng Claude phân loại hoá đơn nhà cung cấp vào năm nhóm chi tiêu. Khi chạy cùng một hoá đơn ở các chat khác nhau, đôi khi nó rơi vào nhóm khác nhau, nhất là hoá đơn lẫn cả hàng hoá và dịch vụ. Thay đổi nào cải thiện tính nhất quán nhiều nhất?"
+    },
+    "options": [
+      {
+        "key": "A",
+        "en": "Run every invoice three times and keep whichever category appears most often.",
+        "vi": "Chạy mỗi hoá đơn ba lần và giữ nhóm xuất hiện nhiều nhất.",
+        "why": "Sai. Tốn gấp ba mà không sửa nguyên nhân là tiêu chí mơ hồ."
+      },
+      {
+        "key": "B",
+        "en": "Switch to the most capable model and turn on extended thinking for every invoice it classifies.",
+        "vi": "Đổi sang model mạnh nhất và bật extended thinking cho mọi hoá đơn cần phân loại.",
+        "why": "Sai. Không có định nghĩa rõ thì model nào cũng phải tự đoán ở ca lưng chừng."
+      },
+      {
+        "key": "C",
+        "en": "Ask Claude to be more consistent and to avoid changing its mind between chats.",
+        "vi": "Bảo Claude nhất quán hơn và đừng đổi ý giữa các chat.",
+        "why": "Sai. Claude không thấy các chat khác; lời nhắc không thay được tiêu chí."
+      },
+      {
+        "key": "D",
+        "en": "Define each category with clear criteria and add worked examples, including mixed invoices.",
+        "vi": "Định nghĩa từng nhóm bằng tiêu chí rõ ràng và thêm ví dụ mẫu, gồm cả hoá đơn lẫn lộn.",
+        "why": "Đúng. Tiêu chí rõ và ví dụ cho ca khó là cách được khuyến nghị để tăng tính nhất quán."
+      }
+    ],
+    "answer": [
+      "D"
+    ],
+    "keywords": [
+      {
+        "stem": "especially invoices that mix goods and services",
+        "option": "including mixed invoices"
+      }
+    ],
+    "tip": "Đề có \"kết quả phân loại không nhất quán\" thì chọn \"tiêu chí rõ + ví dụ cho ca khó\".",
+    "asks": "Tăng tính nhất quán của tác vụ phân loại.",
+    "lessonRef": "reliability/testing-prompts",
+    "trapTags": [
+      "wrong-layer",
+      "overengineering"
+    ],
+    "sources": [
+      {
+        "title": "Claude Platform documentation: Increase output consistency",
+        "url": "https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/increase-consistency"
+      },
+      {
+        "title": "Claude Platform documentation: Prompting best practices",
+        "url": "https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices"
+      }
+    ],
+    "source": "ai"
+  },
+  {
+    "id": "ccao-f-ai-135",
+    "cert": "CCAO-F",
+    "domain": "reliability",
+    "type": "single",
+    "stem": {
+      "en": "A company uses Claude to produce about 500 internal meeting summaries a week. Most are routine, but a few cover board meetings and legal matters. Reviewing every summary in full is not realistic. Which review approach is most sensible?",
+      "vi": "Một công ty dùng Claude tạo khoảng 500 bản tóm tắt cuộc họp nội bộ mỗi tuần. Phần lớn là họp thường lệ, nhưng một số là họp hội đồng quản trị và vấn đề pháp lý. Xem lại toàn bộ mọi bản là không khả thi. Cách rà soát nào hợp lý nhất?"
+    },
+    "options": [
+      {
+        "key": "A",
+        "en": "Skip review entirely, since most summaries are routine and staff can report any problems.",
+        "vi": "Bỏ hẳn rà soát, vì phần lớn là họp thường lệ và nhân viên có thể báo lỗi.",
+        "why": "Sai. Các bản về hội đồng và pháp lý có rủi ro cao, cần người kiểm."
+      },
+      {
+        "key": "B",
+        "en": "Review every board and legal summary in full, and check a regular random sample of the routine ones.",
+        "vi": "Xem kỹ mọi bản về hội đồng và pháp lý, và kiểm tra ngẫu nhiên định kỳ một phần các bản thường lệ.",
+        "why": "Đúng. Mức kiểm tra tương xứng rủi ro: kiểm hết ca rủi ro cao, lấy mẫu ca thường lệ."
+      },
+      {
+        "key": "C",
+        "en": "Ask Claude to add a confidence score to every summary, and review only the ones with the lowest scores.",
+        "vi": "Nhờ Claude chấm điểm tự tin cho mỗi bản, và chỉ xem những bản có điểm thấp nhất.",
+        "why": "Sai. Điểm tự tin do Claude tự chấm không đáng tin để chọn bản cần kiểm."
+      },
+      {
+        "key": "D",
+        "en": "Pause the whole process until the team can review all 500 summaries every week.",
+        "vi": "Tạm dừng cả quy trình cho đến khi nhóm xem được hết 500 bản mỗi tuần.",
+        "why": "Sai. Kiểm tra quá mức với phần việc rủi ro thấp."
+      }
+    ],
+    "answer": [
+      "B"
+    ],
+    "keywords": [
+      {
+        "stem": "Reviewing every summary in full is not realistic",
+        "option": "check a regular random sample of the routine ones"
+      }
+    ],
+    "tip": "Đề có \"khối lượng lớn, rủi ro không đều\" thì chọn \"kiểm hết ca rủi ro cao, lấy mẫu ca thường\".",
+    "asks": "Thiết kế rà soát tương xứng rủi ro.",
+    "lessonRef": "reliability/testing-prompts",
+    "trapTags": [
+      "remove-human-review",
+      "excessive-review",
+      "ai-self-check"
+    ],
+    "sources": [
+      {
+        "title": "Develop tests",
+        "url": "https://platform.claude.com/docs/en/test-and-evaluate/develop-tests"
+      },
+      {
+        "title": "Claude is providing incorrect or misleading responses",
+        "url": "https://support.claude.com/en/articles/8525154-claude-is-providing-incorrect-or-misleading-responses-what-s-going-on"
+      }
+    ],
+    "source": "ai"
   }
 ]

@@ -1357,5 +1357,259 @@
       }
     ],
     "source": "ai"
+  },
+  {
+    "id": "ccao-f-ai-136",
+    "cert": "CCAO-F",
+    "domain": "features",
+    "type": "single",
+    "stem": {
+      "en": "After a planning workshop, a facilitator has photos of three whiteboards covered in handwritten notes and sticky notes. She wants a typed, organized summary of the ideas. What is the most effective approach?",
+      "vi": "Sau một buổi workshop lập kế hoạch, người điều phối có ảnh chụp ba bảng trắng đầy ghi chú viết tay và giấy nhớ. Cô muốn một bản tóm tắt đánh máy, có tổ chức về các ý tưởng. Cách hiệu quả nhất là gì?"
+    },
+    "options": [
+      {
+        "key": "A",
+        "en": "Retype all the notes herself first, because Claude can only work with text it is given.",
+        "vi": "Tự gõ lại toàn bộ ghi chú trước, vì Claude chỉ làm việc được với văn bản.",
+        "why": "Sai. Claude đọc được hình ảnh tải lên; gõ lại là không cần thiết."
+      },
+      {
+        "key": "B",
+        "en": "Upload the photos, ask Claude to transcribe and group the ideas, then check any hard-to-read words.",
+        "vi": "Tải ảnh lên, nhờ Claude chép lại và nhóm các ý tưởng, rồi kiểm tra những chữ khó đọc.",
+        "why": "Đúng. Claude đọc được ảnh; chữ viết tay có thể bị đọc sai nên cần kiểm chỗ khó đọc."
+      },
+      {
+        "key": "C",
+        "en": "Turn on Research so Claude can find similar workshop results online and use them to fill in unclear notes.",
+        "vi": "Bật Research để Claude tìm kết quả workshop tương tự trên mạng và dùng chúng lấp các ghi chú không rõ.",
+        "why": "Sai. Lấp ghi chú bằng nội dung từ nơi khác là bịa ý của nhóm."
+      },
+      {
+        "key": "D",
+        "en": "Describe the whiteboards from memory and ask Claude to turn her description into a summary.",
+        "vi": "Tự mô tả lại các bảng theo trí nhớ và nhờ Claude biến mô tả đó thành bản tóm tắt.",
+        "why": "Sai. Dễ sót ý; ảnh gốc đã có sẵn."
+      }
+    ],
+    "answer": [
+      "B"
+    ],
+    "keywords": [
+      {
+        "stem": "photos of three whiteboards",
+        "option": "Upload the photos"
+      }
+    ],
+    "tip": "Đề có \"ảnh chụp ghi chú, bảng trắng\" thì chọn \"tải ảnh lên cho Claude đọc, kiểm chỗ khó đọc\".",
+    "asks": "Dùng khả năng đọc hình ảnh của Claude.",
+    "lessonRef": "features/code-execution-and-files",
+    "trapTags": [
+      "outdated-practice",
+      "wrong-feature"
+    ],
+    "sources": [
+      {
+        "title": "Upload files to Claude",
+        "url": "https://support.claude.com/en/articles/8241126-upload-files-to-claude"
+      }
+    ],
+    "source": "ai"
+  },
+  {
+    "id": "ccao-f-ai-137",
+    "cert": "CCAO-F",
+    "domain": "features",
+    "type": "single",
+    "stem": {
+      "en": "A sales analyst built an interactive artifact showing this quarter's revenue by client, using internal figures. A colleague in the same company wants to see it. Which way of sharing is most appropriate?",
+      "vi": "Một chuyên viên phân tích bán hàng dựng một artifact tương tác hiển thị doanh thu quý này theo khách hàng, dùng số liệu nội bộ. Một đồng nghiệp cùng công ty muốn xem. Cách chia sẻ nào phù hợp nhất?"
+    },
+    "options": [
+      {
+        "key": "A",
+        "en": "Publish the artifact to get a public link, since only people who receive the link will open it.",
+        "vi": "Publish artifact để lấy link công khai, vì chỉ ai nhận link mới mở.",
+        "why": "Sai. Link công khai ai có cũng mở được; dữ liệu nội bộ có thể lọt ra ngoài."
+      },
+      {
+        "key": "B",
+        "en": "Take screenshots of the artifact and post them in a large public channel where the colleague is a member.",
+        "vi": "Chụp màn hình artifact và đăng vào một kênh công khai đông người có đồng nghiệp tham gia.",
+        "why": "Sai. Đưa dữ liệu nội bộ vào nơi nhiều người không liên quan thấy được."
+      },
+      {
+        "key": "C",
+        "en": "Copy the underlying figures into a personal email account and forward them to the colleague.",
+        "vi": "Chép số liệu gốc vào email cá nhân rồi chuyển tiếp cho đồng nghiệp.",
+        "why": "Sai. Đưa dữ liệu công việc ra tài khoản cá nhân, ngoài kiểm soát của công ty."
+      },
+      {
+        "key": "D",
+        "en": "Share it within the organization, for example through a shared Project, rather than as a public link.",
+        "vi": "Chia sẻ trong phạm vi tổ chức, ví dụ qua Project dùng chung, thay vì link công khai.",
+        "why": "Đúng. Nội dung có dữ liệu nội bộ nên chỉ chia sẻ trong tổ chức."
+      }
+    ],
+    "answer": [
+      "D"
+    ],
+    "keywords": [
+      {
+        "stem": "using internal figures",
+        "option": "Share it within the organization"
+      }
+    ],
+    "tip": "Đề có \"artifact chứa dữ liệu nội bộ\" thì chọn \"chia sẻ trong tổ chức\", không publish công khai.",
+    "asks": "Chia sẻ artifact có dữ liệu nội bộ.",
+    "lessonRef": "features/artifacts",
+    "trapTags": [
+      "misread-constraint",
+      "skip-governance"
+    ],
+    "sources": [
+      {
+        "title": "What are artifacts and how do I use them",
+        "url": "https://support.claude.com/en/articles/17153992-what-are-artifacts-and-how-do-i-use-them"
+      },
+      {
+        "title": "Manage project visibility and sharing",
+        "url": "https://support.claude.com/en/articles/9519189-manage-project-visibility-and-sharing"
+      }
+    ],
+    "source": "ai"
+  },
+  {
+    "id": "ccao-f-ai-138",
+    "cert": "CCAO-F",
+    "domain": "features",
+    "type": "multi",
+    "stem": {
+      "en": "Web search is turned off in a chat. Which TWO requests can Claude still handle well without any tools? (Choose two.)",
+      "vi": "Web search đang tắt trong một chat. HAI yêu cầu nào Claude vẫn xử lý tốt mà không cần công cụ nào? (Chọn hai.)"
+    },
+    "options": [
+      {
+        "key": "A",
+        "en": "Explain the difference between gross margin and net margin for a new team member.",
+        "vi": "Giải thích khác biệt giữa biên lợi nhuận gộp và biên lợi nhuận ròng cho nhân viên mới.",
+        "why": "Đúng. Kiến thức nền ổn định, không cần thông tin mới."
+      },
+      {
+        "key": "B",
+        "en": "Report this morning's share price of a listed competitor.",
+        "vi": "Cho biết giá cổ phiếu sáng nay của một đối thủ niêm yết.",
+        "why": "Sai. Dữ liệu trong ngày cần web search."
+      },
+      {
+        "key": "C",
+        "en": "List the speakers confirmed this week for an upcoming industry conference.",
+        "vi": "Liệt kê diễn giả được xác nhận tuần này cho một hội nghị ngành sắp tới.",
+        "why": "Sai. Thông tin mới cần tra cứu."
+      },
+      {
+        "key": "D",
+        "en": "Turn a pasted list of rough bullet points into a polished paragraph.",
+        "vi": "Biến một danh sách gạch đầu dòng thô được dán vào thành đoạn văn hoàn chỉnh.",
+        "why": "Đúng. Chỉ dùng nội dung người dùng đưa vào."
+      },
+      {
+        "key": "E",
+        "en": "Check whether a supplier's website announced new prices yesterday.",
+        "vi": "Kiểm tra website nhà cung cấp có công bố giá mới hôm qua không.",
+        "why": "Sai. Cần truy cập web."
+      }
+    ],
+    "answer": [
+      "A",
+      "D"
+    ],
+    "keywords": [
+      {
+        "stem": "without any tools",
+        "option": "Explain the difference between gross margin and net margin"
+      },
+      {
+        "stem": "handle well",
+        "option": "polished paragraph"
+      }
+    ],
+    "tip": "Không cần công cụ: kiến thức nền ổn định, xử lý nội dung người dùng đưa. Cần web search: tin trong ngày, mới công bố.",
+    "asks": "Hai yêu cầu không cần công cụ.",
+    "lessonRef": "features/research-vs-web-search",
+    "trapTags": [
+      "wrong-feature"
+    ],
+    "sources": [
+      {
+        "title": "When should I use web search, extended thinking, and Research?",
+        "url": "https://support.claude.com/en/articles/11095361-when-should-i-use-web-search-extended-thinking-and-research"
+      },
+      {
+        "title": "Enable and use web search",
+        "url": "https://support.claude.com/en/articles/10684626-enable-and-use-web-search"
+      }
+    ],
+    "source": "ai"
+  },
+  {
+    "id": "ccao-f-ai-139",
+    "cert": "CCAO-F",
+    "domain": "features",
+    "type": "single",
+    "stem": {
+      "en": "An operations assistant wants to use Claude Cowork to rename and sort several hundred invoice PDFs stored on her computer. Some other folders on the same computer contain personal and HR files. How should she set up the task most safely?",
+      "vi": "Một trợ lý vận hành muốn dùng Claude Cowork để đổi tên và sắp xếp vài trăm tệp hoá đơn PDF trên máy tính. Một số thư mục khác trên cùng máy chứa tệp cá nhân và tệp nhân sự. Cô nên thiết lập công việc thế nào cho an toàn nhất?"
+    },
+    "options": [
+      {
+        "key": "A",
+        "en": "Give Cowork access only to the invoice folder, and review its plan before it moves or deletes anything.",
+        "vi": "Chỉ cho Cowork truy cập thư mục hoá đơn, và xem kế hoạch của nó trước khi nó di chuyển hay xoá gì.",
+        "why": "Đúng. Cấp quyền tối thiểu cần thiết và theo dõi các thao tác khó hoàn tác."
+      },
+      {
+        "key": "B",
+        "en": "Give Cowork access to her whole home folder, so it can find every invoice wherever it is saved.",
+        "vi": "Cho Cowork truy cập toàn bộ thư mục người dùng, để nó tìm được mọi hoá đơn dù lưu ở đâu.",
+        "why": "Sai. Cấp quyền rộng hơn cần thiết, gồm cả tệp nhân sự và cá nhân."
+      },
+      {
+        "key": "C",
+        "en": "Let Cowork run unattended overnight with full access, since renaming and sorting files is a low-risk task.",
+        "vi": "Để Cowork tự chạy qua đêm với toàn quyền, vì đổi tên và sắp xếp tệp là việc rủi ro thấp.",
+        "why": "Sai. Đổi tên, di chuyển hàng loạt có thể khó hoàn tác; không nên cấp toàn quyền rồi bỏ mặc."
+      },
+      {
+        "key": "D",
+        "en": "Copy the HR files into the invoice folder first, so all the documents are handled in one pass.",
+        "vi": "Chép tệp nhân sự vào thư mục hoá đơn trước, để xử lý mọi tài liệu trong một lần.",
+        "why": "Sai. Đưa thêm dữ liệu nhạy cảm vào phạm vi công việc không cần."
+      }
+    ],
+    "answer": [
+      "A"
+    ],
+    "keywords": [
+      {
+        "stem": "Some other folders on the same computer contain personal and HR files",
+        "option": "access only to the invoice folder"
+      }
+    ],
+    "tip": "Đề có \"Cowork làm việc với tệp trên máy\" thì chọn \"chỉ cấp quyền thư mục cần thiết, xem kế hoạch trước thao tác khó hoàn tác\".",
+    "asks": "Thiết lập Cowork an toàn với tệp trên máy.",
+    "lessonRef": "features/code-execution-and-files",
+    "trapTags": [
+      "misread-constraint",
+      "remove-human-review"
+    ],
+    "sources": [
+      {
+        "title": "Claude Help Center: Use Claude Cowork safely",
+        "url": "https://support.claude.com/en/articles/13364135-use-claude-cowork-safely"
+      }
+    ],
+    "source": "ai"
   }
 ]

@@ -1321,5 +1321,268 @@
       }
     ],
     "source": "ai"
+  },
+  {
+    "id": "ccao-f-ai-140",
+    "cert": "CCAO-F",
+    "domain": "prompting",
+    "type": "single",
+    "stem": {
+      "en": "A bid manager wants to use a chain of prompts to answer a 40-page request for proposal (RFP). In which order should the steps run?",
+      "vi": "Một quản lý đấu thầu muốn dùng chuỗi prompt để trả lời một hồ sơ mời thầu (RFP) dài 40 trang. Các bước nên chạy theo thứ tự nào?"
+    },
+    "steps": [
+      {
+        "en": "Draft each section of the response from the approved outline.",
+        "vi": "Soạn từng phần của hồ sơ dự thầu theo dàn ý đã duyệt."
+      },
+      {
+        "en": "Check the full draft against the extracted requirements and list any gaps.",
+        "vi": "Đối chiếu toàn bộ bản nháp với danh sách yêu cầu đã trích và liệt kê chỗ còn thiếu."
+      },
+      {
+        "en": "Extract every requirement and deadline from the RFP into a numbered list.",
+        "vi": "Trích mọi yêu cầu và hạn chót trong RFP thành danh sách đánh số."
+      },
+      {
+        "en": "Polish the language and formatting for submission.",
+        "vi": "Hoàn thiện câu chữ và định dạng để nộp."
+      },
+      {
+        "en": "Build an outline that maps each requirement to a section, and have the bid manager approve it.",
+        "vi": "Lập dàn ý gắn mỗi yêu cầu với một phần, và để quản lý đấu thầu duyệt."
+      }
+    ],
+    "options": [
+      {
+        "key": "A",
+        "en": "5, 3, 1, 2, 4",
+        "vi": "5, 3, 1, 2, 4",
+        "why": "Sai. Lập dàn ý (5) trước khi trích yêu cầu (3) thì dàn ý không dựa trên RFP."
+      },
+      {
+        "key": "B",
+        "en": "3, 5, 1, 4, 2",
+        "vi": "3, 5, 1, 4, 2",
+        "why": "Sai. Trau chuốt (4) trước khi kiểm thiếu (2) có thể phải sửa lại phần đã trau chuốt."
+      },
+      {
+        "key": "C",
+        "en": "3, 5, 1, 2, 4",
+        "vi": "3, 5, 1, 2, 4",
+        "why": "Đúng. Trích yêu cầu → dàn ý được duyệt → soạn → đối chiếu yêu cầu → trau chuốt."
+      },
+      {
+        "key": "D",
+        "en": "3, 1, 5, 2, 4",
+        "vi": "3, 1, 5, 2, 4",
+        "why": "Sai. Soạn (1) trước khi có dàn ý được duyệt (5)."
+      }
+    ],
+    "answer": [
+      "C"
+    ],
+    "keywords": [],
+    "tip": "Chuỗi prompt cho hồ sơ lớn: trích yêu cầu → dàn ý (người duyệt) → soạn → đối chiếu yêu cầu → trau chuốt.",
+    "asks": "Thứ tự các bước trong chuỗi prompt.",
+    "lessonRef": "prompting/prompt-chaining",
+    "trapTags": [
+      "misread-constraint"
+    ],
+    "sources": [
+      {
+        "title": "Claude Platform documentation: Prompting best practices",
+        "url": "https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices"
+      }
+    ],
+    "source": "ai"
+  },
+  {
+    "id": "ccao-f-ai-141",
+    "cert": "CCAO-F",
+    "domain": "prompting",
+    "type": "single",
+    "stem": {
+      "en": "Before sending a vendor contract to legal, a purchasing officer wants Claude to point out risky terms the way an experienced procurement auditor would, rather than giving a general summary. Which prompt is most effective?",
+      "vi": "Trước khi gửi hợp đồng nhà cung cấp cho phòng pháp chế, một chuyên viên mua sắm muốn Claude chỉ ra các điều khoản rủi ro như một kiểm toán viên mua sắm giàu kinh nghiệm, thay vì tóm tắt chung chung. Prompt nào hiệu quả nhất?"
+    },
+    "options": [
+      {
+        "key": "A",
+        "en": "\"You are an experienced procurement auditor. List the five riskiest terms and explain why each matters.\"",
+        "vi": "\"Bạn là kiểm toán viên mua sắm giàu kinh nghiệm. Liệt kê năm điều khoản rủi ro nhất và giải thích vì sao mỗi điều quan trọng.\"",
+        "why": "Đúng. Gán vai cụ thể kèm nhiệm vụ rõ giúp Claude dùng đúng góc nhìn chuyên môn."
+      },
+      {
+        "key": "B",
+        "en": "\"Summarize this contract in as much detail as possible, covering every clause from start to finish, in order.\"",
+        "vi": "\"Tóm tắt hợp đồng này chi tiết nhất có thể, bao quát lần lượt mọi điều khoản từ đầu đến cuối.\"",
+        "why": "Sai. Đó chính là bản tóm tắt chung chung cô không muốn."
+      },
+      {
+        "key": "C",
+        "en": "\"Read this contract carefully and tell me what you think about it overall.\"",
+        "vi": "\"Đọc kỹ hợp đồng này và cho tôi biết bạn nghĩ gì về nó nói chung.\"",
+        "why": "Sai. Không nêu góc nhìn hay việc cần làm."
+      },
+      {
+        "key": "D",
+        "en": "\"Be very critical. Find everything wrong with this contract, no matter how small.\"",
+        "vi": "\"Hãy thật khắt khe. Tìm mọi điều sai trong hợp đồng này, dù nhỏ đến đâu.\"",
+        "why": "Sai. Không có góc nhìn chuyên môn hay tiêu chí ưu tiên, dễ ra danh sách dài lộn xộn."
+      }
+    ],
+    "answer": [
+      "A"
+    ],
+    "keywords": [
+      {
+        "stem": "the way an experienced procurement auditor would",
+        "option": "You are an experienced procurement auditor"
+      }
+    ],
+    "tip": "Đề có \"muốn góc nhìn của một chuyên gia cụ thể\" thì chọn \"gán vai + nhiệm vụ rõ\".",
+    "asks": "Dùng role prompting cho góc nhìn chuyên môn.",
+    "lessonRef": "prompting/audience-and-context",
+    "trapTags": [
+      "partial-fix",
+      "plausible-but-unrelated"
+    ],
+    "sources": [
+      {
+        "title": "Claude Platform documentation: Prompting best practices",
+        "url": "https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices"
+      }
+    ],
+    "source": "ai"
+  },
+  {
+    "id": "ccao-f-ai-142",
+    "cert": "CCAO-F",
+    "domain": "prompting",
+    "type": "multi",
+    "stem": {
+      "en": "A recruiter wants Claude to write job-ad summaries in the company's style and plans to include examples in the prompt. Which TWO practices make the examples most effective? (Choose two.)",
+      "vi": "Một chuyên viên tuyển dụng muốn Claude viết phần tóm tắt tin tuyển dụng theo văn phong công ty và định đưa ví dụ vào prompt. HAI cách làm nào giúp ví dụ hiệu quả nhất? (Chọn hai.)"
+    },
+    "options": [
+      {
+        "key": "A",
+        "en": "Use several examples that differ in role and seniority, so Claude learns the style rather than one pattern.",
+        "vi": "Dùng vài ví dụ khác nhau về vị trí và cấp bậc, để Claude học văn phong chứ không học một khuôn.",
+        "why": "Đúng. Ví dụ đa dạng, đại diện giúp Claude khái quát đúng."
+      },
+      {
+        "key": "B",
+        "en": "Use one example and tell Claude to copy its wording as closely as possible for every new ad.",
+        "vi": "Dùng một ví dụ và bảo Claude chép câu chữ sát nhất có thể cho mọi tin mới.",
+        "why": "Sai. Claude sẽ lặp khuôn của một ví dụ thay vì học văn phong."
+      },
+      {
+        "key": "C",
+        "en": "Mark the examples clearly, for instance with <example> tags, so they are kept apart from the instructions.",
+        "vi": "Đánh dấu rõ các ví dụ, chẳng hạn bằng thẻ <example>, để tách khỏi phần chỉ dẫn.",
+        "why": "Đúng. Thẻ giúp Claude phân biệt ví dụ với chỉ dẫn."
+      },
+      {
+        "key": "D",
+        "en": "Include examples whose length and tone conflict with the written instructions, to show flexibility.",
+        "vi": "Đưa ví dụ có độ dài và giọng văn trái với chỉ dẫn, để thể hiện sự linh hoạt.",
+        "why": "Sai. Ví dụ mâu thuẫn chỉ dẫn khiến kết quả khó đoán."
+      },
+      {
+        "key": "E",
+        "en": "Paste twenty nearly identical examples so Claude has as much data as possible to imitate.",
+        "vi": "Dán hai mươi ví dụ gần giống nhau để Claude có nhiều dữ liệu nhất để bắt chước.",
+        "why": "Sai. Nhiều nhưng không đa dạng, Claude dễ lặp chi tiết không mong muốn."
+      }
+    ],
+    "answer": [
+      "A",
+      "C"
+    ],
+    "keywords": [
+      {
+        "stem": "in the company's style",
+        "option": "so Claude learns the style rather than one pattern"
+      },
+      {
+        "stem": "include examples in the prompt",
+        "option": "<example> tags"
+      }
+    ],
+    "tip": "Ví dụ tốt: vài ví dụ đa dạng, đại diện; tách rõ bằng thẻ <example>; không mâu thuẫn với chỉ dẫn.",
+    "asks": "Hai cách dùng ví dụ trong prompt hiệu quả.",
+    "lessonRef": "prompting/few-shot-examples",
+    "trapTags": [
+      "overengineering",
+      "partial-fix"
+    ],
+    "sources": [
+      {
+        "title": "Claude Platform documentation: Prompting best practices",
+        "url": "https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices"
+      }
+    ],
+    "source": "ai"
+  },
+  {
+    "id": "ccao-f-ai-143",
+    "cert": "CCAO-F",
+    "domain": "prompting",
+    "type": "single",
+    "stem": {
+      "en": "A manager asks Claude to draft a personal thank-you email to a long-time client who is retiring. The draft comes back with section headings and bullet points, which feel cold for this message. Which follow-up is most effective?",
+      "vi": "Một quản lý nhờ Claude soạn email cảm ơn mang tính cá nhân gửi một khách hàng lâu năm sắp nghỉ hưu. Bản nháp có tiêu đề mục và gạch đầu dòng, khiến thư có cảm giác lạnh lùng. Câu yêu cầu tiếp theo nào hiệu quả nhất?"
+    },
+    "options": [
+      {
+        "key": "A",
+        "en": "\"Make it better and more personal.\"",
+        "vi": "\"Viết cho tốt hơn và gần gũi hơn.\"",
+        "why": "Sai. Mơ hồ, không nói phải đổi định dạng thế nào."
+      },
+      {
+        "key": "B",
+        "en": "\"Don't use markdown, don't use headings, don't use bullet points, and don't use any bold or italic text.\"",
+        "vi": "\"Đừng dùng markdown, đừng dùng tiêu đề, đừng dùng gạch đầu dòng, đừng in đậm hay in nghiêng.\"",
+        "why": "Sai. Chỉ liệt kê điều cấm, không mô tả kiểu thư mong muốn."
+      },
+      {
+        "key": "C",
+        "en": "\"Use a more capable model to write this email again from the beginning.\"",
+        "vi": "\"Dùng model mạnh hơn để viết lại email này từ đầu.\"",
+        "why": "Sai. Model không phải vấn đề; cần nói rõ định dạng mong muốn."
+      },
+      {
+        "key": "D",
+        "en": "\"Rewrite it as a warm personal email in flowing paragraphs, as if to someone you know well.\"",
+        "vi": "\"Viết lại thành email ấm áp, mang tính cá nhân, bằng các đoạn văn liền mạch, như viết cho người quen thân.\"",
+        "why": "Đúng. Nói rõ điều cần làm (đoạn văn liền mạch, giọng ấm) hiệu quả hơn chỉ cấm định dạng."
+      }
+    ],
+    "answer": [
+      "D"
+    ],
+    "keywords": [
+      {
+        "stem": "feel cold for this message",
+        "option": "warm personal email in flowing paragraphs"
+      }
+    ],
+    "tip": "Đề có \"output sai định dạng, quá nhiều tiêu đề, gạch đầu dòng\" thì chọn \"mô tả định dạng mong muốn\", không chỉ cấm.",
+    "asks": "Điều chỉnh định dạng output bằng chỉ dẫn khẳng định.",
+    "lessonRef": "prompting/structure-and-format",
+    "trapTags": [
+      "outdated-practice",
+      "wrong-layer"
+    ],
+    "sources": [
+      {
+        "title": "Claude Platform documentation: Prompting best practices",
+        "url": "https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices"
+      }
+    ],
+    "source": "ai"
   }
 ]
