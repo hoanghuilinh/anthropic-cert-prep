@@ -86,6 +86,7 @@ export function writeJSON(key: string, value: unknown): void {
   migrate();
   try {
     window.localStorage.setItem(PREFIX + key, JSON.stringify(value));
+    touch(key, Date.now());
   } catch {
     // Hết dung lượng hoặc chế độ riêng tư: bỏ qua, app vẫn chạy.
   }
@@ -95,6 +96,53 @@ export function writeJSON(key: string, value: unknown): void {
 export function removeKey(key: string): void {
   try {
     window.localStorage.removeItem(PREFIX + key);
+    touch(key, Date.now());
+  } catch {
+    // bỏ qua
+  }
+  notify(key);
+}
+
+// ---- Thời điểm sửa của từng khoá (để đồng bộ giữa các máy) ----
+/** Khoá chỉ dùng trên máy này, không đồng bộ. */
+const LOCAL_ONLY = new Set(["schema", "_mtimes"]);
+const MTIMES = "_mtimes";
+
+function touch(key: string, at: number) {
+  if (LOCAL_ONLY.has(key)) return;
+  const m = rawGet<Record<string, number>>(MTIMES) ?? {};
+  m[key] = at;
+  rawSet(MTIMES, m);
+}
+
+/** Toàn bộ dữ liệu đồng bộ được trên máy: giá trị (null = đã xoá) và thời điểm sửa của từng khoá. */
+export function readAll(): { keys: Record<string, unknown>; mtimes: Record<string, number> } {
+  migrate();
+  const keys: Record<string, unknown> = {};
+  const mtimes = { ...(rawGet<Record<string, number>>(MTIMES) ?? {}) };
+  for (let i = 0; i < window.localStorage.length; i++) {
+    const full = window.localStorage.key(i);
+    if (!full?.startsWith(PREFIX)) continue;
+    const key = full.slice(PREFIX.length);
+    if (LOCAL_ONLY.has(key)) continue;
+    try {
+      keys[key] = rawGet(key);
+    } catch {
+      // Dữ liệu hỏng: bỏ qua khoá này.
+    }
+  }
+  // Khoá đã xoá trên máy này vẫn còn thời điểm sửa: gửi đi dưới dạng null để máy khác cũng xoá.
+  for (const key of Object.keys(mtimes)) if (!(key in keys)) keys[key] = null;
+  return { keys, mtimes };
+}
+
+/** Ghi một khoá nhận từ máy khác, giữ nguyên thời điểm sửa của nó, rồi báo cho các component. */
+export function applyKey(key: string, value: unknown, mtime: number | undefined): void {
+  if (LOCAL_ONLY.has(key)) return;
+  try {
+    if (value === null || value === undefined) window.localStorage.removeItem(PREFIX + key);
+    else rawSet(key, value);
+    if (mtime !== undefined) touch(key, mtime);
   } catch {
     // bỏ qua
   }
@@ -103,8 +151,16 @@ export function removeKey(key: string): void {
 
 // ---- Theo dõi thay đổi (cho useSyncExternalStore) ----
 const listeners = new Map<string, Set<() => void>>();
+const anyListeners = new Set<(key: string) => void>();
 function notify(key: string) {
   for (const cb of listeners.get(key) ?? []) cb();
+  for (const cb of anyListeners) cb(key);
+}
+
+/** Gọi `cb(key)` mỗi khi một khoá đổi trong tab này. Trả về hàm huỷ đăng ký. */
+export function subscribeAll(cb: (key: string) => void): () => void {
+  anyListeners.add(cb);
+  return () => anyListeners.delete(cb);
 }
 
 /**

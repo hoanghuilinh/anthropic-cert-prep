@@ -5,7 +5,10 @@ import { useStoredState } from "@/lib/storage.ts";
 
 /** Bộ đề đang chọn, lưu trên máy và dùng chung cho Luyện tập, Thi thử, Ôn câu sai và Thống kê. */
 export function useQuestionSet() {
-  return useStoredState<QuestionSetFilter>("questionSet", "all");
+  const [value, set] = useStoredState<QuestionSetFilter>("questionSet", "all");
+  // Giá trị lạ (bộ đề đã bỏ, dữ liệu hỏng) thì coi như tất cả bộ đề.
+  const valid = value === "all" || QUESTION_SETS.some((s) => s.id === value);
+  return [valid ? value : "all", set] as const;
 }
 
 /**

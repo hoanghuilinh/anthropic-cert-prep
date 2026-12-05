@@ -1,4 +1,4 @@
-import { readJSON, writeJSON } from "./kv.ts";
+import { readJSON, subscribeKey, writeJSON } from "./kv.ts";
 
 /**
  * Lặp lại ngắt quãng dùng chung cho Ôn câu sai và Flashcard.
@@ -52,11 +52,9 @@ export function summarize(items: ReviewItem[], now = Date.now()) {
 
 /** Một bộ lịch ôn lưu ở localStorage dưới khoá `key`. */
 export function makeSrs(key: string) {
-  const event = `acp:srs-changed:${key}`;
   const load = (): State => readJSON<State>(key, {});
   const save = (state: State) => {
     writeJSON(key, state);
-    if (typeof window !== "undefined") window.dispatchEvent(new Event(event));
   };
   const lapse = (state: State, id: string, at: number) => {
     const prev = state[id];
@@ -97,16 +95,9 @@ export function makeSrs(key: string) {
     items(prefix = ""): ReviewItem[] {
       return Object.values(load()).filter((x) => x.qid.startsWith(prefix));
     },
+    /** Gọi `cb` khi lịch đổi (trong tab này, ở tab khác, hoặc khi đồng bộ từ máy khác). */
     onChange(cb: () => void): () => void {
-      window.addEventListener(event, cb);
-      const onStorage = (e: StorageEvent) => {
-        if (e.key === null || e.key === `acp:${key}`) cb();
-      };
-      window.addEventListener("storage", onStorage);
-      return () => {
-        window.removeEventListener(event, cb);
-        window.removeEventListener("storage", onStorage);
-      };
+      return subscribeKey(key, cb);
     },
   };
 }

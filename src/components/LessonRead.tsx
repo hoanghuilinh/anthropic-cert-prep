@@ -1,27 +1,24 @@
 "use client";
 
 import Link from "next/link";
-import { useEffect, useState } from "react";
+import { useMemo } from "react";
 import { readJSON, writeJSON } from "@/lib/kv.ts";
+import { useHydrated, useStoredValue } from "@/lib/storage.ts";
 import type { Lesson } from "@/data/lessons/types.ts";
 
 const KEY = "lessons:read";
-const EVENT = "acp:lessons-read";
+const NONE: string[] = [];
 
+/** Các bài đã đọc; null khi chưa đọc được localStorage (server, lúc hydrate). */
 function useReadSet() {
-  const [read, setRead] = useState<Set<string> | null>(null);
-  useEffect(() => {
-    const load = () => setRead(new Set(readJSON<string[]>(KEY, [])));
-    load();
-    window.addEventListener(EVENT, load);
-    return () => window.removeEventListener(EVENT, load);
-  }, []);
+  const hydrated = useHydrated();
+  const stored = useStoredValue(KEY, NONE);
+  const read = useMemo(() => (hydrated ? new Set(stored) : null), [hydrated, stored]);
   const toggle = (slug: string) => {
     const s = new Set(readJSON<string[]>(KEY, []));
     if (s.has(slug)) s.delete(slug);
     else s.add(slug);
     writeJSON(KEY, [...s]);
-    window.dispatchEvent(new Event(EVENT));
   };
   return { read, toggle };
 }

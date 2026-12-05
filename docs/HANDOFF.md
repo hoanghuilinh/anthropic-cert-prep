@@ -4,7 +4,7 @@ Dành cho một phiên Claude Code mới (máy khác hoặc tài khoản khác),
 
 ## 1. Trạng thái hiện tại
 
-- Web: https://anthropic-cert-prep.vercel.app/ (tự deploy khi push `main`, không có biến môi trường). Repo public: https://github.com/hoanghuilinh/anthropic-cert-prep.
+- Web: https://anthropic-cert-prep.vercel.app/ (tự deploy khi push `main`; biến môi trường Supabase công khai, xem `.env.example`). Repo public: https://github.com/hoanghuilinh/anthropic-cert-prep.
 - CCAO-F có đủ tính năng:
   - **Luyện tập:** lọc theo domain `?domain=`, theo bài `?lesson=`, nhảy tới câu `?q=`.
   - **Thi thử:** 20 câu / 25 phút hoặc 40 câu / 50 phút, mốc tham khảo 70%. Chia câu theo tỷ lệ domain đích (`weight` trong `src/data/certs.ts`), xáo thứ tự đáp án từng câu.
@@ -81,6 +81,15 @@ Thêm: **lint sạch** (`c0da8ae`): đọc localStorage qua hook `useSyncExterna
 
 **Lưu ý khi thêm chứng chỉ mới:** khai báo `weight` cho từng domain trong `src/data/certs.ts` khi đã có số liệu đề thật; chưa có thì Thi thử chia theo số câu mỗi domain. Không viết chữ cái đáp án trong `why`, `tip` (Thi thử xáo đáp án).
 
+## 2d. Đồng bộ tiến độ qua Supabase
+
+- **Project Supabase** `anthropic-cert-prep` (gói miễn phí, Singapore) của Linh. Bảng `public.progress` tạo bằng `supabase/progress.sql` (RLS: mỗi người chỉ đọc, ghi dòng của mình; khách chưa đăng nhập không có quyền). Đăng nhập bằng email (link, không mật khẩu). Auth → URL Configuration: Site URL là web thật, Redirect URLs gồm web thật và `http://localhost:3000/**`.
+- **Vercel** có `NEXT_PUBLIC_SUPABASE_URL` và `NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY` (Config, mọi môi trường). Chạy máy nhà: chép `.env.example` thành `.env.local`.
+- **Code:** `src/lib/sync.ts` (client, đăng nhập, tự đồng bộ khi mở trang, khi quay lại tab, 4 giây sau mỗi thay đổi), `src/lib/syncMerge.ts` (gộp: attempts và exam:history cộng dồn, review và cards lấy mục có updatedAt mới hơn, lessons:read hợp lại, còn lại lấy bản sửa sau cùng theo `_mtimes`), `src/components/SyncButton.tsx` (nút trên thanh điều hướng). `kv.ts` ghi thời điểm sửa từng khoá vào `acp:_mtimes`.
+- **Khi thêm khoá localStorage mới:** ghi qua `writeJSON` (để có thời điểm sửa và được đồng bộ); nếu là danh sách cộng dồn thì thêm quy tắc gộp trong `syncMerge.ts`.
+- **Đã kiểm tra:** RLS chặn khách chưa đăng nhập (gọi thẳng API); luồng hai máy chạy thử bằng Playwright với phiên giả và Supabase giả lập (A đẩy, B kéo và gộp, B trả lời sai thì tự đẩy, A thấy). Đăng nhập bằng email thật do Linh thử.
+- **Gói miễn phí:** project tạm dừng sau khoảng một tuần không dùng (vào dashboard khôi phục); email đăng nhập mặc định bị giới hạn số thư mỗi giờ.
+
 ## 3. Quyết định đã chốt
 
 1. Bộ 810 câu là của team người dùng; nhãn "Đề thi thực" chỉ là nhãn nội bộ. Công ty cho phép công bố miễn phí, nên được đưa nguyên văn vào repo.
@@ -117,7 +126,7 @@ Thêm: **lint sạch** (`c0da8ae`): đọc localStorage qua hook `useSyncExterna
 
 1. **Khi team gửi câu mới (811+):** thêm file nguồn trong `data/source/`, mở rộng `enrich:prepare` để đọc file đó.
 2. **Chứng chỉ tiếp theo:** chỉ khi người dùng bảo bắt đầu. Hỏi link nxskillup, rồi làm theo quyết định 5.
-3. **Đăng nhập để đồng bộ tiến độ** giữa nhiều máy (hiện chỉ có localStorage). Cần chọn dịch vụ backend (ví dụ Supabase) và có thể phát sinh chi phí.
+3. ~~**Đăng nhập để đồng bộ tiến độ**~~: đã làm (xem mục 2d). Còn lại: nếu nhiều người học dùng, gắn dịch vụ gửi mail riêng (ví dụ Resend) trong Supabase Auth vì email mặc định bị giới hạn số thư mỗi giờ.
 4. ~~**Ôn câu sai, Luyện tập:** xáo đáp án~~: đã làm cho Ôn câu sai (mỗi vòng ôn xáo lại). Luyện tập cố ý giữ thứ tự gốc để khớp với đề gốc của team khi đối chiếu.
 
 ## 6. Công cụ hay dùng

@@ -6,7 +6,7 @@
 
 Website miễn phí giúp người Việt luyện thi các chứng chỉ Claude của Anthropic (không chính thức, không liên kết với Anthropic). Đang làm **CCAO-F** (Claude Certified Associate – Foundations); 4 chứng chỉ khác (CCDV-F, CCDV-P, CCAR-F, CCAR-P) để "Sắp có".
 
-- Web: https://anthropic-cert-prep.vercel.app/ (Vercel tự deploy mỗi khi push lên `main`; không có biến môi trường).
+- Web: https://anthropic-cert-prep.vercel.app/ (Vercel tự deploy mỗi khi push lên `main`). Biến môi trường trên Vercel: `NEXT_PUBLIC_SUPABASE_URL`, `NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY` (công khai, xem `.env.example`).
 - Repo: https://github.com/hoanghuilinh/anthropic-cert-prep (public).
 
 ## Người dùng
@@ -17,7 +17,7 @@ Linh làm ở **hai máy** (máy công ty, máy nhà): luôn `git pull` trước
 
 ## Stack
 
-Next.js 16 (App Router, Turbopack) + React 19 + TypeScript, CSS thuần (`src/app/globals.css`), không có backend: tiến độ học lưu ở localStorage (`src/lib/kv.ts`). Node 22.6+ (validator chạy file `.ts` bằng `--experimental-strip-types`).
+Next.js 16 (App Router, Turbopack) + React 19 + TypeScript, CSS thuần (`src/app/globals.css`), tiến độ học lưu ở localStorage (`src/lib/kv.ts`); đăng nhập bằng link email thì đồng bộ giữa các máy qua Supabase (`src/lib/sync.ts`, gộp dữ liệu ở `src/lib/syncMerge.ts`, bảng ở `supabase/progress.sql`). Không có server riêng. Node 22.6+ (validator chạy file `.ts` bằng `--experimental-strip-types`).
 
 ```bash
 npm install

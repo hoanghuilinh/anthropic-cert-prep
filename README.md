@@ -19,7 +19,7 @@ Cần Node 22.6 trở lên (script kiểm tra dữ liệu chạy thẳng file `.
 
 1. Trên vercel.com: **Add New → Project → Import** repo `anthropic-cert-prep` từ GitHub.
 2. Giữ mặc định: Framework **Next.js**, Build Command `npm run build`, Output mặc định, Install Command mặc định. Node lấy theo `engines.node` (>= 22.6).
-3. **Không cần biến môi trường nào.** App không gọi API ngoài; tiến độ học lưu ở localStorage của trình duyệt.
+3. **Biến môi trường là tuỳ chọn.** Tiến độ học lưu ở localStorage của trình duyệt. Muốn bật đồng bộ giữa các máy thì chép `.env.example` thành `.env.local` (hai giá trị công khai của project Supabase); thiếu thì nút Đồng bộ ẩn đi, app vẫn chạy bình thường.
 4. Bấm **Deploy**. Mỗi lần push lên `main` sẽ tự deploy lại.
 
 `npm run build` chạy trình kiểm tra dữ liệu trước; nếu câu hỏi hay bài học sai chuẩn, build dừng và in lỗi trong log của Vercel.
@@ -54,4 +54,4 @@ Cần Node 22.6 trở lên (script kiểm tra dữ liệu chạy thẳng file `.
 - [x] Bảng thuật ngữ (`/glossary/ccao-f`): 53 thuật ngữ, định nghĩa tiếng Việt tự viết, ví dụ, domain, tài liệu chính thức, link tới câu hỏi có dùng thuật ngữ; tìm kiếm không dấu, lọc domain; tooltip trong đề dùng chung bảng này
 - [x] Flashcard (`/flashcards/ccao-f`): lật thẻ, tự chấm Nhớ / Chưa nhớ, lặp lại ngắt quãng 1/3/7 ngày, mỗi lượt tối đa 10 thẻ mới, huy hiệu thẻ đến hạn
 - [x] Bài học (`/lessons/ccao-f`): 29 bài theo 7 domain, mỗi bài đọc 3–5 phút (vì sao, so sánh sai/đúng, bẫy kèm cách nhận ra, dễ nhầm, checklist), mỗi lessonRef của câu hỏi có bài tương ứng (validator kiểm tra); ý chính, khi nào dùng / không, ví dụ, bẫy hay gặp, nhớ nhanh, thuật ngữ, tài liệu chính thức, nút luyện câu của bài (`?lesson=`), đánh dấu đã đọc
-- [ ] Đăng nhập để đồng bộ tiến độ
+- [x] Đăng nhập để đồng bộ tiến độ (nút Đồng bộ trên thanh điều hướng): đăng nhập bằng link gửi qua email, tiến độ của các máy được gộp lại (lịch sử cộng dồn, lịch ôn lấy lần mới nhất, cài đặt lấy lần đổi sau cùng) qua Supabase

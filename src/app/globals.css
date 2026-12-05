@@ -488,3 +488,29 @@ a.btn { display: inline-flex; align-items: center; text-decoration: none; }
 .original-expl { margin-top: 0.9rem; font-size: 0.88rem; }
 .original-expl summary { cursor: pointer; color: var(--accent); }
 .original-expl p { white-space: pre-line; margin: 0.4rem 0 0; }
+
+/* ---- Đồng bộ (SyncButton) ---- */
+.sync { position: relative; }
+.sync-trigger { border: 0; background: none; font: inherit; font-size: 0.9rem; cursor: pointer; }
+.sync-dot { width: 8px; height: 8px; border-radius: 50%; background: var(--line); flex: none; }
+.sync-dot.ok { background: var(--ok); }
+.sync-dot.bad { background: var(--bad); }
+.sync-pop {
+  position: absolute; z-index: 30; top: calc(100% + 6px); right: 0; width: min(340px, calc(100vw - 2rem));
+  background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius);
+  box-shadow: 0 12px 32px rgb(0 0 0 / 0.14); padding: 0.9rem 1rem; display: grid; gap: 0.6rem;
+}
+.sync-pop p { margin: 0; }
+.sync-pop form { display: grid; gap: 0.6rem; }
+.sync-input {
+  width: 100%; padding: 0.6rem 0.75rem; border: 1px solid var(--line); border-radius: 8px;
+  background: var(--bg); color: var(--text); font: inherit;
+}
+.sync-input:focus { outline: 2px solid var(--accent); outline-offset: -1px; }
+.sync-error { color: var(--bad); }
+@media (max-width: 640px) {
+  /* Màn hình hẹp: hộp canh theo thanh đầu trang (đủ rộng), không theo nút. */
+  .site-head { position: relative; }
+  .sync { position: static; }
+  .sync-pop { left: 1rem; right: 1rem; width: auto; top: calc(100% - 0.5rem); }
+}
