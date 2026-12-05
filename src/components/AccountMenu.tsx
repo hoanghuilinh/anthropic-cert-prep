@@ -4,7 +4,6 @@ import { useEffect, useRef, useState, useSyncExternalStore } from "react";
 import {
   SYNC_ENABLED,
   getSyncState,
-  sendLoginLink,
   signInWithGoogle,
   signOut,
   startSync,
@@ -17,7 +16,7 @@ const SERVER_STATE: SyncState = { phase: "loading" };
 const fmtTime = (t: number) => new Date(t).toLocaleTimeString("vi-VN", { hour: "2-digit", minute: "2-digit" });
 
 /**
- * Nút tài khoản trên thanh điều hướng. Chưa đăng nhập: "Đăng nhập" (Google hoặc link qua email).
+ * Nút tài khoản trên thanh điều hướng. Chưa đăng nhập: "Đăng nhập" bằng Google.
  * Đã đăng nhập: chữ cái đầu và tên; tiến độ tự lưu vào tài khoản, không cần thao tác.
  */
 export function AccountMenu() {
@@ -74,7 +73,7 @@ export function AccountMenu() {
       )}
       {open && (
         <div className="account-pop" role="dialog" aria-label={signedIn ? "Tài khoản" : "Đăng nhập"}>
-          {signedIn ? <SignedIn s={s} /> : <SignIn google={!!s.google} />}
+          {signedIn ? <SignedIn s={s} /> : <SignIn />}
         </div>
       )}
     </div>
@@ -109,25 +108,9 @@ function SignedIn({ s }: { s: SyncState }) {
   );
 }
 
-function SignIn({ google }: { google: boolean }) {
-  const [email, setEmail] = useState("");
-  const [sent, setSent] = useState<string | null>(null);
+function SignIn() {
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState<string | null>(null);
-
-  if (sent)
-    return (
-      <>
-        <p>
-          Đã gửi link đăng nhập tới <strong>{sent}</strong>.
-        </p>
-        <p className="muted small">Mở email và bấm link. Không thấy thì xem thư mục Spam, hoặc đợi một phút rồi gửi lại.</p>
-        <button type="button" className="link-btn" onClick={() => setSent(null)}>
-          Gửi lại hoặc dùng email khác
-        </button>
-      </>
-    );
-
   return (
     <>
       <div>
@@ -137,52 +120,23 @@ function SignIn({ google }: { google: boolean }) {
           máy này.
         </p>
       </div>
-      {google && (
-        <>
-          <button
-            type="button"
-            className="btn account-google"
-            disabled={busy}
-            onClick={async () => {
-              setBusy(true);
-              setError(null);
-              const err = await signInWithGoogle();
-              if (err) {
-                setBusy(false);
-                setError(err);
-              }
-            }}
-          >
-            Tiếp tục với Google
-          </button>
-          <p className="account-or small">hoặc nhận link qua email</p>
-        </>
-      )}
-      <form
-        onSubmit={async (e) => {
-          e.preventDefault();
+      <button
+        type="button"
+        className="btn"
+        disabled={busy}
+        onClick={async () => {
           setBusy(true);
           setError(null);
-          const err = await sendLoginLink(email.trim());
-          setBusy(false);
-          if (err) setError(err);
-          else setSent(email.trim());
+          const err = await signInWithGoogle();
+          // Thành công thì trình duyệt chuyển sang trang Google; chỉ quay lại đây khi có lỗi.
+          if (err) {
+            setBusy(false);
+            setError(err);
+          }
         }}
       >
-        <input
-          className="account-input"
-          type="email"
-          required
-          autoComplete="email"
-          placeholder="email@vidu.com"
-          aria-label="Email"
-          value={email}
-          onChange={(e) => setEmail(e.target.value)}
-        />
-        <button type="submit" className={google ? "btn btn-ghost" : "btn"} disabled={busy}>
-          {busy ? "Đang gửi…" : "Gửi link đăng nhập"}
-        </button>
-      </form>
+        {busy ? "Đang chuyển sang Google…" : "Tiếp tục với Google"}
+      </button>
       {error && <p className="account-error small">{error}</p>}
     </>
   );

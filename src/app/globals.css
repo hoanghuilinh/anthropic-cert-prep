@@ -509,14 +509,7 @@ a.btn { display: inline-flex; align-items: center; text-decoration: none; }
   box-shadow: 0 12px 32px rgb(0 0 0 / 0.14); padding: 0.9rem 1rem; display: grid; gap: 0.6rem;
 }
 .account-pop p { margin: 0; }
-.account-pop form { display: grid; gap: 0.6rem; }
 .account-pop-name { font-weight: 600; }
-.account-or { color: var(--muted); text-align: center; }
-.account-input {
-  width: 100%; padding: 0.6rem 0.75rem; border: 1px solid var(--line); border-radius: 8px;
-  background: var(--bg); color: var(--text); font: inherit;
-}
-.account-input:focus { outline: 2px solid var(--accent); outline-offset: -1px; }
 .account-error { color: var(--bad); }
 @media (max-width: 640px) {
   /* Màn hình hẹp: hộp canh theo thanh đầu trang (đủ rộng), không theo nút. */

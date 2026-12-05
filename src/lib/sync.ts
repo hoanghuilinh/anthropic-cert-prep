@@ -5,7 +5,7 @@
  *
  * - Bật khi có NEXT_PUBLIC_SUPABASE_URL và NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY; thiếu thì app
  *   chạy như cũ, chỉ lưu trên máy.
- * - Đăng nhập bằng Google (khi đã bật provider Google trong Supabase) hoặc link gửi qua email.
+ * - Đăng nhập bằng Google (provider Google trong Supabase).
  *   Không đăng nhập vẫn học bình thường, tiến độ chỉ lưu trên máy.
  * - Mỗi người một dòng trong bảng public.progress (RLS: chỉ đọc, ghi dòng của mình), cột `data`
  *   là một Snapshot (xem syncMerge.ts). Mỗi lần đồng bộ: tải bản trên Supabase, gộp với bản trên
@@ -27,8 +27,6 @@ export interface SyncState {
   /** Tên hiển thị và ảnh đại diện (đăng nhập Google mới có). */
   name?: string;
   avatar?: string;
-  /** Provider Google đã bật trong Supabase chưa (để hiện nút). */
-  google?: boolean;
   lastSync?: number;
   error?: string;
 }
@@ -49,7 +47,7 @@ let client: SupabaseClient | null = null;
 function sb(): SupabaseClient | null {
   if (!SYNC_ENABLED || typeof window === "undefined") return null;
   client ??= createClient(SB_URL!, KEY!, {
-    // implicit: link đăng nhập mở được ở bất kỳ trình duyệt nào, không chỉ trình duyệt đã gửi yêu cầu.
+    // implicit: phiên đăng nhập trả về trong URL sau khi Google chuyển về, thư viện tự đọc.
     auth: { persistSession: true, autoRefreshToken: true, detectSessionInUrl: true, flowType: "implicit" },
   });
   return client;
@@ -133,11 +131,6 @@ export function startSync() {
     return;
   }
   started = true;
-  // Hỏi Supabase những cách đăng nhập đang bật (để chỉ hiện nút Google khi đã cấu hình).
-  fetch(`${SB_URL}/auth/v1/settings`, { headers: { apikey: KEY! } })
-    .then((r) => r.json())
-    .then((j: { external?: { google?: boolean } }) => setState({ google: Boolean(j.external?.google) }))
-    .catch(() => {});
   c.auth.onAuthStateChange((event, session) => {
     userId = session?.user.id ?? null;
     if (!session) {
@@ -177,17 +170,6 @@ export async function signInWithGoogle(): Promise<string | null> {
   const { error } = await c.auth.signInWithOAuth({
     provider: "google",
     options: { redirectTo: window.location.origin + window.location.pathname },
-  });
-  return error ? error.message : null;
-}
-
-/** Gửi link đăng nhập tới email. Link đưa người dùng về đúng trang đang mở. */
-export async function sendLoginLink(email: string): Promise<string | null> {
-  const c = sb();
-  if (!c) return "Chưa cấu hình đồng bộ.";
-  const { error } = await c.auth.signInWithOtp({
-    email,
-    options: { emailRedirectTo: window.location.origin + window.location.pathname },
   });
   return error ? error.message : null;
 }
