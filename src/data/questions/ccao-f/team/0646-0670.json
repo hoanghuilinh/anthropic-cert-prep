@@ -226,7 +226,7 @@
       {
         "key": "A",
         "en": "Recognize that the draft has every required heading but lacks sufficient continuity-risk analysis, and require funding and access risk coverage alongside the staffing discussion",
-        "vi": "Nhận ra rằng bản nháp có mọi tiêu đề bắt buộc nhưng thiếu phân tích rủi ro gián đoạn đầy đủ, và yêu cầu bổ sung rủi ro về tài chính và quyền truy cập bên cạnh phần thảo luận về nhân sự",
+        "vi": "Nhận ra bản nháp có mọi tiêu đề bắt buộc nhưng thiếu phân tích rủi ro gián đoạn đầy đủ, yêu cầu bổ sung rủi ro tài chính và quyền truy cập bên cạnh phần nhân sự",
         "why": "Đúng. Phân biệt có tiêu đề với nội dung đủ; nêu đúng hai phần thiếu."
       },
       {
@@ -736,7 +736,7 @@
       {
         "key": "C",
         "en": "Give every supervisor the same neutral prompt for all employees, and have them compare the tone of each draft with what their notes record.",
-        "vi": "Cho mọi trưởng ca dùng chung một prompt trung lập cho mọi nhân viên, và để họ so giọng văn của từng bản nháp với nội dung ghi chú của mình.",
+        "vi": "Cho mọi trưởng ca dùng chung một prompt trung lập cho mọi nhân viên, và để họ so giọng văn từng bản nháp với ghi chú của mình.",
         "why": "Đúng. Loại bỏ nguyên nhân và thêm bước kiểm công bằng do con người làm."
       },
       {
@@ -872,7 +872,7 @@
       {
         "key": "C",
         "en": "Edit an earlier message in the chat to create an alternate version with the new angle.",
-        "vi": "Sửa một tin nhắn trước đó trong chat để tạo một phiên bản thay thế theo hướng tiếp cận mới.",
+        "vi": "Sửa một tin nhắn trước đó trong chat để tạo phiên bản thay thế theo hướng mới.",
         "why": "Đúng. Rẽ nhánh giữ được cả bản cũ lẫn bản mới, cả hai đều sửa tiếp được."
       },
       {
@@ -1083,7 +1083,7 @@
       {
         "key": "C",
         "en": "Treat it as needing human correction: ask the registrar and the finance office why the counts differ, then update the briefing with the confirmed count.",
-        "vi": "Coi là cần con người sửa: hỏi phòng đào tạo và phòng tài chính vì sao hai số đếm khác nhau, rồi cập nhật bản tóm tắt bằng con số đã được xác nhận.",
+        "vi": "Coi là cần con người sửa: hỏi phòng đào tạo và tài chính vì sao hai số đếm khác nhau, rồi cập nhật bản tóm tắt bằng con số đã xác nhận.",
         "why": "Đúng. Thông tin thiếu không nằm trong tài liệu; người sở hữu dữ liệu phải xác nhận."
       },
       {
@@ -1141,7 +1141,7 @@
       {
         "key": "B",
         "en": "Inappropriate: the reviews would present invented buyers as real customers, which deceives shoppers, and no checking step by the marketing team changes that purpose.",
-        "vi": "Không phù hợp: các đánh giá sẽ trình bày những người mua bịa đặt như khách hàng thật, điều này lừa dối người mua sắm, và không bước kiểm tra nào của nhóm marketing thay đổi được mục đích đó.",
+        "vi": "Không phù hợp: các đánh giá trình bày người mua bịa đặt như khách hàng thật, lừa dối người mua sắm, và không bước kiểm tra nào của marketing thay đổi được mục đích đó.",
         "why": "Đúng. Mục đích là lừa dối, nên không biện pháp bảo vệ nào cứu được."
       },
       {

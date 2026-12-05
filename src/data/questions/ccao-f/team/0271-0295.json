@@ -382,7 +382,7 @@
       {
         "key": "C",
         "en": "Add the chart figures to the chat as text, then ask again.",
-        "vi": "Đưa các con số trong biểu đồ vào chat dưới dạng văn bản, rồi hỏi lại.",
+        "vi": "Đưa số liệu trong biểu đồ vào chat dạng văn bản, rồi hỏi lại.",
         "why": "Đúng. Với file không phải PDF, Claude chỉ nhận phần chữ; ảnh nhúng không được đọc."
       },
       {
@@ -800,7 +800,7 @@
       {
         "key": "D",
         "en": "Re-evaluate the recommendation against explicit criteria, add the missing constraints, and trace its reasoning from evidence to conclusion",
-        "vi": "Đánh giá lại khuyến nghị theo tiêu chí rõ ràng, bổ sung các ràng buộc còn thiếu, và lần theo lập luận từ bằng chứng đến kết luận",
+        "vi": "Đánh giá lại khuyến nghị theo tiêu chí rõ ràng, bổ sung ràng buộc còn thiếu, và lần theo lập luận từ bằng chứng đến kết luận",
         "why": "Đúng. Tiêu chí làm lộ khoảng trống, và lập luận truy được giúp khuyến nghị bảo vệ được khi bị chất vấn."
       }
     ],
@@ -1295,7 +1295,7 @@
       {
         "key": "C",
         "en": "Ask Claude to redo them from the plan document only and to quote the sentence and page behind each answer or say none exists, then check each quote.",
-        "vi": "Nhờ Claude làm lại chỉ từ tài liệu gói bảo hiểm, trích câu và trang làm căn cứ cho từng câu trả lời hoặc nói là không có, rồi kiểm tra từng trích dẫn.",
+        "vi": "Nhờ Claude làm lại chỉ từ tài liệu gói bảo hiểm, dẫn câu và trang cho từng câu trả lời hoặc nói là không có, rồi kiểm tra từng trích dẫn.",
         "why": "Đúng. Giới hạn nguồn, cho phép nói \"không có\", và yêu cầu trích dẫn biến mỗi câu thành thứ kiểm được nhanh."
       },
       {
@@ -1429,7 +1429,7 @@
       {
         "key": "B",
         "en": "Start a new chat and give Claude only the picnic details, since the report is finished and the picnic needs nothing from this thread.",
-        "vi": "Mở một chat mới và chỉ đưa cho Claude thông tin về buổi dã ngoại, vì báo cáo đã hoàn tất và buổi dã ngoại không cần gì từ cuộc trò chuyện này.",
+        "vi": "Mở chat mới, chỉ đưa Claude thông tin buổi dã ngoại, vì báo cáo đã xong và việc này không cần gì từ cuộc trò chuyện cũ.",
         "why": "Đúng. Không có gì trong chat cần giữ, nên khởi động lại là cách rẻ nhất mà hiệu quả."
       },
       {

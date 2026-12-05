@@ -102,7 +102,7 @@
       {
         "key": "C",
         "en": "Put the reference documents in a Project, and start a new chat there with a short summary of current decisions",
-        "vi": "Đưa các tài liệu tham khảo vào một Project, và mở một chat mới ở đó với bản tóm tắt ngắn các quyết định hiện tại",
+        "vi": "Đưa tài liệu tham khảo vào một Project, và mở chat mới ở đó với bản tóm tắt ngắn các quyết định hiện tại",
         "why": "Đúng. Tài liệu có chỗ ở bền vững, chat mới mang theo điều quan trọng, bỏ phần rác."
       },
       {
@@ -302,7 +302,7 @@
       {
         "key": "A",
         "en": "Request a revised recommendation that addresses the equipment-transfer costs and longer collection journeys, explains their effect on the trade-offs, and incorporates that evidence before the cooperative relies on it",
-        "vi": "Yêu cầu một đề xuất sửa lại có xét đến chi phí chuyển thiết bị và quãng đường thu gom dài hơn, giải thích ảnh hưởng của chúng tới các đánh đổi, và đưa bằng chứng đó vào trước khi hợp tác xã dựa vào đề xuất",
+        "vi": "Yêu cầu đề xuất sửa lại có xét chi phí chuyển thiết bị và quãng đường thu gom dài hơn, giải thích ảnh hưởng tới các đánh đổi, và đưa bằng chứng đó vào trước khi hợp tác xã dựa vào đề xuất",
         "why": "Đúng. Phân tích phải cân cả mặt trái trong chính nguồn đã dùng."
       },
       {
@@ -1081,7 +1081,7 @@
       {
         "key": "C",
         "en": "Add a Project instruction to answer only from the warranty terms and to refer any case they do not cover to the claims team.",
-        "vi": "Thêm một Project instruction yêu cầu chỉ trả lời từ các điều khoản bảo hành và chuyển mọi trường hợp điều khoản không bao quát cho nhóm xử lý bồi thường.",
+        "vi": "Thêm một Project instruction: chỉ trả lời từ các điều khoản bảo hành, chuyển mọi trường hợp điều khoản không bao quát cho nhóm xử lý bồi thường.",
         "why": "Đúng. Định trước một hành động duy nhất cho trường hợp không có trong knowledge."
       },
       {
@@ -1441,7 +1441,7 @@
       {
         "key": "B",
         "en": "Match Project access and approvals to job authority, restrict sources to what is needed, and log consequential review decisions",
-        "vi": "Gắn quyền truy cập và phê duyệt trong Project với thẩm quyền công việc, giới hạn các nguồn ở mức cần thiết, và ghi log các quyết định duyệt có hệ quả quan trọng",
+        "vi": "Gắn quyền truy cập và phê duyệt trong Project với thẩm quyền công việc, giới hạn nguồn ở mức cần thiết, ghi log các quyết định duyệt quan trọng",
         "why": "Đúng. Kiểm soát qua vai trò, cấu hình và hồ sơ, không dựa vào phán đoán của Claude."
       },
       {

@@ -405,7 +405,7 @@
       {
         "key": "A",
         "en": "Extract the relevant workshop comments, remove or redact the unnecessary personal and registration fields, and upload only the minimized feedback for the summary",
-        "vi": "Trích các bình luận liên quan đến workshop, xoá hoặc che các trường thông tin cá nhân và đăng ký không cần thiết, rồi chỉ tải lên phần phản hồi đã tối giản để tóm tắt",
+        "vi": "Trích bình luận về workshop, xoá hoặc che trường thông tin cá nhân và đăng ký không cần, rồi chỉ tải lên phần phản hồi đã tối giản để tóm tắt",
         "why": "Đúng. Chỉ lấy thông tin việc cần, hạn chế dữ liệu lộ không cần thiết; vẫn rà cả nội dung bình luận."
       },
       {
@@ -1567,7 +1567,7 @@
       {
         "key": "D",
         "en": "Compare each completion rate with the bar chart herself and correct any that differ, because those rates appear nowhere in the report's text.",
-        "vi": "Tự so từng tỷ lệ hoàn thành với biểu đồ cột và sửa những chỗ khác nhau, vì các tỷ lệ đó không xuất hiện ở đâu trong phần văn bản của báo cáo.",
+        "vi": "Tự so từng tỷ lệ hoàn thành với biểu đồ cột và sửa chỗ khác nhau, vì các tỷ lệ đó không có ở đâu trong phần văn bản của báo cáo.",
         "why": "Đúng. Hình ảnh nhúng trong file không phải PDF không được đọc; số chỉ có trong ảnh thì người có nguồn phải tự đối chiếu."
       }
     ],

@@ -36,7 +36,7 @@
       {
         "key": "D",
         "en": "Ask Claude for a half-page version that opens with the decision and both figures, keeps the note about the closures, and cuts most of the method detail.",
-        "vi": "Nhờ Claude viết một bản nửa trang mở đầu bằng quyết định cần đưa ra và cả hai con số, giữ ghi chú về việc đóng cửa, và cắt phần lớn chi tiết về phương pháp.",
+        "vi": "Nhờ Claude viết bản nửa trang mở đầu bằng quyết định cần đưa ra và cả hai con số, giữ ghi chú về việc đóng cửa, cắt phần lớn chi tiết phương pháp.",
         "why": "Đúng. Đổi độ dài và thứ tự cho người đọc, nhưng giữ số liệu, chiều kết luận và giới hạn có thể đổi quyết định."
       }
     ],
@@ -376,7 +376,7 @@
       {
         "key": "D",
         "en": "Ask a specific colleague to check each figure against both source files and record what was checked, because the first reader checked no source.",
-        "vi": "Nhờ một đồng nghiệp cụ thể kiểm tra từng con số với cả hai file nguồn và ghi lại đã kiểm tra gì, vì người đọc đầu tiên không kiểm tra nguồn nào.",
+        "vi": "Nhờ một đồng nghiệp cụ thể kiểm từng con số với cả hai file nguồn, ghi lại đã kiểm gì, vì người đọc đầu tiên không kiểm tra nguồn nào.",
         "why": "Đúng. Duyệt thật cần biết ai kiểm, kiểm với nguồn nào và ghi lại ở đâu."
       }
     ],
@@ -579,7 +579,7 @@
       {
         "key": "A",
         "en": "Role, house style and release structure in the instructions; the style guide and three approved releases as knowledge.",
-        "vi": "Vai trò, văn phong nội bộ và cấu trúc thông cáo nằm trong instructions; sổ tay văn phong và ba thông cáo đã được duyệt làm knowledge.",
+        "vi": "Vai trò, văn phong, cấu trúc thông cáo trong instructions; sổ tay văn phong và ba thông cáo đã duyệt làm knowledge.",
         "why": "Đúng. Instructions ngắn gọn đi cùng một ít file knowledge chuẩn."
       },
       {
@@ -717,7 +717,7 @@
       {
         "key": "D",
         "en": "Have Claude help draft a research plan with questions per topic and country, then run Research by topic and log sources and gaps",
-        "vi": "Nhờ Claude giúp soạn kế hoạch nghiên cứu với câu hỏi theo từng chủ đề và quốc gia, rồi chạy Research theo chủ đề và ghi nguồn cùng chỗ thiếu",
+        "vi": "Nhờ Claude giúp soạn kế hoạch nghiên cứu với câu hỏi theo chủ đề và quốc gia, rồi chạy Research theo chủ đề, ghi nguồn và chỗ thiếu",
         "why": "Đúng. Chia nhỏ để tập trung, trích dẫn liên quan, và ghi nguồn, chỗ thiếu ngay khi làm."
       }
     ],
@@ -1134,7 +1134,7 @@
       {
         "key": "C",
         "en": "Have Claude list, for each of the seven requirements, the plan section that answers it, then read those sections and add what is missing.",
-        "vi": "Nhờ Claude liệt kê, với mỗi yêu cầu trong bảy yêu cầu, phần nào của kế hoạch trả lời cho yêu cầu đó, rồi đọc các phần ấy và bổ sung những gì còn thiếu.",
+        "vi": "Nhờ Claude liệt kê, với mỗi yêu cầu trong bảy yêu cầu, phần nào của kế hoạch đáp ứng nó, rồi đọc các phần ấy và bổ sung chỗ còn thiếu.",
         "why": "Đúng. Kiểm theo yêu cầu thành bảy khẳng định nhỏ mà người có thể xác nhận."
       },
       {
@@ -1635,7 +1635,7 @@
       {
         "key": "D",
         "en": "Remove redundancy and low-value work, apply Claude where it adds measurable value, and keep the required quality checks that protect each admission decision",
-        "vi": "Loại bỏ phần trùng lặp và công việc ít giá trị, áp dụng Claude ở nơi nó tạo ra giá trị đo lường được, và giữ các bước kiểm tra chất lượng bắt buộc bảo vệ từng quyết định tuyển sinh",
+        "vi": "Bỏ phần trùng lặp và việc ít giá trị, dùng Claude ở nơi nó tạo giá trị đo được, và giữ các bước kiểm tra chất lượng bắt buộc bảo vệ từng quyết định tuyển sinh",
         "why": "Đúng. Tối ưu là cải thiện hữu ích mà vẫn giữ ranh giới chất lượng."
       }
     ],

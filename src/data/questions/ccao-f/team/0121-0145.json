@@ -107,7 +107,7 @@
       {
         "key": "B",
         "en": "Describe each intake step to Claude as staff actually perform it and ask for likely bottlenecks.",
-        "vi": "Mô tả cho Claude từng bước tiếp nhận đúng như nhân viên thực sự làm và hỏi về các điểm nghẽn có khả năng xảy ra.",
+        "vi": "Mô tả cho Claude từng bước tiếp nhận đúng như nhân viên thực làm và hỏi về các điểm nghẽn có thể xảy ra.",
         "why": "Đúng. Claude làm việc từ tài liệu được cung cấp; quy trình chưa được ghi lại nên bước đầu là mô tả nó, rồi dùng gợi ý của Claude làm giả thuyết để kiểm chứng."
       },
       {
@@ -246,7 +246,7 @@
       {
         "key": "C",
         "en": "Ask Claude to run code-executed analysis on the uploaded file and return exact revenue per property in a table, then check two totals against the rows.",
-        "vi": "Nhờ Claude chạy phân tích bằng code trên file đã tải lên và trả về doanh thu chính xác theo từng cơ sở dưới dạng bảng, rồi đối chiếu hai con số tổng với các dòng dữ liệu.",
+        "vi": "Nhờ Claude chạy phân tích code trên file đã tải lên, trả về doanh thu chính xác theo từng cơ sở dạng bảng, rồi đối chiếu hai con số tổng với các dòng dữ liệu.",
         "why": "Đúng. Code tính từ từng dòng nên kết quả truy được và chạy lại được; kiểm tra hai tổng là phép thử nhỏ cho logic của code."
       },
       {
@@ -393,7 +393,7 @@
       {
         "key": "B",
         "en": "Remove the first client's glossary and brand guide from the Skill and store them only in that client's Project knowledge, leaving the six-step procedure in the Skill.",
-        "vi": "Gỡ bảng thuật ngữ và hướng dẫn thương hiệu của khách hàng thứ nhất khỏi Skill và chỉ lưu chúng trong knowledge của Project của khách hàng đó, giữ quy trình sáu bước trong Skill.",
+        "vi": "Gỡ bảng thuật ngữ và hướng dẫn thương hiệu của khách đầu tiên khỏi Skill, chỉ lưu trong knowledge của Project khách đó, giữ quy trình sáu bước trong Skill.",
         "why": "Đúng. Skill chạy ở mọi Project nên chỉ chứa thứ đúng cho mọi khách hàng; dữ liệu riêng của một khách hàng thuộc về knowledge của Project đó."
       },
       {
@@ -561,7 +561,7 @@
       {
         "key": "D",
         "en": "Stop the pasting, explain that incognito controls chat history and memory, not which data is allowed, and report the past use to the compliance officer.",
-        "vi": "Dừng việc dán dữ liệu, giải thích rằng incognito chỉ kiểm soát lịch sử chat và memory chứ không quyết định dữ liệu nào được phép dùng, và báo cho cán bộ tuân thủ về việc đã dùng trước đó.",
+        "vi": "Dừng dán dữ liệu, giải thích incognito chỉ kiểm soát lịch sử chat và memory chứ không quyết định dữ liệu nào được phép dùng, và báo cán bộ tuân thủ về việc đã dùng trước đó.",
         "why": "Đúng. Đây là lỗ hổng đào tạo (chính sách có quy định nhưng hiểu sai); dừng việc, sửa hiểu lầm và báo người sở hữu quy định để quyết định bước tiếp."
       }
     ],
@@ -756,7 +756,7 @@
       {
         "key": "A",
         "en": "Check each count and date against the attendance log and her notes, and correct any mismatch, because the warning becomes part of the technician's record.",
-        "vi": "Đối chiếu từng con số và từng ngày với nhật ký chấm công và ghi chú của cô, sửa chỗ nào không khớp, vì thư cảnh cáo sẽ thành một phần hồ sơ của kỹ thuật viên.",
+        "vi": "Đối chiếu từng con số, từng ngày với nhật ký chấm công và ghi chú của cô, sửa chỗ không khớp, vì thư cảnh cáo sẽ thành một phần hồ sơ của kỹ thuật viên.",
         "why": "Đúng. Hậu quả lớn dù chỉ dùng nội bộ; con số và ngày là chỗ Claude hay sai nhất, và người ký thư phải tự kiểm tra với nguồn."
       },
       {
@@ -1128,7 +1128,7 @@
       {
         "key": "D",
         "en": "The reply commits the organisation to a credit that the analyst may not have the authority to offer.",
-        "vi": "Thư trả lời cam kết thay mặt tổ chức một khoản hoàn mà chuyên viên có thể không có thẩm quyền đưa ra.",
+        "vi": "Thư trả lời thay tổ chức cam kết một khoản hoàn mà chuyên viên có thể không có quyền đưa ra.",
         "why": "Đúng. Đầu ra ràng buộc tổ chức về tiền, pháp lý hay uy tín thì cần người có thẩm quyền xem lại."
       }
     ],
@@ -1327,7 +1327,7 @@
       {
         "key": "A",
         "en": "Grant access only to the inventory folders, and assign an owner to review permissions and sources as folder owners change",
-        "vi": "Chỉ cấp quyền truy cập vào các thư mục tồn kho, và giao một người rà soát lại quyền truy cập và nguồn dữ liệu mỗi khi người phụ trách thư mục thay đổi",
+        "vi": "Chỉ cấp quyền vào thư mục tồn kho, giao một người rà soát lại quyền truy cập và nguồn dữ liệu mỗi khi người phụ trách thư mục đổi",
         "why": "Đúng. Quyền truy cập khớp với việc cần làm, Claude chỉ dùng được những gì được kết nối; người rà soát giữ cho quyền không bị trôi theo thời gian."
       },
       {
@@ -1484,7 +1484,7 @@
       {
         "key": "C",
         "en": "Explain that an approved clause is a binding obligation that is hard to undo, so a person must stay accountable.",
-        "vi": "Giải thích rằng một điều khoản đã duyệt là nghĩa vụ ràng buộc và khó gỡ lại, nên một người phải tiếp tục chịu trách nhiệm.",
+        "vi": "Giải thích điều khoản đã duyệt là nghĩa vụ ràng buộc, khó gỡ lại, nên một người phải tiếp tục chịu trách nhiệm.",
         "why": "Đúng. Nêu đúng lý do: duyệt là bước khó đảo ngược, hệ quả lớn và cần người giải trình, bất kể bản nháp tốt tới đâu."
       },
       {
@@ -1561,7 +1561,7 @@
       {
         "key": "D",
         "en": "Split the request into stages (dates, then terms, then emails) and check each stage before moving on.",
-        "vi": "Chia yêu cầu thành các giai đoạn (ngày, rồi điều khoản, rồi email) và kiểm tra từng giai đoạn trước khi đi tiếp.",
+        "vi": "Chia yêu cầu thành giai đoạn (ngày, rồi điều khoản, rồi email) và kiểm tra từng giai đoạn trước khi đi tiếp.",
         "why": "Đúng. Bỏ sót trong yêu cầu lớn nhiều phần là vấn đề chia nhỏ; mỗi bước tập trung và kiểm tra được trước khi bước sau dựa vào."
       }
     ],
@@ -1602,7 +1602,7 @@
       {
         "key": "A",
         "en": "Stop revising with Claude and ask the rates analyst to check the eligibility paragraph against the schedule, because further rounds are no longer improving the draft.",
-        "vi": "Ngừng sửa với Claude và nhờ chuyên viên phân tích giá đối chiếu đoạn điều kiện hưởng với bảng giá, vì sửa thêm không còn cải thiện bản nháp.",
+        "vi": "Ngừng sửa với Claude, nhờ chuyên viên phân tích giá đối chiếu đoạn điều kiện hưởng với bảng giá, vì sửa thêm không còn cải thiện bản nháp.",
         "why": "Đúng. Cải thiện đã dừng mà nghi ngờ chính vẫn còn là dấu hiệu chuyển lên người có chuyên môn; người viết bảng giá là người duyệt đúng."
       },
       {

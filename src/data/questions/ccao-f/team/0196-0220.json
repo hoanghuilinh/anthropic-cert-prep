@@ -120,7 +120,7 @@
       {
         "key": "C",
         "en": "Put the agreed metric definitions and layout rules into Project knowledge and instructions, then iterate there.",
-        "vi": "Đưa định nghĩa chỉ số và quy tắc bố cục đã thống nhất vào knowledge và instructions của Project, rồi lặp lại ở đó.",
+        "vi": "Đưa định nghĩa chỉ số và quy tắc bố cục đã chốt vào knowledge và instructions của Project, rồi lặp lại ở đó.",
         "why": "Đúng. Knowledge và hướng dẫn có sẵn cho mọi chat trong Project; định nghĩa là tài liệu tham khảo, quy tắc bố cục là hướng dẫn cố định."
       },
       {
@@ -267,7 +267,7 @@
       {
         "key": "A",
         "en": "Analyst verification of the evidence and reasoning, including the profitability conflict, plus sign-off by the accountable lead",
-        "vi": "Chuyên viên phân tích xác minh bằng chứng và lập luận, bao gồm cả mâu thuẫn về lợi nhuận, cùng với việc người chịu trách nhiệm ký duyệt",
+        "vi": "Chuyên viên phân tích xác minh bằng chứng và lập luận, kể cả mâu thuẫn về lợi nhuận, và người chịu trách nhiệm ký duyệt",
         "why": "Đúng. Hệ quả lớn cộng với lỗ hổng đã thấy cần mức rà soát sâu nhất, và trách nhiệm nằm ở một người chứ không phải Claude."
       },
       {
@@ -345,7 +345,7 @@
       {
         "key": "B",
         "en": "Compare the rates and discount in each quote with the rate card and the customer's terms before sending it, because acceptance makes any pricing error binding.",
-        "vi": "So sánh giá và chiết khấu trong từng báo giá với bảng giá và điều khoản của khách hàng trước khi gửi, vì khi khách chấp nhận thì mọi lỗi về giá đều có hiệu lực ràng buộc.",
+        "vi": "So giá và chiết khấu trong từng báo giá với bảng giá và điều khoản của khách hàng trước khi gửi, vì khi khách chấp nhận thì mọi lỗi về giá đều ràng buộc.",
         "why": "Đúng. Rà soát cần đúng người, đúng nguồn và đúng thời điểm; kiểm tra sau bước không đảo ngược được chỉ báo lỗi chứ không ngăn được."
       },
       {
@@ -1247,7 +1247,7 @@
       {
         "key": "A",
         "en": "Have Claude flag possible issues and suggest specific revisions, with subject experts approving every change to curriculum content",
-        "vi": "Để Claude đánh dấu các vấn đề có thể có và đề xuất các chỉnh sửa cụ thể, trong khi các chuyên gia bộ môn duyệt mọi thay đổi đối với nội dung chương trình",
+        "vi": "Để Claude đánh dấu vấn đề có thể có và đề xuất chỉnh sửa cụ thể, còn chuyên gia bộ môn duyệt mọi thay đổi với nội dung chương trình",
         "why": "Đúng. Claude làm phần nó giỏi là rà và đề xuất trên nhiều giáo án; chuyên gia giữ quyết định về nội dung."
       },
       {
@@ -1546,7 +1546,7 @@
       {
         "key": "B",
         "en": "Define the writing role, approved voice, intended audience, and tone constraints, and require consistent use of the maintained terminology references",
-        "vi": "Xác định vai trò viết, giọng văn đã được duyệt, đối tượng độc giả dự kiến và các giới hạn về sắc thái, và yêu cầu sử dụng nhất quán các tài liệu tham chiếu thuật ngữ được duy trì",
+        "vi": "Xác định vai trò viết, giọng văn đã duyệt, độc giả dự kiến và giới hạn về sắc thái, và yêu cầu dùng nhất quán các tài liệu tham chiếu thuật ngữ được duy trì",
         "why": "Đúng. Nêu rõ yêu cầu chung cho mọi người viết và mọi chat; bảng thuật ngữ ở knowledge, còn hướng dẫn bắt buộc dùng nó."
       },
       {

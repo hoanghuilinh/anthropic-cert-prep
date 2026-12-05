@@ -758,7 +758,7 @@
       {
         "key": "B",
         "en": "Confirm the water-use figure in the named report, the 2019 start year in utility records, and the quotation with the general manager, since the outline supplied none.",
-        "vi": "Xác nhận con số về lượng nước dùng trong báo cáo có tên, năm bắt đầu 2019 trong hồ sơ của công ty, và câu trích dẫn với tổng giám đốc, vì dàn ý không cung cấp chi tiết nào trong số đó.",
+        "vi": "Xác nhận con số lượng nước dùng trong báo cáo có tên, năm bắt đầu 2019 trong hồ sơ công ty, và câu trích của tổng giám đốc, vì dàn ý không cho chi tiết nào trong số đó.",
         "why": "Đúng. Ảo giác thường nằm ở chi tiết cụ thể: báo cáo có tên, số liệu, ngày tháng, lời trích."
       },
       {
@@ -1102,7 +1102,7 @@
       {
         "key": "C",
         "en": "Ask Claude to search her past chats for the linen supplier discussion, then check the terms it reports against the original chat it links to.",
-        "vi": "Nhờ Claude tìm trong các chat cũ của cô cuộc thảo luận về nhà cung cấp khăn vải, rồi kiểm tra các điều khoản nó báo lại với chat gốc mà nó link tới.",
+        "vi": "Nhờ Claude tìm trong các chat cũ của cô cuộc thảo luận về nhà cung cấp khăn vải, rồi kiểm tra điều khoản nó báo lại với chat gốc nó link tới.",
         "why": "Đúng. Memory chỉ lưu chủ đề ngắn; con số nằm trong chat cũ, nên cần tìm chat và tự xác nhận."
       },
       {
@@ -1238,7 +1238,7 @@
       {
         "key": "A",
         "en": "Assign each letter to the recruiter who owns that hire, who must check the salary against the offer form and record the check before sending.",
-        "vi": "Giao mỗi thư cho nhân viên tuyển dụng phụ trách vị trí đó, người này đối chiếu mức lương với phiếu đề nghị và ghi lại việc kiểm tra trước khi gửi.",
+        "vi": "Giao mỗi thư cho nhân viên tuyển dụng phụ trách vị trí, người đó đối chiếu mức lương với phiếu đề nghị, ghi lại việc kiểm tra rồi mới gửi.",
         "why": "Đúng. Duyệt thật cần người có tên chịu trách nhiệm, nguồn để đối chiếu và bản ghi việc kiểm."
       },
       {
@@ -1532,7 +1532,7 @@
       {
         "key": "A",
         "en": "Add the no-exclamation-marks rule to the Project's custom instructions.",
-        "vi": "Thêm quy tắc không dùng dấu chấm than vào custom instructions của Project.",
+        "vi": "Thêm quy tắc cấm dấu chấm than vào custom instructions của Project.",
         "why": "Đúng. Quy tắc hành vi cố định đặt trong hướng dẫn Project áp dụng cho mọi chat mới."
       },
       {

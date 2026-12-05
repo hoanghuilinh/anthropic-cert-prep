@@ -878,7 +878,7 @@
       {
         "key": "C",
         "en": "Add an instruction: if the handbook does not cover it, say so and refer to HR.",
-        "vi": "Thêm một hướng dẫn: nếu sổ tay không đề cập, hãy nói rõ như vậy và hướng nhân viên tới phòng nhân sự.",
+        "vi": "Thêm hướng dẫn: sổ tay không đề cập thì nói rõ, và hướng nhân viên tới phòng nhân sự.",
         "why": "Đúng. Quy tắc hành vi cụ thể, kiểm được, áp dụng cho mọi chat trong Project."
       },
       {
@@ -1261,7 +1261,7 @@
       {
         "key": "D",
         "en": "Identify the draft's specific deficiencies against the clinic's approved induction requirements",
-        "vi": "Xác định các thiếu sót cụ thể của bản nháp so với các yêu cầu nhập môn đã được phê duyệt của phòng khám",
+        "vi": "Xác định thiếu sót cụ thể của bản nháp so với các yêu cầu nhập môn đã duyệt của phòng khám",
         "why": "Đúng. Phải biết cái gì hỏng mới chọn được cách sửa có mục tiêu."
       }
     ],

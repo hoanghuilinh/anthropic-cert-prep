@@ -1176,7 +1176,7 @@
       {
         "key": "A",
         "en": "Write down the named inputs, the ordered steps, and the definition of done.",
-        "vi": "Viết ra các đầu vào có tên, các bước theo thứ tự và định nghĩa thế nào là hoàn thành.",
+        "vi": "Ghi rõ đầu vào có tên, các bước theo thứ tự và thế nào là hoàn thành.",
         "why": "Đúng. Thiếu bản mô tả viết ra gần như luôn là nguyên nhân; có nó rồi mới tính tới công cụ, model hay chia sẻ."
       },
       {
@@ -1612,7 +1612,7 @@
       {
         "key": "A",
         "en": "Turn on research with the Google Drive connector enabled, so Claude investigates current state rules, reads the live standards documents, and cites sources.",
-        "vi": "Bật Research cùng connector Google Drive, để Claude tìm hiểu các quy định hiện hành của các bang, đọc các tài liệu tiêu chuẩn bản mới nhất, và trích nguồn.",
+        "vi": "Bật Research cùng connector Google Drive, để Claude tìm hiểu quy định hiện hành của các bang, đọc tài liệu tiêu chuẩn bản mới nhất, và trích nguồn.",
         "why": "Đúng. Research lo thông tin mới bên ngoài, connector đọc file đang dùng; trích dẫn giúp cô kiểm nhanh hơn."
       },
       {

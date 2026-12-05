@@ -102,7 +102,7 @@
       {
         "key": "C",
         "en": "Check both household figures against the quarterly reports, fix any that do not match, and then compare the rest of the summary with the body.",
-        "vi": "Kiểm tra cả hai con số về hộ gia đình với các báo cáo quý, sửa những con số không khớp, rồi so phần còn lại của bản tóm tắt với phần thân bài.",
+        "vi": "Kiểm tra hai con số về hộ gia đình với báo cáo quý, sửa số không khớp, rồi so phần còn lại của bản tóm tắt với phần thân bài.",
         "why": "Đúng. Mâu thuẫn nội bộ chỉ cho biết có chỗ sai; nguồn gốc mới cho biết chỗ nào."
       },
       {
@@ -1224,7 +1224,7 @@
       {
         "key": "C",
         "en": "Specify the audience, five-district coverage, 220-word limit, required tone, and current key messages, while identifying the prior newsletter issue as a tone example only",
-        "vi": "Nêu rõ người đọc, phạm vi năm quận, giới hạn 220 chữ, giọng văn yêu cầu và các thông điệp chính hiện tại, đồng thời ghi rõ số bản tin kỳ trước chỉ là ví dụ về giọng văn",
+        "vi": "Nêu rõ người đọc, phạm vi năm quận, giới hạn 220 chữ, giọng văn và thông điệp chính hiện tại, ghi rõ số bản tin kỳ trước chỉ là ví dụ về giọng văn",
         "why": "Đúng. Đặc tả hiện tại rõ ràng; ví dụ chỉ giữ đúng vai trò của nó."
       },
       {
@@ -1290,7 +1290,7 @@
       {
         "key": "B",
         "en": "Keep Haiku for the emails and run the comparisons on Opus at its default effort level, because finishing in fewer rounds can use less in total.",
-        "vi": "Giữ Haiku cho các email và chạy các bản so sánh trên Opus ở mức effort mặc định, vì hoàn thành trong ít vòng hơn có thể tốn ít hơn tính tổng cộng.",
+        "vi": "Giữ Haiku cho email và chạy các bản so sánh trên Opus ở effort mặc định, vì xong trong ít vòng hơn có thể tốn ít hơn tính tổng cộng.",
         "why": "Đúng. Tính usage theo tổng cả việc, không theo từng câu trả lời."
       },
       {
@@ -1569,7 +1569,7 @@
       {
         "key": "A",
         "en": "Start a new chat per piece of work, seeded with a short summary of the decisions made so far.",
-        "vi": "Mở một chat mới cho mỗi việc, khởi đầu bằng một bản tóm tắt ngắn các quyết định đã đưa ra cho đến nay.",
+        "vi": "Mở chat mới cho mỗi việc, bắt đầu bằng bản tóm tắt ngắn các quyết định đã đưa ra đến nay.",
         "why": "Đúng. Ngữ cảnh sạch cho từng việc, chỉ mang theo điều còn quan trọng."
       },
       {
@@ -1646,7 +1646,7 @@
       {
         "key": "D",
         "en": "Identify the selective use of the venue sources, request a revised analysis of relocation costs and learner access, and review how those factors affect the recommendation before use",
-        "vi": "Nhận ra việc dùng nguồn chọn lọc về các địa điểm, yêu cầu phân tích lại chi phí di dời và khả năng tiếp cận của người học, và xem xét các yếu tố đó ảnh hưởng đến đề xuất như thế nào trước khi sử dụng",
+        "vi": "Nhận ra việc dùng nguồn chọn lọc về các địa điểm, yêu cầu phân tích lại chi phí di dời và khả năng tiếp cận của người học, và xem các yếu tố đó ảnh hưởng đề xuất thế nào trước khi dùng",
         "why": "Đúng. Kết luận phải phản ánh cả đánh đổi trong bằng chứng, không chỉ phần thuận lợi."
       }
     ],
@@ -1700,7 +1700,7 @@
       {
         "key": "A",
         "en": "Open each cited page and compare what it says against Claude's summary.",
-        "vi": "Mở từng trang được trích dẫn và so nội dung của nó với bản tóm tắt của Claude.",
+        "vi": "Mở từng trang được trích dẫn, so nội dung của nó với bản tóm tắt của Claude.",
         "why": "Đúng. Link có để kiểm; đọc trang mới đóng được khoảng cách giữa nguồn và nhận định."
       },
       {

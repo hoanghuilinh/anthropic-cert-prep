@@ -679,7 +679,7 @@
       {
         "key": "A",
         "en": "Gather sources the vendor did not write, such as independent reviews and notes from calls with current customers, then ask Claude to reassess using them.",
-        "vi": "Thu thập các nguồn không do nhà cung cấp viết, như đánh giá độc lập và ghi chú từ các cuộc gọi với khách hàng hiện tại, rồi nhờ Claude đánh giá lại dựa trên chúng.",
+        "vi": "Thu thập nguồn không do nhà cung cấp viết, như đánh giá độc lập và ghi chú từ cuộc gọi với khách hàng hiện tại, rồi nhờ Claude đánh giá lại theo đó.",
         "why": "Đúng. Nguồn một chiều là gốc thiên lệch; bổ sung nguồn độc lập mới có điểm yếu có căn cứ."
       },
       {
@@ -978,7 +978,7 @@
       {
         "key": "B",
         "en": "Send the draft, the agreement and her prompts, name the late-fee paragraph she doubts and the Thursday print date, and ask for approval or corrections.",
-        "vi": "Gửi bản nháp, hợp đồng và các prompt của cô, nêu rõ đoạn về phí trễ hạn mà cô nghi ngờ cùng hạn in vào thứ Năm, và xin phê duyệt hoặc chỉnh sửa.",
+        "vi": "Gửi bản nháp, hợp đồng và các prompt của cô, nêu rõ đoạn phí trễ hạn cô nghi ngờ và hạn in thứ Năm, xin phê duyệt hoặc chỉnh sửa.",
         "why": "Đúng. Đủ mục tiêu, tài liệu, ràng buộc và yêu cầu cụ thể để người nhận hành động ngay."
       },
       {
@@ -1060,7 +1060,7 @@
       {
         "key": "D",
         "en": "Remove names, tax file numbers and bank details, keep an anonymised ID with each claim, and proceed.",
-        "vi": "Xoá tên, mã số thuế và thông tin ngân hàng, giữ một mã định danh ẩn danh cho mỗi yêu cầu, rồi tiến hành.",
+        "vi": "Xoá tên, mã số thuế, thông tin ngân hàng, giữ một mã ẩn danh cho mỗi yêu cầu, rồi tiến hành.",
         "why": "Đúng. Ẩn danh trước khi tải lên; phân tích cần yêu cầu chứ không cần danh tính."
       }
     ],
@@ -1113,7 +1113,7 @@
       {
         "key": "C",
         "en": "The conclusion may be biased, because the sample is unrepresentative and remote workers' views are barely included",
-        "vi": "Kết luận có thể bị thiên lệch, vì mẫu không đại diện và quan điểm của nhân viên làm việc từ xa hầu như không được đưa vào",
+        "vi": "Kết luận có thể thiên lệch, vì mẫu không đại diện và ý kiến nhân viên làm từ xa hầu như không có",
         "why": "Đúng. Kết luận về một nhóm cần bằng chứng từ chính nhóm đó."
       },
       {
@@ -1546,7 +1546,7 @@
       {
         "key": "B",
         "en": "Specify the executive audience, the two-minute limit, a decision-first structure, plain language, and one example of a good update",
-        "vi": "Nêu rõ người nghe là lãnh đạo, giới hạn hai phút, cấu trúc nêu quyết định trước, ngôn ngữ đơn giản, kèm một ví dụ bản cập nhật tốt",
+        "vi": "Nêu rõ người nghe là lãnh đạo, giới hạn hai phút, nêu quyết định trước, ngôn ngữ đơn giản, kèm một ví dụ bản cập nhật tốt",
         "why": "Đúng. Một chỉ dẫn xử lý mọi nguyên nhân cùng lúc, ví dụ cho thấy định dạng mong muốn."
       },
       {
@@ -1756,7 +1756,7 @@
       {
         "key": "C",
         "en": "Describe what learners already know, list terms to avoid, set the target level, and include one sample exercise",
-        "vi": "Mô tả những gì người học đã biết, liệt kê các thuật ngữ cần tránh, đặt trình độ mục tiêu và kèm theo một bài tập mẫu",
+        "vi": "Mô tả những gì người học đã biết, liệt kê thuật ngữ cần tránh, đặt trình độ mục tiêu và kèm một bài tập mẫu",
         "why": "Đúng. Thêm đúng thông tin còn thiếu; ví dụ cho thấy rõ \"người mới\" nghĩa là gì."
       },
       {

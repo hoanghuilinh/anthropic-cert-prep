@@ -1145,7 +1145,7 @@
       {
         "key": "D",
         "en": "The claim may be a hallucination or injected text from a web page, so it must be checked against the supplier's official terms",
-        "vi": "Nhận định đó có thể là hallucination hoặc văn bản bị chèn vào từ trang web, nên phải được kiểm tra với điều khoản chính thức của nhà cung cấp",
+        "vi": "Nhận định đó có thể là hallucination hoặc văn bản chèn vào từ trang web, nên phải kiểm tra với điều khoản chính thức của nhà cung cấp",
         "why": "Đúng. Không khớp nguồn chính thức và có lệnh nhắm vào người duyệt: hai dấu hiệu cảnh báo."
       }
     ],
@@ -1423,7 +1423,7 @@
       {
         "key": "A",
         "en": "State the Project's purpose, name the final standards as authoritative, and say how drafts and older files may be used",
-        "vi": "Nêu mục đích của Project, chỉ định các chuẩn chính thức là nguồn có thẩm quyền, và nói rõ cách dùng bản nháp và file cũ",
+        "vi": "Nêu mục đích Project, chỉ định các chuẩn chính thức là nguồn có thẩm quyền, và nói rõ cách dùng bản nháp và file cũ",
         "why": "Đúng. Đặt thứ tự ưu tiên khi các file mâu thuẫn, đúng lỗi của các Project trước."
       },
       {
@@ -1782,7 +1782,7 @@
       {
         "key": "C",
         "en": "Define what the sign-off must cover, including a check of each percentage against the survey data tables, and have directors record that check.",
-        "vi": "Định nghĩa việc ký duyệt phải bao gồm những gì, kể cả việc kiểm từng tỷ lệ phần trăm với các bảng dữ liệu khảo sát, và để các giám đốc ghi lại việc kiểm tra đó.",
+        "vi": "Định nghĩa ký duyệt phải gồm những gì, kể cả kiểm từng tỷ lệ phần trăm với bảng dữ liệu khảo sát, và để giám đốc ghi lại việc kiểm tra đó.",
         "why": "Đúng. Biến chữ ký chung chung thành bản ghi các bước kiểm cụ thể (Diligence)."
       },
       {

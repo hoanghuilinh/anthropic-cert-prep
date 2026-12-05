@@ -1014,7 +1014,7 @@
       {
         "key": "A",
         "en": "Attach the closure list to a chat of the analyst's own and keep it out of the Project's knowledge, because chats stay private unless shared.",
-        "vi": "Đính kèm danh sách đóng cửa vào một chat riêng của chuyên viên phân tích và không đưa nó vào knowledge của Project, vì các chat vẫn riêng tư trừ khi được chia sẻ.",
+        "vi": "Đính kèm danh sách đóng cửa vào chat riêng của chuyên viên phân tích, không đưa vào knowledge của Project, vì chat vẫn riêng tư trừ khi được chia sẻ.",
         "why": "Đúng. Được dùng workspace, và chỉ người được phép thấy file."
       },
       {
@@ -1153,7 +1153,7 @@
       {
         "key": "A",
         "en": "Rewrite the two rules as one rule that says how they fit together, for example one line for each open issue within a 150-word limit.",
-        "vi": "Viết lại hai quy tắc thành một quy tắc duy nhất nói rõ chúng kết hợp với nhau thế nào, ví dụ một dòng cho mỗi vấn đề đang mở trong giới hạn 150 chữ.",
+        "vi": "Viết lại hai quy tắc thành một quy tắc nói rõ chúng kết hợp thế nào, ví dụ một dòng cho mỗi vấn đề đang mở trong giới hạn 150 chữ.",
         "why": "Đúng. Hai quy tắc mâu thuẫn; viết thành một quy tắc mà ai đọc cũng hiểu như nhau."
       },
       {

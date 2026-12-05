@@ -86,7 +86,7 @@
       {
         "key": "A",
         "en": "Name one coordinator as the owner who edits the Project instructions, and change the other five to view access so they can still run reports.",
-        "vi": "Chỉ định một điều phối viên làm người sở hữu, là người duy nhất sửa Project instructions, và chuyển năm người còn lại sang quyền xem để họ vẫn chạy được báo cáo.",
+        "vi": "Chỉ định một điều phối viên làm người sở hữu, duy nhất sửa Project instructions, chuyển năm người còn lại sang quyền xem để vẫn chạy được báo cáo.",
         "why": "Đúng. Một người sở hữu với quyền sửa; quyền xem vẫn cho chat trong Project."
       },
       {
@@ -327,7 +327,7 @@
       {
         "key": "D",
         "en": "End the team exception now so every upload follows the written rule, and send the accountants' objection to the policy owner for a decision.",
-        "vi": "Chấm dứt ngay ngoại lệ của nhóm để mọi lần tải lên đều theo quy tắc bằng văn bản, và gửi ý kiến phản đối của các kế toán viên cho người phụ trách chính sách quyết định.",
+        "vi": "Chấm dứt ngay ngoại lệ của nhóm để mọi lần tải lên theo quy tắc văn bản, gửi ý kiến phản đối của kế toán viên cho người phụ trách chính sách quyết định.",
         "why": "Đúng. Tuân thủ ngay, và đưa phản đối đến người có quyền đổi quy tắc."
       }
     ],
@@ -395,7 +395,7 @@
       {
         "key": "D",
         "en": "Group findings by decision theme, rank them on agreed criteria, and present them in a table with evidence and an owner",
-        "vi": "Nhóm phát hiện theo chủ đề quyết định, xếp hạng theo tiêu chí thống nhất, trình bày dạng bảng có bằng chứng, người phụ trách",
+        "vi": "Nhóm phát hiện theo chủ đề quyết định, xếp hạng theo tiêu chí thống nhất, trình bày bảng có bằng chứng, người phụ trách",
         "why": "Đúng. Định dạng khớp cách lãnh đạo dùng: quyết định, giao việc, theo dõi."
       }
     ],
@@ -655,7 +655,7 @@
       {
         "key": "A",
         "en": "Review the note again for its new use by checking each of the 11 deliveries and dates against the delivery records before it is sent.",
-        "vi": "Rà soát lại ghi chú cho mục đích sử dụng mới bằng cách đối chiếu từng lần giao trong 11 lần giao hàng và các ngày tháng với hồ sơ giao hàng trước khi gửi.",
+        "vi": "Rà soát lại ghi chú cho mục đích mới bằng cách đối chiếu từng lần trong 11 lần giao hàng và các ngày với hồ sơ giao hàng trước khi gửi.",
         "why": "Đúng. Mục đích mới có hệ quả lớn, ra bên ngoài, không rút lại được nên phải kiểm đầy đủ."
       },
       {
@@ -808,7 +808,7 @@
       {
         "key": "B",
         "en": "Explain that Research finds and links sources fast but can misstate a source, so she checks each date and rule before customers receive it.",
-        "vi": "Giải thích rằng Research tìm và gắn link nguồn rất nhanh nhưng có thể trình bày sai một nguồn, nên cô sẽ kiểm tra từng ngày và từng quy định trước khi khách hàng nhận được.",
+        "vi": "Giải thích Research tìm và gắn link nguồn rất nhanh nhưng có thể trình bày sai một nguồn, nên cô sẽ kiểm từng ngày, từng quy định trước khi gửi khách hàng.",
         "why": "Đúng. Nêu đủ: điểm mạnh, điều không bảo đảm, và bước kiểm của con người."
       },
       {

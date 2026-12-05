@@ -103,7 +103,7 @@
       {
         "key": "C",
         "en": "Pause the work and get a written decision from the client's authorized privacy, legal, or governance owner before processing any of the records",
-        "vi": "Tạm dừng công việc và xin một quyết định bằng văn bản từ người phụ trách quyền riêng tư, pháp lý hoặc quản trị có thẩm quyền của khách hàng trước khi xử lý bất kỳ hồ sơ nào",
+        "vi": "Tạm dừng và xin quyết định bằng văn bản từ người phụ trách quyền riêng tư, pháp lý hoặc quản trị có thẩm quyền của khách hàng trước khi xử lý hồ sơ nào",
         "why": "Đúng. Hướng dẫn mơ hồ với dữ liệu nhạy cảm thì người có thẩm quyền quyết định."
       },
       {
@@ -163,7 +163,7 @@
       {
         "key": "A",
         "en": "Ask Claude to create the guide as a Claude Doc saved to her account.",
-        "vi": "Nhờ Claude tạo hướng dẫn dưới dạng một Claude Doc được lưu vào tài khoản của cô.",
+        "vi": "Nhờ Claude tạo hướng dẫn dạng Claude Doc lưu vào tài khoản của cô.",
         "why": "Đúng. Tài liệu sống: cô tự sửa, Claude sửa, và chỉ có một bản chuẩn để chia sẻ."
       },
       {
@@ -752,7 +752,7 @@
       {
         "key": "B",
         "en": "Calculate the growth figures in the finance reporting system and keep the file out of Claude, because the coded file still holds unreleased results.",
-        "vi": "Tính các số tăng trưởng trong hệ thống báo cáo tài chính và không đưa file vào Claude, vì file đã mã hoá vẫn chứa kết quả chưa được công bố.",
+        "vi": "Tính các số tăng trưởng trong hệ thống báo cáo tài chính, không đưa file vào Claude, vì file đã mã hoá vẫn chứa kết quả chưa công bố.",
         "why": "Đúng. Bỏ tên chỉ đáp ứng quy tắc khách hàng; quy tắc kết quả chưa công bố vẫn áp dụng."
       },
       {
@@ -1029,7 +1029,7 @@
       {
         "key": "A",
         "en": "Copy the district totals into a separate file, upload only that file, and use code-executed analysis, since the rates do not need applicant records.",
-        "vi": "Chép tổng theo quận sang một file riêng, chỉ tải file đó lên, và dùng phân tích bằng code execution, vì các tỷ lệ tăng trưởng không cần hồ sơ người đăng ký.",
+        "vi": "Chép tổng theo quận sang file riêng, chỉ tải file đó lên, dùng phân tích bằng code execution, vì tỷ lệ tăng trưởng không cần hồ sơ người đăng ký.",
         "why": "Đúng. Bỏ phần việc không cần, làm tiếp với phần được phép, tính chính xác bằng code."
       },
       {

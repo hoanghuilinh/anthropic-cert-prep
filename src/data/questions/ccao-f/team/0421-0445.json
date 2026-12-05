@@ -266,7 +266,7 @@
       {
         "key": "D",
         "en": "Ask Claude to return the details as a table with one row per contract and columns that match the tracker, so the colleague can paste the rows in.",
-        "vi": "Nhờ Claude trả các chi tiết dưới dạng bảng, mỗi hợp đồng một dòng và các cột khớp với bảng theo dõi, để đồng nghiệp có thể dán thẳng các dòng vào.",
+        "vi": "Nhờ Claude trả chi tiết dạng bảng, mỗi hợp đồng một dòng, các cột khớp với bảng theo dõi, để đồng nghiệp dán thẳng các dòng vào.",
         "why": "Đúng. Định dạng theo bước tiếp theo; dán dòng thay vì gõ tay 56 giá trị."
       }
     ],
@@ -334,7 +334,7 @@
       {
         "key": "D",
         "en": "Inappropriate as proposed; Claude could summarize account evidence, but authorized finance and legal staff should decide referrals",
-        "vi": "Không phù hợp như đề xuất; Claude có thể tóm tắt bằng chứng, nhưng nhân viên tài chính và pháp lý có thẩm quyền nên quyết định việc chuyển hồ sơ",
+        "vi": "Không phù hợp như đề xuất; Claude có thể tóm tắt bằng chứng, nhưng nhân viên tài chính, pháp lý có thẩm quyền nên quyết định chuyển hồ sơ",
         "why": "Đúng. Phân biệt hỗ trợ với giao quyền quyết định là cốt lõi của đánh giá."
       }
     ],
@@ -623,7 +623,7 @@
       {
         "key": "B",
         "en": "Haiku for the high-volume sorting, and Sonnet for the smaller set of billing-dispute replies that need careful wording",
-        "vi": "Haiku cho việc phân loại số lượng lớn, và Sonnet cho nhóm nhỏ hơn các thư trả lời tranh chấp thanh toán cần câu chữ cẩn thận",
+        "vi": "Haiku cho việc phân loại số lượng lớn, Sonnet cho nhóm nhỏ thư trả lời tranh chấp thanh toán cần câu chữ cẩn thận",
         "why": "Đúng. Mỗi việc dùng model hợp với nó; nên thử trên tin nhắn tiêu biểu trước."
       },
       {
@@ -911,7 +911,7 @@
       {
         "key": "A",
         "en": "Assign one owner, document the approved sources and instructions, version each change, and test changes before release",
-        "vi": "Chỉ định một người phụ trách, ghi lại các nguồn và instructions đã được duyệt, đánh phiên bản cho mỗi thay đổi và thử nghiệm thay đổi trước khi phát hành",
+        "vi": "Chỉ định một người phụ trách, ghi lại nguồn và instructions đã duyệt, đánh phiên bản mỗi thay đổi và thử nghiệm trước khi phát hành",
         "why": "Đúng. Mỗi vấn đề có một kiểm soát tương ứng, và Project vẫn thay đổi được an toàn."
       },
       {
@@ -1147,7 +1147,7 @@
       {
         "key": "B",
         "en": "The booking page must keep acceptable load times during busy periods.",
-        "vi": "Trang đặt lớp phải giữ thời gian tải ở mức chấp nhận được trong những giờ cao điểm.",
+        "vi": "Trang đặt lớp phải giữ thời gian tải ở mức chấp nhận được trong giờ cao điểm.",
         "why": "Đúng. \"Chấp nhận được\" không có ngưỡng, ghi chú cũng không có; cần hỏi các bên liên quan con số."
       },
       {
@@ -1560,7 +1560,7 @@
       {
         "key": "A",
         "en": "Add the approved claims list and the deadline, and ask Claude to revise and flag any claim not on the list",
-        "vi": "Thêm danh sách các tuyên bố đã được duyệt và hạn đăng ký, rồi nhờ Claude sửa lại và đánh dấu mọi tuyên bố không có trong danh sách",
+        "vi": "Thêm danh sách tuyên bố đã duyệt và hạn đăng ký, rồi nhờ Claude sửa lại và đánh dấu mọi tuyên bố không có trong danh sách",
         "why": "Đúng. Cung cấp đúng thông tin còn thiếu và thêm bước tự đánh dấu, giữ được kết quả vòng trước."
       },
       {

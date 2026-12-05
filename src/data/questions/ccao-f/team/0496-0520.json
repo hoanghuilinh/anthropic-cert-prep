@@ -389,7 +389,7 @@
       {
         "key": "A",
         "en": "Ask Claude for a short directors' version that leads with the decision and a managers' version that keeps the store detail, using the same figures.",
-        "vi": "Nhờ Claude viết một bản ngắn cho các giám đốc mở đầu bằng quyết định cần đưa ra, và một bản cho các quản lý giữ chi tiết từng cửa hàng, dùng cùng các số liệu.",
+        "vi": "Nhờ Claude viết một bản ngắn cho giám đốc mở đầu bằng quyết định cần đưa ra, và một bản cho quản lý giữ chi tiết từng cửa hàng, cùng số liệu.",
         "why": "Đúng. Mỗi bản viết cho việc của người đọc, số liệu và kết luận giữ nguyên."
       },
       {
@@ -465,7 +465,7 @@
       {
         "key": "C",
         "en": "Give the audience, a length limit, and the decisions needed, place the documents in tags, and ask for supporting quotes for each point",
-        "vi": "Nêu rõ đối tượng, giới hạn độ dài và các quyết định cần đưa ra, đặt các tài liệu trong thẻ, và xin trích dẫn hỗ trợ cho từng ý",
+        "vi": "Nêu rõ đối tượng, giới hạn độ dài, các quyết định cần đưa ra, đặt tài liệu trong thẻ, và xin trích dẫn cho từng ý",
         "why": "Đúng. Mỗi lỗi của bản nháp ứng với một thứ prompt thiếu; trích dẫn giúp kiểm từng ý."
       },
       {

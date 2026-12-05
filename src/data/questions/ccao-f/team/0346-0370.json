@@ -382,7 +382,7 @@
       {
         "key": "A",
         "en": "Enable the relevant trusted Skill through the supported controls, add the approved course references to Project knowledge, and write compatible instructions that explain how to use both",
-        "vi": "Bật Skill đáng tin cậy liên quan thông qua các phần điều khiển được hỗ trợ, thêm các tài liệu tham khảo khoá học đã được duyệt vào Project knowledge, và viết instructions tương thích giải thích cách dùng cả hai",
+        "vi": "Bật Skill đáng tin cậy liên quan qua các phần điều khiển được hỗ trợ, thêm tài liệu tham khảo khoá học đã duyệt vào Project knowledge, và viết instructions tương thích giải thích cách dùng cả hai",
         "why": "Đúng. Skill lo quy trình, knowledge lo tài liệu, hướng dẫn gắn kết; vẫn phải thử với các học phần tiêu biểu."
       },
       {
@@ -629,7 +629,7 @@
       {
         "key": "D",
         "en": "\"Draft a 200-word all-staff email from Facilities: new access cards replace the keypads from 1 March; reassuring tone; close with where to collect a card.\"",
-        "vi": "\"Soạn một email 200 chữ gửi toàn thể nhân viên từ bộ phận Cơ sở vật chất: thẻ ra vào mới thay thế bàn phím số từ ngày 1/3; giọng trấn an; kết thúc bằng nơi nhận thẻ.\"",
+        "vi": "\"Soạn email 200 chữ gửi toàn thể nhân viên từ bộ phận Cơ sở vật chất: thẻ ra vào mới thay bàn phím số từ 1/3; giọng trấn an; kết thúc bằng nơi nhận thẻ.\"",
         "why": "Đúng. Nêu người gửi, người đọc, độ dài, dữ kiện, giọng và hành động cuối."
       }
     ],
@@ -813,7 +813,7 @@
       {
         "key": "B",
         "en": "Find each named report herself, confirm the percentage appears in it, and remove any statistic whose report she cannot find.",
-        "vi": "Tự tìm từng báo cáo được nêu tên, xác nhận tỷ lệ phần trăm có trong đó, và bỏ bất kỳ số liệu nào mà cô không tìm ra báo cáo.",
+        "vi": "Tự tìm từng báo cáo được nêu tên, xác nhận tỷ lệ phần trăm có trong đó, bỏ số liệu nào cô không tìm ra báo cáo.",
         "why": "Đúng. Tắt web search thì tên báo cáo, cơ quan, năm đều có thể là văn bản bịa; chỉ nguồn gốc mới xác nhận được."
       },
       {
@@ -1300,7 +1300,7 @@
       {
         "key": "B",
         "en": "Move the three rules from the account-wide instructions into the funder-report Project's instructions, so that they apply to every chat in that Project and nowhere else.",
-        "vi": "Chuyển ba quy tắc từ hướng dẫn cấp tài khoản vào hướng dẫn của Project báo cáo nhà tài trợ, để chúng áp dụng cho mọi chat trong Project đó và không áp dụng ở nơi nào khác.",
+        "vi": "Chuyển ba quy tắc từ hướng dẫn cấp tài khoản sang hướng dẫn của Project báo cáo nhà tài trợ, để chỉ áp dụng cho các chat trong Project đó.",
         "why": "Đúng. Đặt đúng phạm vi: hết lan sang việc khác, và áp dụng cho mọi người trong Project."
       },
       {

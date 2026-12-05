@@ -29,7 +29,7 @@
       {
         "key": "C",
         "en": "Turn the analysis into role-specific actions, checkpoints, and escalation steps that keep every approved control and its owner",
-        "vi": "Biến bản phân tích thành hành động, điểm kiểm tra, bước chuyển cấp theo vai trò, giữ mọi biện pháp kiểm soát đã duyệt và người phụ trách",
+        "vi": "Biến bản phân tích thành hành động, điểm kiểm tra, bước chuyển cấp theo vai trò, giữ mọi kiểm soát đã duyệt và người phụ trách",
         "why": "Đúng. Đổi hình thức và mức chi tiết cho người đọc mới, nhưng giữ nguyên nội dung các biện pháp bảo vệ và trách nhiệm."
       },
       {
@@ -170,7 +170,7 @@
       {
         "key": "C",
         "en": "Disclose AI assistance where policy or audience expectations call for it, and keep a named person accountable.",
-        "vi": "Công khai việc có AI hỗ trợ khi chính sách hoặc kỳ vọng của khán giả yêu cầu, và giữ một người cụ thể chịu trách nhiệm.",
+        "vi": "Công bố có AI hỗ trợ khi chính sách hay kỳ vọng khán giả yêu cầu, và giữ một người cụ thể chịu trách nhiệm.",
         "why": "Đúng. Minh bạch ở nơi cần minh bạch và trách nhiệm rõ ràng của con người là hai trụ cột của dùng AI có đạo đức."
       },
       {
@@ -233,7 +233,7 @@
       {
         "key": "D",
         "en": "Have Claude recalculate the total and the ranking with code-executed analysis on the file, and confirm the date range and row count it used.",
-        "vi": "Để Claude tính lại tổng và thứ hạng bằng phân tích có chạy code trên file, và xác nhận khoảng ngày cùng số dòng mà nó đã dùng.",
+        "vi": "Để Claude tính lại tổng và thứ hạng bằng phân tích chạy code trên file, xác nhận khoảng ngày và số dòng đã dùng.",
         "why": "Đúng. Code tính trên từng dòng thật, kiểm tra lại được; xác nhận khoảng ngày và số dòng để bắt lỗi trong cách thiết lập."
       }
     ],

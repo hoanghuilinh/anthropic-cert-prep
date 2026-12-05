@@ -1217,7 +1217,7 @@
       {
         "key": "B",
         "en": "Standardize the source fields into one reviewed dataset, and have Claude generate each required summary from that single source",
-        "vi": "Chuẩn hoá các trường dữ liệu nguồn thành một bộ dữ liệu duy nhất đã được rà soát, và để Claude tạo từng bản tóm tắt cần thiết từ nguồn duy nhất đó",
+        "vi": "Chuẩn hoá các trường dữ liệu nguồn thành một bộ dữ liệu duy nhất đã rà soát, để Claude tạo từng bản tóm tắt cần thiết từ nguồn đó",
         "why": "Đúng. Xử lý gốc: bỏ trùng lặp và mâu thuẫn cùng lúc."
       },
       {

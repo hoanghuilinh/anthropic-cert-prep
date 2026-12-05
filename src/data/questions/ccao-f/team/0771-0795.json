@@ -165,7 +165,7 @@
       {
         "key": "D",
         "en": "Brainstorm possible causes broadly, test each against the account data and interviews, then draft from the supported ones",
-        "vi": "Brainstorm rộng các nguyên nhân có thể, kiểm tra từng nguyên nhân với dữ liệu tài khoản và phỏng vấn, rồi soạn từ những nguyên nhân được hỗ trợ",
+        "vi": "Brainstorm rộng các nguyên nhân có thể, kiểm từng nguyên nhân với dữ liệu tài khoản và phỏng vấn, rồi soạn từ nguyên nhân được hỗ trợ",
         "why": "Đúng. Mỗi giai đoạn dùng chiến lược prompt phù hợp."
       }
     ],
@@ -297,7 +297,7 @@
       {
         "key": "B",
         "en": "Treat the draft as needing revision: ask Claude to cut it to one page, reorder it by first-day tasks, and replace the abbreviations with plain words.",
-        "vi": "Coi bản nháp là cần sửa: nhờ Claude cắt còn một trang, sắp xếp lại theo các việc của ngày đầu, và thay các từ viết tắt bằng lời dễ hiểu.",
+        "vi": "Coi bản nháp là cần sửa: nhờ Claude cắt còn một trang, sắp lại theo các việc của ngày đầu, thay từ viết tắt bằng lời dễ hiểu.",
         "why": "Đúng. Khoảng trống cụ thể, rủi ro thấp: sửa bằng một vòng nữa."
       },
       {
@@ -1616,7 +1616,7 @@
       {
         "key": "B",
         "en": "Look up the retention period in the state labor agency's published rules, or ask the company's employment lawyer, and use that figure.",
-        "vi": "Tra thời hạn lưu giữ trong các quy định được công bố của cơ quan lao động của bang, hoặc hỏi luật sư lao động của công ty, rồi dùng con số đó.",
+        "vi": "Tra thời hạn lưu giữ trong quy định công bố của cơ quan lao động bang, hoặc hỏi luật sư lao động của công ty, rồi dùng con số đó.",
         "why": "Đúng. Hồ sơ huỷ không phục hồi được; cần nguồn có thẩm quyền."
       },
       {

@@ -180,7 +180,7 @@
       {
         "key": "A",
         "en": "Rewrite each request as one action with a named result, such as a table of average visitors per weekend hour, that she can check.",
-        "vi": "Viết lại mỗi yêu cầu thành một hành động với kết quả cụ thể, như bảng lượt khách trung bình theo từng giờ cuối tuần, để cô kiểm tra được.",
+        "vi": "Viết lại mỗi yêu cầu thành một hành động có kết quả cụ thể, như bảng lượt khách trung bình theo giờ cuối tuần, để cô kiểm tra được.",
         "why": "Đúng. Ba yêu cầu cũ chỉ là chủ đề; mỗi bước dùng được cần một hành động, một kết quả kiểm tra được, và không phụ thuộc bước chưa làm."
       },
       {
@@ -562,7 +562,7 @@
       {
         "key": "D",
         "en": "Compare the travel statement with the relevant workbook cells, find the cause of the mismatch, and correct the summary before use",
-        "vi": "So sánh khẳng định về chi phí đi lại với các ô liên quan trong workbook, tìm nguyên nhân sai lệch, và sửa bản tóm tắt trước khi dùng",
+        "vi": "So khẳng định về chi phí đi lại với các ô liên quan trong workbook, tìm nguyên nhân sai lệch, sửa bản tóm tắt trước khi dùng",
         "why": "Đúng. Đối chiếu với nguồn xác nhận cái nào đúng, và tìm nguyên nhân (đọc nhầm cột, nhầm dấu...) vì lỗi đó có thể ảnh hưởng các dòng khác."
       }
     ],
@@ -617,7 +617,7 @@
       {
         "key": "A",
         "en": "Find the original survey and check the reported percentage, time period, population, and wording against its findings",
-        "vi": "Tìm khảo sát gốc và đối chiếu tỷ lệ phần trăm, khoảng thời gian, nhóm đối tượng và cách diễn đạt được nêu với kết quả của khảo sát đó",
+        "vi": "Tìm khảo sát gốc, đối chiếu tỷ lệ phần trăm, khoảng thời gian, nhóm đối tượng và cách diễn đạt được nêu với kết quả khảo sát",
         "why": "Đúng. Khảo sát gốc là nguồn cần để xác minh; đối chiếu cả phạm vi (thời gian, đối tượng) chứ không chỉ con số."
       },
       {
@@ -1275,7 +1275,7 @@
       {
         "key": "A",
         "en": "Appropriate with safeguards, as a new use case: a named team member checks each summary's cost estimates against the tickets before owners receive it each Friday.",
-        "vi": "Phù hợp khi có biện pháp bảo vệ, như một use case mới: một thành viên nhóm được chỉ định đối chiếu các ước tính chi phí của mỗi bản tóm tắt với các phiếu trước khi chủ toà nhà nhận vào mỗi thứ Sáu.",
+        "vi": "Phù hợp khi có biện pháp bảo vệ, như một use case mới: một thành viên được chỉ định đối chiếu ước tính chi phí của mỗi bản tóm tắt với các phiếu trước khi chủ toà nhà nhận vào thứ Sáu.",
         "why": "Đúng. Người đọc, khả năng sửa lỗi và hậu quả đều đã đổi nên phải xếp loại lại; việc tóm tắt vẫn hợp với Claude nếu có bước con người kiểm tra cụ thể."
       },
       {
@@ -1430,7 +1430,7 @@
       {
         "key": "D",
         "en": "Package the update steps and layout as one custom Skill, share it with the five managers, and keep each client's files in that client's Project.",
-        "vi": "Đóng gói các bước cập nhật và bố cục thành một Skill tuỳ chỉnh, chia sẻ cho năm quản lý, và giữ tài liệu của mỗi khách hàng trong Project của khách hàng đó.",
+        "vi": "Đóng gói các bước cập nhật và bố cục thành Skill tuỳ chỉnh, chia sẻ cho năm quản lý, giữ tài liệu mỗi khách hàng trong Project của khách hàng đó.",
         "why": "Đúng. Quy trình ổn định, lặp lại là đúng việc của Skill; Skill dùng được trong mọi Project, có một bản để duy trì, còn tài liệu khách vẫn tách riêng."
       }
     ],
@@ -1491,7 +1491,7 @@
       {
         "key": "B",
         "en": "Appropriate with the lead's normal review, because Claude summarizes workload totals for internal planning and does not advise or decide on any policyholder's claim.",
-        "vi": "Phù hợp với việc xem lại thông thường của trưởng bộ phận, vì Claude tóm tắt tổng khối lượng công việc cho việc lập kế hoạch nội bộ và không tư vấn hay quyết định về yêu cầu bồi thường của bất kỳ chủ hợp đồng nào.",
+        "vi": "Phù hợp với việc xem lại thông thường của trưởng bộ phận, vì Claude tóm tắt tổng khối lượng công việc để lập kế hoạch nội bộ, không tư vấn hay quyết định yêu cầu bồi thường của chủ hợp đồng nào.",
         "why": "Đúng. Dữ liệu tổng hợp, đầu ra nội bộ, có người đọc trước và lỗi sửa được; yêu cầu rủi ro cao chỉ áp dụng khi Claude tư vấn hay quyết định về một cá nhân."
       },
       {

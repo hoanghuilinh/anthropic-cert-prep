@@ -959,7 +959,7 @@
       {
         "key": "B",
         "en": "Ask Claude to revise only the sequence issues raised, keep the accepted content as it is, and record what changed.",
-        "vi": "Nhờ Claude chỉ sửa các vấn đề về thứ tự đã được nêu, giữ nguyên phần nội dung đã được chấp nhận, và ghi lại những gì đã thay đổi.",
+        "vi": "Nhờ Claude chỉ sửa các vấn đề thứ tự đã nêu, giữ nguyên nội dung đã được chấp nhận, và ghi lại những gì đã thay đổi.",
         "why": "Đúng. Giữ phần đã duyệt, thay đổi truy được, lần rà sau ngắn."
       },
       {
@@ -1383,7 +1383,7 @@
       {
         "key": "A",
         "en": "Having Claude draft a checklist from an approved procedure, which a supervisor then verifies before it is used",
-        "vi": "Để Claude soạn một checklist từ một quy trình đã được duyệt, sau đó một giám sát viên kiểm tra trước khi nó được dùng",
+        "vi": "Để Claude soạn checklist từ một quy trình đã duyệt, sau đó một giám sát viên kiểm tra trước khi đưa vào dùng",
         "why": "Đúng. Soạn thảo nội bộ được phép, và có người ký duyệt tài liệu an toàn."
       },
       {
@@ -1632,7 +1632,7 @@
       {
         "key": "C",
         "en": "Move each client's work into its own Project, which has its own memory, and delete the client-specific topics already saved in her account memory.",
-        "vi": "Chuyển công việc của mỗi khách hàng vào một Project riêng có memory riêng, và xoá các chủ đề riêng của từng khách hàng đã được lưu trong memory tài khoản của cô.",
+        "vi": "Chuyển công việc mỗi khách hàng vào một Project riêng có memory riêng, và xoá các chủ đề riêng của từng khách hàng trong memory tài khoản của cô.",
         "why": "Đúng. Tách không gian và dọn nguồn lẫn lộn, vẫn giữ lợi ích của memory."
       },
       {
@@ -1696,7 +1696,7 @@
       {
         "key": "B",
         "en": "Flag the representation gap, add data or research on the missing groups, and qualify conclusions that remain limited",
-        "vi": "Chỉ ra khoảng trống đại diện, bổ sung dữ liệu hoặc nghiên cứu về nhóm còn thiếu, và nêu giới hạn của các kết luận còn hạn chế",
+        "vi": "Chỉ ra khoảng trống đại diện, bổ sung dữ liệu hoặc nghiên cứu về nhóm còn thiếu, nêu giới hạn của các kết luận",
         "why": "Đúng. Xử lý thiên lệch ở nguồn và tránh tự tin quá mức."
       },
       {
@@ -1770,7 +1770,7 @@
       {
         "key": "A",
         "en": "Have an accountable HR reviewer verify the evidence, the conflicting manager notes, policy alignment, and fairness before any action",
-        "vi": "Để một người HR chịu trách nhiệm kiểm tra bằng chứng, các ghi chú mâu thuẫn của hai quản lý, sự phù hợp với chính sách và tính công bằng trước khi có bất kỳ hành động nào",
+        "vi": "Để một người HR chịu trách nhiệm kiểm tra bằng chứng, ghi chú mâu thuẫn của hai quản lý, sự phù hợp chính sách và tính công bằng trước mọi hành động",
         "why": "Đúng. Quyết định ảnh hưởng việc làm phải có người chịu trách nhiệm."
       },
       {

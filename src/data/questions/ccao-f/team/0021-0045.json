@@ -18,7 +18,7 @@
       {
         "key": "A",
         "en": "Request optimistic, baseline, and adverse scenarios, each with assumptions, evidence, triggers, and confidence limits",
-        "vi": "Yêu cầu các kịch bản lạc quan, cơ sở và bất lợi, mỗi kịch bản có giả định, bằng chứng, yếu tố kích hoạt và giới hạn độ tin cậy",
+        "vi": "Yêu cầu kịch bản lạc quan, cơ sở và bất lợi, mỗi kịch bản có giả định, bằng chứng, yếu tố kích hoạt và giới hạn độ tin cậy",
         "why": "Đúng. Ba kịch bản khác nhau cho lãnh đạo phương án thật; giả định, bằng chứng và giới hạn độ tin cậy giữ sự sáng tạo trong phạm vi bằng chứng, còn yếu tố kích hoạt trả lời đúng điều họ cần thấy."
       },
       {
@@ -647,7 +647,7 @@
       {
         "key": "A",
         "en": "Have Claude list the memo's requirements, use Research for cited peer examples, run code-executed analysis on the visitor counts, then build the plan from those results.",
-        "vi": "Nhờ Claude liệt kê yêu cầu trong bản ghi nhớ, dùng Research tìm ví dụ tương tự có trích nguồn, chạy phân tích bằng code trên số liệu lượt khách, rồi dựng kế hoạch từ kết quả đó.",
+        "vi": "Nhờ Claude liệt kê yêu cầu trong bản ghi nhớ, dùng Research tìm ví dụ tương tự có trích nguồn, chạy phân tích code trên số liệu lượt khách, rồi dựng kế hoạch từ đó.",
         "why": "Đúng. Mỗi giai đoạn dùng đúng công cụ: liệt kê yêu cầu, Research có trích nguồn cho thông tin bên ngoài, code thực thi để số liệu được tính từ dữ liệu thật và chạy lại được."
       },
       {
@@ -794,7 +794,7 @@
       {
         "key": "C",
         "en": "Ask Claude to extract requirements into a list, noting the source stakeholder for each and where they conflict.",
-        "vi": "Bảo Claude trích các yêu cầu thành một danh sách, ghi rõ bên liên quan nêu từng yêu cầu và những chỗ chúng mâu thuẫn nhau.",
+        "vi": "Bảo Claude trích các yêu cầu thành danh sách, ghi rõ bên liên quan nêu từng yêu cầu và chỗ chúng mâu thuẫn nhau.",
         "why": "Đúng. Phân tích yêu cầu là trích xuất có truy vết nguồn, và nêu mâu thuẫn để con người giải quyết."
       },
       {
@@ -989,7 +989,7 @@
       {
         "key": "C",
         "en": "Share the custom Skill with both colleagues and ask them to enable it, since a Skill belongs to an account and not to a Project.",
-        "vi": "Chia sẻ Skill tuỳ chỉnh với hai đồng nghiệp và bảo họ bật nó lên, vì một Skill thuộc về một tài khoản chứ không thuộc về một Project.",
+        "vi": "Chia sẻ Skill tuỳ chỉnh với hai đồng nghiệp và bảo họ bật lên, vì Skill thuộc về một tài khoản chứ không thuộc về Project.",
         "why": "Đúng. Giọng và dữ kiện đúng nên instructions và knowledge đã hoạt động; chỉ phần bố cục do Skill đảm nhận bị thiếu, và chia sẻ Skill sửa đúng chỗ đó."
       },
       {
@@ -1702,7 +1702,7 @@
       {
         "key": "B",
         "en": "Compare the summary with each section for other conflicting dates or costs, and settle each conflict by checking the lease and the quote.",
-        "vi": "So sánh phần tóm tắt với từng mục để tìm thêm ngày hoặc chi phí mâu thuẫn, và xử lý từng mâu thuẫn bằng cách đối chiếu hợp đồng thuê và báo giá.",
+        "vi": "So sánh phần tóm tắt với từng mục để tìm thêm ngày hoặc chi phí mâu thuẫn, xử lý từng chỗ bằng cách đối chiếu hợp đồng thuê và báo giá.",
         "why": "Đúng. Mâu thuẫn cho thấy văn bản chưa đủ tin cậy; chỉ tài liệu nguồn (hợp đồng, báo giá) mới quyết định con số nào đúng, nhất là khi bước tiếp theo khó đảo ngược."
       },
       {

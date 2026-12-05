@@ -243,7 +243,7 @@
       {
         "key": "C",
         "en": "Rewrite the team guide to match the updated policy and tell the agents what changed, so the daily procedure and the current rule agree.",
-        "vi": "Viết lại hướng dẫn của nhóm cho khớp với chính sách đã cập nhật và báo cho nhân viên biết điều gì đã thay đổi, để quy trình hằng ngày và quy định hiện hành thống nhất với nhau.",
+        "vi": "Viết lại hướng dẫn của nhóm cho khớp chính sách đã cập nhật, báo nhân viên điều gì đã thay đổi, để quy trình hằng ngày và quy định hiện hành thống nhất.",
         "why": "Đúng. Nguyên nhân là hướng dẫn viết trước khi chính sách đổi; sửa hướng dẫn và thông báo thay đổi là sửa đúng gốc."
       },
       {
@@ -1610,7 +1610,7 @@
       {
         "key": "A",
         "en": "Set risk-based review tiers, verify material claims fully, sample low-risk content, and track recurring error patterns",
-        "vi": "Đặt các mức kiểm tra theo rủi ro, xác minh đầy đủ các nhận định quan trọng, kiểm tra mẫu phần nội dung rủi ro thấp, và theo dõi các kiểu lỗi lặp lại",
+        "vi": "Đặt mức kiểm tra theo rủi ro, xác minh đủ các nhận định quan trọng, kiểm tra mẫu phần rủi ro thấp, và theo dõi các kiểu lỗi lặp lại",
         "why": "Đúng. Dồn sức kiểm tra vào nhận định có thể đổi khuyến nghị, phần rủi ro thấp kiểm tra mẫu, và kiểu lỗi lặp lại giúp cải thiện theo thời gian."
       },
       {

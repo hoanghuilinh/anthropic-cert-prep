@@ -228,7 +228,7 @@
       {
         "key": "B",
         "en": "Ask for a structured analysis of themes with counts and quotes first, then a separate drafting prompt with audience, tone, and length",
-        "vi": "Trước hết xin phân tích có cấu trúc về các chủ đề kèm số lượng và trích dẫn, rồi dùng một prompt soạn thảo riêng nêu đối tượng, giọng văn và độ dài",
+        "vi": "Trước hết xin phân tích có cấu trúc về chủ đề kèm số lượng và trích dẫn, rồi dùng prompt soạn thảo riêng nêu đối tượng, giọng văn, độ dài",
         "why": "Đúng. Mỗi loại việc một chiến lược prompt; kiểm phân tích trước khi nó định hình thông điệp."
       },
       {
@@ -589,7 +589,7 @@
       {
         "key": "C",
         "en": "Turn off the Public projects setting and leave Share projects on.",
-        "vi": "Tắt cài đặt Public projects và để Share projects ở trạng thái bật.",
+        "vi": "Tắt cài đặt Public projects và để Share projects đang bật.",
         "why": "Đúng. Bỏ đúng lựa chọn toàn tổ chức, vẫn giữ chia sẻ với người cụ thể."
       },
       {
@@ -1544,7 +1544,7 @@
       {
         "key": "D",
         "en": "Define the report goals, draft each section from its own sources with focused prompts, and synthesize the executive summary from the checked findings",
-        "vi": "Xác định mục tiêu của báo cáo, soạn từng phần từ nguồn riêng của nó bằng các prompt tập trung, rồi tổng hợp tóm tắt điều hành từ các phát hiện đã được kiểm tra",
+        "vi": "Xác định mục tiêu báo cáo, soạn từng phần từ nguồn riêng của nó bằng prompt tập trung, rồi tổng hợp tóm tắt điều hành từ các phát hiện đã kiểm tra",
         "why": "Đúng. Chia nhỏ có chủ đích, kiểm từng phần, rồi tích hợp thật sự."
       }
     ],

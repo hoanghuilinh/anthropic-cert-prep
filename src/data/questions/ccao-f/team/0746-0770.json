@@ -765,7 +765,7 @@
       {
         "key": "C",
         "en": "Add a written run guide to the Project naming the export to upload, the steps in order, and the checks that show the report is ready.",
-        "vi": "Thêm vào Project một hướng dẫn chạy bằng văn bản, nêu file xuất cần tải lên, các bước theo thứ tự, và những bước kiểm cho thấy báo cáo đã sẵn sàng.",
+        "vi": "Thêm vào Project hướng dẫn chạy bằng văn bản, nêu file xuất cần tải lên, các bước theo thứ tự, và bước kiểm cho thấy báo cáo đã sẵn sàng.",
         "why": "Đúng. Viết ra đầu vào, các bước và định nghĩa hoàn thành."
       },
       {

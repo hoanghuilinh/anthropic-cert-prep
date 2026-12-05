@@ -250,7 +250,7 @@
       {
         "key": "A",
         "en": "Complete the slower sign-in to the company workspace and upload the agreement there, because the policy approves only that workspace for customer documents.",
-        "vi": "Chịu khó hoàn tất việc đăng nhập chậm vào workspace của công ty và tải hợp đồng lên đó, vì chính sách chỉ phê duyệt workspace này cho tài liệu khách hàng.",
+        "vi": "Chịu khó đăng nhập chậm vào workspace của công ty và tải hợp đồng lên đó, vì chính sách chỉ duyệt workspace này cho tài liệu khách hàng.",
         "why": "Đúng. Nơi được duyệt quyết định trước; vẫn kịp vì họp sáng mai."
       },
       {
@@ -525,7 +525,7 @@
       {
         "key": "A",
         "en": "Use Claude-assisted drafts for routine instructions, and route every disputed-charge response to an authorized reviewer before sending",
-        "vi": "Dùng bản nháp có Claude hỗ trợ cho các hướng dẫn thường lệ, và chuyển mọi phản hồi về phí tranh chấp tới một người duyệt có thẩm quyền trước khi gửi",
+        "vi": "Dùng bản nháp có Claude hỗ trợ cho hướng dẫn thường lệ, và chuyển mọi phản hồi về phí tranh chấp tới người duyệt có thẩm quyền trước khi gửi",
         "why": "Đúng. Mức duyệt tương xứng rủi ro: duyệt kỹ ở nơi hậu quả lớn nhất."
       },
       {
@@ -615,7 +615,7 @@
       {
         "key": "D",
         "en": "Create one custom Skill for the eight-step field report procedure and remove the copies from the Projects' instructions, keeping each client's tone rules there.",
-        "vi": "Tạo một custom Skill cho quy trình báo cáo hiện trường tám bước và bỏ các bản sao khỏi instructions của Project, giữ lại ở đó quy tắc giọng văn của từng khách hàng.",
+        "vi": "Tạo custom Skill cho quy trình báo cáo hiện trường tám bước, bỏ các bản sao khỏi instructions của Project, giữ ở đó quy tắc giọng văn từng khách hàng.",
         "why": "Đúng. Skill ở cấp tài khoản, dùng được ở mọi Project: một bản để sửa."
       }
     ],
@@ -669,7 +669,7 @@
       {
         "key": "A",
         "en": "Supply the relevant sections and definitions from both venue manuals with clear source labels, leaving out unrelated chapters",
-        "vi": "Đưa các phần liên quan và định nghĩa từ cả hai sổ tay địa điểm, gắn nhãn nguồn rõ ràng, và bỏ qua các chương không liên quan",
+        "vi": "Đưa các phần liên quan và định nghĩa từ cả hai sổ tay địa điểm, ghi rõ nguồn, và bỏ qua các chương không liên quan",
         "why": "Đúng. Ngữ cảnh liên quan và đủ, giữ nguyên văn và định nghĩa cần thiết."
       },
       {
@@ -971,7 +971,7 @@
       {
         "key": "C",
         "en": "Start a new conversation, restate the three rules, summarize the acceptable notices, then redo notices nine and eleven and write the rest.",
-        "vi": "Mở một cuộc trò chuyện mới, nêu lại ba quy tắc, tóm tắt các thông báo đạt yêu cầu, rồi làm lại thông báo chín và mười một và viết phần còn lại.",
+        "vi": "Mở cuộc trò chuyện mới, nêu lại ba quy tắc, tóm tắt các thông báo đạt yêu cầu, rồi làm lại thông báo chín và mười một, viết phần còn lại.",
         "why": "Đúng. Đầu ra tốt dần xấu trong chat dài: khởi động lại với ngữ cảnh gọn."
       },
       {
@@ -1045,7 +1045,7 @@
       {
         "key": "D",
         "en": "Hold the health claim for qualified review and source checks, and let the other posts continue through normal approval",
-        "vi": "Giữ lại tuyên bố về sức khoẻ để người có chuyên môn duyệt và kiểm tra nguồn, còn các bài khác tiếp tục qua quy trình duyệt thông thường",
+        "vi": "Giữ lại tuyên bố về sức khoẻ để người có chuyên môn duyệt và kiểm tra nguồn, các bài khác qua quy trình duyệt thông thường",
         "why": "Đúng. Xử lý tương xứng: chặn đúng chỗ rủi ro, việc khác vẫn chạy."
       }
     ],
@@ -1305,7 +1305,7 @@
       {
         "key": "B",
         "en": "Start a regular chat and attach the policy document and the caterer's email.",
-        "vi": "Mở một chat thường và đính kèm tài liệu chính sách cùng email của nhà cung cấp dịch vụ ăn uống.",
+        "vi": "Mở một chat thường, đính kèm tài liệu chính sách và email của bên cung cấp suất ăn.",
         "why": "Đúng. Việc một lần, tài liệu có sẵn: chat có đính kèm là nhẹ nhất."
       },
       {

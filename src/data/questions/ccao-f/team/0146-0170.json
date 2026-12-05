@@ -997,7 +997,7 @@
       {
         "key": "B",
         "en": "Run Research on current funder priorities and build the plan from its cited findings.",
-        "vi": "Chạy Research về các ưu tiên hiện tại của nhà tài trợ và xây dựng kế hoạch từ những phát hiện có trích nguồn của nó.",
+        "vi": "Chạy Research về ưu tiên hiện tại của nhà tài trợ và lập kế hoạch từ các phát hiện có trích nguồn.",
         "why": "Đúng. Thông tin nằm ngoài tài liệu đang có cộng với yêu cầu thấy được căn cứ là đúng việc của Research."
       },
       {
@@ -1220,7 +1220,7 @@
       {
         "key": "C",
         "en": "Check whether Anthropic lists the Connector as a covered feature.",
-        "vi": "Kiểm tra xem Anthropic có liệt kê Connector này là một tính năng được bao phủ hay không.",
+        "vi": "Kiểm tra xem Anthropic có liệt kê Connector này là tính năng được bao phủ không.",
         "why": "Đúng. BAA bao phủ theo từng tính năng; tính năng có sẵn trong sản phẩm không có nghĩa là được bao phủ cho PHI."
       },
       {

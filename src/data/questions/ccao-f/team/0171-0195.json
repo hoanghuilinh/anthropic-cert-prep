@@ -400,7 +400,7 @@
       {
         "key": "B",
         "en": "Have Claude build a simple working version, let staff use it, and refine from their feedback.",
-        "vi": "Để Claude dựng một phiên bản đơn giản chạy được, cho nhân viên dùng thử, rồi tinh chỉnh dựa trên phản hồi của họ.",
+        "vi": "Để Claude dựng một bản đơn giản chạy được, cho nhân viên dùng thử, rồi tinh chỉnh theo phản hồi của họ.",
         "why": "Đúng. Vòng lặp ý tưởng, mẫu thử, phản hồi, tinh chỉnh: mỗi vòng sửa thiết kế theo điều thực tế xảy ra thay vì phỏng đoán."
       },
       {
@@ -765,7 +765,7 @@
       {
         "key": "C",
         "en": "Pilot with a small group on representative notes, including the rough ones, and score each register against defined quality criteria",
-        "vi": "Thử nghiệm với một nhóm nhỏ trên các ghi chú tiêu biểu, bao gồm cả những ghi chú sơ sài, và chấm điểm từng danh sách hành động theo các tiêu chí chất lượng đã được xác định",
+        "vi": "Thử nghiệm với một nhóm nhỏ trên các ghi chú tiêu biểu, kể cả ghi chú sơ sài, và chấm điểm từng danh sách hành động theo các tiêu chí chất lượng đã xác định",
         "why": "Đúng. Mẫu tiêu biểu kiểm tra cả ca khó, tiêu chí rõ giúp so sánh được, và nhóm nhỏ hạn chế tác động của lỗi ban đầu."
       },
       {
@@ -1347,7 +1347,7 @@
       {
         "key": "A",
         "en": "Build the recap procedure as one custom Skill and remove it from the Project instructions, so that a single version is available in every Project and chat.",
-        "vi": "Dựng quy trình tổng kết thành một custom Skill duy nhất và gỡ nó khỏi hướng dẫn của các Project, để một phiên bản duy nhất có sẵn trong mọi Project và chat.",
+        "vi": "Dựng quy trình tổng kết thành một custom Skill duy nhất, gỡ nó khỏi hướng dẫn của các Project, để một phiên bản có sẵn trong mọi Project và chat.",
         "why": "Đúng. Quy trình giống nhau cho mọi khách thuộc về Skill: một bản để sửa, dùng được cả ngoài Project; dữ liệu riêng của khách vẫn ở Project."
       },
       {
