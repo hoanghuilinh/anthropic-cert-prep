@@ -279,7 +279,11 @@ function Running({
   onChange: (s: ExamSession) => void;
   onSubmit: (s: ExamSession) => void;
 }) {
-  const [index, setIndex] = useState(0);
+  // Làm tiếp bài dở: mở ở câu đầu tiên chưa trả lời (hoặc câu cuối nếu đã trả lời hết).
+  const [index, setIndex] = useState(() => {
+    const i = session.ids.findIndex((x) => (session.answers[x] ?? []).length === 0);
+    return i === -1 ? session.ids.length - 1 : i;
+  });
   const [now, setNow] = useState(() => Date.now());
   const [confirming, setConfirming] = useState(false);
   const remaining = (session.endsAt - now) / 1000;
@@ -313,6 +317,12 @@ function Running({
   const toggleFlag = () =>
     onChange({ ...session, flags: flagged ? session.flags.filter((x) => x !== id) : [...session.flags, id] });
 
+  // Hộp xác nhận nằm ở đầu trang, ngay dưới thanh thời gian: cuộn lên để người dùng thấy.
+  const askSubmit = () => {
+    setConfirming(true);
+    window.scrollTo({ top: 0 });
+  };
+
   const go = (i: number) => {
     setIndex(i);
     setConfirming(false);
@@ -328,7 +338,7 @@ function Running({
         <span className="muted">
           Đã làm {answeredCount}/{session.ids.length}
         </span>
-        <button type="button" className="btn" onClick={() => setConfirming(true)}>
+        <button type="button" className="btn" onClick={askSubmit}>
           Nộp bài
         </button>
       </div>
@@ -415,7 +425,7 @@ function Running({
             Câu tiếp →
           </button>
         ) : (
-          <button type="button" className="btn" onClick={() => setConfirming(true)}>
+          <button type="button" className="btn" onClick={askSubmit}>
             Nộp bài
           </button>
         )}

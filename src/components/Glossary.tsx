@@ -45,7 +45,7 @@ export function Glossary({ cert, usage }: { cert: Cert; usage: Record<string, st
       <input
         className="search"
         type="search"
-        placeholder="Tìm thuật ngữ, định nghĩa hoặc ví dụ… (không cần gõ dấu)"
+        placeholder="Tìm thuật ngữ (không cần gõ dấu)"
         value={query}
         onChange={(e) => setQuery(e.target.value)}
         aria-label="Tìm thuật ngữ"
