@@ -94,8 +94,8 @@ Dành cho một phiên Claude Code mới (máy khác hoặc tài khoản khác),
 - [ ] **Câu bộ sưu tầm có đáp án dễ tranh cãi:** x-065, x-076, x-077, x-078, x-107. Đã đọc lại; đáp án theo bản gốc và giải thích hợp lý, nên giữ nguyên. Nếu người học báo lỗi thì xem lại.
 - [ ] **Câu 327 (team):** đề chọn nhiều nhưng có câu "Each correct answer presents a complete solution" (chữ gốc). Giữ nguyên theo quy tắc.
 - [x] **Duyệt nội dung 29 bài học và 52 thuật ngữ** (`2400c95`, `cb2b6c3`).
-- [ ] **Câu hỏi nhắc tới model mặc định:** một số giải thích (bộ team, bộ Claude) nói "Sonnet là mặc định hằng ngày", còn Help Center hiện nói Opus là mặc định trên gói trả phí. Câu team giữ nguyên chữ gốc; có thể xem lại giải thích tiếng Việt và câu bộ Claude cho khớp.
-- [ ] **Link nguồn trong câu hỏi** có thể còn dùng địa chỉ cũ bị chuyển hướng (vẫn mở được). Có thể thay hàng loạt theo bảng đổi link ở mục 2b.
+- [x] **Câu hỏi nhắc tới model mặc định** (`eb281a2`): sửa câu ai-054 (đáp án đúng không còn là "mặc định Sonnet" mà là chọn model theo việc), mẹo nhớ ai-030, ai-094; câu team 005, 133 giữ đáp án, mẹo nhớ thêm ghi chú "ứng dụng hiện để Opus mặc định, đề vẫn coi Sonnet là lựa chọn hằng ngày". Các câu team khác dùng "Sonnet default" là chữ gốc của đề, giữ nguyên.
+- [x] **Link nguồn trong câu hỏi** (`fa08b00`): thay 131 link bị chuyển hướng trong trường `sources`; 3 link `strengthen-guardrails` nay trỏ "Reduce hallucinations". Chưa kiểm tra được các link `privacy.claude.com` và `www-cdn.anthropic.com` (môi trường chưa cho phép hai host này; phiên trước đã xác nhận còn sống).
 - [ ] **Chưa duyệt toàn bộ giao diện trên web thật:** mọi trang, giao diện mobile, chế độ tối.
 - [ ] **Chưa có eslint** (không có `eslint.config.*`, không có `npm run lint`). Hiện chỉ có `tsc` qua build.
 
