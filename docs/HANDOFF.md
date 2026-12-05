@@ -87,7 +87,7 @@ Thêm: **lint sạch** (`c0da8ae`): đọc localStorage qua hook `useSyncExterna
 - **Vercel** có `NEXT_PUBLIC_SUPABASE_URL` và `NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY` (Config, mọi môi trường). Chạy máy nhà: chép `.env.example` thành `.env.local`.
 - **Code:** `src/lib/sync.ts` (client, đăng nhập, tự đồng bộ khi mở trang, khi quay lại tab, 4 giây sau mỗi thay đổi), `src/lib/syncMerge.ts` (gộp: attempts và exam:history cộng dồn, review và cards lấy mục có updatedAt mới hơn, lessons:read hợp lại, còn lại lấy bản sửa sau cùng theo `_mtimes`), `src/components/SyncButton.tsx` (nút trên thanh điều hướng). `kv.ts` ghi thời điểm sửa từng khoá vào `acp:_mtimes`.
 - **Khi thêm khoá localStorage mới:** ghi qua `writeJSON` (để có thời điểm sửa và được đồng bộ); nếu là danh sách cộng dồn thì thêm quy tắc gộp trong `syncMerge.ts`.
-- **Đã kiểm tra:** RLS chặn khách chưa đăng nhập (gọi thẳng API); luồng hai máy chạy thử bằng Playwright với phiên giả và Supabase giả lập (A đẩy, B kéo và gộp, B trả lời sai thì tự đẩy, A thấy). Đăng nhập bằng email thật do Linh thử.
+- **Đã kiểm tra:** RLS chặn khách chưa đăng nhập (gọi thẳng API); luồng hai máy chạy thử bằng Playwright với phiên giả và Supabase giả lập (A đẩy, B kéo và gộp, B trả lời sai thì tự đẩy, A thấy). Linh đã đăng nhập bằng email thật và đồng bộ thành công trên web thật (lần đầu báo lỗi vì thiếu dòng `grant`, đã chạy lại `supabase/progress.sql`). Lỗi đồng bộ hiện ngay trong hộp Đồng bộ (thông báo của Supabase).
 - **Gói miễn phí:** project tạm dừng sau khoảng một tuần không dùng (vào dashboard khôi phục); email đăng nhập mặc định bị giới hạn số thư mỗi giờ.
 
 ## 3. Quyết định đã chốt
