@@ -1,4 +1,4 @@
-# Bàn giao (cập nhật 2026-12-05, phiên tối)
+# Bàn giao (cập nhật 2026-12-05, cuối phiên tối)
 
 Dành cho một phiên Claude Code mới (máy khác hoặc tài khoản khác), không có bộ nhớ hay hội thoại trước. Đọc `CLAUDE.md` trước, rồi file này. Mọi thứ cần biết đều nằm trong repo; không phụ thuộc vào bộ nhớ (memory) của phiên cũ.
 
@@ -7,7 +7,7 @@ Dành cho một phiên Claude Code mới (máy khác hoặc tài khoản khác),
 - Web: https://anthropic-cert-prep.vercel.app/ (tự deploy khi push `main`, không có biến môi trường). Repo public: https://github.com/hoanghuilinh/anthropic-cert-prep.
 - CCAO-F có đủ tính năng:
   - **Luyện tập:** lọc theo domain `?domain=`, theo bài `?lesson=`, nhảy tới câu `?q=`.
-  - **Thi thử:** 20 câu / 25 phút hoặc 40 câu / 50 phút, mốc tham khảo 70%.
+  - **Thi thử:** 20 câu / 25 phút hoặc 40 câu / 50 phút, mốc tham khảo 70%. Chia câu theo tỷ lệ domain đích (`weight` trong `src/data/certs.ts`), xáo thứ tự đáp án từng câu.
   - **Ôn câu sai:** lặp lại ngắt quãng 1/3/7 ngày.
   - **Flashcard** thuật ngữ, **Bài học** (29 bài, 3–5 phút), **Thuật ngữ** (53).
   - **Thống kê:** mức sẵn sàng, có công thức minh bạch.
@@ -67,6 +67,18 @@ Dành cho một phiên Claude Code mới (máy khác hoặc tài khoản khác),
 
 **Môi trường cloud:** đã tạo môi trường riêng `anthropic-cert-prep` cho phép truy cập web Vercel và các trang tài liệu Anthropic (support.claude.com, platform.claude.com, academy.claude.com, www.anthropic.com, claude.com...). Môi trường mặc định chặn các host này.
 
+## 2c. Phiên tối 2026-12-05 (tiếp): duyệt giao diện và các đề xuất 2–4
+
+| Commit | Nội dung |
+|---|---|
+| `05ef0a5` | **Duyệt giao diện trên web thật** (desktop, iPhone, chế độ tối, luồng Thi thử bắt đầu, làm dở, tải lại, nộp, xem lại; Ôn câu sai; Thống kê). Sửa: thẻ chứng chỉ tràn ngang 33px trên mobile; tương phản chữ trên nút cam (chế độ tối dùng chữ tối, chế độ sáng đậm màu cam thành `#b4552f`); làm tiếp bài dở mở ở câu chưa trả lời đầu tiên; bấm "Nộp bài" ở cuối trang thì cuộn lên hộp xác nhận; rút ngắn placeholder ô tìm thuật ngữ. |
+| `b60af8f` | **Validator cảnh báo** khi bản tiếng Việt lộ đáp án qua độ dài (cùng quy tắc `audit:vi`, không chặn build). |
+| `3b6918f` | Cân lại bản tiếng Việt của 10 câu bị cảnh báo; hiện không còn cảnh báo. |
+| `d78acef` | Bỏ chữ cái "(B)", "(E)" trong 80 dòng giải thích bộ sưu tầm (cần trước khi xáo đáp án). |
+| `86bf812` | **Thi thử:** chia câu theo tỷ lệ domain đích (trước đây theo số câu trong ngân hàng, AI Fluency chiếm 12% so với đích 7%); domain thiếu câu thì phần thiếu chia cho domain khác. Mức sẵn sàng ở Thống kê dùng cùng trọng số. **Xáo đáp án** từng câu khi bắt đầu, nhãn A, B, C theo vị trí, đáp án vẫn lưu theo mã gốc; phần xem lại dùng cùng thứ tự. |
+
+**Lưu ý khi thêm chứng chỉ mới:** khai báo `weight` cho từng domain trong `src/data/certs.ts` khi đã có số liệu đề thật; chưa có thì Thi thử chia theo số câu mỗi domain. Không viết chữ cái đáp án trong `why`, `tip` (Thi thử xáo đáp án).
+
 ## 3. Quyết định đã chốt
 
 1. Bộ 810 câu là của team người dùng; nhãn "Đề thi thực" chỉ là nhãn nội bộ. Công ty cho phép công bố miễn phí, nên được đưa nguyên văn vào repo.
@@ -90,24 +102,22 @@ Dành cho một phiên Claude Code mới (máy khác hoặc tài khoản khác),
 ## 4. Việc chưa làm, cần kiểm tra
 
 - [x] **Kiểm tra web thật** sau các deploy `ceb8c2f` và `9bf0858` (phiên tối 2026-12-05).
-- [ ] **Độ dài bản dịch còn chênh nhẹ:** tính cả chênh rất nhỏ thì đáp án đúng tiếng Việt vẫn dài nhất nhiều hơn tiếng Anh (bộ chính 213/602 so với 117/602; bộ Claude 79/221 so với 32/221). `npm run audit:vi` còn liệt kê khoảng 10 câu mà chỉ bản tiếng Việt lộ đáp án (chênh trên 10%). Có thể cân lại các câu đó.
+- [ ] **Độ dài bản dịch còn chênh nhẹ:** tính cả chênh rất nhỏ thì đáp án đúng tiếng Việt vẫn dài nhất nhiều hơn tiếng Anh (bộ chính 213/602 so với 117/602). 10 câu lộ rõ (chênh trên 10%) đã cân lại (`3b6918f`), validator giờ cảnh báo câu mới. Có thể cân tiếp phần chênh nhỏ nếu muốn.
 - [ ] **Câu bộ sưu tầm có đáp án dễ tranh cãi:** x-065, x-076, x-077, x-078, x-107. Đã đọc lại; đáp án theo bản gốc và giải thích hợp lý, nên giữ nguyên. Nếu người học báo lỗi thì xem lại.
 - [ ] **Câu 327 (team):** đề chọn nhiều nhưng có câu "Each correct answer presents a complete solution" (chữ gốc). Giữ nguyên theo quy tắc.
 - [x] **Duyệt nội dung 29 bài học và 52 thuật ngữ** (`2400c95`, `cb2b6c3`).
 - [x] **Câu hỏi nhắc tới model mặc định** (`eb281a2`): sửa câu ai-054 (đáp án đúng không còn là "mặc định Sonnet" mà là chọn model theo việc), mẹo nhớ ai-030, ai-094; câu team 005, 133 giữ đáp án, mẹo nhớ thêm ghi chú "ứng dụng hiện để Opus mặc định, đề vẫn coi Sonnet là lựa chọn hằng ngày". Các câu team khác dùng "Sonnet default" là chữ gốc của đề, giữ nguyên.
 - [x] **Link nguồn trong câu hỏi** (`fa08b00`): thay 131 link bị chuyển hướng trong trường `sources`; 3 link `strengthen-guardrails` nay trỏ "Reduce hallucinations". Chưa kiểm tra được các link `privacy.claude.com` và `www-cdn.anthropic.com` (môi trường chưa cho phép hai host này; phiên trước đã xác nhận còn sống).
-- [ ] **Chưa duyệt toàn bộ giao diện trên web thật:** mọi trang, giao diện mobile, chế độ tối.
+- [x] **Duyệt giao diện trên web thật** (`05ef0a5`).
 - [ ] **Chưa có eslint** (không có `eslint.config.*`, không có `npm run lint`). Hiện chỉ có `tsc` qua build.
 
 ## 5. Đề xuất (theo thứ tự ưu tiên)
 
-1. **Duyệt giao diện trên web thật:** desktop và mobile, chế độ Song ngữ và chỉ tiếng Anh, Thi thử (bắt đầu, làm dở, tải lại trang, nộp, xem lại), Ôn câu sai, Thống kê.
-2. **Đưa kiểm tra độ dài vào validator** (cảnh báo, chưa chặn build). Mục đích: lô câu sau, kể cả chứng chỉ khác, không lặp lại lỗi bản dịch làm lộ đáp án. Logic đã có trong `scripts/audit-vi-length.mjs`.
-3. **Tỷ lệ domain của Thi thử:** hiện chọn theo tỷ lệ số câu mỗi domain trong bộ đề đang lọc. Nên so với tỷ lệ đích trong `docs/ccao-f-analysis.md` và cân nhắc dùng tỷ lệ đích.
-4. **Xáo thứ tự đáp án ở Thi thử:** để học viên không nhớ vị trí. Lưu ý: một số `why` của bộ sưu tầm nhắc chữ cái đáp án ("(B)", "(D)"), cần sửa các chỗ đó trước.
-5. **Khi team gửi câu mới (811+):** thêm file nguồn trong `data/source/`, mở rộng `enrich:prepare` để đọc file đó.
-6. **Chứng chỉ tiếp theo:** chỉ khi người dùng bảo bắt đầu. Hỏi link nxskillup, rồi làm theo quyết định 5.
-7. **Đăng nhập để đồng bộ tiến độ** giữa nhiều máy (hiện chỉ có localStorage).
+1. **Khi team gửi câu mới (811+):** thêm file nguồn trong `data/source/`, mở rộng `enrich:prepare` để đọc file đó.
+2. **Chứng chỉ tiếp theo:** chỉ khi người dùng bảo bắt đầu. Hỏi link nxskillup, rồi làm theo quyết định 5.
+3. **Đăng nhập để đồng bộ tiến độ** giữa nhiều máy (hiện chỉ có localStorage). Cần chọn dịch vụ backend (ví dụ Supabase) và có thể phát sinh chi phí.
+4. **Thêm eslint** (chưa có `eslint.config.*` và `npm run lint`).
+5. **Ôn câu sai, Luyện tập:** cân nhắc xáo đáp án như Thi thử (hiện giữ thứ tự gốc để khớp với số câu team).
 
 ## 6. Công cụ hay dùng
 
