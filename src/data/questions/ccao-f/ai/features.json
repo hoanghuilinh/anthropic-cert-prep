@@ -2189,5 +2189,250 @@
       }
     ],
     "source": "ai"
+  },
+  {
+    "id": "ccao-f-ai-211",
+    "cert": "CCAO-F",
+    "domain": "features",
+    "type": "single",
+    "stem": {
+      "en": "A project manager needs a status report that her director will open in Word, edit with tracked changes, and send to a client. What should she ask Claude for?",
+      "vi": "Một quản lý dự án cần báo cáo tiến độ mà giám đốc sẽ mở bằng Word, sửa bằng track changes và gửi cho khách hàng. Cô nên yêu cầu Claude cái gì?"
+    },
+    "options": [
+      {
+        "key": "A",
+        "en": "An artifact with the report, which the director can open in the browser and edit there.",
+        "vi": "Một artifact chứa báo cáo, để giám đốc mở trên trình duyệt và sửa ở đó.",
+        "why": "Sai. Giám đốc cần tệp Word để sửa bằng track changes."
+      },
+      {
+        "key": "B",
+        "en": "A Word document file of the report that she can download, review, and pass on.",
+        "vi": "Một tệp Word của báo cáo để cô tải về, xem lại và chuyển tiếp.",
+        "why": "Đúng. Claude tạo được tệp Word chỉnh sửa được; vẫn nên xem lại trước khi chuyển."
+      },
+      {
+        "key": "C",
+        "en": "The report as plain text in the chat, which the director can retype into a document later.",
+        "vi": "Báo cáo dạng văn bản thường trong chat, để giám đốc gõ lại vào tài liệu sau.",
+        "why": "Sai. Tốn công, dễ sai khi gõ lại."
+      },
+      {
+        "key": "D",
+        "en": "A screenshot of the report, so the formatting stays exactly the same on every computer.",
+        "vi": "Ảnh chụp báo cáo, để định dạng giữ nguyên trên mọi máy.",
+        "why": "Sai. Ảnh không chỉnh sửa được."
+      }
+    ],
+    "answer": [
+      "B"
+    ],
+    "keywords": [
+      {
+        "stem": "open in Word, edit with tracked changes",
+        "option": "A Word document file"
+      }
+    ],
+    "tip": "Đề có \"người nhận sửa trong Word, Excel, PowerPoint\" thì chọn \"tạo tệp đúng định dạng\", không phải artifact.",
+    "asks": "Tạo tệp Word chỉnh sửa được.",
+    "lessonRef": "features/code-execution-and-files",
+    "trapTags": [
+      "wrong-feature"
+    ],
+    "sources": [
+      {
+        "title": "Create and edit files with Claude",
+        "url": "https://support.claude.com/en/articles/12111783-create-and-edit-files-with-claude"
+      }
+    ],
+    "source": "ai"
+  },
+  {
+    "id": "ccao-f-ai-212",
+    "cert": "CCAO-F",
+    "domain": "features",
+    "type": "multi",
+    "stem": {
+      "en": "A strategy analyst is about to run Research on whether her company should enter the Thai e-bike market. Which TWO additions to her request will most improve the report? (Choose two.)",
+      "vi": "Một chuyên viên chiến lược sắp chạy Research về việc công ty có nên vào thị trường xe đạp điện Thái Lan không. HAI bổ sung nào cho yêu cầu sẽ cải thiện báo cáo nhiều nhất? (Chọn hai.)"
+    },
+    "options": [
+      {
+        "key": "A",
+        "en": "\"Use as many sources as you possibly can.\"",
+        "vi": "\"Dùng càng nhiều nguồn càng tốt.\"",
+        "why": "Sai. Số lượng không thay cho định hướng."
+      },
+      {
+        "key": "B",
+        "en": "\"Be very thorough and detailed in every section.\"",
+        "vi": "\"Hãy thật kỹ lưỡng và chi tiết ở mọi phần.\"",
+        "why": "Sai. Chung chung, không nói cần gì."
+      },
+      {
+        "key": "C",
+        "en": "The decision the report supports and the factors that matter most, such as regulation and competitors.",
+        "vi": "Quyết định mà báo cáo phục vụ và các yếu tố quan trọng nhất, như quy định pháp lý và đối thủ.",
+        "why": "Đúng. Mục đích và yếu tố cần xét giúp Research tập trung."
+      },
+      {
+        "key": "D",
+        "en": "\"Skip the citations so the report is shorter and easier to read.\"",
+        "vi": "\"Bỏ trích dẫn để báo cáo ngắn và dễ đọc hơn.\"",
+        "why": "Sai. Mất khả năng kiểm chứng."
+      },
+      {
+        "key": "E",
+        "en": "The time frame to cover and the kinds of sources she trusts, such as government statistics.",
+        "vi": "Khung thời gian cần xét và loại nguồn cô tin cậy, như thống kê của chính phủ.",
+        "why": "Đúng. Giới hạn thời gian và loại nguồn giúp báo cáo phù hợp và đáng tin hơn."
+      }
+    ],
+    "answer": [
+      "C",
+      "E"
+    ],
+    "keywords": [
+      {
+        "stem": "whether her company should enter the Thai e-bike market",
+        "option": "The decision the report supports"
+      },
+      {
+        "stem": "most improve the report",
+        "option": "the kinds of sources she trusts"
+      }
+    ],
+    "tip": "Yêu cầu Research tốt: nêu quyết định cần hỗ trợ, yếu tố chính, khung thời gian, loại nguồn tin cậy.",
+    "asks": "Hai bổ sung giúp yêu cầu Research tốt hơn.",
+    "lessonRef": "features/research-vs-web-search",
+    "trapTags": [
+      "outdated-practice",
+      "plausible-but-unrelated"
+    ],
+    "sources": [
+      {
+        "title": "Use Research on Claude",
+        "url": "https://support.claude.com/en/articles/11088861-use-research-on-claude"
+      }
+    ],
+    "source": "ai"
+  },
+  {
+    "id": "ccao-f-ai-213",
+    "cert": "CCAO-F",
+    "domain": "features",
+    "type": "single",
+    "stem": {
+      "en": "Using Claude Cowork, an office manager asks Claude to clean up a shared drive folder. Claude proposes a plan that includes permanently deleting about 400 files it judges to be duplicates. What should she do before letting it continue?",
+      "vi": "Dùng Claude Cowork, một quản lý văn phòng nhờ Claude dọn một thư mục ổ chung. Claude đề xuất kế hoạch có bước xoá vĩnh viễn khoảng 400 tệp nó cho là trùng lặp. Cô nên làm gì trước khi cho tiếp tục?"
+    },
+    "options": [
+      {
+        "key": "A",
+        "en": "Approve it right away, since Claude has already checked which files are duplicates.",
+        "vi": "Duyệt ngay, vì Claude đã kiểm tra tệp nào bị trùng.",
+        "why": "Sai. Xoá vĩnh viễn hàng trăm tệp cần người xem lại."
+      },
+      {
+        "key": "B",
+        "en": "Cancel the whole cleanup, since Cowork should never be used on shared folders.",
+        "vi": "Huỷ toàn bộ việc dọn dẹp, vì không bao giờ nên dùng Cowork với thư mục dùng chung.",
+        "why": "Sai. Quá cực đoan; chỉ cần kiểm soát bước rủi ro."
+      },
+      {
+        "key": "C",
+        "en": "Ask Claude to delete the files in small groups so that any mistake affects fewer files.",
+        "vi": "Nhờ Claude xoá theo từng nhóm nhỏ để lỡ sai thì ít tệp bị ảnh hưởng hơn.",
+        "why": "Sai. Vẫn xoá vĩnh viễn mà chưa ai kiểm."
+      },
+      {
+        "key": "D",
+        "en": "Review the list, make sure a backup exists, and have the files moved to a folder rather than deleted.",
+        "vi": "Xem danh sách, đảm bảo có bản sao lưu, và cho chuyển tệp vào một thư mục thay vì xoá.",
+        "why": "Đúng. Bước không đảo ngược được cần người xem, có sao lưu và chọn cách ít phá huỷ hơn."
+      }
+    ],
+    "answer": [
+      "D"
+    ],
+    "keywords": [
+      {
+        "stem": "permanently deleting about 400 files",
+        "option": "have the files moved to a folder rather than deleted"
+      }
+    ],
+    "tip": "Đề có \"Cowork sắp làm việc không đảo ngược được\" thì chọn \"xem lại, sao lưu, chọn cách ít phá huỷ\".",
+    "asks": "Kiểm soát bước rủi ro khi dùng Cowork.",
+    "lessonRef": "features/code-execution-and-files",
+    "trapTags": [
+      "remove-human-review",
+      "absolute-wording"
+    ],
+    "sources": [
+      {
+        "title": "Claude Help Center: Use Claude Cowork safely",
+        "url": "https://support.claude.com/en/articles/13364135-use-claude-cowork-safely"
+      }
+    ],
+    "source": "ai"
+  },
+  {
+    "id": "ccao-f-ai-214",
+    "cert": "CCAO-F",
+    "domain": "features",
+    "type": "single",
+    "stem": {
+      "en": "A marketer uploads a CSV of monthly website visits for two years and needs a line chart she can drop into a slide. What is the best request?",
+      "vi": "Một chuyên viên marketing tải lên tệp CSV lượt truy cập website hằng tháng trong hai năm và cần biểu đồ đường để chèn vào slide. Yêu cầu nào tốt nhất?"
+    },
+    "options": [
+      {
+        "key": "A",
+        "en": "Ask Claude to create the line chart from the CSV with code execution and give her an image file.",
+        "vi": "Nhờ Claude dùng code execution tạo biểu đồ đường từ CSV và đưa cô tệp ảnh.",
+        "why": "Đúng. Code execution vẽ biểu đồ từ dữ liệu thật và xuất tệp dùng được ngay."
+      },
+      {
+        "key": "B",
+        "en": "Ask Claude to describe in words what the chart would look like, then draw it herself.",
+        "vi": "Nhờ Claude mô tả bằng lời biểu đồ trông thế nào, rồi tự vẽ.",
+        "why": "Sai. Tốn công, không tận dụng công cụ."
+      },
+      {
+        "key": "C",
+        "en": "Turn on web search so Claude can find a similar website-traffic chart online that she can adapt to her own numbers.",
+        "vi": "Bật web search để Claude tìm biểu đồ lưu lượng website tương tự trên mạng cho cô chỉnh theo số liệu của mình.",
+        "why": "Sai. Biểu đồ phải dùng dữ liệu của cô."
+      },
+      {
+        "key": "D",
+        "en": "Ask Claude to estimate the trend from a quick look at the numbers and sketch it in text.",
+        "vi": "Nhờ Claude ước lượng xu hướng qua cái nhìn nhanh vào số liệu và phác bằng ký tự.",
+        "why": "Sai. Không chính xác, không dùng được trong slide."
+      }
+    ],
+    "answer": [
+      "A"
+    ],
+    "keywords": [
+      {
+        "stem": "needs a line chart she can drop into a slide",
+        "option": "give her an image file"
+      }
+    ],
+    "tip": "Đề có \"vẽ biểu đồ từ dữ liệu tải lên\" thì chọn code execution xuất tệp.",
+    "asks": "Tạo biểu đồ từ dữ liệu bằng code execution.",
+    "lessonRef": "features/code-execution-and-files",
+    "trapTags": [
+      "wrong-feature"
+    ],
+    "sources": [
+      {
+        "title": "Create and edit files with Claude",
+        "url": "https://support.claude.com/en/articles/12111783-create-and-edit-files-with-claude"
+      }
+    ],
+    "source": "ai"
   }
 ]

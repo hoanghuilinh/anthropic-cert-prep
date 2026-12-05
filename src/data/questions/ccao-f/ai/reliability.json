@@ -2303,5 +2303,335 @@
       }
     ],
     "source": "ai"
+  },
+  {
+    "id": "ccao-f-ai-206",
+    "cert": "CCAO-F",
+    "domain": "reliability",
+    "type": "single",
+    "stem": {
+      "en": "A finance assistant pasted 40 expense lines into a chat and asked Claude for the total. Claude replied with a figure in a paragraph of text. The total will be used to reimburse employees. What is the best way to make sure it is right?",
+      "vi": "Một trợ lý tài chính dán 40 dòng chi phí vào chat và nhờ Claude tính tổng. Claude trả lời một con số trong một đoạn văn. Con số này sẽ dùng để hoàn tiền cho nhân viên. Cách tốt nhất để chắc chắn nó đúng là gì?"
+    },
+    "options": [
+      {
+        "key": "A",
+        "en": "Ask Claude in the same chat whether it is confident in the total and accept it if it says yes.",
+        "vi": "Hỏi Claude trong cùng chat xem nó có tự tin về con số không và chấp nhận nếu nó nói có.",
+        "why": "Sai. Claude tự xác nhận không thay được việc tính lại."
+      },
+      {
+        "key": "B",
+        "en": "Have Claude calculate the total with code execution and show the line items, then check it against the source.",
+        "vi": "Để Claude tính tổng bằng code execution và hiện các dòng, rồi đối chiếu với nguồn.",
+        "why": "Đúng. Tính bằng code chính xác hơn cộng nhẩm trong văn bản; hiện các dòng giúp đối chiếu."
+      },
+      {
+        "key": "C",
+        "en": "Ask Claude to round the total to the nearest hundred so small mistakes will not matter.",
+        "vi": "Nhờ Claude làm tròn tổng đến hàng trăm để lỗi nhỏ không còn quan trọng.",
+        "why": "Sai. Hoàn tiền cần số chính xác."
+      },
+      {
+        "key": "D",
+        "en": "Repeat the same request in a new chat and use the figure if both answers are the same.",
+        "vi": "Hỏi lại trong chat mới và dùng con số nếu hai lần giống nhau.",
+        "why": "Sai. Hai lần giống nhau vẫn có thể cùng sai; nên tính bằng công cụ và đối chiếu."
+      }
+    ],
+    "answer": [
+      "B"
+    ],
+    "keywords": [
+      {
+        "stem": "asked Claude for the total",
+        "option": "calculate the total with code execution"
+      }
+    ],
+    "tip": "Đề có \"phép tính nhiều dòng, số dùng thật\" thì chọn \"tính bằng code execution + đối chiếu nguồn\".",
+    "asks": "Kiểm tra phép tính quan trọng.",
+    "lessonRef": "reliability/verify-against-source",
+    "trapTags": [
+      "ai-self-check",
+      "partial-fix"
+    ],
+    "sources": [
+      {
+        "title": "Create and edit files with Claude",
+        "url": "https://support.claude.com/en/articles/12111783-create-and-edit-files-with-claude"
+      },
+      {
+        "title": "Claude is providing incorrect or misleading responses",
+        "url": "https://support.claude.com/en/articles/8525154-claude-is-providing-incorrect-or-misleading-responses-what-s-going-on"
+      }
+    ],
+    "source": "ai"
+  },
+  {
+    "id": "ccao-f-ai-207",
+    "cert": "CCAO-F",
+    "domain": "reliability",
+    "type": "multi",
+    "stem": {
+      "en": "A team is writing pass/fail criteria to test a prompt that drafts replies to late-delivery complaints. Which TWO criteria can be checked most reliably? (Choose two.)",
+      "vi": "Một nhóm đang viết tiêu chí đạt/không đạt để kiểm thử prompt soạn phản hồi khiếu nại giao hàng trễ. HAI tiêu chí nào kiểm tra được đáng tin cậy nhất? (Chọn hai.)"
+    },
+    "options": [
+      {
+        "key": "A",
+        "en": "The reply is under 150 words.",
+        "vi": "Phản hồi dưới 150 chữ.",
+        "why": "Đúng. Đo được rõ ràng."
+      },
+      {
+        "key": "B",
+        "en": "The reply sounds friendly and professional overall.",
+        "vi": "Phản hồi nhìn chung nghe thân thiện và chuyên nghiệp.",
+        "why": "Sai. Mơ hồ; nên chia thành dấu hiệu cụ thể hoặc dùng thang chấm."
+      },
+      {
+        "key": "C",
+        "en": "Claude rates its own reply at least 8 out of 10.",
+        "vi": "Claude tự chấm phản hồi của mình từ 8/10 trở lên.",
+        "why": "Sai. Tự chấm không phải tiêu chí kiểm chứng độc lập."
+      },
+      {
+        "key": "D",
+        "en": "The reply states the new delivery date and how to request a refund.",
+        "vi": "Phản hồi nêu ngày giao mới và cách yêu cầu hoàn tiền.",
+        "why": "Đúng. Kiểm tra được có hay không có."
+      },
+      {
+        "key": "E",
+        "en": "The reply is of high quality and would satisfy most customers.",
+        "vi": "Phản hồi chất lượng cao và sẽ làm hài lòng hầu hết khách hàng.",
+        "why": "Sai. Không có cách đo cụ thể."
+      }
+    ],
+    "answer": [
+      "A",
+      "D"
+    ],
+    "keywords": [
+      {
+        "stem": "pass/fail criteria",
+        "option": "under 150 words"
+      },
+      {
+        "stem": "checked most reliably",
+        "option": "states the new delivery date"
+      }
+    ],
+    "tip": "Tiêu chí kiểm thử tốt: cụ thể, đo được (độ dài, có nêu X). Tránh \"hay\", \"chuyên nghiệp\", \"chất lượng cao\" nếu không có thang chấm.",
+    "asks": "Viết tiêu chí kiểm thử đo được.",
+    "lessonRef": "reliability/testing-prompts",
+    "trapTags": [
+      "ai-self-check",
+      "plausible-but-unrelated"
+    ],
+    "sources": [
+      {
+        "title": "Develop tests",
+        "url": "https://platform.claude.com/docs/en/test-and-evaluate/develop-tests"
+      }
+    ],
+    "source": "ai"
+  },
+  {
+    "id": "ccao-f-ai-208",
+    "cert": "CCAO-F",
+    "domain": "reliability",
+    "type": "single",
+    "stem": {
+      "en": "A reader reports that a Claude-assisted company newsletter, already sent to 2,000 subscribers, contains a wrong market-size figure. In which order should the editor respond?",
+      "vi": "Một độc giả báo rằng bản tin công ty có Claude hỗ trợ, đã gửi tới 2.000 người đăng ký, có số liệu quy mô thị trường sai. Biên tập viên nên xử lý theo thứ tự nào?"
+    },
+    "steps": [
+      {
+        "en": "Update the review checklist so figures like this are checked against their source before sending.",
+        "vi": "Cập nhật danh sách rà soát để các số liệu như vậy được đối chiếu nguồn trước khi gửi."
+      },
+      {
+        "en": "Confirm the error by comparing the figure with the original source.",
+        "vi": "Xác nhận lỗi bằng cách so con số với nguồn gốc."
+      },
+      {
+        "en": "Find where in drafting and review the wrong figure got in.",
+        "vi": "Tìm xem số sai lọt vào ở khâu soạn hay rà soát nào."
+      },
+      {
+        "en": "Send a short, clear correction to subscribers.",
+        "vi": "Gửi thông báo đính chính ngắn, rõ cho người đăng ký."
+      }
+    ],
+    "options": [
+      {
+        "key": "A",
+        "en": "4, 2, 3, 1",
+        "vi": "4, 2, 3, 1",
+        "why": "Sai. Đính chính (4) trước khi xác nhận lỗi (2) có thể đính chính nhầm."
+      },
+      {
+        "key": "B",
+        "en": "2, 3, 1, 4",
+        "vi": "2, 3, 1, 4",
+        "why": "Sai. Người đọc tiếp tục dùng số sai trong lúc chờ sửa quy trình."
+      },
+      {
+        "key": "C",
+        "en": "3, 2, 4, 1",
+        "vi": "3, 2, 4, 1",
+        "why": "Sai. Tìm nguyên nhân (3) trước khi biết chắc có lỗi (2)."
+      },
+      {
+        "key": "D",
+        "en": "2, 4, 3, 1",
+        "vi": "2, 4, 3, 1",
+        "why": "Đúng. Xác nhận lỗi → đính chính sớm → tìm nguyên nhân → sửa quy trình rà soát."
+      }
+    ],
+    "answer": [
+      "D"
+    ],
+    "keywords": [],
+    "tip": "Lỗi đã phát hành: xác nhận → đính chính → tìm nguyên nhân → sửa quy trình.",
+    "asks": "Thứ tự xử lý lỗi trong nội dung đã gửi.",
+    "lessonRef": "reliability/verify-against-source",
+    "trapTags": [
+      "misread-constraint"
+    ],
+    "sources": [
+      {
+        "title": "Claude is providing incorrect or misleading responses",
+        "url": "https://support.claude.com/en/articles/8525154-claude-is-providing-incorrect-or-misleading-responses-what-s-going-on"
+      }
+    ],
+    "source": "ai"
+  },
+  {
+    "id": "ccao-f-ai-209",
+    "cert": "CCAO-F",
+    "domain": "reliability",
+    "type": "single",
+    "stem": {
+      "en": "A new manager asks Claude how many days of parental leave employees get at her company. Without any company documents in the chat, Claude gives a specific, confident answer. What is the most likely problem?",
+      "vi": "Một quản lý mới hỏi Claude nhân viên công ty cô được nghỉ chăm con bao nhiêu ngày. Không có tài liệu nào của công ty trong chat, Claude đưa ra câu trả lời cụ thể, tự tin. Vấn đề khả dĩ nhất là gì?"
+    },
+    "options": [
+      {
+        "key": "A",
+        "en": "The answer reflects general patterns, not her company's policy; she should check the actual policy document.",
+        "vi": "Câu trả lời phản ánh mẫu chung, không phải chính sách công ty cô; cô nên kiểm tài liệu chính sách thật.",
+        "why": "Đúng. Không có tài liệu thì Claude không biết chính sách riêng; câu trả lời cụ thể có thể là đoán."
+      },
+      {
+        "key": "B",
+        "en": "Claude has read the company's HR system in the background and the figure is probably current.",
+        "vi": "Claude đã đọc hệ thống nhân sự công ty ở chế độ nền và con số có lẽ là mới nhất.",
+        "why": "Sai. Không có connector thì Claude không truy cập hệ thống nội bộ."
+      },
+      {
+        "key": "C",
+        "en": "The answer is reliable, but she should ask Claude to add the source and legal reference behind each number it gave.",
+        "vi": "Câu trả lời đáng tin, nhưng cô nên nhờ Claude thêm nguồn và căn cứ pháp lý cho từng con số nó đưa ra.",
+        "why": "Sai. Gốc vấn đề là thiếu nguồn chính sách công ty; căn cứ thêm vào cũng có thể bị bịa."
+      },
+      {
+        "key": "D",
+        "en": "The figure is probably outdated, so she should turn on extended thinking and ask again.",
+        "vi": "Con số có lẽ đã cũ, nên cô bật extended thinking và hỏi lại.",
+        "why": "Sai. Extended thinking không cho Claude biết chính sách nội bộ."
+      }
+    ],
+    "answer": [
+      "A"
+    ],
+    "keywords": [
+      {
+        "stem": "Without any company documents in the chat",
+        "option": "not her company's policy"
+      }
+    ],
+    "tip": "Đề có \"hỏi quy định nội bộ mà không đưa tài liệu\" thì câu trả lời chỉ là mẫu chung → kiểm tài liệu thật hoặc cung cấp tài liệu.",
+    "asks": "Câu trả lời về quy định nội bộ khi không có tài liệu.",
+    "lessonRef": "reliability/reducing-hallucinations",
+    "trapTags": [
+      "wrong-feature",
+      "partial-fix"
+    ],
+    "sources": [
+      {
+        "title": "Claude Platform documentation: Reduce hallucinations",
+        "url": "https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/reduce-hallucinations"
+      },
+      {
+        "title": "Claude is providing incorrect or misleading responses",
+        "url": "https://support.claude.com/en/articles/8525154-claude-is-providing-incorrect-or-misleading-responses-what-s-going-on"
+      }
+    ],
+    "source": "ai"
+  },
+  {
+    "id": "ccao-f-ai-210",
+    "cert": "CCAO-F",
+    "domain": "reliability",
+    "type": "single",
+    "stem": {
+      "en": "An IT coordinator asks Claude for the latest version of a popular project-management app, to plan an upgrade. Web search is off. Claude names a version number. What should she keep in mind?",
+      "vi": "Một điều phối viên CNTT hỏi Claude phiên bản mới nhất của một ứng dụng quản lý dự án phổ biến để lên kế hoạch nâng cấp. Web search đang tắt. Claude nêu một số phiên bản. Cô cần lưu ý điều gì?"
+    },
+    "options": [
+      {
+        "key": "A",
+        "en": "The answer is reliable because version numbers are simple facts that do not change very often.",
+        "vi": "Câu trả lời đáng tin vì số phiên bản là dữ kiện đơn giản, ít thay đổi.",
+        "why": "Sai. Phiên bản phần mềm thay đổi thường xuyên."
+      },
+      {
+        "key": "B",
+        "en": "Claude would have said so if a newer version existed, so no extra check is needed.",
+        "vi": "Nếu có phiên bản mới hơn thì Claude đã nói, nên không cần kiểm thêm.",
+        "why": "Sai. Claude không biết những gì ra đời sau dữ liệu huấn luyện."
+      },
+      {
+        "key": "C",
+        "en": "The answer comes from training data that may be out of date; she should check the official release notes.",
+        "vi": "Câu trả lời đến từ dữ liệu huấn luyện có thể đã cũ; cô nên kiểm ghi chú phát hành chính thức.",
+        "why": "Đúng. Thông tin dễ thay đổi cần kiểm nguồn chính thức hoặc dùng web search."
+      },
+      {
+        "key": "D",
+        "en": "A more capable model would know the latest release, so she should repeat the same question using that model instead.",
+        "vi": "Model mạnh hơn sẽ biết bản phát hành mới nhất, nên cô hỏi lại cùng câu đó với model này.",
+        "why": "Sai. Model nào cũng có giới hạn dữ liệu huấn luyện."
+      }
+    ],
+    "answer": [
+      "C"
+    ],
+    "keywords": [
+      {
+        "stem": "Web search is off",
+        "option": "training data that may be out of date"
+      }
+    ],
+    "tip": "Đề có \"mới nhất, hiện tại\" mà web search tắt thì lưu ý giới hạn dữ liệu huấn luyện → kiểm nguồn chính thức.",
+    "asks": "Giới hạn thời điểm của dữ liệu huấn luyện.",
+    "lessonRef": "reliability/reducing-hallucinations",
+    "trapTags": [
+      "model-mismatch",
+      "absolute-wording"
+    ],
+    "sources": [
+      {
+        "title": "Enable and use web search",
+        "url": "https://support.claude.com/en/articles/10684626-enable-and-use-web-search"
+      },
+      {
+        "title": "Claude is providing incorrect or misleading responses",
+        "url": "https://support.claude.com/en/articles/8525154-claude-is-providing-incorrect-or-misleading-responses-what-s-going-on"
+      }
+    ],
+    "source": "ai"
   }
 ]

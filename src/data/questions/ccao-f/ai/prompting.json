@@ -2093,5 +2093,255 @@
       }
     ],
     "source": "ai"
+  },
+  {
+    "id": "ccao-f-ai-215",
+    "cert": "CCAO-F",
+    "domain": "prompting",
+    "type": "single",
+    "stem": {
+      "en": "A procurement lead pastes three vendor proposals and five weighted criteria into a chat. Claude's first answer simply names a winner, and she cannot tell why. Which prompt change is most likely to give a well-reasoned, checkable recommendation?",
+      "vi": "Một trưởng nhóm mua sắm dán ba đề xuất của nhà cung cấp và năm tiêu chí có trọng số vào chat. Câu trả lời đầu tiên của Claude chỉ nêu bên thắng, và cô không biết vì sao. Thay đổi prompt nào dễ cho ra đề xuất có lập luận tốt và kiểm tra được nhất?"
+    },
+    "options": [
+      {
+        "key": "A",
+        "en": "\"You are the world's best procurement expert. Pick the right vendor.\"",
+        "vi": "\"Bạn là chuyên gia mua sắm giỏi nhất thế giới. Hãy chọn đúng nhà cung cấp.\"",
+        "why": "Sai. Vai trò phóng đại không yêu cầu lập luận."
+      },
+      {
+        "key": "B",
+        "en": "\"Answer in one word so the decision is clear and easy to share.\"",
+        "vi": "\"Trả lời bằng một từ để quyết định rõ ràng, dễ chia sẻ.\"",
+        "why": "Sai. Còn ít lập luận hơn."
+      },
+      {
+        "key": "C",
+        "en": "\"First assess each vendor against each criterion, then give your recommendation and the main reasons.\"",
+        "vi": "\"Trước tiên đánh giá từng nhà cung cấp theo từng tiêu chí, sau đó đưa ra đề xuất và lý do chính.\"",
+        "why": "Đúng. Cho Claude suy luận theo tiêu chí trước khi kết luận giúp lập luận tốt hơn và dễ kiểm."
+      },
+      {
+        "key": "D",
+        "en": "\"Think harder this time and make sure your answer is correct.\"",
+        "vi": "\"Lần này nghĩ kỹ hơn và đảm bảo câu trả lời đúng.\"",
+        "why": "Sai. Không nói cách suy luận hay cần trình bày gì."
+      }
+    ],
+    "answer": [
+      "C"
+    ],
+    "keywords": [
+      {
+        "stem": "she cannot tell why",
+        "option": "First assess each vendor against each criterion"
+      }
+    ],
+    "tip": "Đề có \"quyết định nhiều tiêu chí, cần biết vì sao\" thì chọn \"đánh giá theo từng tiêu chí trước, kết luận sau\".",
+    "asks": "Yêu cầu suy luận trước khi kết luận.",
+    "lessonRef": "prompting/structure-and-format",
+    "trapTags": [
+      "outdated-practice",
+      "partial-fix"
+    ],
+    "sources": [
+      {
+        "title": "Claude Platform documentation: Prompting best practices",
+        "url": "https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices"
+      }
+    ],
+    "source": "ai"
+  },
+  {
+    "id": "ccao-f-ai-216",
+    "cert": "CCAO-F",
+    "domain": "prompting",
+    "type": "single",
+    "stem": {
+      "en": "A writer asks Claude for a product description that is \"short but covers every feature.\" The product has 14 features, and each draft is either too long or leaves out features. What is the best fix?",
+      "vi": "Một người viết nhờ Claude viết mô tả sản phẩm \"ngắn nhưng nêu đủ mọi tính năng.\" Sản phẩm có 14 tính năng, và bản nháp nào cũng hoặc quá dài, hoặc bỏ sót tính năng. Cách sửa tốt nhất là gì?"
+    },
+    "options": [
+      {
+        "key": "A",
+        "en": "Repeat \"short\" and \"every feature\" in capital letters so Claude takes both seriously.",
+        "vi": "Lặp lại \"ngắn\" và \"mọi tính năng\" bằng chữ in hoa để Claude coi trọng cả hai.",
+        "why": "Sai. Hai yêu cầu vẫn mâu thuẫn."
+      },
+      {
+        "key": "B",
+        "en": "Set a word limit and say which features must appear, letting the rest be grouped or left out.",
+        "vi": "Đặt giới hạn số chữ và nói tính năng nào bắt buộc phải có, phần còn lại được gộp hoặc bỏ.",
+        "why": "Đúng. Khi hai yêu cầu xung đột, nêu rõ ưu tiên và giới hạn cụ thể."
+      },
+      {
+        "key": "C",
+        "en": "Switch to a more capable model, which is better at fitting all 14 features into a short piece of text.",
+        "vi": "Đổi sang model mạnh hơn, vốn giỏi hơn trong việc nhét cả 14 tính năng vào một đoạn ngắn.",
+        "why": "Sai. Mâu thuẫn nằm ở yêu cầu, không phải model."
+      },
+      {
+        "key": "D",
+        "en": "Keep regenerating until one of the drafts happens to meet both requirements.",
+        "vi": "Tạo lại liên tục cho đến khi có bản tình cờ đạt cả hai yêu cầu.",
+        "why": "Sai. Tốn công và không ổn định."
+      }
+    ],
+    "answer": [
+      "B"
+    ],
+    "keywords": [
+      {
+        "stem": "short but covers every feature",
+        "option": "say which features must appear"
+      }
+    ],
+    "tip": "Đề có \"hai yêu cầu xung đột\" thì chọn \"nêu ưu tiên và giới hạn cụ thể\".",
+    "asks": "Xử lý yêu cầu mâu thuẫn trong prompt.",
+    "lessonRef": "prompting/structure-and-format",
+    "trapTags": [
+      "model-mismatch",
+      "outdated-practice"
+    ],
+    "sources": [
+      {
+        "title": "Claude Platform documentation: Prompting best practices",
+        "url": "https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices"
+      },
+      {
+        "title": "My prompt isn't giving me a helpful answer",
+        "url": "https://support.claude.com/en/articles/7996857-my-prompt-isn-t-giving-me-a-helpful-answer"
+      }
+    ],
+    "source": "ai"
+  },
+  {
+    "id": "ccao-f-ai-217",
+    "cert": "CCAO-F",
+    "domain": "prompting",
+    "type": "multi",
+    "stem": {
+      "en": "A compliance officer asks Claude to tighten a customer notice. Last time, Claude reworded the required legal disclaimer and added a claim that was not in the original. Which TWO additions to her prompt help most? (Choose two.)",
+      "vi": "Một chuyên viên tuân thủ nhờ Claude viết gọn một thông báo khách hàng. Lần trước, Claude diễn đạt lại đoạn miễn trừ pháp lý bắt buộc và thêm một khẳng định không có trong bản gốc. HAI bổ sung nào cho prompt giúp nhiều nhất? (Chọn hai.)"
+    },
+    "options": [
+      {
+        "key": "A",
+        "en": "Mark the disclaimer and say it must stay word for word.",
+        "vi": "Đánh dấu đoạn miễn trừ và nói phải giữ nguyên từng chữ.",
+        "why": "Đúng. Nêu rõ phần không được sửa."
+      },
+      {
+        "key": "B",
+        "en": "\"Make it as persuasive and exciting as possible.\"",
+        "vi": "\"Viết thuyết phục và hấp dẫn nhất có thể.\"",
+        "why": "Sai. Dễ khiến Claude thêm khẳng định mới."
+      },
+      {
+        "key": "C",
+        "en": "Say the edit is for length and clarity only, with no new facts or claims.",
+        "vi": "Nói việc sửa chỉ để gọn và rõ, không thêm dữ kiện hay khẳng định mới.",
+        "why": "Đúng. Giới hạn phạm vi chỉnh sửa."
+      },
+      {
+        "key": "D",
+        "en": "Ask Claude to rewrite the notice from scratch in its own words.",
+        "vi": "Nhờ Claude viết lại thông báo từ đầu bằng lời của nó.",
+        "why": "Sai. Ngược với mục tiêu giữ nội dung."
+      },
+      {
+        "key": "E",
+        "en": "Ask for a longer version so that nothing important is accidentally lost.",
+        "vi": "Yêu cầu bản dài hơn để không vô tình mất gì quan trọng.",
+        "why": "Sai. Trái với mục tiêu viết gọn."
+      }
+    ],
+    "answer": [
+      "A",
+      "C"
+    ],
+    "keywords": [
+      {
+        "stem": "reworded the required legal disclaimer",
+        "option": "must stay word for word"
+      },
+      {
+        "stem": "added a claim that was not in the original",
+        "option": "no new facts or claims"
+      }
+    ],
+    "tip": "Chỉnh sửa có giới hạn: nêu phần phải giữ nguyên + loại thay đổi được phép.",
+    "asks": "Hai chỉ dẫn giữ nội dung khi chỉnh sửa.",
+    "lessonRef": "prompting/iterative-refinement",
+    "trapTags": [
+      "change-everything",
+      "plausible-but-unrelated"
+    ],
+    "sources": [
+      {
+        "title": "Claude Platform documentation: Prompting best practices",
+        "url": "https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices"
+      }
+    ],
+    "source": "ai"
+  },
+  {
+    "id": "ccao-f-ai-218",
+    "cert": "CCAO-F",
+    "domain": "prompting",
+    "type": "single",
+    "stem": {
+      "en": "An HR assistant asks Claude to list 60 training sessions with date, trainer, and room, so she can paste the list into a spreadsheet. Claude returns well-written paragraphs. What is the best follow-up?",
+      "vi": "Một trợ lý nhân sự nhờ Claude liệt kê 60 buổi đào tạo kèm ngày, người dạy và phòng, để dán danh sách vào bảng tính. Claude trả về các đoạn văn viết hay. Yêu cầu tiếp theo tốt nhất là gì?"
+    },
+    "options": [
+      {
+        "key": "A",
+        "en": "\"Make the paragraphs shorter so each one fits on a single line.\"",
+        "vi": "\"Viết các đoạn ngắn lại để mỗi đoạn vừa một dòng.\"",
+        "why": "Sai. Vẫn không phải dạng cột dán được."
+      },
+      {
+        "key": "B",
+        "en": "\"Use bullet points instead of paragraphs, one bullet per session with its details.\"",
+        "vi": "\"Dùng gạch đầu dòng thay cho đoạn văn, mỗi buổi một gạch kèm thông tin chi tiết.\"",
+        "why": "Sai. Gạch đầu dòng vẫn không tách cột trong bảng tính."
+      },
+      {
+        "key": "C",
+        "en": "\"Please be more organized and easier to read this time.\"",
+        "vi": "\"Lần này hãy có tổ chức và dễ đọc hơn.\"",
+        "why": "Sai. Không nói định dạng cần dùng."
+      },
+      {
+        "key": "D",
+        "en": "\"Give it as a table with columns Date, Trainer, and Room, one row per session.\"",
+        "vi": "\"Trình bày dạng bảng với các cột Ngày, Người dạy, Phòng, mỗi buổi một hàng.\"",
+        "why": "Đúng. Nêu đúng định dạng phù hợp với nơi sẽ dùng."
+      }
+    ],
+    "answer": [
+      "D"
+    ],
+    "keywords": [
+      {
+        "stem": "paste the list into a spreadsheet",
+        "option": "as a table with columns"
+      }
+    ],
+    "tip": "Đề có \"dán vào bảng tính\" thì chọn \"bảng có cột rõ, mỗi mục một hàng\".",
+    "asks": "Chọn định dạng output theo nơi sử dụng.",
+    "lessonRef": "prompting/structure-and-format",
+    "trapTags": [
+      "partial-fix"
+    ],
+    "sources": [
+      {
+        "title": "Claude Platform documentation: Prompting best practices",
+        "url": "https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices"
+      }
+    ],
+    "source": "ai"
   }
 ]

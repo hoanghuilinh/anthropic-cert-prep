@@ -2554,5 +2554,330 @@
       }
     ],
     "source": "ai"
+  },
+  {
+    "id": "ccao-f-ai-201",
+    "cert": "CCAO-F",
+    "domain": "projects-skills",
+    "type": "single",
+    "stem": {
+      "en": "A team built a Skill for writing press releases. Since it was turned on, Claude keeps applying the press-release format in unrelated chats, such as internal meeting notes and quick emails. What should the Skill's owner change first?",
+      "vi": "Một nhóm đã tạo Skill viết thông cáo báo chí. Từ khi bật, Claude liên tục áp dụng định dạng thông cáo vào các chat không liên quan, như biên bản họp nội bộ và email ngắn. Người phụ trách Skill nên sửa gì trước tiên?"
+    },
+    "options": [
+      {
+        "key": "A",
+        "en": "Delete the Skill and paste the press-release rules into each chat where a release is needed.",
+        "vi": "Xoá Skill và dán quy tắc viết thông cáo vào từng chat khi cần viết thông cáo.",
+        "why": "Sai. Bỏ mất lợi ích của Skill thay vì sửa nguyên nhân."
+      },
+      {
+        "key": "B",
+        "en": "Narrow the Skill's description so it states clearly that it is only for external press releases.",
+        "vi": "Thu hẹp phần mô tả của Skill để nói rõ nó chỉ dành cho thông cáo báo chí gửi ra ngoài.",
+        "why": "Đúng. Claude dựa vào mô tả để quyết định khi nào dùng Skill; mô tả quá rộng khiến Skill được nạp nhầm."
+      },
+      {
+        "key": "C",
+        "en": "Add more example press releases to the Skill so Claude understands the format and tone even better than before.",
+        "vi": "Thêm nhiều thông cáo mẫu vào Skill để Claude hiểu định dạng và giọng văn còn tốt hơn trước.",
+        "why": "Sai. Vấn đề là Skill được dùng sai lúc, không phải Claude hiểu sai định dạng."
+      },
+      {
+        "key": "D",
+        "en": "Ask every user to type \"do not use any Skills\" at the start of their unrelated chats.",
+        "vi": "Nhờ mọi người gõ \"đừng dùng Skill nào\" ở đầu các chat không liên quan.",
+        "why": "Sai. Đẩy gánh nặng cho người dùng, không sửa gốc."
+      }
+    ],
+    "answer": [
+      "B"
+    ],
+    "keywords": [
+      {
+        "stem": "keeps applying the press-release format in unrelated chats",
+        "option": "only for external press releases"
+      }
+    ],
+    "tip": "Skill nạp sai lúc → sửa mô tả cho hẹp, rõ. Skill không được nạp khi cần → mô tả quá mơ hồ.",
+    "asks": "Sửa mô tả khi Skill được nạp nhầm.",
+    "lessonRef": "projects-skills/skills",
+    "trapTags": [
+      "partial-fix",
+      "wrong-layer"
+    ],
+    "sources": [
+      {
+        "title": "What are Skills?",
+        "url": "https://support.claude.com/en/articles/12512176-what-are-skills"
+      },
+      {
+        "title": "Use Skills in Claude",
+        "url": "https://support.claude.com/en/articles/12512180-use-skills-in-claude"
+      }
+    ],
+    "source": "ai"
+  },
+  {
+    "id": "ccao-f-ai-202",
+    "cert": "CCAO-F",
+    "domain": "projects-skills",
+    "type": "single",
+    "stem": {
+      "en": "Before sharing a Skill with the whole company, an analyst reviews its files. One script contains the password for a shared reporting account, written directly into the code. What should she do?",
+      "vi": "Trước khi chia sẻ một Skill cho cả công ty, một chuyên viên phân tích rà lại các tệp. Một script có ghi thẳng mật khẩu của tài khoản báo cáo dùng chung vào code. Cô nên làm gì?"
+    },
+    "options": [
+      {
+        "key": "A",
+        "en": "Remove the password from the Skill, and ask IT to change it and advise on an approved way to give access.",
+        "vi": "Gỡ mật khẩu khỏi Skill, nhờ IT đổi mật khẩu và hướng dẫn cách cấp quyền truy cập đã được duyệt.",
+        "why": "Đúng. Không để thông tin đăng nhập trong tệp chia sẻ; mật khẩu đã lộ thì phải đổi."
+      },
+      {
+        "key": "B",
+        "en": "Share it as planned, since only employees of the company will be able to use the Skill.",
+        "vi": "Chia sẻ như dự định, vì chỉ nhân viên công ty mới dùng được Skill.",
+        "why": "Sai. Mật khẩu vẫn lộ cho mọi người có Skill, kể cả người không được phép."
+      },
+      {
+        "key": "C",
+        "en": "Move the password into a comment at the top of the script so that it is easier to update later.",
+        "vi": "Chuyển mật khẩu vào dòng chú thích đầu script để sau này dễ cập nhật.",
+        "why": "Sai. Vẫn nằm trong tệp chia sẻ."
+      },
+      {
+        "key": "D",
+        "en": "Add an instruction to the Skill telling Claude never to reveal the password to anyone who asks about the account.",
+        "vi": "Thêm chỉ dẫn trong Skill yêu cầu Claude không bao giờ tiết lộ mật khẩu cho bất kỳ ai hỏi về tài khoản.",
+        "why": "Sai. Ai có tệp vẫn đọc được mật khẩu; chỉ dẫn không phải biện pháp bảo mật."
+      }
+    ],
+    "answer": [
+      "A"
+    ],
+    "keywords": [
+      {
+        "stem": "the password for a shared reporting account",
+        "option": "Remove the password from the Skill"
+      }
+    ],
+    "tip": "Đề có \"mật khẩu, khoá API trong tệp chia sẻ\" thì chọn \"gỡ ra và đổi mật khẩu\", không dựa vào chỉ dẫn cho Claude.",
+    "asks": "Không để thông tin đăng nhập trong Skill.",
+    "lessonRef": "projects-skills/skills",
+    "trapTags": [
+      "partial-fix",
+      "skip-governance"
+    ],
+    "sources": [
+      {
+        "title": "Use Skills in Claude",
+        "url": "https://support.claude.com/en/articles/12512180-use-skills-in-claude"
+      },
+      {
+        "title": "What are Skills?",
+        "url": "https://support.claude.com/en/articles/12512176-what-are-skills"
+      }
+    ],
+    "source": "ai"
+  },
+  {
+    "id": "ccao-f-ai-203",
+    "cert": "CCAO-F",
+    "domain": "projects-skills",
+    "type": "multi",
+    "stem": {
+      "en": "A customer-service manager is setting up a Project. Which TWO items belong in the Project instructions rather than as knowledge files? (Choose two.)",
+      "vi": "Một quản lý chăm sóc khách hàng đang thiết lập Project. HAI mục nào nên đặt trong instructions của Project thay vì làm tệp knowledge? (Chọn hai.)"
+    },
+    "options": [
+      {
+        "key": "A",
+        "en": "The 80-page product manual that agents look things up in.",
+        "vi": "Bộ hướng dẫn sản phẩm 80 trang mà nhân viên hay tra cứu.",
+        "why": "Sai. Tài liệu tham khảo dài thuộc knowledge."
+      },
+      {
+        "key": "B",
+        "en": "\"Reply in a warm, plain tone and always end with the ticket number.\"",
+        "vi": "\"Trả lời bằng giọng ấm áp, dễ hiểu và luôn kết thúc bằng mã ticket.\"",
+        "why": "Đúng. Quy tắc cách làm áp dụng cho mọi chat là instructions."
+      },
+      {
+        "key": "C",
+        "en": "Last year's spreadsheet of refund requests by month.",
+        "vi": "Bảng tính yêu cầu hoàn tiền theo tháng của năm ngoái.",
+        "why": "Sai. Dữ liệu tham khảo thuộc knowledge."
+      },
+      {
+        "key": "D",
+        "en": "The current list of frequently asked questions and approved answers.",
+        "vi": "Danh sách câu hỏi thường gặp và câu trả lời đã duyệt hiện hành.",
+        "why": "Sai. Nội dung tra cứu thuộc knowledge."
+      },
+      {
+        "key": "E",
+        "en": "\"If a refund is over $500, say it needs manager approval instead of promising it.\"",
+        "vi": "\"Nếu hoàn tiền trên 500 đô, nói rằng cần quản lý duyệt thay vì hứa hoàn.\"",
+        "why": "Đúng. Quy tắc hành xử là instructions."
+      }
+    ],
+    "answer": [
+      "B",
+      "E"
+    ],
+    "keywords": [
+      {
+        "stem": "belong in the Project instructions",
+        "option": "always end with the ticket number"
+      },
+      {
+        "stem": "rather than as knowledge files",
+        "option": "say it needs manager approval"
+      }
+    ],
+    "tip": "Instructions: cách Claude phải làm (giọng, quy tắc, giới hạn). Knowledge: tài liệu để tra cứu.",
+    "asks": "Phân biệt instructions và knowledge của Project.",
+    "lessonRef": "projects-skills/project-instructions",
+    "trapTags": [
+      "wrong-layer"
+    ],
+    "sources": [
+      {
+        "title": "How can I create and manage projects?",
+        "url": "https://support.claude.com/en/articles/9519177-how-can-i-create-and-manage-projects"
+      },
+      {
+        "title": "What are projects?",
+        "url": "https://support.claude.com/en/articles/9517075-what-are-projects"
+      }
+    ],
+    "source": "ai"
+  },
+  {
+    "id": "ccao-f-ai-204",
+    "cert": "CCAO-F",
+    "domain": "projects-skills",
+    "type": "single",
+    "stem": {
+      "en": "A sales manager creates a Skill that explains how to write the weekly pipeline report. She expects it to pull this week's live deal data from the company CRM automatically, but Claude only produces a template with blanks. What is missing?",
+      "vi": "Một quản lý bán hàng tạo Skill hướng dẫn cách viết báo cáo pipeline hằng tuần. Cô kỳ vọng nó tự lấy dữ liệu deal tuần này từ CRM của công ty, nhưng Claude chỉ tạo mẫu có chỗ trống. Thiếu gì?"
+    },
+    "options": [
+      {
+        "key": "A",
+        "en": "A longer, more detailed description in the Skill, so that Claude knows the CRM is the source it should pull from.",
+        "vi": "Phần mô tả Skill dài và chi tiết hơn, để Claude biết CRM là nguồn nó cần lấy dữ liệu.",
+        "why": "Sai. Mô tả không cấp quyền truy cập dữ liệu."
+      },
+      {
+        "key": "B",
+        "en": "A more capable model, since smaller models cannot reach business systems like a CRM.",
+        "vi": "Model mạnh hơn, vì model nhỏ không truy cập được hệ thống doanh nghiệp như CRM.",
+        "why": "Sai. Truy cập phụ thuộc connector, không phải model."
+      },
+      {
+        "key": "C",
+        "en": "An approved connector to the CRM, since a Skill gives instructions but not access to live data.",
+        "vi": "Một connector đã duyệt tới CRM, vì Skill chỉ cho chỉ dẫn chứ không cho quyền truy cập dữ liệu trực tiếp.",
+        "why": "Đúng. Skill đóng gói cách làm; lấy dữ liệu từ hệ thống khác cần connector."
+      },
+      {
+        "key": "D",
+        "en": "Web search, so Claude can find the latest deal figures on the company's public website.",
+        "vi": "Web search, để Claude tìm số liệu deal mới nhất trên website công khai của công ty.",
+        "why": "Sai. Dữ liệu CRM là nội bộ, không có trên web."
+      }
+    ],
+    "answer": [
+      "C"
+    ],
+    "keywords": [
+      {
+        "stem": "pull this week's live deal data from the company CRM",
+        "option": "An approved connector to the CRM"
+      }
+    ],
+    "tip": "Skill = cách làm. Connector = quyền lấy dữ liệu từ hệ thống khác. Cần cả hai khi việc vừa có quy trình vừa cần dữ liệu thật.",
+    "asks": "Phân biệt Skill và connector.",
+    "lessonRef": "projects-skills/skills",
+    "trapTags": [
+      "wrong-feature",
+      "model-mismatch"
+    ],
+    "sources": [
+      {
+        "title": "What are Skills?",
+        "url": "https://support.claude.com/en/articles/12512176-what-are-skills"
+      },
+      {
+        "title": "Use connectors to extend Claude's capabilities",
+        "url": "https://support.claude.com/en/articles/11176164-use-connectors-to-extend-claude-s-capabilities"
+      }
+    ],
+    "source": "ai"
+  },
+  {
+    "id": "ccao-f-ai-205",
+    "cert": "CCAO-F",
+    "domain": "projects-skills",
+    "type": "single",
+    "stem": {
+      "en": "A small agency serves three clients that compete with each other. Each client's account team uses Claude for strategy work. How should the agency set up Projects?",
+      "vi": "Một agency nhỏ phục vụ ba khách hàng cạnh tranh với nhau. Nhóm phụ trách của mỗi khách hàng dùng Claude cho việc chiến lược. Agency nên thiết lập Project thế nào?"
+    },
+    "options": [
+      {
+        "key": "A",
+        "en": "One shared Project with all three clients' files, so everyone can learn from each other's work.",
+        "vi": "Một Project chung chứa tệp của cả ba khách hàng, để mọi người học hỏi lẫn nhau.",
+        "why": "Sai. Trộn thông tin của các khách hàng cạnh tranh, rủi ro rò rỉ."
+      },
+      {
+        "key": "B",
+        "en": "No Projects at all, with each person uploading files to individual chats whenever needed.",
+        "vi": "Không dùng Project, mỗi người tự tải tệp lên từng chat khi cần.",
+        "why": "Sai. Mất lợi ích tài liệu và instructions dùng chung trong nhóm."
+      },
+      {
+        "key": "C",
+        "en": "One Project per client, but shared with the whole agency so anyone can cover for absent staff.",
+        "vi": "Mỗi khách hàng một Project nhưng chia sẻ cho cả agency để ai cũng thay được người vắng mặt.",
+        "why": "Sai. Vẫn để nhóm này xem được thông tin của khách hàng cạnh tranh."
+      },
+      {
+        "key": "D",
+        "en": "A separate Project for each client, shared only with that client's account team.",
+        "vi": "Mỗi khách hàng một Project riêng, chỉ chia sẻ cho nhóm phụ trách khách hàng đó.",
+        "why": "Đúng. Tách tài liệu theo khách hàng và giới hạn quyền giúp tránh lộ thông tin giữa các bên cạnh tranh."
+      }
+    ],
+    "answer": [
+      "D"
+    ],
+    "keywords": [
+      {
+        "stem": "three clients that compete with each other",
+        "option": "shared only with that client's account team"
+      }
+    ],
+    "tip": "Đề có \"khách hàng cạnh tranh, thông tin mật\" thì chọn \"mỗi khách một Project, chỉ chia sẻ cho đúng nhóm\".",
+    "asks": "Tách Project theo khách hàng và giới hạn chia sẻ.",
+    "lessonRef": "projects-skills/what-are-projects",
+    "trapTags": [
+      "overengineering",
+      "skip-governance"
+    ],
+    "sources": [
+      {
+        "title": "Manage project visibility and sharing",
+        "url": "https://support.claude.com/en/articles/9519189-manage-project-visibility-and-sharing"
+      },
+      {
+        "title": "What are projects?",
+        "url": "https://support.claude.com/en/articles/9517075-what-are-projects"
+      }
+    ],
+    "source": "ai"
   }
 ]

@@ -1156,5 +1156,131 @@
       }
     ],
     "source": "ai"
+  },
+  {
+    "id": "ccao-f-ai-222",
+    "cert": "CCAO-F",
+    "domain": "models-context",
+    "type": "single",
+    "stem": {
+      "en": "A treasury analyst switches to the newest Claude model, expecting it to know today's exchange rates for a payment run. What is the most accurate thing to tell her?",
+      "vi": "Một chuyên viên ngân quỹ đổi sang model Claude mới nhất, kỳ vọng nó biết tỷ giá hôm nay cho đợt thanh toán. Điều chính xác nhất nên nói với cô là gì?"
+    },
+    "options": [
+      {
+        "key": "A",
+        "en": "The newest model is updated with market data every day, so its rates can be used as they are.",
+        "vi": "Model mới nhất được cập nhật dữ liệu thị trường mỗi ngày, nên dùng tỷ giá của nó được ngay.",
+        "why": "Sai. Model không tự cập nhật dữ liệu thị trường hằng ngày."
+      },
+      {
+        "key": "B",
+        "en": "Any model can give today's rates if she turns on extended thinking first.",
+        "vi": "Model nào cũng đưa được tỷ giá hôm nay nếu bật extended thinking trước.",
+        "why": "Sai. Extended thinking không lấy thông tin mới."
+      },
+      {
+        "key": "C",
+        "en": "A newer model may have more recent training data, but today's rates need a live source such as web search or her bank.",
+        "vi": "Model mới có thể có dữ liệu huấn luyện gần hơn, nhưng tỷ giá hôm nay cần nguồn trực tiếp như web search hoặc ngân hàng.",
+        "why": "Đúng. Dữ liệu huấn luyện có điểm dừng; số liệu thay đổi từng ngày cần nguồn hiện tại."
+      },
+      {
+        "key": "D",
+        "en": "Only the lightest model is connected to live financial data, so she should switch to it.",
+        "vi": "Chỉ model nhẹ nhất được kết nối dữ liệu tài chính trực tiếp, nên cô nên đổi sang nó.",
+        "why": "Sai. Không có chuyện đó."
+      }
+    ],
+    "answer": [
+      "C"
+    ],
+    "keywords": [
+      {
+        "stem": "know today's exchange rates",
+        "option": "today's rates need a live source"
+      }
+    ],
+    "tip": "Model mới ≠ thông tin hôm nay. Dữ liệu thay đổi hằng ngày cần web search hoặc nguồn trực tiếp.",
+    "asks": "Giới hạn dữ liệu huấn luyện khi chọn model.",
+    "lessonRef": "models-context/choosing-a-model",
+    "trapTags": [
+      "model-mismatch",
+      "wrong-feature"
+    ],
+    "sources": [
+      {
+        "title": "Claude Platform documentation: Choosing the right model",
+        "url": "https://platform.claude.com/docs/en/about-claude/models/choosing-a-model"
+      },
+      {
+        "title": "Enable and use web search",
+        "url": "https://support.claude.com/en/articles/10684626-enable-and-use-web-search"
+      }
+    ],
+    "source": "ai"
+  },
+  {
+    "id": "ccao-f-ai-223",
+    "cert": "CCAO-F",
+    "domain": "models-context",
+    "type": "single",
+    "stem": {
+      "en": "An employee turned on extended thinking for all her chats. Now quick tasks like fixing a typo or rewording a sentence feel slow, and she reaches her usage limit sooner. What is the best advice?",
+      "vi": "Một nhân viên bật extended thinking cho mọi chat. Giờ các việc nhanh như sửa lỗi chính tả hay viết lại một câu đều thấy chậm, và cô chạm hạn mức sớm hơn. Lời khuyên tốt nhất là gì?"
+    },
+    "options": [
+      {
+        "key": "A",
+        "en": "Keep it on for everything, since more thinking always gives better answers to any task.",
+        "vi": "Cứ bật cho mọi việc, vì nghĩ nhiều hơn luôn cho câu trả lời tốt hơn ở mọi việc.",
+        "why": "Sai. Việc đơn giản không cần, lại tốn thời gian và hạn mức."
+      },
+      {
+        "key": "B",
+        "en": "Use it for complex reasoning such as multi-step analysis, and turn it off for quick, simple tasks.",
+        "vi": "Dùng cho việc suy luận phức tạp như phân tích nhiều bước, và tắt khi làm việc nhanh, đơn giản.",
+        "why": "Đúng. Extended thinking hữu ích cho bài toán khó, nhưng tốn thời gian và hạn mức hơn."
+      },
+      {
+        "key": "C",
+        "en": "Turn it off permanently, since extended thinking mainly makes answers slower without real benefit.",
+        "vi": "Tắt hẳn, vì extended thinking chủ yếu làm câu trả lời chậm hơn mà không có lợi ích thật.",
+        "why": "Sai. Nó có lợi ích rõ cho việc phức tạp."
+      },
+      {
+        "key": "D",
+        "en": "Switch to the most capable model, which removes the extra waiting time that extended thinking adds to replies.",
+        "vi": "Đổi sang model mạnh nhất, vốn loại bỏ thời gian chờ thêm mà extended thinking gây ra cho câu trả lời.",
+        "why": "Sai. Model mạnh hơn không làm extended thinking nhanh hơn hay rẻ hơn."
+      }
+    ],
+    "answer": [
+      "B"
+    ],
+    "keywords": [
+      {
+        "stem": "quick tasks like fixing a typo",
+        "option": "turn it off for quick, simple tasks"
+      }
+    ],
+    "tip": "Extended thinking: bật cho việc khó, nhiều bước; tắt cho việc nhanh, đơn giản.",
+    "asks": "Khi nào bật, khi nào tắt extended thinking.",
+    "lessonRef": "models-context/effort-and-thinking",
+    "trapTags": [
+      "absolute-wording",
+      "model-mismatch"
+    ],
+    "sources": [
+      {
+        "title": "Change the model, effort and thinking settings",
+        "url": "https://support.claude.com/en/articles/8664678-change-the-model-effort-and-thinking-settings"
+      },
+      {
+        "title": "When should I use web search, extended thinking, and Research?",
+        "url": "https://support.claude.com/en/articles/11095361-when-should-i-use-web-search-extended-thinking-and-research"
+      }
+    ],
+    "source": "ai"
   }
 ]

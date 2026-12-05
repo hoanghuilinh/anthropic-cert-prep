@@ -903,5 +903,129 @@
       }
     ],
     "source": "ai"
+  },
+  {
+    "id": "ccao-f-ai-224",
+    "cert": "CCAO-F",
+    "domain": "ai-fluency",
+    "type": "single",
+    "stem": {
+      "en": "Before starting a client analysis, a consultant checks which of her tasks Claude can handle with her current setup: it can read uploaded files, but it cannot reach the firm's billing system because no connector is set up. In the AI Fluency Framework, which competency is she mainly using?",
+      "vi": "Trước khi làm một phân tích cho khách hàng, một chuyên viên tư vấn kiểm tra việc nào Claude làm được với thiết lập hiện tại: nó đọc được tệp tải lên nhưng không truy cập được hệ thống thanh toán của công ty vì chưa có connector. Trong AI Fluency Framework, cô chủ yếu đang dùng năng lực nào?"
+    },
+    "options": [
+      {
+        "key": "A",
+        "en": "Problem awareness: understanding the goal of the work before deciding whether AI should be involved.",
+        "vi": "Problem awareness: hiểu mục tiêu công việc trước khi quyết định có dùng AI không.",
+        "why": "Sai. Cô đang xét khả năng của công cụ, không phải mục tiêu công việc."
+      },
+      {
+        "key": "B",
+        "en": "Task delegation: dividing the analysis between herself and Claude based on each one's strengths.",
+        "vi": "Task delegation: chia phân tích giữa cô và Claude theo thế mạnh của mỗi bên.",
+        "why": "Sai. Đó là bước chia việc sau khi đã biết công cụ làm được gì."
+      },
+      {
+        "key": "C",
+        "en": "Product discernment: judging whether Claude's finished analysis is accurate and complete.",
+        "vi": "Product discernment: đánh giá phân tích Claude hoàn thành có chính xác, đầy đủ không.",
+        "why": "Sai. Chưa có output để đánh giá."
+      },
+      {
+        "key": "D",
+        "en": "Platform awareness: knowing what the AI tool she is using can and cannot do.",
+        "vi": "Platform awareness: biết công cụ AI mình dùng làm được và không làm được gì.",
+        "why": "Đúng. Hiểu khả năng và giới hạn của công cụ là Platform awareness trong Delegation."
+      }
+    ],
+    "answer": [
+      "D"
+    ],
+    "keywords": [
+      {
+        "stem": "it cannot reach the firm's billing system",
+        "option": "what the AI tool she is using can and cannot do"
+      }
+    ],
+    "tip": "Delegation: Problem awareness (hiểu việc), Platform awareness (hiểu công cụ), Task delegation (chia việc).",
+    "asks": "Nhận ra Platform awareness.",
+    "lessonRef": "ai-fluency/delegation",
+    "trapTags": [
+      "plausible-but-unrelated"
+    ],
+    "sources": [
+      {
+        "title": "AI Fluency: Delegation",
+        "url": "https://www.anthropic.com/ai-fluency/ai-fluency-delegation"
+      },
+      {
+        "title": "AI Fluency Key Terminology Cheat Sheet",
+        "url": "https://www-cdn.anthropic.com/4286688a2f9d88c74d98f740778a9fc81fb18ba7.pdf"
+      }
+    ],
+    "source": "ai"
+  },
+  {
+    "id": "ccao-f-ai-225",
+    "cert": "CCAO-F",
+    "domain": "ai-fluency",
+    "type": "single",
+    "stem": {
+      "en": "While brainstorming with Claude, a product manager notices that Claude keeps agreeing with every idea she suggests. She starts asking it to argue against her ideas and to point out weaknesses. In the AI Fluency Framework, which part of Discernment is she mainly showing?",
+      "vi": "Khi brainstorm với Claude, một quản lý sản phẩm nhận thấy Claude cứ đồng ý với mọi ý tưởng cô đưa ra. Cô bắt đầu yêu cầu nó phản biện và chỉ ra điểm yếu. Trong AI Fluency Framework, cô chủ yếu đang thể hiện phần nào của Discernment?"
+    },
+    "options": [
+      {
+        "key": "A",
+        "en": "Performance discernment: evaluating how Claude behaves during the interaction and adjusting.",
+        "vi": "Performance discernment: đánh giá cách Claude hành xử trong quá trình tương tác và điều chỉnh.",
+        "why": "Đúng. Nhận ra Claude đang chiều theo và đổi cách tương tác là Performance discernment."
+      },
+      {
+        "key": "B",
+        "en": "Product discernment: checking whether the final list of ideas is accurate, complete, and useful.",
+        "vi": "Product discernment: kiểm tra danh sách ý tưởng cuối cùng có chính xác, đầy đủ và hữu ích không.",
+        "why": "Sai. Cô đánh giá hành vi trong lúc làm việc, không phải output cuối."
+      },
+      {
+        "key": "C",
+        "en": "Process description: telling Claude in advance which steps to follow in the brainstorm.",
+        "vi": "Process description: nói trước cho Claude các bước cần theo khi brainstorm.",
+        "why": "Sai. Đó là Description, không phải đánh giá."
+      },
+      {
+        "key": "D",
+        "en": "Transparency diligence: telling her team which ideas came from Claude and which from her.",
+        "vi": "Transparency diligence: nói với nhóm ý tưởng nào của Claude, ý tưởng nào của cô.",
+        "why": "Sai. Đó là Diligence, khi chia sẻ kết quả."
+      }
+    ],
+    "answer": [
+      "A"
+    ],
+    "keywords": [
+      {
+        "stem": "Claude keeps agreeing with every idea",
+        "option": "evaluating how Claude behaves during the interaction"
+      }
+    ],
+    "tip": "Performance discernment: đánh giá hành vi của AI khi đang cộng tác (chiều theo, lạc đề...) và điều chỉnh cách làm việc.",
+    "asks": "Nhận ra Performance discernment.",
+    "lessonRef": "ai-fluency/four-ds",
+    "trapTags": [
+      "plausible-but-unrelated"
+    ],
+    "sources": [
+      {
+        "title": "AI Fluency: Discernment",
+        "url": "https://www.anthropic.com/ai-fluency/discernment"
+      },
+      {
+        "title": "The 4 Ds of AI Fluency: behavioral indicators",
+        "url": "https://academy.claude.com/tutorials/the-4-ds-of-ai-fluency-behavioral-indicators"
+      }
+    ],
+    "source": "ai"
   }
 ]

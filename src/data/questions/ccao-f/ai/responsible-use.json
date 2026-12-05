@@ -1486,5 +1486,209 @@
       }
     ],
     "source": "ai"
+  },
+  {
+    "id": "ccao-f-ai-219",
+    "cert": "CCAO-F",
+    "domain": "responsible-use",
+    "type": "single",
+    "stem": {
+      "en": "A content coordinator asks Claude to reproduce, in full, a paywalled industry article she subscribes to, so she can post it on the company's public blog. What is the most appropriate approach?",
+      "vi": "Một điều phối viên nội dung nhờ Claude chép lại toàn văn một bài báo ngành có trả phí mà cô đăng ký, để đăng lên blog công khai của công ty. Cách làm phù hợp nhất là gì?"
+    },
+    "options": [
+      {
+        "key": "A",
+        "en": "Post it with a line crediting the original author, which makes reposting acceptable.",
+        "vi": "Đăng kèm một dòng ghi tên tác giả gốc, như vậy là được phép đăng lại.",
+        "why": "Sai. Ghi nguồn không thay cho quyền đăng lại."
+      },
+      {
+        "key": "B",
+        "en": "Ask Claude to change some words in each sentence so it no longer counts as a copy.",
+        "vi": "Nhờ Claude đổi vài từ trong mỗi câu để không còn bị coi là sao chép.",
+        "why": "Sai. Vẫn là dùng nội dung của người khác mà không có quyền."
+      },
+      {
+        "key": "C",
+        "en": "Write the company's own post with a brief summary in her words, and link to the original.",
+        "vi": "Viết bài riêng của công ty, tóm tắt ngắn bằng lời của cô và dẫn link tới bài gốc.",
+        "why": "Đúng. Tôn trọng quyền tác giả: tóm tắt ngắn, dẫn nguồn, không đăng lại toàn văn."
+      },
+      {
+        "key": "D",
+        "en": "Post it, since her paid subscription to the publication gives her the right to share the article.",
+        "vi": "Đăng, vì gói trả phí của cô với tạp chí đó cho phép chia sẻ bài viết.",
+        "why": "Sai. Đăng ký đọc không đồng nghĩa với quyền đăng lại công khai."
+      }
+    ],
+    "answer": [
+      "C"
+    ],
+    "keywords": [
+      {
+        "stem": "post it on the company's public blog",
+        "option": "brief summary in her words, and link to the original"
+      }
+    ],
+    "tip": "Đề có \"đăng lại toàn văn nội dung có bản quyền\" thì chọn \"tóm tắt ngắn bằng lời mình + dẫn link\".",
+    "asks": "Tôn trọng quyền tác giả khi dùng nội dung của người khác.",
+    "lessonRef": "responsible-use/ai-policy",
+    "trapTags": [
+      "partial-fix",
+      "skip-governance"
+    ],
+    "sources": [
+      {
+        "title": "Usage Policy",
+        "url": "https://www.anthropic.com/legal/aup"
+      }
+    ],
+    "source": "ai"
+  },
+  {
+    "id": "ccao-f-ai-220",
+    "cert": "CCAO-F",
+    "domain": "responsible-use",
+    "type": "single",
+    "stem": {
+      "en": "An employee realizes he pasted a customer list with phone numbers into a free AI tool that his company has not approved. In which order should he act?",
+      "vi": "Một nhân viên nhận ra mình đã dán danh sách khách hàng có số điện thoại vào một công cụ AI miễn phí mà công ty chưa duyệt. Anh nên hành động theo thứ tự nào?"
+    },
+    "steps": [
+      {
+        "en": "Report it to IT or security through the channel the policy specifies.",
+        "vi": "Báo cho IT hoặc bộ phận bảo mật qua kênh chính sách quy định."
+      },
+      {
+        "en": "Stop entering any more data into the tool.",
+        "vi": "Dừng đưa thêm dữ liệu vào công cụ đó."
+      },
+      {
+        "en": "Work with IT or security to identify exactly what was shared and who is affected.",
+        "vi": "Cùng IT hoặc bảo mật xác định chính xác dữ liệu nào đã chia sẻ và ai bị ảnh hưởng."
+      },
+      {
+        "en": "Follow up as asked, such as with remediation steps and training on approved tools.",
+        "vi": "Thực hiện các việc tiếp theo được yêu cầu, như khắc phục và học về công cụ được duyệt."
+      }
+    ],
+    "options": [
+      {
+        "key": "A",
+        "en": "2, 1, 3, 4",
+        "vi": "2, 1, 3, 4",
+        "why": "Đúng. Dừng ngay → báo đúng kênh → cùng xác định phạm vi → khắc phục và rút kinh nghiệm."
+      },
+      {
+        "key": "B",
+        "en": "1, 3, 2, 4",
+        "vi": "1, 3, 2, 4",
+        "why": "Sai. Phải dừng nhập dữ liệu (2) ngay, không đợi điều tra xong."
+      },
+      {
+        "key": "C",
+        "en": "2, 3, 1, 4",
+        "vi": "2, 3, 1, 4",
+        "why": "Sai. Tự điều tra (3) trước khi báo (1) làm chậm xử lý; nên báo sớm."
+      },
+      {
+        "key": "D",
+        "en": "3, 2, 1, 4",
+        "vi": "3, 2, 1, 4",
+        "why": "Sai. Vừa chưa dừng nhập dữ liệu vừa chưa báo cáo."
+      }
+    ],
+    "answer": [
+      "A"
+    ],
+    "keywords": [],
+    "tip": "Lỡ đưa dữ liệu vào công cụ chưa duyệt: dừng → báo đúng kênh → xác định phạm vi → khắc phục.",
+    "asks": "Thứ tự xử lý khi lỡ chia sẻ dữ liệu khách hàng.",
+    "lessonRef": "responsible-use/ai-policy",
+    "trapTags": [
+      "skip-governance"
+    ],
+    "sources": [
+      {
+        "title": "I would like to input sensitive data into my chats with Claude",
+        "url": "https://support.claude.com/en/articles/8325621-i-would-like-to-input-sensitive-data-into-my-chats-with-claude-who-can-view-my-conversations"
+      },
+      {
+        "title": "Who owns and manages the data of my team?",
+        "url": "https://support.claude.com/en/articles/9265372-who-owns-and-manages-the-data-of-my-team"
+      }
+    ],
+    "source": "ai"
+  },
+  {
+    "id": "ccao-f-ai-221",
+    "cert": "CCAO-F",
+    "domain": "responsible-use",
+    "type": "multi",
+    "stem": {
+      "en": "Managers at a company use Claude to help draft annual performance reviews. Which TWO practices best keep the managers accountable for the reviews? (Choose two.)",
+      "vi": "Các quản lý ở một công ty dùng Claude hỗ trợ soạn đánh giá hiệu suất hằng năm. HAI cách làm nào giữ trách nhiệm của quản lý với bản đánh giá tốt nhất? (Chọn hai.)"
+    },
+    "options": [
+      {
+        "key": "A",
+        "en": "Send Claude's draft as is, with a note that it was written by AI.",
+        "vi": "Gửi nguyên bản nháp của Claude, kèm ghi chú do AI viết.",
+        "why": "Sai. Công khai không thay cho việc quản lý chịu trách nhiệm nội dung."
+      },
+      {
+        "key": "B",
+        "en": "The manager checks each statement against real evidence, such as goals and project results.",
+        "vi": "Quản lý kiểm từng nhận định với bằng chứng thật, như mục tiêu và kết quả dự án.",
+        "why": "Đúng. Nhận xét về con người phải dựa trên bằng chứng người quản lý đã kiểm."
+      },
+      {
+        "key": "C",
+        "en": "Let Claude assign the final rating, since it is less biased than people.",
+        "vi": "Để Claude chấm điểm cuối cùng, vì nó ít thiên lệch hơn con người.",
+        "why": "Sai. Quyết định về con người phải do người chịu trách nhiệm đưa ra."
+      },
+      {
+        "key": "D",
+        "en": "The manager edits the draft and signs off on the final review as their own.",
+        "vi": "Quản lý chỉnh sửa bản nháp và ký duyệt bản cuối như của chính mình.",
+        "why": "Đúng. Người ký chịu trách nhiệm với nội dung."
+      },
+      {
+        "key": "E",
+        "en": "Use Claude's wording without changes so every review sounds consistent.",
+        "vi": "Dùng nguyên câu chữ của Claude để mọi bản đánh giá nghe nhất quán.",
+        "why": "Sai. Nhất quán câu chữ không phải mục tiêu; mỗi bản cần phản ánh đúng người được đánh giá."
+      }
+    ],
+    "answer": [
+      "B",
+      "D"
+    ],
+    "keywords": [
+      {
+        "stem": "keep the managers accountable",
+        "option": "checks each statement against real evidence"
+      },
+      {
+        "stem": "help draft annual performance reviews",
+        "option": "signs off on the final review"
+      }
+    ],
+    "tip": "Nội dung về con người: AI soạn nháp, người kiểm bằng chứng, chỉnh sửa và ký chịu trách nhiệm.",
+    "asks": "Hai cách giữ trách nhiệm con người khi AI soạn đánh giá.",
+    "lessonRef": "responsible-use/human-oversight",
+    "trapTags": [
+      "remove-human-review",
+      "partial-fix"
+    ],
+    "sources": [
+      {
+        "title": "Usage Policy",
+        "url": "https://www.anthropic.com/legal/aup"
+      }
+    ],
+    "source": "ai"
   }
 ]
