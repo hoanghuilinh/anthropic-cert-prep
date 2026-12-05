@@ -10,6 +10,7 @@ import { STAGES, backfillFromAttempts, getItems, onReviewChange, type ReviewItem
 import { MIN_DOMAIN_ANSWERS, RECENT_EXAMS, computeStats, type AttemptLike, type Stats as StatsData } from "@/lib/stats.ts";
 import { TRAP_TAGS, type Cert, type QuestionMeta } from "@/lib/types.ts";
 import { filterBySet } from "@/data/questionSets.ts";
+import { LoginNudge } from "./LoginNudge.tsx";
 import { SetNote, SetPicker, setName, useQuestionSet } from "./SetPicker.tsx";
 
 const pct = (x: number) => `${Math.round(x * 100)}%`;
@@ -46,6 +47,7 @@ export function Stats({ cert, questions }: { cert: Cert; questions: QuestionMeta
         <SetPicker questions={questions} value={qset} onChange={setQset} />
       </div>
       <SetNote value={qset} />
+      <LoginNudge />
     </>
   );
 

@@ -11,6 +11,7 @@ import type { Cert, CertCode, QuestionMeta } from "@/lib/types.ts";
 import { CertPicker } from "./CertPicker.tsx";
 import { QuestionCard } from "./QuestionCard.tsx";
 import { QuestionLoading } from "./QuestionLoading.tsx";
+import { LoginNudge } from "./LoginNudge.tsx";
 import { SetNote, SetPicker, useQuestionSet } from "./SetPicker.tsx";
 import { filterBySet } from "@/data/questionSets.ts";
 
@@ -124,6 +125,7 @@ export function Practice({
       </div>
 
       <SetNote value={qset} />
+      <LoginNudge />
 
       {lesson && (
         <p className="notice small">
