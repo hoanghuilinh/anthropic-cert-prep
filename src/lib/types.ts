@@ -8,6 +8,9 @@
 
 export type CertCode = "CCAO-F" | "CCDV-F" | "CCDV-P" | "CCAR-F" | "CCAR-P";
 
+/** Mã bộ đề, khai báo trong src/data/questionSets.ts. */
+export type QuestionSetId = "core" | "claude" | "extra";
+
 export type OptionKey = "A" | "B" | "C" | "D" | "E" | "F";
 
 /** Chuỗi song ngữ: tiếng Anh là bản gốc, tiếng Việt là bản dịch. */
@@ -40,6 +43,8 @@ export interface Question {
   id: string;
   /** Nguồn câu hỏi: "team" (bộ câu của team, giữ số gốc) hoặc "ai" (Claude tự viết). */
   source: "team" | "ai";
+  /** Bộ đề (xem src/data/questionSets.ts). Bỏ trống: "team" → core, "ai" → claude. */
+  set?: QuestionSetId;
   /** Chỉ câu team: thông tin bản gốc. */
   original?: {
     /** Số thứ tự gốc (1–810, câu thêm sau từ 811). */

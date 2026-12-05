@@ -18,6 +18,8 @@ import { removeKey } from "@/lib/kv.ts";
 import { readJSON, recordAttempt, useStoredState, writeJSON, type LangMode } from "@/lib/storage.ts";
 import { TRAP_TAGS, type Cert, type OptionKey, type Question } from "@/lib/types.ts";
 import { QuestionCard } from "./QuestionCard.tsx";
+import { SetNote, SetPicker, useQuestionSet } from "./SetPicker.tsx";
+import { filterBySet } from "@/data/questionSets.ts";
 import { RichText } from "./RichText.tsx";
 
 type Phase = "loading" | "setup" | "running" | "result";
@@ -31,6 +33,9 @@ export function Exam({ cert, questions }: { cert: Cert; questions: Question[] })
   const [lang, setLang] = useStoredState<LangMode>("lang", "bilingual");
 
   const byId = useMemo(() => new Map(questions.map((q) => [q.id, q])), [questions]);
+  // Bộ đề chỉ quyết định nguồn chọn câu; chấm điểm và bài làm dở dùng toàn bộ câu của chứng chỉ.
+  const [qset, setQset] = useQuestionSet();
+  const pool = useMemo(() => filterBySet(questions, qset), [questions, qset]);
 
   // Đọc bài đang làm dở (nếu có) sau khi mount.
   useEffect(() => {
@@ -55,7 +60,7 @@ export function Exam({ cert, questions }: { cert: Cert; questions: Question[] })
 
   const start = () => {
     const p = EXAM_PRESETS.find((x) => x.id === preset)!;
-    const picked = pickQuestions(questions, p.count);
+    const picked = pickQuestions(pool, p.count);
     const now = Date.now();
     save({
       cert: cert.code,
@@ -163,6 +168,12 @@ export function Exam({ cert, questions }: { cert: Cert; questions: Question[] })
         </div>
       )}
 
+      <h2>Bộ đề</h2>
+      <div className="toolbar">
+        <SetPicker questions={questions} value={qset} onChange={setQset} />
+      </div>
+      <SetNote value={qset} />
+
       <h2>Chọn đề</h2>
       <div className="preset-grid" role="radiogroup" aria-label="Chọn đề">
         {EXAM_PRESETS.map((p) => (
@@ -176,7 +187,7 @@ export function Exam({ cert, questions }: { cert: Cert; questions: Question[] })
           >
             <strong>{p.label}</strong>
             <span>
-              {Math.min(p.count, questions.length)} câu · {p.minutes} phút
+              {Math.min(p.count, pool.length)} câu · {p.minutes} phút
             </span>
           </button>
         ))}
@@ -190,7 +201,7 @@ export function Exam({ cert, questions }: { cert: Cert; questions: Question[] })
       </ul>
 
       <div className="row">
-        <button type="button" className="btn" onClick={start} disabled={!!inProgress}>
+        <button type="button" className="btn" onClick={start} disabled={!!inProgress || pool.length === 0}>
           Bắt đầu
         </button>
         {langToggle}

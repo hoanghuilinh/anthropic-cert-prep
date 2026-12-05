@@ -9,10 +9,12 @@ import { recordAttempt, useStoredState, type LangMode } from "@/lib/storage.ts";
 import type { Cert, CertCode, Question } from "@/lib/types.ts";
 import { CertPicker } from "./CertPicker.tsx";
 import { QuestionCard } from "./QuestionCard.tsx";
+import { SetNote, SetPicker, useQuestionSet } from "./SetPicker.tsx";
+import { filterBySet } from "@/data/questionSets.ts";
 
 export function Practice({
   cert,
-  questions: allQuestions,
+  questions: certQuestions,
   counts,
 }: {
   cert: Cert;
@@ -23,6 +25,9 @@ export function Practice({
   const [lang, setLang] = useStoredState<LangMode>("lang", "bilingual");
   const [index, setIndex] = useState(0);
   const [score, setScore] = useState({ done: 0, correct: 0 });
+  // Lọc theo bộ đề (lưu trên máy, dùng chung với Thi thử).
+  const [qset, setQset] = useQuestionSet();
+  const allQuestions = useMemo(() => filterBySet(certQuestions, qset), [certQuestions, qset]);
   // Lọc theo domain qua ?domain=<id> (trang Thống kê dẫn sang đây).
   const params = useSearchParams();
   const domainParam = params.get("domain");
@@ -45,7 +50,9 @@ export function Practice({
     if (!qParam) return;
     const i = questions.findIndex((x) => x.id === qParam);
     if (i >= 0) setIndex(i);
-  }, [qParam, questions]);
+    // Câu cần tới không thuộc bộ đề đang chọn: chuyển sang tất cả bộ đề.
+    else if (qset !== "all" && certQuestions.some((x) => x.id === qParam)) setQset("all");
+  }, [qParam, questions, qset, certQuestions, setQset]);
 
   const q = questions[index];
   const setDomain = (id: string) => {
@@ -66,6 +73,15 @@ export function Practice({
         <Link href={`/exam/${certSlug(cert.code)}`} className="btn btn-ghost toolbar-link">
           Thi thử
         </Link>
+        <SetPicker
+          questions={certQuestions}
+          value={qset}
+          onChange={(next) => {
+            setIndex(0);
+            setScore({ done: 0, correct: 0 });
+            setQset(next);
+          }}
+        />
         <select
           className="domain-select"
           aria-label="Lọc theo domain"
@@ -89,6 +105,8 @@ export function Practice({
         </div>
       </div>
 
+      <SetNote value={qset} />
+
       {lesson && (
         <p className="notice small">
           Đang luyện {questions.length} câu của bài <Link href={`/lessons/${certSlug(cert.code)}/${lesson.slug}`}>{lesson.title}</Link>.{" "}
@@ -99,7 +117,7 @@ export function Practice({
       )}
 
       {!q ? (
-        <p className="empty">Chứng chỉ này chưa có câu hỏi.</p>
+        <p className="empty">{certQuestions.length ? "Bộ lọc này chưa có câu hỏi." : "Chứng chỉ này chưa có câu hỏi."}</p>
       ) : (
         <>
           <div className="progress-row">
