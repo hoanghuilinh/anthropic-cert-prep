@@ -1522,5 +1522,142 @@
       }
     ],
     "source": "ai"
+  },
+  {
+    "id": "ccao-f-ai-297",
+    "cert": "CCAO-F",
+    "domain": "models-context",
+    "type": "single",
+    "stem": {
+      "en": "The Claude model a team has used for months is being replaced by a newer model. Their main prompts are used daily for customer replies. What should they do?",
+      "vi": "Model Claude mà một nhóm dùng nhiều tháng sắp được thay bằng model mới hơn. Các prompt chính của họ được dùng hằng ngày để trả lời khách hàng. Họ nên làm gì?"
+    },
+    "options": [
+      {
+        "key": "A",
+        "en": "Switch without testing, since newer models are always better at every task.",
+        "vi": "Chuyển mà không thử, vì model mới luôn tốt hơn ở mọi việc.",
+        "why": "Sai. Model mới có thể phản hồi khác; cần kiểm."
+      },
+      {
+        "key": "B",
+        "en": "Rewrite every prompt from scratch, since prompts written for old models do not work on new ones.",
+        "vi": "Viết lại mọi prompt từ đầu, vì prompt viết cho model cũ không chạy trên model mới.",
+        "why": "Sai. Prompt thường vẫn dùng được; chỉ cần kiểm và chỉnh."
+      },
+      {
+        "key": "C",
+        "en": "Run their test set on the new model, compare results, and adjust prompts where needed.",
+        "vi": "Chạy bộ thử trên model mới, so sánh kết quả, và chỉnh prompt ở chỗ cần.",
+        "why": "Đúng. Đổi model là lúc kiểm lại bằng bộ thử hiện có."
+      },
+      {
+        "key": "D",
+        "en": "Keep using the old model for as long as possible to avoid any change in the replies.",
+        "vi": "Dùng model cũ càng lâu càng tốt để tránh mọi thay đổi trong câu trả lời.",
+        "why": "Sai. Trì hoãn không tránh được việc phải chuyển."
+      }
+    ],
+    "answer": [
+      "C"
+    ],
+    "keywords": [
+      {
+        "stem": "being replaced by a newer model",
+        "option": "Run their test set on the new model"
+      }
+    ],
+    "tip": "Đổi model → chạy lại bộ thử, so sánh, chỉnh prompt nếu cần.",
+    "asks": "Kiểm thử khi chuyển sang model mới.",
+    "lessonRef": "models-context/choosing-a-model",
+    "trapTags": [
+      "absolute-wording",
+      "change-everything"
+    ],
+    "sources": [
+      {
+        "title": "Claude Platform documentation: Choosing the right model",
+        "url": "https://platform.claude.com/docs/en/about-claude/models/choosing-a-model"
+      },
+      {
+        "title": "Develop tests",
+        "url": "https://platform.claude.com/docs/en/test-and-evaluate/develop-tests"
+      }
+    ],
+    "source": "ai"
+  },
+  {
+    "id": "ccao-f-ai-298",
+    "cert": "CCAO-F",
+    "domain": "models-context",
+    "type": "multi",
+    "stem": {
+      "en": "A manager is setting a guideline for which Claude model the team should use for different tasks. Which TWO factors matter most? (Choose two.)",
+      "vi": "Một quản lý đang đặt hướng dẫn nên dùng model Claude nào cho các việc khác nhau. HAI yếu tố nào quan trọng nhất? (Chọn hai.)"
+    },
+    "options": [
+      {
+        "key": "A",
+        "en": "Whichever model has the newest-sounding name.",
+        "vi": "Model nào có tên nghe mới nhất.",
+        "why": "Sai. Tên không nói lên độ phù hợp."
+      },
+      {
+        "key": "B",
+        "en": "How complex the task is and how much reasoning it needs.",
+        "vi": "Việc phức tạp đến đâu và cần suy luận nhiều thế nào.",
+        "why": "Đúng. Việc khó cần model mạnh hơn."
+      },
+      {
+        "key": "C",
+        "en": "Which model agreed with the team's ideas most often.",
+        "vi": "Model nào hay đồng ý với ý tưởng của nhóm nhất.",
+        "why": "Sai. Chiều theo không phải chất lượng."
+      },
+      {
+        "key": "D",
+        "en": "How fast the answers are needed and how much usage the task will consume.",
+        "vi": "Cần câu trả lời nhanh đến đâu và việc tốn bao nhiêu hạn mức.",
+        "why": "Đúng. Tốc độ và chi phí sử dụng là yếu tố đánh đổi chính."
+      },
+      {
+        "key": "E",
+        "en": "Using one model for everything, so no one has to think about it.",
+        "vi": "Dùng một model cho mọi việc để khỏi phải nghĩ.",
+        "why": "Sai. Bỏ qua cân bằng chất lượng, tốc độ, hạn mức."
+      }
+    ],
+    "answer": [
+      "B",
+      "D"
+    ],
+    "keywords": [
+      {
+        "stem": "which Claude model the team should use",
+        "option": "How complex the task is"
+      },
+      {
+        "stem": "Which TWO factors matter most",
+        "option": "How fast the answers are needed"
+      }
+    ],
+    "tip": "Chọn model: độ phức tạp của việc + tốc độ và hạn mức sử dụng.",
+    "asks": "Hai yếu tố chính khi chọn model.",
+    "lessonRef": "models-context/choosing-a-model",
+    "trapTags": [
+      "model-mismatch",
+      "plausible-but-unrelated"
+    ],
+    "sources": [
+      {
+        "title": "Claude Platform documentation: Choosing the right model",
+        "url": "https://platform.claude.com/docs/en/about-claude/models/choosing-a-model"
+      },
+      {
+        "title": "Choosing the right Claude model",
+        "url": "https://academy.claude.com/tutorials/choosing-the-right-claude-model"
+      }
+    ],
+    "source": "ai"
   }
 ]

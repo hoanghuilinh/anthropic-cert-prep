@@ -2067,5 +2067,196 @@
       }
     ],
     "source": "ai"
+  },
+  {
+    "id": "ccao-f-ai-294",
+    "cert": "CCAO-F",
+    "domain": "responsible-use",
+    "type": "single",
+    "stem": {
+      "en": "An employee is taking an online professional certification test whose rules prohibit AI assistance. He wants to paste the questions into Claude during the test. What is the most appropriate view?",
+      "vi": "Một nhân viên đang làm bài thi chứng chỉ nghề nghiệp trực tuyến mà quy định cấm dùng AI hỗ trợ. Anh muốn dán câu hỏi vào Claude trong lúc thi. Quan điểm nào phù hợp nhất?"
+    },
+    "options": [
+      {
+        "key": "A",
+        "en": "It is fine, since Claude is just another study tool like a textbook.",
+        "vi": "Không sao, vì Claude chỉ là công cụ học tập như sách giáo khoa.",
+        "why": "Sai. Quy định của bài thi cấm rõ ràng."
+      },
+      {
+        "key": "B",
+        "en": "He should not, because using AI where the rules prohibit it breaks the test's terms and misrepresents his own ability.",
+        "vi": "Anh không nên, vì dùng AI ở nơi quy định cấm là vi phạm điều khoản bài thi và trình bày sai năng lực thật.",
+        "why": "Đúng. Tôn trọng quy định của bên tổ chức; dùng AI để học trước khi thi là hợp lệ."
+      },
+      {
+        "key": "C",
+        "en": "It is fine as long as he rewrites Claude's answers in his own words.",
+        "vi": "Không sao miễn là anh viết lại câu trả lời của Claude bằng lời của mình.",
+        "why": "Sai. Vẫn là dùng AI trái quy định."
+      },
+      {
+        "key": "D",
+        "en": "It is fine if he discloses it after receiving the certificate.",
+        "vi": "Không sao nếu anh khai báo sau khi nhận chứng chỉ.",
+        "why": "Sai. Khai báo sau không hợp thức hoá việc vi phạm."
+      }
+    ],
+    "answer": [
+      "B"
+    ],
+    "keywords": [
+      {
+        "stem": "whose rules prohibit AI assistance",
+        "option": "breaks the test's terms"
+      }
+    ],
+    "tip": "Nơi quy định cấm AI (bài thi, cuộc thi, nộp bài) → không dùng; dùng AI để học trước thì được.",
+    "asks": "Tôn trọng quy định cấm dùng AI.",
+    "lessonRef": "responsible-use/disclosure",
+    "trapTags": [
+      "partial-fix",
+      "skip-governance"
+    ],
+    "sources": [
+      {
+        "title": "Usage Policy",
+        "url": "https://www.anthropic.com/legal/aup"
+      }
+    ],
+    "source": "ai"
+  },
+  {
+    "id": "ccao-f-ai-295",
+    "cert": "CCAO-F",
+    "domain": "responsible-use",
+    "type": "multi",
+    "stem": {
+      "en": "A team wants to add a third-party connector that would give Claude access to everyone's work email. Which TWO steps are appropriate before using it? (Choose two.)",
+      "vi": "Một nhóm muốn thêm một connector bên thứ ba cho Claude truy cập email công việc của mọi người. HAI bước nào phù hợp trước khi dùng? (Chọn hai.)"
+    },
+    "options": [
+      {
+        "key": "A",
+        "en": "Have IT or security review how the vendor handles data, and get approval.",
+        "vi": "Để IT hoặc bảo mật xem xét cách nhà cung cấp xử lý dữ liệu, và xin phê duyệt.",
+        "why": "Đúng. Công cụ truy cập dữ liệu nhạy cảm cần được thẩm định và phê duyệt."
+      },
+      {
+        "key": "B",
+        "en": "Install it right away, since it is popular and has good reviews.",
+        "vi": "Cài ngay, vì nó phổ biến và được đánh giá tốt.",
+        "why": "Sai. Phổ biến không thay thẩm định."
+      },
+      {
+        "key": "C",
+        "en": "Give it full access first to test, and limit access later if needed.",
+        "vi": "Cấp toàn quyền trước để thử, rồi giới hạn sau nếu cần.",
+        "why": "Sai. Ngược nguyên tắc quyền tối thiểu."
+      },
+      {
+        "key": "D",
+        "en": "Share the admin password with the vendor so setup goes faster.",
+        "vi": "Chia sẻ mật khẩu quản trị cho nhà cung cấp để cài nhanh hơn.",
+        "why": "Sai. Lộ thông tin đăng nhập."
+      },
+      {
+        "key": "E",
+        "en": "Grant only the permissions needed for the agreed use cases.",
+        "vi": "Chỉ cấp những quyền cần cho các trường hợp sử dụng đã thống nhất.",
+        "why": "Đúng. Quyền tối thiểu giảm rủi ro."
+      }
+    ],
+    "answer": [
+      "A",
+      "E"
+    ],
+    "keywords": [
+      {
+        "stem": "give Claude access to everyone's work email",
+        "option": "review how the vendor handles data"
+      },
+      {
+        "stem": "before using it",
+        "option": "only the permissions needed"
+      }
+    ],
+    "tip": "Connector bên thứ ba truy cập dữ liệu nhạy cảm: thẩm định và phê duyệt, cấp quyền tối thiểu.",
+    "asks": "Hai bước trước khi dùng connector bên thứ ba.",
+    "lessonRef": "responsible-use/ai-policy",
+    "trapTags": [
+      "skip-governance"
+    ],
+    "sources": [
+      {
+        "title": "Use connectors to extend Claude's capabilities",
+        "url": "https://support.claude.com/en/articles/11176164-use-connectors-to-extend-claude-s-capabilities"
+      },
+      {
+        "title": "I would like to input sensitive data into my chats with Claude",
+        "url": "https://support.claude.com/en/articles/8325621-i-would-like-to-input-sensitive-data-into-my-chats-with-claude-who-can-view-my-conversations"
+      }
+    ],
+    "source": "ai"
+  },
+  {
+    "id": "ccao-f-ai-296",
+    "cert": "CCAO-F",
+    "domain": "responsible-use",
+    "type": "single",
+    "stem": {
+      "en": "A school counselor wants Claude to help spot common themes in this term's student counseling notes, which include names and family details. The school has an approved AI tool policy. What should she do?",
+      "vi": "Một chuyên viên tư vấn học đường muốn Claude giúp tìm chủ đề chung trong ghi chú tư vấn học sinh học kỳ này, vốn có tên và chi tiết gia đình. Trường có chính sách về công cụ AI được duyệt. Cô nên làm gì?"
+    },
+    "options": [
+      {
+        "key": "A",
+        "en": "Paste the notes as they are, since finding themes helps students and that benefit justifies using the data.",
+        "vi": "Dán nguyên ghi chú, vì tìm chủ đề giúp học sinh và lợi ích đó biện minh cho việc dùng dữ liệu.",
+        "why": "Sai. Mục đích tốt không bỏ qua được bảo vệ dữ liệu của trẻ vị thành niên."
+      },
+      {
+        "key": "B",
+        "en": "Paste the notes in an incognito chat, so nothing is saved to her chat history.",
+        "vi": "Dán ghi chú trong incognito chat, để không lưu vào lịch sử.",
+        "why": "Sai. Dữ liệu nhạy cảm vẫn được đưa vào; chưa kiểm chính sách."
+      },
+      {
+        "key": "C",
+        "en": "Remove only the students' last names, keeping first names and family details for context.",
+        "vi": "Chỉ bỏ họ của học sinh, giữ tên và chi tiết gia đình làm bối cảnh.",
+        "why": "Sai. Vẫn dễ nhận diện học sinh."
+      },
+      {
+        "key": "D",
+        "en": "Follow the school's policy, and remove names and identifying details before using an approved tool.",
+        "vi": "Theo chính sách của trường, và bỏ tên cùng chi tiết nhận diện trước khi dùng công cụ đã duyệt.",
+        "why": "Đúng. Dữ liệu về học sinh rất nhạy cảm; tối giản dữ liệu và dùng đúng công cụ được duyệt."
+      }
+    ],
+    "answer": [
+      "D"
+    ],
+    "keywords": [
+      {
+        "stem": "include names and family details",
+        "option": "remove names and identifying details"
+      }
+    ],
+    "tip": "Dữ liệu nhạy cảm (trẻ em, sức khoẻ, tư vấn) → theo chính sách, bỏ thông tin nhận diện, dùng công cụ được duyệt.",
+    "asks": "Tối giản dữ liệu nhạy cảm về học sinh.",
+    "lessonRef": "responsible-use/data-minimization",
+    "trapTags": [
+      "partial-fix",
+      "skip-governance"
+    ],
+    "sources": [
+      {
+        "title": "I would like to input sensitive data into my chats with Claude",
+        "url": "https://support.claude.com/en/articles/8325621-i-would-like-to-input-sensitive-data-into-my-chats-with-claude-who-can-view-my-conversations"
+      }
+    ],
+    "source": "ai"
   }
 ]

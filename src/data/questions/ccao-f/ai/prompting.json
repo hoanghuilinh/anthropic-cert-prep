@@ -2904,5 +2904,256 @@
       }
     ],
     "source": "ai"
+  },
+  {
+    "id": "ccao-f-ai-290",
+    "cert": "CCAO-F",
+    "domain": "prompting",
+    "type": "single",
+    "stem": {
+      "en": "A support lead asks Claude how to fix a recurring login complaint. Claude suggests clearing the cache and resetting the password, which her team has already tried many times. What should she add to her prompt?",
+      "vi": "Một trưởng nhóm hỗ trợ hỏi Claude cách xử lý một khiếu nại đăng nhập lặp lại. Claude gợi ý xoá cache và đặt lại mật khẩu, những việc nhóm cô đã thử nhiều lần. Cô nên thêm gì vào prompt?"
+    },
+    "options": [
+      {
+        "key": "A",
+        "en": "\"Give me more advanced solutions this time, not the basic ones.\"",
+        "vi": "\"Lần này cho tôi giải pháp nâng cao hơn, không phải cơ bản.\"",
+        "why": "Sai. Không nói đã thử gì, kết quả ra sao."
+      },
+      {
+        "key": "B",
+        "en": "\"You are a senior engineer with 20 years of troubleshooting experience.\"",
+        "vi": "\"Bạn là kỹ sư cấp cao với 20 năm kinh nghiệm xử lý sự cố.\"",
+        "why": "Sai. Vai trò không thay bối cảnh cụ thể."
+      },
+      {
+        "key": "C",
+        "en": "What they have already tried, what happened each time, and details such as which devices are affected.",
+        "vi": "Những gì đã thử, kết quả mỗi lần, và chi tiết như thiết bị nào bị ảnh hưởng.",
+        "why": "Đúng. Bối cảnh về việc đã thử giúp Claude không lặp lại và đề xuất hướng mới."
+      },
+      {
+        "key": "D",
+        "en": "\"Do not suggest clearing the cache or resetting the password.\"",
+        "vi": "\"Đừng gợi ý xoá cache hay đặt lại mật khẩu.\"",
+        "why": "Sai. Loại trừ được hai gợi ý nhưng vẫn thiếu thông tin để chẩn đoán."
+      }
+    ],
+    "answer": [
+      "C"
+    ],
+    "keywords": [
+      {
+        "stem": "which her team has already tried many times",
+        "option": "What they have already tried, what happened each time"
+      }
+    ],
+    "tip": "Claude gợi ý thứ đã thử → nói rõ đã thử gì, kết quả ra sao, chi tiết hiện trạng.",
+    "asks": "Cung cấp những gì đã thử khi nhờ xử lý sự cố.",
+    "lessonRef": "prompting/audience-and-context",
+    "trapTags": [
+      "partial-fix",
+      "outdated-practice"
+    ],
+    "sources": [
+      {
+        "title": "Claude Platform documentation: Prompting best practices",
+        "url": "https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices"
+      },
+      {
+        "title": "My prompt isn't giving me a helpful answer",
+        "url": "https://support.claude.com/en/articles/7996857-my-prompt-isn-t-giving-me-a-helpful-answer"
+      }
+    ],
+    "source": "ai"
+  },
+  {
+    "id": "ccao-f-ai-291",
+    "cert": "CCAO-F",
+    "domain": "prompting",
+    "type": "single",
+    "stem": {
+      "en": "Before sending a pricing announcement to customers, a marketer wants to know how skeptical customers might react. Which prompt is most useful?",
+      "vi": "Trước khi gửi thông báo về giá cho khách hàng, một chuyên viên marketing muốn biết khách hàng hoài nghi có thể phản ứng thế nào. Prompt nào hữu ích nhất?"
+    },
+    "options": [
+      {
+        "key": "A",
+        "en": "\"Is this announcement good enough to send to our customers?\"",
+        "vi": "\"Thông báo này đủ tốt để gửi khách hàng chưa?\"",
+        "why": "Sai. Câu hỏi có/không, dễ nhận lời khen chung."
+      },
+      {
+        "key": "B",
+        "en": "\"Rewrite this announcement so that no customer could possibly object to it.\"",
+        "vi": "\"Viết lại thông báo để không khách hàng nào có thể phản đối.\"",
+        "why": "Sai. Mục tiêu không thực tế và cô cần biết phản ứng trước."
+      },
+      {
+        "key": "C",
+        "en": "\"Make this announcement more persuasive and more positive.\"",
+        "vi": "\"Viết thông báo thuyết phục và tích cực hơn.\"",
+        "why": "Sai. Không cho biết khách sẽ phản ứng thế nào."
+      },
+      {
+        "key": "D",
+        "en": "\"Read this as a long-time customer who is unhappy about price rises, and list your top objections.\"",
+        "vi": "\"Đọc như một khách hàng lâu năm đang không vui vì tăng giá, và liệt kê những phản đối chính.\"",
+        "why": "Đúng. Đặt Claude vào vai người đọc cụ thể để tìm phản đối trước khi gửi."
+      }
+    ],
+    "answer": [
+      "D"
+    ],
+    "keywords": [
+      {
+        "stem": "how skeptical customers might react",
+        "option": "list your top objections"
+      }
+    ],
+    "tip": "Muốn lường trước phản ứng → nhờ Claude đọc trong vai người đọc cụ thể và liệt kê phản đối.",
+    "asks": "Dùng vai người đọc để thử phản ứng.",
+    "lessonRef": "prompting/audience-and-context",
+    "trapTags": [
+      "partial-fix",
+      "change-everything"
+    ],
+    "sources": [
+      {
+        "title": "Claude Platform documentation: Prompting best practices",
+        "url": "https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices"
+      }
+    ],
+    "source": "ai"
+  },
+  {
+    "id": "ccao-f-ai-292",
+    "cert": "CCAO-F",
+    "domain": "prompting",
+    "type": "multi",
+    "stem": {
+      "en": "A community manager asks Claude to write posts promoting a free webinar. Which TWO details will most improve the posts? (Choose two.)",
+      "vi": "Một quản lý cộng đồng nhờ Claude viết bài đăng quảng bá một webinar miễn phí. HAI chi tiết nào cải thiện bài đăng nhiều nhất? (Chọn hai.)"
+    },
+    "options": [
+      {
+        "key": "A",
+        "en": "\"Make it go viral.\"",
+        "vi": "\"Làm cho nó lan truyền mạnh.\"",
+        "why": "Sai. Không nói cần viết thế nào."
+      },
+      {
+        "key": "B",
+        "en": "The platform and its length limit, such as LinkedIn with about 700 characters.",
+        "vi": "Nền tảng và giới hạn độ dài, như LinkedIn khoảng 700 ký tự.",
+        "why": "Đúng. Định dạng và độ dài theo nơi đăng."
+      },
+      {
+        "key": "C",
+        "en": "The audience and goal, such as HR managers signing up before Friday.",
+        "vi": "Đối tượng và mục tiêu, như quản lý nhân sự đăng ký trước thứ Sáu.",
+        "why": "Đúng. Người đọc và hành động mong muốn định hướng nội dung."
+      },
+      {
+        "key": "D",
+        "en": "\"Always use lots of emojis and hashtags.\"",
+        "vi": "\"Luôn dùng thật nhiều emoji và hashtag.\"",
+        "why": "Sai. Quy tắc chung chung, có thể không hợp đối tượng."
+      },
+      {
+        "key": "E",
+        "en": "\"Be as creative as you possibly can.\"",
+        "vi": "\"Sáng tạo hết mức có thể.\"",
+        "why": "Sai. Không có thông tin cụ thể."
+      }
+    ],
+    "answer": [
+      "B",
+      "C"
+    ],
+    "keywords": [
+      {
+        "stem": "write posts promoting a free webinar",
+        "option": "The platform and its length limit"
+      },
+      {
+        "stem": "most improve the posts",
+        "option": "The audience and goal"
+      }
+    ],
+    "tip": "Prompt bài đăng mạng xã hội: nền tảng + giới hạn độ dài, đối tượng + mục tiêu hành động.",
+    "asks": "Hai chi tiết giúp bài đăng quảng bá tốt hơn.",
+    "lessonRef": "prompting/audience-and-context",
+    "trapTags": [
+      "outdated-practice",
+      "plausible-but-unrelated"
+    ],
+    "sources": [
+      {
+        "title": "Claude Platform documentation: Prompting best practices",
+        "url": "https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices"
+      }
+    ],
+    "source": "ai"
+  },
+  {
+    "id": "ccao-f-ai-293",
+    "cert": "CCAO-F",
+    "domain": "prompting",
+    "type": "single",
+    "stem": {
+      "en": "A policy writer pastes the 2025 travel policy and a 2026 update memo, then asks Claude to answer staff questions. The two documents disagree on hotel limits, and Claude sometimes uses the old figure. What is the best prompt change?",
+      "vi": "Một người soạn chính sách dán chính sách công tác 2025 và bản ghi nhớ cập nhật 2026, rồi nhờ Claude trả lời câu hỏi của nhân viên. Hai tài liệu khác nhau về mức trần khách sạn, và Claude đôi khi dùng con số cũ. Thay đổi prompt nào tốt nhất?"
+    },
+    "options": [
+      {
+        "key": "A",
+        "en": "Label each document and state that the 2026 memo overrides the 2025 policy wherever they differ.",
+        "vi": "Gắn nhãn từng tài liệu và nói rõ bản ghi nhớ 2026 được ưu tiên hơn chính sách 2025 ở chỗ khác nhau.",
+        "why": "Đúng. Nói rõ thứ tự ưu tiên giữa các nguồn giúp Claude xử lý mâu thuẫn đúng."
+      },
+      {
+        "key": "B",
+        "en": "Ask Claude to mention both figures in every answer, and let staff choose whichever one they prefer to follow.",
+        "vi": "Nhờ Claude nêu cả hai con số trong mọi câu trả lời, và để nhân viên chọn con số họ muốn theo.",
+        "why": "Sai. Đẩy mâu thuẫn sang người đọc."
+      },
+      {
+        "key": "C",
+        "en": "Remove the 2026 memo, since having one consistent document is better than two conflicting ones.",
+        "vi": "Bỏ bản ghi nhớ 2026, vì một tài liệu nhất quán tốt hơn hai tài liệu mâu thuẫn.",
+        "why": "Sai. Bỏ mất quy định mới."
+      },
+      {
+        "key": "D",
+        "en": "Ask Claude to use whichever figure seems most reasonable for each question it receives.",
+        "vi": "Nhờ Claude dùng con số nào có vẻ hợp lý nhất cho từng câu hỏi.",
+        "why": "Sai. Để Claude tự phán đoán chính sách."
+      }
+    ],
+    "answer": [
+      "A"
+    ],
+    "keywords": [
+      {
+        "stem": "The two documents disagree on hotel limits",
+        "option": "the 2026 memo overrides the 2025 policy"
+      }
+    ],
+    "tip": "Nhiều nguồn mâu thuẫn → nói rõ nguồn nào được ưu tiên.",
+    "asks": "Nêu thứ tự ưu tiên khi nguồn mâu thuẫn.",
+    "lessonRef": "prompting/structure-and-format",
+    "trapTags": [
+      "partial-fix",
+      "change-everything"
+    ],
+    "sources": [
+      {
+        "title": "Claude Platform documentation: Prompting best practices",
+        "url": "https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices"
+      }
+    ],
+    "source": "ai"
   }
 ]

@@ -1275,5 +1275,129 @@
       }
     ],
     "source": "ai"
+  },
+  {
+    "id": "ccao-f-ai-299",
+    "cert": "CCAO-F",
+    "domain": "ai-fluency",
+    "type": "single",
+    "stem": {
+      "en": "An office manager sets Claude up to carry out a multi-step task on her computer: gather this month's invoices from a folder, check them against purchase orders, and prepare a summary, working through the steps itself while she reviews the result. In the AI Fluency Framework, which mode of human–AI interaction is this?",
+      "vi": "Một quản lý văn phòng thiết lập để Claude thực hiện một việc nhiều bước trên máy: gom hoá đơn tháng này từ một thư mục, đối chiếu với đơn đặt hàng, và chuẩn bị bản tóm tắt, tự làm qua các bước trong khi cô xem lại kết quả. Trong AI Fluency Framework, đây là chế độ tương tác người–AI nào?"
+    },
+    "options": [
+      {
+        "key": "A",
+        "en": "Agency: setting up the AI to act with some independence on her behalf.",
+        "vi": "Agency: thiết lập để AI hành động với mức độc lập nhất định thay cho cô.",
+        "why": "Đúng. AI tự thực hiện nhiều bước theo mục tiêu được giao là Agency."
+      },
+      {
+        "key": "B",
+        "en": "Augmentation: working back and forth with the AI as a thinking partner.",
+        "vi": "Augmentation: làm việc qua lại với AI như một người cùng suy nghĩ.",
+        "why": "Sai. Cô không cộng tác qua lại từng bước."
+      },
+      {
+        "key": "C",
+        "en": "Automation: having the AI do one specific, well-defined task on instruction.",
+        "vi": "Automation: để AI làm một việc cụ thể, được xác định rõ theo lệnh.",
+        "why": "Sai. Đây là chuỗi nhiều bước AI tự tiến hành."
+      },
+      {
+        "key": "D",
+        "en": "Delegation: deciding the goal of the work before choosing any AI tool.",
+        "vi": "Delegation: xác định mục tiêu công việc trước khi chọn công cụ AI.",
+        "why": "Sai. Đó là năng lực, không phải chế độ tương tác."
+      }
+    ],
+    "answer": [
+      "A"
+    ],
+    "keywords": [
+      {
+        "stem": "working through the steps itself",
+        "option": "act with some independence"
+      }
+    ],
+    "tip": "Automation: AI làm một việc cụ thể theo lệnh. Augmentation: cộng tác qua lại. Agency: AI tự hành động nhiều bước thay mình.",
+    "asks": "Nhận ra chế độ Agency.",
+    "lessonRef": "ai-fluency/delegation",
+    "trapTags": [
+      "plausible-but-unrelated"
+    ],
+    "sources": [
+      {
+        "title": "Anthropic: The AI Fluency Framework",
+        "url": "https://www-cdn.anthropic.com/b383cf6baddbfc72fdf8b0ed533a518e2872d531.pdf"
+      },
+      {
+        "title": "AI Fluency Key Terminology Cheat Sheet",
+        "url": "https://www-cdn.anthropic.com/4286688a2f9d88c74d98f740778a9fc81fb18ba7.pdf"
+      }
+    ],
+    "source": "ai"
+  },
+  {
+    "id": "ccao-f-ai-300",
+    "cert": "CCAO-F",
+    "domain": "ai-fluency",
+    "type": "single",
+    "stem": {
+      "en": "With extended thinking on, an analyst reads Claude's reasoning on a hiring forecast and notices that it assumed staff turnover would stay at last year's level, which she knows is wrong. She points this out and asks Claude to redo the forecast. In the AI Fluency Framework, which part of Discernment is she mainly showing?",
+      "vi": "Bật extended thinking, một chuyên viên phân tích đọc phần suy luận của Claude về dự báo tuyển dụng và nhận ra nó giả định tỷ lệ nghỉ việc giữ nguyên như năm ngoái, điều cô biết là sai. Cô chỉ ra và nhờ Claude làm lại dự báo. Trong AI Fluency Framework, cô chủ yếu đang thể hiện phần nào của Discernment?"
+    },
+    "options": [
+      {
+        "key": "A",
+        "en": "Product discernment: checking whether the final forecast numbers look reasonable.",
+        "vi": "Product discernment: kiểm tra số dự báo cuối có hợp lý không.",
+        "why": "Sai. Cô xét lập luận, không chỉ con số cuối."
+      },
+      {
+        "key": "B",
+        "en": "Process discernment: evaluating the reasoning and assumptions behind the output.",
+        "vi": "Process discernment: đánh giá lập luận và giả định đằng sau output.",
+        "why": "Đúng. Soi giả định trong quá trình suy luận là Process discernment."
+      },
+      {
+        "key": "C",
+        "en": "Performance discernment: evaluating how Claude behaved as a collaborator.",
+        "vi": "Performance discernment: đánh giá cách Claude cư xử như người cộng tác.",
+        "why": "Sai. Cô không xét hành vi cộng tác."
+      },
+      {
+        "key": "D",
+        "en": "Deployment diligence: taking responsibility for the forecast before sharing it.",
+        "vi": "Deployment diligence: chịu trách nhiệm về dự báo trước khi chia sẻ.",
+        "why": "Sai. Đó thuộc Diligence."
+      }
+    ],
+    "answer": [
+      "B"
+    ],
+    "keywords": [
+      {
+        "stem": "assumed staff turnover would stay at last year's level",
+        "option": "evaluating the reasoning and assumptions"
+      }
+    ],
+    "tip": "Discernment: Product (output cuối), Process (lập luận, giả định, cách làm), Performance (hành vi cộng tác).",
+    "asks": "Nhận ra Process discernment.",
+    "lessonRef": "ai-fluency/four-ds",
+    "trapTags": [
+      "plausible-but-unrelated"
+    ],
+    "sources": [
+      {
+        "title": "AI Fluency: Discernment",
+        "url": "https://www.anthropic.com/ai-fluency/discernment"
+      },
+      {
+        "title": "AI Fluency Key Terminology Cheat Sheet",
+        "url": "https://www-cdn.anthropic.com/4286688a2f9d88c74d98f740778a9fc81fb18ba7.pdf"
+      }
+    ],
+    "source": "ai"
   }
 ]

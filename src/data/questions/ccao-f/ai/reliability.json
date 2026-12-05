@@ -3131,5 +3131,328 @@
       }
     ],
     "source": "ai"
+  },
+  {
+    "id": "ccao-f-ai-280",
+    "cert": "CCAO-F",
+    "domain": "reliability",
+    "type": "single",
+    "stem": {
+      "en": "To stop Claude from guessing, a team added \"If you are not sure, write N/A\" to their prompt for extracting fields from purchase orders. Now Claude writes N/A for many fields that are clearly present in the documents. What is the best next step?",
+      "vi": "Để Claude không đoán, một nhóm thêm \"Nếu không chắc, hãy ghi N/A\" vào prompt trích thông tin từ đơn đặt hàng. Giờ Claude ghi N/A cho nhiều trường rõ ràng có trong tài liệu. Bước tiếp theo tốt nhất là gì?"
+    },
+    "options": [
+      {
+        "key": "A",
+        "en": "Remove the N/A rule completely, since a reasonable guess is better than leaving data missing from the records.",
+        "vi": "Bỏ hẳn quy tắc N/A, vì đoán hợp lý vẫn hơn để thiếu dữ liệu trong hồ sơ.",
+        "why": "Sai. Quay lại vấn đề đoán bừa ban đầu."
+      },
+      {
+        "key": "B",
+        "en": "Accept the N/A results, since a cautious answer is always safer than a wrong one.",
+        "vi": "Chấp nhận kết quả N/A, vì câu trả lời thận trọng luôn an toàn hơn câu sai.",
+        "why": "Sai. Thiếu dữ liệu có sẵn cũng là lỗi."
+      },
+      {
+        "key": "C",
+        "en": "Ask Claude to try harder to find each field and to write N/A much less often.",
+        "vi": "Nhờ Claude cố tìm từng trường hơn và ghi N/A ít đi nhiều.",
+        "why": "Sai. Mơ hồ, không nói khi nào mới được ghi N/A."
+      },
+      {
+        "key": "D",
+        "en": "Clarify that N/A is only for fields not in the document, show where each field appears, and retest.",
+        "vi": "Nói rõ N/A chỉ dùng khi trường không có trong tài liệu, chỉ chỗ mỗi trường thường xuất hiện, rồi thử lại.",
+        "why": "Đúng. Sửa chỉ dẫn quá chặt cho cụ thể, rồi kiểm thử lại."
+      }
+    ],
+    "answer": [
+      "D"
+    ],
+    "keywords": [
+      {
+        "stem": "writes N/A for many fields that are clearly present",
+        "option": "N/A is only for fields not in the document"
+      }
+    ],
+    "tip": "Chỉ dẫn chống bịa quá chặt khiến bỏ sót → nói rõ khi nào được ghi N/A và thử lại.",
+    "asks": "Cân chỉnh chỉ dẫn chống bịa bị quá tay.",
+    "lessonRef": "reliability/reducing-hallucinations",
+    "trapTags": [
+      "change-everything",
+      "partial-fix"
+    ],
+    "sources": [
+      {
+        "title": "Claude Platform documentation: Reduce hallucinations",
+        "url": "https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/reduce-hallucinations"
+      },
+      {
+        "title": "Develop tests",
+        "url": "https://platform.claude.com/docs/en/test-and-evaluate/develop-tests"
+      }
+    ],
+    "source": "ai"
+  },
+  {
+    "id": "ccao-f-ai-281",
+    "cert": "CCAO-F",
+    "domain": "reliability",
+    "type": "single",
+    "stem": {
+      "en": "A prompt that writes product descriptions gives good results most of the time, but some outputs are noticeably worse. In which order should the team investigate?",
+      "vi": "Một prompt viết mô tả sản phẩm cho kết quả tốt phần lớn thời gian, nhưng một số output kém rõ rệt. Nhóm nên điều tra theo thứ tự nào?"
+    },
+    "steps": [
+      {
+        "en": "Change one thing in the prompt that addresses the likely cause.",
+        "vi": "Sửa một điểm trong prompt nhắm vào nguyên nhân khả dĩ."
+      },
+      {
+        "en": "Collect a set of the weak outputs with the inputs that produced them.",
+        "vi": "Thu thập các output kém cùng đầu vào đã tạo ra chúng."
+      },
+      {
+        "en": "Rerun the same inputs, plus earlier good cases, and compare the results.",
+        "vi": "Chạy lại cùng các đầu vào, kèm các trường hợp tốt trước đây, và so kết quả."
+      },
+      {
+        "en": "Look for a pattern, such as missing specs or a particular product category.",
+        "vi": "Tìm điểm chung, như thiếu thông số hay một nhóm sản phẩm cụ thể."
+      }
+    ],
+    "options": [
+      {
+        "key": "A",
+        "en": "1, 2, 4, 3",
+        "vi": "1, 2, 4, 3",
+        "why": "Sai. Sửa prompt (1) trước khi biết vấn đề."
+      },
+      {
+        "key": "B",
+        "en": "2, 4, 1, 3",
+        "vi": "2, 4, 1, 3",
+        "why": "Đúng. Thu thập ví dụ → tìm điểm chung → sửa một điểm → chạy lại và so sánh."
+      },
+      {
+        "key": "C",
+        "en": "2, 1, 4, 3",
+        "vi": "2, 1, 4, 3",
+        "why": "Sai. Sửa (1) trước khi tìm ra điểm chung (4)."
+      },
+      {
+        "key": "D",
+        "en": "4, 2, 1, 3",
+        "vi": "4, 2, 1, 3",
+        "why": "Sai. Tìm điểm chung (4) khi chưa có ví dụ (2)."
+      }
+    ],
+    "answer": [
+      "B"
+    ],
+    "keywords": [],
+    "tip": "Gỡ lỗi prompt: thu ví dụ lỗi → tìm điểm chung → sửa một điểm → chạy lại cả ca tốt lẫn ca lỗi.",
+    "asks": "Thứ tự điều tra output kém không đều.",
+    "lessonRef": "reliability/testing-prompts",
+    "trapTags": [
+      "misread-constraint"
+    ],
+    "sources": [
+      {
+        "title": "Develop tests",
+        "url": "https://platform.claude.com/docs/en/test-and-evaluate/develop-tests"
+      },
+      {
+        "title": "Claude Platform documentation: Increase output consistency",
+        "url": "https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/increase-consistency"
+      }
+    ],
+    "source": "ai"
+  },
+  {
+    "id": "ccao-f-ai-282",
+    "cert": "CCAO-F",
+    "domain": "reliability",
+    "type": "single",
+    "stem": {
+      "en": "Two HR officers asked Claude, in separate chats, whether part-time staff are eligible for the annual bonus. One was told yes and the other no. Neither chat included the bonus policy. What should they do?",
+      "vi": "Hai chuyên viên nhân sự hỏi Claude ở hai chat khác nhau xem nhân viên bán thời gian có được thưởng năm không. Một người được trả lời có, người kia không. Cả hai chat đều không có chính sách thưởng. Họ nên làm gì?"
+    },
+    "options": [
+      {
+        "key": "A",
+        "en": "Check the actual bonus policy, and if they use Claude again, provide the policy and ask it to cite the relevant clause.",
+        "vi": "Kiểm chính sách thưởng thật, và nếu hỏi lại Claude thì đưa chính sách vào và yêu cầu trích điều khoản liên quan.",
+        "why": "Đúng. Không có nguồn thì câu trả lời chỉ là phỏng đoán; phải dựa vào tài liệu gốc."
+      },
+      {
+        "key": "B",
+        "en": "Ask a third time in a new chat and go with the answer that comes up twice.",
+        "vi": "Hỏi lần thứ ba trong chat mới và theo câu trả lời xuất hiện hai lần.",
+        "why": "Sai. Đếm phiếu giữa các phỏng đoán không tạo ra câu trả lời đúng."
+      },
+      {
+        "key": "C",
+        "en": "Use the answer from the chat where Claude sounded more confident, gave more detail, and explained its reasoning step by step.",
+        "vi": "Dùng câu trả lời ở chat nào Claude nghe tự tin hơn, chi tiết hơn và giải thích lập luận từng bước.",
+        "why": "Sai. Tự tin không phải bằng chứng."
+      },
+      {
+        "key": "D",
+        "en": "Use the more generous answer, since it is less likely to cause complaints from staff.",
+        "vi": "Dùng câu trả lời có lợi hơn cho nhân viên, vì ít bị khiếu nại hơn.",
+        "why": "Sai. Chọn theo kết quả mong muốn, không theo chính sách."
+      }
+    ],
+    "answer": [
+      "A"
+    ],
+    "keywords": [
+      {
+        "stem": "Neither chat included the bonus policy",
+        "option": "provide the policy and ask it to cite the relevant clause"
+      }
+    ],
+    "tip": "Đề có \"hai câu trả lời mâu thuẫn, không có tài liệu\" thì chọn \"kiểm nguồn gốc, đưa tài liệu vào và yêu cầu trích dẫn\".",
+    "asks": "Xử lý câu trả lời mâu thuẫn giữa các chat.",
+    "lessonRef": "reliability/verify-against-source",
+    "trapTags": [
+      "ai-self-check",
+      "plausible-but-unrelated"
+    ],
+    "sources": [
+      {
+        "title": "Claude Platform documentation: Reduce hallucinations",
+        "url": "https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/reduce-hallucinations"
+      },
+      {
+        "title": "Claude is providing incorrect or misleading responses",
+        "url": "https://support.claude.com/en/articles/8525154-claude-is-providing-incorrect-or-misleading-responses-what-s-going-on"
+      }
+    ],
+    "source": "ai"
+  },
+  {
+    "id": "ccao-f-ai-283",
+    "cert": "CCAO-F",
+    "domain": "reliability",
+    "type": "single",
+    "stem": {
+      "en": "During training on AI risks, a facilitator asks which statement about hallucinations is most accurate. Which should participants choose?",
+      "vi": "Trong buổi đào tạo về rủi ro AI, người hướng dẫn hỏi nhận định nào về hallucination là chính xác nhất. Học viên nên chọn nhận định nào?"
+    },
+    "options": [
+      {
+        "key": "A",
+        "en": "They only happen with smaller models, so using the most capable model removes the risk for important work.",
+        "vi": "Chúng chỉ xảy ra ở model nhỏ, nên dùng model mạnh nhất là hết rủi ro cho việc quan trọng.",
+        "why": "Sai. Model nào cũng có thể bịa."
+      },
+      {
+        "key": "B",
+        "en": "They cannot happen when web search is on, because every claim then comes from the web.",
+        "vi": "Chúng không thể xảy ra khi bật web search, vì mọi khẳng định đều lấy từ web.",
+        "why": "Sai. Vẫn có thể tóm sai nguồn hoặc nguồn sai."
+      },
+      {
+        "key": "C",
+        "en": "An answer that includes citations is guaranteed to be accurate and needs no checking.",
+        "vi": "Câu trả lời có trích dẫn chắc chắn chính xác và không cần kiểm.",
+        "why": "Sai. Trích dẫn có thể sai hoặc không chứa thông tin đó."
+      },
+      {
+        "key": "D",
+        "en": "Claude can state false details fluently and confidently, so confidence alone is not evidence.",
+        "vi": "Claude có thể nói chi tiết sai một cách trôi chảy và tự tin, nên sự tự tin không phải bằng chứng.",
+        "why": "Đúng. Câu trả lời sai có thể nghe rất thuyết phục; cần kiểm với nguồn."
+      }
+    ],
+    "answer": [
+      "D"
+    ],
+    "keywords": [
+      {
+        "stem": "which statement about hallucinations is most accurate",
+        "option": "confidence alone is not evidence"
+      }
+    ],
+    "tip": "Hallucination: có thể xảy ra ở mọi model, kể cả khi có web search hay trích dẫn; tự tin không phải bằng chứng.",
+    "asks": "Hiểu đúng về hallucination.",
+    "lessonRef": "reliability/reducing-hallucinations",
+    "trapTags": [
+      "absolute-wording",
+      "model-mismatch"
+    ],
+    "sources": [
+      {
+        "title": "Claude is providing incorrect or misleading responses",
+        "url": "https://support.claude.com/en/articles/8525154-claude-is-providing-incorrect-or-misleading-responses-what-s-going-on"
+      },
+      {
+        "title": "Claude Platform documentation: Reduce hallucinations",
+        "url": "https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/reduce-hallucinations"
+      }
+    ],
+    "source": "ai"
+  },
+  {
+    "id": "ccao-f-ai-284",
+    "cert": "CCAO-F",
+    "domain": "reliability",
+    "type": "single",
+    "stem": {
+      "en": "Claude summarized 600 customer survey comments for leadership. The summary is all praise, but the product manager knows many comments complained about shipping delays. What should she ask for?",
+      "vi": "Claude tóm tắt 600 bình luận khảo sát khách hàng cho ban lãnh đạo. Bản tóm tắt toàn lời khen, nhưng quản lý sản phẩm biết nhiều bình luận phàn nàn về giao hàng chậm. Cô nên yêu cầu gì?"
+    },
+    "options": [
+      {
+        "key": "A",
+        "en": "\"Make the summary sound more balanced by adding a sentence or two about possible issues customers raised.\"",
+        "vi": "\"Viết cho cân bằng hơn bằng cách thêm một hai câu về các vấn đề khách hàng có thể đã nêu.\"",
+        "why": "Sai. Thêm câu chung chung không phản ánh dữ liệu thật."
+      },
+      {
+        "key": "B",
+        "en": "\"Remove the praise, since leadership mainly needs to know about the problems.\"",
+        "vi": "\"Bỏ phần lời khen, vì ban lãnh đạo chủ yếu cần biết về vấn đề.\"",
+        "why": "Sai. Lệch theo hướng ngược lại."
+      },
+      {
+        "key": "C",
+        "en": "\"Group all comments into positive and negative themes, with counts and a sample quote for each.\"",
+        "vi": "\"Nhóm mọi bình luận thành chủ đề tích cực và tiêu cực, kèm số lượng và một trích dẫn mẫu cho mỗi chủ đề.\"",
+        "why": "Đúng. Yêu cầu bao quát cả hai chiều có số liệu giúp bản tóm tắt trung thực và kiểm được."
+      },
+      {
+        "key": "D",
+        "en": "\"Tell me whether you left anything important out of the summary.\"",
+        "vi": "\"Cho tôi biết bạn có bỏ sót gì quan trọng không.\"",
+        "why": "Sai. Dựa vào Claude tự rà, không có cấu trúc để kiểm."
+      }
+    ],
+    "answer": [
+      "C"
+    ],
+    "keywords": [
+      {
+        "stem": "many comments complained about shipping delays",
+        "option": "positive and negative themes, with counts"
+      }
+    ],
+    "tip": "Tóm tắt phản hồi bị lệch → yêu cầu nhóm theo chủ đề cả hai chiều, có số lượng và trích dẫn.",
+    "asks": "Tóm tắt phản hồi cân bằng, có số liệu.",
+    "lessonRef": "reliability/leading-questions",
+    "trapTags": [
+      "partial-fix",
+      "ai-self-check"
+    ],
+    "sources": [
+      {
+        "title": "Claude Platform documentation: Reduce hallucinations",
+        "url": "https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/reduce-hallucinations"
+      }
+    ],
+    "source": "ai"
   }
 ]

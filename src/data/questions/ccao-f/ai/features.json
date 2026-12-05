@@ -2993,5 +2993,339 @@
       }
     ],
     "source": "ai"
+  },
+  {
+    "id": "ccao-f-ai-285",
+    "cert": "CCAO-F",
+    "domain": "features",
+    "type": "single",
+    "stem": {
+      "en": "An accountant uploads a password-protected PDF bank statement and asks Claude to list the large transactions. Claude cannot read the content. What is the most appropriate next step?",
+      "vi": "Một kế toán tải lên sao kê ngân hàng dạng PDF có mật khẩu và nhờ Claude liệt kê các giao dịch lớn. Claude không đọc được nội dung. Bước tiếp theo phù hợp nhất là gì?"
+    },
+    "options": [
+      {
+        "key": "A",
+        "en": "Type the PDF's password into the chat so Claude can unlock the file itself.",
+        "vi": "Gõ mật khẩu PDF vào chat để Claude tự mở khoá tệp.",
+        "why": "Sai. Không nên đưa mật khẩu vào chat; Claude cũng không mở khoá tệp như vậy."
+      },
+      {
+        "key": "B",
+        "en": "If policy allows this data in Claude, save an unprotected copy with only the needed pages and upload that.",
+        "vi": "Nếu chính sách cho phép đưa dữ liệu này vào Claude, lưu một bản không khoá chỉ gồm các trang cần và tải bản đó lên.",
+        "why": "Đúng. Tệp có mật khẩu không đọc được; chỉ chia sẻ phần cần thiết và đúng chính sách."
+      },
+      {
+        "key": "C",
+        "en": "Upload the same file again a few times, since protected files sometimes open on retry.",
+        "vi": "Tải lại cùng tệp vài lần, vì tệp có khoá đôi khi mở được khi thử lại.",
+        "why": "Sai. Thử lại không gỡ được bảo vệ."
+      },
+      {
+        "key": "D",
+        "en": "Turn on web search so Claude can download the same statement directly from the bank's website and read that copy.",
+        "vi": "Bật web search để Claude tải cùng sao kê đó trực tiếp từ website ngân hàng và đọc bản ấy.",
+        "why": "Sai. Web search không đăng nhập tài khoản ngân hàng."
+      }
+    ],
+    "answer": [
+      "B"
+    ],
+    "keywords": [
+      {
+        "stem": "password-protected PDF",
+        "option": "save an unprotected copy with only the needed pages"
+      }
+    ],
+    "tip": "Tệp có mật khẩu: không gõ mật khẩu vào chat; nếu được phép, tải bản không khoá, chỉ phần cần thiết.",
+    "asks": "Xử lý tệp PDF có mật khẩu.",
+    "lessonRef": "features/code-execution-and-files",
+    "trapTags": [
+      "skip-governance",
+      "wrong-feature"
+    ],
+    "sources": [
+      {
+        "title": "Upload files to Claude",
+        "url": "https://support.claude.com/en/articles/8241126-upload-files-to-claude"
+      },
+      {
+        "title": "I would like to input sensitive data into my chats with Claude",
+        "url": "https://support.claude.com/en/articles/8325621-i-would-like-to-input-sensitive-data-into-my-chats-with-claude-who-can-view-my-conversations"
+      }
+    ],
+    "source": "ai"
+  },
+  {
+    "id": "ccao-f-ai-286",
+    "cert": "CCAO-F",
+    "domain": "features",
+    "type": "multi",
+    "stem": {
+      "en": "A team is learning when to use Research instead of web search or a plain chat. Which TWO requests are the best fits for Research? (Choose two.)",
+      "vi": "Một nhóm đang học khi nào dùng Research thay vì web search hay chat thường. HAI yêu cầu nào phù hợp nhất với Research? (Chọn hai.)"
+    },
+    "options": [
+      {
+        "key": "A",
+        "en": "A briefing that compares data-privacy rules in five countries, with citations.",
+        "vi": "Bản tóm tắt so sánh quy định bảo vệ dữ liệu ở năm nước, có trích dẫn.",
+        "why": "Đúng. Cần tổng hợp nhiều nguồn, có trích dẫn."
+      },
+      {
+        "key": "B",
+        "en": "Today's exchange rate between the dollar and the dong.",
+        "vi": "Tỷ giá đô la và đồng hôm nay.",
+        "why": "Sai. Tra nhanh một dữ kiện → web search."
+      },
+      {
+        "key": "C",
+        "en": "Rewriting a paragraph so it sounds more polite.",
+        "vi": "Viết lại một đoạn cho lịch sự hơn.",
+        "why": "Sai. Không cần công cụ."
+      },
+      {
+        "key": "D",
+        "en": "An analysis that combines the team's strategy documents with recent public news about competitors.",
+        "vi": "Phân tích kết hợp tài liệu chiến lược của nhóm với tin công khai gần đây về đối thủ.",
+        "why": "Đúng. Research tổng hợp được cả nguồn nội bộ đã kết nối và nguồn web."
+      },
+      {
+        "key": "E",
+        "en": "Solving a scheduling puzzle using only the constraints in the message.",
+        "vi": "Giải bài toán xếp lịch chỉ dựa trên các ràng buộc trong tin nhắn.",
+        "why": "Sai. Không cần nguồn ngoài; extended thinking phù hợp hơn."
+      }
+    ],
+    "answer": [
+      "A",
+      "D"
+    ],
+    "keywords": [
+      {
+        "stem": "best fits for Research",
+        "option": "with citations"
+      },
+      {
+        "stem": "instead of web search or a plain chat",
+        "option": "combines the team's strategy documents"
+      }
+    ],
+    "tip": "Research: điều tra sâu nhiều nguồn, có trích dẫn, có thể kết hợp nguồn nội bộ. Tra nhanh → web search. Suy luận trên dữ liệu có sẵn → extended thinking.",
+    "asks": "Hai yêu cầu phù hợp với Research.",
+    "lessonRef": "features/research-vs-web-search",
+    "trapTags": [
+      "wrong-feature",
+      "overengineering"
+    ],
+    "sources": [
+      {
+        "title": "Use Research on Claude",
+        "url": "https://support.claude.com/en/articles/11088861-use-research-on-claude"
+      },
+      {
+        "title": "When should I use web search, extended thinking, and Research?",
+        "url": "https://support.claude.com/en/articles/11095361-when-should-i-use-web-search-extended-thinking-and-research"
+      }
+    ],
+    "source": "ai"
+  },
+  {
+    "id": "ccao-f-ai-287",
+    "cert": "CCAO-F",
+    "domain": "features",
+    "type": "single",
+    "stem": {
+      "en": "A user asks Claude for a downloadable Excel file. Claude replies with a link labeled \"budget.xlsx,\" but the link does not work. Her admin says file creation has not been turned on for her account. What is the best next step?",
+      "vi": "Một người dùng nhờ Claude tạo tệp Excel để tải về. Claude trả lời bằng một link tên \"budget.xlsx,\" nhưng link không hoạt động. Admin của cô nói tính năng tạo tệp chưa được bật cho tài khoản cô. Bước tiếp theo tốt nhất là gì?"
+    },
+    "options": [
+      {
+        "key": "A",
+        "en": "Click the link a few more times, since generated files sometimes take a while to appear.",
+        "vi": "Bấm link thêm vài lần, vì tệp được tạo đôi khi cần thời gian mới xuất hiện.",
+        "why": "Sai. Tính năng chưa bật thì không có tệp thật."
+      },
+      {
+        "key": "B",
+        "en": "Ask Claude to send the file to her email address instead of providing a link.",
+        "vi": "Nhờ Claude gửi tệp qua email thay vì đưa link.",
+        "why": "Sai. Claude không gửi email được nếu không có công cụ kết nối."
+      },
+      {
+        "key": "C",
+        "en": "Ask Claude to try harder, since it has already confirmed that the file was created.",
+        "vi": "Nhờ Claude cố hơn, vì nó đã xác nhận là tệp đã được tạo.",
+        "why": "Sai. Claude có thể khẳng định sai khi không có công cụ."
+      },
+      {
+        "key": "D",
+        "en": "Ask the admin to enable code execution and file creation, then repeat the request.",
+        "vi": "Nhờ admin bật code execution và tạo tệp, rồi yêu cầu lại.",
+        "why": "Đúng. Không có tính năng tạo tệp thì link không có thật; cần bật đúng tính năng."
+      }
+    ],
+    "answer": [
+      "D"
+    ],
+    "keywords": [
+      {
+        "stem": "file creation has not been turned on",
+        "option": "enable code execution and file creation"
+      }
+    ],
+    "tip": "Link tệp không hoạt động khi chưa bật tạo tệp → link không có thật; bật tính năng rồi yêu cầu lại.",
+    "asks": "Bật tính năng tạo tệp khi cần tệp tải về.",
+    "lessonRef": "features/code-execution-and-files",
+    "trapTags": [
+      "ai-self-check",
+      "wrong-feature"
+    ],
+    "sources": [
+      {
+        "title": "Create and edit files with Claude",
+        "url": "https://support.claude.com/en/articles/12111783-create-and-edit-files-with-claude"
+      },
+      {
+        "title": "Claude is producing links that don't work and falsely claiming that it has sent emails or produced external documents",
+        "url": "https://support.claude.com/en/articles/8241188-claude-is-producing-links-that-don-t-work-and-falsely-claiming-that-it-has-sent-emails-or-produced-external-documents-what-s-going-on"
+      }
+    ],
+    "source": "ai"
+  },
+  {
+    "id": "ccao-f-ai-288",
+    "cert": "CCAO-F",
+    "domain": "features",
+    "type": "single",
+    "stem": {
+      "en": "An assistant is about to use Claude Cowork for the first time to rename and sort a large set of scanned receipts on her computer. In which order should she set it up?",
+      "vi": "Một trợ lý sắp dùng Claude Cowork lần đầu để đổi tên và sắp xếp một lượng lớn hoá đơn đã scan trên máy. Cô nên thiết lập theo thứ tự nào?"
+    },
+    "steps": [
+      {
+        "en": "Put copies of the receipts in a dedicated folder.",
+        "vi": "Đặt bản sao các hoá đơn vào một thư mục riêng."
+      },
+      {
+        "en": "Check the results before using or moving the files elsewhere.",
+        "vi": "Kiểm tra kết quả trước khi dùng hoặc chuyển tệp đi nơi khác."
+      },
+      {
+        "en": "Review Claude's plan, then let it run while she keeps an eye on it.",
+        "vi": "Xem kế hoạch của Claude, rồi cho chạy trong khi cô theo dõi."
+      },
+      {
+        "en": "Give Cowork access only to that folder.",
+        "vi": "Chỉ cấp cho Cowork quyền vào thư mục đó."
+      }
+    ],
+    "options": [
+      {
+        "key": "A",
+        "en": "1, 4, 3, 2",
+        "vi": "1, 4, 3, 2",
+        "why": "Đúng. Bản sao trong thư mục riêng → quyền tối thiểu → xem kế hoạch và theo dõi → kiểm tra kết quả."
+      },
+      {
+        "key": "B",
+        "en": "4, 1, 3, 2",
+        "vi": "4, 1, 3, 2",
+        "why": "Sai. Cấp quyền (4) trước khi có thư mục riêng (1)."
+      },
+      {
+        "key": "C",
+        "en": "1, 3, 4, 2",
+        "vi": "1, 3, 4, 2",
+        "why": "Sai. Cho chạy (3) trước khi giới hạn quyền (4)."
+      },
+      {
+        "key": "D",
+        "en": "3, 1, 4, 2",
+        "vi": "3, 1, 4, 2",
+        "why": "Sai. Cho chạy trước khi chuẩn bị thư mục và quyền."
+      }
+    ],
+    "answer": [
+      "A"
+    ],
+    "keywords": [],
+    "tip": "Cowork an toàn: bản sao trong thư mục riêng → quyền tối thiểu → xem kế hoạch, theo dõi → kiểm kết quả.",
+    "asks": "Thứ tự thiết lập Cowork an toàn.",
+    "lessonRef": "features/code-execution-and-files",
+    "trapTags": [
+      "misread-constraint"
+    ],
+    "sources": [
+      {
+        "title": "Claude Help Center: Use Claude Cowork safely",
+        "url": "https://support.claude.com/en/articles/13364135-use-claude-cowork-safely"
+      },
+      {
+        "title": "Claude Help Center: Get started with Claude Cowork",
+        "url": "https://support.claude.com/en/articles/13345190-get-started-with-claude-cowork"
+      }
+    ],
+    "source": "ai"
+  },
+  {
+    "id": "ccao-f-ai-289",
+    "cert": "CCAO-F",
+    "domain": "features",
+    "type": "single",
+    "stem": {
+      "en": "A consultant wants to share a helpful Claude conversation with a colleague using the chat's share link. Earlier in the chat she pasted a client's unreleased revenue figures. What should she do?",
+      "vi": "Một chuyên viên tư vấn muốn chia sẻ một cuộc trò chuyện hữu ích với Claude cho đồng nghiệp qua link chia sẻ của chat. Trước đó trong chat, cô đã dán số liệu doanh thu chưa công bố của khách hàng. Cô nên làm gì?"
+    },
+    "options": [
+      {
+        "key": "A",
+        "en": "Share the link, since only people inside her company could ever open it.",
+        "vi": "Chia sẻ link, vì chỉ người trong công ty mới mở được.",
+        "why": "Sai. Nội dung mật vẫn đến người không cần biết; không nên giả định phạm vi."
+      },
+      {
+        "key": "B",
+        "en": "Share the link and ask the colleague not to scroll up to the earlier messages.",
+        "vi": "Chia sẻ link và dặn đồng nghiệp đừng kéo lên xem tin nhắn trước.",
+        "why": "Sai. Lời dặn không bảo vệ được dữ liệu."
+      },
+      {
+        "key": "C",
+        "en": "Remember that a shared chat shows the conversation's content, and share only the useful part without client data.",
+        "vi": "Nhớ rằng chat được chia sẻ hiển thị nội dung cuộc trò chuyện, và chỉ chia sẻ phần hữu ích không có dữ liệu khách hàng.",
+        "why": "Đúng. Chia sẻ chat là chia sẻ nội dung; chỉ đưa phần cần, bỏ dữ liệu mật."
+      },
+      {
+        "key": "D",
+        "en": "Share the link, then delete the chat once the colleague has read it.",
+        "vi": "Chia sẻ link, rồi xoá chat khi đồng nghiệp đã đọc.",
+        "why": "Sai. Dữ liệu đã lộ trước khi xoá."
+      }
+    ],
+    "answer": [
+      "C"
+    ],
+    "keywords": [
+      {
+        "stem": "pasted a client's unreleased revenue figures",
+        "option": "share only the useful part without client data"
+      }
+    ],
+    "tip": "Chia sẻ chat = chia sẻ nội dung cuộc trò chuyện → kiểm dữ liệu nhạy cảm trước.",
+    "asks": "Kiểm dữ liệu nhạy cảm trước khi chia sẻ chat.",
+    "lessonRef": "features/artifacts",
+    "trapTags": [
+      "partial-fix",
+      "skip-governance"
+    ],
+    "sources": [
+      {
+        "title": "I would like to input sensitive data into my chats with Claude",
+        "url": "https://support.claude.com/en/articles/8325621-i-would-like-to-input-sensitive-data-into-my-chats-with-claude-who-can-view-my-conversations"
+      }
+    ],
+    "source": "ai"
   }
 ]

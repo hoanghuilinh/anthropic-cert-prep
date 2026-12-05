@@ -3543,5 +3543,263 @@
       }
     ],
     "source": "ai"
+  },
+  {
+    "id": "ccao-f-ai-276",
+    "cert": "CCAO-F",
+    "domain": "projects-skills",
+    "type": "single",
+    "stem": {
+      "en": "A new analyst joins a team that keeps its reporting templates, data definitions, and instructions in a shared Project. The lead is about to email her all the files so she can upload them to her own chats. What is the better approach?",
+      "vi": "Một chuyên viên phân tích mới vào nhóm, nơi mẫu báo cáo, định nghĩa dữ liệu và instructions được lưu trong một Project chung. Trưởng nhóm định gửi email toàn bộ tệp để cô tải lên các chat của mình. Cách nào tốt hơn?"
+    },
+    "options": [
+      {
+        "key": "A",
+        "en": "Email the files and also paste the instructions, so she has her own complete copy.",
+        "vi": "Gửi email các tệp và dán kèm instructions, để cô có bản sao đầy đủ của riêng mình.",
+        "why": "Sai. Tạo bản sao riêng dễ lệch phiên bản với nhóm."
+      },
+      {
+        "key": "B",
+        "en": "Share the Project with her, so she works from the same files and instructions as the team.",
+        "vi": "Chia sẻ Project cho cô, để cô làm việc với cùng tệp và instructions như cả nhóm.",
+        "why": "Đúng. Project chung giữ một nguồn thống nhất, cập nhật một chỗ cho mọi người."
+      },
+      {
+        "key": "C",
+        "en": "Ask her to create her own Project and rebuild the instructions from what she learns.",
+        "vi": "Nhờ cô tự tạo Project riêng và viết lại instructions theo những gì cô học được.",
+        "why": "Sai. Trùng lặp công sức và dễ khác chuẩn của nhóm."
+      },
+      {
+        "key": "D",
+        "en": "Turn on Memory for her account, so that Claude gradually learns the team's standards over the coming weeks.",
+        "vi": "Bật Memory cho tài khoản của cô, để Claude dần học chuẩn của nhóm trong vài tuần tới.",
+        "why": "Sai. Memory là cá nhân, không thay Project dùng chung."
+      }
+    ],
+    "answer": [
+      "B"
+    ],
+    "keywords": [
+      {
+        "stem": "about to email her all the files",
+        "option": "Share the Project with her"
+      }
+    ],
+    "tip": "Người mới vào nhóm → chia sẻ Project chung, không gửi bản sao tệp.",
+    "asks": "Đưa thành viên mới vào Project chung.",
+    "lessonRef": "projects-skills/shared-templates",
+    "trapTags": [
+      "partial-fix",
+      "wrong-feature"
+    ],
+    "sources": [
+      {
+        "title": "Manage project visibility and sharing",
+        "url": "https://support.claude.com/en/articles/9519189-manage-project-visibility-and-sharing"
+      },
+      {
+        "title": "What are projects?",
+        "url": "https://support.claude.com/en/articles/9517075-what-are-projects"
+      }
+    ],
+    "source": "ai"
+  },
+  {
+    "id": "ccao-f-ai-277",
+    "cert": "CCAO-F",
+    "domain": "projects-skills",
+    "type": "single",
+    "stem": {
+      "en": "An employee has the company's brand-deck Skill turned on. She asks Claude for \"a few slides for tomorrow's partner call,\" and Claude makes plain slides without the brand style. What is the quickest way to get branded slides now?",
+      "vi": "Một nhân viên đã bật Skill làm slide theo thương hiệu của công ty. Cô nhờ Claude làm \"vài slide cho cuộc gọi đối tác ngày mai,\" và Claude tạo slide thường, không theo phong cách thương hiệu. Cách nhanh nhất để có slide đúng thương hiệu ngay lúc này là gì?"
+    },
+    "options": [
+      {
+        "key": "A",
+        "en": "Ask Claude directly to use the brand-deck Skill for these slides.",
+        "vi": "Nhờ Claude dùng trực tiếp Skill làm slide thương hiệu cho bộ slide này.",
+        "why": "Đúng. Nêu tên Skill giúp Claude dùng nó ngay; về lâu dài có thể chỉnh mô tả Skill."
+      },
+      {
+        "key": "B",
+        "en": "Describe all of the brand colors, fonts, and layout rules again in her message.",
+        "vi": "Mô tả lại toàn bộ màu, phông chữ và quy tắc bố cục thương hiệu trong tin nhắn.",
+        "why": "Sai. Lặp lại thứ Skill đã có; tốn công và dễ thiếu."
+      },
+      {
+        "key": "C",
+        "en": "Turn the Skill off and on again, then repeat the same request in a new chat.",
+        "vi": "Tắt rồi bật lại Skill, sau đó lặp lại cùng yêu cầu trong chat mới.",
+        "why": "Sai. Không giải quyết việc Claude không nhận ra cần dùng Skill."
+      },
+      {
+        "key": "D",
+        "en": "Switch to a more capable model, which will notice that the brand Skill is needed.",
+        "vi": "Đổi sang model mạnh hơn, vốn sẽ nhận ra cần dùng Skill thương hiệu.",
+        "why": "Sai. Cách trực tiếp là nêu rõ yêu cầu dùng Skill."
+      }
+    ],
+    "answer": [
+      "A"
+    ],
+    "keywords": [
+      {
+        "stem": "Claude makes plain slides without the brand style",
+        "option": "use the brand-deck Skill"
+      }
+    ],
+    "tip": "Skill không tự được dùng → nhờ Claude dùng Skill đó theo tên; về lâu dài sửa mô tả Skill.",
+    "asks": "Gọi Skill theo tên khi cần.",
+    "lessonRef": "projects-skills/skills",
+    "trapTags": [
+      "change-everything",
+      "model-mismatch"
+    ],
+    "sources": [
+      {
+        "title": "Use Skills in Claude",
+        "url": "https://support.claude.com/en/articles/12512180-use-skills-in-claude"
+      },
+      {
+        "title": "What are Skills?",
+        "url": "https://support.claude.com/en/articles/12512176-what-are-skills"
+      }
+    ],
+    "source": "ai"
+  },
+  {
+    "id": "ccao-f-ai-278",
+    "cert": "CCAO-F",
+    "domain": "projects-skills",
+    "type": "multi",
+    "stem": {
+      "en": "An operations manager is about to share a Project with the whole department of 80 people. Which TWO items should be removed from its knowledge first? (Choose two.)",
+      "vi": "Một quản lý vận hành sắp chia sẻ một Project cho cả phòng 80 người. HAI mục nào nên gỡ khỏi knowledge trước? (Chọn hai.)"
+    },
+    "options": [
+      {
+        "key": "A",
+        "en": "The department's writing style guide.",
+        "vi": "Bộ hướng dẫn văn phong của phòng.",
+        "why": "Sai. Hữu ích cho mọi người."
+      },
+      {
+        "key": "B",
+        "en": "The approved process document for purchase requests.",
+        "vi": "Tài liệu quy trình mua sắm đã duyệt.",
+        "why": "Sai. Nội dung cả phòng cần."
+      },
+      {
+        "key": "C",
+        "en": "A spreadsheet of employees' medical leave records.",
+        "vi": "Bảng tính hồ sơ nghỉ ốm của nhân viên.",
+        "why": "Đúng. Dữ liệu sức khoẻ cá nhân, không cần và không nên chia sẻ rộng."
+      },
+      {
+        "key": "D",
+        "en": "The FAQ on how to book meeting rooms.",
+        "vi": "Câu hỏi thường gặp về cách đặt phòng họp.",
+        "why": "Sai. Thông tin chung, rủi ro thấp."
+      },
+      {
+        "key": "E",
+        "en": "A setup note that includes the password for the shared admin account.",
+        "vi": "Ghi chú cài đặt có mật khẩu của tài khoản quản trị dùng chung.",
+        "why": "Đúng. Thông tin đăng nhập không được để trong tài liệu chia sẻ."
+      }
+    ],
+    "answer": [
+      "C",
+      "E"
+    ],
+    "keywords": [
+      {
+        "stem": "share a Project with the whole department",
+        "option": "medical leave records"
+      },
+      {
+        "stem": "should be removed from its knowledge first",
+        "option": "password for the shared admin account"
+      }
+    ],
+    "tip": "Trước khi chia sẻ rộng: gỡ dữ liệu cá nhân nhạy cảm và thông tin đăng nhập.",
+    "asks": "Hai thứ cần gỡ khỏi Project trước khi chia sẻ rộng.",
+    "lessonRef": "projects-skills/what-are-projects",
+    "trapTags": [
+      "excessive-review"
+    ],
+    "sources": [
+      {
+        "title": "Manage project visibility and sharing",
+        "url": "https://support.claude.com/en/articles/9519189-manage-project-visibility-and-sharing"
+      },
+      {
+        "title": "I would like to input sensitive data into my chats with Claude",
+        "url": "https://support.claude.com/en/articles/8325621-i-would-like-to-input-sensitive-data-into-my-chats-with-claude-who-can-view-my-conversations"
+      }
+    ],
+    "source": "ai"
+  },
+  {
+    "id": "ccao-f-ai-279",
+    "cert": "CCAO-F",
+    "domain": "projects-skills",
+    "type": "single",
+    "stem": {
+      "en": "A team lead wants to delete an old Project to tidy up the workspace. Several colleagues may still use it, and some files in it exist nowhere else. What should she do first?",
+      "vi": "Một trưởng nhóm muốn xoá một Project cũ cho gọn không gian làm việc. Vài đồng nghiệp có thể vẫn dùng nó, và một số tệp trong đó không có ở nơi nào khác. Cô nên làm gì trước?"
+    },
+    "options": [
+      {
+        "key": "A",
+        "en": "Delete it now, since anyone who still needs it can easily rebuild it from their memory.",
+        "vi": "Xoá ngay, vì ai còn cần thì dễ dàng dựng lại theo trí nhớ.",
+        "why": "Sai. Mất tệp không có bản nào khác."
+      },
+      {
+        "key": "B",
+        "en": "Keep it forever, since deleting any Project risks losing some information that someone might need one day.",
+        "vi": "Giữ mãi, vì xoá Project nào cũng có nguy cơ mất thông tin mà một ngày nào đó ai đó cần.",
+        "why": "Sai. Cực đoan; có thể xoá an toàn nếu chuẩn bị."
+      },
+      {
+        "key": "C",
+        "en": "Check who still uses it, save any files that exist only there, and give notice before deleting.",
+        "vi": "Kiểm tra ai còn dùng, lưu các tệp chỉ có ở đó, và báo trước khi xoá.",
+        "why": "Đúng. Xoá là việc khó đảo ngược; cần lưu dữ liệu và báo người liên quan."
+      },
+      {
+        "key": "D",
+        "en": "Rename it \"OLD - do not use\" and remove all of the instructions, but keep the files.",
+        "vi": "Đổi tên thành \"CŨ - không dùng\" và gỡ hết instructions, nhưng giữ tệp.",
+        "why": "Sai. Không dọn được và người đang dùng bị ảnh hưởng mà không được báo."
+      }
+    ],
+    "answer": [
+      "C"
+    ],
+    "keywords": [
+      {
+        "stem": "some files in it exist nowhere else",
+        "option": "save any files that exist only there"
+      }
+    ],
+    "tip": "Xoá Project dùng chung: kiểm ai đang dùng, lưu tệp duy nhất, báo trước.",
+    "asks": "Chuẩn bị trước khi xoá Project dùng chung.",
+    "lessonRef": "projects-skills/shared-templates",
+    "trapTags": [
+      "absolute-wording",
+      "skip-governance"
+    ],
+    "sources": [
+      {
+        "title": "How can I create and manage projects?",
+        "url": "https://support.claude.com/en/articles/9519177-how-can-i-create-and-manage-projects"
+      }
+    ],
+    "source": "ai"
   }
 ]
