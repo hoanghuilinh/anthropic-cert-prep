@@ -191,8 +191,7 @@ for (const { file, certSlug, kind, domain: fileDomain, range } of files) {
       if (!correctText.some((t) => t.includes(k.option.toLowerCase()))) err(`từ khoá "${k.option}" không có trong đáp án đúng`);
     }
     for (const t of q.trapTags ?? []) if (!(t in TRAP_TAGS)) err(`trapTag "${t}" không hợp lệ`);
-    // Câu sưu tầm được đưa vào trước, mẹo nhớ và "đề hỏi gì" bổ sung dần khi làm giàu.
-    for (const f of kind === "extra" ? (["lessonRef"] as const) : (["tip", "asks", "lessonRef"] as const)) if (!q[f]) err(`thiếu ${f}`);
+    for (const f of ["tip", "asks", "lessonRef"] as const) if (!q[f]) err(`thiếu ${f}`);
     if (cert?.status === "active" && q.lessonRef && !lessonSlugs.has(q.lessonRef)) err(`lessonRef "${q.lessonRef}" chưa có bài học`);
   }
 }

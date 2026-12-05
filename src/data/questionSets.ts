@@ -29,7 +29,7 @@ export const QUESTION_SETS: QuestionSet[] = [
   {
     id: "extra",
     name: "Bộ đề sưu tầm",
-    description: "118 câu sưu tầm thêm, có bản dịch và giải thích; từ khoá và mẹo nhớ đang bổ sung dần.",
+    description: "118 câu sưu tầm thêm, có bản dịch, giải thích từng đáp án, từ khoá và mẹo nhớ.",
   },
 ];
 
