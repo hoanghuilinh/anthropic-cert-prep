@@ -10,6 +10,10 @@ import { LESSONS, readingMinutes } from "../src/data/lessons/index.ts";
 
 const dir = join(import.meta.dirname, "..", "src", "data", "questions");
 const errors: string[] = [];
+// Cảnh báo: không chặn build, chỉ in ra để xem lại.
+const warnings: string[] = [];
+// Ngưỡng lộ đáp án qua độ dài (giống scripts/audit-vi-length.mjs).
+const LENGTH_MARGIN = 1.1;
 
 // Bài học: slug duy nhất, domain hợp lệ, thuật ngữ có trong bảng thuật ngữ.
 const lessonSlugs = new Set(LESSONS.map((l) => l.slug));
@@ -198,6 +202,17 @@ for (const { file, certSlug, kind, domain: fileDomain, range } of files) {
     for (const t of q.trapTags ?? []) if (!(t in TRAP_TAGS)) err(`trapTag "${t}" không hợp lệ`);
     for (const f of ["tip", "asks", "lessonRef"] as const) if (!q[f]) err(`thiếu ${f}`);
     if (cert?.status === "active" && q.lessonRef && !lessonSlugs.has(q.lessonRef)) err(`lessonRef "${q.lessonRef}" chưa có bài học`);
+    // Bản tiếng Việt không được làm lộ đáp án qua độ dài khi bản tiếng Anh không lộ:
+    // đáp án đúng ngắn nhất dài hơn mọi đáp án sai trên 10% ở tiếng Việt nhưng không ở tiếng Anh.
+    if (!q.steps && q.options.length && answer.length < q.options.length) {
+      const right = q.options.filter((o) => answer.includes(o.key));
+      const wrong = q.options.filter((o) => !answer.includes(o.key));
+      const ratio = (k: "en" | "vi") =>
+        Math.min(...right.map((o) => (o[k] ?? "").length)) / Math.max(...wrong.map((o) => (o[k] ?? "").length));
+      const vi = ratio("vi"), en = ratio("en");
+      if (vi > LENGTH_MARGIN && en <= LENGTH_MARGIN)
+        warnings.push(`${q.id}: bản tiếng Việt lộ đáp án qua độ dài (vi ${vi.toFixed(2)}, en ${en.toFixed(2)}); dịch đáp án sai đầy đủ hơn hoặc rút gọn đáp án đúng`);
+    }
   }
 }
 
@@ -206,3 +221,6 @@ if (errors.length) {
   process.exit(1);
 }
 console.log(`OK: ${total} câu hỏi hợp lệ.`, perCert);
+if (warnings.length) {
+  console.warn(`Cảnh báo (${warnings.length}, không chặn build; xem thêm: npm run audit:vi):\n- ` + warnings.join("\n- "));
+}
