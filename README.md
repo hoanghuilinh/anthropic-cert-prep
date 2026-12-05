@@ -51,7 +51,7 @@ Cần Node 22.6 trở lên (script kiểm tra dữ liệu chạy thẳng file `.
 - [x] Ôn câu sai (`/review/ccao-f`): câu sai / bỏ trống từ Luyện tập và Thi thử, lặp lại ngắt quãng 1 → 3 → 7 ngày (đúng lên mốc, sai về mốc 1 ngày, đúng ở mốc 7 ngày là đã thuộc); số câu đến hạn hiện trên thanh điều hướng và trang chủ
 - [x] Luyện theo domain (`/practice/ccao-f?domain=<id>`, có ô chọn domain ở màn Luyện tập)
 - [x] Thống kê (`/stats/ccao-f`): mức sẵn sàng 0–100 kèm bảng cách tính (50% điểm TB 3 lần thi thử gần nhất + 30% độ chính xác theo tỷ trọng domain + 20% độ phủ; chưa thi thử thì 60/40, tạm tính), tỷ lệ đúng theo domain và domain yếu nhất, kiểu bẫy hay mắc, đường điểm thi thử, tiến độ ôn, gợi ý nên ôn gì tiếp
-- [x] Bảng thuật ngữ (`/glossary/ccao-f`): 52 thuật ngữ, định nghĩa tiếng Việt tự viết, ví dụ, domain, tài liệu chính thức, link tới câu hỏi có dùng thuật ngữ; tìm kiếm không dấu, lọc domain; tooltip trong đề dùng chung bảng này
+- [x] Bảng thuật ngữ (`/glossary/ccao-f`): 53 thuật ngữ, định nghĩa tiếng Việt tự viết, ví dụ, domain, tài liệu chính thức, link tới câu hỏi có dùng thuật ngữ; tìm kiếm không dấu, lọc domain; tooltip trong đề dùng chung bảng này
 - [x] Flashcard (`/flashcards/ccao-f`): lật thẻ, tự chấm Nhớ / Chưa nhớ, lặp lại ngắt quãng 1/3/7 ngày, mỗi lượt tối đa 10 thẻ mới, huy hiệu thẻ đến hạn
 - [x] Bài học (`/lessons/ccao-f`): 29 bài theo 7 domain, mỗi bài đọc 3–5 phút (vì sao, so sánh sai/đúng, bẫy kèm cách nhận ra, dễ nhầm, checklist), mỗi lessonRef của câu hỏi có bài tương ứng (validator kiểm tra); ý chính, khi nào dùng / không, ví dụ, bẫy hay gặp, nhớ nhanh, thuật ngữ, tài liệu chính thức, nút luyện câu của bài (`?lesson=`), đánh dấu đã đọc
 - [ ] Đăng nhập để đồng bộ tiến độ
