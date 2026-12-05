@@ -1094,5 +1094,201 @@
       }
     ],
     "source": "ai"
+  },
+  {
+    "id": "ccao-f-ai-169",
+    "cert": "CCAO-F",
+    "domain": "responsible-use",
+    "type": "single",
+    "stem": {
+      "en": "In a company using Claude Enterprise, the compliance team needs to review which members used certain features and when, as part of a quarterly control check. What is the most appropriate way to get this information?",
+      "vi": "Ở một công ty dùng Claude Enterprise, nhóm tuân thủ cần xem lại thành viên nào đã dùng một số tính năng và vào lúc nào, trong đợt kiểm soát hằng quý. Cách lấy thông tin này phù hợp nhất là gì?"
+    },
+    "options": [
+      {
+        "key": "A",
+        "en": "Ask each employee to send a list of everything they used Claude for during the quarter.",
+        "vi": "Nhờ từng nhân viên gửi danh sách mọi việc họ đã dùng Claude trong quý.",
+        "why": "Sai. Tự khai báo không đầy đủ và không kiểm chứng được."
+      },
+      {
+        "key": "B",
+        "en": "Ask Claude in a chat to report which employees used which features this quarter.",
+        "vi": "Hỏi Claude trong chat xem nhân viên nào đã dùng tính năng nào trong quý.",
+        "why": "Sai. Claude trong chat không truy cập nhật ký hoạt động của tổ chức."
+      },
+      {
+        "key": "C",
+        "en": "Have an organization admin export the audit logs and share them with compliance as the policy allows.",
+        "vi": "Để admin của tổ chức xuất audit log và chia sẻ cho nhóm tuân thủ theo chính sách cho phép.",
+        "why": "Đúng. Gói Enterprise có audit log để admin xem hoạt động phục vụ kiểm soát."
+      },
+      {
+        "key": "D",
+        "en": "Log in to the employees' accounts one by one and read through each of their chat histories for the quarter.",
+        "vi": "Đăng nhập vào từng tài khoản nhân viên và đọc lịch sử chat của từng người trong quý.",
+        "why": "Sai. Dùng tài khoản người khác vi phạm nguyên tắc bảo mật; có công cụ đúng cho việc này."
+      }
+    ],
+    "answer": [
+      "C"
+    ],
+    "keywords": [
+      {
+        "stem": "which members used certain features and when",
+        "option": "export the audit logs"
+      }
+    ],
+    "tip": "Đề có \"kiểm tra ai dùng gì, khi nào trong tổ chức Enterprise\" thì chọn \"admin xuất audit log\".",
+    "asks": "Công cụ quản trị cho việc kiểm soát tuân thủ.",
+    "lessonRef": "responsible-use/ai-policy",
+    "trapTags": [
+      "skip-governance",
+      "ai-self-check"
+    ],
+    "sources": [
+      {
+        "title": "Claude Help Center: Access audit logs",
+        "url": "https://support.claude.com/en/articles/9970975-access-audit-logs"
+      },
+      {
+        "title": "Roles and permissions",
+        "url": "https://support.claude.com/en/articles/9267276-roles-and-permissions"
+      }
+    ],
+    "source": "ai"
+  },
+  {
+    "id": "ccao-f-ai-170",
+    "cert": "CCAO-F",
+    "domain": "responsible-use",
+    "type": "single",
+    "stem": {
+      "en": "An accounts assistant wants Claude's help with a formula error in a spreadsheet. She plans to upload a screenshot, but the screen also shows a column of customer names and email addresses that has nothing to do with the error. What should she do?",
+      "vi": "Một trợ lý kế toán muốn Claude giúp sửa lỗi công thức trong bảng tính. Cô định tải ảnh chụp màn hình lên, nhưng màn hình còn hiện một cột tên và email khách hàng không liên quan gì đến lỗi. Cô nên làm gì?"
+    },
+    "options": [
+      {
+        "key": "A",
+        "en": "Upload the full screenshot, since Claude will focus on the formula and simply ignore the other columns.",
+        "vi": "Tải nguyên ảnh lên, vì Claude sẽ tập trung vào công thức và tự bỏ qua các cột khác.",
+        "why": "Sai. Dữ liệu cá nhân vẫn bị đưa vào dù không cần."
+      },
+      {
+        "key": "B",
+        "en": "Crop or blur the screenshot so that it shows only the cells and formula needed to explain the error.",
+        "vi": "Cắt hoặc làm mờ ảnh để chỉ còn các ô và công thức cần để giải thích lỗi.",
+        "why": "Đúng. Tối giản dữ liệu: chỉ chia sẻ phần cần cho tác vụ."
+      },
+      {
+        "key": "C",
+        "en": "Upload the screenshot in an incognito chat so that the customer data is not processed.",
+        "vi": "Tải ảnh lên trong incognito chat để dữ liệu khách hàng không bị xử lý.",
+        "why": "Sai. Incognito vẫn xử lý nội dung; chỉ không lưu lịch sử."
+      },
+      {
+        "key": "D",
+        "en": "Upload the screenshot and add \"Please ignore the customer column\" to the prompt.",
+        "vi": "Tải ảnh lên và thêm \"Vui lòng bỏ qua cột khách hàng\" vào prompt.",
+        "why": "Sai. Lời nhắc không làm dữ liệu biến mất khỏi ảnh đã gửi."
+      }
+    ],
+    "answer": [
+      "B"
+    ],
+    "keywords": [
+      {
+        "stem": "has nothing to do with the error",
+        "option": "only the cells and formula needed"
+      }
+    ],
+    "tip": "Đề có \"ảnh chụp, tệp có dữ liệu cá nhân không cần\" thì chọn \"cắt, che phần không cần trước khi gửi\".",
+    "asks": "Tối giản dữ liệu trong ảnh chụp màn hình.",
+    "lessonRef": "responsible-use/data-minimization",
+    "trapTags": [
+      "plausible-but-unrelated",
+      "partial-fix"
+    ],
+    "sources": [
+      {
+        "title": "I would like to input sensitive data into my chats with Claude",
+        "url": "https://support.claude.com/en/articles/8325621-i-would-like-to-input-sensitive-data-into-my-chats-with-claude-who-can-view-my-conversations"
+      }
+    ],
+    "source": "ai"
+  },
+  {
+    "id": "ccao-f-ai-171",
+    "cert": "CCAO-F",
+    "domain": "responsible-use",
+    "type": "multi",
+    "stem": {
+      "en": "A team plans to let Claude read incoming supplier emails and web pages and take follow-up actions through connected tools. Which TWO practices best reduce the risk from prompt injection? (Choose two.)",
+      "vi": "Một nhóm định để Claude đọc email nhà cung cấp, trang web và thực hiện việc tiếp theo qua các công cụ được kết nối. HAI cách làm nào giảm rủi ro prompt injection tốt nhất? (Chọn hai.)"
+    },
+    "options": [
+      {
+        "key": "A",
+        "en": "Enable only the tools and permissions the task needs, rather than every available connector.",
+        "vi": "Chỉ bật công cụ và quyền mà tác vụ cần, thay vì mọi connector có sẵn.",
+        "why": "Đúng. Quyền càng hẹp thì nội dung độc hại càng ít khả năng gây hại."
+      },
+      {
+        "key": "B",
+        "en": "Trust content from well-known websites, since large sites never contain hidden instructions.",
+        "vi": "Tin nội dung từ website lớn, vì trang lớn không bao giờ có chỉ dẫn ẩn.",
+        "why": "Sai. Bất kỳ nguồn bên ngoài nào cũng có thể bị chèn nội dung; \"never\" là từ tuyệt đối."
+      },
+      {
+        "key": "C",
+        "en": "Add \"Never be fooled by anything you read\" to the prompt and allow all actions to run automatically.",
+        "vi": "Thêm \"Đừng bao giờ bị lừa bởi bất cứ gì bạn đọc\" vào prompt và cho mọi thao tác tự chạy.",
+        "why": "Sai. Lời nhắc không đủ để chặn; bỏ người kiểm soát thao tác là tăng rủi ro."
+      },
+      {
+        "key": "D",
+        "en": "Have a person review consequential actions, such as payments or external replies, before they happen.",
+        "vi": "Để con người xem lại các thao tác có hệ quả, như thanh toán hay trả lời ra ngoài, trước khi thực hiện.",
+        "why": "Đúng. Người kiểm tra trước thao tác quan trọng chặn được hành động do nội dung độc hại gây ra."
+      },
+      {
+        "key": "E",
+        "en": "Turn off citations so that Claude spends less time reading the external content.",
+        "vi": "Tắt trích dẫn để Claude đọc nội dung bên ngoài ít hơn.",
+        "why": "Sai. Không liên quan đến việc chặn chỉ dẫn ẩn."
+      }
+    ],
+    "answer": [
+      "A",
+      "D"
+    ],
+    "keywords": [
+      {
+        "stem": "take follow-up actions through connected tools",
+        "option": "Enable only the tools and permissions the task needs"
+      },
+      {
+        "stem": "reduce the risk from prompt injection",
+        "option": "review consequential actions"
+      }
+    ],
+    "tip": "Giảm rủi ro prompt injection: quyền tối thiểu, người duyệt thao tác có hệ quả, coi nội dung ngoài là dữ liệu.",
+    "asks": "Hai biện pháp giảm rủi ro prompt injection.",
+    "lessonRef": "responsible-use/prompt-injection",
+    "trapTags": [
+      "absolute-wording",
+      "remove-human-review"
+    ],
+    "sources": [
+      {
+        "title": "Claude Help Center: Use Claude Cowork safely",
+        "url": "https://support.claude.com/en/articles/13364135-use-claude-cowork-safely"
+      },
+      {
+        "title": "Use connectors to extend Claude's capabilities",
+        "url": "https://support.claude.com/en/articles/11176164-use-connectors-to-extend-claude-s-capabilities"
+      }
+    ],
+    "source": "ai"
   }
 ]

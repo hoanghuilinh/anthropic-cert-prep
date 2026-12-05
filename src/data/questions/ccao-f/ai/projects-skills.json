@@ -1913,5 +1913,330 @@
       }
     ],
     "source": "ai"
+  },
+  {
+    "id": "ccao-f-ai-151",
+    "cert": "CCAO-F",
+    "domain": "projects-skills",
+    "type": "single",
+    "stem": {
+      "en": "Over a year, members of a sales team have added rules to their shared Project's instructions whenever something went wrong. The instructions now contain about forty rules, and a few contradict each other, such as \"keep proposals under two pages\" and \"always include the full pricing appendix.\" Outputs are unpredictable. What is the best fix?",
+      "vi": "Trong một năm, thành viên nhóm bán hàng cứ thêm quy tắc vào instructions của Project chung mỗi khi có gì sai. Nay instructions có khoảng bốn mươi quy tắc, vài quy tắc mâu thuẫn nhau, như \"đề xuất dưới hai trang\" và \"luôn kèm đầy đủ phụ lục giá.\" Kết quả khó đoán. Cách sửa tốt nhất là gì?"
+    },
+    "options": [
+      {
+        "key": "A",
+        "en": "Rewrite the instructions into a shorter, organized set that resolves the conflicts, then test it.",
+        "vi": "Viết lại instructions thành bộ ngắn gọn, có tổ chức, giải quyết các mâu thuẫn, rồi kiểm thử.",
+        "why": "Đúng. Chỉ dẫn mâu thuẫn buộc Claude phải đoán; gom lại, xử lý xung đột rồi kiểm thử mới ổn định được."
+      },
+      {
+        "key": "B",
+        "en": "Add a new rule at the top saying \"If rules conflict, use your best judgment to decide which one applies.\"",
+        "vi": "Thêm quy tắc mới ở đầu: \"Nếu các quy tắc mâu thuẫn, hãy tự phán đoán quy tắc nào áp dụng.\"",
+        "why": "Sai. Đẩy việc giải quyết mâu thuẫn cho Claude nên kết quả vẫn khó đoán."
+      },
+      {
+        "key": "C",
+        "en": "Move all forty rules into a document in the Project knowledge, so the instructions box stays empty.",
+        "vi": "Chuyển cả bốn mươi quy tắc vào một tài liệu trong knowledge của Project để ô instructions trống.",
+        "why": "Sai. Đổi chỗ để không sửa được mâu thuẫn."
+      },
+      {
+        "key": "D",
+        "en": "Switch the Project to a more capable model, which is better at handling long lists of rules.",
+        "vi": "Đổi Project sang model mạnh hơn, vốn xử lý danh sách quy tắc dài tốt hơn.",
+        "why": "Sai. Model mạnh hơn cũng không thể làm theo hai quy tắc trái ngược nhau."
+      }
+    ],
+    "answer": [
+      "A"
+    ],
+    "keywords": [
+      {
+        "stem": "a few contradict each other",
+        "option": "resolves the conflicts"
+      }
+    ],
+    "tip": "Đề có \"instructions dài, chồng chéo, mâu thuẫn\" thì chọn \"viết lại gọn, giải quyết mâu thuẫn, rồi kiểm thử\".",
+    "asks": "Sửa instructions Project bị phình to và mâu thuẫn.",
+    "lessonRef": "projects-skills/project-instructions",
+    "trapTags": [
+      "wrong-layer",
+      "partial-fix"
+    ],
+    "sources": [
+      {
+        "title": "How can I create and manage projects?",
+        "url": "https://support.claude.com/en/articles/9519177-how-can-i-create-and-manage-projects"
+      },
+      {
+        "title": "Claude Platform documentation: Prompting best practices",
+        "url": "https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices"
+      }
+    ],
+    "source": "ai"
+  },
+  {
+    "id": "ccao-f-ai-152",
+    "cert": "CCAO-F",
+    "domain": "projects-skills",
+    "type": "single",
+    "stem": {
+      "en": "An account manager handles one major client. Her work draws on that client's brief, contract, meeting notes, and past presentations, all of which change over time. A colleague suggests packaging all of this as a Skill. Which option fits her situation best?",
+      "vi": "Một account manager phụ trách một khách hàng lớn. Công việc của cô dựa trên brief, hợp đồng, biên bản họp và các bài thuyết trình cũ của khách hàng đó, và chúng thay đổi theo thời gian. Một đồng nghiệp đề xuất đóng gói tất cả thành một Skill. Lựa chọn nào hợp nhất với tình huống của cô?"
+    },
+    "options": [
+      {
+        "key": "A",
+        "en": "A Skill, because Skills are the right place for any material that is used more than once.",
+        "vi": "Một Skill, vì Skill là nơi phù hợp cho mọi tài liệu được dùng nhiều lần.",
+        "why": "Sai. Skill dành cho quy trình hay cách làm lặp lại, không phải kho tài liệu riêng của một khách hàng."
+      },
+      {
+        "key": "B",
+        "en": "Her personal preferences, so the client details are available in all of her chats.",
+        "vi": "Personal preferences của cô, để chi tiết khách hàng có ở mọi chat.",
+        "why": "Sai. Đưa thông tin khách hàng vào mọi chat, kể cả chat không liên quan."
+      },
+      {
+        "key": "C",
+        "en": "A Project for that client, holding the files and instructions for this ongoing account.",
+        "vi": "Một Project cho khách hàng đó, chứa tệp và instructions cho tài khoản đang theo dõi này.",
+        "why": "Đúng. Project dành cho công việc liên tục gắn với một bộ tài liệu và ngữ cảnh riêng."
+      },
+      {
+        "key": "D",
+        "en": "An incognito chat each time, so the client's confidential files are never kept.",
+        "vi": "Mỗi lần một incognito chat, để tệp mật của khách hàng không bao giờ được giữ lại.",
+        "why": "Sai. Phải tải lại tài liệu mỗi lần và mất ngữ cảnh liên tục cần cho tài khoản."
+      }
+    ],
+    "answer": [
+      "C"
+    ],
+    "keywords": [
+      {
+        "stem": "all of which change over time",
+        "option": "A Project for that client"
+      }
+    ],
+    "tip": "Đề có \"một khách hàng, nhiều tài liệu, công việc liên tục\" thì chọn Project; Skill dành cho quy trình lặp lại.",
+    "asks": "Chọn giữa Project và Skill.",
+    "lessonRef": "projects-skills/what-are-projects",
+    "trapTags": [
+      "wrong-feature"
+    ],
+    "sources": [
+      {
+        "title": "How can I create and manage projects?",
+        "url": "https://support.claude.com/en/articles/9519177-how-can-i-create-and-manage-projects"
+      },
+      {
+        "title": "What are Skills?",
+        "url": "https://support.claude.com/en/articles/12512176-what-are-skills"
+      }
+    ],
+    "source": "ai"
+  },
+  {
+    "id": "ccao-f-ai-153",
+    "cert": "CCAO-F",
+    "domain": "projects-skills",
+    "type": "multi",
+    "stem": {
+      "en": "A quality team maintains a shared Project that answers questions about manufacturing procedures. Which TWO practices best keep its knowledge reliable over time? (Choose two.)",
+      "vi": "Một nhóm chất lượng duy trì Project dùng chung để trả lời câu hỏi về quy trình sản xuất. HAI cách làm nào giữ tài liệu của Project đáng tin cậy lâu dài nhất? (Chọn hai.)"
+    },
+    "options": [
+      {
+        "key": "A",
+        "en": "Add every file that anyone sends to the team, just in case it is useful later.",
+        "vi": "Thêm mọi tệp ai gửi cho nhóm, phòng khi sau này cần.",
+        "why": "Sai. Tài liệu không liên quan làm loãng kết quả truy xuất."
+      },
+      {
+        "key": "B",
+        "en": "Remove a superseded procedure as soon as its new version is added.",
+        "vi": "Gỡ quy trình cũ ngay khi thêm phiên bản mới.",
+        "why": "Đúng. Bản cũ còn lại sẽ khiến Claude có thể trích nhầm."
+      },
+      {
+        "key": "C",
+        "en": "Keep both old and new versions of each procedure so that the history is preserved.",
+        "vi": "Giữ cả bản cũ và bản mới của mỗi quy trình để lưu lịch sử.",
+        "why": "Sai. Lịch sử nên lưu ở hệ thống quản lý tài liệu, không phải trong knowledge Claude dùng để trả lời."
+      },
+      {
+        "key": "D",
+        "en": "Let each member upload their own copy of key procedures for their shift.",
+        "vi": "Để mỗi thành viên tải bản riêng các quy trình chính cho ca của mình.",
+        "why": "Sai. Nhiều bản sao dễ lệch nhau."
+      },
+      {
+        "key": "E",
+        "en": "Give files clear names that show the procedure, version, and effective date.",
+        "vi": "Đặt tên tệp rõ ràng, thể hiện quy trình, phiên bản và ngày hiệu lực.",
+        "why": "Đúng. Tên rõ giúp người duy trì và việc truy xuất tìm đúng tài liệu."
+      }
+    ],
+    "answer": [
+      "B",
+      "E"
+    ],
+    "keywords": [
+      {
+        "stem": "keep its knowledge reliable",
+        "option": "Remove a superseded procedure"
+      },
+      {
+        "stem": "over time",
+        "option": "version, and effective date"
+      }
+    ],
+    "tip": "Giữ knowledge Project đáng tin: gỡ bản cũ khi có bản mới, đặt tên rõ phiên bản và ngày hiệu lực.",
+    "asks": "Hai cách bảo trì knowledge của Project.",
+    "lessonRef": "projects-skills/shared-templates",
+    "trapTags": [
+      "plausible-but-unrelated",
+      "partial-fix"
+    ],
+    "sources": [
+      {
+        "title": "How can I create and manage projects?",
+        "url": "https://support.claude.com/en/articles/9519177-how-can-i-create-and-manage-projects"
+      },
+      {
+        "title": "RAG for projects",
+        "url": "https://support.claude.com/en/articles/11473015-retrieval-augmented-generation-rag-for-projects"
+      }
+    ],
+    "source": "ai"
+  },
+  {
+    "id": "ccao-f-ai-154",
+    "cert": "CCAO-F",
+    "domain": "projects-skills",
+    "type": "single",
+    "stem": {
+      "en": "On a Team plan, an HR specialist creates a Project containing salary bands and performance notes. She later discovers that it is visible to everyone in the organization. Only the three HR partners should have access. What should she do?",
+      "vi": "Trên gói Team, một chuyên viên nhân sự tạo Project chứa khung lương và ghi chú đánh giá hiệu suất. Sau đó cô phát hiện Project hiển thị với mọi người trong tổ chức. Chỉ ba HR partner được quyền truy cập. Cô nên làm gì?"
+    },
+    "options": [
+      {
+        "key": "A",
+        "en": "Rename the Project to something vague so that other employees are less likely to open it.",
+        "vi": "Đổi tên Project thành tên mơ hồ để nhân viên khác ít mở hơn.",
+        "why": "Sai. Dữ liệu vẫn truy cập được; giấu tên không phải kiểm soát quyền."
+      },
+      {
+        "key": "B",
+        "en": "Add a line to the instructions telling Claude to refuse questions from anyone outside HR.",
+        "vi": "Thêm dòng vào instructions bảo Claude từ chối câu hỏi của người ngoài phòng nhân sự.",
+        "why": "Sai. Instructions không phải cơ chế phân quyền; tài liệu vẫn hiển thị."
+      },
+      {
+        "key": "C",
+        "en": "Delete the salary file and keep the rest of the Project visible to the whole organization.",
+        "vi": "Xoá tệp khung lương và để phần còn lại của Project hiển thị cho cả tổ chức.",
+        "why": "Sai. Ghi chú đánh giá hiệu suất vẫn bị lộ."
+      },
+      {
+        "key": "D",
+        "en": "Change the Project's visibility so that it is shared only with the three HR partners.",
+        "vi": "Đổi chế độ hiển thị của Project để chỉ chia sẻ với ba HR partner.",
+        "why": "Đúng. Quyền truy cập phải được giới hạn đúng người bằng cài đặt chia sẻ."
+      }
+    ],
+    "answer": [
+      "D"
+    ],
+    "keywords": [
+      {
+        "stem": "Only the three HR partners should have access",
+        "option": "shared only with the three HR partners"
+      }
+    ],
+    "tip": "Đề có \"Project chứa dữ liệu nhạy cảm đang hiển thị quá rộng\" thì chọn \"đổi cài đặt chia sẻ cho đúng người\".",
+    "asks": "Giới hạn quyền truy cập Project có dữ liệu nhạy cảm.",
+    "lessonRef": "projects-skills/shared-templates",
+    "trapTags": [
+      "partial-fix",
+      "wrong-layer"
+    ],
+    "sources": [
+      {
+        "title": "Manage project visibility and sharing",
+        "url": "https://support.claude.com/en/articles/9519189-manage-project-visibility-and-sharing"
+      },
+      {
+        "title": "Roles and permissions",
+        "url": "https://support.claude.com/en/articles/9267276-roles-and-permissions"
+      }
+    ],
+    "source": "ai"
+  },
+  {
+    "id": "ccao-f-ai-155",
+    "cert": "CCAO-F",
+    "domain": "projects-skills",
+    "type": "single",
+    "stem": {
+      "en": "A team's report-writing Skill includes a template file for the final layout. Claude now uses the Skill when asked for reports, but the reports ignore the template's layout. The Skill's instructions never mention the template. What is the most likely fix?",
+      "vi": "Skill viết báo cáo của một nhóm có kèm tệp mẫu cho bố cục cuối. Claude giờ đã dùng Skill khi được yêu cầu viết báo cáo, nhưng báo cáo bỏ qua bố cục của mẫu. Chỉ dẫn của Skill không hề nhắc đến tệp mẫu. Cách sửa khả dĩ nhất là gì?"
+    },
+    "options": [
+      {
+        "key": "A",
+        "en": "Rewrite the Skill's description, since Claude is clearly not recognizing when the Skill applies.",
+        "vi": "Viết lại mô tả của Skill, vì rõ ràng Claude không nhận ra khi nào Skill áp dụng.",
+        "why": "Sai. Skill đã được dùng; vấn đề nằm ở chỉ dẫn bên trong, không phải mô tả."
+      },
+      {
+        "key": "B",
+        "en": "Update the Skill's instructions to say when and how to use the template file for the final layout.",
+        "vi": "Sửa chỉ dẫn của Skill để nói rõ khi nào và cách dùng tệp mẫu cho bố cục cuối.",
+        "why": "Đúng. Tệp kèm chỉ được dùng đúng khi chỉ dẫn của Skill hướng Claude tới nó."
+      },
+      {
+        "key": "C",
+        "en": "Paste the template into every report request so Claude sees it in the chat as well.",
+        "vi": "Dán mẫu vào mỗi yêu cầu viết báo cáo để Claude thấy cả trong chat.",
+        "why": "Sai. Lặp lại thủ công, bỏ qua lợi ích của Skill."
+      },
+      {
+        "key": "D",
+        "en": "Move the template into a separate Skill so that each Skill only does one job.",
+        "vi": "Chuyển mẫu sang một Skill riêng để mỗi Skill chỉ làm một việc.",
+        "why": "Sai. Skill mới cũng không giải quyết việc chỉ dẫn không nhắc tới mẫu."
+      }
+    ],
+    "answer": [
+      "B"
+    ],
+    "keywords": [
+      {
+        "stem": "The Skill's instructions never mention the template",
+        "option": "say when and how to use the template file"
+      }
+    ],
+    "tip": "Skill được dùng mà bỏ qua tệp kèm thì sửa chỉ dẫn; Skill không được dùng thì sửa mô tả.",
+    "asks": "Sửa Skill bỏ qua tệp kèm theo.",
+    "lessonRef": "projects-skills/skills",
+    "trapTags": [
+      "wrong-layer",
+      "partial-fix"
+    ],
+    "sources": [
+      {
+        "title": "What are Skills?",
+        "url": "https://support.claude.com/en/articles/12512176-what-are-skills"
+      },
+      {
+        "title": "Use Skills in Claude",
+        "url": "https://support.claude.com/en/articles/12512180-use-skills-in-claude"
+      }
+    ],
+    "source": "ai"
   }
 ]

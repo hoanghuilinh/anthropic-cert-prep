@@ -1584,5 +1584,260 @@
       }
     ],
     "source": "ai"
+  },
+  {
+    "id": "ccao-f-ai-165",
+    "cert": "CCAO-F",
+    "domain": "prompting",
+    "type": "single",
+    "stem": {
+      "en": "A team lead has written a reusable prompt that turns sales call notes into follow-up emails, and plans to share it with twenty colleagues. According to Anthropic's prompting guidance, which quick check best tells her whether the prompt is clear enough?",
+      "vi": "Một trưởng nhóm đã viết prompt dùng lại được để biến ghi chú cuộc gọi bán hàng thành email theo dõi, và định chia sẻ cho hai mươi đồng nghiệp. Theo hướng dẫn viết prompt của Anthropic, cách kiểm tra nhanh nào cho biết rõ nhất prompt đã đủ rõ chưa?"
+    },
+    "options": [
+      {
+        "key": "A",
+        "en": "Check that the prompt is as short as possible, since shorter prompts are always clearer.",
+        "vi": "Kiểm tra prompt ngắn nhất có thể, vì prompt ngắn luôn rõ hơn.",
+        "why": "Sai. Ngắn quá có thể thiếu ngữ cảnh; \"always\" là từ tuyệt đối."
+      },
+      {
+        "key": "B",
+        "en": "Show it to a colleague with no background on the task and see whether they would know what to do.",
+        "vi": "Đưa cho một đồng nghiệp không biết gì về việc này và xem họ có biết phải làm gì không.",
+        "why": "Đúng. Nếu người không có bối cảnh thấy khó hiểu, Claude cũng dễ hiểu sai."
+      },
+      {
+        "key": "C",
+        "en": "Ask Claude whether it understands the prompt, and share it if Claude says yes.",
+        "vi": "Hỏi Claude có hiểu prompt không, và chia sẻ nếu Claude nói có.",
+        "why": "Sai. Câu trả lời \"có\" không cho biết output có đúng ý không."
+      },
+      {
+        "key": "D",
+        "en": "Add \"Be clear and professional\" at the end, since that covers most clarity problems.",
+        "vi": "Thêm \"Hãy rõ ràng và chuyên nghiệp\" ở cuối, vì câu đó giải quyết phần lớn vấn đề.",
+        "why": "Sai. Lời nhắc chung không thay cho chỉ dẫn cụ thể."
+      }
+    ],
+    "answer": [
+      "B"
+    ],
+    "keywords": [
+      {
+        "stem": "whether the prompt is clear enough",
+        "option": "a colleague with no background on the task"
+      }
+    ],
+    "tip": "Đề có \"kiểm tra prompt đủ rõ chưa\" thì chọn \"đưa cho người không có bối cảnh đọc thử\".",
+    "asks": "Cách kiểm tra độ rõ ràng của prompt.",
+    "lessonRef": "prompting/audience-and-context",
+    "trapTags": [
+      "absolute-wording",
+      "ai-self-check"
+    ],
+    "sources": [
+      {
+        "title": "Claude Platform documentation: Prompting best practices",
+        "url": "https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices"
+      }
+    ],
+    "source": "ai"
+  },
+  {
+    "id": "ccao-f-ai-166",
+    "cert": "CCAO-F",
+    "domain": "prompting",
+    "type": "multi",
+    "stem": {
+      "en": "A product team has a list of thirty new feature ideas from Claude and now wants Claude's help narrowing them down. Which TWO prompt changes make Claude's evaluation most useful? (Choose two.)",
+      "vi": "Một nhóm sản phẩm có danh sách ba mươi ý tưởng tính năng mới từ Claude và giờ muốn Claude giúp thu hẹp lại. HAI thay đổi prompt nào giúp phần đánh giá của Claude hữu ích nhất? (Chọn hai.)"
+    },
+    "options": [
+      {
+        "key": "A",
+        "en": "Give explicit criteria, such as development cost, time to launch, and fit with this year's goals.",
+        "vi": "Nêu tiêu chí rõ ràng, như chi phí phát triển, thời gian ra mắt và mức phù hợp với mục tiêu năm nay.",
+        "why": "Đúng. Có tiêu chí thì đánh giá mới có căn cứ và so sánh được."
+      },
+      {
+        "key": "B",
+        "en": "Simply ask, \"Which idea is best?\"",
+        "vi": "Chỉ hỏi \"Ý tưởng nào tốt nhất?\"",
+        "why": "Sai. Không có tiêu chí, câu trả lời khó kiểm chứng."
+      },
+      {
+        "key": "C",
+        "en": "Ask Claude to agree with the idea the team already likes most.",
+        "vi": "Nhờ Claude đồng ý với ý tưởng nhóm đang thích nhất.",
+        "why": "Sai. Câu hỏi dẫn dắt, không phải đánh giá."
+      },
+      {
+        "key": "D",
+        "en": "Ask for a ranked shortlist with a short reason for each idea against every criterion.",
+        "vi": "Yêu cầu danh sách rút gọn có xếp hạng, kèm lý do ngắn cho từng ý theo từng tiêu chí.",
+        "why": "Đúng. Lý do theo tiêu chí giúp nhóm kiểm tra và tranh luận được."
+      },
+      {
+        "key": "E",
+        "en": "Ask Claude to rate each idea with a single word, to keep the answer short.",
+        "vi": "Nhờ Claude chấm mỗi ý bằng một từ cho câu trả lời ngắn.",
+        "why": "Sai. Một từ không cho biết lý do."
+      }
+    ],
+    "answer": [
+      "A",
+      "D"
+    ],
+    "keywords": [
+      {
+        "stem": "narrowing them down",
+        "option": "explicit criteria"
+      },
+      {
+        "stem": "most useful",
+        "option": "ranked shortlist"
+      }
+    ],
+    "tip": "Đánh giá ý tưởng: tách khỏi bước brainstorm, nêu tiêu chí, yêu cầu xếp hạng kèm lý do theo tiêu chí.",
+    "asks": "Hai thay đổi prompt cho bước đánh giá ý tưởng.",
+    "lessonRef": "prompting/brainstorming",
+    "trapTags": [
+      "plausible-but-unrelated",
+      "partial-fix"
+    ],
+    "sources": [
+      {
+        "title": "Claude Platform documentation: Prompting best practices",
+        "url": "https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices"
+      },
+      {
+        "title": "My prompt isn't giving me a helpful answer",
+        "url": "https://support.claude.com/en/articles/7996857-my-prompt-isn-t-giving-me-a-helpful-answer"
+      }
+    ],
+    "source": "ai"
+  },
+  {
+    "id": "ccao-f-ai-167",
+    "cert": "CCAO-F",
+    "domain": "prompting",
+    "type": "single",
+    "stem": {
+      "en": "A program officer needs a detailed prompt for evaluating grant applications against a scoring rubric, but she is not sure how to structure it. What is the most effective way to get started?",
+      "vi": "Một chuyên viên chương trình cần một prompt chi tiết để chấm hồ sơ xin tài trợ theo thang điểm, nhưng cô không chắc nên cấu trúc thế nào. Cách bắt đầu hiệu quả nhất là gì?"
+    },
+    "options": [
+      {
+        "key": "A",
+        "en": "Describe the goal, rubric, and output she needs, and ask Claude to draft the prompt, then test it.",
+        "vi": "Mô tả mục tiêu, thang điểm và output cần có, nhờ Claude soạn prompt, rồi kiểm thử.",
+        "why": "Đúng. Claude có thể giúp soạn prompt; người dùng vẫn phải kiểm thử trên dữ liệu thật."
+      },
+      {
+        "key": "B",
+        "en": "Copy a generic prompt template from the internet and use it without changes.",
+        "vi": "Chép một mẫu prompt chung trên mạng và dùng nguyên không sửa.",
+        "why": "Sai. Mẫu chung không có thang điểm và bối cảnh của cô."
+      },
+      {
+        "key": "C",
+        "en": "Write a one-line prompt first and add rules only when a reviewer complains about the scores.",
+        "vi": "Viết prompt một dòng trước, chỉ thêm quy tắc khi người chấm phàn nàn về điểm.",
+        "why": "Sai. Đợi lỗi xảy ra trên hồ sơ thật thay vì chuẩn bị và kiểm thử trước."
+      },
+      {
+        "key": "D",
+        "en": "Ask Claude to score the applications however it thinks best, then build the prompt around its choices.",
+        "vi": "Nhờ Claude chấm hồ sơ theo cách nó cho là tốt nhất, rồi dựng prompt quanh lựa chọn đó.",
+        "why": "Sai. Bỏ qua thang điểm chính thức mà cô phải dùng."
+      }
+    ],
+    "answer": [
+      "A"
+    ],
+    "keywords": [
+      {
+        "stem": "she is not sure how to structure it",
+        "option": "ask Claude to draft the prompt"
+      }
+    ],
+    "tip": "Đề có \"không biết viết prompt phức tạp thế nào\" thì chọn \"mô tả mục tiêu, nhờ Claude soạn prompt, rồi kiểm thử\".",
+    "asks": "Dùng Claude hỗ trợ viết prompt.",
+    "lessonRef": "prompting/iterative-refinement",
+    "trapTags": [
+      "partial-fix",
+      "skip-governance"
+    ],
+    "sources": [
+      {
+        "title": "Claude Platform documentation: Prompt engineering overview",
+        "url": "https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/overview"
+      },
+      {
+        "title": "Claude Platform documentation: Prompting best practices",
+        "url": "https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices"
+      }
+    ],
+    "source": "ai"
+  },
+  {
+    "id": "ccao-f-ai-168",
+    "cert": "CCAO-F",
+    "domain": "prompting",
+    "type": "single",
+    "stem": {
+      "en": "To get a 600-word blog post, a content writer sends Claude twelve separate prompts, one paragraph at a time. The finished post repeats points and the paragraphs do not flow together. What is the better approach?",
+      "vi": "Để có bài blog 600 chữ, một người viết nội dung gửi Claude mười hai prompt riêng, mỗi lần một đoạn. Bài hoàn chỉnh lặp ý và các đoạn không liền mạch. Cách nào tốt hơn?"
+    },
+    "options": [
+      {
+        "key": "A",
+        "en": "Split the post into even smaller pieces, one prompt per sentence, so each part gets full attention.",
+        "vi": "Chia bài nhỏ hơn nữa, mỗi câu một prompt, để phần nào cũng được chú ý.",
+        "why": "Sai. Càng chia nhỏ càng rời rạc."
+      },
+      {
+        "key": "B",
+        "en": "Keep the twelve prompts but ask Claude in each one to avoid repeating earlier paragraphs.",
+        "vi": "Giữ mười hai prompt nhưng mỗi lần bảo Claude tránh lặp các đoạn trước.",
+        "why": "Sai. Mỗi prompt vẫn thiếu cái nhìn toàn bài."
+      },
+      {
+        "key": "C",
+        "en": "Switch to a more capable model so that each paragraph is written to a higher standard.",
+        "vi": "Đổi sang model mạnh hơn để từng đoạn được viết tốt hơn.",
+        "why": "Sai. Vấn đề là cách chia việc, không phải năng lực model."
+      },
+      {
+        "key": "D",
+        "en": "Ask for an outline first, then the whole post in one prompt from that outline, then edit.",
+        "vi": "Yêu cầu dàn ý trước, rồi cả bài trong một prompt theo dàn ý đó, rồi biên tập.",
+        "why": "Đúng. Chia ở các giai đoạn tự nhiên (dàn ý, viết, sửa), không chia quá nhỏ làm mất mạch."
+      }
+    ],
+    "answer": [
+      "D"
+    ],
+    "keywords": [
+      {
+        "stem": "one paragraph at a time",
+        "option": "the whole post in one prompt"
+      }
+    ],
+    "tip": "Đề có \"chia việc quá nhỏ, kết quả rời rạc\" thì chọn \"chia ở giai đoạn tự nhiên: dàn ý → viết cả bài → sửa\".",
+    "asks": "Mức chia nhỏ nhiệm vụ hợp lý.",
+    "lessonRef": "prompting/prompt-chaining",
+    "trapTags": [
+      "overengineering",
+      "wrong-layer"
+    ],
+    "sources": [
+      {
+        "title": "Claude Platform documentation: Prompting best practices",
+        "url": "https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices"
+      }
+    ],
+    "source": "ai"
   }
 ]

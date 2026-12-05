@@ -655,5 +655,129 @@
       }
     ],
     "source": "ai"
+  },
+  {
+    "id": "ccao-f-ai-174",
+    "cert": "CCAO-F",
+    "domain": "ai-fluency",
+    "type": "single",
+    "stem": {
+      "en": "A budget analyst tells Claude: \"First list the assumptions you are making, then estimate costs for each department, and finally flag the three biggest risks.\" In the AI Fluency Framework, which part of Description is she mainly using?",
+      "vi": "Một chuyên viên ngân sách nói với Claude: \"Trước tiên liệt kê các giả định bạn đang dùng, sau đó ước tính chi phí từng phòng, cuối cùng nêu ba rủi ro lớn nhất.\" Trong AI Fluency Framework, cô chủ yếu đang dùng phần nào của Description?"
+    },
+    "options": [
+      {
+        "key": "A",
+        "en": "Process description: guiding the approach and steps Claude should take.",
+        "vi": "Process description: định hướng cách tiếp cận và các bước Claude nên làm.",
+        "why": "Đúng. Nêu trình tự các bước làm việc là Process description."
+      },
+      {
+        "key": "B",
+        "en": "Product description: defining the format, length, and audience of the final output.",
+        "vi": "Product description: xác định định dạng, độ dài và người đọc của output cuối.",
+        "why": "Sai. Cô mô tả các bước làm, không phải hình thức sản phẩm cuối."
+      },
+      {
+        "key": "C",
+        "en": "Performance description: defining how Claude should behave as a collaborator.",
+        "vi": "Performance description: xác định Claude nên cư xử thế nào khi cộng tác.",
+        "why": "Sai. Không có yêu cầu nào về hành vi cộng tác."
+      },
+      {
+        "key": "D",
+        "en": "Diligence: taking responsibility for the outputs that are shared with others.",
+        "vi": "Diligence: chịu trách nhiệm cho output được chia sẻ với người khác.",
+        "why": "Sai. Diligence là năng lực khác."
+      }
+    ],
+    "answer": [
+      "A"
+    ],
+    "keywords": [
+      {
+        "stem": "First list the assumptions you are making",
+        "option": "guiding the approach and steps"
+      }
+    ],
+    "tip": "Description: Product (output là gì), Process (làm theo các bước nào), Performance (Claude cư xử ra sao).",
+    "asks": "Nhận ra Process description.",
+    "lessonRef": "ai-fluency/four-ds",
+    "trapTags": [
+      "plausible-but-unrelated"
+    ],
+    "sources": [
+      {
+        "title": "AI Fluency: Framework & Foundations",
+        "url": "https://academy.claude.com/courses/ai-fluency-framework-foundations"
+      },
+      {
+        "title": "AI Fluency Key Terminology Cheat Sheet",
+        "url": "https://www-cdn.anthropic.com/4286688a2f9d88c74d98f740778a9fc81fb18ba7.pdf"
+      }
+    ],
+    "source": "ai"
+  },
+  {
+    "id": "ccao-f-ai-175",
+    "cert": "CCAO-F",
+    "domain": "ai-fluency",
+    "type": "single",
+    "stem": {
+      "en": "A speechwriter and Claude work back and forth on a keynote: Claude suggests angles and drafts, she pushes back, and together they refine the ideas over many turns. In the AI Fluency Framework, which mode of human-AI interaction is this?",
+      "vi": "Một người viết diễn văn và Claude trao đổi qua lại về một bài phát biểu: Claude gợi ý hướng tiếp cận và bản nháp, cô phản biện, và cùng nhau hoàn thiện ý tưởng qua nhiều lượt. Trong AI Fluency Framework, đây là chế độ tương tác người–AI nào?"
+    },
+    "options": [
+      {
+        "key": "A",
+        "en": "Automation: the AI carries out a defined task based on the human's instructions.",
+        "vi": "Automation: AI thực hiện một tác vụ đã xác định theo chỉ dẫn của con người.",
+        "why": "Sai. Đây không phải giao một việc cố định rồi nhận kết quả."
+      },
+      {
+        "key": "B",
+        "en": "Augmentation: the human and the AI collaborate as thinking partners on the task.",
+        "vi": "Augmentation: con người và AI cộng tác như những người cùng suy nghĩ trong công việc.",
+        "why": "Đúng. Trao đổi qua lại, cùng hoàn thiện ý tưởng là Augmentation."
+      },
+      {
+        "key": "C",
+        "en": "Agency: the AI is set up to act independently on the human's behalf, for example with others.",
+        "vi": "Agency: AI được thiết lập để tự hành động thay con người, chẳng hạn khi làm việc với người khác.",
+        "why": "Sai. Claude không hành động độc lập thay cô."
+      },
+      {
+        "key": "D",
+        "en": "Delegation: deciding which tasks the AI should take on in the first place.",
+        "vi": "Delegation: quyết định ngay từ đầu những việc AI nên đảm nhận.",
+        "why": "Sai. Delegation là một năng lực trong 4D, không phải một chế độ tương tác."
+      }
+    ],
+    "answer": [
+      "B"
+    ],
+    "keywords": [
+      {
+        "stem": "together they refine the ideas over many turns",
+        "option": "collaborate as thinking partners"
+      }
+    ],
+    "tip": "Ba chế độ: Automation (AI làm việc được giao), Augmentation (cùng suy nghĩ, cộng tác), Agency (AI tự hành động thay người).",
+    "asks": "Phân biệt ba chế độ tương tác người–AI.",
+    "lessonRef": "ai-fluency/four-ds",
+    "trapTags": [
+      "plausible-but-unrelated"
+    ],
+    "sources": [
+      {
+        "title": "AI Fluency: Framework & Foundations",
+        "url": "https://academy.claude.com/courses/ai-fluency-framework-foundations"
+      },
+      {
+        "title": "Anthropic: The AI Fluency Framework",
+        "url": "https://www-cdn.anthropic.com/b383cf6baddbfc72fdf8b0ed533a518e2872d531.pdf"
+      }
+    ],
+    "source": "ai"
   }
 ]

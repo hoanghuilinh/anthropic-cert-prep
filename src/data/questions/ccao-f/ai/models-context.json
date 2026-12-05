@@ -831,5 +831,147 @@
       }
     ],
     "source": "ai"
+  },
+  {
+    "id": "ccao-f-ai-172",
+    "cert": "CCAO-F",
+    "domain": "models-context",
+    "type": "single",
+    "stem": {
+      "en": "A team's weekly project summaries come back in a different structure each time. The manager proposes moving everyone to the most capable model to fix this. The current prompt says only, \"Summarize this week's project updates.\" What should the team try first?",
+      "vi": "Bản tóm tắt dự án hằng tuần của một nhóm mỗi lần lại có cấu trúc khác nhau. Quản lý đề xuất chuyển mọi người sang model mạnh nhất để khắc phục. Prompt hiện tại chỉ ghi \"Tóm tắt các cập nhật dự án tuần này.\" Nhóm nên thử điều gì trước?"
+    },
+    "options": [
+      {
+        "key": "A",
+        "en": "Move everyone to the most capable model, since stronger models follow formats more reliably.",
+        "vi": "Chuyển mọi người sang model mạnh nhất, vì model mạnh hơn theo định dạng ổn định hơn.",
+        "why": "Sai. Prompt không nêu định dạng nào để theo; đổi model là sửa sai tầng."
+      },
+      {
+        "key": "B",
+        "en": "Turn on extended thinking so Claude plans the structure more carefully each week.",
+        "vi": "Bật extended thinking để Claude lên cấu trúc cẩn thận hơn mỗi tuần.",
+        "why": "Sai. Suy luận thêm không tạo ra cấu trúc thống nhất khi không có yêu cầu."
+      },
+      {
+        "key": "C",
+        "en": "Use the lightest model, since summaries are simple and speed matters most.",
+        "vi": "Dùng model nhẹ nhất, vì tóm tắt là việc đơn giản và tốc độ quan trọng nhất.",
+        "why": "Sai. Không giải quyết việc thiếu định dạng."
+      },
+      {
+        "key": "D",
+        "en": "Add the required sections and an example summary to the prompt, then compare a few weeks of output.",
+        "vi": "Thêm các mục bắt buộc và một bản tóm tắt mẫu vào prompt, rồi so kết quả vài tuần.",
+        "why": "Đúng. Vấn đề nằm ở prompt; nêu cấu trúc và ví dụ trước khi tính đến đổi model."
+      }
+    ],
+    "answer": [
+      "D"
+    ],
+    "keywords": [
+      {
+        "stem": "The current prompt says only",
+        "option": "Add the required sections and an example summary"
+      }
+    ],
+    "tip": "Đề có \"định dạng không nhất quán, prompt rất sơ sài\" thì chọn \"sửa prompt trước\", chưa đổi model.",
+    "asks": "Sửa đúng tầng trước khi đổi model.",
+    "lessonRef": "models-context/choosing-a-model",
+    "trapTags": [
+      "wrong-layer",
+      "model-mismatch"
+    ],
+    "sources": [
+      {
+        "title": "Claude Platform documentation: Choosing the right model",
+        "url": "https://platform.claude.com/docs/en/about-claude/models/choosing-a-model"
+      },
+      {
+        "title": "Claude Platform documentation: Prompting best practices",
+        "url": "https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices"
+      }
+    ],
+    "source": "ai"
+  },
+  {
+    "id": "ccao-f-ai-173",
+    "cert": "CCAO-F",
+    "domain": "models-context",
+    "type": "single",
+    "stem": {
+      "en": "A writer's single chat about a book manuscript has grown very long, and Claude has started losing track of earlier character decisions. In which order should she move the work to a new chat?",
+      "vi": "Một chat duy nhất của nhà văn về bản thảo sách đã rất dài, và Claude bắt đầu quên các quyết định về nhân vật trước đó. Cô nên chuyển công việc sang chat mới theo thứ tự nào?"
+    },
+    "steps": [
+      {
+        "en": "Start a new chat.",
+        "vi": "Mở chat mới."
+      },
+      {
+        "en": "Ask Claude to summarize the key decisions, open questions, and current status.",
+        "vi": "Nhờ Claude tóm tắt các quyết định chính, câu hỏi còn mở và tình trạng hiện tại."
+      },
+      {
+        "en": "Paste the corrected summary and attach only the latest chapters.",
+        "vi": "Dán bản tóm tắt đã sửa và chỉ đính kèm các chương mới nhất."
+      },
+      {
+        "en": "Review the summary and correct anything wrong or missing.",
+        "vi": "Xem lại bản tóm tắt và sửa chỗ sai hoặc thiếu."
+      },
+      {
+        "en": "Continue writing from where she left off.",
+        "vi": "Viết tiếp từ chỗ đã dừng."
+      }
+    ],
+    "options": [
+      {
+        "key": "A",
+        "en": "2, 1, 4, 3, 5",
+        "vi": "2, 1, 4, 3, 5",
+        "why": "Sai. Mở chat mới (1) trước khi xem lại tóm tắt (4) thì phải quay lại chat cũ để sửa."
+      },
+      {
+        "key": "B",
+        "en": "1, 2, 4, 3, 5",
+        "vi": "1, 2, 4, 3, 5",
+        "why": "Sai. Tóm tắt phải được tạo trong chat cũ, nơi còn đủ ngữ cảnh."
+      },
+      {
+        "key": "C",
+        "en": "2, 4, 1, 3, 5",
+        "vi": "2, 4, 1, 3, 5",
+        "why": "Đúng. Tóm tắt trong chat cũ → xem lại, sửa → mở chat mới → dán tóm tắt và chương mới nhất → viết tiếp."
+      },
+      {
+        "key": "D",
+        "en": "2, 4, 3, 1, 5",
+        "vi": "2, 4, 3, 1, 5",
+        "why": "Sai. Dán tóm tắt (3) trước khi mở chat mới (1) là dán vào chat cũ."
+      }
+    ],
+    "answer": [
+      "C"
+    ],
+    "keywords": [],
+    "tip": "Chuyển chat dài: tóm tắt trong chat cũ → người xem lại → chat mới → dán tóm tắt + tài liệu mới nhất → tiếp tục.",
+    "asks": "Thứ tự chuyển một chat dài sang chat mới.",
+    "lessonRef": "models-context/long-conversations",
+    "trapTags": [
+      "misread-constraint"
+    ],
+    "sources": [
+      {
+        "title": "Context windows",
+        "url": "https://platform.claude.com/docs/en/build-with-claude/context-windows"
+      },
+      {
+        "title": "Usage limit best practices",
+        "url": "https://support.claude.com/en/articles/9797557-usage-limit-best-practices"
+      }
+    ],
+    "source": "ai"
   }
 ]

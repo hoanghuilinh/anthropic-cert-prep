@@ -1611,5 +1611,334 @@
       }
     ],
     "source": "ai"
+  },
+  {
+    "id": "ccao-f-ai-160",
+    "cert": "CCAO-F",
+    "domain": "features",
+    "type": "single",
+    "stem": {
+      "en": "A company on a Team plan wants its sales staff to use a newly requested CRM connector with Claude. In which order should these steps happen?",
+      "vi": "Một công ty dùng gói Team muốn nhân viên bán hàng dùng một connector CRM mới được đề xuất với Claude. Các bước sau nên diễn ra theo thứ tự nào?"
+    },
+    "steps": [
+      {
+        "en": "Each salesperson connects with their own account and reviews the permissions requested.",
+        "vi": "Mỗi nhân viên kết nối bằng tài khoản của mình và xem các quyền được yêu cầu."
+      },
+      {
+        "en": "Confirm that the connector is approved under the company's IT and data policies.",
+        "vi": "Xác nhận connector được phê duyệt theo chính sách CNTT và dữ liệu của công ty."
+      },
+      {
+        "en": "Share short usage guidance with the sales team.",
+        "vi": "Gửi hướng dẫn sử dụng ngắn cho nhóm bán hàng."
+      },
+      {
+        "en": "An admin enables the connector for the organization.",
+        "vi": "Admin bật connector cho tổ chức."
+      },
+      {
+        "en": "Test it on a non-sensitive request to check that it returns the right records.",
+        "vi": "Thử với một yêu cầu không nhạy cảm để kiểm tra nó trả về đúng bản ghi."
+      }
+    ],
+    "options": [
+      {
+        "key": "A",
+        "en": "4, 2, 1, 5, 3",
+        "vi": "4, 2, 1, 5, 3",
+        "why": "Sai. Admin bật connector (4) trước khi xác nhận được phê duyệt (2)."
+      },
+      {
+        "key": "B",
+        "en": "2, 4, 1, 5, 3",
+        "vi": "2, 4, 1, 5, 3",
+        "why": "Đúng. Phê duyệt → admin bật → từng người kết nối, xem quyền → thử yêu cầu không nhạy cảm → hướng dẫn cả nhóm."
+      },
+      {
+        "key": "C",
+        "en": "2, 1, 4, 5, 3",
+        "vi": "2, 1, 4, 5, 3",
+        "why": "Sai. Nhân viên chưa kết nối được (1) khi admin chưa bật connector (4)."
+      },
+      {
+        "key": "D",
+        "en": "2, 4, 3, 1, 5",
+        "vi": "2, 4, 3, 1, 5",
+        "why": "Sai. Hướng dẫn cả nhóm (3) trước khi thử (5) có thể phải sửa lại hướng dẫn."
+      }
+    ],
+    "answer": [
+      "B"
+    ],
+    "keywords": [],
+    "tip": "Triển khai connector: phê duyệt → admin bật → người dùng kết nối, xem quyền → thử an toàn → hướng dẫn.",
+    "asks": "Thứ tự triển khai connector cho tổ chức.",
+    "lessonRef": "features/connectors",
+    "trapTags": [
+      "skip-governance"
+    ],
+    "sources": [
+      {
+        "title": "Use connectors to extend Claude's capabilities",
+        "url": "https://support.claude.com/en/articles/11176164-use-connectors-to-extend-claude-s-capabilities"
+      },
+      {
+        "title": "Roles and permissions",
+        "url": "https://support.claude.com/en/articles/9267276-roles-and-permissions"
+      }
+    ],
+    "source": "ai"
+  },
+  {
+    "id": "ccao-f-ai-161",
+    "cert": "CCAO-F",
+    "domain": "features",
+    "type": "single",
+    "stem": {
+      "en": "A product manager asks Research for \"everything about electric scooters.\" The report is long but too general to help her decide whether to launch scooter rentals in two cities next year. What should she do?",
+      "vi": "Một quản lý sản phẩm yêu cầu Research tìm \"mọi thứ về xe scooter điện.\" Báo cáo dài nhưng quá chung chung, không giúp cô quyết định có ra mắt dịch vụ thuê scooter ở hai thành phố vào năm sau hay không. Cô nên làm gì?"
+    },
+    "options": [
+      {
+        "key": "A",
+        "en": "Run the same request again, since a second Research run usually finds a different set of sources.",
+        "vi": "Chạy lại cùng yêu cầu, vì lần Research thứ hai thường tìm được bộ nguồn khác.",
+        "why": "Sai. Yêu cầu không đổi thì báo cáo vẫn chung chung."
+      },
+      {
+        "key": "B",
+        "en": "Switch to a quick web search, since Research is too slow for business decisions.",
+        "vi": "Chuyển sang web search nhanh, vì Research quá chậm cho quyết định kinh doanh.",
+        "why": "Sai. Câu hỏi nhiều nguồn vẫn hợp với Research; vấn đề là phạm vi."
+      },
+      {
+        "key": "C",
+        "en": "Rerun Research stating the decision, the two cities, the time frame, and the factors she needs.",
+        "vi": "Chạy lại Research nêu rõ quyết định, hai thành phố, khung thời gian và các yếu tố cô cần.",
+        "why": "Đúng. Research cũng cần prompt rõ: mục tiêu, phạm vi và tiêu chí cụ thể."
+      },
+      {
+        "key": "D",
+        "en": "Ask Claude to shorten the existing report to one page without adding anything new.",
+        "vi": "Nhờ Claude rút báo cáo hiện có còn một trang, không thêm gì mới.",
+        "why": "Sai. Ngắn hơn nhưng vẫn không trả lời câu hỏi của cô."
+      }
+    ],
+    "answer": [
+      "C"
+    ],
+    "keywords": [
+      {
+        "stem": "too general to help her decide",
+        "option": "the two cities, the time frame, and the factors she needs"
+      }
+    ],
+    "tip": "Đề có \"báo cáo Research quá chung chung\" thì chọn \"nêu rõ quyết định, phạm vi, thời gian, tiêu chí\".",
+    "asks": "Thu hẹp phạm vi yêu cầu Research.",
+    "lessonRef": "features/research-vs-web-search",
+    "trapTags": [
+      "partial-fix",
+      "wrong-feature"
+    ],
+    "sources": [
+      {
+        "title": "Use Research on Claude",
+        "url": "https://support.claude.com/en/articles/11088861-use-research-on-claude"
+      }
+    ],
+    "source": "ai"
+  },
+  {
+    "id": "ccao-f-ai-162",
+    "cert": "CCAO-F",
+    "domain": "features",
+    "type": "single",
+    "stem": {
+      "en": "A finance assistant uploads the team's existing expense spreadsheet and needs a new column that calculates each claim's tax portion, keeping the original layout. She wants the updated file back. Which request fits best?",
+      "vi": "Một trợ lý tài chính tải lên bảng tính chi phí hiện có của nhóm và cần thêm một cột tính phần thuế của từng khoản, giữ nguyên bố cục gốc. Cô muốn nhận lại tệp đã cập nhật. Yêu cầu nào phù hợp nhất?"
+    },
+    "options": [
+      {
+        "key": "A",
+        "en": "Ask Claude to edit the uploaded file, add the column with a formula, and return the file.",
+        "vi": "Nhờ Claude sửa tệp đã tải lên, thêm cột có công thức và trả lại tệp.",
+        "why": "Đúng. Claude có thể sửa tệp đã tải lên và trả lại tệp; nên kiểm vài dòng kết quả."
+      },
+      {
+        "key": "B",
+        "en": "Ask Claude to list the tax amount for each claim in the chat, so she can type them in herself.",
+        "vi": "Nhờ Claude liệt kê số thuế từng khoản trong chat để cô tự gõ vào.",
+        "why": "Sai. Gõ tay dễ sai và không có công thức."
+      },
+      {
+        "key": "C",
+        "en": "Ask Claude to build a brand-new spreadsheet from scratch based on its own idea of an expense report.",
+        "vi": "Nhờ Claude dựng bảng tính hoàn toàn mới theo ý nó về một báo cáo chi phí.",
+        "why": "Sai. Mất bố cục gốc mà cô cần giữ."
+      },
+      {
+        "key": "D",
+        "en": "Ask Claude to create an artifact chart of the tax amounts to share with the team.",
+        "vi": "Nhờ Claude tạo artifact biểu đồ số thuế để chia sẻ với nhóm.",
+        "why": "Sai. Biểu đồ không phải tệp bảng tính đã cập nhật."
+      }
+    ],
+    "answer": [
+      "A"
+    ],
+    "keywords": [
+      {
+        "stem": "She wants the updated file back",
+        "option": "return the file"
+      }
+    ],
+    "tip": "Đề có \"sửa tệp có sẵn, giữ bố cục, nhận lại tệp\" thì chọn \"Claude sửa tệp đã tải lên và trả lại\".",
+    "asks": "Dùng Claude để sửa một tệp có sẵn.",
+    "lessonRef": "features/code-execution-and-files",
+    "trapTags": [
+      "wrong-feature",
+      "partial-fix"
+    ],
+    "sources": [
+      {
+        "title": "Create and edit files with Claude",
+        "url": "https://support.claude.com/en/articles/12111783-create-and-edit-files-with-claude"
+      }
+    ],
+    "source": "ai"
+  },
+  {
+    "id": "ccao-f-ai-163",
+    "cert": "CCAO-F",
+    "domain": "features",
+    "type": "multi",
+    "stem": {
+      "en": "A department has approved the Gmail and Google Drive connectors. Which TWO tasks benefit most from these connectors? (Choose two.)",
+      "vi": "Một phòng ban đã được duyệt connector Gmail và Google Drive. HAI việc nào hưởng lợi nhiều nhất từ các connector này? (Chọn hai.)"
+    },
+    "options": [
+      {
+        "key": "A",
+        "en": "Summarize this week's unread emails from a key client and list the requests in them.",
+        "vi": "Tóm tắt các email chưa đọc tuần này từ một khách hàng quan trọng và liệt kê các yêu cầu trong đó.",
+        "why": "Đúng. Email nằm trong Gmail; connector cho Claude đọc trực tiếp."
+      },
+      {
+        "key": "B",
+        "en": "Rewrite a paragraph the user has already pasted into the chat.",
+        "vi": "Viết lại một đoạn người dùng đã dán vào chat.",
+        "why": "Sai. Nội dung đã có trong chat."
+      },
+      {
+        "key": "C",
+        "en": "Explain the difference between a budget and a forecast.",
+        "vi": "Giải thích khác biệt giữa ngân sách và dự báo.",
+        "why": "Sai. Câu hỏi kiến thức, không cần dữ liệu nội bộ."
+      },
+      {
+        "key": "D",
+        "en": "Find last quarter's board deck in the shared drive and pull out its key figures.",
+        "vi": "Tìm bộ slide họp hội đồng quý trước trong ổ chung và trích các số liệu chính.",
+        "why": "Đúng. Tài liệu nằm trong Google Drive."
+      },
+      {
+        "key": "E",
+        "en": "Calculate averages from a CSV file the user just uploaded to the chat.",
+        "vi": "Tính trung bình từ tệp CSV người dùng vừa tải lên chat.",
+        "why": "Sai. Tệp đã có trong chat; dùng code execution."
+      }
+    ],
+    "answer": [
+      "A",
+      "D"
+    ],
+    "keywords": [
+      {
+        "stem": "benefit most from these connectors",
+        "option": "unread emails"
+      },
+      {
+        "stem": "approved the Gmail and Google Drive connectors",
+        "option": "in the shared drive"
+      }
+    ],
+    "tip": "Connector hữu ích khi dữ liệu nằm ở dịch vụ khác (email, ổ chung); nội dung đã có trong chat thì không cần.",
+    "asks": "Hai việc cần connector Gmail, Google Drive.",
+    "lessonRef": "features/connectors",
+    "trapTags": [
+      "wrong-feature"
+    ],
+    "sources": [
+      {
+        "title": "Use Google Workspace connectors",
+        "url": "https://support.claude.com/en/articles/10166901-use-google-workspace-connectors"
+      },
+      {
+        "title": "Use connectors to extend Claude's capabilities",
+        "url": "https://support.claude.com/en/articles/11176164-use-connectors-to-extend-claude-s-capabilities"
+      }
+    ],
+    "source": "ai"
+  },
+  {
+    "id": "ccao-f-ai-164",
+    "cert": "CCAO-F",
+    "domain": "features",
+    "type": "single",
+    "stem": {
+      "en": "A compliance officer uses web search to check current rules on cross-border data transfers. Earlier answers cited law-firm blogs and news articles. For this task she wants answers based on official sources. What should she add to her prompt?",
+      "vi": "Một chuyên viên tuân thủ dùng web search để kiểm tra quy định hiện hành về chuyển dữ liệu xuyên biên giới. Các câu trả lời trước trích blog công ty luật và báo chí. Với việc này, cô muốn câu trả lời dựa trên nguồn chính thức. Cô nên thêm gì vào prompt?"
+    },
+    "options": [
+      {
+        "key": "A",
+        "en": "\"Use the most popular websites, since widely read sources are usually the most accurate and current.\"",
+        "vi": "\"Dùng các website phổ biến nhất, vì nguồn nhiều người đọc thường chính xác và cập nhật nhất.\"",
+        "why": "Sai. Phổ biến không có nghĩa là chính thức hay chính xác."
+      },
+      {
+        "key": "B",
+        "en": "\"Answer from your training data instead of searching, to avoid unreliable websites.\"",
+        "vi": "\"Trả lời từ dữ liệu huấn luyện thay vì tìm kiếm, để tránh website không đáng tin.\"",
+        "why": "Sai. Quy định hiện hành có thể đã thay đổi sau dữ liệu huấn luyện."
+      },
+      {
+        "key": "C",
+        "en": "\"Search more websites this time and include at least twenty sources in the answer.\"",
+        "vi": "\"Lần này tìm nhiều website hơn và đưa ít nhất hai mươi nguồn vào câu trả lời.\"",
+        "why": "Sai. Nhiều nguồn hơn không đảm bảo nguồn chính thức."
+      },
+      {
+        "key": "D",
+        "en": "\"Use official regulator and government sources, cite each one, and say if none can be found.\"",
+        "vi": "\"Dùng nguồn chính thức của cơ quan quản lý và chính phủ, trích từng nguồn, và nói rõ nếu không tìm được.\"",
+        "why": "Đúng. Nêu loại nguồn mong muốn và yêu cầu trích dẫn giúp kiểm chứng dễ hơn."
+      }
+    ],
+    "answer": [
+      "D"
+    ],
+    "keywords": [
+      {
+        "stem": "wants answers based on official sources",
+        "option": "Use official regulator and government sources"
+      }
+    ],
+    "tip": "Đề có \"muốn nguồn chính thức khi dùng web search\" thì chọn \"nói rõ loại nguồn và yêu cầu trích dẫn\".",
+    "asks": "Định hướng nguồn khi dùng web search.",
+    "lessonRef": "features/research-vs-web-search",
+    "trapTags": [
+      "plausible-but-unrelated",
+      "outdated-practice"
+    ],
+    "sources": [
+      {
+        "title": "Enable and use web search",
+        "url": "https://support.claude.com/en/articles/10684626-enable-and-use-web-search"
+      }
+    ],
+    "source": "ai"
   }
 ]

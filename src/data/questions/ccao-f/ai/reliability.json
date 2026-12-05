@@ -1779,5 +1779,263 @@
       }
     ],
     "source": "ai"
+  },
+  {
+    "id": "ccao-f-ai-156",
+    "cert": "CCAO-F",
+    "domain": "reliability",
+    "type": "single",
+    "stem": {
+      "en": "Claude summarizes an uploaded staff survey and writes that \"the vast majority of employees prefer hybrid work.\" The HR director needs to quote the result to the executive committee. What should she ask for?",
+      "vi": "Claude tóm tắt một khảo sát nhân viên đã tải lên và viết rằng \"đại đa số nhân viên thích làm việc kết hợp.\" Giám đốc nhân sự cần trích kết quả này cho ban điều hành. Cô nên yêu cầu gì?"
+    },
+    "options": [
+      {
+        "key": "A",
+        "en": "Ask Claude to rewrite the sentence in a more confident and persuasive tone for the executives.",
+        "vi": "Nhờ Claude viết lại câu với giọng tự tin và thuyết phục hơn cho ban điều hành.",
+        "why": "Sai. Giọng văn không làm con số rõ hơn."
+      },
+      {
+        "key": "B",
+        "en": "Ask Claude whether \"vast majority\" is accurate, and use the phrase if it says yes.",
+        "vi": "Hỏi Claude \"đại đa số\" có chính xác không, và dùng cụm đó nếu nó nói có.",
+        "why": "Sai. Để Claude tự xác nhận một cụm từ mơ hồ."
+      },
+      {
+        "key": "C",
+        "en": "Replace \"vast majority\" with \"most,\" which is safer and still accurate enough.",
+        "vi": "Thay \"đại đa số\" bằng \"phần lớn\", an toàn hơn mà vẫn đủ chính xác.",
+        "why": "Sai. Vẫn mơ hồ và chưa kiểm với dữ liệu."
+      },
+      {
+        "key": "D",
+        "en": "Ask for the exact count and percentage from the survey data, plus how many people responded.",
+        "vi": "Yêu cầu số lượng và tỷ lệ chính xác từ dữ liệu khảo sát, kèm số người trả lời.",
+        "why": "Đúng. Số liệu cụ thể từ dữ liệu gốc mới kiểm chứng và trích dẫn được."
+      }
+    ],
+    "answer": [
+      "D"
+    ],
+    "keywords": [
+      {
+        "stem": "the vast majority of employees",
+        "option": "exact count and percentage"
+      }
+    ],
+    "tip": "Đề có \"cụm từ mơ hồ như 'đại đa số'\" sắp dùng chính thức thì chọn \"số liệu chính xác tính từ dữ liệu gốc\".",
+    "asks": "Thay cụm từ định lượng mơ hồ bằng số liệu kiểm chứng được.",
+    "lessonRef": "reliability/verify-against-source",
+    "trapTags": [
+      "ai-self-check",
+      "partial-fix"
+    ],
+    "sources": [
+      {
+        "title": "Claude is providing incorrect or misleading responses",
+        "url": "https://support.claude.com/en/articles/8525154-claude-is-providing-incorrect-or-misleading-responses-what-s-going-on"
+      },
+      {
+        "title": "Create and edit files with Claude",
+        "url": "https://support.claude.com/en/articles/12111783-create-and-edit-files-with-claude"
+      }
+    ],
+    "source": "ai"
+  },
+  {
+    "id": "ccao-f-ai-157",
+    "cert": "CCAO-F",
+    "domain": "reliability",
+    "type": "single",
+    "stem": {
+      "en": "A graduate student asks Claude, with no tools turned on, for ten peer-reviewed studies on remote-work productivity, with authors, years, and DOIs. The list looks complete and properly formatted. She plans to cite the studies in her thesis. What should she do first?",
+      "vi": "Một học viên cao học nhờ Claude, không bật công cụ nào, liệt kê mười nghiên cứu có bình duyệt về năng suất làm việc từ xa, kèm tác giả, năm và DOI. Danh sách trông đầy đủ, định dạng chuẩn. Cô định trích dẫn trong luận văn. Cô nên làm gì trước tiên?"
+    },
+    "options": [
+      {
+        "key": "A",
+        "en": "Look up each study in an academic database or by its DOI to confirm it exists and says what is claimed.",
+        "vi": "Tra từng nghiên cứu trong cơ sở dữ liệu học thuật hoặc qua DOI để xác nhận nó có thật và nói đúng như mô tả.",
+        "why": "Đúng. Claude có thể tạo trích dẫn trông như thật nhưng không tồn tại; phải kiểm từng nguồn."
+      },
+      {
+        "key": "B",
+        "en": "Cite them as given, since a correct DOI format shows that the studies are real.",
+        "vi": "Trích dẫn nguyên như vậy, vì định dạng DOI đúng cho thấy nghiên cứu có thật.",
+        "why": "Sai. Định dạng đúng không chứng minh nguồn tồn tại."
+      },
+      {
+        "key": "C",
+        "en": "Ask Claude to double-check its own list and remove any study it is not sure about.",
+        "vi": "Nhờ Claude tự kiểm lại danh sách và bỏ nghiên cứu nào nó không chắc.",
+        "why": "Sai. Claude tự kiểm không thay được việc tra nguồn thật."
+      },
+      {
+        "key": "D",
+        "en": "Keep only the five most recent studies, since newer references are far less likely to contain any errors.",
+        "vi": "Chỉ giữ năm nghiên cứu gần nhất, vì tài liệu mới ít khả năng có lỗi hơn nhiều.",
+        "why": "Sai. Năm xuất bản không liên quan đến việc nguồn có thật hay không."
+      }
+    ],
+    "answer": [
+      "A"
+    ],
+    "keywords": [
+      {
+        "stem": "with authors, years, and DOIs",
+        "option": "confirm it exists and says what is claimed"
+      }
+    ],
+    "tip": "Đề có \"Claude liệt kê tài liệu tham khảo, không dùng công cụ\" thì chọn \"tra từng nguồn để xác nhận có thật\".",
+    "asks": "Kiểm chứng tài liệu tham khảo do Claude liệt kê.",
+    "lessonRef": "reliability/reducing-hallucinations",
+    "trapTags": [
+      "ai-self-check",
+      "plausible-but-unrelated"
+    ],
+    "sources": [
+      {
+        "title": "Claude is providing incorrect or misleading responses",
+        "url": "https://support.claude.com/en/articles/8525154-claude-is-providing-incorrect-or-misleading-responses-what-s-going-on"
+      },
+      {
+        "title": "Claude Platform documentation: Reduce hallucinations",
+        "url": "https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/reduce-hallucinations"
+      }
+    ],
+    "source": "ai"
+  },
+  {
+    "id": "ccao-f-ai-158",
+    "cert": "CCAO-F",
+    "domain": "reliability",
+    "type": "multi",
+    "stem": {
+      "en": "A strategy team will use Claude's answer to decide between two suppliers, X and Y, and wants a balanced view. Which TWO prompts are the most neutral? (Choose two.)",
+      "vi": "Một nhóm chiến lược sẽ dùng câu trả lời của Claude để chọn giữa hai nhà cung cấp X và Y, và muốn một góc nhìn cân bằng. HAI prompt nào trung lập nhất? (Chọn hai.)"
+    },
+    "options": [
+      {
+        "key": "A",
+        "en": "\"Explain why supplier X is clearly the better choice for us.\"",
+        "vi": "\"Giải thích vì sao nhà cung cấp X rõ ràng là lựa chọn tốt hơn cho chúng tôi.\"",
+        "why": "Sai. Câu hỏi dẫn dắt đã gài sẵn kết luận."
+      },
+      {
+        "key": "B",
+        "en": "\"Compare suppliers X and Y on cost, delivery risk, and contract terms, using the attached quotes.\"",
+        "vi": "\"So sánh nhà cung cấp X và Y về chi phí, rủi ro giao hàng và điều khoản hợp đồng, dựa trên báo giá đính kèm.\"",
+        "why": "Đúng. Nêu tiêu chí cụ thể, không gợi ý bên nào thắng."
+      },
+      {
+        "key": "C",
+        "en": "\"Confirm that switching to supplier Y carries no major risks.\"",
+        "vi": "\"Xác nhận rằng chuyển sang nhà cung cấp Y không có rủi ro lớn nào.\"",
+        "why": "Sai. Yêu cầu xác nhận một kết luận có sẵn."
+      },
+      {
+        "key": "D",
+        "en": "\"What are the main strengths and weaknesses of each supplier, based on the attached quotes?\"",
+        "vi": "\"Điểm mạnh và điểm yếu chính của từng nhà cung cấp là gì, dựa trên báo giá đính kèm?\"",
+        "why": "Đúng. Hỏi cả hai mặt của cả hai bên."
+      },
+      {
+        "key": "E",
+        "en": "\"List the problems with supplier Y so we can explain our decision to stay with X.\"",
+        "vi": "\"Liệt kê vấn đề của nhà cung cấp Y để chúng tôi giải thích quyết định ở lại với X.\"",
+        "why": "Sai. Chỉ tìm luận cứ cho quyết định đã có."
+      }
+    ],
+    "answer": [
+      "B",
+      "D"
+    ],
+    "keywords": [
+      {
+        "stem": "wants a balanced view",
+        "option": "Compare suppliers X and Y"
+      },
+      {
+        "stem": "most neutral",
+        "option": "strengths and weaknesses of each supplier"
+      }
+    ],
+    "tip": "Prompt trung lập: so sánh theo tiêu chí, hỏi cả điểm mạnh lẫn yếu; tránh \"vì sao X tốt hơn\", \"xác nhận không có rủi ro\".",
+    "asks": "Hai prompt không dẫn dắt.",
+    "lessonRef": "reliability/leading-questions",
+    "trapTags": [
+      "plausible-but-unrelated"
+    ],
+    "sources": [
+      {
+        "title": "Claude is providing incorrect or misleading responses",
+        "url": "https://support.claude.com/en/articles/8525154-claude-is-providing-incorrect-or-misleading-responses-what-s-going-on"
+      },
+      {
+        "title": "Claude Platform documentation: Prompting best practices",
+        "url": "https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices"
+      }
+    ],
+    "source": "ai"
+  },
+  {
+    "id": "ccao-f-ai-159",
+    "cert": "CCAO-F",
+    "domain": "reliability",
+    "type": "single",
+    "stem": {
+      "en": "A support prompt that drafts replies has passed testing on English tickets. Next month it will also be used by the company's Vietnam office, where many tickets are in Vietnamese or mix Vietnamese and English. What should the team do before that rollout?",
+      "vi": "Một prompt soạn phản hồi hỗ trợ đã qua kiểm thử với ticket tiếng Anh. Tháng sau văn phòng Việt Nam của công ty cũng sẽ dùng, nơi nhiều ticket viết bằng tiếng Việt hoặc lẫn tiếng Việt và tiếng Anh. Nhóm nên làm gì trước khi triển khai?"
+    },
+    "options": [
+      {
+        "key": "A",
+        "en": "Roll it out as is, since Claude handles many languages and the English tests have already passed.",
+        "vi": "Triển khai nguyên trạng, vì Claude xử lý được nhiều ngôn ngữ và bài thử tiếng Anh đã đạt.",
+        "why": "Sai. Đạt với tiếng Anh không chứng minh đạt với loại đầu vào mới."
+      },
+      {
+        "key": "B",
+        "en": "Translate every Vietnamese ticket into English by hand before sending it to Claude.",
+        "vi": "Dịch tay mọi ticket tiếng Việt sang tiếng Anh trước khi đưa cho Claude.",
+        "why": "Sai. Tốn công và bỏ qua việc kiểm thử với đầu vào thật."
+      },
+      {
+        "key": "C",
+        "en": "Add real Vietnamese and mixed-language tickets to the test set, scored with the same criteria.",
+        "vi": "Thêm ticket tiếng Việt và ticket lẫn ngôn ngữ thật vào bộ thử, chấm theo cùng tiêu chí.",
+        "why": "Đúng. Bộ thử phải đại diện cho đầu vào thực tế mà prompt sẽ gặp."
+      },
+      {
+        "key": "D",
+        "en": "Ask Claude whether it can handle Vietnamese tickets and proceed if it says it can.",
+        "vi": "Hỏi Claude có xử lý được ticket tiếng Việt không và triển khai nếu nó nói được.",
+        "why": "Sai. Lời tự đánh giá không thay được kiểm thử."
+      }
+    ],
+    "answer": [
+      "C"
+    ],
+    "keywords": [
+      {
+        "stem": "mix Vietnamese and English",
+        "option": "mixed-language tickets to the test set"
+      }
+    ],
+    "tip": "Đề có \"prompt sắp dùng cho loại đầu vào mới\" thì chọn \"thêm đầu vào thật loại đó vào bộ thử\".",
+    "asks": "Mở rộng bộ kiểm thử trước khi dùng cho đầu vào mới.",
+    "lessonRef": "reliability/testing-prompts",
+    "trapTags": [
+      "ai-self-check",
+      "misread-constraint"
+    ],
+    "sources": [
+      {
+        "title": "Develop tests",
+        "url": "https://platform.claude.com/docs/en/test-and-evaluate/develop-tests"
+      }
+    ],
+    "source": "ai"
   }
 ]
