@@ -3086,13 +3086,13 @@
       {
         "key": "B",
         "en": "Restate constraints and goals when the focus shifts to a new subtopic.",
-        "vi": "Restate constraints and goals when the focus shifts to a new subtopic.",
+        "vi": "Nhắc lại ràng buộc và mục tiêu khi chuyển sang chủ đề con mới.",
         "why": "Đúng. Nhắc lại ràng buộc và mục tiêu khi chuyển sang chủ đề con mới (B); định kỳ tóm tắt các quyết định đã có để nén trạng thái làm việc (C)."
       },
       {
         "key": "C",
         "en": "Periodically summarize decisions made so far to compress the working state.",
-        "vi": "Periodically summarize decisions made so far to compress the working state.",
+        "vi": "Định kỳ tóm tắt các quyết định đã có để nén trạng thái làm việc.",
         "why": "Đúng. Nhắc lại ràng buộc và mục tiêu khi chuyển sang chủ đề con mới (B); định kỳ tóm tắt các quyết định đã có để nén trạng thái làm việc (C)."
       },
       {
@@ -3112,11 +3112,23 @@
       "B",
       "C"
     ],
-    "keywords": [],
-    "tip": "",
-    "asks": "",
+    "keywords": [
+      {
+        "stem": "keep the conversation productive as it grows",
+        "option": "Restate constraints and goals when the focus shifts"
+      },
+      {
+        "stem": "a long planning conversation",
+        "option": "Periodically summarize decisions made so far"
+      }
+    ],
+    "tip": "Đề có \"giữ hội thoại dài hiệu quả\" thì chọn \"nhắc lại mục tiêu khi đổi chủ đề\" và \"tóm tắt quyết định định kỳ\".",
+    "asks": "Quản lý hội thoại dài.",
     "lessonRef": "models-context/long-conversations",
-    "trapTags": []
+    "trapTags": [
+      "change-everything",
+      "outdated-practice"
+    ]
   },
   {
     "id": "ccao-f-x-052",
@@ -3142,7 +3154,7 @@
       {
         "key": "B",
         "en": "Provide an example of an output that meets the desired standard.",
-        "vi": "Provide an example of an output that meets the desired standard.",
+        "vi": "Đưa ví dụ một output đạt chuẩn mong muốn.",
         "why": "Đúng. Đưa ví dụ một output đạt chuẩn mong muốn (B); thêm mô tả giọng văn cụ thể và đối tượng người đọc cụ thể vào prompt (E)."
       },
       {
@@ -3160,7 +3172,7 @@
       {
         "key": "E",
         "en": "Add a specific tone descriptor and a concrete audience to the prompt.",
-        "vi": "Add a specific tone descriptor and a concrete audience to the prompt.",
+        "vi": "Thêm mô tả giọng văn cụ thể và đối tượng người đọc cụ thể vào prompt.",
         "why": "Đúng. Đưa ví dụ một output đạt chuẩn mong muốn (B); thêm mô tả giọng văn cụ thể và đối tượng người đọc cụ thể vào prompt (E)."
       }
     ],
@@ -3168,11 +3180,23 @@
       "B",
       "E"
     ],
-    "keywords": [],
-    "tip": "",
-    "asks": "",
+    "keywords": [
+      {
+        "stem": "has tone and detail issues",
+        "option": "Provide an example of an output that meets the desired standard"
+      },
+      {
+        "stem": "meaningfully better output",
+        "option": "Add a specific tone descriptor and a concrete audience"
+      }
+    ],
+    "tip": "Đề có \"output sai giọng và thiếu chi tiết\" thì chọn \"đưa ví dụ đạt chuẩn\" và \"nêu giọng văn, người đọc cụ thể\".",
+    "asks": "Cách sửa prompt có tác dụng thật.",
     "lessonRef": "prompting/iterative-refinement",
-    "trapTags": []
+    "trapTags": [
+      "wrong-layer",
+      "partial-fix"
+    ]
   },
   {
     "id": "ccao-f-x-053",
@@ -3185,15 +3209,15 @@
     "domain": "ai-fluency",
     "type": "single",
     "stem": {
-      "en": "You are a senior analyst using Claude to analyze requirements from several stakeholder sources. Which is the correct order of steps? (1) Group related requirements and flag conflicts or ambiguities for stakeholder review. (2) Validate the structured output against the original sources for accuracy and completeness. (3) Submit the consolidated inputs to Claude with a structured extraction prompt. (4) Gather and label the source materials so each requirement can be traced. (5) Document the final requirements set with source traceability and status.",
-      "vi": "Bạn là analyst cấp cao, dùng Claude phân tích yêu cầu từ nhiều nguồn stakeholder. Thứ tự đúng là gì? (1) Nhóm yêu cầu liên quan và đánh dấu mâu thuẫn, mơ hồ để stakeholder xem. (2) Đối chiếu output với nguồn gốc về độ chính xác, đầy đủ. (3) Gửi đầu vào đã gộp cho Claude với prompt trích xuất có cấu trúc. (4) Thu thập và gắn nhãn tài liệu nguồn để truy vết. (5) Ghi lại bộ yêu cầu cuối cùng kèm truy vết và trạng thái."
+      "en": "You are a senior analyst using Claude to analyze requirements from several stakeholder sources. Which is the correct order of steps?",
+      "vi": "Bạn là analyst cấp cao, dùng Claude phân tích yêu cầu từ nhiều nguồn stakeholder. Thứ tự đúng là gì?"
     },
     "options": [
       {
         "key": "A",
         "en": "4, 1, 3, 2, 5",
-        "vi": "Nhóm yêu cầu (1) trước khi trích xuất (3)",
-        "why": "Sai. Chưa có yêu cầu để nhóm."
+        "vi": "4, 1, 3, 2, 5",
+        "why": "Sai. Nhóm yêu cầu (1) trước khi trích xuất (3): chưa có yêu cầu để nhóm."
       },
       {
         "key": "B",
@@ -3204,24 +3228,48 @@
       {
         "key": "C",
         "en": "1, 4, 3, 2, 5",
-        "vi": "Bắt đầu bằng nhóm yêu cầu (1)",
-        "why": "Sai. Chưa có dữ liệu."
+        "vi": "1, 4, 3, 2, 5",
+        "why": "Sai. Bắt đầu bằng nhóm yêu cầu (1): chưa có dữ liệu."
       },
       {
         "key": "D",
         "en": "3, 4, 1, 2, 5",
-        "vi": "Gửi cho Claude (3) trước khi thu thập, gắn nhãn (4)",
-        "why": "Sai. Chưa có đầu vào."
+        "vi": "3, 4, 1, 2, 5",
+        "why": "Sai. Gửi cho Claude (3) trước khi thu thập, gắn nhãn (4): chưa có đầu vào."
       }
     ],
     "answer": [
       "B"
     ],
     "keywords": [],
-    "tip": "",
-    "asks": "",
+    "tip": "Đề có \"phân tích yêu cầu từ nhiều nguồn\" thì chọn \"gom và gắn nhãn nguồn → trích xuất → nhóm, đánh dấu mâu thuẫn → kiểm với nguồn → ghi lại\".",
+    "asks": "Thứ tự phân tích yêu cầu với Claude.",
     "lessonRef": "ai-fluency/delegation",
-    "trapTags": []
+    "trapTags": [
+      "skip-governance"
+    ],
+    "steps": [
+      {
+        "en": "Group related requirements and flag conflicts or ambiguities for stakeholder review.",
+        "vi": "Nhóm yêu cầu liên quan và đánh dấu mâu thuẫn, mơ hồ để stakeholder xem."
+      },
+      {
+        "en": "Validate the structured output against the original sources for accuracy and completeness.",
+        "vi": "Đối chiếu output với nguồn gốc về độ chính xác, đầy đủ."
+      },
+      {
+        "en": "Submit the consolidated inputs to Claude with a structured extraction prompt.",
+        "vi": "Gửi đầu vào đã gộp cho Claude với prompt trích xuất có cấu trúc."
+      },
+      {
+        "en": "Gather and label the source materials so each requirement can be traced.",
+        "vi": "Thu thập và gắn nhãn tài liệu nguồn để truy vết."
+      },
+      {
+        "en": "Document the final requirements set with source traceability and status.",
+        "vi": "Ghi lại bộ yêu cầu cuối cùng kèm truy vết và trạng thái."
+      }
+    ]
   },
   {
     "id": "ccao-f-x-054",
@@ -3241,7 +3289,7 @@
       {
         "key": "A",
         "en": "Change one identifiable element per iteration, capture the change and its effect, and adjust another element only after the first is settled.",
-        "vi": "Change one identifiable element per iteration, capture the change and its effect, and adjust another element only after the first is settled.",
+        "vi": "Mỗi lần chỉ đổi một yếu tố xác định, ghi lại thay đổi và tác động của nó, ổn định xong mới chỉnh yếu tố khác.",
         "why": "Đúng. Mỗi lần chỉ đổi một yếu tố xác định, ghi lại thay đổi và tác động của nó, ổn định xong yếu tố đó mới chỉnh yếu tố khác. Như vậy mới biết thay đổi nào có tác dụng."
       },
       {
@@ -3266,11 +3314,18 @@
     "answer": [
       "A"
     ],
-    "keywords": [],
-    "tip": "",
-    "asks": "",
+    "keywords": [
+      {
+        "stem": "produces the strongest learning across iterations",
+        "option": "Change one identifiable element per iteration"
+      }
+    ],
+    "tip": "Đề có \"lặp prompt sao cho học được nhiều nhất\" thì chọn \"mỗi lần đổi một yếu tố và ghi lại tác động\".",
+    "asks": "Lặp prompt có kiểm soát.",
     "lessonRef": "prompting/iterative-refinement",
-    "trapTags": []
+    "trapTags": [
+      "change-everything"
+    ]
   },
   {
     "id": "ccao-f-x-055",
@@ -3302,7 +3357,7 @@
       {
         "key": "C",
         "en": "Revert to the version of the prompt that produced the closest match and adjust from that baseline.",
-        "vi": "Revert to the version of the prompt that produced the closest match and adjust from that baseline.",
+        "vi": "Quay về bản prompt cho kết quả gần đúng nhất và điều chỉnh tiếp từ mốc đó.",
         "why": "Đúng. Quay về bản prompt cho kết quả gần đúng nhất và điều chỉnh tiếp từ mốc đó."
       },
       {
@@ -3315,11 +3370,18 @@
     "answer": [
       "C"
     ],
-    "keywords": [],
-    "tip": "",
-    "asks": "",
+    "keywords": [
+      {
+        "stem": "The output drifts further from the requested template with each change",
+        "option": "Revert to the version of the prompt that produced the closest match"
+      }
+    ],
+    "tip": "Đề có \"càng sửa càng lệch\" thì chọn \"quay về bản tốt nhất và chỉnh từ đó\".",
+    "asks": "Xử lý khi lặp prompt bị trôi.",
     "lessonRef": "prompting/iterative-refinement",
-    "trapTags": []
+    "trapTags": [
+      "change-everything"
+    ]
   },
   {
     "id": "ccao-f-x-056",
@@ -3332,27 +3394,27 @@
     "domain": "responsible-use",
     "type": "single",
     "stem": {
-      "en": "You are a Claude associate assessing a proposed Claude use case before approving it for your team. Which is the correct order of assessment steps? (1) Compare the use case against the organization's policies and the relevant regulatory considerations. (2) Document the assessment outcome and the rationale for traceability. (3) Identify the audience, decision impact, and reversibility of the outputs. (4) Decide whether the use case proceeds, requires modification, or is declined. (5) Identify the data types involved and whether sensitive data is implicated.",
-      "vi": "Bạn đánh giá một use case Claude được đề xuất trước khi duyệt cho nhóm. Thứ tự đúng là gì? (1) So với chính sách tổ chức và các yếu tố pháp lý liên quan. (2) Ghi lại kết quả và lý do. (3) Xác định người nhận, tác động quyết định và khả năng đảo ngược của output. (4) Quyết định tiến hành, sửa đổi hay từ chối. (5) Xác định loại dữ liệu và có dữ liệu nhạy cảm không."
+      "en": "You are a Claude associate assessing a proposed Claude use case before approving it for your team. Which is the correct order of assessment steps?",
+      "vi": "Bạn đánh giá một use case Claude được đề xuất trước khi duyệt cho nhóm. Thứ tự đúng là gì?"
     },
     "options": [
       {
         "key": "A",
         "en": "1, 3, 5, 4, 2",
-        "vi": "Bắt đầu bằng chính sách (1)",
-        "why": "Sai. Chưa biết tác động và dữ liệu thì chưa biết chính sách nào áp dụng."
+        "vi": "1, 3, 5, 4, 2",
+        "why": "Sai. Bắt đầu bằng chính sách (1): chưa biết tác động và dữ liệu thì chưa biết chính sách nào áp dụng."
       },
       {
         "key": "B",
         "en": "5, 3, 1, 4, 2",
-        "vi": "Bắt đầu bằng dữ liệu (5)",
-        "why": "Sai. Theo key là sai thứ tự; tác động được xác định trước."
+        "vi": "5, 3, 1, 4, 2",
+        "why": "Sai. Xét loại dữ liệu (5) trước khi xác định tác động (3): phải hiểu người nhận và tác động trước."
       },
       {
         "key": "C",
         "en": "3, 1, 5, 4, 2",
-        "vi": "Đối chiếu chính sách (1) trước khi xác định dữ liệu (5)",
-        "why": "Sai. Thiếu thông tin dữ liệu."
+        "vi": "3, 1, 5, 4, 2",
+        "why": "Sai. Đối chiếu chính sách (1) trước khi xác định dữ liệu (5): thiếu thông tin dữ liệu."
       },
       {
         "key": "D",
@@ -3365,10 +3427,34 @@
       "D"
     ],
     "keywords": [],
-    "tip": "",
-    "asks": "",
+    "tip": "Đề có \"đánh giá use case trước khi duyệt\" thì chọn \"tác động → dữ liệu → chính sách → quyết định → ghi lại\".",
+    "asks": "Thứ tự đánh giá use case.",
     "lessonRef": "responsible-use/ai-policy",
-    "trapTags": []
+    "trapTags": [
+      "skip-governance"
+    ],
+    "steps": [
+      {
+        "en": "Compare the use case against the organization's policies and the relevant regulatory considerations.",
+        "vi": "So với chính sách tổ chức và các yếu tố pháp lý liên quan."
+      },
+      {
+        "en": "Document the assessment outcome and the rationale for traceability.",
+        "vi": "Ghi lại kết quả và lý do."
+      },
+      {
+        "en": "Identify the audience, decision impact, and reversibility of the outputs.",
+        "vi": "Xác định người nhận, tác động quyết định và khả năng đảo ngược của output."
+      },
+      {
+        "en": "Decide whether the use case proceeds, requires modification, or is declined.",
+        "vi": "Quyết định tiến hành, sửa đổi hay từ chối."
+      },
+      {
+        "en": "Identify the data types involved and whether sensitive data is implicated.",
+        "vi": "Xác định loại dữ liệu và có dữ liệu nhạy cảm không."
+      }
+    ]
   },
   {
     "id": "ccao-f-x-057",
@@ -3388,13 +3474,13 @@
       {
         "key": "A",
         "en": "the summary format and the audience expectations the summaries must meet",
-        "vi": "the summary format and the audience expectations the summaries must meet",
+        "vi": "Định dạng tóm tắt và kỳ vọng của người đọc mà bản tóm tắt phải đáp ứng",
         "why": "Đúng. Định dạng tóm tắt và kỳ vọng của người đọc (A); thư viện chính sách hiện hành dùng làm nguồn tóm tắt (B). Cả hai trực tiếp phục vụ mục đích Project."
       },
       {
         "key": "B",
         "en": "the current policy library that the summaries are drawn from",
-        "vi": "the current policy library that the summaries are drawn from",
+        "vi": "Thư viện chính sách hiện hành dùng làm nguồn tóm tắt",
         "why": "Đúng. Định dạng tóm tắt và kỳ vọng của người đọc (A); thư viện chính sách hiện hành dùng làm nguồn tóm tắt (B). Cả hai trực tiếp phục vụ mục đích Project."
       },
       {
@@ -3420,11 +3506,23 @@
       "A",
       "B"
     ],
-    "keywords": [],
-    "tip": "",
-    "asks": "",
+    "keywords": [
+      {
+        "stem": "a Project that supports policy summaries",
+        "option": "the summary format and the audience expectations"
+      },
+      {
+        "stem": "appropriate to include in the Project",
+        "option": "the current policy library"
+      }
+    ],
+    "tip": "Đề có \"đưa gì vào Project\" thì chọn \"định dạng, kỳ vọng người đọc\" và \"tài liệu nguồn hiện hành\".",
+    "asks": "Chọn nội dung phù hợp cho Project.",
     "lessonRef": "projects-skills/what-are-projects",
-    "trapTags": []
+    "trapTags": [
+      "plausible-but-unrelated",
+      "misread-constraint"
+    ]
   },
   {
     "id": "ccao-f-x-058",
@@ -3444,7 +3542,7 @@
       {
         "key": "A",
         "en": "Summarize the prior conversation into a concise statement of the current state.",
-        "vi": "Summarize the prior conversation into a concise statement of the current state.",
+        "vi": "Tóm tắt hội thoại trước đó thành một mô tả ngắn gọn về trạng thái hiện tại.",
         "why": "Đúng. Tóm tắt hội thoại trước đó thành một mô tả ngắn gọn về trạng thái hiện tại. Có bản tóm tắt rồi mới mở phiên mới được."
       },
       {
@@ -3469,11 +3567,19 @@
     "answer": [
       "A"
     ],
-    "keywords": [],
-    "tip": "",
-    "asks": "",
+    "keywords": [
+      {
+        "stem": "Which context-management step should be performed first?",
+        "option": "Summarize the prior conversation"
+      }
+    ],
+    "tip": "Đề có \"hội thoại dài, output thiếu nhất quán, bước đầu\" thì chọn \"tóm tắt trạng thái hiện tại\".",
+    "asks": "Bước đầu khi ngữ cảnh quá dài.",
     "lessonRef": "models-context/long-conversations",
-    "trapTags": []
+    "trapTags": [
+      "wrong-layer",
+      "model-mismatch"
+    ]
   },
   {
     "id": "ccao-f-x-059",
@@ -3511,18 +3617,26 @@
       {
         "key": "D",
         "en": "Define explicit criteria for what Claude produces and what the human reviewer must check before approval, documented in the workflow.",
-        "vi": "Define explicit criteria for what Claude produces and what the human reviewer must check before approval, documented in the workflow.",
+        "vi": "Định nghĩa rõ Claude tạo ra gì và người review phải kiểm tra gì trước khi duyệt, ghi vào tài liệu quy trình.",
         "why": "Đúng. Định nghĩa rõ Claude tạo ra gì và người review phải kiểm tra gì trước khi duyệt, ghi vào tài liệu quy trình."
       }
     ],
     "answer": [
       "D"
     ],
-    "keywords": [],
-    "tip": "",
-    "asks": "",
+    "keywords": [
+      {
+        "stem": "The reviewer needs to know what to check",
+        "option": "what the human reviewer must check before approval"
+      }
+    ],
+    "tip": "Đề có \"bàn giao giữa Claude và người review\" thì chọn \"tiêu chí rõ cho cả hai bên, ghi vào quy trình\".",
+    "asks": "Thiết kế điểm bàn giao cho người duyệt.",
     "lessonRef": "responsible-use/human-oversight",
-    "trapTags": []
+    "trapTags": [
+      "ai-self-check",
+      "partial-fix"
+    ]
   },
   {
     "id": "ccao-f-x-060",
@@ -3542,14 +3656,14 @@
       {
         "key": "A",
         "en": "The prompting strategy should be adapted to each task type because one template does not produce equally strong outputs across all tasks.",
-        "vi": "The prompting strategy should be adapted to each task type because one template does not produce equally strong outputs across all tasks.",
+        "vi": "Cách prompt nên điều chỉnh theo từng loại việc, vì một mẫu không cho kết quả tốt như nhau ở mọi việc.",
         "why": "Đúng. Cách prompt nên điều chỉnh theo loại việc, vì một mẫu không cho kết quả tốt như nhau ở mọi việc."
       },
       {
         "key": "B",
         "en": "Task type has no effect on the appropriate prompting strategy, so a single template should perform equally well across every kind of task.",
         "vi": "Loại việc không ảnh hưởng",
-        "why": "Sai. "
+        "why": "Sai. Loại việc ảnh hưởng trực tiếp đến cách prompt; dùng một mẫu cho mọi việc là giả định sai."
       },
       {
         "key": "C",
@@ -3567,11 +3681,18 @@
     "answer": [
       "A"
     ],
-    "keywords": [],
-    "tip": "",
-    "asks": "",
+    "keywords": [
+      {
+        "stem": "the same prompt template for every task regardless of type",
+        "option": "adapted to each task type"
+      }
+    ],
+    "tip": "Đề có \"một mẫu prompt cho mọi việc\" thì chọn \"điều chỉnh cách prompt theo loại việc\".",
+    "asks": "Chọn chiến lược prompt theo loại việc.",
     "lessonRef": "prompting/structure-and-format",
-    "trapTags": []
+    "trapTags": [
+      "absolute-wording"
+    ]
   },
   {
     "id": "ccao-f-x-061",
@@ -3597,7 +3718,7 @@
       {
         "key": "B",
         "en": "a Connector that links to the team's project management workspace under approved scope",
-        "vi": "a Connector that links to the team's project management workspace under approved scope",
+        "vi": "Connector tới workspace quản lý dự án của nhóm trong phạm vi được duyệt",
         "why": "Đúng. Connector tới workspace quản lý dự án của nhóm trong phạm vi được duyệt (B); Connector chỉ đọc tới knowledge base công khai (D). Dữ liệu phù hợp, phạm vi hẹp."
       },
       {
@@ -3609,7 +3730,7 @@
       {
         "key": "D",
         "en": "a read-only Connector that links to the public knowledge base for reference content",
-        "vi": "a read-only Connector that links to the public knowledge base for reference content",
+        "vi": "Connector chỉ đọc tới knowledge base công khai để tham khảo",
         "why": "Đúng. Connector tới workspace quản lý dự án của nhóm trong phạm vi được duyệt (B); Connector chỉ đọc tới knowledge base công khai (D). Dữ liệu phù hợp, phạm vi hẹp."
       },
       {
@@ -3623,11 +3744,23 @@
       "B",
       "D"
     ],
-    "keywords": [],
-    "tip": "",
-    "asks": "",
+    "keywords": [
+      {
+        "stem": "safe and appropriate uses",
+        "option": "under approved scope"
+      },
+      {
+        "stem": "Connector setups",
+        "option": "a read-only Connector that links to the public knowledge base"
+      }
+    ],
+    "tip": "Đề có \"Connector nào an toàn\" thì chọn \"phạm vi được duyệt\" và \"chỉ đọc, dữ liệu công khai\".",
+    "asks": "Phạm vi Connector an toàn.",
     "lessonRef": "features/connectors",
-    "trapTags": []
+    "trapTags": [
+      "misread-constraint",
+      "skip-governance"
+    ]
   },
   {
     "id": "ccao-f-x-062",
@@ -3647,7 +3780,7 @@
       {
         "key": "A",
         "en": "Haiku is fast and lightweight, Sonnet is the balanced default for most everyday work, and Opus is the most capable for complex reasoning at higher latency and cost.",
-        "vi": "Haiku is fast and lightweight, Sonnet is the balanced default for most everyday work, and Opus is the most capable for complex reasoning at higher latency and cost.",
+        "vi": "Haiku nhanh và nhẹ, Sonnet là lựa chọn cân bằng mặc định cho phần lớn việc hằng ngày, Opus mạnh nhất cho suy luận phức tạp với độ trễ và chi phí cao hơn.",
         "why": "Đúng. Haiku nhanh và nhẹ; Sonnet là lựa chọn cân bằng mặc định cho phần lớn việc hằng ngày; Opus mạnh nhất cho suy luận phức tạp, đổi lại độ trễ và chi phí cao hơn."
       },
       {
@@ -3660,7 +3793,7 @@
         "key": "C",
         "en": "All three models offer the same reasoning depth, with the lineup differing only in response speed and cost rather than capability.",
         "vi": "Ba model suy luận như nhau, chỉ khác tốc độ, giá",
-        "why": "Sai. "
+        "why": "Sai. Ba model khác nhau cả về năng lực suy luận, không chỉ tốc độ và chi phí."
       },
       {
         "key": "D",
@@ -3672,11 +3805,18 @@
     "answer": [
       "A"
     ],
-    "keywords": [],
-    "tip": "",
-    "asks": "",
+    "keywords": [
+      {
+        "stem": "three Claude model tiers",
+        "option": "Haiku is fast and lightweight, Sonnet is the balanced default"
+      }
+    ],
+    "tip": "Đề có \"mô tả ba dòng model\" thì chọn \"Haiku nhanh nhẹ, Sonnet cân bằng, Opus mạnh nhất\".",
+    "asks": "Đặc điểm các dòng model.",
     "lessonRef": "models-context/choosing-a-model",
-    "trapTags": []
+    "trapTags": [
+      "model-mismatch"
+    ]
   },
   {
     "id": "ccao-f-x-063",
@@ -3708,7 +3848,7 @@
       {
         "key": "C",
         "en": "Define the report goals, gather inputs per section, draft each section in its own prompt, then synthesize the executive summary from the drafted sections.",
-        "vi": "Define the report goals, gather inputs per section, draft each section in its own prompt, then synthesize the executive summary from the drafted sections.",
+        "vi": "Xác định mục tiêu báo cáo, thu thập đầu vào theo từng phần, soạn mỗi phần bằng một prompt riêng, rồi tổng hợp tóm tắt điều hành từ các phần đã soạn.",
         "why": "Đúng. Xác định mục tiêu báo cáo, thu thập đầu vào theo từng phần, soạn mỗi phần bằng một prompt riêng, rồi tổng hợp phần tóm tắt điều hành từ các phần đã soạn."
       },
       {
@@ -3721,11 +3861,19 @@
     "answer": [
       "C"
     ],
-    "keywords": [],
-    "tip": "",
-    "asks": "",
+    "keywords": [
+      {
+        "stem": "separate data owners and separate source documents",
+        "option": "draft each section in its own prompt, then synthesize the executive summary"
+      }
+    ],
+    "tip": "Đề có \"báo cáo nhiều phần, nguồn riêng\" thì chọn \"soạn từng phần riêng rồi tổng hợp tóm tắt sau\".",
+    "asks": "Phân rã báo cáo nhiều phần.",
     "lessonRef": "prompting/prompt-chaining",
-    "trapTags": []
+    "trapTags": [
+      "overengineering",
+      "partial-fix"
+    ]
   },
   {
     "id": "ccao-f-x-064",
@@ -3757,7 +3905,7 @@
       {
         "key": "C",
         "en": "The prompt’s task statement did not enumerate the three required questions explicitly enough for Claude to address each one in turn.",
-        "vi": "The prompt’s task statement did not enumerate the three required questions explicitly enough for Claude to address each one in turn.",
+        "vi": "Phần nêu tác vụ không liệt kê ba câu hỏi đủ rõ ràng để Claude trả lời lần lượt từng câu.",
         "why": "Đúng. Phần nêu tác vụ không liệt kê ba câu hỏi đủ rõ ràng (ví dụ đánh số) để Claude trả lời lần lượt từng câu."
       },
       {
@@ -3770,11 +3918,18 @@
     "answer": [
       "C"
     ],
-    "keywords": [],
-    "tip": "",
-    "asks": "",
+    "keywords": [
+      {
+        "stem": "listed all three questions in a single paragraph separated by commas",
+        "option": "did not enumerate the three required questions explicitly enough"
+      }
+    ],
+    "tip": "Đề có \"prompt nhiều câu hỏi, Claude chỉ trả lời một\" thì chọn \"liệt kê, đánh số từng câu hỏi\".",
+    "asks": "Nguyên nhân Claude bỏ sót yêu cầu.",
     "lessonRef": "prompting/structure-and-format",
-    "trapTags": []
+    "trapTags": [
+      "plausible-but-unrelated"
+    ]
   },
   {
     "id": "ccao-f-x-065",
@@ -3795,7 +3950,7 @@
         "key": "A",
         "en": "Reuse the same context block across multiple requests to avoid rebuilding it each time.",
         "vi": "Dùng lại cùng một khối ngữ cảnh cho nhiều yêu cầu",
-        "why": "Sai. Sai theo đề vì không quan tâm khối đó có hợp với từng yêu cầu không."
+        "why": "Sai. Dùng lại một khối ngữ cảnh cho mọi yêu cầu mà không xét nó có hợp với từng yêu cầu hay không."
       },
       {
         "key": "B",
@@ -3812,13 +3967,13 @@
       {
         "key": "D",
         "en": "Trim irrelevant material before submitting the request to keep context focused.",
-        "vi": "Trim irrelevant material before submitting the request to keep context focused.",
+        "vi": "Cắt bỏ tài liệu không liên quan trước khi gửi để ngữ cảnh tập trung.",
         "why": "Đúng. Cắt bỏ tài liệu không liên quan trước khi gửi để ngữ cảnh tập trung (D); dùng tiêu đề phần rõ ràng để tách các phần đầu vào (E)."
       },
       {
         "key": "E",
         "en": "Use clear section headers to separate different parts of the input material.",
-        "vi": "Use clear section headers to separate different parts of the input material.",
+        "vi": "Dùng tiêu đề phần rõ ràng để tách các phần đầu vào.",
         "why": "Đúng. Cắt bỏ tài liệu không liên quan trước khi gửi để ngữ cảnh tập trung (D); dùng tiêu đề phần rõ ràng để tách các phần đầu vào (E)."
       }
     ],
@@ -3826,11 +3981,22 @@
       "D",
       "E"
     ],
-    "keywords": [],
-    "tip": "",
-    "asks": "",
+    "keywords": [
+      {
+        "stem": "effective use of the context window",
+        "option": "Trim irrelevant material before submitting the request"
+      },
+      {
+        "stem": "context-window practices",
+        "option": "Use clear section headers to separate different parts"
+      }
+    ],
+    "tip": "Đề có \"dùng context window hiệu quả\" thì chọn \"cắt phần không liên quan\" và \"tách nguồn bằng tiêu đề\".",
+    "asks": "Tổ chức đầu vào trong context window.",
     "lessonRef": "models-context/long-conversations",
-    "trapTags": []
+    "trapTags": [
+      "plausible-but-unrelated"
+    ]
   },
   {
     "id": "ccao-f-x-066",
@@ -3868,18 +4034,25 @@
       {
         "key": "D",
         "en": "Provide the organization's glossary and instruct Claude to use only those terms throughout the response.",
-        "vi": "Provide the organization's glossary and instruct Claude to use only those terms throughout the response.",
+        "vi": "Cung cấp bảng thuật ngữ của tổ chức và yêu cầu Claude chỉ dùng các thuật ngữ đó trong toàn bộ câu trả lời.",
         "why": "Đúng. Cung cấp bảng thuật ngữ của tổ chức và yêu cầu Claude chỉ dùng các thuật ngữ đó trong toàn bộ câu trả lời."
       }
     ],
     "answer": [
       "D"
     ],
-    "keywords": [],
-    "tip": "",
-    "asks": "",
+    "keywords": [
+      {
+        "stem": "does not match your organization’s glossary",
+        "option": "Provide the organization's glossary"
+      }
+    ],
+    "tip": "Đề có \"thuật ngữ không khớp chuẩn tổ chức\" thì chọn \"đưa bảng thuật ngữ và yêu cầu chỉ dùng nó\".",
+    "asks": "Sửa có mục tiêu theo chuẩn thuật ngữ.",
     "lessonRef": "prompting/iterative-refinement",
-    "trapTags": []
+    "trapTags": [
+      "plausible-but-unrelated"
+    ]
   },
   {
     "id": "ccao-f-x-067",
@@ -3899,7 +4072,7 @@
       {
         "key": "A",
         "en": "a redacted job description that the model will adapt for a posting",
-        "vi": "a redacted job description that the model will adapt for a posting",
+        "vi": "Bản mô tả công việc đã che thông tin để Claude chỉnh thành tin tuyển dụng",
         "why": "Đúng. Bản mô tả công việc đã che thông tin để Claude chỉnh thành tin tuyển dụng (A); bản tóm tắt chính sách HR đã ẩn danh để Claude diễn đạt lại (E). Không có dữ liệu cá nhân nhạy cảm."
       },
       {
@@ -3923,7 +4096,7 @@
       {
         "key": "E",
         "en": "an anonymized summary of an HR policy that the model will rephrase",
-        "vi": "an anonymized summary of an HR policy that the model will rephrase",
+        "vi": "Bản tóm tắt chính sách HR đã ẩn danh để Claude diễn đạt lại",
         "why": "Đúng. Bản mô tả công việc đã che thông tin để Claude chỉnh thành tin tuyển dụng (A); bản tóm tắt chính sách HR đã ẩn danh để Claude diễn đạt lại (E). Không có dữ liệu cá nhân nhạy cảm."
       }
     ],
@@ -3931,11 +4104,22 @@
       "A",
       "E"
     ],
-    "keywords": [],
-    "tip": "",
-    "asks": "",
+    "keywords": [
+      {
+        "stem": "appropriate to include in a Claude prompt for a routine task",
+        "option": "a redacted job description"
+      },
+      {
+        "stem": "data items proposed for inclusion",
+        "option": "an anonymized summary of an HR policy"
+      }
+    ],
+    "tip": "Đề có \"dữ liệu HR nào được đưa vào prompt\" thì chọn \"đã che hoặc ẩn danh, không có dữ liệu cá nhân\".",
+    "asks": "Tối thiểu dữ liệu HR trong prompt.",
     "lessonRef": "responsible-use/data-minimization",
-    "trapTags": []
+    "trapTags": [
+      "misread-constraint"
+    ]
   },
   {
     "id": "ccao-f-x-068",
@@ -3973,18 +4157,26 @@
       {
         "key": "D",
         "en": "Flag the conflicts in the requirements document, document the source for each side, and route the conflicts back to the originating stakeholders for resolution.",
-        "vi": "Flag the conflicts in the requirements document, document the source for each side, and route the conflicts back to the originating stakeholders for resolution.",
+        "vi": "Đánh dấu mâu thuẫn trong tài liệu yêu cầu, ghi nguồn của từng bên, và chuyển lại cho chính các stakeholder đó giải quyết.",
         "why": "Đúng. Đánh dấu mâu thuẫn trong tài liệu yêu cầu, ghi nguồn của từng bên, và chuyển lại cho chính các stakeholder đó giải quyết."
       }
     ],
     "answer": [
       "D"
     ],
-    "keywords": [],
-    "tip": "",
-    "asks": "",
+    "keywords": [
+      {
+        "stem": "Three requirements appear to conflict",
+        "option": "route the conflicts back to the originating stakeholders for resolution"
+      }
+    ],
+    "tip": "Đề có \"yêu cầu mâu thuẫn giữa các stakeholder\" thì chọn \"đánh dấu, ghi nguồn, trả về stakeholder quyết\".",
+    "asks": "Xử lý yêu cầu mâu thuẫn.",
     "lessonRef": "reliability/verify-against-source",
-    "trapTags": []
+    "trapTags": [
+      "remove-human-review",
+      "ai-self-check"
+    ]
   },
   {
     "id": "ccao-f-x-069",
@@ -4016,7 +4208,7 @@
       {
         "key": "C",
         "en": "Modify the system prompt to instruct the assistant to make reasonable assumptions from available context, state those assumptions explicitly, and offer to adjust if the interpretation is wrong.",
-        "vi": "Modify the system prompt to instruct the assistant to make reasonable assumptions from available context, state those assumptions explicitly, and offer to adjust if the interpretation is wrong.",
+        "vi": "Sửa system prompt để trợ lý đưa ra giả định hợp lý từ ngữ cảnh có sẵn, nói rõ giả định đó, và đề nghị điều chỉnh nếu hiểu sai.",
         "why": "Đúng. Sửa system prompt: bảo trợ lý đưa ra giả định hợp lý từ ngữ cảnh có sẵn, nói rõ giả định đó, và đề nghị điều chỉnh nếu hiểu sai. Người dùng nhận được giá trị ngay mà vẫn sửa được."
       },
       {
@@ -4029,11 +4221,19 @@
     "answer": [
       "C"
     ],
-    "keywords": [],
-    "tip": "",
-    "asks": "",
+    "keywords": [
+      {
+        "stem": "40% conversation abandonment rate after these multi-question responses",
+        "option": "make reasonable assumptions from available context, state those assumptions explicitly"
+      }
+    ],
+    "tip": "Đề có \"hỏi lại quá nhiều khiến người dùng bỏ đi\" thì chọn \"đưa giả định hợp lý, nói rõ, mời chỉnh\".",
+    "asks": "Xử lý yêu cầu mơ hồ mà không gây phiền.",
     "lessonRef": "prompting/structure-and-format",
-    "trapTags": []
+    "trapTags": [
+      "overengineering",
+      "partial-fix"
+    ]
   },
   {
     "id": "ccao-f-x-070",
@@ -4065,7 +4265,7 @@
       {
         "key": "C",
         "en": "Specify the task scope, the required output format, the audience, and the relevant constraints with sufficient clarity that the prompt produces a useful, reliable output on the next run.",
-        "vi": "Specify the task scope, the required output format, the audience, and the relevant constraints with sufficient clarity that the prompt produces a useful, reliable output on the next run.",
+        "vi": "Nêu phạm vi tác vụ, định dạng output, người đọc và các ràng buộc liên quan đủ rõ để lần chạy sau cho output hữu ích, tin cậy.",
         "why": "Đúng. Nêu phạm vi tác vụ, định dạng output, người đọc và các ràng buộc liên quan đủ rõ để lần chạy sau cho output hữu ích, tin cậy."
       },
       {
@@ -4078,11 +4278,18 @@
     "answer": [
       "C"
     ],
-    "keywords": [],
-    "tip": "",
-    "asks": "",
+    "keywords": [
+      {
+        "stem": "applying the AI Fluency Framework Description competency",
+        "option": "Specify the task scope, the required output format, the audience, and the relevant constraints"
+      }
+    ],
+    "tip": "Đề có \"Description\" thì chọn \"nêu rõ phạm vi, định dạng, người đọc, ràng buộc\".",
+    "asks": "Áp dụng năng lực Description.",
     "lessonRef": "ai-fluency/four-ds",
-    "trapTags": []
+    "trapTags": [
+      "partial-fix"
+    ]
   },
   {
     "id": "ccao-f-x-071",
@@ -4109,7 +4316,7 @@
         "key": "B",
         "en": "State Claude's role, the brand-voice attributes, and the audience; leave terminology to a glossary in the Project knowledge base rather than in the custom instructions.",
         "vi": "Để thuật ngữ trong knowledge base, không ghi trong instructions",
-        "why": "Sai. Sai theo đề vì không yêu cầu bắt buộc khớp thuật ngữ, thiếu ràng buộc giọng văn."
+        "why": "Sai. Không yêu cầu bắt buộc khớp thuật ngữ và thiếu ràng buộc giọng văn, nên các người viết vẫn ra kết quả khác nhau."
       },
       {
         "key": "C",
@@ -4120,18 +4327,25 @@
       {
         "key": "D",
         "en": "State Claude's role, summarize the brand-voice attributes, name the audience, list tone constraints, and require alignment with the brand's terminology.",
-        "vi": "State Claude's role, summarize the brand-voice attributes, name the audience, list tone constraints, and require alignment with the brand's terminology.",
+        "vi": "Nêu vai trò của Claude, tóm tắt đặc điểm giọng thương hiệu, nêu người đọc, liệt kê ràng buộc giọng văn, và yêu cầu khớp thuật ngữ thương hiệu.",
         "why": "Đúng. Nêu vai trò của Claude, tóm tắt các đặc điểm giọng thương hiệu, nêu người đọc, liệt kê ràng buộc giọng văn, và yêu cầu khớp với thuật ngữ thương hiệu. Đặc tả đầy đủ ở cấp Project thì mọi chat đều theo."
       }
     ],
     "answer": [
       "D"
     ],
-    "keywords": [],
-    "tip": "",
-    "asks": "",
+    "keywords": [
+      {
+        "stem": "outputs need to be consistent across writers and chats",
+        "option": "list tone constraints, and require alignment with the brand's terminology"
+      }
+    ],
+    "tip": "Đề có \"nhiều người viết cần output nhất quán\" thì chọn \"instructions đủ vai trò, giọng, người đọc, ràng buộc, thuật ngữ\".",
+    "asks": "Viết Project instructions cho nhất quán.",
     "lessonRef": "projects-skills/project-instructions",
-    "trapTags": []
+    "trapTags": [
+      "partial-fix"
+    ]
   },
   {
     "id": "ccao-f-x-072",
@@ -4151,14 +4365,14 @@
       {
         "key": "A",
         "en": "factual accuracy of the claims made against the supplied source material",
-        "vi": "factual accuracy of the claims made against the supplied source material",
+        "vi": "Độ chính xác của các khẳng định so với tài liệu nguồn được cung cấp",
         "why": "Đúng. Độ chính xác của các khẳng định so với tài liệu nguồn (A) và mức khớp với định dạng, độ dài đã yêu cầu (E). Hai tiêu chí này gắn trực tiếp với tác vụ."
       },
       {
         "key": "B",
         "en": "consistency of the writing style with the organization’s established tone guidelines",
         "vi": "Khớp giọng văn với hướng dẫn của tổ chức",
-        "why": "Sai. Theo key là không chọn, vì đề không nêu yêu cầu giọng văn cho brief này (có thể tranh luận)."
+        "why": "Sai. Đề không nêu yêu cầu về giọng văn cho bản brief này, nên đây không phải tiêu chí gắn với tác vụ."
       },
       {
         "key": "C",
@@ -4175,7 +4389,7 @@
       {
         "key": "E",
         "en": "alignment of the output with the requested format and length constraints",
-        "vi": "alignment of the output with the requested format and length constraints",
+        "vi": "Mức khớp của output với định dạng và giới hạn độ dài đã yêu cầu",
         "why": "Đúng. Độ chính xác của các khẳng định so với tài liệu nguồn (A) và mức khớp với định dạng, độ dài đã yêu cầu (E). Hai tiêu chí này gắn trực tiếp với tác vụ."
       }
     ],
@@ -4183,11 +4397,23 @@
       "A",
       "E"
     ],
-    "keywords": [],
-    "tip": "",
-    "asks": "",
+    "keywords": [
+      {
+        "stem": "valid for evaluating a Claude-generated brief",
+        "option": "factual accuracy of the claims made against the supplied source material"
+      },
+      {
+        "stem": "evaluation criteria proposed",
+        "option": "alignment of the output with the requested format and length constraints"
+      }
+    ],
+    "tip": "Đề có \"tiêu chí đánh giá output\" thì chọn \"đúng với nguồn\" và \"khớp yêu cầu đã nêu\".",
+    "asks": "Chọn tiêu chí đánh giá gắn với tác vụ.",
     "lessonRef": "reliability/testing-prompts",
-    "trapTags": []
+    "trapTags": [
+      "plausible-but-unrelated",
+      "misread-constraint"
+    ]
   },
   {
     "id": "ccao-f-x-073",
@@ -4213,7 +4439,7 @@
       {
         "key": "B",
         "en": "The request requires multiple distinct outputs: a process map, supporting materials, and a measurement plan.",
-        "vi": "The request requires multiple distinct outputs: a process map, supporting materials, and a measurement plan.",
+        "vi": "Yêu cầu cần nhiều output khác nhau: bản đồ quy trình, tài liệu hỗ trợ và kế hoạch đo lường.",
         "why": "Đúng. Yêu cầu cần nhiều output khác nhau: bản đồ quy trình, tài liệu hỗ trợ và kế hoạch đo lường. Nhiều output riêng biệt thì nên tách."
       },
       {
@@ -4232,11 +4458,18 @@
     "answer": [
       "B"
     ],
-    "keywords": [],
-    "tip": "",
-    "asks": "",
+    "keywords": [
+      {
+        "stem": "most strongly indicates decomposition will help",
+        "option": "multiple distinct outputs"
+      }
+    ],
+    "tip": "Đề có \"khi nào nên chia nhỏ yêu cầu\" thì chọn \"khi cần nhiều output khác nhau\".",
+    "asks": "Dấu hiệu cần phân rã tác vụ.",
     "lessonRef": "prompting/prompt-chaining",
-    "trapTags": []
+    "trapTags": [
+      "misread-constraint"
+    ]
   },
   {
     "id": "ccao-f-x-074",
@@ -4262,7 +4495,7 @@
       {
         "key": "B",
         "en": "Identify the steps that contribute most to time, cost, or quality issues.",
-        "vi": "Identify the steps that contribute most to time, cost, or quality issues.",
+        "vi": "Xác định các bước gây nhiều vấn đề nhất về thời gian, chi phí hoặc chất lượng.",
         "why": "Đúng. Đo chất lượng, thời gian, chi phí của quy trình hiện tại qua các lần chạy gần đây (D) và xác định bước gây nhiều vấn đề nhất (B). Có số liệu và điểm nghẽn rồi mới sửa."
       },
       {
@@ -4274,7 +4507,7 @@
       {
         "key": "D",
         "en": "Measure the current workflow's quality, time, and cost across recent runs.",
-        "vi": "Measure the current workflow's quality, time, and cost across recent runs.",
+        "vi": "Đo chất lượng, thời gian và chi phí của quy trình hiện tại qua các lần chạy gần đây.",
         "why": "Đúng. Đo chất lượng, thời gian, chi phí của quy trình hiện tại qua các lần chạy gần đây (D) và xác định bước gây nhiều vấn đề nhất (B). Có số liệu và điểm nghẽn rồi mới sửa."
       },
       {
@@ -4288,11 +4521,22 @@
       "B",
       "D"
     ],
-    "keywords": [],
-    "tip": "",
-    "asks": "",
+    "keywords": [
+      {
+        "stem": "complete the diagnostic steps",
+        "option": "Identify the steps that contribute most to time, cost, or quality issues"
+      },
+      {
+        "stem": "BEFORE changing the recurring workflow",
+        "option": "Measure the current workflow's quality, time, and cost"
+      }
+    ],
+    "tip": "Đề có \"chẩn đoán trước khi tối ưu\" thì chọn \"đo hiện trạng\" và \"tìm bước gây vấn đề\".",
+    "asks": "Chẩn đoán trước khi tối ưu.",
     "lessonRef": "ai-fluency/delegation",
-    "trapTags": []
+    "trapTags": [
+      "change-everything"
+    ]
   },
   {
     "id": "ccao-f-x-075",
@@ -4330,18 +4574,26 @@
       {
         "key": "D",
         "en": "Stop using the output, document the issue including the prompt and the source, and report it through the documented governance or incident channel.",
-        "vi": "Stop using the output, document the issue including the prompt and the source, and report it through the documented governance or incident channel.",
+        "vi": "Ngừng dùng output, ghi lại sự việc kèm prompt và nguồn, và báo qua kênh quản trị hoặc kênh sự cố đã quy định.",
         "why": "Đúng. Ngừng dùng output, ghi lại sự việc (kèm prompt và nguồn), và báo qua kênh quản trị hoặc kênh sự cố đã quy định."
       }
     ],
     "answer": [
       "D"
     ],
-    "keywords": [],
-    "tip": "",
-    "asks": "",
+    "keywords": [
+      {
+        "stem": "repeated a confidential financial figure",
+        "option": "report it through the documented governance or incident channel"
+      }
+    ],
+    "tip": "Đề có \"output có thể lộ dữ liệu hạn chế\" thì chọn \"ngừng dùng, ghi lại, báo qua kênh sự cố\".",
+    "asks": "Xử lý sự cố dữ liệu hạn chế.",
     "lessonRef": "responsible-use/ai-policy",
-    "trapTags": []
+    "trapTags": [
+      "skip-governance",
+      "partial-fix"
+    ]
   },
   {
     "id": "ccao-f-x-076",
