@@ -2,10 +2,10 @@
 
 > File này do `npm run enrich:progress` tạo ra. Đừng sửa tay; chạy lại lệnh sau mỗi lô.
 
-- Đã xong: **695/810** câu (86%).
-- Các khoảng đã xong: 1–695.
-- Câu tiếp theo cần làm: **696**.
-- Theo domain: prompting 125, projects-skills 115, responsible-use 108, reliability 99, ai-fluency 97, features 94, models-context 57.
+- Đã xong: **720/810** câu (89%).
+- Các khoảng đã xong: 1–720.
+- Câu tiếp theo cần làm: **721**.
+- Theo domain: prompting 128, projects-skills 120, responsible-use 112, reliability 104, ai-fluency 100, features 97, models-context 59.
 
 | Khoảng | Đã xong | Trạng thái |
 |---|---|---|
@@ -22,7 +22,7 @@
 | 501–550 | 50/50 | xong |
 | 551–600 | 50/50 | xong |
 | 601–650 | 50/50 | xong |
-| 651–700 | 45/50 | đang làm |
-| 701–750 | 0/50 |  |
+| 651–700 | 50/50 | xong |
+| 701–750 | 20/50 | đang làm |
 | 751–800 | 0/50 |  |
 | 801–810 | 0/10 |  |
