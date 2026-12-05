@@ -89,7 +89,7 @@ Thêm: **lint sạch** (`c0da8ae`): đọc localStorage qua hook `useSyncExterna
 - **Khi thêm khoá localStorage mới:** ghi qua `writeJSON` (để có thời điểm sửa và được đồng bộ); nếu là danh sách cộng dồn thì thêm quy tắc gộp trong `syncMerge.ts`.
 - **Đã kiểm tra:** RLS chặn khách chưa đăng nhập (gọi thẳng API); luồng hai máy chạy thử bằng Playwright với phiên giả và Supabase giả lập (A đẩy, B kéo và gộp, B trả lời sai thì tự đẩy, A thấy). Linh đã đăng nhập bằng email thật và đồng bộ thành công trên web thật (lần đầu báo lỗi vì thiếu dòng `grant`, đã chạy lại `supabase/progress.sql`). Lỗi đồng bộ hiện ngay trong hộp Đồng bộ (thông báo của Supabase).
 - **Quyết định (Linh, 2026-12-05):** web không bắt đăng nhập; chưa đăng nhập thì học bình thường, lưu trên máy. Đăng nhập là để lưu vào tài khoản và dùng trên nhiều máy. Giao diện theo kiểu phổ biến (nút Đăng nhập, menu tài khoản), không có nút "Đồng bộ" riêng.
-- **Đăng nhập Google:** code đã có; cần tạo OAuth client trên Google Cloud và bật provider Google trong Supabase (Authentication → Sign In / Providers), redirect URI `https://bongvttwpjqdohqztxve.supabase.co/auth/v1/callback`.
+- **Đăng nhập Google:** đã bật (2026-12-05). OAuth client loại Web application trong project Google Cloud `anthropic-cert-prep` của Linh (app `CertPrep`, chỉ xin email và profile), JavaScript origin là web thật, redirect URI `https://bongvttwpjqdohqztxve.supabase.co/auth/v1/callback`; Client ID và secret nhập trong Supabase (Authentication → Sign In / Providers → Google). Client secret không lưu ở repo.
 - **Gói miễn phí:** project tạm dừng sau khoảng một tuần không dùng (vào dashboard khôi phục); email đăng nhập mặc định bị giới hạn số thư mỗi giờ.
 
 ## 3. Quyết định đã chốt
