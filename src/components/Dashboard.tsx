@@ -16,6 +16,7 @@ import { Card, CardContent, CardDescription, CardFooter, CardHeader, CardTitle }
 import { Progress } from "@/components/ui/progress.tsx";
 import { Skeleton } from "@/components/ui/skeleton.tsx";
 import { useCardDueCount, useDueCount } from "./DueCount.tsx";
+import { CertLogo } from "./BrandLogo.tsx";
 import { LoginNudge } from "./LoginNudge.tsx";
 import { PageHeader, SectionTitle } from "./PageHeader.tsx";
 import { StatCard } from "./StatCard.tsx";
@@ -70,7 +71,10 @@ export function Dashboard({
   if (!hydrated || !s) return <DashboardSkeleton />;
 
   const header = (
-    <PageHeader title={`Tổng quan ${cert.code}`} description={cert.name} />
+    <div className="flex items-center gap-3">
+      <CertLogo code={cert.code} className="size-12" />
+      <PageHeader title={`Tổng quan ${cert.code}`} description={cert.name} />
+    </div>
   );
 
   if (!s.hasData) {
