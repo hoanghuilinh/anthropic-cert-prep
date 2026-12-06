@@ -45,7 +45,7 @@ Cần Node 22.6 trở lên (script kiểm tra dữ liệu chạy thẳng file `.
 
 ## Tiến độ
 
-- [x] Màn Luyện tập: song ngữ (bật/tắt chung và theo câu), chế độ Luyện đọc tiếng Anh, từ khoá tín hiệu, giải thích 4 đáp án, mẹo nhớ, kiểu bẫy, báo lỗi
+- [x] Màn Luyện tập: ba chế độ ngôn ngữ (Song ngữ, Tiếng Anh, Tiếng Việt), từ khoá tín hiệu, giải thích 4 đáp án, mẹo nhớ, kiểu bẫy, báo lỗi
 - [x] Bộ chọn chứng chỉ có ô tìm kiếm
 - [x] Thi thử (`/exam/ccao-f`): đề ngắn 20 câu / 25 phút hoặc đầy đủ 40 câu / 50 phút (mặc định), chọn câu theo tỷ lệ domain ước lượng từ đề thật, xáo thứ tự đáp án, đồng hồ đếm ngược, đánh dấu câu, tự nộp khi hết giờ, lưu bài đang làm (làm tiếp ở câu chưa trả lời đầu tiên); kết quả có điểm, mốc đạt tham khảo 70%, tỷ lệ theo domain, kiểu bẫy hay mắc, xem lại từng câu kèm giải thích
 - [x] Ôn câu sai (`/review/ccao-f`): câu sai / bỏ trống từ Luyện tập và Thi thử, lặp lại ngắt quãng 1 → 3 → 7 ngày (đúng lên mốc, sai về mốc 1 ngày, đúng ở mốc 7 ngày là đã thuộc), mỗi vòng ôn xáo thứ tự đáp án; số câu đến hạn hiện trên thanh điều hướng và trang chủ

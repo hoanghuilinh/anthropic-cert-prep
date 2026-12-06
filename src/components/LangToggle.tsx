@@ -3,17 +3,22 @@
 import type { LangMode } from "@/lib/storage.ts";
 import { cn } from "@/lib/utils.ts";
 import { ToggleGroup, ToggleGroupItem } from "@/components/ui/toggle-group.tsx";
+import { Tooltip, TooltipContent, TooltipTrigger } from "@/components/ui/tooltip.tsx";
 
-/** Song ngữ hay chỉ tiếng Anh (thiết lập "lang" dùng chung giữa các trang). */
+const MODES: { value: LangMode; label: string; hint: string }[] = [
+  { value: "bilingual", label: "Song ngữ", hint: "Tiếng Anh, kèm bản dịch nhỏ bên dưới" },
+  { value: "english", label: "Tiếng Anh", hint: "Chỉ tiếng Anh, như đề thi thật" },
+  { value: "vietnamese", label: "Tiếng Việt", hint: "Đọc bằng tiếng Việt; tiếng Anh hiện lại khi gợi ý và sau khi kiểm tra" },
+];
+
+/** Ngôn ngữ hiển thị đề và đáp án (thiết lập "lang" dùng chung giữa Luyện tập, Thi thử, Ôn câu sai). */
 export function LangToggle({
   value,
   onChange,
-  englishLabel = "Luyện đọc tiếng Anh",
   className,
 }: {
   value: LangMode;
   onChange: (next: LangMode) => void;
-  englishLabel?: string;
   className?: string;
 }) {
   return (
@@ -26,12 +31,16 @@ export function LangToggle({
       aria-label="Ngôn ngữ hiển thị"
       className={cn("w-full sm:w-fit", className)}
     >
-      <ToggleGroupItem value="bilingual" className="grow">
-        Song ngữ
-      </ToggleGroupItem>
-      <ToggleGroupItem value="english" className="grow">
-        {englishLabel}
-      </ToggleGroupItem>
+      {MODES.map((m) => (
+        <Tooltip key={m.value}>
+          <TooltipTrigger asChild>
+            <ToggleGroupItem value={m.value} className="grow">
+              {m.label}
+            </ToggleGroupItem>
+          </TooltipTrigger>
+          <TooltipContent side="bottom">{m.hint}</TooltipContent>
+        </Tooltip>
+      ))}
     </ToggleGroup>
   );
 }

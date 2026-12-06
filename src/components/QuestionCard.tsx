@@ -12,13 +12,13 @@ import {
   CircleX,
   ExternalLink,
   Highlighter,
-  Languages,
   Lightbulb,
   X,
 } from "lucide-react";
 import { TRAP_TAGS, type Domain, type OptionKey, type Question } from "@/lib/types.ts";
 import { GLOSSARY, termsInText } from "@/data/glossary.ts";
 import { getLesson } from "@/data/lessons/index.ts";
+import type { LangMode } from "@/lib/storage.ts";
 import { cn } from "@/lib/utils.ts";
 import { Badge } from "@/components/ui/badge.tsx";
 import { Button } from "@/components/ui/button.tsx";
@@ -50,14 +50,14 @@ export type OptionState = "idle" | "picked" | "correct" | "missed" | "wrong" | "
 export function QuestionCard({
   q,
   domain,
-  showViGlobal,
+  lang,
   onAnswered,
   review,
   order,
 }: {
   q: Question;
   domain?: Domain;
-  showViGlobal: boolean;
+  lang: LangMode;
   onAnswered?: (correct: boolean, picked: OptionKey[]) => void;
   /** Chế độ xem lại (sau khi thi): hiện sẵn lựa chọn đã nộp và toàn bộ giải thích. */
   review?: OptionKey[];
@@ -71,9 +71,6 @@ export function QuestionCard({
   const [picked, setPicked] = useState<OptionKey[]>(review ?? []);
   const [checked, setChecked] = useState(review !== undefined);
   const [hint, setHint] = useState(false);
-  /** null = theo thiết lập chung; true/false = bật/tắt riêng cho câu này. */
-  const [viOverride, setViOverride] = useState<boolean | null>(null);
-  const showVi = viOverride ?? showViGlobal;
   /** Đang di chuyển bằng phím mũi tên: chỉ đổi lựa chọn, chưa kiểm tra. */
   const arrowKey = useRef(false);
 
@@ -143,10 +140,7 @@ export function QuestionCard({
           )
         }
       >
-        <span className="text-sm text-foreground sm:text-base" lang="en">
-          <RichText text={o.en} marks={isAnswer ? optionMarks : []} />
-        </span>
-        {showVi && o.vi !== o.en && <span className="text-xs text-muted-foreground sm:text-sm">{o.vi}</span>}
+        <OptionText option={o} lang={lang} revealEn={checked} marks={isAnswer ? optionMarks : []} />
         {checked && (
           <span className="mt-1 text-sm text-muted-foreground">
             <strong className="font-medium text-foreground">{isAnswer ? "Vì sao đúng: " : "Vì sao sai: "}</strong>
@@ -165,19 +159,19 @@ export function QuestionCard({
         <Badge variant="outline" className="tabular-nums" title={ID_TITLE[q.source]}>
           {q.source === "team" ? `Câu #${q.original?.n}` : q.source === "extra" ? `Sưu tầm #${q.original?.n}` : `AI #${q.id.slice(-3)}`}
         </Badge>
-        <Button variant="ghost" size="sm" className="ml-auto" onClick={() => setViOverride(!showVi)} aria-pressed={showVi}>
-          <Languages data-icon="inline-start" aria-hidden />
-          {showVi ? "Ẩn bản dịch" : "Hiện bản dịch"}
-        </Button>
       </CardHeader>
 
       <CardContent className="flex flex-col gap-5">
         <div className="flex flex-col gap-2">
-          <QuestionStem q={q} showVi={showVi} marks={stemMarks} />
+          <QuestionStem q={q} lang={lang} revealEn={checked || hint} marks={stemMarks} />
           {!checked && q.keywords.length > 0 && (
             <Button variant="ghost" size="sm" className="self-start" aria-pressed={hint} onClick={() => setHint((h) => !h)}>
               <Highlighter data-icon="inline-start" aria-hidden />
-              {hint ? "Ẩn gợi ý từ khoá" : "Gợi ý: gạch chân từ khoá trong đề"}
+              {hint
+                ? "Ẩn gợi ý từ khoá"
+                : lang === "vietnamese"
+                  ? "Gợi ý: xem đề tiếng Anh, gạch chân từ khoá"
+                  : "Gợi ý: gạch chân từ khoá trong đề"}
             </Button>
           )}
         </div>
@@ -368,26 +362,107 @@ const STATE_TEXT: Partial<Record<OptionState, string>> = {
   wrong: "Bạn chọn, sai",
 };
 
-/** Đề (tiếng Anh, bản dịch, các bước nếu là câu sắp xếp). */
-export function QuestionStem({ q, showVi, marks = [] }: { q: Question; showVi: boolean; marks?: Mark[] }) {
+/** Cỡ chữ bản chính và bản phụ (nhỏ hơn một bậc, chữ phụ) theo thang chữ ở docs/ui-rules.md mục 3. */
+const STEM_TEXT = {
+  primary: "m-0 text-base leading-relaxed font-medium sm:text-lg",
+  secondary: "m-0 text-sm leading-relaxed text-muted-foreground sm:text-base",
+};
+const LINE_TEXT = {
+  primary: "text-sm text-foreground sm:text-base",
+  secondary: "text-xs text-muted-foreground sm:text-sm",
+};
+
+/**
+ * Bản nào hiện và bản nào là chữ chính. Song ngữ: tiếng Anh chính, tiếng Việt phụ. Tiếng Anh: chỉ tiếng Anh.
+ * Tiếng Việt: tiếng Việt chính; tiếng Anh hiện thành bản phụ khi `revealEn` (bấm gợi ý, đã kiểm tra) để đối
+ * chiếu từ khoá, vì đề thi thật bằng tiếng Anh và từ khoá được gạch chân trên chữ tiếng Anh.
+ */
+function langLayout(lang: LangMode, revealEn: boolean) {
+  const viFirst = lang === "vietnamese";
+  return { viFirst, showEn: !viFirst || revealEn, showVi: lang !== "english" };
+}
+
+/** Đề (tiếng Anh, tiếng Việt, các bước nếu là câu sắp xếp) theo chế độ ngôn ngữ. */
+export function QuestionStem({
+  q,
+  lang,
+  revealEn = false,
+  marks = [],
+}: {
+  q: Question;
+  lang: LangMode;
+  revealEn?: boolean;
+  marks?: Mark[];
+}) {
+  const { viFirst, showEn, showVi } = langLayout(lang, revealEn);
+  const en = (
+    <p className={viFirst ? STEM_TEXT.secondary : STEM_TEXT.primary} lang="en">
+      <RichText text={q.stem.en} marks={marks} />
+    </p>
+  );
+  const vi = (
+    <p className={viFirst ? STEM_TEXT.primary : STEM_TEXT.secondary}>
+      {viFirst ? <RichText text={q.stem.vi} /> : q.stem.vi}
+    </p>
+  );
   return (
     <>
-      <p className="m-0 text-base leading-relaxed font-medium sm:text-lg" lang="en">
-        <RichText text={q.stem.en} marks={marks} />
-      </p>
-      {showVi && <p className="m-0 text-sm leading-relaxed text-muted-foreground sm:text-base">{q.stem.vi}</p>}
+      {viFirst ? vi : en}
+      {viFirst ? showEn && en : showVi && vi}
       {q.steps && (
         <ol className="m-0 flex list-decimal flex-col gap-1 pl-6 text-sm sm:text-base">
           {q.steps.map((s, i) => (
             <li key={i}>
-              <span className="block" lang="en">
-                <RichText text={s.en} />
-              </span>
-              {showVi && <span className="block text-xs text-muted-foreground sm:text-sm">{s.vi}</span>}
+              {(viFirst ? ["vi", "en"] : ["en", "vi"]).map((l, j) =>
+                l === "en"
+                  ? showEn && (
+                      <span key={l} className={cn("block", j > 0 && LINE_TEXT.secondary)} lang="en">
+                        <RichText text={s.en} />
+                      </span>
+                    )
+                  : showVi && (
+                      <span key={l} className={cn("block", j > 0 && LINE_TEXT.secondary)}>
+                        {s.vi}
+                      </span>
+                    ),
+              )}
             </li>
           ))}
         </ol>
       )}
+    </>
+  );
+}
+
+/** Chữ của một đáp án theo chế độ ngôn ngữ (cùng quy tắc với `QuestionStem`). */
+export function OptionText({
+  option,
+  lang,
+  revealEn = false,
+  marks = [],
+}: {
+  option: { en: string; vi: string };
+  lang: LangMode;
+  revealEn?: boolean;
+  marks?: Mark[];
+}) {
+  const { viFirst, showEn, showVi } = langLayout(lang, revealEn);
+  const same = option.vi === option.en;
+  const en = (
+    <span className={viFirst ? LINE_TEXT.secondary : LINE_TEXT.primary} lang="en">
+      <RichText text={option.en} marks={marks} />
+    </span>
+  );
+  if (same) return en;
+  const vi = (
+    <span className={viFirst ? LINE_TEXT.primary : LINE_TEXT.secondary}>
+      {viFirst ? <RichText text={option.vi} /> : option.vi}
+    </span>
+  );
+  return (
+    <>
+      {viFirst ? vi : en}
+      {viFirst ? showEn && en : showVi && vi}
     </>
   );
 }

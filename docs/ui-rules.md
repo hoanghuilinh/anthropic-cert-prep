@@ -69,7 +69,15 @@ Inter cho toàn site (`font-sans`). Thang chữ cố định, không tự đặt
 | Caption, chú thích, đếm | `text-xs text-muted-foreground` |
 | Số liệu stat card | `text-2xl font-semibold tabular-nums` |
 
-Số đếm và phần trăm luôn có `tabular-nums`. Nguyên tắc chung: bản dịch tiếng Việt luôn nhỏ hơn câu gốc một bậc và dùng `text-muted-foreground`. Khi ở chế độ "Luyện đọc tiếng Anh", bản dịch ẩn hẳn.
+Số đếm và phần trăm luôn có `tabular-nums`. Nguyên tắc chung: bản phụ luôn nhỏ hơn bản chính một bậc và dùng `text-muted-foreground`. Ba chế độ ngôn ngữ (thiết lập chung `lang`, dùng `QuestionStem` và `OptionText` trong `QuestionCard.tsx`, không tự render từng bản):
+
+| Chế độ | Bản chính | Bản phụ |
+|---|---|---|
+| Song ngữ | Tiếng Anh | Tiếng Việt |
+| Tiếng Anh | Tiếng Anh | Không có |
+| Tiếng Việt | Tiếng Việt | Tiếng Anh, chỉ hiện khi bấm gợi ý từ khoá hoặc sau khi kiểm tra (từ khoá gạch chân trên chữ tiếng Anh, đề thi thật bằng tiếng Anh) |
+
+Không có nút bật / tắt bản dịch riêng từng câu: chỉ một chỗ chọn ngôn ngữ để không trùng chức năng.
 
 ## 4. Component dùng cho việc gì
 
@@ -79,7 +87,7 @@ Không tự viết lại thứ shadcn đã có. Chưa có thì `shadcn add` trư
 |---|---|---|
 | Nút | `Button` | `default` (amber) cho hành động chính, `outline` cho hành động phụ, `ghost` cho nút chữ hay nút icon, `destructive` cho xoá. Không quá một nút `default` trong một nhóm. |
 | Ô chọn (bộ đề, domain, chứng chỉ) | `Select` | Không dùng `<select>` native. Trigger đặt `w-full` (hoặc độ rộng cố định); chevron do `SelectTrigger` tự đặt ở padding phải. Danh sách luôn bung xuống dưới ô chọn (`position="popper"`, `align="start"`, mặc định trong `ui/select.tsx`), rộng ít nhất bằng ô chọn; không dùng kiểu `item-aligned` đè lên ô. Luôn bọc các `SelectItem` trong `<SelectGroup>`: ở style Rhea, khoảng đệm quanh option (`p-1`, đồng tâm với bo góc popup) nằm ở `SelectGroup`, thiếu nó thì option dính sát mép. Cần tìm kiếm thì dùng Combobox (`Popover` + `Command`). |
-| Song ngữ / Luyện đọc tiếng Anh | `ToggleGroup type="single" variant="outline"` | Luôn có một mục được chọn (bỏ qua giá trị rỗng). |
+| Ngôn ngữ hiển thị (Song ngữ / Tiếng Anh / Tiếng Việt) | `ToggleGroup type="single" variant="outline"` (`LangToggle`) | Luôn có một mục được chọn (bỏ qua giá trị rỗng). Nhãn ngắn, mỗi mục có Tooltip giải thích. Cùng nhãn ở mọi trang. |
 | Chuyển tab nội dung (ví dụ trong Thống kê) | `Tabs` | |
 | Đáp án một lựa chọn | `RadioGroup` dạng card | Xem mục 7 |
 | Đáp án nhiều lựa chọn | `Checkbox` dạng card | Cùng trạng thái như mục 7 |
