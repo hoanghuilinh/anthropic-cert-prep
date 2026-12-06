@@ -6,11 +6,13 @@ import { useEffect, useMemo, useState } from "react";
 import { ChevronLeft, ChevronRight } from "lucide-react";
 import { certSlug } from "@/data/certs.ts";
 import { getLesson } from "@/data/lessons/index.ts";
-import { recordAttempt, useHydrated, useStoredState, type LangMode } from "@/lib/storage.ts";
+import { recordAttempt, useHydrated, useStoredState, useStoredValue, type Attempt, type LangMode } from "@/lib/storage.ts";
+import { POS_KEY, lastResults, positionKey, savePosition, type PracticePositions } from "@/lib/practice.ts";
 import { prefetchQuestions, useQuestions } from "@/lib/questionLoader.ts";
 import type { Cert, QuestionMeta } from "@/lib/types.ts";
 import { QuestionCard } from "./QuestionCard.tsx";
 import { QuestionLoading } from "./QuestionLoading.tsx";
+import { QuestionList } from "./QuestionList.tsx";
 import { LoginNudge } from "./LoginNudge.tsx";
 import { SetNote, SetPicker, useQuestionSet } from "./SetPicker.tsx";
 import { filterBySet } from "@/data/questionSets.ts";
@@ -19,6 +21,9 @@ import { Progress } from "@/components/ui/progress.tsx";
 import { Select, SelectContent, SelectGroup, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select.tsx";
 import { LangToggle } from "./LangToggle.tsx";
 import { PageHeader } from "./PageHeader.tsx";
+
+const NO_ATTEMPTS: Attempt[] = [];
+const NO_POSITIONS: PracticePositions = {};
 
 export function Practice({
   cert,
@@ -29,8 +34,6 @@ export function Practice({
 }) {
   const router = useRouter();
   const [lang, setLang] = useStoredState<LangMode>("lang", "bilingual");
-  const [index, setIndex] = useState(0);
-  const [score, setScore] = useState({ done: 0, correct: 0 });
   // Lọc theo bộ đề (lưu trên máy, dùng chung với Thi thử).
   const [qset, setQset] = useQuestionSet();
   const allQuestions = useMemo(() => filterBySet(certQuestions, qset), [certQuestions, qset]);
@@ -50,6 +53,28 @@ export function Practice({
     [allQuestions, domain, lesson],
   );
 
+  // Kết quả lần trả lời gần nhất của từng câu: trạng thái trong danh sách câu, tiến độ thật, "Lần trước".
+  const attempts = useStoredValue<Attempt[]>("attempts", NO_ATTEMPTS);
+  const last = useMemo(() => lastResults(attempts), [attempts]);
+  const ids = useMemo(() => questions.map((x) => x.id), [questions]);
+  const answered = ids.filter((id) => last.has(id));
+  const correctCount = answered.filter((id) => last.get(id)!.correct).length;
+
+  // Vị trí câu đang xem, nhớ theo từng bộ lọc (đồng bộ qua tài khoản). Trong phiên, `moved` giữ vị trí vừa chọn.
+  const posKey = positionKey(cert.code, qset, { domain: domain?.id, lesson: lesson?.slug });
+  const positions = useStoredValue<PracticePositions>(POS_KEY, NO_POSITIONS);
+  const [moved, setMoved] = useState<{ key: string; id: string } | null>(null);
+  const currentId = moved?.key === posKey ? moved.id : positions[posKey]?.id;
+  const index = Math.max(0, currentId ? ids.indexOf(currentId) : 0);
+  const resumed = !moved && index > 0;
+  const goTo = (i: number, scroll = true) => {
+    const id = ids[i];
+    if (!id) return;
+    setMoved({ key: posKey, id });
+    savePosition(posKey, id);
+    if (scroll) window.scrollTo({ top: 0, behavior: "smooth" });
+  };
+
   // Nhảy tới một câu cụ thể qua ?q=<id> (trang Thuật ngữ dẫn sang đây).
   const qParam = params.get("q");
   // Nhảy một lần cho mỗi ?q=, sau khi đọc được bộ đề đã lưu. Chưa nhảy xong thì chưa tải câu,
@@ -63,27 +88,26 @@ export function Practice({
     jumping && hydrated && jumpIndex < 0 && qset !== "all" && certQuestions.some((x) => x.id === qParam);
   if (jumping && hydrated && !needAllSets) {
     setJumpedTo(qParam);
-    if (jumpIndex >= 0) setIndex(jumpIndex);
+    if (jumpIndex >= 0) setMoved({ key: posKey, id: qParam });
   }
+  // Lưu vị trí của lần nhảy (không ghi localStorage trong lúc render).
+  useEffect(() => {
+    if (moved) savePosition(moved.key, moved.id);
+  }, [moved]);
   useEffect(() => {
     if (needAllSets) setQset("all");
   }, [needAllSets, setQset]);
 
   // Câu đang xem: danh mục nhẹ có sẵn, nội dung đầy đủ tải khi cần (tải trước 2 câu kế tiếp).
   const meta = questions[index];
-  const loaded = useQuestions(meta && !jumping ? [meta.id] : []);
+  // Chờ đọc xong vị trí đã lưu rồi mới tải câu, tránh tải nhầm câu đầu danh sách.
+  const loaded = useQuestions(meta && hydrated && !jumping ? [meta.id] : []);
   const q = meta && loaded.questions.get(meta.id);
   useEffect(() => {
     if (jumping) return;
     prefetchQuestions(questions.slice(index + 1, index + 3).map((x) => x.id));
   }, [questions, index, jumping]);
-  const resetScore = () => {
-    setIndex(0);
-    setScore({ done: 0, correct: 0 });
-  };
-
   const setDomain = (id: string) => {
-    resetScore();
     router.replace(`/practice/${certSlug(cert.code)}${id ? `?domain=${id}` : ""}`);
   };
 
@@ -99,10 +123,7 @@ export function Practice({
           <SetPicker
             questions={certQuestions}
             value={qset}
-            onChange={(next) => {
-              resetScore();
-              setQset(next);
-            }}
+            onChange={setQset}
           />
           <Select value={domain?.id ?? "all"} onValueChange={(v) => setDomain(v === "all" ? "" : v)}>
             <SelectTrigger className="w-full min-w-0 *:data-[slot=select-value]:min-w-0" aria-label="Lọc theo domain">
@@ -147,17 +168,25 @@ export function Practice({
         </p>
       ) : (
         <>
-          <div className="flex flex-col gap-2">
-            <div className="flex justify-between text-xs text-muted-foreground tabular-nums">
-              <span>
-                Câu {index + 1}/{questions.length}
-              </span>
-              <span>
-                Đúng {score.correct}/{score.done}
+          <div className="flex flex-col gap-3">
+            <div className="flex flex-wrap items-center justify-between gap-2">
+              <QuestionList ids={ids} index={index} last={last} onPick={(i) => goTo(i)} />
+              <span className="text-xs text-muted-foreground tabular-nums">
+                Đã làm {answered.length}/{questions.length}
+                {answered.length > 0 && ` · Đúng ${Math.round((correctCount / answered.length) * 100)}%`}
               </span>
             </div>
-            <Progress value={((index + 1) / questions.length) * 100} aria-label="Tiến độ trong bộ lọc" />
+            <Progress value={(answered.length / questions.length) * 100} aria-label="Số câu đã làm trong bộ lọc" />
           </div>
+
+          {resumed && (
+            <div className="flex flex-wrap items-center justify-between gap-2 rounded-2xl bg-muted/50 px-4 py-2 text-sm">
+              <p className="m-0 tabular-nums">Tiếp tục từ câu {index + 1}, nơi bạn dừng lần trước.</p>
+              <Button variant="ghost" size="sm" onClick={() => goTo(0)}>
+                Làm lại từ câu 1
+              </Button>
+            </div>
+          )}
 
           {q ? (
             <QuestionCard
@@ -165,8 +194,8 @@ export function Practice({
               q={q}
               domain={cert.domains.find((d) => d.id === q.domain)}
               lang={lang}
+              last={last.get(q.id)}
               onAnswered={(correct, picked) => {
-                setScore((s) => ({ done: s.done + 1, correct: s.correct + (correct ? 1 : 0) }));
                 recordAttempt({ qid: q.id, correct, picked, at: Date.now() });
               }}
             />
@@ -175,17 +204,14 @@ export function Practice({
           )}
 
           <nav aria-label="Chuyển câu" className="flex justify-between gap-2">
-            <Button variant="outline" size="lg" disabled={index === 0} onClick={() => setIndex(index - 1)}>
+            <Button variant="outline" size="lg" disabled={index === 0} onClick={() => goTo(index - 1, false)}>
               <ChevronLeft data-icon="inline-start" aria-hidden />
               Câu trước
             </Button>
             <Button
               size="lg"
               disabled={index === questions.length - 1}
-              onClick={() => {
-                setIndex(index + 1);
-                window.scrollTo({ top: 0, behavior: "smooth" });
-              }}
+              onClick={() => goTo(index + 1)}
             >
               Câu tiếp
               <ChevronRight data-icon="inline-end" aria-hidden />
