@@ -58,13 +58,6 @@ export function AppShell({ children }: { children: React.ReactNode }) {
             {!focus && <PlanBar section={section} cert={cert} />}
             {children}
           </div>
-          <footer className="mx-auto w-full max-w-4xl px-4 pb-6 sm:px-6">
-            <Separator className="mb-6" />
-            <p className="m-0 text-xs leading-relaxed text-muted-foreground">
-              Trang ôn luyện không chính thức, không liên kết với Anthropic. Câu hỏi và bài học do nhóm tự soạn; tiến độ học
-              lưu trên trình duyệt của bạn, đăng nhập để lưu vào tài khoản và học tiếp trên máy khác.
-            </p>
-          </footer>
         </SidebarInset>
       </SidebarProvider>
     </FocusContext.Provider>

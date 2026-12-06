@@ -13,8 +13,6 @@ import { Input } from "@/components/ui/input.tsx";
 import { Select, SelectContent, SelectGroup, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select.tsx";
 import { PageHeader } from "./PageHeader.tsx";
 
-const SHOW_QUESTIONS = 5;
-
 /** Bỏ dấu tiếng Việt để tìm kiếm không phân biệt dấu. */
 const fold = (s: string) =>
   s
@@ -23,11 +21,10 @@ const fold = (s: string) =>
     .replace(/[̀-ͯ]/g, "")
     .replace(/đ/g, "d");
 
-export function Glossary({ cert, usage }: { cert: Cert; usage: Record<string, string[]> }) {
+export function Glossary({ cert }: { cert: Cert }) {
   const slug = cert.code.toLowerCase();
   const [query, setQuery] = useState("");
   const [domain, setDomain] = useState("");
-  const [open, setOpen] = useState<Set<string>>(new Set());
 
   const terms = useMemo(() => {
     const q = fold(query.trim());
@@ -39,19 +36,12 @@ export function Glossary({ cert, usage }: { cert: Cert; usage: Record<string, st
   const domainName = (id: string) => cert.domains.find((d) => d.id === id)?.name.vi ?? id;
 
   const link = "text-foreground underline underline-offset-4";
-  const toggleOpen = (id: string) =>
-    setOpen((s) => {
-      const n = new Set(s);
-      if (n.has(id)) n.delete(id);
-      else n.add(id);
-      return n;
-    });
 
   return (
     <div className="flex flex-col gap-6">
       <PageHeader
         title={`Thuật ngữ ${cert.code}`}
-        description={`${GLOSSARY.length} thuật ngữ. Giữ nguyên tên tiếng Anh như trong đề; định nghĩa tiếng Việt ngắn gọn để nhớ nhanh.`}
+        description={`${GLOSSARY.length} thuật ngữ. Giữ nguyên tên tiếng Anh như trong đề; định nghĩa tiếng Việt ngắn gọn, dễ hiểu.`}
         when="tra cứu khi gặp thuật ngữ lạ trong câu hỏi hoặc bài học."
       >
         <Button variant="outline" asChild>
@@ -94,8 +84,6 @@ export function Glossary({ cert, usage }: { cert: Cert; usage: Record<string, st
       {terms.length === 0 && <p className="m-0 text-sm text-muted-foreground">Không tìm thấy thuật ngữ phù hợp.</p>}
       <ul className="m-0 flex list-none flex-col gap-4 p-0">
         {terms.map((t) => {
-          const qs = usage[t.id] ?? [];
-          const expanded = open.has(t.id);
           return (
             <li key={t.id} id={t.id} className="group scroll-mt-20">
               <Card size="sm" className="group-target:ring-2 group-target:ring-primary/40">
@@ -105,46 +93,22 @@ export function Glossary({ cert, usage }: { cert: Cert; usage: Record<string, st
                       {t.term}
                     </strong>
                     <Badge variant="secondary">{domainName(t.domain)}</Badge>
-                    <Button variant="ghost" size="sm" className="ml-auto" asChild>
-                      <Link href={`/flashcards/${slug}?term=${t.id}`}>
-                        <Layers data-icon="inline-start" aria-hidden />
-                        Lật thẻ này
-                      </Link>
-                    </Button>
                   </div>
                   <p className="m-0 text-sm sm:text-base">{t.vi}</p>
                   <p className="m-0 flex flex-col gap-1 rounded-xl bg-muted/50 px-3 py-2">
                     <span lang="en">{t.example.en}</span>
                     <span className="text-muted-foreground">{t.example.vi}</span>
                   </p>
-                  <div className="flex flex-col gap-1 text-xs text-muted-foreground">
-                    {qs.length > 0 ? (
-                      <span className="leading-relaxed">
-                        Có trong {qs.length} câu:{" "}
-                        {(expanded ? qs : qs.slice(0, SHOW_QUESTIONS)).map((id, i) => (
-                          <span key={id}>
-                            {i > 0 && ", "}
-                            <Link href={`/practice/${slug}?q=${id}`} className={`${link} tabular-nums`}>
-                              {id.replace(`${slug}-`, "#")}
-                            </Link>
-                          </span>
-                        ))}
-                        {qs.length > SHOW_QUESTIONS && (
-                          <Button variant="ghost" size="xs" className="ml-1" onClick={() => toggleOpen(t.id)} aria-expanded={expanded}>
-                            {expanded ? "Thu gọn" : `và ${qs.length - SHOW_QUESTIONS} câu khác`}
-                          </Button>
-                        )}
-                      </span>
-                    ) : (
-                      <span>Chưa có câu hỏi nào dùng thuật ngữ này.</span>
-                    )}
-                    {t.sources?.map((s) => (
-                      <a key={s.url} href={s.url} target="_blank" rel="noreferrer" className={`inline-flex items-center gap-1 ${link}`}>
-                        {s.title}
-                        <ExternalLink className="size-3 shrink-0" aria-hidden />
-                      </a>
-                    ))}
-                  </div>
+                  {t.sources && t.sources.length > 0 && (
+                    <div className="flex flex-wrap items-center gap-x-4 gap-y-1 text-xs text-muted-foreground">
+                      {t.sources.map((s) => (
+                        <a key={s.url} href={s.url} target="_blank" rel="noreferrer" className={`inline-flex items-center gap-1 ${link}`}>
+                          {s.title}
+                          <ExternalLink className="size-3 shrink-0" aria-hidden />
+                        </a>
+                      ))}
+                    </div>
+                  )}
                 </CardContent>
               </Card>
             </li>

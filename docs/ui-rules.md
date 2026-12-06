@@ -133,7 +133,7 @@ Không tự viết lại thứ shadcn đã có. Chưa có thì `shadcn add` trư
 - **Thanh công cụ** (lọc, đổi cách hiển thị): `grid gap-2 *:min-w-0`, từ `sm` trở lên chia **cột bằng nhau** (`sm:grid-cols-2` hoặc `sm:grid-cols-3`), mỗi control `w-full`; dưới `sm` mỗi control một hàng. `ToggleGroup` trong ô lưới thì các mục chia đều (`grow basis-0`). Không để một control giãn chiếm phần còn lại. Nút phụ đi kèm (ví dụ "Xáo lại") không đặt trong lưới mà ở dòng đếm bên dưới ("Câu N/M", "Thẻ N/M"), bên phải. Ví dụ: Thi thử, màn chọn đề (bộ đề, ngôn ngữ) `sm:grid-cols-2`, nút "Bắt đầu" đứng riêng bên dưới; Luyện tập (bộ đề, domain, ngôn ngữ) và Flashcard (domain, mặt trước, thứ tự) cùng `sm:grid-cols-3`; Thuật ngữ (tìm kiếm, domain) `sm:grid-cols-2`; Ôn câu sai và Thống kê chỉ có ô bộ đề nhưng vẫn đặt trong lưới `sm:grid-cols-2` (ô chiếm nửa trái, cùng độ rộng với màn chọn đề Thi thử), không để một ô chọn giãn hết chiều ngang. Ô ngôn ngữ đứng riêng lúc đang làm bài (Thi thử, Ôn câu sai) giữ `LangToggle` mặc định (`w-full`, từ `sm` là `w-fit`).
 - Breakpoint: chỉ dùng `sm` (640), `md` (768), `lg` (1024), `xl` (1280) của Tailwind. Kiểm tra ở 375px, 768px, 1280px.
 
-## 6. Khung trang: thanh bên, thanh trên, footer
+## 6. Khung trang: thanh bên, thanh trên
 
 Khung do `src/components/AppShell.tsx` dựng (shadcn `Sidebar`, `collapsible="icon"`); điều hướng khai báo ở `src/lib/nav.ts`.
 
@@ -170,9 +170,10 @@ Khung do `src/components/AppShell.tsx` dựng (shadcn `Sidebar`, `collapsible="i
   - Nút `outline` `size="sm"` "Thẻ N/M" (icon `Grid3x3`) mở **danh sách thẻ** (`Sheet`, bên phải từ `lg`, từ dưới lên dưới `lg`): mỗi dòng số thứ tự và tên thuật ngữ theo thứ tự đang dùng, dòng đang học `ring-1 ring-primary bg-primary/5`, `aria-current`. Bấm một dòng thì tới thẻ đó và đóng Sheet.
   - Dưới là `Progress` và thẻ lật (bấm, Space, hoặc vuốt trái / phải trên màn hình cảm ứng để chuyển thẻ). Tên domain là caption `text-xs text-muted-foreground` ở góc trên bên trái thẻ, không dùng Badge (ngoại lệ của bảng Badge, để người học tập trung vào nội dung); đang lọc một domain thì ẩn. Không ghi "Bấm để lật" trên thẻ.
   - Hàng nút `size="lg"`: "Thẻ trước" (`outline`), "Lật thẻ" (`default`), "Thẻ tiếp" (`outline`, thẻ cuối là "Về thẻ 1"); dưới `sm` hai nút bên chỉ còn icon, có `aria-label`. Một dòng hướng dẫn caption dưới hàng nút: thiết bị có chuột "Bấm vào thẻ hoặc nhấn Space để lật thẻ, phím mũi tên trái / phải để chuyển thẻ", màn hình cảm ứng (`pointer-coarse:`) "Chạm vào thẻ để lật, vuốt trái / phải để chuyển thẻ".
-  - Vị trí thẻ nhớ theo từng thứ tự và domain (`cards:pos`). Trang Thuật ngữ có nút `ghost` "Lật thẻ này" (icon `Layers`) mở Flashcard đúng thẻ đó (`?term=<mã>`).
+  - Vị trí thẻ nhớ theo từng thứ tự và domain (`cards:pos`). Flashcard vẫn nhận `?term=<mã>` để mở đúng thẻ.
   - Không có huy hiệu đến hạn cho Flashcard ở thanh bên, Trang chủ hay thẻ Hôm nay.
-- Footer: trong cùng container với nội dung, `Separator` ở trên, chữ `text-xs text-muted-foreground`.
+- Không có footer: dòng miễn trừ "không chính thức, không liên kết với Anthropic" nằm ở metadata (`src/app/layout.tsx`), không lặp ở mọi trang để tiết kiệm diện tích.
+- **Thuật ngữ** (`Glossary`): mỗi thẻ gồm tên tiếng Anh, Badge domain, định nghĩa, ví dụ song ngữ và các link tài liệu chính thức xếp trên một dòng (tự xuống dòng khi hẹp). Không có nút "Lật thẻ này" và không liệt kê câu hỏi có dùng thuật ngữ (đã có tooltip thuật ngữ ngay trong câu).
 - **Trang chủ** là bảng điều khiển của chứng chỉ (`Dashboard`): người mới thấy thẻ giới thiệu, một nút chính "Bắt đầu luyện tập" và lộ trình 3 bước; người đã học thấy 4 stat card (mức sẵn sàng, câu đã làm, tỷ lệ đúng, thi thử gần nhất), "Việc nên làm hôm nay" (bài thi dở, câu sai đến hạn, domain yếu nhất dưới 70%, thi thử nếu quá 7 ngày, luyện câu mới; mục đầu có ô icon `bg-primary` và Badge "Nên làm trước") và tiến độ theo domain.
 
 ### Logo và huy hiệu chứng chỉ
