@@ -187,7 +187,7 @@ export function Exam({ cert, questions }: { cert: Cert; questions: QuestionMeta[
   const inProgress = session && !session.submittedAt;
   return (
     <div className="flex flex-col gap-6">
-      <PageHeader title={`Thi thử ${cert.code}`} description={cert.name} />
+      <PageHeader title={`Thi thử ${cert.code}`} description={cert.name} when="sau giai đoạn Nền tảng, mỗi tuần một đề để đo mức sẵn sàng; tuần cuối thì cách ngày một đề." />
 
       {inProgress && (
         <Card size="sm">

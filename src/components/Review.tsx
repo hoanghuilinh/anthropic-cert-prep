@@ -186,6 +186,7 @@ export function Review({ cert, questions }: { cert: Cert; questions: QuestionMet
       <PageHeader
         title={`Ôn câu sai ${cert.code}`}
         description="Câu sai hoặc bỏ trống được hẹn ôn lại theo mốc 1, 3 rồi 7 ngày."
+        when="mỗi ngày 5 tới 10 phút, trước khi luyện câu mới."
       />
 
       <div className="flex flex-col gap-2">

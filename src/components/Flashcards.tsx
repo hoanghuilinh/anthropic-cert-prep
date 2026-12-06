@@ -213,6 +213,7 @@ export function Flashcards({ cert }: { cert: Cert }) {
       <PageHeader
         title={`Flashcard thuật ngữ ${cert.code}`}
         description="Lật thẻ, tự chấm Nhớ hoặc Chưa nhớ; thẻ được hẹn ôn lại theo mốc 1, 3 rồi 7 ngày."
+        when="lúc rảnh vài phút, để nhớ tên tính năng và thuật ngữ tiếng Anh trong đề."
       />
 
       <Card className={dueCards.length > 0 ? "ring-primary/40" : undefined}>

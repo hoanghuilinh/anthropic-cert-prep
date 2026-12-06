@@ -51,6 +51,7 @@ export function Glossary({ cert, usage }: { cert: Cert; usage: Record<string, st
       <PageHeader
         title={`Thuật ngữ ${cert.code}`}
         description={`${GLOSSARY.length} thuật ngữ. Giữ nguyên tên tiếng Anh như trong đề; định nghĩa tiếng Việt ngắn gọn để nhớ nhanh.`}
+        when="tra cứu khi gặp thuật ngữ lạ trong câu hỏi hoặc bài học."
       >
         <Button asChild>
           <Link href={`/flashcards/${slug}`}>
