@@ -139,7 +139,7 @@ Khung do `src/components/AppShell.tsx` dựng (shadcn `Sidebar`, `collapsible="i
 
 - **Thanh bên** (`AppSidebar`), rộng 16rem, thu gọn còn 3rem (chỉ icon, rê chuột hiện Tooltip). Thu / mở bằng nút ở thanh trên, thanh mảnh ở mép (`SidebarRail`) hoặc Ctrl/Cmd + B; lựa chọn được nhớ qua cookie `sidebar_state`.
   - Đầu: **ô chọn chứng chỉ** (`DropdownMenu`, huy hiệu chứng chỉ, mã, cấp bậc). Không đặt logo CertPrep ở thanh bên: trùng vị trí và vai trò với ô chọn chứng chỉ; Trang chủ đã có mục riêng trong nav. Đổi chứng chỉ thì ở lại cùng mục. Chứng chỉ chưa có nội dung: mờ, Badge `outline` "Sắp có", không chọn được.
-  - Giữa: nav chia nhóm có `SidebarGroupLabel`: **Tổng quan** (Trang chủ, Thống kê), **Luyện thi** (Luyện tập, Thi thử, Ôn câu sai), **Học** (Bài học, Flashcard, Thuật ngữ). Thêm tính năng: thêm một mục vào `NAV` đúng nhóm, kèm icon trong bảng mục 8.
+  - Giữa: nav chia nhóm có `SidebarGroupLabel`: **Tổng quan** (Trang chủ, Lộ trình, Thống kê), **Luyện thi** (Luyện tập, Thi thử, Ôn câu sai), **Học** (Bài học, Flashcard, Thuật ngữ). Thêm tính năng: thêm một mục vào `NAV` đúng nhóm, kèm icon trong bảng mục 8.
   - Mục đang mở: `aria-current="page"`, nổi lên như thẻ (sáng: `bg-background` + `ring-1 ring-sidebar-border` + `shadow-xs`; tối: `bg-sidebar-accent`), chữ `font-medium`. Không dùng chữ amber.
   - Số câu, thẻ đến hạn: `SidebarMenuBadge` nền `primary`; khi thu gọn thay bằng chấm `size-2 bg-primary` trên icon, số vẫn có trong Tooltip.
   - Chân: nút Giao diện sáng / tối, rồi tài khoản (avatar chữ cái đầu, tên, email; menu mở sang phải, trên mobile mở lên trên).
@@ -153,6 +153,12 @@ Khung do `src/components/AppShell.tsx` dựng (shadcn `Sidebar`, `collapsible="i
   - Ô số: chưa làm `border`; đúng `border-success bg-success/10 text-success`; sai `border-destructive bg-destructive/10 text-destructive`; đang xem thêm `ring-2 ring-primary ring-offset-2`, `aria-current`. Mỗi ô có `aria-label` nói rõ trạng thái ("Câu 12, sai"), không chỉ dựa vào màu. Trạng thái lấy theo lần trả lời gần nhất của câu (mọi chế độ).
   - Vị trí câu đang xem được nhớ theo từng bộ lọc (chứng chỉ, bộ đề, domain hoặc bài học), lưu bằng mã câu ở khoá `practice:pos`, đồng bộ qua tài khoản như tiến độ khác. Mở lại ở giữa danh sách thì hiện dòng "Tiếp tục từ câu N" kèm nút `ghost` "Làm lại từ câu 1".
   - Câu đã làm có Badge "Lần trước: đúng / sai" ở đầu thẻ (variant `success` / `destructive`, kèm đáp án đã chọn và thời điểm), ẩn sau khi kiểm tra lần này.
+- **Lộ trình** (`Roadmap`, `src/lib/plan.ts`): lộ trình ôn theo 4 giai đoạn, tự đánh dấu hoàn thành từ dữ liệu đã có (bài đã đọc, câu đã làm, điểm thi thử), người học không tự tick.
+  - Thiết lập (`PlanSetup`): 3 câu hỏi bấm chọn, không bắt gõ: ngày thi (`Input type="date"` hoặc "Chưa có ngày"), số phút mỗi ngày (`ToggleGroup` 15 / 30 / 60), đã dùng Claude chưa (`ToggleGroup`). Nút chính "Tạo lộ trình", nút `ghost` "Bỏ qua, tự học". Lưu ở khoá `plan:<MÃ>` (đồng bộ qua tài khoản); đổi lại bằng nút `outline` "Đổi thiết lập" (mở `Dialog`).
+  - Giai đoạn: 1 Nền tảng (mỗi domain một chặng: đọc bài học của domain, 20 câu gần nhất của domain đúng từ 70%; người đã dùng Claude thường xuyên thì đọc bài là tuỳ chọn), 2 Luyện sâu (đã làm 40% ngân hàng câu, không còn domain dưới 70%), 3 Thi thử (2 đề đầy đủ liên tiếp từ 70%), 4 Nước rút (7 ngày cuối trước ngày thi).
+  - Mỗi giai đoạn là một `Card`, các chặng xếp dọc như stepper: xong `CircleCheck` `text-success`; đang làm ô tròn số `bg-primary text-primary-foreground` (trạng thái active); chưa tới ô tròn số `border text-muted-foreground`. Chặng đang làm mở sẵn các việc, việc kế tiếp là nút chính duy nhất; chặng khác thu gọn (`Collapsible`).
+  - Có ngày thi: chia ngày cho từng chặng, hiện ngày dự kiến xong và Badge "Đúng tiến độ" (`success`) hoặc "Chậm N chặng" (`secondary`, kèm gợi ý thêm phút học). Không có ngày thi: ước tính số ngày còn lại theo số phút mỗi ngày.
+- **Thẻ "Hôm nay"** (`TodayCard`, đầu Trang chủ khi đã có lộ trình, thay danh sách "Việc nên làm hôm nay"): chặng đang làm, một việc chính với nút `default` "Tiếp tục", mục tiêu ngày (số câu theo số phút: 15 phút 10 câu, 30 phút 20 câu, 60 phút 40 câu) bằng `Progress`, chuỗi ngày học (icon `Flame`), tối đa 2 việc phụ (bài thi dở, câu sai đến hạn, thẻ đến hạn), link `ghost` "Xem lộ trình". Chưa có lộ trình thì Trang chủ hiện thẻ thiết lập; đã chọn "Bỏ qua" thì giữ giao diện cũ.
 - Footer: trong cùng container với nội dung, `Separator` ở trên, chữ `text-xs text-muted-foreground`.
 - **Trang chủ** là bảng điều khiển của chứng chỉ (`Dashboard`): người mới thấy thẻ giới thiệu, một nút chính "Bắt đầu luyện tập" và lộ trình 3 bước; người đã học thấy 4 stat card (mức sẵn sàng, câu đã làm, tỷ lệ đúng, thi thử gần nhất), "Việc nên làm hôm nay" (bài thi dở, câu và thẻ đến hạn, domain yếu nhất dưới 70%, thi thử nếu quá 7 ngày, luyện câu mới; mục đầu có ô icon `bg-primary` và Badge "Nên làm trước") và tiến độ theo domain.
 
@@ -220,6 +226,9 @@ Ký hiệu A/B/C/D: ô tròn `size-6 rounded-full border text-xs font-medium`, �
 | Chế độ Ôn câu sai | `RotateCcw` |
 | Thuật ngữ / Thống kê | `BookA` / `ChartColumn` |
 | Danh sách câu (Luyện tập) | `Grid3x3` |
+| Lộ trình | `Route` |
+| Chuỗi ngày học | `Flame` |
+| Ngày thi | `CalendarDays` |
 | Tìm kiếm | `Search` |
 
 ## 9. Biểu đồ

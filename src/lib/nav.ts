@@ -1,5 +1,5 @@
 import type { LucideIcon } from "lucide-react";
-import { BookA, BookOpen, ChartColumn, House, Layers, ListChecks, RotateCcw, Timer } from "lucide-react";
+import { BookA, BookOpen, ChartColumn, House, Layers, ListChecks, RotateCcw, Route, Timer } from "lucide-react";
 import { CERTS, certSlug } from "@/data/certs.ts";
 
 /** Một mục điều hướng. `section` là phần đầu đường dẫn (`/practice/<cert>`); trang chủ để rỗng. */
@@ -25,6 +25,7 @@ export const NAV: NavGroup[] = [
     label: "Tổng quan",
     items: [
       { section: "", label: "Trang chủ", icon: House },
+      { section: "roadmap", label: "Lộ trình", icon: Route },
       { section: "stats", label: "Thống kê", icon: ChartColumn },
     ],
   },
