@@ -259,3 +259,10 @@ Mọi lệnh grep phải không ra kết quả (trừ dữ liệu câu hỏi tro
 ## Ghi chú khi ẩn control
 
 RadioGroupItem và Checkbox của preset có sẵn class `relative`, đè lên `sr-only`. Khi ẩn control để cả thẻ đáp án làm vùng bấm, dùng `className="absolute sr-only"` để `cn` gộp đúng và control không chiếm chỗ.
+
+## Ghi chú khi bọc control có trạng thái bằng Tooltip
+
+`TooltipTrigger asChild` (và `PopoverTrigger`, `DropdownMenuTrigger`) ghi thuộc tính `data-state` của chính nó (`closed`, `delayed-open`) lên phần tử con, đè lên `data-state="on"` / `"checked"` của `ToggleGroupItem`, `Toggle`, `Checkbox`. Vì vậy mục đang chọn mất màu active. Quy tắc:
+
+- Style trạng thái chọn của control dựa thêm vào thuộc tính ARIA, không bị Tooltip ghi đè: `ToggleGroupItem` trong `ui/toggle-group.tsx` đã có `aria-checked:bg-muted aria-checked:text-foreground`, mục chưa chọn `text-muted-foreground` và hover nhạt (`bg-muted/50`) để không giống mục đang chọn.
+- Thêm Tooltip cho control có trạng thái thì chụp màn hình kiểm tra lại trạng thái active (cả lúc đang rê chuột lên mục khác), không chỉ kiểm tra nội dung.
