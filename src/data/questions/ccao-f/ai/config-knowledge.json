@@ -225,8 +225,8 @@
       },
       {
         "key": "D",
-        "en": "Extended thinking, so Claude reasons more carefully about the update.",
-        "vi": "Extended thinking, để Claude suy luận kỹ hơn về bản cập nhật.",
+        "en": "A higher effort level, so Claude reasons more carefully about the update.",
+        "vi": "Mức effort cao hơn, để Claude suy luận kỹ hơn về bản cập nhật.",
         "why": "Sai. Suy luận thêm không cấp quyền truy cập Drive hay tin công khai mới."
       },
       {

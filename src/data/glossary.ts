@@ -293,8 +293,8 @@ export const GLOSSARY: GlossaryTerm[] = [
   },
   {
     id: "extended-thinking", term: "extended thinking", domain: "capability-selection",
-    vi: "Cho Claude suy nghĩ trước khi trả lời; hợp với bài toán nhiều bước. Là thiết lập riêng với effort; ở model mới nhất luôn bật.",
-    example: { en: "Turn on extended thinking for a complex planning question.", vi: "Bật extended thinking cho câu hỏi lập kế hoạch phức tạp." },
+    vi: "Claude suy nghĩ trước khi trả lời, xem được ở mục Thinking. Ở các model mới luôn bật, không tắt được; muốn Claude nghĩ nhiều hay ít hơn thì chỉnh effort. Model cũ có nút bật, tắt riêng.",
+    example: { en: "For a complex planning question, raise the effort level and open the Thinking section to check the reasoning.", vi: "Với câu hỏi lập kế hoạch phức tạp, tăng effort rồi mở mục Thinking để kiểm lập luận." },
     sources: [SRC.effort],
   },
   {

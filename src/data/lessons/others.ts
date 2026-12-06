@@ -227,14 +227,14 @@ export const MODELS_CONTEXT: Lesson[] = [
     ],
     example: {
       situation: "Một giám sát ca cần lịch trực hai tuần thoả mười hai quy tắc từ dữ liệu đã đưa đủ.",
-      approach: "Bật extended thinking (hoặc tăng effort) cho yêu cầu này; không cần web search.",
+      approach: "Tăng effort cho yêu cầu này (model cũ có nút thinking thì bật thinking); không cần web search.",
     },
     traps: [
       "Bật Research hay web search cho bài toán đã đủ dữ liệu.",
       "Giữ effort cao nhất cho việc vặt rồi than chậm và hết hạn mức.",
     ],
     recap: [
-      "Khó, nhiều bước: tăng effort / extended thinking. Đơn giản: giảm effort.",
+      "Khó, nhiều bước: tăng effort. Đơn giản: giảm effort. Model mới luôn có thinking.",
       "Cần tin mới: web search / Research.",
     ],
     terms: ["effort", "extended-thinking", "usage-limit"],
