@@ -2,11 +2,11 @@
 
 import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
-import { BookA, Bookmark, BookmarkCheck, ChevronLeft, ChevronRight, Grid3x3, Shuffle } from "lucide-react";
+import { BookA, ChevronLeft, ChevronRight, Grid3x3, Shuffle } from "lucide-react";
 import type { GlossaryTerm } from "@/data/glossary.ts";
 import { readJSON, writeJSON } from "@/lib/kv.ts";
 import { useStoredState } from "@/lib/storage.ts";
-import { SORTED_TERMS, WEAK_FILTER, WEAK_KEY, asTermIds, toggleId } from "@/lib/terms.ts";
+import { SORTED_TERMS, WEAK_FILTER } from "@/lib/terms.ts";
 import type { Cert } from "@/lib/types.ts";
 import { cn } from "@/lib/utils.ts";
 import { useIsMobile } from "@/hooks/use-mobile.ts";
@@ -17,6 +17,7 @@ import { Sheet, SheetContent, SheetDescription, SheetHeader, SheetTitle, SheetTr
 import { ToggleGroup, ToggleGroupItem } from "@/components/ui/toggle-group.tsx";
 import { Tooltip, TooltipContent, TooltipTrigger } from "@/components/ui/tooltip.tsx";
 import { PageHeader } from "./PageHeader.tsx";
+import { WeakToggle, useWeakTerms } from "./WeakTerm.tsx";
 
 function Kbd({ children }: { children: React.ReactNode }) {
   return (
@@ -71,8 +72,7 @@ export function Flashcards({ cert }: { cert: Cert }) {
   const [flipped, setFlipped] = useState(false);
   const cardRef = useRef<HTMLButtonElement>(null);
   const positions = asPositions(rawPos);
-  const [rawWeak, setWeak] = useStoredState<unknown>(WEAK_KEY, NO_IDS);
-  const weak = asTermIds(rawWeak);
+  const { ids: weak, toggle: toggleWeak } = useWeakTerms();
 
   const byId = new Map(SORTED_TERMS.map((t) => [t.id, t]));
   const validDomain = domain === WEAK_FILTER || cert.domains.some((d) => d.id === domain) ? domain : "";
@@ -107,6 +107,13 @@ export function Flashcards({ cert }: { cert: Cert }) {
     setRawPos(rest);
     setFlipped(false);
   };
+
+  // Mở từ thẻ Hôm nay (?filter=weak): học riêng các thẻ chưa nắm.
+  useEffect(() => {
+    if (new URLSearchParams(window.location.search).get("filter") !== WEAK_FILTER) return;
+    writeJSON(DOMAIN_KEY, WEAK_FILTER);
+    window.history.replaceState(null, "", window.location.pathname);
+  }, []);
 
   // Mở từ trang Thuật ngữ (?term=<mã>): tới đúng thẻ đó, bỏ lọc domain nếu thẻ nằm ngoài domain đang lọc.
   useEffect(() => {
@@ -262,27 +269,7 @@ export function Flashcards({ cert }: { cert: Cert }) {
             <div className="flex items-center justify-between gap-2">
               <CardList deck={deck} index={index} onPick={goTo} focusAfterPick={() => cardRef.current?.focus()} />
               <div className="flex items-center gap-1">
-                <Tooltip>
-                  <TooltipTrigger asChild>
-                    <Button
-                      variant="ghost"
-                      size="sm"
-                      className="text-muted-foreground aria-pressed:bg-muted aria-pressed:text-foreground"
-                      aria-pressed={weak.includes(t.id)}
-                      onClick={() => setWeak(toggleId(weak, t.id))}
-                    >
-                      {weak.includes(t.id) ? (
-                        <BookmarkCheck data-icon="inline-start" aria-hidden />
-                      ) : (
-                        <Bookmark data-icon="inline-start" aria-hidden />
-                      )}
-                      Chưa nắm
-                    </Button>
-                  </TooltipTrigger>
-                  <TooltipContent side="bottom">
-                    {weak.includes(t.id) ? "Bỏ đánh dấu khi đã nhớ" : "Đánh dấu để ôn riêng (lọc Chưa nắm)"}
-                  </TooltipContent>
-                </Tooltip>
+                <WeakToggle active={weak.includes(t.id)} onToggle={() => toggleWeak(t.id)} />
                 {order === "shuffle" && (
                   <Button variant="ghost" size="sm" onClick={reshuffle}>
                     <Shuffle data-icon="inline-start" aria-hidden />

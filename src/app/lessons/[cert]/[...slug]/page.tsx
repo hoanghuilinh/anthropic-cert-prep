@@ -3,8 +3,8 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { Check, ChevronLeft, ChevronRight, ExternalLink, Lightbulb, X } from "lucide-react";
 import { ReadToggle } from "@/components/LessonRead.tsx";
+import { LessonTerms } from "@/components/WeakTerm.tsx";
 import { SectionTitle } from "@/components/PageHeader.tsx";
-import { Badge } from "@/components/ui/badge.tsx";
 import { Button } from "@/components/ui/button.tsx";
 import { Card, CardContent } from "@/components/ui/card.tsx";
 import { CERTS, certSlug, getCert } from "@/data/certs.ts";
@@ -210,15 +210,7 @@ export default async function LessonPage({ params }: { params: Params }) {
       {terms.length > 0 && (
         <section className="flex flex-col gap-2">
           <strong className="font-medium">Thuật ngữ liên quan</strong>
-          <div className="flex flex-wrap gap-2">
-            {terms.map((t) => (
-              <Badge key={t.id} variant="outline" asChild>
-                <Link href={`/glossary/${slug}#${t.id}`} className="no-underline">
-                  {t.term}
-                </Link>
-              </Badge>
-            ))}
-          </div>
+          <LessonTerms terms={terms} slug={slug} />
         </section>
       )}
 

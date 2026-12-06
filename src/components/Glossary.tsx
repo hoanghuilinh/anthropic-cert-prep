@@ -2,10 +2,10 @@
 
 import Link from "next/link";
 import { useEffect, useMemo, useState } from "react";
-import { Bookmark, BookmarkCheck, ChevronDown, ExternalLink, Layers, Search } from "lucide-react";
-import { GLOSSARY, confusablesOf, type GlossaryTerm } from "@/data/glossary.ts";
+import { ChevronDown, ExternalLink, Layers, Search } from "lucide-react";
+import { GLOSSARY, type GlossaryTerm } from "@/data/glossary.ts";
 import { useStoredState } from "@/lib/storage.ts";
-import { SORTED_TERMS, WEAK_FILTER, WEAK_KEY, asTermIds, fold, toggleId } from "@/lib/terms.ts";
+import { SORTED_TERMS, WEAK_FILTER, fold } from "@/lib/terms.ts";
 import type { Cert } from "@/lib/types.ts";
 import { cn } from "@/lib/utils.ts";
 import { Badge } from "@/components/ui/badge.tsx";
@@ -17,6 +17,7 @@ import { Select, SelectContent, SelectGroup, SelectItem, SelectTrigger, SelectVa
 import { ToggleGroup, ToggleGroupItem } from "@/components/ui/toggle-group.tsx";
 import { Tooltip, TooltipContent, TooltipTrigger } from "@/components/ui/tooltip.tsx";
 import { PageHeader } from "./PageHeader.tsx";
+import { Confusables, WeakToggle, useWeakTerms } from "./WeakTerm.tsx";
 
 type View = "compact" | "full";
 const VIEW_KEY = "terms:view";
@@ -32,13 +33,11 @@ const VIEWS: { value: View; label: string; hint: string }[] = [
     hint: "Hiện cả ví dụ song ngữ và tài liệu chính thức ở mọi thẻ",
   },
 ];
-const NO_IDS: string[] = [];
 /** Số thẻ tối thiểu để hiện chỉ mục A–Z (ít hơn thì cuộn là đủ). */
 const INDEX_MIN = 10;
 
 const letterOf = (t: GlossaryTerm) => t.term[0].toUpperCase();
 const LETTERS = [...new Set(SORTED_TERMS.map(letterOf))];
-const TERM_NAME = new Map(GLOSSARY.map((t) => [t.id, t.term]));
 
 /** Tô phần chữ khớp từ khoá tìm kiếm (không phân biệt dấu). */
 function Highlight({ text, q }: { text: string; q: string }) {
@@ -75,8 +74,7 @@ export function Glossary({ cert }: { cert: Cert }) {
   const [query, setQuery] = useState("");
   const [domain, setDomain] = useState("");
   const [view, setView] = useStoredState<View>(VIEW_KEY, "compact");
-  const [rawWeak, setWeak] = useStoredState<unknown>(WEAK_KEY, NO_IDS);
-  const weak = useMemo(() => asTermIds(rawWeak), [rawWeak]);
+  const { ids: weak, toggle: toggleWeak } = useWeakTerms();
   // Lượt "tới thuật ngữ" gần nhất (n tăng mỗi lần bấm để bấm lại cùng thẻ vẫn cuộn).
   const [jump, setJump] = useState<{ id: string; n: number } | null>(null);
   const q = fold(query.trim());
@@ -231,7 +229,8 @@ export function Glossary({ cert }: { cert: Cert }) {
             full={view === "full"}
             domainName={domainName(t.domain)}
             weak={weak.includes(t.id)}
-            onToggleWeak={() => setWeak(toggleId(weak, t.id))}
+            onToggleWeak={() => toggleWeak(t.id)}
+            slug={slug}
             onGoTo={goToTerm}
             active={jump?.id === t.id}
             link={link}
@@ -250,6 +249,7 @@ function TermCard({
   weak,
   onToggleWeak,
   onGoTo,
+  slug,
   link,
   active,
 }: {
@@ -260,6 +260,7 @@ function TermCard({
   weak: boolean;
   onToggleWeak: () => void;
   onGoTo: (id: string) => void;
+  slug: string;
   link: string;
   /** Vừa được nhảy tới (chỉ mục A–Z, "Đừng nhầm với"). */
   active: boolean;
@@ -268,7 +269,6 @@ function TermCard({
   // Đang tìm và chữ khớp nằm trong ví dụ thì mở sẵn để thấy vì sao thẻ hiện ra.
   const matchInDetails = Boolean(q) && fold(`${t.example.en} ${t.example.vi}`).includes(q);
   const showDetails = full || open || matchInDetails;
-  const confusables = confusablesOf(t.id);
 
   const details = (
     <div className="flex flex-col gap-3">
@@ -304,50 +304,12 @@ function TermCard({
               </strong>
               <Badge variant="secondary">{domainName}</Badge>
             </div>
-            <Tooltip>
-              <TooltipTrigger asChild>
-                <Button
-                  variant="ghost"
-                  size="sm"
-                  className="shrink-0 text-muted-foreground aria-pressed:bg-muted aria-pressed:text-foreground"
-                  aria-pressed={weak}
-                  onClick={onToggleWeak}
-                >
-                  {weak ? (
-                    <BookmarkCheck data-icon="inline-start" aria-hidden />
-                  ) : (
-                    <Bookmark data-icon="inline-start" aria-hidden />
-                  )}
-                  Chưa nắm
-                </Button>
-              </TooltipTrigger>
-              <TooltipContent side="bottom">
-                {weak ? "Bỏ đánh dấu khi đã nhớ" : "Đánh dấu để ôn riêng bằng Flashcard (lọc Chưa nắm)"}
-              </TooltipContent>
-            </Tooltip>
+            <WeakToggle active={weak} onToggle={onToggleWeak} className="shrink-0" />
           </div>
           <p className="m-0 text-sm sm:text-base">
             <Highlight text={t.vi} q={q} />
           </p>
-          {confusables.length > 0 && (
-            <div className="flex flex-col gap-1 text-sm">
-              {confusables.map((c) => (
-                <p key={c.id} className="m-0 text-muted-foreground">
-                  <span className="font-medium text-foreground">Đừng nhầm với </span>
-                  <button
-                    type="button"
-                    onClick={() => onGoTo(c.id)}
-                    className={`${link} rounded-sm font-medium outline-none focus-visible:ring-3 focus-visible:ring-ring/30`}
-                    lang="en"
-                  >
-                    {TERM_NAME.get(c.id)}
-                  </button>
-                  <span className="text-foreground">: </span>
-                  {c.vi}
-                </p>
-              ))}
-            </div>
-          )}
+          <Confusables id={t.id} slug={slug} onGoTo={onGoTo} />
           {full || matchInDetails ? (
             details
           ) : (
