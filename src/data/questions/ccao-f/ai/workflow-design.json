@@ -1359,5 +1359,1169 @@
       }
     ],
     "source": "ai"
+  },
+  {
+    "id": "ccao-f-ai-301",
+    "cert": "CCAO-F",
+    "domain": "workflow-design",
+    "skill": "end-to-end-workflows",
+    "type": "single",
+    "stem": {
+      "en": "An operations manager must deliver a recommendation on opening a second warehouse to the leadership team in four weeks. The request from leadership was a single sentence: \"Tell us if we should expand.\" What should she do first with Claude?",
+      "vi": "Một quản lý vận hành phải trình ban lãnh đạo khuyến nghị có nên mở kho thứ hai trong bốn tuần nữa. Yêu cầu của ban lãnh đạo chỉ là một câu: \"Cho chúng tôi biết có nên mở rộng không.\" Việc đầu tiên cô nên làm với Claude là gì?"
+    },
+    "options": [
+      {
+        "key": "A",
+        "en": "Ask Claude to run Research on warehouse expansion trends in her industry.",
+        "vi": "Nhờ Claude chạy Research về xu hướng mở rộng kho trong ngành của cô.",
+        "why": "Sai. Nghiên cứu khi chưa biết ban lãnh đạo cần quyết định dựa trên tiêu chí gì dễ tốn công vào thông tin không dùng tới."
+      },
+      {
+        "key": "B",
+        "en": "Work with Claude to turn the request into clear requirements and questions for leadership.",
+        "vi": "Cùng Claude biến yêu cầu thành các yêu cầu rõ ràng và câu hỏi cần hỏi lại ban lãnh đạo.",
+        "why": "Đúng. Chặng đầu của một sản phẩm trọn vẹn là làm rõ yêu cầu; mọi chặng sau dựa vào tiêu chí này."
+      },
+      {
+        "key": "C",
+        "en": "Upload last year's shipment data and ask Claude to forecast demand for the new site.",
+        "vi": "Tải số liệu vận chuyển năm ngoái lên và nhờ Claude dự báo nhu cầu cho địa điểm mới.",
+        "why": "Sai. Phân tích dữ liệu là chặng sau; chưa rõ yêu cầu thì chưa biết cần dự báo gì và cho khu vực nào."
+      },
+      {
+        "key": "D",
+        "en": "Ask Claude to draft the final recommendation memo now, so leadership can react to a concrete proposal early in the four weeks.",
+        "vi": "Nhờ Claude soạn ngay bản khuyến nghị cuối cùng, để ban lãnh đạo góp ý trên một đề xuất cụ thể ngay từ đầu bốn tuần.",
+        "why": "Sai. Bản khuyến nghị không có yêu cầu, nguồn và số liệu được kiểm chỉ là phỏng đoán viết trôi chảy."
+      }
+    ],
+    "answer": [
+      "B"
+    ],
+    "keywords": [
+      {
+        "stem": "single sentence",
+        "option": "turn the request into clear requirements"
+      }
+    ],
+    "tip": "Đề có yêu cầu mơ hồ ở đầu một sản phẩm lớn thì chọn bước làm rõ yêu cầu trước.",
+    "asks": "Bước đầu tiên của một quy trình làm sản phẩm trọn vẹn.",
+    "lessonRef": "ai-fluency/end-to-end-workflows",
+    "trapTags": [
+      "partial-fix",
+      "misread-constraint"
+    ],
+    "sources": [
+      {
+        "title": "CCAO-F Exam Guide v1.1",
+        "url": "https://cc.sj-cdn.net/instructor/6nizmqk8tpzpfjvt6qmmav7rh/public/1794946609/Claude_Certified_Associate_-_Foundations_Exam_Guide_Updated_Dec_7.pdf"
+      },
+      {
+        "title": "Use Research on Claude",
+        "url": "https://support.claude.com/en/articles/11088861-use-research-on-claude"
+      }
+    ],
+    "source": "ai"
+  },
+  {
+    "id": "ccao-f-ai-302",
+    "cert": "CCAO-F",
+    "domain": "workflow-design",
+    "skill": "end-to-end-workflows",
+    "type": "single",
+    "stem": {
+      "en": "A policy analyst used Research to build a briefing on new data-retention rules in three countries. The report has citations for every claim. Before she uses it as the basis for a compliance plan, what is the most appropriate step?",
+      "vi": "Một chuyên viên chính sách dùng Research để làm bản tóm lược về quy định lưu trữ dữ liệu mới ở ba quốc gia. Báo cáo có trích dẫn cho mọi nhận định. Trước khi dùng nó làm cơ sở cho kế hoạch tuân thủ, bước phù hợp nhất là gì?"
+    },
+    "options": [
+      {
+        "key": "A",
+        "en": "Treat the cited report as verified, since every claim already links to a source.",
+        "vi": "Coi báo cáo có trích dẫn là đã kiểm chứng, vì mọi nhận định đều đã có link nguồn.",
+        "why": "Sai. Trích dẫn giúp kiểm nhanh hơn, không chứng minh nguồn nói đúng điều báo cáo ghi."
+      },
+      {
+        "key": "B",
+        "en": "Ask Claude in the same chat to confirm that each statement in the report is accurate.",
+        "vi": "Nhờ Claude trong cùng cuộc chat xác nhận từng nhận định trong báo cáo là chính xác.",
+        "why": "Sai. Để Claude tự xác nhận output của chính mình không thay cho việc đối chiếu nguồn."
+      },
+      {
+        "key": "C",
+        "en": "Open the cited sources behind the claims the plan relies on and check them.",
+        "vi": "Mở các nguồn được trích cho những nhận định kế hoạch dựa vào và kiểm chúng.",
+        "why": "Đúng. Mở nguồn để xác nhận chúng nói đúng như báo cáo ghi là điểm kiểm tra bắt buộc giữa chặng nghiên cứu và chặng lập kế hoạch."
+      },
+      {
+        "key": "D",
+        "en": "Run Research again with the same question and keep only the claims that appear in both reports.",
+        "vi": "Chạy lại Research với cùng câu hỏi và chỉ giữ các nhận định xuất hiện ở cả hai báo cáo.",
+        "why": "Sai. Hai lần chạy cùng phương pháp có thể lặp cùng một lỗi; đó không phải xác nhận độc lập."
+      }
+    ],
+    "answer": [
+      "C"
+    ],
+    "keywords": [
+      {
+        "stem": "basis for a compliance plan",
+        "option": "Open the cited sources"
+      }
+    ],
+    "tip": "Báo cáo có trích dẫn sắp dùng cho việc hệ trọng thì mở nguồn của các nhận định chính.",
+    "asks": "Điểm kiểm tra sau chặng nghiên cứu có nguồn.",
+    "lessonRef": "ai-fluency/end-to-end-workflows",
+    "trapTags": [
+      "ai-self-check",
+      "absolute-wording"
+    ],
+    "sources": [
+      {
+        "title": "CCAO-F Exam Guide v1.1",
+        "url": "https://cc.sj-cdn.net/instructor/6nizmqk8tpzpfjvt6qmmav7rh/public/1794946609/Claude_Certified_Associate_-_Foundations_Exam_Guide_Updated_Dec_7.pdf"
+      },
+      {
+        "title": "Use Research on Claude",
+        "url": "https://support.claude.com/en/articles/11088861-use-research-on-claude"
+      }
+    ],
+    "source": "ai"
+  },
+  {
+    "id": "ccao-f-ai-303",
+    "cert": "CCAO-F",
+    "domain": "workflow-design",
+    "skill": "end-to-end-workflows",
+    "type": "single",
+    "stem": {
+      "en": "A finance coordinator is preparing a budget plan and needs the average monthly spend per department from a 14,000-row expense export. Which approach best fits this step of the deliverable?",
+      "vi": "Một điều phối viên tài chính đang chuẩn bị kế hoạch ngân sách và cần chi tiêu trung bình mỗi tháng của từng phòng ban từ một tệp xuất chi phí 14.000 dòng. Cách nào phù hợp nhất cho bước này của sản phẩm?"
+    },
+    "options": [
+      {
+        "key": "A",
+        "en": "Paste a sample of rows into the chat and ask Claude to estimate the averages.",
+        "vi": "Dán một phần các dòng vào chat và nhờ Claude ước tính số trung bình.",
+        "why": "Sai. Ước tính từ mẫu không cho con số chính xác mà kế hoạch ngân sách cần."
+      },
+      {
+        "key": "B",
+        "en": "Ask Claude to read the file and state the averages in its written summary.",
+        "vi": "Nhờ Claude đọc tệp và nêu số trung bình trong phần tóm tắt bằng lời.",
+        "why": "Sai. Con số nêu trong lời văn không được tính bằng code nên khó kiểm và dễ sai."
+      },
+      {
+        "key": "C",
+        "en": "Ask Claude to write a spreadsheet formula for each department that she can copy into her own workbook later and run herself.",
+        "vi": "Nhờ Claude viết công thức bảng tính cho từng phòng ban để sau này cô tự chép vào tệp của mình và tự chạy.",
+        "why": "Sai. Có thể làm được nhưng bỏ qua tính năng đúng ngay trong quy trình, và vẫn chưa có kết quả để dùng ở chặng sau."
+      },
+      {
+        "key": "D",
+        "en": "Upload the export and have Claude calculate the averages with code execution, then review the output table.",
+        "vi": "Tải tệp lên và để Claude tính số trung bình bằng code execution, rồi xem lại bảng kết quả.",
+        "why": "Đúng. Phép tính cần chính xác trên dữ liệu lớn nên chạy bằng code execution, và kết quả được xem lại trước khi đưa vào kế hoạch."
+      }
+    ],
+    "answer": [
+      "D"
+    ],
+    "keywords": [
+      {
+        "stem": "14,000-row expense export",
+        "option": "calculate the averages with code execution"
+      }
+    ],
+    "tip": "Đề có phép tính cần chính xác trên tệp dữ liệu thì chọn code execution trên tệp đã tải.",
+    "asks": "Chọn cách làm chặng phân tích dữ liệu.",
+    "lessonRef": "ai-fluency/end-to-end-workflows",
+    "trapTags": [
+      "wrong-feature",
+      "partial-fix"
+    ],
+    "sources": [
+      {
+        "title": "CCAO-F Exam Guide v1.1",
+        "url": "https://cc.sj-cdn.net/instructor/6nizmqk8tpzpfjvt6qmmav7rh/public/1794946609/Claude_Certified_Associate_-_Foundations_Exam_Guide_Updated_Dec_7.pdf"
+      },
+      {
+        "title": "Create and edit files with Claude",
+        "url": "https://support.claude.com/en/articles/12111783-create-and-edit-files-with-claude"
+      }
+    ],
+    "source": "ai"
+  },
+  {
+    "id": "ccao-f-ai-304",
+    "cert": "CCAO-F",
+    "domain": "workflow-design",
+    "skill": "end-to-end-workflows",
+    "type": "single",
+    "stem": {
+      "en": "A program manager is producing a quarterly impact report over three weeks: requirements, research, data analysis, and a final plan. Each step happens in a different session. How should she keep the work connected across sessions?",
+      "vi": "Một quản lý chương trình làm báo cáo tác động hằng quý trong ba tuần: yêu cầu, nghiên cứu, phân tích dữ liệu và kế hoạch cuối. Mỗi bước làm ở một phiên khác nhau. Cô nên giữ mạch công việc giữa các phiên thế nào?"
+    },
+    "options": [
+      {
+        "key": "A",
+        "en": "Create a Project and add the agreed requirements and each step's confirmed results to its knowledge.",
+        "vi": "Tạo một Project, thêm các yêu cầu đã thống nhất và kết quả đã xác nhận của từng bước vào knowledge của nó.",
+        "why": "Đúng. Project giữ tài liệu ổn định cho mọi chat trong đó, nên mỗi chặng mới bắt đầu từ kết quả đã kiểm của chặng trước."
+      },
+      {
+        "key": "B",
+        "en": "Keep the whole three-week effort in one chat so Claude sees every earlier message.",
+        "vi": "Giữ toàn bộ ba tuần làm việc trong một cuộc chat để Claude thấy mọi tin nhắn trước.",
+        "why": "Sai. Chat quá dài làm ràng buộc ban đầu bị lấn át và có thể chạm giới hạn context."
+      },
+      {
+        "key": "C",
+        "en": "Rely on memory to recall the previous steps automatically in each new chat.",
+        "vi": "Dựa vào memory để tự nhớ các bước trước trong mỗi chat mới.",
+        "why": "Sai. Memory ghi các điểm chính về bạn và công việc, không thay cho tài liệu đầy đủ đã xác nhận của từng chặng."
+      },
+      {
+        "key": "D",
+        "en": "Start each session by pasting her notes from memory about what was decided.",
+        "vi": "Bắt đầu mỗi phiên bằng cách dán ghi chú cô tự nhớ về những gì đã quyết.",
+        "why": "Sai. Ghi chú tự nhớ dễ thiếu và lệch; tài liệu đã xác nhận trong Project ổn định hơn."
+      }
+    ],
+    "answer": [
+      "A"
+    ],
+    "keywords": [
+      {
+        "stem": "different session",
+        "option": "add the agreed requirements"
+      }
+    ],
+    "tip": "Sản phẩm nhiều chặng, nhiều phiên thì dùng Project giữ yêu cầu và kết quả đã kiểm.",
+    "asks": "Cách giữ mạch giữa các chặng của một sản phẩm dài.",
+    "lessonRef": "ai-fluency/end-to-end-workflows",
+    "trapTags": [
+      "wrong-feature",
+      "partial-fix"
+    ],
+    "sources": [
+      {
+        "title": "CCAO-F Exam Guide v1.1",
+        "url": "https://cc.sj-cdn.net/instructor/6nizmqk8tpzpfjvt6qmmav7rh/public/1794946609/Claude_Certified_Associate_-_Foundations_Exam_Guide_Updated_Dec_7.pdf"
+      },
+      {
+        "title": "How can I create and manage projects?",
+        "url": "https://support.claude.com/en/articles/9519177-how-can-i-create-and-manage-projects"
+      }
+    ],
+    "source": "ai"
+  },
+  {
+    "id": "ccao-f-ai-305",
+    "cert": "CCAO-F",
+    "domain": "workflow-design",
+    "skill": "end-to-end-workflows",
+    "type": "single",
+    "stem": {
+      "en": "A facilities lead asks Claude, in one prompt, to research energy-saving regulations, analyze two years of utility bills, and write a five-year investment plan. The plan reads well, but she cannot tell which figures came from the bills and which were assumed. What is the best change to her workflow?",
+      "vi": "Một trưởng bộ phận cơ sở vật chất nhờ Claude, trong một prompt, nghiên cứu quy định tiết kiệm năng lượng, phân tích hoá đơn tiện ích hai năm và viết kế hoạch đầu tư năm năm. Kế hoạch đọc trôi chảy, nhưng cô không phân biệt được con số nào lấy từ hoá đơn và con số nào là giả định. Thay đổi tốt nhất cho quy trình là gì?"
+    },
+    "options": [
+      {
+        "key": "A",
+        "en": "Ask Claude to rewrite the plan in a more formal tone with more detail.",
+        "vi": "Nhờ Claude viết lại kế hoạch với giọng trang trọng hơn và nhiều chi tiết hơn.",
+        "why": "Sai. Văn phong không giải quyết việc không truy được nguồn gốc các con số."
+      },
+      {
+        "key": "B",
+        "en": "Switch to a more capable model and repeat the same single prompt.",
+        "vi": "Đổi sang model mạnh hơn và chạy lại đúng prompt đó.",
+        "why": "Sai. Vấn đề nằm ở cách chia việc, không phải năng lực model."
+      },
+      {
+        "key": "C",
+        "en": "Split the work into stages with a check after each: cited research, code-executed bill analysis, then a plan that labels data versus assumptions.",
+        "vi": "Chia thành các chặng có kiểm tra: nghiên cứu có trích dẫn, phân tích hoá đơn bằng code execution, rồi kế hoạch tách dữ liệu khỏi giả định.",
+        "why": "Đúng. Tách chặng cho phép kiểm từng phần và giữ dấu vết nguồn gốc của mọi con số trong kế hoạch."
+      },
+      {
+        "key": "D",
+        "en": "Keep the single prompt but ask Claude to add a disclaimer at the end of the plan saying that some of the figures may be estimates and could contain errors.",
+        "vi": "Giữ nguyên prompt nhưng nhờ Claude thêm dòng miễn trừ ở cuối kế hoạch, nói rằng một số con số trong đó có thể chỉ là ước tính và có thể có sai sót.",
+        "why": "Sai. Miễn trừ không làm con số đáng tin hơn và vẫn không cho biết con số nào cần kiểm."
+      }
+    ],
+    "answer": [
+      "C"
+    ],
+    "keywords": [
+      {
+        "stem": "in one prompt",
+        "option": "Split the work into stages"
+      }
+    ],
+    "tip": "Một prompt khổng lồ cho cả quy trình thì chọn chia chặng có điểm kiểm tra.",
+    "asks": "Sửa quy trình gộp mọi chặng vào một prompt.",
+    "lessonRef": "ai-fluency/end-to-end-workflows",
+    "trapTags": [
+      "model-mismatch",
+      "wrong-layer"
+    ],
+    "sources": [
+      {
+        "title": "CCAO-F Exam Guide v1.1",
+        "url": "https://cc.sj-cdn.net/instructor/6nizmqk8tpzpfjvt6qmmav7rh/public/1794946609/Claude_Certified_Associate_-_Foundations_Exam_Guide_Updated_Dec_7.pdf"
+      },
+      {
+        "title": "Use Research on Claude",
+        "url": "https://support.claude.com/en/articles/11088861-use-research-on-claude"
+      },
+      {
+        "title": "Create and edit files with Claude",
+        "url": "https://support.claude.com/en/articles/12111783-create-and-edit-files-with-claude"
+      }
+    ],
+    "source": "ai"
+  },
+  {
+    "id": "ccao-f-ai-306",
+    "cert": "CCAO-F",
+    "domain": "workflow-design",
+    "skill": "end-to-end-workflows",
+    "type": "multi",
+    "stem": {
+      "en": "Claude has produced a staffing plan for a clinic from the owners' requirements, a cited market report, and a code-executed analysis of patient volumes. The plan goes to the owners next week. Which TWO elements should the final plan include so the owners can act on it? (Choose two.)",
+      "vi": "Claude đã lập kế hoạch nhân sự cho một phòng khám từ yêu cầu của chủ sở hữu, một báo cáo thị trường có trích dẫn, và phân tích lượng bệnh nhân bằng code execution. Tuần sau kế hoạch được gửi tới chủ sở hữu. HAI phần nào kế hoạch cuối cần có để chủ sở hữu có thể hành động? (Chọn hai.)"
+    },
+    "options": [
+      {
+        "key": "A",
+        "en": "Specific actions with owners, timing, and the expected cost of each.",
+        "vi": "Hành động cụ thể kèm người phụ trách, thời điểm và chi phí dự kiến.",
+        "why": "Đúng. Kế hoạch hành động phải nói ai làm gì, khi nào, tốn bao nhiêu."
+      },
+      {
+        "key": "B",
+        "en": "A full transcript of the chats used to produce the plan.",
+        "vi": "Toàn bộ nội dung các cuộc chat đã dùng để làm kế hoạch.",
+        "why": "Sai. Người ra quyết định cần kết luận và căn cứ, không cần đọc lại cả quá trình làm."
+      },
+      {
+        "key": "C",
+        "en": "A clear note of which conclusions rest on the analysis and which rest on assumptions to confirm.",
+        "vi": "Ghi rõ kết luận nào dựa trên phân tích, kết luận nào dựa trên giả định cần xác nhận.",
+        "why": "Đúng. Tách dữ liệu khỏi giả định cho người quyết biết chỗ nào cần kiểm thêm."
+      },
+      {
+        "key": "D",
+        "en": "A statement that the plan was verified by Claude and needs no further review.",
+        "vi": "Một dòng khẳng định kế hoạch đã được Claude kiểm chứng nên không cần ai xem xét thêm.",
+        "why": "Sai. Đây là nói quá năng lực của Claude và bỏ bước con người duyệt."
+      }
+    ],
+    "answer": [
+      "A",
+      "C"
+    ],
+    "keywords": [
+      {
+        "stem": "act on it",
+        "option": "Specific actions with owners"
+      },
+      {
+        "stem": "code-executed analysis",
+        "option": "rest on the analysis"
+      }
+    ],
+    "tip": "Đề hỏi kế hoạch cuối cần gì để hành động thì chọn việc cụ thể và tách dữ liệu khỏi giả định.",
+    "asks": "Thành phần của chặng tổng hợp thành kế hoạch hành động.",
+    "lessonRef": "ai-fluency/end-to-end-workflows",
+    "trapTags": [
+      "absolute-wording",
+      "plausible-but-unrelated"
+    ],
+    "sources": [
+      {
+        "title": "CCAO-F Exam Guide v1.1",
+        "url": "https://cc.sj-cdn.net/instructor/6nizmqk8tpzpfjvt6qmmav7rh/public/1794946609/Claude_Certified_Associate_-_Foundations_Exam_Guide_Updated_Dec_7.pdf"
+      },
+      {
+        "title": "Create and edit files with Claude",
+        "url": "https://support.claude.com/en/articles/12111783-create-and-edit-files-with-claude"
+      }
+    ],
+    "source": "ai"
+  },
+  {
+    "id": "ccao-f-ai-307",
+    "cert": "CCAO-F",
+    "domain": "workflow-design",
+    "skill": "end-to-end-workflows",
+    "type": "single",
+    "stem": {
+      "en": "A marketing lead needs a competitor analysis for a product launch. She wants current public information about four competitors, gathered from many sources, with references she can check. Which capability should she use for this stage?",
+      "vi": "Một trưởng nhóm marketing cần phân tích đối thủ cho đợt ra mắt sản phẩm. Cô muốn thông tin công khai hiện tại về bốn đối thủ, thu thập từ nhiều nguồn, kèm tài liệu tham khảo kiểm được. Cô nên dùng tính năng nào cho chặng này?"
+    },
+    "options": [
+      {
+        "key": "A",
+        "en": "Code execution, so Claude can compute a comparison score for each competitor.",
+        "vi": "Code execution, để Claude tính điểm so sánh cho từng đối thủ.",
+        "why": "Sai. Code execution tính toán trên dữ liệu đã có; chặng này cần tìm thông tin mới từ nhiều nguồn."
+      },
+      {
+        "key": "B",
+        "en": "Research, which searches many sources and returns a report with citations.",
+        "vi": "Research: tìm trên nhiều nguồn, trả về báo cáo có trích dẫn.",
+        "why": "Đúng. Research hợp với thu thập thông tin hiện tại từ nhiều nguồn và cho trích dẫn để kiểm."
+      },
+      {
+        "key": "C",
+        "en": "A Skill that formats competitor profiles in the company's template.",
+        "vi": "Một Skill định dạng hồ sơ đối thủ theo mẫu của công ty.",
+        "why": "Sai. Skill giúp làm nhất quán; nó không tự tìm thông tin mới."
+      },
+      {
+        "key": "D",
+        "en": "An artifact, so the analysis appears in a separate panel she can share.",
+        "vi": "Một artifact, để bản phân tích hiện ở khung riêng có thể chia sẻ.",
+        "why": "Sai. Artifact là cách trình bày, không phải cách thu thập thông tin có nguồn."
+      }
+    ],
+    "answer": [
+      "B"
+    ],
+    "keywords": [
+      {
+        "stem": "many sources",
+        "option": "searches many sources"
+      }
+    ],
+    "tip": "Cần thông tin hiện tại từ nhiều nguồn kèm trích dẫn thì chọn Research.",
+    "asks": "Chọn tính năng cho chặng nghiên cứu có nguồn.",
+    "lessonRef": "ai-fluency/end-to-end-workflows",
+    "trapTags": [
+      "wrong-feature"
+    ],
+    "sources": [
+      {
+        "title": "CCAO-F Exam Guide v1.1",
+        "url": "https://cc.sj-cdn.net/instructor/6nizmqk8tpzpfjvt6qmmav7rh/public/1794946609/Claude_Certified_Associate_-_Foundations_Exam_Guide_Updated_Dec_7.pdf"
+      },
+      {
+        "title": "Use Research on Claude",
+        "url": "https://support.claude.com/en/articles/11088861-use-research-on-claude"
+      }
+    ],
+    "source": "ai"
+  },
+  {
+    "id": "ccao-f-ai-308",
+    "cert": "CCAO-F",
+    "domain": "workflow-design",
+    "skill": "end-to-end-workflows",
+    "type": "single",
+    "stem": {
+      "en": "During the analysis stage of a pricing review, Claude's code-executed result shows one product line with a 340% margin. The analyst suspects a data error. What should she do before moving on to the recommendations stage?",
+      "vi": "Trong chặng phân tích của một đợt rà soát giá, kết quả code execution của Claude cho thấy một dòng sản phẩm có biên lợi nhuận 340%. Chuyên viên nghi dữ liệu bị lỗi. Cô nên làm gì trước khi sang chặng khuyến nghị?"
+    },
+    "options": [
+      {
+        "key": "A",
+        "en": "Check the input rows and calculation for that product line, fix the cause, and rerun the analysis.",
+        "vi": "Kiểm các dòng dữ liệu đầu vào và cách tính cho dòng sản phẩm đó, sửa nguyên nhân, rồi chạy lại phân tích.",
+        "why": "Đúng. Điểm kiểm tra giữa các chặng là để bắt lỗi trước khi nó lan vào khuyến nghị."
+      },
+      {
+        "key": "B",
+        "en": "Exclude the product line from the report so the outlier does not distort the averages.",
+        "vi": "Bỏ dòng sản phẩm đó khỏi báo cáo để giá trị bất thường không làm lệch số trung bình.",
+        "why": "Sai. Bỏ đi mà không biết nguyên nhân có thể che một lỗi ảnh hưởng tới cả các dòng khác."
+      },
+      {
+        "key": "C",
+        "en": "Move on and add a footnote that one figure may be unreliable.",
+        "vi": "Đi tiếp và thêm chú thích rằng một con số có thể không đáng tin.",
+        "why": "Sai. Chú thích không sửa lỗi, và khuyến nghị vẫn dựa trên số sai."
+      },
+      {
+        "key": "D",
+        "en": "Ask Claude to explain why the margin is so high and accept its explanation.",
+        "vi": "Nhờ Claude giải thích vì sao biên lợi nhuận cao như vậy và chấp nhận lời giải thích.",
+        "why": "Sai. Lời giải thích nghe hợp lý không thay cho việc kiểm dữ liệu gốc."
+      }
+    ],
+    "answer": [
+      "A"
+    ],
+    "keywords": [
+      {
+        "stem": "suspects a data error",
+        "option": "Check the input rows"
+      }
+    ],
+    "tip": "Kết quả phân tích bất thường thì kiểm đầu vào và chạy lại trước khi sang chặng sau.",
+    "asks": "Xử lý kết quả bất thường ở điểm kiểm tra giữa chặng.",
+    "lessonRef": "ai-fluency/end-to-end-workflows",
+    "trapTags": [
+      "partial-fix",
+      "ai-self-check"
+    ],
+    "sources": [
+      {
+        "title": "CCAO-F Exam Guide v1.1",
+        "url": "https://cc.sj-cdn.net/instructor/6nizmqk8tpzpfjvt6qmmav7rh/public/1794946609/Claude_Certified_Associate_-_Foundations_Exam_Guide_Updated_Dec_7.pdf"
+      },
+      {
+        "title": "Create and edit files with Claude",
+        "url": "https://support.claude.com/en/articles/12111783-create-and-edit-files-with-claude"
+      }
+    ],
+    "source": "ai"
+  },
+  {
+    "id": "ccao-f-ai-309",
+    "cert": "CCAO-F",
+    "domain": "workflow-design",
+    "skill": "end-to-end-workflows",
+    "type": "single",
+    "stem": {
+      "en": "A human resources partner is building a training-needs plan with Claude. She has finished interviewing managers and has Claude's summary of their requests. What is the best next step before analyzing the survey data?",
+      "vi": "Một chuyên viên nhân sự đang làm kế hoạch nhu cầu đào tạo với Claude. Cô đã phỏng vấn xong các quản lý và có bản tóm tắt yêu cầu của họ do Claude làm. Bước tiếp theo tốt nhất trước khi phân tích dữ liệu khảo sát là gì?"
+    },
+    "options": [
+      {
+        "key": "A",
+        "en": "Ask Claude to merge the interview summary and the survey into one final plan right away.",
+        "vi": "Nhờ Claude gộp ngay bản tóm tắt phỏng vấn và khảo sát thành một kế hoạch cuối.",
+        "why": "Sai. Gộp khi chưa xác nhận yêu cầu thì lỗi ở bản tóm tắt sẽ đi thẳng vào kế hoạch."
+      },
+      {
+        "key": "B",
+        "en": "Share the summary with the managers to confirm nothing was missed or misread.",
+        "vi": "Gửi bản tóm tắt yêu cầu cho các quản lý để xác nhận không sót hay hiểu sai.",
+        "why": "Đúng. Xác nhận yêu cầu với người đưa ra nó là điểm kiểm tra rẻ nhất trước khi làm các chặng tốn công hơn."
+      },
+      {
+        "key": "C",
+        "en": "Ask Claude to rate its own summary for accuracy on a scale of one to ten.",
+        "vi": "Nhờ Claude tự chấm độ chính xác của bản tóm tắt theo thang một tới mười.",
+        "why": "Sai. Claude tự chấm không cho biết quản lý có thật sự yêu cầu như vậy không."
+      },
+      {
+        "key": "D",
+        "en": "Skip ahead, since the survey data will show the real needs anyway.",
+        "vi": "Bỏ qua bước này, vì dữ liệu khảo sát đằng nào cũng cho thấy nhu cầu thật.",
+        "why": "Sai. Khảo sát và phỏng vấn trả lời các câu hỏi khác nhau; không xác nhận yêu cầu thì không biết phân tích để làm gì."
+      }
+    ],
+    "answer": [
+      "B"
+    ],
+    "keywords": [
+      {
+        "stem": "before analyzing the survey data",
+        "option": "confirm nothing was missed"
+      }
+    ],
+    "tip": "Có bản tóm tắt yêu cầu do Claude làm thì xác nhận với người đưa yêu cầu trước khi đi tiếp.",
+    "asks": "Điểm kiểm tra sau chặng làm rõ yêu cầu.",
+    "lessonRef": "ai-fluency/end-to-end-workflows",
+    "trapTags": [
+      "ai-self-check",
+      "partial-fix"
+    ],
+    "sources": [
+      {
+        "title": "CCAO-F Exam Guide v1.1",
+        "url": "https://cc.sj-cdn.net/instructor/6nizmqk8tpzpfjvt6qmmav7rh/public/1794946609/Claude_Certified_Associate_-_Foundations_Exam_Guide_Updated_Dec_7.pdf"
+      }
+    ],
+    "source": "ai"
+  },
+  {
+    "id": "ccao-f-ai-310",
+    "cert": "CCAO-F",
+    "domain": "workflow-design",
+    "skill": "end-to-end-workflows",
+    "type": "multi",
+    "stem": {
+      "en": "A logistics analyst must recommend whether to switch freight carriers. She has rate cards from three carriers as spreadsheets and needs current public information about each carrier's service reliability. Which TWO capability choices fit this deliverable? (Choose two.)",
+      "vi": "Một chuyên viên logistics phải khuyến nghị có nên đổi hãng vận chuyển. Cô có bảng giá của ba hãng dạng bảng tính và cần thông tin công khai hiện tại về độ tin cậy dịch vụ của từng hãng. HAI lựa chọn tính năng nào phù hợp với sản phẩm này? (Chọn hai.)"
+    },
+    "options": [
+      {
+        "key": "A",
+        "en": "Use code execution on the uploaded rate cards to compare total cost for her actual shipment profile.",
+        "vi": "Dùng code execution trên các bảng giá đã tải để so tổng chi phí theo đúng cơ cấu lô hàng thực tế của cô.",
+        "why": "Đúng. So giá trên dữ liệu thật cần phép tính chính xác, hợp với code execution."
+      },
+      {
+        "key": "B",
+        "en": "Use memory to store the rate cards so Claude remembers them in future chats.",
+        "vi": "Dùng memory để lưu các bảng giá cho Claude nhớ trong các chat sau.",
+        "why": "Sai. Memory không dùng để lưu dữ liệu chi tiết cho phân tích."
+      },
+      {
+        "key": "C",
+        "en": "Use Research to gather current information on each carrier's reliability with citations.",
+        "vi": "Dùng Research để thu thập thông tin hiện tại về độ tin cậy của từng hãng kèm trích dẫn.",
+        "why": "Đúng. Thông tin công khai hiện tại từ nhiều nguồn hợp với Research."
+      },
+      {
+        "key": "D",
+        "en": "Use an artifact to let Claude look up the carriers' live tracking systems.",
+        "vi": "Dùng artifact để Claude tra cứu hệ thống theo dõi trực tiếp của các hãng.",
+        "why": "Sai. Artifact là nội dung Claude tạo ra để hiển thị, không phải cách truy cập hệ thống bên ngoài."
+      }
+    ],
+    "answer": [
+      "A",
+      "C"
+    ],
+    "keywords": [
+      {
+        "stem": "rate cards from three carriers as spreadsheets",
+        "option": "compare total cost"
+      },
+      {
+        "stem": "current public information",
+        "option": "gather current information"
+      }
+    ],
+    "tip": "Dữ liệu của mình cần tính chính xác thì code execution; thông tin công khai hiện tại thì Research.",
+    "asks": "Ghép đúng tính năng cho từng chặng của một sản phẩm.",
+    "lessonRef": "ai-fluency/end-to-end-workflows",
+    "trapTags": [
+      "wrong-feature"
+    ],
+    "sources": [
+      {
+        "title": "CCAO-F Exam Guide v1.1",
+        "url": "https://cc.sj-cdn.net/instructor/6nizmqk8tpzpfjvt6qmmav7rh/public/1794946609/Claude_Certified_Associate_-_Foundations_Exam_Guide_Updated_Dec_7.pdf"
+      },
+      {
+        "title": "Use Research on Claude",
+        "url": "https://support.claude.com/en/articles/11088861-use-research-on-claude"
+      },
+      {
+        "title": "Create and edit files with Claude",
+        "url": "https://support.claude.com/en/articles/12111783-create-and-edit-files-with-claude"
+      }
+    ],
+    "source": "ai"
+  },
+  {
+    "id": "ccao-f-ai-311",
+    "cert": "CCAO-F",
+    "domain": "workflow-design",
+    "skill": "end-to-end-workflows",
+    "type": "single",
+    "stem": {
+      "en": "A nonprofit director asks an associate for a fundraising plan. The associate jumps straight to asking Claude for \"a great fundraising plan\" and gets a generic document. Which missing stage most likely caused the generic result?",
+      "vi": "Giám đốc một tổ chức phi lợi nhuận nhờ một nhân viên làm kế hoạch gây quỹ. Nhân viên đi thẳng tới việc nhờ Claude viết \"một kế hoạch gây quỹ thật tốt\" và nhận về một tài liệu chung chung. Chặng nào bị bỏ qua nhiều khả năng là nguyên nhân?"
+    },
+    "options": [
+      {
+        "key": "A",
+        "en": "Choosing a more advanced model and a higher effort level before writing the prompt, so the plan is more thorough.",
+        "vi": "Chọn model cao cấp hơn và đặt mức effort cao hơn trước khi viết prompt, để bản kế hoạch được làm kỹ lưỡng hơn.",
+        "why": "Sai. Model mạnh hơn vẫn không biết mục tiêu, nhà tài trợ hay ngân sách của tổ chức."
+      },
+      {
+        "key": "B",
+        "en": "Formatting the output as an artifact for easier sharing.",
+        "vi": "Định dạng output thành artifact để dễ chia sẻ.",
+        "why": "Sai. Định dạng không làm nội dung bớt chung chung."
+      },
+      {
+        "key": "C",
+        "en": "Asking Claude to make the plan longer and more detailed.",
+        "vi": "Nhờ Claude viết kế hoạch dài và chi tiết hơn.",
+        "why": "Sai. Dài hơn mà không có thông tin riêng của tổ chức thì vẫn chung chung."
+      },
+      {
+        "key": "D",
+        "en": "Requirements analysis: goals, donor base, budget, timeline, and what the director will decide.",
+        "vi": "Phân tích yêu cầu: mục tiêu, nhóm nhà tài trợ, ngân sách, thời hạn, và điều giám đốc sẽ quyết định.",
+        "why": "Đúng. Thiếu chặng yêu cầu nên Claude không có thông tin riêng để làm kế hoạch phù hợp."
+      }
+    ],
+    "answer": [
+      "D"
+    ],
+    "keywords": [
+      {
+        "stem": "generic document",
+        "option": "Requirements analysis"
+      }
+    ],
+    "tip": "Output chung chung cho một sản phẩm lớn thì nghĩ tới chặng yêu cầu bị bỏ qua.",
+    "asks": "Nhận ra chặng bị thiếu trong quy trình.",
+    "lessonRef": "ai-fluency/end-to-end-workflows",
+    "trapTags": [
+      "model-mismatch",
+      "plausible-but-unrelated"
+    ],
+    "sources": [
+      {
+        "title": "CCAO-F Exam Guide v1.1",
+        "url": "https://cc.sj-cdn.net/instructor/6nizmqk8tpzpfjvt6qmmav7rh/public/1794946609/Claude_Certified_Associate_-_Foundations_Exam_Guide_Updated_Dec_7.pdf"
+      }
+    ],
+    "source": "ai"
+  },
+  {
+    "id": "ccao-f-ai-312",
+    "cert": "CCAO-F",
+    "domain": "workflow-design",
+    "skill": "end-to-end-workflows",
+    "type": "single",
+    "stem": {
+      "en": "An analyst's market-entry plan combines a Research report, a code-executed sales analysis, and interviews with regional managers. A director asks where the plan's growth estimate of 12% came from. What workflow practice would have made this easy to answer?",
+      "vi": "Kế hoạch thâm nhập thị trường của một chuyên viên kết hợp báo cáo Research, phân tích doanh số bằng code execution, và phỏng vấn quản lý khu vực. Một giám đốc hỏi con số ước tính tăng trưởng 12% trong kế hoạch đến từ đâu. Thực hành nào trong quy trình sẽ giúp trả lời dễ dàng?"
+    },
+    "options": [
+      {
+        "key": "A",
+        "en": "Keeping each stage's confirmed output and having the plan reference which stage each key figure came from.",
+        "vi": "Giữ output đã xác nhận của từng chặng và để kế hoạch ghi mỗi con số chính lấy từ chặng nào.",
+        "why": "Đúng. Giữ dấu vết nguồn gốc giữa các chặng cho phép trả lời và kiểm lại từng con số."
+      },
+      {
+        "key": "B",
+        "en": "Asking Claude to regenerate the plan until the estimate is the same twice.",
+        "vi": "Nhờ Claude tạo lại kế hoạch tới khi ước tính ra giống nhau hai lần.",
+        "why": "Sai. Kết quả lặp lại không cho biết con số đến từ đâu hay có đúng không."
+      },
+      {
+        "key": "C",
+        "en": "Writing the whole plan in a single chat so the history shows everything.",
+        "vi": "Viết cả kế hoạch trong một chat để lịch sử cho thấy mọi thứ.",
+        "why": "Sai. Lịch sử chat dài khó tra và không tách được dữ liệu đã xác nhận với bản nháp."
+      },
+      {
+        "key": "D",
+        "en": "Rounding all estimates so small differences in sources do not matter.",
+        "vi": "Làm tròn mọi ước tính để khác biệt nhỏ giữa các nguồn không quan trọng.",
+        "why": "Sai. Làm tròn không trả lời câu hỏi về nguồn gốc."
+      }
+    ],
+    "answer": [
+      "A"
+    ],
+    "keywords": [
+      {
+        "stem": "where the plan's growth estimate",
+        "option": "which stage each key figure came from"
+      }
+    ],
+    "tip": "Đề hỏi con số đến từ đâu thì chọn giữ output từng chặng và ghi nguồn cho số liệu chính.",
+    "asks": "Giữ dấu vết nguồn gốc trong sản phẩm nhiều chặng.",
+    "lessonRef": "ai-fluency/end-to-end-workflows",
+    "trapTags": [
+      "plausible-but-unrelated",
+      "partial-fix"
+    ],
+    "sources": [
+      {
+        "title": "CCAO-F Exam Guide v1.1",
+        "url": "https://cc.sj-cdn.net/instructor/6nizmqk8tpzpfjvt6qmmav7rh/public/1794946609/Claude_Certified_Associate_-_Foundations_Exam_Guide_Updated_Dec_7.pdf"
+      },
+      {
+        "title": "Use Research on Claude",
+        "url": "https://support.claude.com/en/articles/11088861-use-research-on-claude"
+      },
+      {
+        "title": "Create and edit files with Claude",
+        "url": "https://support.claude.com/en/articles/12111783-create-and-edit-files-with-claude"
+      }
+    ],
+    "source": "ai"
+  },
+  {
+    "id": "ccao-f-ai-313",
+    "cert": "CCAO-F",
+    "domain": "workflow-design",
+    "skill": "end-to-end-workflows",
+    "type": "single",
+    "stem": {
+      "en": "A training manager is writing a plan to roll out a new onboarding program. Research found two sources that disagree on how long similar programs take to show results. What should the plan do with this conflict?",
+      "vi": "Một quản lý đào tạo đang viết kế hoạch triển khai chương trình hội nhập mới. Research tìm được hai nguồn nói khác nhau về thời gian các chương trình tương tự cho kết quả. Kế hoạch nên xử lý mâu thuẫn này thế nào?"
+    },
+    "options": [
+      {
+        "key": "A",
+        "en": "Use the more optimistic source so the plan is easier to approve.",
+        "vi": "Dùng nguồn lạc quan hơn để kế hoạch dễ được duyệt.",
+        "why": "Sai. Chọn số theo mong muốn là nói quá và làm sai kỳ vọng của người duyệt."
+      },
+      {
+        "key": "B",
+        "en": "Average the two figures, round the result to the nearest month, and present it in the plan as the expected timeline for results.",
+        "vi": "Lấy trung bình hai con số, làm tròn tới tháng gần nhất, rồi trình bày trong kế hoạch như thời gian dự kiến có kết quả.",
+        "why": "Sai. Trung bình hai nguồn mâu thuẫn tạo ra một con số không nguồn nào nói."
+      },
+      {
+        "key": "C",
+        "en": "Leave the timeline out because the sources conflict.",
+        "vi": "Bỏ phần thời gian vì các nguồn mâu thuẫn.",
+        "why": "Sai. Người duyệt cần thông tin này để quyết; bỏ đi là giấu sự không chắc chắn."
+      },
+      {
+        "key": "D",
+        "en": "Present the range, note the disagreement and its likely cause, and mark the timeline as an assumption to monitor.",
+        "vi": "Nêu khoảng giá trị, ghi rõ sự khác nhau và nguyên nhân có thể, và đánh dấu thời gian là giả định cần theo dõi.",
+        "why": "Đúng. Kế hoạch tốt nói rõ chỗ chưa chắc chắn để người quyết biết rủi ro."
+      }
+    ],
+    "answer": [
+      "D"
+    ],
+    "keywords": [
+      {
+        "stem": "disagree",
+        "option": "note the disagreement"
+      }
+    ],
+    "tip": "Nguồn mâu thuẫn thì nêu khoảng, ghi rõ mâu thuẫn và coi là giả định cần theo dõi.",
+    "asks": "Đưa sự không chắc chắn từ chặng nghiên cứu vào kế hoạch.",
+    "lessonRef": "ai-fluency/end-to-end-workflows",
+    "trapTags": [
+      "partial-fix",
+      "misread-constraint"
+    ],
+    "sources": [
+      {
+        "title": "CCAO-F Exam Guide v1.1",
+        "url": "https://cc.sj-cdn.net/instructor/6nizmqk8tpzpfjvt6qmmav7rh/public/1794946609/Claude_Certified_Associate_-_Foundations_Exam_Guide_Updated_Dec_7.pdf"
+      },
+      {
+        "title": "Use Research on Claude",
+        "url": "https://support.claude.com/en/articles/11088861-use-research-on-claude"
+      }
+    ],
+    "source": "ai"
+  },
+  {
+    "id": "ccao-f-ai-314",
+    "cert": "CCAO-F",
+    "domain": "workflow-design",
+    "skill": "end-to-end-workflows",
+    "type": "single",
+    "stem": {
+      "en": "A sales operations lead finished a code-executed analysis of regional sales and wants to present the findings to regional managers, who will each look at their own region. Which output best fits this final step?",
+      "vi": "Một trưởng nhóm vận hành bán hàng đã phân tích xong doanh số theo khu vực bằng code execution và muốn trình bày kết quả cho các quản lý khu vực, mỗi người sẽ xem khu vực của mình. Output nào phù hợp nhất cho bước cuối này?"
+    },
+    "options": [
+      {
+        "key": "A",
+        "en": "A long chat reply listing every figure from the analysis in paragraphs.",
+        "vi": "Một câu trả lời dài trong chat liệt kê mọi con số của phân tích thành đoạn văn.",
+        "why": "Sai. Đoạn văn dài khó tra cứu theo từng khu vực."
+      },
+      {
+        "key": "B",
+        "en": "A summary of key findings with a chart and a table per region, built from the code-executed results.",
+        "vi": "Bản tóm tắt phát hiện chính kèm biểu đồ và bảng cho từng khu vực, dựng từ kết quả code execution.",
+        "why": "Đúng. Định dạng hợp với người đọc: mỗi quản lý tìm nhanh khu vực của mình, số liệu đến từ phân tích đã chạy."
+      },
+      {
+        "key": "C",
+        "en": "The raw code Claude used so managers can rerun the analysis themselves.",
+        "vi": "Đoạn code Claude đã dùng để các quản lý tự chạy lại phân tích.",
+        "why": "Sai. Người đọc cần kết quả, không phải công cụ để tự tính."
+      },
+      {
+        "key": "D",
+        "en": "A new Research report on regional sales trends across the industry.",
+        "vi": "Một báo cáo Research mới về xu hướng doanh số theo khu vực trong ngành.",
+        "why": "Sai. Đó là thông tin khác, không trình bày kết quả phân tích của công ty."
+      }
+    ],
+    "answer": [
+      "B"
+    ],
+    "keywords": [
+      {
+        "stem": "each look at their own region",
+        "option": "a table per region"
+      }
+    ],
+    "tip": "Chặng cuối chọn định dạng theo người đọc; mỗi người xem phần của mình thì chia bảng theo phần.",
+    "asks": "Chọn định dạng cho chặng tổng hợp và trình bày.",
+    "lessonRef": "ai-fluency/end-to-end-workflows",
+    "trapTags": [
+      "plausible-but-unrelated",
+      "wrong-feature"
+    ],
+    "sources": [
+      {
+        "title": "CCAO-F Exam Guide v1.1",
+        "url": "https://cc.sj-cdn.net/instructor/6nizmqk8tpzpfjvt6qmmav7rh/public/1794946609/Claude_Certified_Associate_-_Foundations_Exam_Guide_Updated_Dec_7.pdf"
+      },
+      {
+        "title": "Create and edit files with Claude",
+        "url": "https://support.claude.com/en/articles/12111783-create-and-edit-files-with-claude"
+      },
+      {
+        "title": "What are artifacts and how do I use them?",
+        "url": "https://support.claude.com/en/articles/17153992-what-are-artifacts-and-how-do-i-use-them"
+      }
+    ],
+    "source": "ai"
+  },
+  {
+    "id": "ccao-f-ai-315",
+    "cert": "CCAO-F",
+    "domain": "workflow-design",
+    "skill": "end-to-end-workflows",
+    "type": "single",
+    "stem": {
+      "en": "Which statement best describes how Claude should be used across the lifecycle of a research, analysis, or planning deliverable?",
+      "vi": "Nhận định nào mô tả đúng nhất cách dùng Claude suốt vòng đời một sản phẩm nghiên cứu, phân tích hoặc kế hoạch?"
+    },
+    "options": [
+      {
+        "key": "A",
+        "en": "Use Claude mainly at the end, to polish the language and formatting of a plan that the team researched and wrote by hand.",
+        "vi": "Dùng Claude chủ yếu ở cuối, để trau chuốt câu chữ và định dạng của bản kế hoạch mà nhóm tự nghiên cứu và tự viết.",
+        "why": "Sai. Cách này bỏ lợi ích của Claude ở các chặng yêu cầu, nghiên cứu và phân tích."
+      },
+      {
+        "key": "B",
+        "en": "Give Claude all inputs at once and let it produce the deliverable without checkpoints.",
+        "vi": "Đưa Claude mọi đầu vào một lần và để nó làm ra sản phẩm mà không có điểm kiểm tra.",
+        "why": "Sai. Không có điểm kiểm tra thì lỗi ở chặng đầu lan tới kết quả cuối."
+      },
+      {
+        "key": "C",
+        "en": "Use Claude at each stage with the capability that fits it, and review each stage's output before the next.",
+        "vi": "Dùng Claude ở mỗi chặng với tính năng phù hợp chặng đó, và xem lại output của từng chặng trước chặng sau.",
+        "why": "Đúng. Đây là cách exam guide mô tả: yêu cầu, nghiên cứu có nguồn, phân tích bằng code execution, tổng hợp thành kế hoạch."
+      },
+      {
+        "key": "D",
+        "en": "Use one capability, such as Research, for every stage to keep the process consistent.",
+        "vi": "Dùng một tính năng, ví dụ Research, cho mọi chặng để quy trình nhất quán.",
+        "why": "Sai. Mỗi chặng cần năng lực khác nhau; Research không thay cho phép tính chính xác."
+      }
+    ],
+    "answer": [
+      "C"
+    ],
+    "keywords": [
+      {
+        "stem": "across the lifecycle",
+        "option": "review each stage's output"
+      }
+    ],
+    "tip": "Vòng đời sản phẩm: mỗi chặng một tính năng hợp, có kiểm tra giữa các chặng.",
+    "asks": "Hiểu cách dùng Claude suốt một sản phẩm trọn vẹn.",
+    "lessonRef": "ai-fluency/end-to-end-workflows",
+    "trapTags": [
+      "partial-fix",
+      "wrong-feature"
+    ],
+    "sources": [
+      {
+        "title": "CCAO-F Exam Guide v1.1",
+        "url": "https://cc.sj-cdn.net/instructor/6nizmqk8tpzpfjvt6qmmav7rh/public/1794946609/Claude_Certified_Associate_-_Foundations_Exam_Guide_Updated_Dec_7.pdf"
+      }
+    ],
+    "source": "ai"
+  },
+  {
+    "id": "ccao-f-ai-316",
+    "cert": "CCAO-F",
+    "domain": "workflow-design",
+    "skill": "end-to-end-workflows",
+    "type": "single",
+    "stem": {
+      "en": "A city planner uploaded a survey of 2,000 residents and asked Claude what share of residents support a new bike lane. Claude replied \"about two-thirds\" in its summary. The figure will appear in a council report. What should the planner do?",
+      "vi": "Một chuyên viên quy hoạch thành phố tải lên khảo sát 2.000 cư dân và hỏi Claude tỷ lệ cư dân ủng hộ làn xe đạp mới. Claude trả lời \"khoảng hai phần ba\" trong phần tóm tắt. Con số sẽ được đưa vào báo cáo trình hội đồng thành phố. Chuyên viên nên làm gì?"
+    },
+    "options": [
+      {
+        "key": "A",
+        "en": "Ask Claude to compute the exact share with code execution on the survey file and check the result.",
+        "vi": "Nhờ Claude tính tỷ lệ chính xác bằng code execution trên tệp khảo sát và kiểm kết quả.",
+        "why": "Đúng. Con số đưa vào báo cáo chính thức cần được tính chính xác từ dữ liệu, không phải ước lượng trong lời văn."
+      },
+      {
+        "key": "B",
+        "en": "Use \"about two-thirds\" since an approximate figure is acceptable for a council.",
+        "vi": "Dùng \"khoảng hai phần ba\" vì con số gần đúng là chấp nhận được với hội đồng.",
+        "why": "Sai. Báo cáo gửi ra ngoài cần số chính xác và kiểm được."
+      },
+      {
+        "key": "C",
+        "en": "Ask Claude whether it is confident in the figure before using it.",
+        "vi": "Hỏi Claude có chắc về con số không trước khi dùng.",
+        "why": "Sai. Mức tự tin Claude nói ra không chứng minh con số đúng."
+      },
+      {
+        "key": "D",
+        "en": "Replace the figure with \"most residents\" to avoid citing a number.",
+        "vi": "Thay con số bằng \"đa số cư dân\" để khỏi nêu số.",
+        "why": "Sai. Né con số làm báo cáo kém chính xác thay vì kiểm nó."
+      }
+    ],
+    "answer": [
+      "A"
+    ],
+    "keywords": [
+      {
+        "stem": "council report",
+        "option": "compute the exact share with code execution"
+      }
+    ],
+    "tip": "Con số đưa vào văn bản chính thức thì tính bằng code execution và kiểm lại.",
+    "asks": "Bảo đảm số liệu chính xác ở chặng phân tích.",
+    "lessonRef": "ai-fluency/end-to-end-workflows",
+    "trapTags": [
+      "ai-self-check",
+      "misread-constraint"
+    ],
+    "sources": [
+      {
+        "title": "CCAO-F Exam Guide v1.1",
+        "url": "https://cc.sj-cdn.net/instructor/6nizmqk8tpzpfjvt6qmmav7rh/public/1794946609/Claude_Certified_Associate_-_Foundations_Exam_Guide_Updated_Dec_7.pdf"
+      },
+      {
+        "title": "Create and edit files with Claude",
+        "url": "https://support.claude.com/en/articles/12111783-create-and-edit-files-with-claude"
+      }
+    ],
+    "source": "ai"
+  },
+  {
+    "id": "ccao-f-ai-317",
+    "cert": "CCAO-F",
+    "domain": "workflow-design",
+    "skill": "end-to-end-workflows",
+    "type": "single",
+    "stem": {
+      "en": "A consultant follows a staged workflow with Claude for a client strategy: requirements, research, analysis, and plan. Midway, the client changes the scope from three markets to five. What is the most efficient response?",
+      "vi": "Một tư vấn viên làm chiến lược cho khách hàng theo quy trình nhiều chặng với Claude: yêu cầu, nghiên cứu, phân tích và kế hoạch. Giữa chừng, khách đổi phạm vi từ ba thị trường lên năm. Cách xử lý hiệu quả nhất là gì?"
+    },
+    "options": [
+      {
+        "key": "A",
+        "en": "Start the entire workflow again from scratch in a new Project, so all five markets are handled the same way from the requirements onward.",
+        "vi": "Làm lại toàn bộ quy trình từ đầu trong một Project mới, để cả năm thị trường được xử lý giống nhau từ khâu yêu cầu trở đi.",
+        "why": "Sai. Kết quả đã xác nhận cho ba thị trường cũ vẫn dùng được; làm lại hết là lãng phí."
+      },
+      {
+        "key": "B",
+        "en": "Add the two new markets to the final plan using estimates from the existing three.",
+        "vi": "Thêm hai thị trường mới vào kế hoạch cuối bằng ước tính suy ra từ ba thị trường cũ.",
+        "why": "Sai. Suy diễn thay cho nghiên cứu và phân tích thật làm kế hoạch thiếu căn cứ."
+      },
+      {
+        "key": "C",
+        "en": "Update the requirements, then run research and analysis for the two new markets and fold them into the plan.",
+        "vi": "Cập nhật yêu cầu, rồi nghiên cứu và phân tích hai thị trường mới và đưa vào kế hoạch.",
+        "why": "Đúng. Quy trình chia chặng cho phép làm lại đúng phần bị ảnh hưởng, giữ phần đã xác nhận."
+      },
+      {
+        "key": "D",
+        "en": "Ask Claude to rewrite the plan so it covers five markets in one prompt.",
+        "vi": "Nhờ Claude viết lại kế hoạch cho năm thị trường trong một prompt.",
+        "why": "Sai. Bỏ qua chặng nghiên cứu và phân tích cho hai thị trường mới."
+      }
+    ],
+    "answer": [
+      "C"
+    ],
+    "keywords": [
+      {
+        "stem": "changes the scope",
+        "option": "Update the requirements"
+      }
+    ],
+    "tip": "Phạm vi đổi giữa chừng thì cập nhật yêu cầu và làm lại đúng các chặng bị ảnh hưởng.",
+    "asks": "Xử lý thay đổi phạm vi trong quy trình nhiều chặng.",
+    "lessonRef": "ai-fluency/end-to-end-workflows",
+    "trapTags": [
+      "change-everything",
+      "partial-fix"
+    ],
+    "sources": [
+      {
+        "title": "CCAO-F Exam Guide v1.1",
+        "url": "https://cc.sj-cdn.net/instructor/6nizmqk8tpzpfjvt6qmmav7rh/public/1794946609/Claude_Certified_Associate_-_Foundations_Exam_Guide_Updated_Dec_7.pdf"
+      },
+      {
+        "title": "How can I create and manage projects?",
+        "url": "https://support.claude.com/en/articles/9519177-how-can-i-create-and-manage-projects"
+      }
+    ],
+    "source": "ai"
+  },
+  {
+    "id": "ccao-f-ai-318",
+    "cert": "CCAO-F",
+    "domain": "workflow-design",
+    "skill": "end-to-end-workflows",
+    "type": "single",
+    "stem": {
+      "en": "An analyst is asked for a one-page briefing on a competitor's recent product announcement by tomorrow morning. The briefing is for internal discussion only. Which workflow is proportionate?",
+      "vi": "Một chuyên viên được yêu cầu làm bản tóm lược một trang về thông báo sản phẩm gần đây của đối thủ trước sáng mai. Bản tóm lược chỉ dùng để thảo luận nội bộ. Quy trình nào là tương xứng?"
+    },
+    "options": [
+      {
+        "key": "A",
+        "en": "A full four-stage workflow, with formal written sign-off from every stakeholder on the requirements and the research before any drafting begins.",
+        "vi": "Quy trình bốn chặng đầy đủ, với phê duyệt chính thức bằng văn bản từ mọi bên liên quan cho phần yêu cầu và nghiên cứu trước khi bắt đầu soạn.",
+        "why": "Sai. Quá nặng cho một bản tóm lược nội bộ cần xong trong một buổi."
+      },
+      {
+        "key": "B",
+        "en": "Asking Claude from memory, without any search, to describe the announcement.",
+        "vi": "Hỏi Claude theo hiểu biết sẵn có, không tìm kiếm, để mô tả thông báo.",
+        "why": "Sai. Thông báo mới có thể nằm ngoài dữ liệu huấn luyện; cần tìm nguồn hiện tại."
+      },
+      {
+        "key": "C",
+        "en": "Running Research and pasting the report unchanged into the briefing.",
+        "vi": "Chạy Research và dán nguyên báo cáo vào bản tóm lược.",
+        "why": "Sai. Báo cáo chưa được chọn lọc thành một trang và chưa được kiểm các điểm chính."
+      },
+      {
+        "key": "D",
+        "en": "A quick clarification of what the team needs, a cited search, a check of the key claims, then a one-page summary.",
+        "vi": "Làm rõ nhanh nhóm cần gì, tìm có trích dẫn, kiểm các nhận định chính, rồi tóm lược một trang.",
+        "why": "Đúng. Giữ đủ các chặng nhưng ở mức nhẹ, tương xứng với việc nội bộ và thời hạn ngắn."
+      }
+    ],
+    "answer": [
+      "D"
+    ],
+    "keywords": [
+      {
+        "stem": "internal discussion only",
+        "option": "a check of the key claims"
+      }
+    ],
+    "tip": "Việc nội bộ, gấp thì giữ đủ chặng ở mức nhẹ, không bỏ bước kiểm nhận định chính.",
+    "asks": "Chọn mức quy trình tương xứng với rủi ro và thời hạn.",
+    "lessonRef": "ai-fluency/end-to-end-workflows",
+    "trapTags": [
+      "overengineering",
+      "excessive-review"
+    ],
+    "sources": [
+      {
+        "title": "CCAO-F Exam Guide v1.1",
+        "url": "https://cc.sj-cdn.net/instructor/6nizmqk8tpzpfjvt6qmmav7rh/public/1794946609/Claude_Certified_Associate_-_Foundations_Exam_Guide_Updated_Dec_7.pdf"
+      },
+      {
+        "title": "Use Research on Claude",
+        "url": "https://support.claude.com/en/articles/11088861-use-research-on-claude"
+      }
+    ],
+    "source": "ai"
   }
 ]
