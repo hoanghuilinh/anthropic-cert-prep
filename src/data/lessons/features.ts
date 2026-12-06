@@ -11,7 +11,7 @@ export const FEATURES: Lesson[] = [
     keyPoints: [
       "Dữ liệu huấn luyện có mốc thời gian; thông tin mới (giá, quy định, sự kiện tuần này) cần công cụ tra cứu.",
       "Web search: tra nhanh một vài dữ kiện hiện tại, có link nguồn.",
-      "Research (gói trả phí, cần bật web search): Claude chạy nhiều lượt tìm kiếm nối tiếp trên web và các connector đã bật (Gmail, Calendar, Drive...) rồi trả về báo cáo có trích dẫn; mất vài phút và tốn hạn mức hơn.",
+      "Research (gói trả phí, cần bật web search): Claude chạy nhiều lượt tìm kiếm nối tiếp trên web và các connector đã bật (Gmail, Calendar, Drive...) rồi trả về báo cáo có trích dẫn; mất vài phút và tốn hạn mức hơn. Trên ứng dụng di động, Research chỉ tìm web, không dùng connector.",
       "Kể cả khi có trích dẫn, vẫn mở nguồn để kiểm tra chi tiết quan trọng; ưu tiên nguồn chính thức và còn hiệu lực.",
     ],
     whenToUse: [
@@ -123,8 +123,8 @@ export const FEATURES: Lesson[] = [
     title: "Artifact",
     summary: "Khi nào kết quả nên là một artifact thay vì văn bản trong chat.",
     keyPoints: [
-      "Artifact là nội dung độc lập Claude tạo ra (trang, tài liệu, công cụ nhỏ, sơ đồ) hiển thị riêng bên cạnh cuộc chat.",
-      "Bạn chỉnh artifact qua các tin nhắn tiếp theo và có thể chia sẻ nó.",
+      "Artifact là nội dung độc lập, đủ lớn (thường trên 15 dòng) mà bạn sẽ dùng lại hoặc đưa cho người khác: tài liệu, slide, bảng tính, dashboard, sơ đồ, công cụ nhỏ. Nó mở bên cạnh cuộc chat. Cần bật \"Create and edit files\" trong phần Capabilities của Settings.",
+      "Bạn chỉnh artifact bằng cách nhắn Claude hoặc sửa trực tiếp (artifact từ template như tài liệu, slide), quay lại dùng sau, chia sẻ, hoặc xuất ra PowerPoint, PDF.",
       "Artifact là nơi hiển thị nội dung, không phải công cụ tìm thông tin mới hay nơi lưu thông tin về bạn.",
       "Chọn định dạng theo người đọc và kênh: trả lời ngắn ngay trong chat; artifact cho nội dung cần xem riêng, chỉnh nhiều lượt hay chia sẻ; dữ liệu có cấu trúc (bảng, CSV) khi cần đưa vào hệ thống khác; kết quả code execution khi phép tính phải chính xác; tệp Word, Excel, PowerPoint, PDF do Skill tạo khi cần tài liệu hoàn chỉnh.",
     ],

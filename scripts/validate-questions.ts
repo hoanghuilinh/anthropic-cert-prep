@@ -7,6 +7,7 @@ import { CERTS } from "../src/data/certs.ts";
 import { TRAP_TAGS, type Question } from "../src/lib/types.ts";
 import { CONFUSABLE_PAIRS, GLOSSARY } from "../src/data/glossary.ts";
 import { LESSONS, readingMinutes } from "../src/data/lessons/index.ts";
+import { PREP_TASKS } from "../src/data/prep.ts";
 
 const dir = join(import.meta.dirname, "..", "src", "data", "questions");
 const errors: string[] = [];
@@ -42,6 +43,15 @@ for (const l of LESSONS) {
   }
   const minutes = readingMinutes(l);
   if (minutes < 3 || minutes > 5) errors.push(`bài ${l.slug}: thời gian đọc ${minutes} phút, ngoài khoảng 3–5`);
+}
+// Việc thực hành trên Claude (trang Lộ trình): mã không trùng, bài học liên quan phải có.
+for (const [code, tasks] of Object.entries(PREP_TASKS)) {
+  const seen = new Set<string>();
+  for (const t of tasks) {
+    if (seen.has(t.id)) errors.push(`${code} thực hành: mã "${t.id}" bị trùng`);
+    seen.add(t.id);
+    if (!LESSONS.some((l) => l.slug === t.lesson)) errors.push(`${code} thực hành "${t.id}": không có bài ${t.lesson}`);
+  }
 }
 const ids = new Set<string>();
 let total = 0;
