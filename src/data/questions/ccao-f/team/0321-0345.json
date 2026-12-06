@@ -8,7 +8,7 @@
       "notes": []
     },
     "cert": "CCAO-F",
-    "domain": "projects-skills",
+    "domain": "capability-selection",
     "type": "multi",
     "stem": {
       "en": "An employee relations advisor at a credit union pasted notes from a workplace complaint investigation into a regular chat last week, with memory turned on, to draft an interview plan. Today, Claude's draft of an unrelated staff newsletter mentioned the complaint. Company policy approves the Claude workspace for HR work but requires that investigation details stay out of each user's chat history and memory. Which two actions bring the advisor's account back in line with the policy? (Select TWO.)",
@@ -87,7 +87,7 @@
       "notes": []
     },
     "cert": "CCAO-F",
-    "domain": "projects-skills",
+    "domain": "capability-selection",
     "type": "multi",
     "stem": {
       "en": "A finance coordinator is permitted to discuss an internal, pre-announcement funding figure in Claude. The account supports Memory, and the conversation can take place outside a Project.\n\nWhich two independent approaches prevent this chat from contributing to persistent Memory? (Select two)",
@@ -170,7 +170,7 @@
       "notes": []
     },
     "cert": "CCAO-F",
-    "domain": "models-context",
+    "domain": "capability-selection",
     "type": "single",
     "stem": {
       "en": "A records clerk at a university must sort 2,000 archived course descriptions into six fixed subject categories. The sorting rules are clear, and a rare mislabel is easy to correct later. Which model tier fits this task?",
@@ -238,7 +238,7 @@
       "notes": []
     },
     "cert": "CCAO-F",
-    "domain": "features",
+    "domain": "output-quality",
     "type": "single",
     "stem": {
       "en": "An associate built a Claude artifact to track delivery metrics for their own team. Three departments now use it daily, and leadership wants it connected to the order system company-wide. What should the associate tell leadership?",
@@ -306,7 +306,7 @@
       "notes": []
     },
     "cert": "CCAO-F",
-    "domain": "ai-fluency",
+    "domain": "workflow-design",
     "type": "single",
     "stem": {
       "en": "A recruiting team wants Claude to help prepare interview packs for twelve open roles. Recruiters must keep judgment over every candidate evaluation, and the approved competency framework cannot be changed for individual roles.\n\nWhich workflow is MOST appropriate?",
@@ -379,7 +379,7 @@
       "notes": []
     },
     "cert": "CCAO-F",
-    "domain": "features",
+    "domain": "capability-selection",
     "type": "single",
     "stem": {
       "en": "An associate drafts a weekly market newsletter for clients using Claude with web search. Seeing source links in every draft, the editor asks whether the full fact-check before sending can now be dropped. How should the associate respond?",
@@ -446,7 +446,7 @@
       ]
     },
     "cert": "CCAO-F",
-    "domain": "reliability",
+    "domain": "output-quality",
     "type": "multi",
     "stem": {
       "en": "A procurement officer is reviewing a Claude-drafted market analysis before it goes to the tender committee.\n\nWhich two signs most strongly suggest that the analysis may contain hallucinated material? (Choose two.) Each correct answer presents a complete solution.",
@@ -515,7 +515,7 @@
       "notes": []
     },
     "cert": "CCAO-F",
-    "domain": "prompting",
+    "domain": "task-prompting",
     "type": "multi",
     "stem": {
       "en": "A service manager at an elevator maintenance company must email a building owner a summary of last week's outage. Her draft prompt opens with, \"Write a summary of under 200 words for the building owner.\" Four pages of pasted text follow: the technician's log, then an internal email thread, with no headings between them. The thread includes the company's cost for the replacement part and an unconfirmed remark blaming a subcontractor. Which two changes are most likely to produce a usable first draft? (Select TWO.)",
@@ -594,7 +594,7 @@
       "notes": []
     },
     "cert": "CCAO-F",
-    "domain": "responsible-use",
+    "domain": "responsible-governance",
     "type": "single",
     "stem": {
       "en": "A marketing team wants to use a third-party connector on customer records because it would save several hours each week. The organization's AI policy allows only reviewed connectors for customer data, and this connector has not been reviewed.\n\nWhat should the team do?",
@@ -670,7 +670,7 @@
       "notes": []
     },
     "cert": "CCAO-F",
-    "domain": "ai-fluency",
+    "domain": "workflow-design",
     "type": "single",
     "stem": {
       "en": "A business analyst has interview notes from nine stakeholders about a slow, unhelpful monthly management report. The notes are long and overlapping, and the stakeholders describe their different needs in their own terms.\n\nHow should the analyst use Claude FIRST?",
@@ -742,7 +742,7 @@
       "notes": []
     },
     "cert": "CCAO-F",
-    "domain": "reliability",
+    "domain": "output-quality",
     "type": "single",
     "stem": {
       "en": "A communications specialist at a regional water utility gives Claude a short outline listing three topics and the current rebate amounts, and asks for a 600-word customer newsletter article. Most of the draft is general conservation advice. It also gives a daily household water-use figure credited to a named federal report, says the rebate program began in 2019, and quotes the general manager. The article must go to the designer in 40 minutes. Which check should the specialist make first?",
@@ -806,7 +806,7 @@
       "notes": []
     },
     "cert": "CCAO-F",
-    "domain": "reliability",
+    "domain": "output-quality",
     "type": "single",
     "stem": {
       "en": "A tenant relations manager at a property management company uploads two quarterly resident survey reports and asks Claude for a summary to include in a letter to the building owners. Her prompt mentions that the company changed repair contractors in April. The summary says satisfaction with maintenance fell from 81 to 68 percent because of that change. Both figures match the reports, which give no reason for the fall. Which action should she take before the letter goes out?",
@@ -875,7 +875,7 @@
       "notes": []
     },
     "cert": "CCAO-F",
-    "domain": "prompting",
+    "domain": "task-prompting",
     "type": "single",
     "stem": {
       "en": "A training manager at a freight logistics company has a three-page Claude analysis of a sales coaching program, written in blunt, technical language. She has checked it against the sales data: 92 percent of the sales staff completed the program, but their sales rose 1 percent, the same as staff who did not take part. The sales director, who sponsored the program, will decide next week whether to renew it. Which revision best fits this reader?",
@@ -939,7 +939,7 @@
       "notes": []
     },
     "cert": "CCAO-F",
-    "domain": "models-context",
+    "domain": "capability-selection",
     "type": "single",
     "stem": {
       "en": "A team has three recurring tasks: extracting order numbers from thousands of short standardized messages, drafting weekly customer-facing summaries, and analyzing a complex contract dispute with conflicting clauses. It wants a sensible default model for each.\n\nWhich assignment is BEST?",
@@ -1011,7 +1011,7 @@
       "notes": []
     },
     "cert": "CCAO-F",
-    "domain": "projects-skills",
+    "domain": "workflow-design",
     "type": "single",
     "stem": {
       "en": "A team runs a monthly Claude-assisted review of funding applications. The lead believes the workflow wastes time but cannot say where the waste happens. What should the lead do first?",
@@ -1080,7 +1080,7 @@
       "notes": []
     },
     "cert": "CCAO-F",
-    "domain": "projects-skills",
+    "domain": "capability-selection",
     "type": "single",
     "stem": {
       "en": "A procurement lead at a hotel group uses standalone chats on her company's paid plan, with memory on. Six weeks ago, in one chat, she and Claude worked out delivery times and penalty rates for a linen supplier contract. Today, in a new chat, she asks for a renewal email that states those terms. The draft describes them only in general words. Her memory has a topic saying she manages linen contracts, with no figures. Which action should she take?",
@@ -1149,7 +1149,7 @@
       "notes": []
     },
     "cert": "CCAO-F",
-    "domain": "reliability",
+    "domain": "output-quality",
     "type": "multi",
     "stem": {
       "en": "A procurement analyst at a hotel group uploads three laundry-service quotes and asks Claude for a memo that compares them and recommends a vendor to the finance committee. She confirms that every vendor name, price, and contract length matches the quotes. The memo shows prices with no billing period, although two quotes are monthly and one is yearly, and it recommends the second vendor without reasons. Which two revisions should she make before the memo goes to the committee? (Select TWO.)",
@@ -1228,7 +1228,7 @@
       "notes": []
     },
     "cert": "CCAO-F",
-    "domain": "responsible-use",
+    "domain": "workflow-design",
     "type": "single",
     "stem": {
       "en": "A recruiting operations lead at a hospital network is reviewing the offer-letter workflow. Claude drafts about 40 letters a month from each candidate's approved offer form. The workflow map marks the draft as human-reviewed by \"the recruiting team\", and any of five recruiters can send a letter. Two letters this month went out with the wrong salary; each recruiter assumed that a colleague had checked them. Which change should the lead make?",
@@ -1301,7 +1301,7 @@
       "notes": []
     },
     "cert": "CCAO-F",
-    "domain": "features",
+    "domain": "capability-selection",
     "type": "single",
     "stem": {
       "en": "A consultancy is preparing a market-entry plan from the client's internal capability documents plus current regulatory, competitor, and customer evidence for the target country. Partners review it in two weeks, and every external claim must be traceable.\n\nWhich workflow BEST supports the work?",
@@ -1373,7 +1373,7 @@
       "notes": []
     },
     "cert": "CCAO-F",
-    "domain": "ai-fluency",
+    "domain": "workflow-design",
     "type": "multi",
     "stem": {
       "en": "A service desk manager in a university IT department is preparing a staffing plan for the chief information officer. Claude has produced a confirmed requirements list, Research findings she has checked, and code-executed analysis of 18 months of ticket data. She knows of a freeze on permanent hiring until July and an unspent student-worker budget, and neither appears in these materials. Which two actions should she take when asking Claude to draft the plan? (Select TWO.)",
@@ -1453,7 +1453,7 @@
       "notes": []
     },
     "cert": "CCAO-F",
-    "domain": "responsible-use",
+    "domain": "responsible-governance",
     "type": "multi",
     "stem": {
       "en": "Which TWO actions reflect sound judgment when deciding whether a proposed use of Claude is appropriate? (Select TWO.)",
@@ -1522,7 +1522,7 @@
       "notes": []
     },
     "cert": "CCAO-F",
-    "domain": "projects-skills",
+    "domain": "config-knowledge",
     "type": "single",
     "stem": {
       "en": "In a newsletter-drafting Project, a coordinator told Claude in one chat to stop using exclamation marks, and Claude complied. A new chat in the same Project the next day uses them again. What should the coordinator do?",
@@ -1590,7 +1590,7 @@
       "notes": []
     },
     "cert": "CCAO-F",
-    "domain": "projects-skills",
+    "domain": "config-knowledge",
     "type": "single",
     "stem": {
       "en": "A small translation cooperative plans to create a Claude Project for recurring client briefings.\n\nWhat should the coordinator establish first?",
@@ -1662,7 +1662,7 @@
       "notes": []
     },
     "cert": "CCAO-F",
-    "domain": "responsible-use",
+    "domain": "responsible-governance",
     "type": "multi",
     "stem": {
       "en": "Claude drafts a factory's shift summaries from supervisor notes. Drafting time fell from one hour to twenty minutes, and the duty manager has caught several detail errors during sign-off. Which TWO points should the associate include when briefing the plant director on this workflow? (Select TWO.)",
@@ -1733,7 +1733,7 @@
       ]
     },
     "cert": "CCAO-F",
-    "domain": "reliability",
+    "domain": "output-quality",
     "type": "single",
     "stem": {
       "en": "A project manager is building a Claude-assisted process for weekly risk logs across five workstreams. Sponsors expect fast results, but each workstream reports risks differently, and accountable owners must still approve every rating.\n\nWhich is the correct order for developing the solution?",

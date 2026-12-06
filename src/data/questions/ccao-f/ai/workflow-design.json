@@ -1,0 +1,1342 @@
+[
+  {
+    "id": "ccao-f-ai-010",
+    "cert": "CCAO-F",
+    "domain": "workflow-design",
+    "type": "single",
+    "stem": {
+      "en": "Five regional teams share one Project template for customer newsletters. Each team has quietly edited the instructions, and nobody can tell which version is the approved standard. Outputs now vary by region. What is the best fix?",
+      "vi": "Năm nhóm khu vực dùng chung một mẫu Project để làm bản tin khách hàng. Mỗi nhóm đã lặng lẽ sửa instructions, và không ai biết đâu là phiên bản chuẩn đã duyệt. Kết quả giờ khác nhau theo khu vực. Cách sửa tốt nhất là gì?"
+    },
+    "options": [
+      {
+        "key": "A",
+        "en": "Let each region keep its own version, since local teams know their customers best.",
+        "vi": "Để mỗi khu vực giữ phiên bản riêng, vì các nhóm địa phương hiểu khách hàng của mình nhất.",
+        "why": "Sai. Duy trì đúng tình trạng không nhất quán đang gặp."
+      },
+      {
+        "key": "B",
+        "en": "Delete the Project and have every region write its own prompts from scratch.",
+        "vi": "Xoá Project đi và để mỗi khu vực tự viết các prompt riêng của mình từ đầu.",
+        "why": "Sai. Xoá Project rồi để mỗi vùng tự viết prompt riêng chỉ nhân thêm số phiên bản và mất luôn chuẩn chung, nên kết quả còn khác nhau nhiều hơn."
+      },
+      {
+        "key": "C",
+        "en": "Ask Claude to merge all five versions automatically into one set of instructions.",
+        "vi": "Nhờ Claude tự động gộp cả năm phiên bản thành một bộ instructions duy nhất.",
+        "why": "Sai. Không ai phê duyệt bản gộp và không có quy trình quản lý thay đổi sau này."
+      },
+      {
+        "key": "D",
+        "en": "Assign an owner, log and test changes, and publish one approved baseline.",
+        "vi": "Giao một người phụ trách, ghi lại và thử thay đổi, rồi công bố một bản chuẩn đã duyệt.",
+        "why": "Đúng. Mẫu dùng chung cần người sở hữu, lịch sử phiên bản và bước kiểm thử để mọi nhóm dùng cùng một chuẩn."
+      }
+    ],
+    "answer": [
+      "D"
+    ],
+    "keywords": [
+      {
+        "stem": "nobody can tell which version is the approved standard",
+        "option": "publish one approved baseline"
+      }
+    ],
+    "tip": "Đề có \"mẫu dùng chung bị sửa lung tung\" thì chọn \"người phụ trách + lịch sử thay đổi + thử nghiệm + bản chuẩn\".",
+    "asks": "Cách quản lý một mẫu Project dùng chung cho nhiều nhóm.",
+    "lessonRef": "projects-skills/shared-templates",
+    "trapTags": [
+      "skip-governance",
+      "overengineering"
+    ],
+    "sources": [
+      {
+        "title": "Manage project visibility and sharing",
+        "url": "https://support.claude.com/en/articles/9519189-manage-project-visibility-and-sharing"
+      }
+    ],
+    "source": "ai"
+  },
+  {
+    "id": "ccao-f-ai-034",
+    "cert": "CCAO-F",
+    "domain": "workflow-design",
+    "type": "single",
+    "stem": {
+      "en": "A facilities team has a supervisor approve every category Claude assigns to internal maintenance requests before they reach technicians. A wrong category only delays a request slightly and is easy to reassign. The approvals take six hours a week. What is the most sensible change?",
+      "vi": "Một nhóm cơ sở vật chất để một giám sát viên duyệt từng loại mà Claude gán cho các yêu cầu bảo trì nội bộ trước khi chuyển tới kỹ thuật viên. Gán sai chỉ làm chậm yêu cầu một chút và dễ chuyển lại. Việc duyệt tốn sáu giờ mỗi tuần. Thay đổi hợp lý nhất là gì?"
+    },
+    "options": [
+      {
+        "key": "A",
+        "en": "Let Claude's categories go to technicians, fix mistakes as they surface, and audit a monthly sample.",
+        "vi": "Cho phân loại của Claude đi thẳng tới kỹ thuật viên, sửa lỗi khi phát hiện và kiểm tra một mẫu mỗi tháng.",
+        "why": "Đúng. Mức giám sát nên tương xứng rủi ro: việc nội bộ, dễ sửa thì không cần duyệt từng mục."
+      },
+      {
+        "key": "B",
+        "en": "Add a second supervisor so that each approval is double-checked and the six hours are shared between them.",
+        "vi": "Thêm một giám sát viên thứ hai để mỗi lần duyệt được kiểm tra hai lần và sáu giờ được chia sẻ giữa hai người.",
+        "why": "Sai. Tăng thêm kiểm tra cho việc rủi ro thấp, dễ sửa."
+      },
+      {
+        "key": "C",
+        "en": "Stop using Claude and have the supervisor categorize each request by hand instead.",
+        "vi": "Ngừng dùng Claude và thay vào đó để giám sát viên tự phân loại từng yêu cầu bằng tay.",
+        "why": "Sai. Bỏ lợi ích trong khi rủi ro thấp."
+      },
+      {
+        "key": "D",
+        "en": "Keep approving each category, because AI output should always be checked item by item.",
+        "vi": "Tiếp tục duyệt từng phân loại, vì đầu ra của AI luôn phải được kiểm tra từng mục một.",
+        "why": "Sai. Mức giám sát nên tương xứng rủi ro; \"always\" là từ tuyệt đối."
+      }
+    ],
+    "answer": [
+      "A"
+    ],
+    "keywords": [
+      {
+        "stem": "easy to reassign",
+        "option": "fix mistakes as they surface"
+      }
+    ],
+    "tip": "Đề có \"việc nội bộ, rủi ro thấp, dễ sửa\" mà đang duyệt thủ công từng mục thì chọn \"giảm giám sát cho tương xứng, kiểm tra ngẫu nhiên\".",
+    "asks": "Mức giám sát phù hợp cho một bước AI có rủi ro thấp.",
+    "lessonRef": "ai-fluency/delegation",
+    "trapTags": [
+      "excessive-review",
+      "absolute-wording"
+    ],
+    "sources": [
+      {
+        "title": "AI Fluency: Delegation",
+        "url": "https://academy.claude.com/courses/ai-fluency-framework-foundations/a-closer-look-at-delegation"
+      }
+    ],
+    "source": "ai"
+  },
+  {
+    "id": "ccao-f-ai-035",
+    "cert": "CCAO-F",
+    "domain": "workflow-design",
+    "type": "single",
+    "stem": {
+      "en": "A city transit office uses Claude's code-executed analysis to calculate ridership and operating cost for 60 bus routes and to draft a list of routes whose service could be reduced. Which division of work best reflects Delegation?",
+      "vi": "Văn phòng giao thông công cộng của một thành phố dùng phân tích bằng code execution của Claude để tính lượng hành khách và chi phí vận hành của 60 tuyến xe buýt, và soạn danh sách các tuyến có thể giảm chuyến. Cách chia việc nào thể hiện rõ nhất Delegation?"
+    },
+    "options": [
+      {
+        "key": "A",
+        "en": "Let Claude publish the reduced timetable directly, since its analysis was code-executed and exact.",
+        "vi": "Để Claude công bố thẳng lịch chạy rút gọn, vì phân tích chạy bằng code nên chính xác.",
+        "why": "Sai. Phép tính chính xác không có nghĩa quyết định ảnh hưởng cộng đồng nên giao cho AI."
+      },
+      {
+        "key": "B",
+        "en": "Claude runs the numbers and drafts the list; the manager weighs community impact and makes the final call.",
+        "vi": "Claude tính toán và soạn danh sách; người quản lý cân nhắc tác động cộng đồng và ra quyết định cuối.",
+        "why": "Đúng. Giao cho AI phần nó làm tốt (tính toán, tổng hợp), giữ cho con người phần cần phán đoán và trách nhiệm."
+      },
+      {
+        "key": "C",
+        "en": "Have Claude do the analysis, then have the manager recompute every figure by hand before deciding.",
+        "vi": "Để Claude phân tích, rồi người quản lý tính lại tay mọi con số trước khi quyết định.",
+        "why": "Sai. Phép tính bằng code đáng tin; tính lại tay là lãng phí."
+      },
+      {
+        "key": "D",
+        "en": "Have Claude decide which communities' needs matter most, so the manager can simply follow its ranking list.",
+        "vi": "Để Claude quyết định nhu cầu cộng đồng nào quan trọng nhất, để người quản lý chỉ việc theo danh sách xếp hạng.",
+        "why": "Sai. Cân nhắc giá trị và tác động lên con người là việc của con người."
+      }
+    ],
+    "answer": [
+      "B"
+    ],
+    "keywords": [
+      {
+        "stem": "draft a list of routes whose service could be reduced",
+        "option": "makes the final call"
+      }
+    ],
+    "tip": "Delegation: AI làm phần tính toán, tổng hợp, soạn nháp; con người giữ phán đoán và quyết định có hệ quả.",
+    "asks": "Cách chia việc hợp lý giữa Claude và con người trong một quyết định quan trọng.",
+    "lessonRef": "ai-fluency/delegation",
+    "trapTags": [
+      "remove-human-review",
+      "excessive-review"
+    ],
+    "sources": [
+      {
+        "title": "AI Fluency: Framework & Foundations",
+        "url": "https://academy.claude.com/courses/ai-fluency-framework-foundations"
+      }
+    ],
+    "source": "ai"
+  },
+  {
+    "id": "ccao-f-ai-036",
+    "cert": "CCAO-F",
+    "domain": "workflow-design",
+    "type": "single",
+    "stem": {
+      "en": "Four account managers on a Team plan each uploaded their own copies of the client style guide and pricing sheet into separate Projects. The copies have drifted apart, and clients notice inconsistent proposals. What is the simplest way to keep everyone aligned?",
+      "vi": "Bốn quản lý khách hàng trong gói Team mỗi người tự tải bản sao hướng dẫn văn phong và bảng giá của khách hàng vào Project riêng. Các bản sao dần lệch nhau, và khách hàng nhận thấy các đề xuất không nhất quán. Cách đơn giản nhất để mọi người thống nhất là gì?"
+    },
+    "options": [
+      {
+        "key": "A",
+        "en": "Keep one Project with the current files and instructions, shared with all four managers.",
+        "vi": "Giữ một Project duy nhất với các file và instructions hiện hành, chia sẻ cho cả bốn quản lý.",
+        "why": "Đúng. Một Project dùng chung là một nguồn duy nhất cho instructions và tài liệu, nên không còn bản sao lệch nhau."
+      },
+      {
+        "key": "B",
+        "en": "Ask each manager to compare their files with the others every Friday and fix differences.",
+        "vi": "Nhờ mỗi quản lý so sánh file của mình với những người khác vào mỗi thứ Sáu và sửa các chỗ khác biệt.",
+        "why": "Sai. Thủ công, dễ sót, vẫn giữ bốn bản sao."
+      },
+      {
+        "key": "C",
+        "en": "Tell Claude in each chat which manager's version of the files is the correct one.",
+        "vi": "Nói với Claude trong mỗi chat rằng bản file của quản lý nào là bản đúng.",
+        "why": "Sai. Nói với Claude trong từng chat bản nào là đúng không loại bỏ các bản sao lệch nhau, và còn phụ thuộc từng người nhớ làm mỗi lần."
+      },
+      {
+        "key": "D",
+        "en": "Stop using Projects and paste the latest files into each chat as they are needed.",
+        "vi": "Ngừng dùng Project và dán các file mới nhất vào mỗi chat khi cần đến.",
+        "why": "Sai. Dán tệp mới nhất vào từng chat là lặp lại việc thủ công, mỗi người vẫn dùng bản riêng nên dễ lệch và dễ sai hơn một Project dùng chung."
+      }
+    ],
+    "answer": [
+      "A"
+    ],
+    "keywords": [
+      {
+        "stem": "copies have drifted apart",
+        "option": "Keep one Project with the current files"
+      }
+    ],
+    "tip": "Đề có \"mỗi người một bản sao, dần lệch nhau\" thì chọn \"một Project dùng chung, chia sẻ cho cả nhóm\".",
+    "asks": "Cách giữ một nguồn tài liệu và hướng dẫn thống nhất cho cả nhóm.",
+    "lessonRef": "projects-skills/shared-templates",
+    "trapTags": [
+      "partial-fix",
+      "wrong-feature"
+    ],
+    "sources": [
+      {
+        "title": "Manage project visibility and sharing",
+        "url": "https://support.claude.com/en/articles/9519189-manage-project-visibility-and-sharing"
+      }
+    ],
+    "source": "ai"
+  },
+  {
+    "id": "ccao-f-ai-061",
+    "cert": "CCAO-F",
+    "domain": "workflow-design",
+    "type": "single",
+    "stem": {
+      "en": "An operations lead is setting up a new Project for weekly supplier updates that her whole team will use. In which order should she work?",
+      "vi": "Một trưởng nhóm vận hành đang lập Project mới cho bản cập nhật nhà cung cấp hằng tuần, cả nhóm sẽ dùng. Cô nên làm theo thứ tự nào?"
+    },
+    "steps": [
+      {
+        "en": "Share the Project with the team.",
+        "vi": "Chia sẻ Project cho cả nhóm."
+      },
+      {
+        "en": "Define the Project's purpose and who will use it.",
+        "vi": "Xác định mục đích của Project và ai sẽ dùng."
+      },
+      {
+        "en": "Add the current reference files and write the instructions.",
+        "vi": "Thêm tài liệu tham chiếu hiện hành và viết instructions."
+      },
+      {
+        "en": "Test it on a real weekly update and adjust.",
+        "vi": "Thử với một bản cập nhật thật trong tuần và điều chỉnh."
+      }
+    ],
+    "options": [
+      {
+        "key": "A",
+        "en": "2, 3, 4, 1",
+        "vi": "2, 3, 4, 1",
+        "why": "Đúng. Rõ mục đích trước, rồi tài liệu và instructions, thử nghiệm, và chỉ chia sẻ khi đã ổn."
+      },
+      {
+        "key": "B",
+        "en": "1, 2, 3, 4",
+        "vi": "1, 2, 3, 4",
+        "why": "Sai. Chia sẻ trước khi thiết lập và thử thì cả nhóm dùng một Project chưa hoàn chỉnh."
+      },
+      {
+        "key": "C",
+        "en": "3, 2, 1, 4",
+        "vi": "3, 2, 1, 4",
+        "why": "Sai. Chọn tài liệu khi chưa rõ mục đích dễ thừa hoặc thiếu."
+      },
+      {
+        "key": "D",
+        "en": "2, 3, 1, 4",
+        "vi": "2, 3, 1, 4",
+        "why": "Sai. Nên thử và chỉnh trước khi cả nhóm bắt đầu dùng."
+      }
+    ],
+    "answer": [
+      "A"
+    ],
+    "keywords": [],
+    "tip": "Lập Project dùng chung: mục đích → tài liệu + instructions → thử → mới chia sẻ.",
+    "asks": "Trình tự thiết lập một Project cho cả nhóm.",
+    "lessonRef": "projects-skills/shared-templates",
+    "trapTags": [
+      "skip-governance"
+    ],
+    "sources": [
+      {
+        "title": "How can I create and manage projects?",
+        "url": "https://support.claude.com/en/articles/9519177-how-can-i-create-and-manage-projects"
+      }
+    ],
+    "source": "ai"
+  },
+  {
+    "id": "ccao-f-ai-099",
+    "cert": "CCAO-F",
+    "domain": "workflow-design",
+    "type": "single",
+    "stem": {
+      "en": "A customer success team handles 400 renewal emails a month; a few involve contract disputes. Applying Delegation, which split of work is most sensible?",
+      "vi": "Một nhóm chăm sóc khách hàng xử lý 400 email gia hạn mỗi tháng; một vài email liên quan tới tranh chấp hợp đồng. Áp dụng Delegation, cách chia việc nào hợp lý nhất?"
+    },
+    "options": [
+      {
+        "key": "A",
+        "en": "Let Claude send every reply directly, including dispute responses, to keep turnaround fast.",
+        "vi": "Để Claude gửi thẳng mọi phản hồi, kể cả các thư trả lời tranh chấp, để giữ thời gian xử lý nhanh.",
+        "why": "Sai. Thư tranh chấp hợp đồng có hệ quả lớn, cần người xử lý."
+      },
+      {
+        "key": "B",
+        "en": "Stop using Claude for renewals entirely, because a few of the emails are sensitive.",
+        "vi": "Ngừng hẳn việc dùng Claude cho các thư gia hạn, vì một vài email trong số đó nhạy cảm.",
+        "why": "Sai. Bỏ lợi ích ở phần lớn email thường lệ."
+      },
+      {
+        "key": "C",
+        "en": "Have Claude handle the dispute emails, since they take the longest, and let staff write the routine ones.",
+        "vi": "Để Claude xử lý các email tranh chấp, vì chúng tốn nhiều thời gian nhất, và để nhân viên viết các email thường lệ.",
+        "why": "Sai. Chia ngược: việc rủi ro cao giao cho AI, việc đơn giản giao cho người."
+      },
+      {
+        "key": "D",
+        "en": "Have Claude draft routine replies for quick checks, and route dispute emails to an account manager.",
+        "vi": "Để Claude soạn các phản hồi thường lệ để được kiểm nhanh, và chuyển các email tranh chấp cho một account manager.",
+        "why": "Đúng. Giao việc lặp lại, rủi ro thấp cho AI; giữ việc cần phán đoán, có hệ quả cho con người."
+      }
+    ],
+    "answer": [
+      "D"
+    ],
+    "keywords": [
+      {
+        "stem": "a few involve contract disputes",
+        "option": "route dispute emails to an account manager"
+      }
+    ],
+    "tip": "Delegation: việc lặp lại, rủi ro thấp cho AI; việc cần phán đoán hoặc có hệ quả cho con người.",
+    "asks": "Chia việc hợp lý giữa AI và con người theo mức rủi ro.",
+    "lessonRef": "ai-fluency/delegation",
+    "trapTags": [
+      "remove-human-review",
+      "excessive-review"
+    ],
+    "sources": [
+      {
+        "title": "The 4 Ds of AI Fluency",
+        "url": "https://academy.claude.com/tutorials/the-4-ds-of-ai-fluency-behavioral-indicators"
+      }
+    ],
+    "source": "ai"
+  },
+  {
+    "id": "ccao-f-ai-102",
+    "cert": "CCAO-F",
+    "domain": "workflow-design",
+    "type": "single",
+    "stem": {
+      "en": "On a Team plan, a team lead shares the department's onboarding Project. One new colleague should be able to chat in the Project and see its knowledge, but should not change its instructions or files. What is the best way to set this up?",
+      "vi": "Trên gói Team, một trưởng nhóm chia sẻ Project hướng dẫn nhân viên mới của phòng. Một đồng nghiệp mới cần chat được trong Project và xem tài liệu của nó, nhưng không được sửa instructions hay tệp. Cách thiết lập tốt nhất là gì?"
+    },
+    "options": [
+      {
+        "key": "A",
+        "en": "Give the colleague edit access and ask them in a message not to change anything.",
+        "vi": "Cấp quyền chỉnh sửa cho đồng nghiệp và nhắn họ đừng thay đổi gì.",
+        "why": "Sai. Dựa vào lời nhắc thay vì phân quyền; vẫn có thể sửa nhầm."
+      },
+      {
+        "key": "B",
+        "en": "Download the knowledge files and send them to the colleague by email.",
+        "vi": "Tải các tệp tài liệu xuống và gửi email cho đồng nghiệp.",
+        "why": "Sai. Mất instructions của Project và tạo thêm bản sao rời rạc dễ lỗi thời."
+      },
+      {
+        "key": "C",
+        "en": "Create a separate copy of the Project just for the colleague, so the original instructions and files always stay safe.",
+        "vi": "Tạo một bản sao Project riêng cho đồng nghiệp để instructions và tệp của bản gốc luôn an toàn.",
+        "why": "Sai. Hai bản sẽ dần lệch nhau khi bản gốc được cập nhật."
+      },
+      {
+        "key": "D",
+        "en": "Share the Project with the colleague using the permission that allows use but not editing.",
+        "vi": "Chia sẻ Project với đồng nghiệp bằng quyền chỉ dùng, không được chỉnh sửa.",
+        "why": "Đúng. Project chia sẻ có mức quyền \"Can use\" (dùng và xem) tách với \"Can edit\" (sửa instructions, tài liệu)."
+      }
+    ],
+    "answer": [
+      "D"
+    ],
+    "keywords": [
+      {
+        "stem": "should not change its instructions or files",
+        "option": "allows use but not editing"
+      }
+    ],
+    "tip": "Đề có \"được dùng Project nhưng không được sửa\" thì chọn chia sẻ với quyền chỉ dùng (Can use).",
+    "asks": "Mức quyền chia sẻ Project phù hợp.",
+    "lessonRef": "projects-skills/shared-templates",
+    "trapTags": [
+      "partial-fix",
+      "overengineering"
+    ],
+    "sources": [
+      {
+        "title": "Manage project visibility and sharing",
+        "url": "https://support.claude.com/en/articles/9519189-manage-project-visibility-and-sharing"
+      },
+      {
+        "title": "How can I create and manage projects?",
+        "url": "https://support.claude.com/en/articles/9519177-how-can-i-create-and-manage-projects"
+      }
+    ],
+    "source": "ai"
+  },
+  {
+    "id": "ccao-f-ai-129",
+    "cert": "CCAO-F",
+    "domain": "workflow-design",
+    "type": "single",
+    "stem": {
+      "en": "A team lead owns the Project her whole department uses for client proposals, and she has been quietly maintaining its instructions and files. She is moving to another department next week. What should she do first?",
+      "vi": "Một trưởng nhóm sở hữu Project cả phòng dùng để soạn đề xuất cho khách hàng, và cô vẫn âm thầm duy trì instructions cùng các tệp của nó. Tuần sau cô chuyển sang phòng khác. Cô nên làm gì trước tiên?"
+    },
+    "options": [
+      {
+        "key": "A",
+        "en": "Make a private copy of the Project for herself, so the latest version is saved somewhere safe.",
+        "vi": "Tạo một bản sao riêng của Project cho mình, để phiên bản mới nhất được lưu ở một nơi an toàn.",
+        "why": "Sai. Bản sao riêng không giúp phòng cũ duy trì Project."
+      },
+      {
+        "key": "B",
+        "en": "Lock the instructions by removing everyone's access until a new owner is chosen.",
+        "vi": "Khoá instructions bằng cách gỡ quyền truy cập của mọi người cho đến khi có chủ mới được chọn.",
+        "why": "Sai. Làm gián đoạn công việc của cả phòng."
+      },
+      {
+        "key": "C",
+        "en": "Leave everything as it is, since the Project will keep working without anyone maintaining it.",
+        "vi": "Để nguyên mọi thứ như hiện tại, vì Project sẽ vẫn tiếp tục hoạt động mà không cần ai duy trì.",
+        "why": "Sai. Instructions và tệp sẽ lỗi thời khi quy định thay đổi mà không ai cập nhật."
+      },
+      {
+        "key": "D",
+        "en": "Name a successor, give them edit access, and hand over what the instructions cover and why.",
+        "vi": "Chọn người kế nhiệm, cấp quyền chỉnh sửa, bàn giao nội dung instructions cùng lý do.",
+        "why": "Đúng. Project dùng chung cần người phụ trách rõ ràng để tiếp tục bảo trì."
+      }
+    ],
+    "answer": [
+      "D"
+    ],
+    "keywords": [
+      {
+        "stem": "She is moving to another department next week",
+        "option": "Name a successor, give them edit access"
+      }
+    ],
+    "tip": "Đề có \"người duy trì Project dùng chung sắp rời đi\" thì chọn \"chọn người kế nhiệm, cấp quyền sửa, bàn giao\".",
+    "asks": "Bàn giao trách nhiệm bảo trì Project dùng chung.",
+    "lessonRef": "projects-skills/shared-templates",
+    "trapTags": [
+      "partial-fix",
+      "overengineering"
+    ],
+    "sources": [
+      {
+        "title": "Manage project visibility and sharing",
+        "url": "https://support.claude.com/en/articles/9519189-manage-project-visibility-and-sharing"
+      },
+      {
+        "title": "How can I create and manage projects?",
+        "url": "https://support.claude.com/en/articles/9519177-how-can-i-create-and-manage-projects"
+      }
+    ],
+    "source": "ai"
+  },
+  {
+    "id": "ccao-f-ai-149",
+    "cert": "CCAO-F",
+    "domain": "workflow-design",
+    "type": "single",
+    "stem": {
+      "en": "Before deciding how her team will use AI, an operations manager spends time learning what different AI tools can and cannot do, including their limits with live data and file types. In the AI Fluency Framework, which part of Delegation is this?",
+      "vi": "Trước khi quyết định nhóm sẽ dùng AI thế nào, một quản lý vận hành dành thời gian tìm hiểu các công cụ AI khác nhau làm được và không làm được gì, kể cả giới hạn với dữ liệu thời gian thực và loại tệp. Trong AI Fluency Framework, đây là phần nào của Delegation?"
+    },
+    "options": [
+      {
+        "key": "A",
+        "en": "Platform awareness: understanding the capabilities and limits of the available AI systems.",
+        "vi": "Platform awareness: hiểu năng lực và giới hạn của các hệ thống AI hiện có.",
+        "why": "Đúng. Tìm hiểu công cụ làm được gì, không làm được gì là Platform awareness."
+      },
+      {
+        "key": "B",
+        "en": "Problem awareness: understanding the goals and the work itself before involving AI.",
+        "vi": "Problem awareness: hiểu mục tiêu và bản chất của công việc trước khi đưa AI vào.",
+        "why": "Sai. Ở đây cô tìm hiểu công cụ, không phải bản chất bài toán."
+      },
+      {
+        "key": "C",
+        "en": "Task delegation: dividing specific pieces of the work between people and AI.",
+        "vi": "Task delegation: chia các phần việc cụ thể giữa con người và AI.",
+        "why": "Sai. Cô chưa chia việc; đây là bước tìm hiểu trước đó."
+      },
+      {
+        "key": "D",
+        "en": "Discernment: judging the quality of the outputs that the AI produces.",
+        "vi": "Discernment: đánh giá chất lượng của các output mà AI tạo ra.",
+        "why": "Sai. Discernment là năng lực khác, diễn ra sau khi có output."
+      }
+    ],
+    "answer": [
+      "A"
+    ],
+    "keywords": [
+      {
+        "stem": "what different AI tools can and cannot do",
+        "option": "understanding the capabilities and limits"
+      }
+    ],
+    "tip": "Delegation có 3 phần: Problem awareness (hiểu việc), Platform awareness (hiểu công cụ), Task delegation (chia việc).",
+    "asks": "Phân biệt ba phần của Delegation.",
+    "lessonRef": "ai-fluency/delegation",
+    "trapTags": [
+      "plausible-but-unrelated"
+    ],
+    "sources": [
+      {
+        "title": "AI Fluency: Delegation",
+        "url": "https://academy.claude.com/courses/ai-fluency-framework-foundations/a-closer-look-at-delegation"
+      },
+      {
+        "title": "AI Fluency Key Terminology Cheat Sheet",
+        "url": "https://www-cdn.anthropic.com/4286688a2f9d88c74d98f740778a9fc81fb18ba7.pdf"
+      }
+    ],
+    "source": "ai"
+  },
+  {
+    "id": "ccao-f-ai-153",
+    "cert": "CCAO-F",
+    "domain": "workflow-design",
+    "type": "multi",
+    "stem": {
+      "en": "A quality team maintains a shared Project that answers questions about manufacturing procedures. Which TWO practices best keep its knowledge reliable over time? (Choose two.)",
+      "vi": "Một nhóm chất lượng duy trì Project dùng chung để trả lời câu hỏi về quy trình sản xuất. HAI cách làm nào giữ tài liệu của Project đáng tin cậy lâu dài nhất? (Chọn hai.)"
+    },
+    "options": [
+      {
+        "key": "A",
+        "en": "Add every file that anyone sends to the team, just in case it is useful later.",
+        "vi": "Thêm mọi file mà bất kỳ ai gửi cho nhóm, phòng khi sau này có ích.",
+        "why": "Sai. Tài liệu không liên quan làm loãng kết quả truy xuất."
+      },
+      {
+        "key": "B",
+        "en": "Remove a superseded procedure as soon as its new version is added.",
+        "vi": "Gỡ một quy trình đã bị thay thế ngay khi phiên bản mới của nó được thêm vào.",
+        "why": "Đúng. Bản cũ còn lại sẽ khiến Claude có thể trích nhầm."
+      },
+      {
+        "key": "C",
+        "en": "Keep both old and new versions of each procedure so that the history is preserved.",
+        "vi": "Giữ cả bản cũ và bản mới của mỗi quy trình để lịch sử được lưu giữ.",
+        "why": "Sai. Lịch sử nên lưu ở hệ thống quản lý tài liệu, không phải trong knowledge Claude dùng để trả lời."
+      },
+      {
+        "key": "D",
+        "en": "Let each member upload their own copy of key procedures for their shift.",
+        "vi": "Để mỗi thành viên tải lên bản sao riêng của các quy trình chính cho ca làm việc của mình.",
+        "why": "Sai. Mỗi người tự tải bản sao riêng của quy trình sẽ tạo nhiều phiên bản lệch nhau trong knowledge, khiến Claude có thể trích sai quy trình."
+      },
+      {
+        "key": "E",
+        "en": "Give files clear names that show the procedure, version, and effective date.",
+        "vi": "Đặt tên file rõ ràng, thể hiện quy trình, phiên bản và ngày có hiệu lực.",
+        "why": "Đúng. Tên rõ giúp người duy trì và việc truy xuất tìm đúng tài liệu."
+      }
+    ],
+    "answer": [
+      "B",
+      "E"
+    ],
+    "keywords": [
+      {
+        "stem": "keep its knowledge reliable",
+        "option": "Remove a superseded procedure"
+      },
+      {
+        "stem": "over time",
+        "option": "version, and effective date"
+      }
+    ],
+    "tip": "Giữ knowledge Project đáng tin: gỡ bản cũ khi có bản mới, đặt tên rõ phiên bản và ngày hiệu lực.",
+    "asks": "Hai cách bảo trì knowledge của Project.",
+    "lessonRef": "projects-skills/shared-templates",
+    "trapTags": [
+      "plausible-but-unrelated",
+      "partial-fix"
+    ],
+    "sources": [
+      {
+        "title": "How can I create and manage projects?",
+        "url": "https://support.claude.com/en/articles/9519177-how-can-i-create-and-manage-projects"
+      },
+      {
+        "title": "RAG for projects",
+        "url": "https://support.claude.com/en/articles/11473015-retrieval-augmented-generation-rag-for-projects"
+      }
+    ],
+    "source": "ai"
+  },
+  {
+    "id": "ccao-f-ai-154",
+    "cert": "CCAO-F",
+    "domain": "workflow-design",
+    "type": "single",
+    "stem": {
+      "en": "On a Team plan, an HR specialist creates a Project containing salary bands and performance notes. She later discovers that it is visible to everyone in the organization. Only the three HR partners should have access. What should she do?",
+      "vi": "Trên gói Team, một chuyên viên nhân sự tạo Project chứa khung lương và ghi chú đánh giá hiệu suất. Sau đó cô phát hiện Project hiển thị với mọi người trong tổ chức. Chỉ ba HR partner được quyền truy cập. Cô nên làm gì?"
+    },
+    "options": [
+      {
+        "key": "A",
+        "en": "Rename the Project to something vague so that other employees are less likely to open it.",
+        "vi": "Đổi tên Project thành một cái tên mơ hồ để các nhân viên khác ít có khả năng mở nó hơn.",
+        "why": "Sai. Dữ liệu vẫn truy cập được; giấu tên không phải kiểm soát quyền."
+      },
+      {
+        "key": "B",
+        "en": "Add a line to the instructions telling Claude to refuse questions from anyone outside HR.",
+        "vi": "Thêm một dòng vào instructions bảo Claude từ chối các câu hỏi của bất kỳ ai ngoài phòng nhân sự.",
+        "why": "Sai. Instructions không phải cơ chế phân quyền; tài liệu vẫn hiển thị."
+      },
+      {
+        "key": "C",
+        "en": "Delete the salary file and keep the rest of the Project visible to the whole organization.",
+        "vi": "Xoá file khung lương và để phần còn lại của Project hiển thị cho cả tổ chức.",
+        "why": "Sai. Ghi chú đánh giá hiệu suất vẫn bị lộ."
+      },
+      {
+        "key": "D",
+        "en": "Change the Project's visibility so that it is shared only with the three HR partners.",
+        "vi": "Đổi chế độ hiển thị của Project để nó chỉ được chia sẻ với ba HR partner.",
+        "why": "Đúng. Quyền truy cập phải được giới hạn đúng người bằng cài đặt chia sẻ."
+      }
+    ],
+    "answer": [
+      "D"
+    ],
+    "keywords": [
+      {
+        "stem": "Only the three HR partners should have access",
+        "option": "shared only with the three HR partners"
+      }
+    ],
+    "tip": "Đề có \"Project chứa dữ liệu nhạy cảm đang hiển thị quá rộng\" thì chọn \"đổi cài đặt chia sẻ cho đúng người\".",
+    "asks": "Giới hạn quyền truy cập Project có dữ liệu nhạy cảm.",
+    "lessonRef": "projects-skills/shared-templates",
+    "trapTags": [
+      "partial-fix",
+      "wrong-layer"
+    ],
+    "sources": [
+      {
+        "title": "Manage project visibility and sharing",
+        "url": "https://support.claude.com/en/articles/9519189-manage-project-visibility-and-sharing"
+      },
+      {
+        "title": "Roles and permissions",
+        "url": "https://support.claude.com/en/articles/9267276-roles-and-permissions"
+      }
+    ],
+    "source": "ai"
+  },
+  {
+    "id": "ccao-f-ai-175",
+    "cert": "CCAO-F",
+    "domain": "workflow-design",
+    "type": "single",
+    "stem": {
+      "en": "A speechwriter and Claude work back and forth on a keynote: Claude suggests angles and drafts, she pushes back, and together they refine the ideas over many turns. In the AI Fluency Framework, which mode of human-AI interaction is this?",
+      "vi": "Một người viết diễn văn và Claude trao đổi qua lại về một bài phát biểu: Claude gợi ý hướng tiếp cận và bản nháp, cô phản biện, và cùng nhau hoàn thiện ý tưởng qua nhiều lượt. Trong AI Fluency Framework, đây là chế độ tương tác người–AI nào?"
+    },
+    "options": [
+      {
+        "key": "A",
+        "en": "Automation: the AI carries out a defined task based on the human's instructions.",
+        "vi": "Automation: AI thực hiện một tác vụ đã xác định theo chỉ dẫn của con người.",
+        "why": "Sai. Đây không phải giao một việc cố định rồi nhận kết quả."
+      },
+      {
+        "key": "B",
+        "en": "Augmentation: the human and the AI collaborate as thinking partners on the task.",
+        "vi": "Augmentation: con người và AI cộng tác như những người cùng suy nghĩ trong công việc.",
+        "why": "Đúng. Trao đổi qua lại, cùng hoàn thiện ý tưởng là Augmentation."
+      },
+      {
+        "key": "C",
+        "en": "Agency: the AI is set up to act independently on the human's behalf, for example with others.",
+        "vi": "Agency: AI được thiết lập để tự hành động thay con người, chẳng hạn khi làm việc với người khác.",
+        "why": "Sai. Claude không hành động độc lập thay cô."
+      },
+      {
+        "key": "D",
+        "en": "Delegation: deciding which tasks the AI should take on in the first place.",
+        "vi": "Delegation: quyết định ngay từ đầu những việc AI nên đảm nhận.",
+        "why": "Sai. Delegation là một năng lực trong 4D, không phải một chế độ tương tác."
+      }
+    ],
+    "answer": [
+      "B"
+    ],
+    "keywords": [
+      {
+        "stem": "together they refine the ideas over many turns",
+        "option": "collaborate as thinking partners"
+      }
+    ],
+    "tip": "Ba chế độ: Automation (AI làm việc được giao), Augmentation (cùng suy nghĩ, cộng tác), Agency (AI tự hành động thay người).",
+    "asks": "Phân biệt ba chế độ tương tác người–AI.",
+    "lessonRef": "ai-fluency/four-ds",
+    "trapTags": [
+      "plausible-but-unrelated"
+    ],
+    "sources": [
+      {
+        "title": "AI Fluency: Framework & Foundations",
+        "url": "https://academy.claude.com/courses/ai-fluency-framework-foundations"
+      },
+      {
+        "title": "Anthropic: The AI Fluency Framework",
+        "url": "https://www-cdn.anthropic.com/b383cf6baddbfc72fdf8b0ed533a518e2872d531.pdf"
+      }
+    ],
+    "source": "ai"
+  },
+  {
+    "id": "ccao-f-ai-224",
+    "cert": "CCAO-F",
+    "domain": "workflow-design",
+    "type": "single",
+    "stem": {
+      "en": "Before starting a client analysis, a consultant checks which of her tasks Claude can handle with her current setup: it can read uploaded files, but it cannot reach the firm's billing system because no connector is set up. In the AI Fluency Framework, which competency is she mainly using?",
+      "vi": "Trước khi làm một phân tích cho khách hàng, một chuyên viên tư vấn kiểm tra việc nào Claude làm được với thiết lập hiện tại: nó đọc được tệp tải lên nhưng không truy cập được hệ thống thanh toán của công ty vì chưa có connector. Trong AI Fluency Framework, cô chủ yếu đang dùng năng lực nào?"
+    },
+    "options": [
+      {
+        "key": "A",
+        "en": "Problem awareness: understanding the goal of the work before deciding whether AI should be involved.",
+        "vi": "Problem awareness: hiểu mục tiêu công việc trước khi quyết định có dùng AI không.",
+        "why": "Sai. Cô đang xét khả năng của công cụ, không phải mục tiêu công việc."
+      },
+      {
+        "key": "B",
+        "en": "Task delegation: dividing the analysis between herself and Claude based on each one's strengths.",
+        "vi": "Task delegation: chia phân tích giữa cô và Claude theo thế mạnh của mỗi bên.",
+        "why": "Sai. Đó là bước chia việc sau khi đã biết công cụ làm được gì."
+      },
+      {
+        "key": "C",
+        "en": "Product discernment: judging whether Claude's finished analysis is accurate and complete.",
+        "vi": "Product discernment: đánh giá phân tích Claude hoàn thành có chính xác, đầy đủ không.",
+        "why": "Sai. Product discernment là đánh giá sản phẩm Claude đã làm xong, còn cô đang xem công cụ hiện tại làm được gì trước khi bắt đầu, nên chưa có sản phẩm nào để đánh giá."
+      },
+      {
+        "key": "D",
+        "en": "Platform awareness: knowing what the AI tool she is using can and cannot do.",
+        "vi": "Platform awareness: biết công cụ AI mình dùng làm được và không làm được gì.",
+        "why": "Đúng. Hiểu khả năng và giới hạn của công cụ là Platform awareness trong Delegation."
+      }
+    ],
+    "answer": [
+      "D"
+    ],
+    "keywords": [
+      {
+        "stem": "it cannot reach the firm's billing system",
+        "option": "what the AI tool she is using can and cannot do"
+      }
+    ],
+    "tip": "Delegation: Problem awareness (hiểu việc), Platform awareness (hiểu công cụ), Task delegation (chia việc).",
+    "asks": "Nhận ra Platform awareness.",
+    "lessonRef": "ai-fluency/delegation",
+    "trapTags": [
+      "plausible-but-unrelated"
+    ],
+    "sources": [
+      {
+        "title": "AI Fluency: Delegation",
+        "url": "https://academy.claude.com/courses/ai-fluency-framework-foundations/a-closer-look-at-delegation"
+      },
+      {
+        "title": "AI Fluency Key Terminology Cheat Sheet",
+        "url": "https://www-cdn.anthropic.com/4286688a2f9d88c74d98f740778a9fc81fb18ba7.pdf"
+      }
+    ],
+    "source": "ai"
+  },
+  {
+    "id": "ccao-f-ai-228",
+    "cert": "CCAO-F",
+    "domain": "workflow-design",
+    "type": "single",
+    "stem": {
+      "en": "An operations lead needs to update a Skill that 300 employees use for writing incident reports. In which order should she make the change?",
+      "vi": "Một trưởng nhóm vận hành cần cập nhật một Skill mà 300 nhân viên dùng để viết báo cáo sự cố. Cô nên thực hiện theo thứ tự nào?"
+    },
+    "steps": [
+      {
+        "en": "Replace the version used across the organization with the approved update.",
+        "vi": "Thay phiên bản dùng trong toàn tổ chức bằng bản cập nhật đã duyệt."
+      },
+      {
+        "en": "Make the changes in a separate test copy of the Skill.",
+        "vi": "Sửa trên một bản sao thử nghiệm riêng của Skill."
+      },
+      {
+        "en": "Tell users what changed and where to send feedback.",
+        "vi": "Báo cho người dùng điều gì đã thay đổi và gửi góp ý ở đâu."
+      },
+      {
+        "en": "Test the copy on several real incident examples and compare with the current version.",
+        "vi": "Thử bản sao với vài sự cố thật và so với phiên bản hiện tại."
+      },
+      {
+        "en": "Get the update reviewed by the people responsible for the process.",
+        "vi": "Nhờ người phụ trách quy trình duyệt bản cập nhật."
+      }
+    ],
+    "options": [
+      {
+        "key": "A",
+        "en": "2, 1, 4, 5, 3",
+        "vi": "2, 1, 4, 5, 3",
+        "why": "Sai. Thay bản dùng chung (1) trước khi thử và duyệt."
+      },
+      {
+        "key": "B",
+        "en": "2, 5, 4, 1, 3",
+        "vi": "2, 5, 4, 1, 3",
+        "why": "Sai. Duyệt (5) trước khi có kết quả thử (4) thì duyệt thiếu căn cứ."
+      },
+      {
+        "key": "C",
+        "en": "4, 2, 5, 1, 3",
+        "vi": "4, 2, 5, 1, 3",
+        "why": "Sai. Thử (4) trước khi có bản sửa (2)."
+      },
+      {
+        "key": "D",
+        "en": "2, 4, 5, 1, 3",
+        "vi": "2, 4, 5, 1, 3",
+        "why": "Đúng. Sửa trên bản sao → thử với ví dụ thật → duyệt → thay bản dùng chung → thông báo."
+      }
+    ],
+    "answer": [
+      "D"
+    ],
+    "keywords": [],
+    "tip": "Cập nhật Skill dùng chung: bản sao → thử → duyệt → triển khai → thông báo.",
+    "asks": "Thứ tự cập nhật một Skill dùng chung.",
+    "lessonRef": "projects-skills/shared-templates",
+    "trapTags": [
+      "misread-constraint"
+    ],
+    "sources": [
+      {
+        "title": "Provision and manage skills for your organization",
+        "url": "https://support.claude.com/en/articles/13119606-provision-and-manage-skills-for-your-organization"
+      },
+      {
+        "title": "What are Skills?",
+        "url": "https://support.claude.com/en/articles/12512176-what-are-skills"
+      }
+    ],
+    "source": "ai"
+  },
+  {
+    "id": "ccao-f-ai-252",
+    "cert": "CCAO-F",
+    "domain": "workflow-design",
+    "type": "single",
+    "stem": {
+      "en": "Two departments each built their own \"report writing\" Skill, with different section orders and tone rules. Employees who have both turned on get inconsistent reports. What is the best fix?",
+      "vi": "Hai phòng ban mỗi bên tạo một Skill \"viết báo cáo\" riêng, khác nhau về thứ tự các phần và quy tắc giọng văn. Nhân viên bật cả hai thì nhận báo cáo không nhất quán. Cách khắc phục tốt nhất là gì?"
+    },
+    "options": [
+      {
+        "key": "A",
+        "en": "Agree on one standard, merge into a single Skill with a clear owner, and retire the other.",
+        "vi": "Thống nhất một chuẩn, gộp thành một Skill có người phụ trách rõ ràng, loại Skill còn lại.",
+        "why": "Đúng. Một nguồn chuẩn có chủ sở hữu tránh mâu thuẫn."
+      },
+      {
+        "key": "B",
+        "en": "Keep both Skills, but rename them so that employees can tell the two apart more easily.",
+        "vi": "Giữ cả hai Skill, nhưng đổi tên chúng để nhân viên có thể phân biệt hai Skill dễ dàng hơn.",
+        "why": "Sai. Đổi tên chỉ giúp phân biệt; hai Skill vẫn có thứ tự phần và quy tắc giọng văn khác nhau, nên nhân viên bật cả hai vẫn nhận báo cáo không nhất quán."
+      },
+      {
+        "key": "C",
+        "en": "Ask employees to describe the section order they want at the start of every report request.",
+        "vi": "Yêu cầu nhân viên mô tả thứ tự các phần mà họ muốn ngay ở đầu mỗi yêu cầu viết báo cáo.",
+        "why": "Sai. Mỗi người một kiểu, mất lợi ích của Skill."
+      },
+      {
+        "key": "D",
+        "en": "Add a line to each Skill telling Claude to ignore the other department's Skill.",
+        "vi": "Thêm một dòng vào mỗi Skill để bảo Claude bỏ qua Skill của phòng ban còn lại.",
+        "why": "Sai. Chỉ dẫn mâu thuẫn nhau, không giải quyết gốc."
+      }
+    ],
+    "answer": [
+      "A"
+    ],
+    "keywords": [
+      {
+        "stem": "get inconsistent reports",
+        "option": "merge into a single Skill with a clear owner"
+      }
+    ],
+    "tip": "Đề có \"hai Skill chồng chéo, mâu thuẫn\" thì chọn \"thống nhất, gộp thành một, có chủ sở hữu\".",
+    "asks": "Xử lý Skill trùng lặp, mâu thuẫn.",
+    "lessonRef": "projects-skills/shared-templates",
+    "trapTags": [
+      "partial-fix",
+      "skip-governance"
+    ],
+    "sources": [
+      {
+        "title": "Provision and manage skills for your organization",
+        "url": "https://support.claude.com/en/articles/13119606-provision-and-manage-skills-for-your-organization"
+      },
+      {
+        "title": "What are Skills?",
+        "url": "https://support.claude.com/en/articles/12512176-what-are-skills"
+      }
+    ],
+    "source": "ai"
+  },
+  {
+    "id": "ccao-f-ai-254",
+    "cert": "CCAO-F",
+    "domain": "workflow-design",
+    "type": "single",
+    "stem": {
+      "en": "A team's old Project has outdated files and messy instructions. The lead decides to replace it with a new Project. In which order should she do this?",
+      "vi": "Project cũ của một nhóm có tệp lỗi thời và instructions lộn xộn. Trưởng nhóm quyết định thay bằng Project mới. Cô nên làm theo thứ tự nào?"
+    },
+    "steps": [
+      {
+        "en": "Archive the old Project once the team has moved over.",
+        "vi": "Lưu trữ Project cũ khi cả nhóm đã chuyển sang."
+      },
+      {
+        "en": "Create the new Project with current files and clear instructions.",
+        "vi": "Tạo Project mới với tệp hiện hành và instructions rõ ràng."
+      },
+      {
+        "en": "Share the new Project with the team and announce the switch.",
+        "vi": "Chia sẻ Project mới cho nhóm và thông báo việc chuyển đổi."
+      },
+      {
+        "en": "Test the new Project with the team's common requests.",
+        "vi": "Thử Project mới với các yêu cầu thường gặp của nhóm."
+      }
+    ],
+    "options": [
+      {
+        "key": "A",
+        "en": "2, 3, 4, 1",
+        "vi": "2, 3, 4, 1",
+        "why": "Sai. Chia sẻ (3) trước khi thử (4) thì cả nhóm gặp lỗi chưa được phát hiện."
+      },
+      {
+        "key": "B",
+        "en": "1, 2, 4, 3",
+        "vi": "1, 2, 4, 3",
+        "why": "Sai. Lưu trữ Project cũ (1) trước khi có bản thay thế làm gián đoạn công việc."
+      },
+      {
+        "key": "C",
+        "en": "2, 4, 1, 3",
+        "vi": "2, 4, 1, 3",
+        "why": "Sai. Lưu trữ Project cũ (1) trước khi nhóm chuyển sang."
+      },
+      {
+        "key": "D",
+        "en": "2, 4, 3, 1",
+        "vi": "2, 4, 3, 1",
+        "why": "Đúng. Tạo → thử → chia sẻ và thông báo → lưu trữ bản cũ."
+      }
+    ],
+    "answer": [
+      "D"
+    ],
+    "keywords": [],
+    "tip": "Thay Project: tạo mới → thử → chia sẻ, thông báo → lưu trữ bản cũ.",
+    "asks": "Thứ tự thay một Project cũ.",
+    "lessonRef": "projects-skills/shared-templates",
+    "trapTags": [
+      "misread-constraint"
+    ],
+    "sources": [
+      {
+        "title": "How can I create and manage projects?",
+        "url": "https://support.claude.com/en/articles/9519177-how-can-i-create-and-manage-projects"
+      },
+      {
+        "title": "Manage project visibility and sharing",
+        "url": "https://support.claude.com/en/articles/9519189-manage-project-visibility-and-sharing"
+      }
+    ],
+    "source": "ai"
+  },
+  {
+    "id": "ccao-f-ai-274",
+    "cert": "CCAO-F",
+    "domain": "workflow-design",
+    "type": "single",
+    "stem": {
+      "en": "Before opening Claude, a city planner writes down which decision her analysis must support, what information she already has, and what a useful result would look like. In the AI Fluency Framework, which competency is she mainly showing?",
+      "vi": "Trước khi mở Claude, một chuyên viên quy hoạch đô thị ghi ra quyết định mà phân tích cần hỗ trợ, thông tin cô đã có, và một kết quả hữu ích trông thế nào. Trong AI Fluency Framework, cô chủ yếu đang thể hiện năng lực nào?"
+    },
+    "options": [
+      {
+        "key": "A",
+        "en": "Platform awareness: understanding which features Claude has and what each one can do.",
+        "vi": "Platform awareness: hiểu Claude có những tính năng nào và mỗi tính năng làm được gì.",
+        "why": "Sai. Cô đang làm rõ công việc, chưa xét công cụ."
+      },
+      {
+        "key": "B",
+        "en": "Product description: telling Claude exactly what format and content the output should have.",
+        "vi": "Product description: nói cho Claude chính xác định dạng và nội dung output cần có.",
+        "why": "Sai. Product description là nói với Claude định dạng và nội dung đầu ra; cô mới ghi ra quyết định cần hỗ trợ và kết quả hữu ích khi chưa mở Claude, nên chưa giao tiếp với Claude."
+      },
+      {
+        "key": "C",
+        "en": "Problem awareness: clearly understanding the goal and the work before deciding how AI could help.",
+        "vi": "Problem awareness: hiểu rõ mục tiêu và công việc trước khi quyết định AI giúp được gì.",
+        "why": "Đúng. Làm rõ vấn đề trước khi dùng AI là Problem awareness trong Delegation."
+      },
+      {
+        "key": "D",
+        "en": "Product discernment: evaluating whether the finished analysis actually meets the needs of the decision.",
+        "vi": "Product discernment: đánh giá phân tích hoàn chỉnh có thật sự đáp ứng nhu cầu ra quyết định không.",
+        "why": "Sai. Product discernment là đánh giá phân tích đã hoàn thành có đáp ứng nhu cầu hay không; lúc này cô chưa bắt đầu nên chưa có kết quả nào để đánh giá."
+      }
+    ],
+    "answer": [
+      "C"
+    ],
+    "keywords": [
+      {
+        "stem": "which decision her analysis must support",
+        "option": "clearly understanding the goal and the work"
+      }
+    ],
+    "tip": "Problem awareness: hiểu rõ việc cần làm, mục tiêu, thế nào là kết quả tốt, trước khi dùng AI.",
+    "asks": "Nhận ra Problem awareness.",
+    "lessonRef": "ai-fluency/delegation",
+    "trapTags": [
+      "plausible-but-unrelated"
+    ],
+    "sources": [
+      {
+        "title": "AI Fluency: Delegation",
+        "url": "https://academy.claude.com/courses/ai-fluency-framework-foundations/a-closer-look-at-delegation"
+      },
+      {
+        "title": "AI Fluency Key Terminology Cheat Sheet",
+        "url": "https://www-cdn.anthropic.com/4286688a2f9d88c74d98f740778a9fc81fb18ba7.pdf"
+      }
+    ],
+    "source": "ai"
+  },
+  {
+    "id": "ccao-f-ai-275",
+    "cert": "CCAO-F",
+    "domain": "workflow-design",
+    "type": "single",
+    "stem": {
+      "en": "A researcher has Claude scan and summarize 40 articles for a first overview, while she conducts the expert interviews herself and makes the final judgments about what to recommend. In the AI Fluency Framework, which competency does this split mainly reflect?",
+      "vi": "Một nhà nghiên cứu để Claude đọc lướt và tóm tắt 40 bài báo cho bức tranh tổng quan ban đầu, còn cô tự phỏng vấn chuyên gia và tự đưa ra nhận định cuối cùng về khuyến nghị. Trong AI Fluency Framework, cách chia việc này chủ yếu phản ánh năng lực nào?"
+    },
+    "options": [
+      {
+        "key": "A",
+        "en": "Transparency diligence: being open with others about where AI was used in the research.",
+        "vi": "Transparency diligence: công khai với người khác AI đã được dùng ở đâu trong nghiên cứu.",
+        "why": "Sai. Transparency diligence là cởi mở với người khác về việc đã dùng AI; ở đây cô chỉ chia việc, giao tóm tắt 40 bài cho Claude còn phỏng vấn và phán đoán cuối cùng cô giữ."
+      },
+      {
+        "key": "B",
+        "en": "Task delegation: dividing work between human and AI based on each one's strengths.",
+        "vi": "Task delegation: chia việc giữa người và AI dựa trên thế mạnh của mỗi bên.",
+        "why": "Đúng. Giao việc tổng hợp cho AI, giữ phần cần phán đoán và quan hệ con người cho mình là Task delegation."
+      },
+      {
+        "key": "C",
+        "en": "Process discernment: evaluating the steps Claude took to produce its article summaries.",
+        "vi": "Process discernment: đánh giá các bước Claude dùng để tạo bản tóm tắt bài báo.",
+        "why": "Sai. Không đánh giá quá trình của Claude."
+      },
+      {
+        "key": "D",
+        "en": "Performance description: telling Claude how to behave while working on the summaries.",
+        "vi": "Performance description: nói cho Claude cách hành xử khi làm bản tóm tắt.",
+        "why": "Sai. Performance description là nói Claude nên hành xử thế nào khi làm việc; cô không đưa chỉ dẫn về hành vi mà quyết định phần nào giao cho AI, phần nào tự làm."
+      }
+    ],
+    "answer": [
+      "B"
+    ],
+    "keywords": [
+      {
+        "stem": "while she conducts the expert interviews herself",
+        "option": "dividing work between human and AI"
+      }
+    ],
+    "tip": "Task delegation: chia việc người–AI theo thế mạnh; AI tổng hợp khối lượng lớn, người giữ phán đoán.",
+    "asks": "Nhận ra Task delegation.",
+    "lessonRef": "ai-fluency/delegation",
+    "trapTags": [
+      "plausible-but-unrelated"
+    ],
+    "sources": [
+      {
+        "title": "AI Fluency: Delegation",
+        "url": "https://academy.claude.com/courses/ai-fluency-framework-foundations/a-closer-look-at-delegation"
+      },
+      {
+        "title": "The 4 Ds of AI Fluency: behavioral indicators",
+        "url": "https://academy.claude.com/tutorials/the-4-ds-of-ai-fluency-behavioral-indicators"
+      }
+    ],
+    "source": "ai"
+  },
+  {
+    "id": "ccao-f-ai-276",
+    "cert": "CCAO-F",
+    "domain": "workflow-design",
+    "type": "single",
+    "stem": {
+      "en": "A new analyst joins a team that keeps its reporting templates, data definitions, and instructions in a shared Project. The lead is about to email her all the files so she can upload them to her own chats. What is the better approach?",
+      "vi": "Một chuyên viên phân tích mới vào nhóm, nơi mẫu báo cáo, định nghĩa dữ liệu và instructions được lưu trong một Project chung. Trưởng nhóm định gửi email toàn bộ tệp để cô tải lên các chat của mình. Cách nào tốt hơn?"
+    },
+    "options": [
+      {
+        "key": "A",
+        "en": "Email the files and also paste the instructions, so she has her own complete copy.",
+        "vi": "Gửi email các tệp và dán kèm instructions, để cô có bản sao đầy đủ của riêng mình.",
+        "why": "Sai. Tạo bản sao riêng dễ lệch phiên bản với nhóm."
+      },
+      {
+        "key": "B",
+        "en": "Share the Project with her, so she works from the same files and instructions as the team.",
+        "vi": "Chia sẻ Project cho cô, để cô làm việc với cùng tệp và instructions như cả nhóm.",
+        "why": "Đúng. Project chung giữ một nguồn thống nhất, cập nhật một chỗ cho mọi người."
+      },
+      {
+        "key": "C",
+        "en": "Ask her to create her own Project and rebuild the instructions from what she learns.",
+        "vi": "Nhờ cô tự tạo Project riêng và viết lại instructions theo những gì cô học được.",
+        "why": "Sai. Trùng lặp công sức và dễ khác chuẩn của nhóm."
+      },
+      {
+        "key": "D",
+        "en": "Turn on Memory for her account, so that Claude gradually learns the team's standards over the coming weeks.",
+        "vi": "Bật Memory cho tài khoản của cô, để Claude dần học chuẩn của nhóm trong vài tuần tới.",
+        "why": "Sai. Memory là cá nhân, không thay Project dùng chung."
+      }
+    ],
+    "answer": [
+      "B"
+    ],
+    "keywords": [
+      {
+        "stem": "about to email her all the files",
+        "option": "Share the Project with her"
+      }
+    ],
+    "tip": "Người mới vào nhóm → chia sẻ Project chung, không gửi bản sao tệp.",
+    "asks": "Đưa thành viên mới vào Project chung.",
+    "lessonRef": "projects-skills/shared-templates",
+    "trapTags": [
+      "partial-fix",
+      "wrong-feature"
+    ],
+    "sources": [
+      {
+        "title": "Manage project visibility and sharing",
+        "url": "https://support.claude.com/en/articles/9519189-manage-project-visibility-and-sharing"
+      },
+      {
+        "title": "What are projects?",
+        "url": "https://support.claude.com/en/articles/9517075-what-are-projects"
+      }
+    ],
+    "source": "ai"
+  },
+  {
+    "id": "ccao-f-ai-279",
+    "cert": "CCAO-F",
+    "domain": "workflow-design",
+    "type": "single",
+    "stem": {
+      "en": "A team lead wants to delete an old Project to tidy up the workspace. Several colleagues may still use it, and some files in it exist nowhere else. What should she do first?",
+      "vi": "Một trưởng nhóm muốn xoá một Project cũ cho gọn không gian làm việc. Vài đồng nghiệp có thể vẫn dùng nó, và một số tệp trong đó không có ở nơi nào khác. Cô nên làm gì trước?"
+    },
+    "options": [
+      {
+        "key": "A",
+        "en": "Delete it now, since anyone who still needs it can easily rebuild it from their memory.",
+        "vi": "Xoá ngay bây giờ, vì ai vẫn còn cần thì có thể dễ dàng dựng lại nó từ trí nhớ của mình.",
+        "why": "Sai. Mất tệp không có bản nào khác."
+      },
+      {
+        "key": "B",
+        "en": "Keep it forever, since deleting any Project risks losing some information that someone might need one day.",
+        "vi": "Giữ mãi mãi, vì xoá bất kỳ Project nào cũng có nguy cơ mất một số thông tin mà một ngày nào đó ai đó có thể cần.",
+        "why": "Sai. Cực đoan; có thể xoá an toàn nếu chuẩn bị."
+      },
+      {
+        "key": "C",
+        "en": "Check who still uses it, save any files that exist only there, and give notice before deleting.",
+        "vi": "Kiểm tra xem ai còn dùng nó, lưu các file chỉ tồn tại ở đó, và báo trước trước khi xoá.",
+        "why": "Đúng. Xoá là việc khó đảo ngược; cần lưu dữ liệu và báo người liên quan."
+      },
+      {
+        "key": "D",
+        "en": "Rename it \"OLD - do not use\" and remove all of the instructions, but keep the files.",
+        "vi": "Đổi tên thành \"CŨ - không dùng\" và gỡ hết instructions, nhưng giữ lại các file.",
+        "why": "Sai. Không dọn được và người đang dùng bị ảnh hưởng mà không được báo."
+      }
+    ],
+    "answer": [
+      "C"
+    ],
+    "keywords": [
+      {
+        "stem": "some files in it exist nowhere else",
+        "option": "save any files that exist only there"
+      }
+    ],
+    "tip": "Xoá Project dùng chung: kiểm ai đang dùng, lưu tệp duy nhất, báo trước.",
+    "asks": "Chuẩn bị trước khi xoá Project dùng chung.",
+    "lessonRef": "projects-skills/shared-templates",
+    "trapTags": [
+      "absolute-wording",
+      "skip-governance"
+    ],
+    "sources": [
+      {
+        "title": "How can I create and manage projects?",
+        "url": "https://support.claude.com/en/articles/9519177-how-can-i-create-and-manage-projects"
+      }
+    ],
+    "source": "ai"
+  },
+  {
+    "id": "ccao-f-ai-299",
+    "cert": "CCAO-F",
+    "domain": "workflow-design",
+    "type": "single",
+    "stem": {
+      "en": "An office manager sets Claude up to carry out a multi-step task on her computer: gather this month's invoices from a folder, check them against purchase orders, and prepare a summary, working through the steps itself while she reviews the result. In the AI Fluency Framework, which mode of human–AI interaction is this?",
+      "vi": "Một quản lý văn phòng thiết lập để Claude thực hiện một việc nhiều bước trên máy: gom hoá đơn tháng này từ một thư mục, đối chiếu với đơn đặt hàng, và chuẩn bị bản tóm tắt, tự làm qua các bước trong khi cô xem lại kết quả. Trong AI Fluency Framework, đây là chế độ tương tác người–AI nào?"
+    },
+    "options": [
+      {
+        "key": "A",
+        "en": "Agency: setting up the AI to act with some independence on her behalf.",
+        "vi": "Agency: thiết lập để AI hành động với mức độc lập nhất định thay cho cô.",
+        "why": "Đúng. AI tự thực hiện nhiều bước theo mục tiêu được giao là Agency."
+      },
+      {
+        "key": "B",
+        "en": "Augmentation: working back and forth with the AI as a thinking partner.",
+        "vi": "Augmentation: làm việc qua lại với AI như một người cùng suy nghĩ.",
+        "why": "Sai. Cô không cộng tác qua lại từng bước."
+      },
+      {
+        "key": "C",
+        "en": "Automation: having the AI do one specific, well-defined task on instruction.",
+        "vi": "Automation: để AI làm một việc cụ thể, được xác định rõ, theo chỉ dẫn.",
+        "why": "Sai. Đây là chuỗi nhiều bước AI tự tiến hành."
+      },
+      {
+        "key": "D",
+        "en": "Delegation: deciding the goal of the work before choosing any AI tool.",
+        "vi": "Delegation: xác định mục tiêu của công việc trước khi chọn bất kỳ công cụ AI nào.",
+        "why": "Sai. Đó là năng lực, không phải chế độ tương tác."
+      }
+    ],
+    "answer": [
+      "A"
+    ],
+    "keywords": [
+      {
+        "stem": "working through the steps itself",
+        "option": "act with some independence"
+      }
+    ],
+    "tip": "Automation: AI làm một việc cụ thể theo lệnh. Augmentation: cộng tác qua lại. Agency: AI tự hành động nhiều bước thay mình.",
+    "asks": "Nhận ra chế độ Agency.",
+    "lessonRef": "ai-fluency/delegation",
+    "trapTags": [
+      "plausible-but-unrelated"
+    ],
+    "sources": [
+      {
+        "title": "Anthropic: The AI Fluency Framework",
+        "url": "https://www-cdn.anthropic.com/b383cf6baddbfc72fdf8b0ed533a518e2872d531.pdf"
+      },
+      {
+        "title": "AI Fluency Key Terminology Cheat Sheet",
+        "url": "https://www-cdn.anthropic.com/4286688a2f9d88c74d98f740778a9fc81fb18ba7.pdf"
+      }
+    ],
+    "source": "ai"
+  }
+]

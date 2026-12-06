@@ -8,7 +8,7 @@
       "notes": []
     },
     "cert": "CCAO-F",
-    "domain": "reliability",
+    "domain": "output-quality",
     "type": "single",
     "stem": {
       "en": "A grant writer uses Claude to draft a funding application. The draft states that the budget meets the funder's cost rules and cites the funder's website. A wrong statement can disqualify the application. What should happen before submission?",
@@ -81,7 +81,7 @@
       "notes": []
     },
     "cert": "CCAO-F",
-    "domain": "projects-skills",
+    "domain": "config-knowledge",
     "type": "single",
     "stem": {
       "en": "A conference manager at a professional association is planning the annual member meeting over ten weeks. Her Project holds the venue contract and the approved budget. Each week she starts a new chat in the Project for one topic, such as catering or speakers. New chats do not reflect decisions made in earlier chats, such as a later opening time, so she retypes them. Her organization has turned off memory. Which change best fits this work?",
@@ -152,7 +152,7 @@
       ]
     },
     "cert": "CCAO-F",
-    "domain": "reliability",
+    "domain": "output-quality",
     "type": "single",
     "stem": {
       "en": "You are improving a recurring grant-application workflow at a community sports charity. The team has recent completion-time records and wants to test a focused change before wider adoption.\n\nWhich is the correct order of optimization steps?",
@@ -240,7 +240,7 @@
       "notes": []
     },
     "cert": "CCAO-F",
-    "domain": "models-context",
+    "domain": "capability-selection",
     "type": "single",
     "stem": {
       "en": "A policy team needs weekly summaries that require careful synthesis across several documents and clear writing, delivered within the same day. The work is more demanding than simple extraction but rarely involves deep multi-step reasoning.\n\nWhich model is the BEST default?",
@@ -312,7 +312,7 @@
       "notes": []
     },
     "cert": "CCAO-F",
-    "domain": "reliability",
+    "domain": "output-quality",
     "type": "single",
     "stem": {
       "en": "A stakeholder group plans to use Claude for customer-facing explanations. Their concern is that a persuasive response could contain unsupported claims even about familiar, established topics.\n\nWhich limitation should the associate emphasize?",
@@ -385,7 +385,7 @@
       "notes": []
     },
     "cert": "CCAO-F",
-    "domain": "projects-skills",
+    "domain": "config-knowledge",
     "type": "single",
     "stem": {
       "en": "Before a Project goes live for operational questions, its owner finds current procedures mixed with duplicate drafts, obsolete templates, and files with unclear names or dates. In testing, Claude sometimes presents an outdated procedure as current.\n\nWhat should the owner do FIRST?",
@@ -458,7 +458,7 @@
       "notes": []
     },
     "cert": "CCAO-F",
-    "domain": "responsible-use",
+    "domain": "responsible-governance",
     "type": "single",
     "stem": {
       "en": "A customer insights lead at a regional water utility compares two months of the team's Claude use with the company AI policy. The policy says names, account numbers, service addresses, and identifying details in free-text notes must be removed from customer exports before upload. Analysts working in the approved workspace deleted only the name column from complaint exports, and say they believed that made the data de-identified. Which corrective action should the lead take?",
@@ -529,7 +529,7 @@
       ]
     },
     "cert": "CCAO-F",
-    "domain": "prompting",
+    "domain": "task-prompting",
     "type": "single",
     "stem": {
       "en": "A project coordinator has asked Claude to compile a comparison of four venue quotes. The team will sort and filter the comparison by price, capacity and available dates.\n\nWhich output format should she request?",
@@ -587,7 +587,7 @@
       "notes": []
     },
     "cert": "CCAO-F",
-    "domain": "responsible-use",
+    "domain": "output-quality",
     "type": "single",
     "stem": {
       "en": "A customer support team decides case by case, often under deadline pressure, whether a Claude-drafted reply gets a second review before it is sent. Some mistakes have reached customers. What should the team lead do?",
@@ -656,7 +656,7 @@
       "notes": []
     },
     "cert": "CCAO-F",
-    "domain": "prompting",
+    "domain": "task-prompting",
     "type": "single",
     "stem": {
       "en": "Claude produced two drafts of a community-impact report for local residents. Draft 1 is concise and readable but drops the uncertainty around two key estimates. Draft 2 keeps every caveat and source but reads like an internal technical memo.\n\nWhat should the communications lead do?",
@@ -730,7 +730,7 @@
       ]
     },
     "cert": "CCAO-F",
-    "domain": "reliability",
+    "domain": "output-quality",
     "type": "single",
     "stem": {
       "en": "A team receives a weekly project summary from Claude that covers completed work and upcoming milestones. Sponsors have noticed that it never mentions unresolved risks or decisions waiting for their approval.\n\nWhich is the correct order of steps to make the summary complete and keep it that way?",
@@ -818,7 +818,7 @@
       "notes": []
     },
     "cert": "CCAO-F",
-    "domain": "prompting",
+    "domain": "task-prompting",
     "type": "single",
     "stem": {
       "en": "A Claude-drafted visitor guide is factually accurate but uses several unofficial terms instead of the museum's approved glossary.\n\nWhich refinement most directly addresses the problem?",
@@ -891,7 +891,7 @@
       "notes": []
     },
     "cert": "CCAO-F",
-    "domain": "ai-fluency",
+    "domain": "workflow-design",
     "type": "single",
     "stem": {
       "en": "A housing cooperative is presenting a Claude-assisted intake workflow to operations staff who have little AI experience.\n\nWhich communication best demonstrates the AI Fluency competency of Description?",
@@ -963,7 +963,7 @@
       "notes": []
     },
     "cert": "CCAO-F",
-    "domain": "prompting",
+    "domain": "task-prompting",
     "type": "single",
     "stem": {
       "en": "A practice manager at a veterinary hospital wants to send staff a table of the actions agreed at yesterday's meeting on appointment delays, with a responsible person and due date for each. Her draft prompt contains the full meeting notes and says the readers are the vets and nurses who attended. It ends with, \"What do you think of these notes?\" Which change to the prompt is most likely to produce a usable first draft?",
@@ -1031,7 +1031,7 @@
       "notes": []
     },
     "cert": "CCAO-F",
-    "domain": "ai-fluency",
+    "domain": "workflow-design",
     "type": "single",
     "stem": {
       "en": "A neighborhood enterprise team is choosing where Claude can add the most useful assistance to a knowledge-work process while staff retain approval authority.\n\nWhich proposed step offers the clearest fit?",
@@ -1103,7 +1103,7 @@
       "notes": []
     },
     "cert": "CCAO-F",
-    "domain": "reliability",
+    "domain": "output-quality",
     "type": "multi",
     "stem": {
       "en": "A consultant has 90 pages of interview notes with repeated observations, conflicting views, one-off suggestions, and several unresolved questions. Executives want a concise summary that traces each finding to its sources and separates broad patterns from minority views.\n\nWhich two actions BEST organize the material? (Select two)",
@@ -1186,7 +1186,7 @@
       "notes": []
     },
     "cert": "CCAO-F",
-    "domain": "responsible-use",
+    "domain": "responsible-governance",
     "type": "multi",
     "stem": {
       "en": "A project manager is introducing Claude-drafted status reports to sponsors. Sponsors expect faster updates, but the source systems often disagree, and several milestones count as complete only after their owners confirm them.\n\nWhich two expectations should the manager set? (Select two)",
@@ -1270,7 +1270,7 @@
       "notes": []
     },
     "cert": "CCAO-F",
-    "domain": "reliability",
+    "domain": "output-quality",
     "type": "multi",
     "stem": {
       "en": "Claude produced a media briefing with several precise quotations and publication dates. Reviewers cannot find two of the quotations in the linked articles, and one cited page has no named author or publication date.\n\nWhich two actions should the team take? (Select two)",
@@ -1357,7 +1357,7 @@
       "notes": []
     },
     "cert": "CCAO-F",
-    "domain": "features",
+    "domain": "capability-selection",
     "type": "single",
     "stem": {
       "en": "A membership director at a professional association wants Claude to produce the monthly renewal report: Claude uses code execution to calculate renewal rates for 14 chapters from a dues export with member names removed, then writes a short commentary. In two trial months, the final rates matched her own checks, but in one month Claude's first attempt counted members on a payment plan as not renewed. A volunteer board member with little AI experience asks whether the numbers can be trusted. Which answer should the director give?",
@@ -1422,7 +1422,7 @@
       "notes": []
     },
     "cert": "CCAO-F",
-    "domain": "prompting",
+    "domain": "task-prompting",
     "type": "single",
     "stem": {
       "en": "A communications specialist at a water utility asks Claude to draft a customer FAQ on the new late-payment policy. Her prompt names the readers, the format, and a 300-word limit. She attaches the approved policy, three earlier drafts of it, and two neighboring utilities' policies. The FAQ meets those requirements, but the two answers she checks give a late fee from an earlier draft and a grace period from a neighboring utility's policy. Which change should she make before asking again?",
@@ -1491,7 +1491,7 @@
       "notes": []
     },
     "cert": "CCAO-F",
-    "domain": "features",
+    "domain": "config-knowledge",
     "type": "single",
     "stem": {
       "en": "A purchasing coordinator at a restaurant group drafts weekly supplier orders in a private Project. Three months ago she downloaded the supplier price list, a Google Doc that the finance lead updates every Monday, and uploaded the copy to the Project's knowledge. Recent drafts quote prices that are several weeks old. The knowledge also holds an ordering-policy PDF that has not changed in two years. Which change is the best way to keep current prices in the drafts?",
@@ -1562,7 +1562,7 @@
       ]
     },
     "cert": "CCAO-F",
-    "domain": "prompting",
+    "domain": "task-prompting",
     "type": "single",
     "stem": {
       "en": "Readers have described an analyst's weekly Claude-drafted dashboard commentary as \"too long and too hedged\".\n\nWhich approach to adjusting is most effective?",
@@ -1623,7 +1623,7 @@
       ]
     },
     "cert": "CCAO-F",
-    "domain": "reliability",
+    "domain": "output-quality",
     "type": "single",
     "stem": {
       "en": "An education team piloted Claude-generated lesson briefs. Teachers report clear objectives, but activities often exceed class time and assume materials that schools do not have. The team wants a revised process before wider use.\n\nWhich is the correct order of improvement steps?",
@@ -1713,7 +1713,7 @@
       ]
     },
     "cert": "CCAO-F",
-    "domain": "models-context",
+    "domain": "capability-selection",
     "type": "multi",
     "stem": {
       "en": "A communications manager uses Claude for a long campaign-planning conversation that runs over several weeks.\n\nWhich two practices help manage context limitations well? (Choose two.) Each correct answer presents a complete solution.",
@@ -1783,7 +1783,7 @@
       "notes": []
     },
     "cert": "CCAO-F",
-    "domain": "features",
+    "domain": "output-quality",
     "type": "single",
     "stem": {
       "en": "An HR specialist is refining an onboarding checklist that Claude built as an artifact. The latest revision dropped a summary section, and she wants it back exactly as it was worded before. What should she do?",

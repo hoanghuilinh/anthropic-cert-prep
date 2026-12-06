@@ -10,7 +10,7 @@
       ]
     },
     "cert": "CCAO-F",
-    "domain": "reliability",
+    "domain": "output-quality",
     "type": "single",
     "stem": {
       "en": "Claude reports that a critical supplier will close a distribution center next quarter, citing a single trade publication. The operations team may change contingency plans and inventory commitments based on the claim.\n\nWhich is the correct order of steps to validate the claim before acting?",
@@ -98,7 +98,7 @@
       "notes": []
     },
     "cert": "CCAO-F",
-    "domain": "models-context",
+    "domain": "capability-selection",
     "type": "single",
     "stem": {
       "en": "An associate runs every Claude task on Haiku to save usage. A client proposal drafted this way reads flat and misses nuance in the source briefing, even after several detailed revision requests. What should the associate change?",
@@ -166,7 +166,7 @@
       "notes": []
     },
     "cert": "CCAO-F",
-    "domain": "ai-fluency",
+    "domain": "workflow-design",
     "type": "single",
     "stem": {
       "en": "A guest relations manager at a hotel group is mapping the complaint workflow before adding Claude. The current map shows complaint handling as a single step, \"Resolve complaint\", which covers reading the guest's message and booking record, deciding any refund, and writing and sending the reply. About 90 complaints arrive each week. Most need only an apology, but some refunds reach several hundred dollars. The team cannot agree whether the step is AI-executed or human-retained. Which action should the manager take first?",
@@ -238,7 +238,7 @@
       "notes": []
     },
     "cert": "CCAO-F",
-    "domain": "features",
+    "domain": "output-quality",
     "type": "single",
     "stem": {
       "en": "A facilities manager at a veterinary hospital group uploads 14 equipment service contracts and asks Claude for each vendor, renewal date, annual fee, and notice period. Claude replies with one paragraph per contract, and the manager has checked every detail against the contracts. A colleague will now enter the details into the maintenance tracker, a spreadsheet with one column per detail, and sort it by renewal date. Which request best fits how the output will be used?",
@@ -306,7 +306,7 @@
       "notes": []
     },
     "cert": "CCAO-F",
-    "domain": "responsible-use",
+    "domain": "responsible-governance",
     "type": "single",
     "stem": {
       "en": "A finance team proposes having Claude decide which overdue customer accounts go to legal recovery, with letters sent automatically. Referral can damage customer relationships and has contractual consequences, and some account records contain disputed charges.\n\nHow should this use case be assessed?",
@@ -378,7 +378,7 @@
       "notes": []
     },
     "cert": "CCAO-F",
-    "domain": "prompting",
+    "domain": "task-prompting",
     "type": "single",
     "stem": {
       "en": "A newsletter editor asks Claude to draft a member update. The draft is accurate, but it reads nothing like the club's past newsletters, which members know well. What is the most effective way to refine it?",
@@ -448,7 +448,7 @@
       ]
     },
     "cert": "CCAO-F",
-    "domain": "projects-skills",
+    "domain": "workflow-design",
     "type": "single",
     "stem": {
       "en": "A shared Claude workflow has no named owner, and team members edit its instructions whenever a problem appears. Similar requests now produce different results, and no one can say which version of the instructions is current.\n\nWhich is the correct order of steps to restore consistency?",
@@ -536,7 +536,7 @@
       "notes": []
     },
     "cert": "CCAO-F",
-    "domain": "responsible-use",
+    "domain": "responsible-governance",
     "type": "single",
     "stem": {
       "en": "A customer-relations associate is preparing a routine Claude input.\n\nWhich proposed data category most clearly requires additional handling such as removal, redaction, or separate authorization?",
@@ -607,7 +607,7 @@
       "notes": []
     },
     "cert": "CCAO-F",
-    "domain": "models-context",
+    "domain": "capability-selection",
     "type": "single",
     "stem": {
       "en": "A support team handles thousands of short messages a day. Each must be sorted into one of four clearly defined categories, and about 5 percent then need a carefully worded reply on a sensitive billing dispute. Speed and cost matter for the sorting.\n\nWhich model plan is the BEST starting point?",
@@ -679,7 +679,7 @@
       "notes": []
     },
     "cert": "CCAO-F",
-    "domain": "reliability",
+    "domain": "output-quality",
     "type": "single",
     "stem": {
       "en": "A communications specialist is preparing a public FAQ about a newly issued regulation. Claude's draft relies on an industry article written before the final rule was published, and several provisions changed during the approval process. The FAQ goes live once approved.\n\nWhich source should control the factual review?",
@@ -751,7 +751,7 @@
       "notes": []
     },
     "cert": "CCAO-F",
-    "domain": "prompting",
+    "domain": "task-prompting",
     "type": "single",
     "stem": {
       "en": "An associate's Claude-drafted analysis for leadership shows one department's training completion rate fell sharply. The associate now needs a version for that department's staff meeting, where attendees are not data specialists. What should change in that version?",
@@ -819,7 +819,7 @@
       "notes": []
     },
     "cert": "CCAO-F",
-    "domain": "ai-fluency",
+    "domain": "workflow-design",
     "type": "multi",
     "stem": {
       "en": "A regional apprenticeship team is considering Claude support within an approved workflow that retains human authority for external publication and personnel decisions.\n\nWhich two activities fit Claude's assistance role? (Select two)",
@@ -901,7 +901,7 @@
       "notes": []
     },
     "cert": "CCAO-F",
-    "domain": "projects-skills",
+    "domain": "workflow-design",
     "type": "single",
     "stem": {
       "en": "Several departments share a Project for procurement reviews. Nobody owns its instructions, teams upload conflicting templates, and changes go live untested. Last month a template edit broke the approval checklist for two departments.\n\nWhich governance improvement is BEST?",
@@ -975,7 +975,7 @@
       ]
     },
     "cert": "CCAO-F",
-    "domain": "reliability",
+    "domain": "output-quality",
     "type": "single",
     "stem": {
       "en": "A business analyst asks Claude to summarize a quarterly report for leadership. The summary says revenue increased, but the source table appears to show a decline, and other figures in the summary may be affected.\n\nWhich is the correct order of verification steps?",
@@ -1063,7 +1063,7 @@
       "notes": []
     },
     "cert": "CCAO-F",
-    "domain": "features",
+    "domain": "capability-selection",
     "type": "single",
     "stem": {
       "en": "A school administrator must brief teachers on what the district's new attendance policy requires. The final approved policy document is saved on her computer. What is the most effective way to get an accurate summary from Claude?",
@@ -1131,7 +1131,7 @@
       "notes": []
     },
     "cert": "CCAO-F",
-    "domain": "ai-fluency",
+    "domain": "workflow-design",
     "type": "single",
     "stem": {
       "en": "An associate had Claude turn workshop notes into requirements for a fitness studio's new class-booking page. The notes define 'active member' but set no page-speed target. Which drafted requirement needs rewriting before the build team acts on it?",
@@ -1194,7 +1194,7 @@
       "notes": []
     },
     "cert": "CCAO-F",
-    "domain": "ai-fluency",
+    "domain": "workflow-design",
     "type": "single",
     "stem": {
       "en": "A public archive wants to improve its intake process. The associate has the current procedure and recent step-level completion records.\n\nWhich Claude-supported activity best uses this evidence?",
@@ -1266,7 +1266,7 @@
       "notes": []
     },
     "cert": "CCAO-F",
-    "domain": "projects-skills",
+    "domain": "config-knowledge",
     "type": "multi",
     "stem": {
       "en": "A tenant-services team is configuring a Project to summarize its current approved policies for residents.\n\nWhich two elements directly establish the authoritative source content and the required summary behavior? (Select two)",
@@ -1349,7 +1349,7 @@
       "notes": []
     },
     "cert": "CCAO-F",
-    "domain": "projects-skills",
+    "domain": "config-knowledge",
     "type": "single",
     "stem": {
       "en": "An HR coordinator answers benefits questions in a Project. Its knowledge base holds the benefits policy, the only authoritative document. When the policy does not cover a question, Claude answers confidently anyway. Which configuration change fixes this?",
@@ -1419,7 +1419,7 @@
       ]
     },
     "cert": "CCAO-F",
-    "domain": "models-context",
+    "domain": "capability-selection",
     "type": "single",
     "stem": {
       "en": "A customer-service manager wants Claude to tag 5,000 short feedback comments with one of eight topic labels. Speed and cost matter, and the judgement needed per comment is light. Which model choice best aligns with the task?",
@@ -1478,7 +1478,7 @@
       "notes": []
     },
     "cert": "CCAO-F",
-    "domain": "projects-skills",
+    "domain": "config-knowledge",
     "type": "single",
     "stem": {
       "en": "A consultant works with three clients, each with its own approved methodology and terminology. The consultant also has personal writing preferences, such as short paragraphs, that should apply everywhere but never be presented as a client standard.\n\nWhat is the BEST setup?",
@@ -1550,7 +1550,7 @@
       "notes": []
     },
     "cert": "CCAO-F",
-    "domain": "prompting",
+    "domain": "task-prompting",
     "type": "single",
     "stem": {
       "en": "A marketing associate's first draft of webinar outreach targeted customers instead of partners. After a revision that named the partner audience, the draft now fits partners but still promises two product features that are not yet approved and leaves out the registration deadline.\n\nWhat is the BEST next iteration?",
@@ -1622,7 +1622,7 @@
       "notes": []
     },
     "cert": "CCAO-F",
-    "domain": "projects-skills",
+    "domain": "workflow-design",
     "type": "multi",
     "stem": {
       "en": "A Project supports a quarterly reporting workflow for four teams. During the year, data definitions change twice, two report owners leave, and a new policy alters how one metric is calculated. Last quarter, Claude still applied the old metric definition.\n\nWhich two maintenance practices are MOST appropriate? (Select two)",
@@ -1705,7 +1705,7 @@
       "notes": []
     },
     "cert": "CCAO-F",
-    "domain": "prompting",
+    "domain": "task-prompting",
     "type": "single",
     "stem": {
       "en": "After nine revisions of a Claude request, a policy-summary draft still has an unresolved gap and the last five attempts show no measurable improvement.\n\nWhat is the most appropriate conclusion?",
@@ -1777,7 +1777,7 @@
       "notes": []
     },
     "cert": "CCAO-F",
-    "domain": "ai-fluency",
+    "domain": "workflow-design",
     "type": "single",
     "stem": {
       "en": "An operations lead at a property management company mapped the inspection workflow a year ago. Claude summarizes each inspection report for a weekly digest that the maintenance team reads, and the step was marked AI-executed with no review. The team has reported few errors. Since last month, the same summaries are also copied into the monthly report sent to building owners. One owner disputed a repair charge because a summary gave the wrong unit number. How should the lead update the workflow map?",

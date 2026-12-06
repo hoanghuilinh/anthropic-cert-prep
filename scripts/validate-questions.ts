@@ -25,7 +25,6 @@ for (const p of CONFUSABLE_PAIRS) {
   if (p.a === p.b) errors.push(`thuật ngữ dễ nhầm: cặp "${p.a}" trùng chính nó`);
 }
 for (const l of LESSONS) {
-  if (!l.slug.startsWith(l.domain + "/")) errors.push(`bài ${l.slug}: slug không bắt đầu bằng domain ${l.domain}`);
   if (!ccaoDomains.has(l.domain)) errors.push(`bài ${l.slug}: domain "${l.domain}" không có trong CCAO-F`);
   for (const t of l.terms) if (!termIds.has(t)) errors.push(`bài ${l.slug}: thuật ngữ "${t}" không có trong bảng thuật ngữ`);
   if (!l.sources.length) errors.push(`bài ${l.slug}: thiếu tài liệu chính thức`);

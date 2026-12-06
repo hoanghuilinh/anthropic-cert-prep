@@ -4,7 +4,7 @@ import type { Lesson } from "./types.ts";
 export const PROMPTING: Lesson[] = [
   {
     slug: "prompting/audience-and-context",
-    domain: "prompting",
+    domain: "task-prompting",
     title: "Nêu rõ người đọc, mục đích và bối cảnh",
     summary: "Phần lớn kết quả chung chung đến từ prompt thiếu bối cảnh; thêm đúng thông tin là cách sửa nhanh nhất.",
     keyPoints: [
@@ -37,7 +37,7 @@ export const PROMPTING: Lesson[] = [
   },
   {
     slug: "prompting/structure-and-format",
-    domain: "prompting",
+    domain: "task-prompting",
     title: "Cấu trúc yêu cầu và định dạng đầu ra",
     summary: "Đánh số yêu cầu, đưa khung mẫu, chọn định dạng hợp với mục đích và tách nội dung dán vào khỏi chỉ dẫn.",
     keyPoints: [
@@ -72,7 +72,7 @@ export const PROMPTING: Lesson[] = [
   },
   {
     slug: "prompting/few-shot-examples",
-    domain: "prompting",
+    domain: "task-prompting",
     title: "Few-shot: dạy bằng ví dụ",
     summary: "Một hai ví dụ mẫu thường giúp Claude bám định dạng và giọng văn tốt hơn nhiều dòng mô tả.",
     keyPoints: [
@@ -103,7 +103,7 @@ export const PROMPTING: Lesson[] = [
   },
   {
     slug: "prompting/iterative-refinement",
-    domain: "prompting",
+    domain: "task-prompting",
     title: "Sửa dần qua nhiều vòng",
     summary: "Cải thiện kết quả bằng các thay đổi có mục tiêu và giữ lại những gì đã đạt.",
     keyPoints: [
@@ -135,7 +135,7 @@ export const PROMPTING: Lesson[] = [
   },
   {
     slug: "prompting/prompt-chaining",
-    domain: "prompting",
+    domain: "task-prompting",
     title: "Prompt chaining và chia nhỏ nhiệm vụ",
     summary: "Tách việc lớn thành các bước nối tiếp để dễ kiểm tra và sửa, nhưng đừng chia vụn.",
     keyPoints: [
@@ -170,7 +170,7 @@ export const PROMPTING: Lesson[] = [
   },
   {
     slug: "prompting/brainstorming",
-    domain: "prompting",
+    domain: "task-prompting",
     title: "Brainstorm với Claude",
     summary: "Muốn ý tưởng mới thì xin nhiều, đa dạng, và chọn lọc sau.",
     keyPoints: [

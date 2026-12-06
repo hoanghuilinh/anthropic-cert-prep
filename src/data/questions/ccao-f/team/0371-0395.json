@@ -8,7 +8,7 @@
       "notes": []
     },
     "cert": "CCAO-F",
-    "domain": "prompting",
+    "domain": "task-prompting",
     "type": "single",
     "stem": {
       "en": "A program analyst at a public library system has a 900-word Claude analysis of a pilot that extended evening hours at four branches. She has checked it against the source data: visits rose 6 percent, cost per visit rose 31 percent, and two branches closed for repairs for three weeks during the pilot. The library board will read a half-page summary before voting on expanding the pilot. Which revision best fits the board?",
@@ -72,7 +72,7 @@
       "notes": []
     },
     "cert": "CCAO-F",
-    "domain": "projects-skills",
+    "domain": "config-knowledge",
     "type": "single",
     "stem": {
       "en": "A training specialist at a freight logistics company drafts course outlines in a Project. Eight months ago she built and uploaded a custom Skill that lays out every outline in the company's five-section format, and she has not changed it since. Last month the company adopted a three-section format, and she replaced the sample outline in the Project knowledge. New outlines still have five sections. The Project instructions cover only tone and reading level. Which action is most likely to restore correct outlines?",
@@ -140,7 +140,7 @@
       "notes": []
     },
     "cert": "CCAO-F",
-    "domain": "projects-skills",
+    "domain": "capability-selection",
     "type": "single",
     "stem": {
       "en": "A visitor services director at a science museum uses standalone chats, with memory on, to draft weekly staff updates. She now wants to think through a possible restructuring of her team that has not been announced. Museum policy allows this material in Claude. She often shares her screen in staff meetings with her chat list visible, and she does not want the restructuring ideas to shape later staff updates. Which approach best fits her needs?",
@@ -208,7 +208,7 @@
       "notes": []
     },
     "cert": "CCAO-F",
-    "domain": "models-context",
+    "domain": "capability-selection",
     "type": "single",
     "stem": {
       "en": "An adviser must analyze a difficult, interdependent planning problem that requires substantial multi-step reasoning. The organization has approved the current Haiku, Sonnet, and Opus options for this task, and reasoning capability matters more than speed or cost.\n\nWhich starting choice best fits?",
@@ -280,7 +280,7 @@
       "notes": []
     },
     "cert": "CCAO-F",
-    "domain": "responsible-use",
+    "domain": "responsible-governance",
     "type": "single",
     "stem": {
       "en": "A member services manager at a fitness club chain proposes a website chat assistant built on Claude. It would answer members' questions about class schedules, guest passes, and membership freezes from the published member handbook, and pass billing disputes to staff. So that the chat feels friendly, the assistant would be named \"Dana\", show a stock photo of a smiling employee, and never mention AI. The operations director asks for a classification. Which classification is the best fit?",
@@ -348,7 +348,7 @@
       "notes": []
     },
     "cert": "CCAO-F",
-    "domain": "reliability",
+    "domain": "output-quality",
     "type": "single",
     "stem": {
       "en": "A grants coordinator at a regional food bank used Claude to draft the year-end report to a state funder from uploaded distribution records and the budget ledger. The report gives meals delivered by county and spending by category. The food bank requires a review of every funder report before submission. Yesterday a colleague read the draft without looking at either source file, said it read clearly, and marked the checklist item \"Reviewed\". Which action should the coordinator take before the report is submitted?",
@@ -416,7 +416,7 @@
       "notes": []
     },
     "cert": "CCAO-F",
-    "domain": "prompting",
+    "domain": "task-prompting",
     "type": "multi",
     "stem": {
       "en": "Reviewers comment on a Claude-assisted sponsorship announcement. One comment is unclear, and several others request specific changes.\n\nWhich two responses support a productive revision? (Select two)",
@@ -499,7 +499,7 @@
       "notes": []
     },
     "cert": "CCAO-F",
-    "domain": "ai-fluency",
+    "domain": "workflow-design",
     "type": "single",
     "stem": {
       "en": "A lending operations manager at a credit union proposes that Claude summarize each member's request to defer loan payments against the written hardship criteria. A loan officer would then read the request and decide. In a test on 50 past requests, 47 summaries were complete, and 3 missed a detail given only in an attached letter. A board member with little AI experience asks whether Claude will decide who gets a deferral. Which explanation should the manager give?",
@@ -569,7 +569,7 @@
       ]
     },
     "cert": "CCAO-F",
-    "domain": "projects-skills",
+    "domain": "config-knowledge",
     "type": "single",
     "stem": {
       "en": "A communications team is setting up a Project for drafting media releases.\n\nWhich combination best configures the Project?",
@@ -630,7 +630,7 @@
       ]
     },
     "cert": "CCAO-F",
-    "domain": "responsible-use",
+    "domain": "responsible-governance",
     "type": "single",
     "stem": {
       "en": "A marketing associate at Tallowood Credit Union finds that Claude drafts customer emails much faster than the current approved tool. The organisation's AI policy requires new AI uses to be registered and assessed before use.\n\nWhat should she do?",
@@ -689,7 +689,7 @@
       "notes": []
     },
     "cert": "CCAO-F",
-    "domain": "features",
+    "domain": "capability-selection",
     "type": "single",
     "stem": {
       "en": "A consultant must deliver a market-entry research report in three weeks, covering regulations, competitors, and customer demand in two countries. The client wants every material claim traceable to a source and a clear record of what remains uncertain.\n\nHow should the consultant plan the work with Claude?",
@@ -761,7 +761,7 @@
       "notes": []
     },
     "cert": "CCAO-F",
-    "domain": "features",
+    "domain": "config-knowledge",
     "type": "multi",
     "stem": {
       "en": "A project office wants to redesign a weekly status process that spans email, shared files, meetings, and an executive report. Claude should cut manual preparation, but source ownership, exception handling, and review before distribution must stay in place, and sources sometimes disagree.\n\nWhich two design choices BEST meet these needs? (Select two)",
@@ -844,7 +844,7 @@
       "notes": []
     },
     "cert": "CCAO-F",
-    "domain": "ai-fluency",
+    "domain": "workflow-design",
     "type": "single",
     "stem": {
       "en": "A communications lead at a regional water utility is redesigning how service notices are produced. Claude drafts each notice from the engineering team's outage form. An officer checks the streets, dates and boil-water advice against the form, then sends the notice as a text alert, which cannot be recalled. About 15 notices go out each month. A colleague proposes replacing the officer's check with a second Claude step that compares each draft with the form. Which design should the lead adopt?",
@@ -914,7 +914,7 @@
       ]
     },
     "cert": "CCAO-F",
-    "domain": "prompting",
+    "domain": "task-prompting",
     "type": "single",
     "stem": {
       "en": "A policy officer has a Claude-drafted briefing written for the executive team and now needs a version for frontline staff.\n\nWhich approach is most effective?",
@@ -972,7 +972,7 @@
       "notes": []
     },
     "cert": "CCAO-F",
-    "domain": "reliability",
+    "domain": "output-quality",
     "type": "single",
     "stem": {
       "en": "An HR coordinator has Claude extract requirements from the transcript of a stakeholder workshop about a new employee onboarding process. The returned list includes several items the coordinator does not remember any participant raising. What should the coordinator do next?",
@@ -1040,7 +1040,7 @@
       "notes": []
     },
     "cert": "CCAO-F",
-    "domain": "features",
+    "domain": "config-knowledge",
     "type": "single",
     "stem": {
       "en": "A support coordinator uses Gmail with Claude under an organization-approved configuration that enables only search and read tools. The policy requires approval for each connector action and requires staff to send messages manually in Gmail.\n\nWhich workflow both follows this configuration and uses Claude to prepare a reply for staff review?",
@@ -1112,7 +1112,7 @@
       "notes": []
     },
     "cert": "CCAO-F",
-    "domain": "ai-fluency",
+    "domain": "workflow-design",
     "type": "single",
     "stem": {
       "en": "A procurement analyst at a hotel group is finishing a plan to move four hotels to one linen supplier. Three weeks ago, Claude turned the finance director's memo into a table of seven requirements. Claude then drafted the plan from Research results and code-executed analysis of 12 months of invoices. She has confirmed each figure and opened each cited source. The plan is due tomorrow. Which action should the analyst take before sending the plan?",
@@ -1180,7 +1180,7 @@
       "notes": []
     },
     "cert": "CCAO-F",
-    "domain": "prompting",
+    "domain": "task-prompting",
     "type": "single",
     "stem": {
       "en": "A marketing team needs original campaign concepts that stay consistent with approved product claims and required legal wording. A previous batch was creative but included two claims that legal had rejected.\n\nWhich approach BEST balances creativity and compliance?",
@@ -1252,7 +1252,7 @@
       "notes": []
     },
     "cert": "CCAO-F",
-    "domain": "ai-fluency",
+    "domain": "workflow-design",
     "type": "single",
     "stem": {
       "en": "A supplier relations lead at a food distributor is reviewing how the team handles supplier emails. Claude tags each email by topic for the internal queue, and a coordinator spends four hours a week approving every tag before it is saved. Coordinators change about two tags in a hundred, and any tag can be corrected later. Claude also drafts replies that can confirm credits or delivery dates; a coordinator edits and sends each one. Which change should the lead make?",
@@ -1320,7 +1320,7 @@
       "notes": []
     },
     "cert": "CCAO-F",
-    "domain": "projects-skills",
+    "domain": "config-knowledge",
     "type": "single",
     "stem": {
       "en": "A customer support lead at a software company drafts refund replies in a private Project. The refund policy, a Google Doc, was added to the Project's knowledge from Google Drive. Two weeks ago, the legal team began typing proposed changes for next year directly into that Doc. Drafts now state a 60-day refund window; the approved window is 30 days. The Project instructions are unchanged. Which change best keeps the replies based on the approved policy?",
@@ -1384,7 +1384,7 @@
       "notes": []
     },
     "cert": "CCAO-F",
-    "domain": "responsible-use",
+    "domain": "responsible-governance",
     "type": "multi",
     "stem": {
       "en": "An HR team is permitted to use Claude for anonymized analysis of employee-relations notes. A manager now proposes also using it to score individual employees' \"attitude risk\" from the notes and to share those scores with line managers.\n\nWhich two ethical concerns should HR raise? (Select two)",
@@ -1467,7 +1467,7 @@
       "notes": []
     },
     "cert": "CCAO-F",
-    "domain": "projects-skills",
+    "domain": "config-knowledge",
     "type": "single",
     "stem": {
       "en": "A customer care lead at a regional water utility runs a shared Project for drafting email replies. Its instructions, written when the team answered only billing questions, say to keep every reply under 120 words and end with the payment portal link. The team now also answers outage reports and hardship requests. Outage replies leave out some of the safety steps from the knowledge file, and both new reply types end with the payment link. Which change is most likely to fix the drafts?",
@@ -1535,7 +1535,7 @@
       "notes": []
     },
     "cert": "CCAO-F",
-    "domain": "prompting",
+    "domain": "task-prompting",
     "type": "single",
     "stem": {
       "en": "A program manager at a city transit agency uploads a rider survey report and asks Claude, \"Summarize the findings on rider complaints for the board briefing.\" Claude returns a two-page summary of all eleven complaint categories across bus, rail, and paratransit, and the figures she checks match the report. The board item covers bus service changes only, and her slot allows about 200 words on the three most frequent complaints. Which revision is most likely to produce a usable draft?",
@@ -1607,7 +1607,7 @@
       "notes": []
     },
     "cert": "CCAO-F",
-    "domain": "ai-fluency",
+    "domain": "workflow-design",
     "type": "single",
     "stem": {
       "en": "An admissions-support team wants to optimize its recurring Claude-assisted drafting workflow.\n\nWhich description best captures workflow optimization at the Associate level?",
@@ -1679,7 +1679,7 @@
       "notes": []
     },
     "cert": "CCAO-F",
-    "domain": "models-context",
+    "domain": "capability-selection",
     "type": "single",
     "stem": {
       "en": "A quality coordinator at a food packaging company asks Claude to check a supplier's 30-page audit response against a 24-item checklist. Her prompt lists every item and says to read the appendices. She uses Sonnet at the Low effort level, which she set last month for routine emails. The 15 items Claude assessed match her own reading, but 9 are marked \"not found\" although the evidence is in the appendices. Which change should she make first?",

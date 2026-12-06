@@ -8,7 +8,7 @@
       "notes": []
     },
     "cert": "CCAO-F",
-    "domain": "models-context",
+    "domain": "capability-selection",
     "type": "multi",
     "stem": {
       "en": "A conference manager at a trade association has worked all afternoon in one chat on a set of planning documents, checking each step in turn: the venue choice, the budget, and the session schedule. The fourth step is a sponsor prospectus that uses all three. At this step, Claude names a venue she rejected and asks for budget figures it already produced. Restating the decisions twice did not stop these errors. She also needs a thank-you letter to last year's volunteers, which uses none of the planning documents. Which two actions should the manager take next? (Select TWO.)",
@@ -87,7 +87,7 @@
       "notes": []
     },
     "cert": "CCAO-F",
-    "domain": "responsible-use",
+    "domain": "responsible-governance",
     "type": "multi",
     "stem": {
       "en": "A consultant is authorized to analyze customer complaints that contain names, account numbers, and detailed incident narratives. The approved goal is to identify complaint themes, not to investigate customers, and policy requires minimization while keeping enough context to tell categories apart.\n\nWhich two actions BEST meet the requirement? (Select two)",
@@ -170,7 +170,7 @@
       "notes": []
     },
     "cert": "CCAO-F",
-    "domain": "prompting",
+    "domain": "task-prompting",
     "type": "single",
     "stem": {
       "en": "A branch services manager at a county library system is preparing a board proposal on changing weekend opening hours. She uploads a year of hourly visitor counts and the staff roster, then sends three requests in one chat: \"Tell me about our visitor patterns,\" \"Discuss staffing,\" and \"Cover the cost side.\" Each reply is several paragraphs of general discussion, with no figures or findings she can check. Which revision is most likely to produce results she can check and use?",
@@ -235,7 +235,7 @@
       "notes": []
     },
     "cert": "CCAO-F",
-    "domain": "prompting",
+    "domain": "task-prompting",
     "type": "single",
     "stem": {
       "en": "A marketing associate keeps getting generic campaign recommendations from Claude. The prompt says only, \"Improve our campaign,\" with no audience, objective, channel data, or constraints. Teammates get specific advice for similar work.\n\nWhat is the MOST likely cause?",
@@ -307,7 +307,7 @@
       "notes": []
     },
     "cert": "CCAO-F",
-    "domain": "responsible-use",
+    "domain": "responsible-governance",
     "type": "single",
     "stem": {
       "en": "An educator uses Claude to compile a resource guide for learners from several external publications. Some sections include direct quotations and factual claims that learners could check independently, and the educator remains responsible for everything learners receive.\n\nWhich practice BEST supports transparency and accountability?",
@@ -379,7 +379,7 @@
       "notes": []
     },
     "cert": "CCAO-F",
-    "domain": "projects-skills",
+    "domain": "config-knowledge",
     "type": "multi",
     "stem": {
       "en": "A science center creates a Project for recurring school-visit materials. Approved sample documents already sit in Project knowledge.\n\nWhich two items should the team state as durable writing rules in the Project instructions? (Select two)",
@@ -462,7 +462,7 @@
       "notes": []
     },
     "cert": "CCAO-F",
-    "domain": "models-context",
+    "domain": "capability-selection",
     "type": "single",
     "stem": {
       "en": "A business analyst must evaluate several conflicting acquisition scenarios that rest on uncertain assumptions, involve strategic trade-offs, and carry substantial financial consequences. Leadership has said the analysis can take longer and cost more if that improves its quality.\n\nWhich model is the BEST fit?",
@@ -534,7 +534,7 @@
       "notes": []
     },
     "cert": "CCAO-F",
-    "domain": "reliability",
+    "domain": "output-quality",
     "type": "single",
     "stem": {
       "en": "A team asks Claude to summarize a departmental budget workbook. The summary says travel costs are below plan, but the approved variance column in the workbook shows a substantial overrun. The summary is due to finance leadership tomorrow.\n\nWhat should the team do FIRST?",
@@ -607,7 +607,7 @@
       "notes": []
     },
     "cert": "CCAO-F",
-    "domain": "reliability",
+    "domain": "output-quality",
     "type": "single",
     "stem": {
       "en": "An editor is reviewing a Claude-drafted article for a regional heritage publication. The draft reports a 16% increase in volunteer participation over the previous year. Three trade-news websites repeat the estimate, but each attributes it to a survey the editor has not read.\n\nWhat should the editor do before publishing the figure?",
@@ -679,7 +679,7 @@
       "notes": []
     },
     "cert": "CCAO-F",
-    "domain": "prompting",
+    "domain": "task-prompting",
     "type": "single",
     "stem": {
       "en": "An associate must compare 18 software requirements across four vendor proposals and flag requirements that are unsupported or only partly met. Stakeholders need to trace each judgment to proposal evidence, add reviewer notes, and revise the comparison over three meetings.\n\nWhich output format is MOST appropriate?",
@@ -753,7 +753,7 @@
       ]
     },
     "cert": "CCAO-F",
-    "domain": "reliability",
+    "domain": "output-quality",
     "type": "single",
     "stem": {
       "en": "An HR adviser asked Claude to list every type of leave mentioned in the enterprise agreement. The list looks right, but she needs to be sure that it is complete.\n\nWhich check is most effective?",
@@ -812,7 +812,7 @@
       "notes": []
     },
     "cert": "CCAO-F",
-    "domain": "responsible-use",
+    "domain": "output-quality",
     "type": "single",
     "stem": {
       "en": "A benefits specialist at a community college asked Claude to draft a reply to an employee asking whether leave to care for her grandfather qualifies as paid family leave. The specialist checked the draft against the uploaded leave policy, and every quoted section and date matches. The policy names parents, spouses and children but not grandparents. The draft says the leave qualifies. The benefits director decides cases the policy does not cover. How should the specialist classify the draft?",
@@ -881,7 +881,7 @@
       "notes": []
     },
     "cert": "CCAO-F",
-    "domain": "models-context",
+    "domain": "capability-selection",
     "type": "single",
     "stem": {
       "en": "A consultant must turn twelve stakeholder interviews into a nuanced decision memo by Friday. Quality matters, but the client wants to avoid higher cost unless it materially improves the result, and all the interviews fit comfortably in context.\n\nWhich approach is BEST?",
@@ -954,7 +954,7 @@
       "notes": []
     },
     "cert": "CCAO-F",
-    "domain": "reliability",
+    "domain": "output-quality",
     "type": "single",
     "stem": {
       "en": "Claude drafted a facilitator guide from an approved training design. The guide is polished, but a pilot facilitator found it was missing a mandatory exercise. The program owner suspects other required components, such as the assessment rubric or delivery constraints, may also be missing.\n\nWhich review method is BEST?",
@@ -1026,7 +1026,7 @@
       "notes": []
     },
     "cert": "CCAO-F",
-    "domain": "responsible-use",
+    "domain": "responsible-governance",
     "type": "multi",
     "stem": {
       "en": "A service coordinator at Cedarpath Cooperative plans to upload an account file for analysis with Claude's code execution capability.\n\nWhich two preparations best support sound data handling? (Select two)",
@@ -1109,7 +1109,7 @@
       "notes": []
     },
     "cert": "CCAO-F",
-    "domain": "prompting",
+    "domain": "task-prompting",
     "type": "multi",
     "stem": {
       "en": "An HR team is preparing guidance for managers who respond to workplace concerns. The guidance must follow approved policy, acknowledge facts that are still uncertain, and give managers practical ways to approach each conversation.\n\nWhich two prompting choices BEST balance these needs? (Select two)",
@@ -1193,7 +1193,7 @@
       "notes": []
     },
     "cert": "CCAO-F",
-    "domain": "prompting",
+    "domain": "task-prompting",
     "type": "single",
     "stem": {
       "en": "A business analyst has a 70-minute transcript covering several topics about a charity's booking portal. The analyst needs requirements, preferences, unresolved questions, and conflicts as a structured deliverable.\n\nWhich request is most suitable?",
@@ -1265,7 +1265,7 @@
       "notes": []
     },
     "cert": "CCAO-F",
-    "domain": "responsible-use",
+    "domain": "responsible-governance",
     "type": "single",
     "stem": {
       "en": "A facilities coordinator at a property management company uses a Project in which Claude drafts a weekly summary of maintenance tickets for the internal team meeting. Last year the risk team classified that use as appropriate with normal review. The coordinator now proposes emailing the same summaries, including repair cost estimates from the tickets, directly to building owners every Friday, with nobody reading them first. Owners use the estimates to approve repair budgets. How should the risk team classify the proposal?",
@@ -1334,7 +1334,7 @@
       "notes": []
     },
     "cert": "CCAO-F",
-    "domain": "prompting",
+    "domain": "task-prompting",
     "type": "single",
     "stem": {
       "en": "An associate has revised a Claude-drafted announcement over four feedback rounds. The latest round fixed the tone, but the draft is now 300 words although round one set a 120-word limit. What should the associate do next?",
@@ -1402,7 +1402,7 @@
       "notes": []
     },
     "cert": "CCAO-F",
-    "domain": "projects-skills",
+    "domain": "config-knowledge",
     "type": "single",
     "stem": {
       "en": "Five account managers at a market research firm each send their clients a weekly status update. Every client has its own Project holding that client's contract and background files, about twenty Projects in total. Each manager types their own description of the update, so the sections and their order differ between managers. The update steps have not changed in a year, and the firm lets staff share approved custom Skills. Which redesign will best make the updates consistent?",
@@ -1475,7 +1475,7 @@
       "notes": []
     },
     "cert": "CCAO-F",
-    "domain": "responsible-use",
+    "domain": "responsible-governance",
     "type": "single",
     "stem": {
       "en": "A claims operations lead at a home insurance company proposes a weekly task: Claude uses code-executed analysis to calculate changes in claim counts by region from a spreadsheet of totals and drafts a half-page summary for the internal workload planning meeting. The spreadsheet holds no policyholder details, the lead reads each summary before the meeting, and adjusters still decide every claim. The compliance team asks for a classification. Which classification is the best fit?",
@@ -1544,7 +1544,7 @@
       "notes": []
     },
     "cert": "CCAO-F",
-    "domain": "features",
+    "domain": "capability-selection",
     "type": "single",
     "stem": {
       "en": "A learning-services manager wants Claude to research a new audience for evening workshops.\n\nWhich research activity should the associate complete first?",
@@ -1616,7 +1616,7 @@
       "notes": []
     },
     "cert": "CCAO-F",
-    "domain": "reliability",
+    "domain": "output-quality",
     "type": "single",
     "stem": {
       "en": "An office manager asks Claude about state record-keeping rules that changed last month. Claude searches the web and answers with a summary and linked citations. What should the manager do before updating the office's written procedures?",
@@ -1684,7 +1684,7 @@
       "notes": []
     },
     "cert": "CCAO-F",
-    "domain": "projects-skills",
+    "domain": "capability-selection",
     "type": "single",
     "stem": {
       "en": "A program planner alternates between Claude and another approved AI service. The planner has permitted, work-relevant context to transfer and wants to reduce repetitive setup in future Claude conversations.\n\nWhich feature most directly helps?",
@@ -1756,7 +1756,7 @@
       "notes": []
     },
     "cert": "CCAO-F",
-    "domain": "projects-skills",
+    "domain": "config-knowledge",
     "type": "single",
     "stem": {
       "en": "A training coordinator at a property management company builds a Project to answer new leasing agents' questions. To save time, she uploads every file from the team's onboarding folder on Google Drive: 38 files, including three versions of the tenant screening policy, two fee schedules that disagree, and old meeting notes. The Project instructions require each answer to name its source file. Some answers quote the 2022 screening policy. Which action best fixes the problem?",

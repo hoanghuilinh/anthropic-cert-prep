@@ -8,7 +8,7 @@
       "notes": []
     },
     "cert": "CCAO-F",
-    "domain": "models-context",
+    "domain": "capability-selection",
     "type": "multi",
     "stem": {
       "en": "A project team is choosing a Claude model for a time-sensitive executive risk brief. Several models can finish within the deadline, but the brief may shape consequential decisions and every claim in it must survive evidence review.\n\nWhich two factors should carry the MOST weight beyond raw response speed? (Select two)",
@@ -91,7 +91,7 @@
       "notes": []
     },
     "cert": "CCAO-F",
-    "domain": "features",
+    "domain": "capability-selection",
     "type": "single",
     "stem": {
       "en": "A consultant must investigate a regulatory development announced last week, drawing on official notices, industry association responses, and current news reporting. The client expects findings that can be traced back to specific sources.\n\nWhich Claude capability is MOST appropriate?",
@@ -163,7 +163,7 @@
       "notes": []
     },
     "cert": "CCAO-F",
-    "domain": "responsible-use",
+    "domain": "output-quality",
     "type": "multi",
     "stem": {
       "en": "A team reviews every sentence of its Claude-drafted monthly business reports, which takes two days. The reports contain routine formatting and descriptive text, plus a few material figures, exceptions, and recommendations that drive budget decisions.\n\nWhich two review decisions are MOST appropriate? (Select two)",
@@ -246,7 +246,7 @@
       "notes": []
     },
     "cert": "CCAO-F",
-    "domain": "prompting",
+    "domain": "task-prompting",
     "type": "multi",
     "stem": {
       "en": "An analyst is preparing one Claude request that compares four venue proposals for a regional workshop. The inputs contain relevant proposal facts mixed with old correspondence.\n\nWhich two practices improve context focus and source attribution for this request? (Select two)",
@@ -329,7 +329,7 @@
       "notes": []
     },
     "cert": "CCAO-F",
-    "domain": "prompting",
+    "domain": "task-prompting",
     "type": "single",
     "stem": {
       "en": "Claude wrote a technically accurate incident explanation for engineers. Frontline support agents now need a version they can use while customers are on the phone, and some details about the cause are still under investigation.\n\nWhich adaptation is BEST?",
@@ -403,7 +403,7 @@
       ]
     },
     "cert": "CCAO-F",
-    "domain": "responsible-use",
+    "domain": "responsible-governance",
     "type": "single",
     "stem": {
       "en": "A marketing team wants to use a newly released Claude feature on customer data. The organization's AI policy has not yet approved the feature for customer data, and the team is under deadline pressure for a campaign.\n\nWhich is the correct order of steps?",
@@ -491,7 +491,7 @@
       "notes": []
     },
     "cert": "CCAO-F",
-    "domain": "ai-fluency",
+    "domain": "workflow-design",
     "type": "single",
     "stem": {
       "en": "An HR department asks whether Claude can speed up hiring for 40 roles a year. Candidate records are often incomplete, selection decisions are high impact, and policy requires accountable human review of every rejection. A manager proposes letting Claude rank and auto-reject candidates.\n\nWhich analysis should come FIRST?",
@@ -564,7 +564,7 @@
       "notes": []
     },
     "cert": "CCAO-F",
-    "domain": "ai-fluency",
+    "domain": "workflow-design",
     "type": "single",
     "stem": {
       "en": "A claims team piloted Claude for two months to summarize claim files for adjusters, who review each summary before acting. The team lead must brief executives deciding whether to expand the pilot. Which briefing approach best builds trust?",
@@ -630,7 +630,7 @@
       ]
     },
     "cert": "CCAO-F",
-    "domain": "responsible-use",
+    "domain": "responsible-governance",
     "type": "single",
     "stem": {
       "en": "You are a communications officer who has discovered that a colleague pasted a customer list containing personal details into Claude last week.\n\nWhich is the correct order of steps?",
@@ -705,7 +705,7 @@
       "notes": []
     },
     "cert": "CCAO-F",
-    "domain": "prompting",
+    "domain": "task-prompting",
     "type": "single",
     "stem": {
       "en": "An events coordinator at a community college needs a notice for the hallway display screens saying that the graduation ceremony has moved to the sports hall. Each screen shows at most 40 words, and students read it while walking past. Her draft prompt gives the new venue, date, and time, names students as the readers, and ends with, \"Keep it short and eye-catching.\" Which revision is most likely to produce a usable first draft?",
@@ -773,7 +773,7 @@
       "notes": []
     },
     "cert": "CCAO-F",
-    "domain": "features",
+    "domain": "responsible-governance",
     "type": "multi",
     "stem": {
       "en": "A regional transport authority wants Claude to retrieve service-planning records through a new connector. The connector has not yet been authorized, and some records may contain restricted information. Organizational rules require approval of connected services and permitted use of source data.\n\nWhich two planning checks should the associate complete before starting the authorization flow? (Select two)",
@@ -856,7 +856,7 @@
       "notes": []
     },
     "cert": "CCAO-F",
-    "domain": "projects-skills",
+    "domain": "config-knowledge",
     "type": "single",
     "stem": {
       "en": "A Project answers employee questions from an uploaded benefits handbook. Its only instruction is \"Answer benefits questions using the handbook.\" When the handbook does not cover a question, Claude invents a plausible answer. What is the best fix?",
@@ -926,7 +926,7 @@
       ]
     },
     "cert": "CCAO-F",
-    "domain": "prompting",
+    "domain": "task-prompting",
     "type": "single",
     "stem": {
       "en": "A consultant must compare three acquisition targets using financial records, customer evidence, operational risks, and leadership priorities. Leadership wants to see how conflicting evidence was resolved and expects every target to be judged on the same criteria.\n\nWhich is the correct order of steps for the analysis?",
@@ -1014,7 +1014,7 @@
       "notes": []
     },
     "cert": "CCAO-F",
-    "domain": "responsible-use",
+    "domain": "responsible-governance",
     "type": "single",
     "stem": {
       "en": "A repair-service associate needs Claude to summarize the technical issue in a customer case. The file includes a government identifier, home address, customer name, account number, and fault description. The summary requires only the issue content and no customer identification.\n\nWhat should the associate do?",
@@ -1086,7 +1086,7 @@
       "notes": []
     },
     "cert": "CCAO-F",
-    "domain": "responsible-use",
+    "domain": "responsible-governance",
     "type": "single",
     "stem": {
       "en": "An operations analyst finds a Skill from an outside author that would automate a recurring monthly report. Company policy makes each person responsible for vetting any new tool before turning it on. What should the analyst do?",
@@ -1150,7 +1150,7 @@
       "notes": []
     },
     "cert": "CCAO-F",
-    "domain": "reliability",
+    "domain": "output-quality",
     "type": "multi",
     "stem": {
       "en": "A public-library team is designing a checklist for Claude-generated reading-program briefs.\n\nBefore reviewers score the first brief, which two preparation steps must the team complete? (Select two)",
@@ -1233,7 +1233,7 @@
       "notes": []
     },
     "cert": "CCAO-F",
-    "domain": "prompting",
+    "domain": "task-prompting",
     "type": "single",
     "stem": {
       "en": "Claude produces a draft induction guide that does not meet a community clinic's approved requirements.\n\nBefore revising the prompt, what should the reviewer do first?",
@@ -1305,7 +1305,7 @@
       "notes": []
     },
     "cert": "CCAO-F",
-    "domain": "features",
+    "domain": "capability-selection",
     "type": "multi",
     "stem": {
       "en": "A team uploads a 250-page PDF report with many charts and asks Claude to summarize it. Which TWO checks best show whether the summary is complete? (Select TWO.)",
@@ -1378,7 +1378,7 @@
       "notes": []
     },
     "cert": "CCAO-F",
-    "domain": "ai-fluency",
+    "domain": "workflow-design",
     "type": "single",
     "stem": {
       "en": "A regional arts office has documented its current grant-update process and now wants to introduce Claude support across several staff roles.\n\nWhich integration activity should come first?",
@@ -1450,7 +1450,7 @@
       "notes": []
     },
     "cert": "CCAO-F",
-    "domain": "reliability",
+    "domain": "output-quality",
     "type": "multi",
     "stem": {
       "en": "A lease administrator at a property management firm uploads a janitorial services contract and asks Claude to draft a termination notice. The vendor must receive the notice by Friday, or the contract renews for a year. The draft says Section 14.2 allows termination with 30 days' written notice. Claude's reply ends, \"I have emailed the notice to the vendor.\" She has not reread the contract. Which two checks should the administrator make before she treats the notice as done? (Select TWO.)",
@@ -1525,7 +1525,7 @@
       "notes": []
     },
     "cert": "CCAO-F",
-    "domain": "responsible-use",
+    "domain": "responsible-governance",
     "type": "single",
     "stem": {
       "en": "An event coordinator has a document containing public program details and several categories of internal participant information. No one has yet identified which fields the organization restricts.\n\nWhat should the coordinator do first before preparing a Claude input?",
@@ -1597,7 +1597,7 @@
       "notes": []
     },
     "cert": "CCAO-F",
-    "domain": "ai-fluency",
+    "domain": "workflow-design",
     "type": "multi",
     "stem": {
       "en": "A school uses Claude to draft profiles of students selected for an advanced program. Reviewers notice that the drafts repeatedly praise assertiveness and visible leadership while saying little about the strong analytical work of quieter students.\n\nWhich two concerns should reviewers raise? (Select two)",
@@ -1680,7 +1680,7 @@
       "notes": []
     },
     "cert": "CCAO-F",
-    "domain": "ai-fluency",
+    "domain": "workflow-design",
     "type": "multi",
     "stem": {
       "en": "An operations lead is explaining which tasks directly fit Claude's language capabilities in an ordinary conversation. The proposed uses have no live data feeds, calculation tools, or delegated decision authority.\n\nWhich two fit most clearly? (Select two)",
@@ -1763,7 +1763,7 @@
       "notes": []
     },
     "cert": "CCAO-F",
-    "domain": "ai-fluency",
+    "domain": "workflow-design",
     "type": "single",
     "stem": {
       "en": "A team presents a Claude-assisted research workflow to senior leaders who expect immediate cost savings and error-free outputs. The pilot cut research time by a third, but reviewers still corrected several factual errors in each report.\n\nWhich message is MOST appropriate?",
@@ -1835,7 +1835,7 @@
       "notes": []
     },
     "cert": "CCAO-F",
-    "domain": "features",
+    "domain": "config-knowledge",
     "type": "single",
     "stem": {
       "en": "A bookings coordinator at a conference venue proposes connecting Claude to the venue's room-booking system through a custom connector that the IT team has approved. Each Monday, Claude would read the coming week's bookings and draft a staffing summary for the internal operations meeting. The connector also lets Claude edit and cancel bookings, and a cancellation emails the client automatically. The venue manager asks for a classification. Which classification and rationale should the coordinator give?",

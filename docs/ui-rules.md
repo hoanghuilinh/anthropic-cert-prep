@@ -140,7 +140,7 @@ Khung do `src/components/AppShell.tsx` dựng (shadcn `Sidebar`, `collapsible="i
 
 - **Thanh bên** (`AppSidebar`), rộng 16rem, thu gọn còn 3rem (chỉ icon, rê chuột hiện Tooltip). Thu / mở bằng nút ở thanh trên hoặc Ctrl/Cmd + B; không có `SidebarRail` (mép phải không bấm, không kéo, không đổi con trỏ chuột); lựa chọn được nhớ qua cookie `sidebar_state`.
   - Đầu: **ô chọn chứng chỉ** (`DropdownMenu`, huy hiệu chứng chỉ, mã, cấp bậc). Không đặt logo CertPrep ở thanh bên: trùng vị trí và vai trò với ô chọn chứng chỉ; Trang chủ đã có mục riêng trong nav. Đổi chứng chỉ thì ở lại cùng mục. Chứng chỉ chưa có nội dung: mờ, Badge `outline` "Sắp có", không chọn được.
-  - Giữa: nav chia nhóm có `SidebarGroupLabel`: **Tổng quan** (Trang chủ, Lộ trình, Thống kê), **Luyện thi** (Luyện tập, Thi thử, Ôn câu sai), **Học** (Bài học, Flashcard, Thuật ngữ). Thêm tính năng: thêm một mục vào `NAV` đúng nhóm, kèm icon trong bảng mục 8.
+  - Giữa: nav chia nhóm có `SidebarGroupLabel`: **Tổng quan** (Trang chủ, Về kỳ thi, Lộ trình, Thống kê), **Luyện thi** (Luyện tập, Thi thử, Ôn câu sai), **Học** (Bài học, Flashcard, Thuật ngữ). Thêm tính năng: thêm một mục vào `NAV` đúng nhóm, kèm icon trong bảng mục 8.
   - Mục đang mở: `aria-current="page"`, nổi lên như thẻ (sáng: `bg-background` + `ring-1 ring-sidebar-border` + `shadow-xs`; tối: `bg-sidebar-accent`), chữ `font-medium`. Không dùng chữ amber.
   - Số câu đến hạn (Ôn câu sai): `SidebarMenuBadge` nền `primary`; khi thu gọn thay bằng chấm `size-2 bg-primary` trên icon, số vẫn có trong Tooltip.
   - Hover: mục chưa mở nền `sidebar-accent` (xám, mặc định của preset). Mục đang mở giữ nền trắng, bóng đậm lên `shadow-md` (sáng); tối giữ nền `sidebar-accent`, không bóng.
@@ -183,6 +183,12 @@ Khung do `src/components/AppShell.tsx` dựng (shadcn `Sidebar`, `collapsible="i
   - Tìm kiếm không phân biệt dấu (`fold` trong `src/lib/terms.ts`), phần chữ khớp tô bằng `<mark>` `rounded-sm bg-primary/20 text-foreground` (một ngoại lệ của amber: nền nhạt, chữ vẫn màu chữ thường).
   - Đánh dấu "Chưa nắm" lưu ở khoá `terms:weak` (đồng bộ qua tài khoản), dùng chung với Flashcard: ô lọc domain của Flashcard có mục "Chưa nắm (N)", hàng "Thẻ N/M" có cùng nút "Chưa nắm". Không có nút "Lật thẻ này" và không liệt kê câu hỏi có dùng thuật ngữ.
   - Nút "Chưa nắm" và dòng "Đừng nhầm với" là component dùng chung trong `src/components/WeakTerm.tsx` (`WeakToggle`, `Confusables`, hook `useWeakTerms`). Mục "Thuật ngữ liên quan" cuối bài học (`LessonTerms`) dùng lại: danh sách `rounded-2xl border divide-y`, mỗi dòng tên thuật ngữ (link tới thẻ ở trang Thuật ngữ), nút "Chưa nắm", định nghĩa và "Đừng nhầm với" (tên thuật ngữ là link tới trang Thuật ngữ).
+- **Thi thử** (`Exam`): cấu hình đề ở `src/lib/exam.ts` theo exam guide (không tự đặt số).
+  - Màn chọn đề: lưới bộ đề và ngôn ngữ `sm:grid-cols-2`; ba thẻ đề (RadioGroup dạng card, `sm:grid-cols-3`): Đề ngắn, Đề đầy đủ (70 câu, 60 tính điểm, 120 phút), Đề điểm yếu (cần làm ít nhất 20 câu trước, chưa đủ thì thẻ `opacity-50 cursor-not-allowed` kèm caption lý do); dưới là thẻ Checkbox "Như thi thật" (chỉ tiếng Anh, không popup thuật ngữ, bỏ câu sắp xếp thứ tự), lựa chọn nhớ ở khoá `exam:strict`.
+  - Lúc làm bài: thanh dính có đồng hồ, "Đã làm N/M" và từ `sm` thêm "chậm N câu so với nhịp" khi chậm từ 3 câu; nhắc giờ ở mốc còn 30 và 10 phút (mốc nhỏ hơn nửa thời gian bài) bằng khối `role="status"` `rounded-2xl border bg-muted` có icon `Timer`, hiện một phút. "Như thi thật" thay ô ngôn ngữ bằng Badge `outline`.
+  - Nộp bài mở `AlertDialog` "Rà soát trước khi nộp": số câu chưa trả lời, đang đánh dấu, thời gian còn lại; hai nhóm nút số câu `outline` `size="icon-sm"` để nhảy tới câu đó.
+  - Kết quả: phần trăm, "Điểm quy đổi ước tính" (thang 100–1000, mốc 720, kèm caption nói rõ là ước tính), "Cách làm bài" (3 stat card: trung bình mỗi câu, đổi đáp án từ đúng sang sai, câu làm lâu nhất), lọc xem lại thêm "Đổi đáp án" khi có. 10 câu không tính điểm có Badge `outline` "Không tính điểm".
+- **Về kỳ thi** (`ExamInfoPage`, `/exam-info/<cert>`): thông tin chính thức từ exam guide, dữ liệu ở `src/data/examInfo.ts` (không viết số liệu trong component). Thứ tự: thẻ "Định dạng đề" (danh sách `dl` hai cột từ `sm`, mô tả thẻ có link PDF exam guide và ngày kiểm tra), Cách chấm điểm, Câu hỏi đo gì, 6 domain (mỗi domain một `Card`: số thứ tự và tên tiếng Anh `lang="en"`, tên tiếng Việt ở `CardDescription`, Badge `outline` tỷ lệ; danh sách kỹ năng `rounded-2xl border divide-y`; nút `ghost` "Luyện domain này"), Đăng ký thi, Quy định (lưới `Card size="sm"` `sm:grid-cols-2`), Thay đổi so với bản trước, App mô phỏng kỳ thi tới đâu. Trang Thi thử có nút `outline` "Về kỳ thi" (icon `FileText`) ở khối tiêu đề.
 - **Trang chủ** là bảng điều khiển của chứng chỉ (`Dashboard`): người mới thấy thẻ giới thiệu, một nút chính "Bắt đầu luyện tập" và lộ trình 3 bước; người đã học thấy 4 stat card (mức sẵn sàng, câu đã làm, tỷ lệ đúng, thi thử gần nhất), "Việc nên làm hôm nay" (bài thi dở, câu sai đến hạn, domain yếu nhất dưới 70%, thi thử nếu quá 7 ngày, luyện câu mới; mục đầu có ô icon `bg-primary` và Badge "Nên làm trước") và tiến độ theo domain.
 
 ### Logo và huy hiệu chứng chỉ
@@ -250,6 +256,7 @@ Ký hiệu A/B/C/D: ô tròn `size-6 rounded-full border text-xs font-medium`, �
 | Danh sách câu (Luyện tập), danh sách thẻ (Flashcard) | `Grid3x3` |
 | Xáo thẻ | `Shuffle` |
 | Lộ trình | `Route` |
+| Về kỳ thi (thông tin chính thức) | `FileText` |
 | Chuỗi ngày học | `Flame` |
 | Ngày thi | `CalendarDays` |
 | Tìm kiếm | `Search` |

@@ -1,26 +1,32 @@
 "use client";
 
 import Link from "next/link";
-import { useCallback, useEffect, useId, useMemo, useState } from "react";
-import { Check, ChevronDown, ChevronLeft, ChevronRight, Flag, Timer, X } from "lucide-react";
+import { useCallback, useEffect, useId, useMemo, useRef, useState } from "react";
+import { Check, ChevronDown, ChevronLeft, ChevronRight, FileText, Flag, Timer, X } from "lucide-react";
 import {
   DEFAULT_PRESET,
   EXAM_PRESETS,
   PASS_PERCENT,
+  SCALE_PASS,
+  WEAK_MIN_ANSWERED,
+  estimateScaled,
   formatClock,
   isCorrect,
   pickQuestions,
+  reminderMinutes,
   scoreExam,
   shuffle,
+  weakPlan,
   type ExamPresetId,
   type ExamRecord,
   type ExamSession,
 } from "@/lib/exam.ts";
 import { removeKey } from "@/lib/kv.ts";
-import { readJSON, recordAttempt, useHydrated, useNow, useStoredState, useStoredValue, writeJSON, type LangMode } from "@/lib/storage.ts";
+import { readJSON, recordAttempt, useHydrated, useNow, useStoredState, useStoredValue, writeJSON, type Attempt, type LangMode } from "@/lib/storage.ts";
 import { loadQuestions, useQuestions } from "@/lib/questionLoader.ts";
 import { TRAP_TAGS, type Cert, type OptionKey, type Question, type QuestionMeta } from "@/lib/types.ts";
 import { cn } from "@/lib/utils.ts";
+import { certSlug } from "@/data/certs.ts";
 import { filterBySet } from "@/data/questionSets.ts";
 import {
   AlertDialog,
@@ -34,7 +40,7 @@ import {
 } from "@/components/ui/alert-dialog.tsx";
 import { Badge } from "@/components/ui/badge.tsx";
 import { Button } from "@/components/ui/button.tsx";
-import { Card, CardContent, CardHeader } from "@/components/ui/card.tsx";
+import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card.tsx";
 import { Checkbox } from "@/components/ui/checkbox.tsx";
 import { Progress } from "@/components/ui/progress.tsx";
 import { RadioGroup, RadioGroupItem } from "@/components/ui/radio-group.tsx";
@@ -48,6 +54,7 @@ import { QuestionLoading } from "./QuestionLoading.tsx";
 import { SetNote, SetPicker, setName, useQuestionSet } from "./SetPicker.tsx";
 
 const NO_HISTORY: ExamRecord[] = [];
+const NO_ATTEMPTS: Attempt[] = [];
 
 type Phase = "loading" | "setup" | "running" | "result";
 
@@ -59,6 +66,7 @@ export function Exam({ cert, questions }: { cert: Cert; questions: QuestionMeta[
   const allHistory = useStoredValue<ExamRecord[]>("exam:history", NO_HISTORY);
   const history = useMemo(() => allHistory.filter((r) => r.cert === cert.code), [allHistory, cert.code]);
   const [lang, setLang] = useStoredState<LangMode>("lang", "bilingual");
+  const [strict, setStrict] = useStoredState<boolean>("exam:strict", false);
   const [preparing, setPreparing] = useState(false);
   const [prepFailed, setPrepFailed] = useState(false);
 
@@ -66,6 +74,14 @@ export function Exam({ cert, questions }: { cert: Cert; questions: QuestionMeta[
   // Bộ đề chỉ quyết định nguồn chọn câu; chấm điểm và bài làm dở dùng toàn bộ câu của chứng chỉ.
   const [qset, setQset] = useQuestionSet();
   const pool = useMemo(() => filterBySet(questions, qset), [questions, qset]);
+  // Lần trả lời gần nhất của từng câu (cho Đề điểm yếu).
+  const attempts = useStoredValue<Attempt[]>("attempts", NO_ATTEMPTS);
+  const last = useMemo(() => {
+    const m = new Map<string, boolean>();
+    for (const a of attempts) if (byId.has(a.qid)) m.set(a.qid, a.correct);
+    return m;
+  }, [attempts, byId]);
+  const weakReady = last.size >= WEAK_MIN_ANSWERED;
   // Nội dung đầy đủ của các câu trong bài (danh mục nhẹ không có đề và đáp án chi tiết).
   const full = useQuestions(session && (phase === "running" || phase === "result") ? session.ids : []);
 
@@ -96,7 +112,15 @@ export function Exam({ cert, questions }: { cert: Cert; questions: QuestionMeta[
 
   const start = async () => {
     const p = EXAM_PRESETS.find((x) => x.id === preset)!;
-    const picked = pickQuestions(pool, p.count, cert.domains);
+    // Như thi thật: đề thật chỉ có trắc nghiệm theo tình huống, bỏ câu sắp xếp thứ tự.
+    const base = strict ? pool.filter((q) => !q.ordering) : pool;
+    let picked: QuestionMeta[];
+    if (p.id === "weak") {
+      const plan = weakPlan(cert.domains, base, last);
+      picked = pickQuestions(base, p.count, plan.weights, plan.rank);
+    } else {
+      picked = pickQuestions(base, p.count, cert.domains);
+    }
     // Tải đủ đề trước khi bắt đầu tính giờ.
     setPreparing(true);
     setPrepFailed(false);
@@ -122,6 +146,7 @@ export function Exam({ cert, questions }: { cert: Cert; questions: QuestionMeta[
       order: Object.fromEntries(loaded.map((q) => [q.id, shuffle(q.options.map((o) => o.key))])),
       answers: {},
       unscored: shuffle(picked.map((q) => q.id)).slice(0, nUnscored),
+      ...(strict ? { strict: true } : {}),
       flags: [],
       startedAt: now,
       endsAt: now + p.minutes * 60_000,
@@ -163,8 +188,8 @@ export function Exam({ cert, questions }: { cert: Cert; questions: QuestionMeta[
         session={session}
         byId={full.questions}
         cert={cert}
-        lang={lang}
-        langToggle={langToggle}
+        lang={session.strict ? "english" : lang}
+        langToggle={session.strict ? null : langToggle}
         onChange={save}
         onSubmit={submit}
       />
@@ -191,7 +216,18 @@ export function Exam({ cert, questions }: { cert: Cert; questions: QuestionMeta[
   const inProgress = session && !session.submittedAt;
   return (
     <div className="flex flex-col gap-6">
-      <PageHeader title={`Thi thử ${cert.code}`} description={cert.name} when="sau giai đoạn Nền tảng, mỗi tuần một đề để đo mức sẵn sàng; tuần cuối thì cách ngày một đề." />
+      <PageHeader
+        title={`Thi thử ${cert.code}`}
+        description={cert.name}
+        when="sau giai đoạn Nền tảng, mỗi tuần một đề để đo mức sẵn sàng; tuần cuối thì cách ngày một đề."
+      >
+        <Button variant="outline" asChild>
+          <Link href={`/exam-info/${certSlug(cert.code)}`}>
+            <FileText data-icon="inline-start" aria-hidden />
+            Về kỳ thi
+          </Link>
+        </Button>
+      </PageHeader>
 
       {inProgress && (
         <Card size="sm">
@@ -225,13 +261,17 @@ export function Exam({ cert, questions }: { cert: Cert; questions: QuestionMeta[
 
       <section className="flex flex-col gap-3">
         <SectionTitle>Chọn đề</SectionTitle>
-        <PresetPicker value={preset} onChange={setPreset} poolSize={pool.length} />
+        <PresetPicker value={preset} onChange={setPreset} poolSize={pool.length} weakReady={weakReady} />
+        <StrictToggle value={strict} onChange={setStrict} />
         <ul className="m-0 flex list-disc flex-col gap-1 pl-5 text-sm text-muted-foreground">
           <li>
             Đề đầy đủ giống đề thật CCAO-F (từ 7/12/2026): 70 câu trong 120 phút, trong đó 10 câu thử nghiệm không
             tính điểm. Bạn không biết câu nào không tính cho tới khi nộp bài, nên hãy làm hết mọi câu.
           </li>
-          <li>Câu hỏi chọn ngẫu nhiên, chia theo tỷ lệ domain ước lượng từ đề thật; thứ tự đáp án cũng được xáo.</li>
+          <li>Câu hỏi chọn ngẫu nhiên, chia theo tỷ lệ 6 domain trong exam guide chính thức; thứ tự đáp án cũng được xáo.</li>
+          <li>
+            Đề điểm yếu dồn câu vào domain bạn đang đúng ít và câu lần trước làm sai; không theo tỷ lệ domain của đề thật.
+          </li>
           <li>Không hiện đáp án trong lúc làm. Có thể đánh dấu câu để xem lại trước khi nộp.</li>
           <li>
             Hết giờ bài tự nộp. Đề thật chấm theo thang 100–1000, đạt từ 720 điểm; app dùng mốc tham khảo{" "}
@@ -248,7 +288,11 @@ export function Exam({ cert, questions }: { cert: Cert; questions: QuestionMeta[
       )}
 
       <div className="flex flex-col gap-2 sm:flex-row sm:items-center">
-        <Button size="lg" onClick={start} disabled={!!inProgress || pool.length === 0 || preparing}>
+        <Button
+          size="lg"
+          onClick={start}
+          disabled={!!inProgress || pool.length === 0 || preparing || (preset === "weak" && !weakReady)}
+        >
           {preparing ? "Đang chuẩn bị đề…" : "Bắt đầu"}
         </Button>
       </div>
@@ -285,15 +329,17 @@ export function Exam({ cert, questions }: { cert: Cert; questions: QuestionMeta[
   );
 }
 
-/** Chọn đề ngắn / đầy đủ: RadioGroup dạng card. */
+/** Chọn đề ngắn / đầy đủ / điểm yếu: RadioGroup dạng card. */
 function PresetPicker({
   value,
   onChange,
   poolSize,
+  weakReady,
 }: {
   value: ExamPresetId;
   onChange: (id: ExamPresetId) => void;
   poolSize: number;
+  weakReady: boolean;
 }) {
   const uid = useId();
   return (
@@ -301,32 +347,63 @@ function PresetPicker({
       aria-label="Chọn đề"
       value={value}
       onValueChange={(v) => onChange(v as ExamPresetId)}
-      className="grid gap-3 sm:grid-cols-2"
+      className="grid gap-3 sm:grid-cols-3"
     >
       {EXAM_PRESETS.map((p) => {
         const on = value === p.id;
+        const disabled = p.id === "weak" && !weakReady;
         return (
           <label
             key={p.id}
             htmlFor={`${uid}-${p.id}`}
             className={cn(
-              "flex cursor-pointer items-center gap-3 rounded-2xl border bg-card p-4 transition-colors",
+              "flex items-center gap-3 rounded-2xl border bg-card p-4 transition-colors",
               "has-[:focus-visible]:border-ring has-[:focus-visible]:ring-3 has-[:focus-visible]:ring-ring/30",
-              on ? "border-primary bg-primary/5" : "hover:bg-muted/50",
+              disabled ? "cursor-not-allowed opacity-50" : "cursor-pointer",
+              on ? "border-primary bg-primary/5" : !disabled && "hover:bg-muted/50",
             )}
           >
-            <RadioGroupItem id={`${uid}-${p.id}`} value={p.id} />
+            <RadioGroupItem id={`${uid}-${p.id}`} value={p.id} disabled={disabled} />
             <span className="flex flex-col gap-0.5">
               <span className="font-medium">{p.label}</span>
               <span className="text-sm text-muted-foreground tabular-nums">
                 {Math.min(p.count, poolSize)} câu
                 {p.unscored > 0 && poolSize >= p.count && ` (${p.count - p.unscored} tính điểm)`} · {p.minutes} phút
               </span>
+              {p.id === "weak" && (
+                <span className="text-xs text-muted-foreground">
+                  {weakReady ? "Domain yếu và câu từng sai" : `Cần làm ít nhất ${WEAK_MIN_ANSWERED} câu trước`}
+                </span>
+              )}
             </span>
           </label>
         );
       })}
     </RadioGroup>
+  );
+}
+
+/** Bật chế độ Như thi thật: Checkbox dạng card. */
+function StrictToggle({ value, onChange }: { value: boolean; onChange: (v: boolean) => void }) {
+  const id = useId();
+  return (
+    <label
+      htmlFor={id}
+      className={cn(
+        "flex cursor-pointer items-start gap-3 rounded-2xl border bg-card p-4 transition-colors",
+        "has-[:focus-visible]:border-ring has-[:focus-visible]:ring-3 has-[:focus-visible]:ring-ring/30",
+        value ? "border-primary bg-primary/5" : "hover:bg-muted/50",
+      )}
+    >
+      <Checkbox id={id} checked={value} onCheckedChange={(v) => onChange(v === true)} className="mt-0.5" />
+      <span className="flex flex-col gap-0.5">
+        <span className="font-medium">Như thi thật</span>
+        <span className="text-sm text-muted-foreground">
+          Chỉ tiếng Anh, không có popup thuật ngữ, không có câu sắp xếp thứ tự (đề thật chỉ có trắc nghiệm theo tình
+          huống).
+        </span>
+      </span>
+    </label>
   );
 }
 
@@ -357,17 +434,33 @@ function Running({
   const [now, setNow] = useState(() => Date.now());
   const [confirming, setConfirming] = useState(false);
   const remaining = (session.endsAt - now) / 1000;
+  const strict = !!session.strict;
+  const id = session.ids[index];
+
+  // Thời gian xem từng câu: cộng dồn khi rời câu hoặc nộp bài.
+  const enteredAt = useRef(0);
+  useEffect(() => {
+    enteredAt.current = Date.now();
+  }, [index]);
+  const withTime = useCallback(
+    (s: ExamSession, qid: string): ExamSession => {
+      const t = Date.now();
+      const dt = enteredAt.current ? Math.max(0, t - enteredAt.current) : 0;
+      enteredAt.current = t;
+      return { ...s, time: { ...s.time, [qid]: (s.time?.[qid] ?? 0) + dt } };
+    },
+    [],
+  );
 
   useEffect(() => {
     const t = setInterval(() => setNow(Date.now()), 1000);
     return () => clearInterval(t);
   }, []);
   useEffect(() => {
-    if (remaining <= 0) onSubmit(session);
-  }, [remaining, onSubmit, session]);
+    if (remaining <= 0) onSubmit(withTime(session, id));
+  }, [remaining, onSubmit, session, withTime, id]);
 
   const uid = useId();
-  const id = session.ids[index];
   const q = byId.get(id)!;
   const picked = session.answers[id] ?? [];
   const order = session.order?.[id];
@@ -377,6 +470,15 @@ function Running({
   const flagged = session.flags.includes(id);
   const answeredCount = session.ids.filter((x) => (session.answers[x] ?? []).length > 0).length;
   const unanswered = session.ids.length - answeredCount;
+  const unansweredIdx = session.ids.flatMap((x, i) => ((session.answers[x] ?? []).length === 0 ? [i] : []));
+  const flaggedIdx = session.ids.flatMap((x, i) => (session.flags.includes(x) ? [i] : []));
+
+  // Nhịp làm bài: số câu lẽ ra đã làm nếu chia đều thời gian.
+  const totalMs = session.endsAt - session.startedAt;
+  const expected = Math.floor(((now - session.startedAt) / totalMs) * session.ids.length);
+  const behind = expected - answeredCount;
+  // Nhắc giờ: hiện trong một phút kể từ mốc.
+  const reminder = reminderMinutes(totalMs / 60_000).find((m) => remaining <= m * 60 && remaining > m * 60 - 60);
 
   const choose = (key: OptionKey) => {
     let next: OptionKey[];
@@ -386,7 +488,9 @@ function Running({
     } else {
       next = [key];
     }
-    onChange({ ...session, answers: { ...session.answers, [id]: next } });
+    // Ghi đáp án đầy đủ đầu tiên để biết câu nào đổi đáp án.
+    const first = !session.first?.[id] && next.length === q.answer.length ? { ...session.first, [id]: next } : session.first;
+    onChange({ ...session, answers: { ...session.answers, [id]: next }, ...(first ? { first } : {}) });
   };
 
   const toggleFlag = () =>
@@ -395,6 +499,7 @@ function Running({
   const askSubmit = () => setConfirming(true);
 
   const go = (i: number) => {
+    if (i !== index) onChange(withTime(session, id));
     setIndex(i);
     setConfirming(false);
     window.scrollTo({ top: 0 });
@@ -419,7 +524,7 @@ function Running({
           )
         }
       >
-        <OptionText option={o} lang={lang} />
+        <OptionText option={o} lang={lang} glossary={!strict} />
       </OptionCard>
     );
   });
@@ -440,31 +545,75 @@ function Running({
         </span>
         <span className="text-sm text-muted-foreground tabular-nums">
           Đã làm {answeredCount}/{session.ids.length}
+          {behind >= 3 && <span className="hidden sm:inline"> · chậm {behind} câu so với nhịp</span>}
         </span>
         <Button className="ml-auto" onClick={askSubmit}>
           Nộp bài
         </Button>
       </div>
 
+      {reminder !== undefined && (
+        <p role="status" className="m-0 flex items-start gap-2 rounded-2xl border bg-muted px-4 py-3 text-sm">
+          <Timer className="mt-0.5 size-4 shrink-0" aria-hidden />
+          <span>
+            Còn {reminder} phút.{" "}
+            {unanswered > 0
+              ? `Còn ${unanswered} câu chưa trả lời: trả lời hết trước, câu chưa chắc thì đánh dấu để quay lại.`
+              : "Bạn đã trả lời hết; dùng thời gian còn lại để xem lại các câu đã đánh dấu."}
+          </span>
+        </p>
+      )}
+
       <AlertDialog open={confirming} onOpenChange={setConfirming}>
         <AlertDialogContent>
           <AlertDialogHeader>
-            <AlertDialogTitle>Nộp bài ngay?</AlertDialogTitle>
+            <AlertDialogTitle>Rà soát trước khi nộp</AlertDialogTitle>
             <AlertDialogDescription>
               {unanswered > 0 ? `Còn ${unanswered} câu chưa trả lời. ` : "Bạn đã trả lời tất cả các câu. "}
-              {session.flags.length > 0 && `${session.flags.length} câu đang đánh dấu. `}
-              Nộp rồi sẽ không sửa được.
+              {flaggedIdx.length > 0 && `${flaggedIdx.length} câu đang đánh dấu. `}
+              Còn {formatClock(remaining)}. Nộp rồi sẽ không sửa được.
             </AlertDialogDescription>
           </AlertDialogHeader>
+          {(
+            [
+              ["Chưa trả lời", unansweredIdx],
+              ["Đang đánh dấu", flaggedIdx],
+            ] as const
+          ).map(
+            ([label, idx]) =>
+              idx.length > 0 && (
+                <div key={label} className="flex flex-col gap-2">
+                  <p className="m-0 text-sm font-medium">{label}</p>
+                  <div className="flex flex-wrap gap-1">
+                    {idx.map((i) => (
+                      <Button
+                        key={i}
+                        variant="outline"
+                        size="icon-sm"
+                        className="tabular-nums"
+                        aria-label={`Tới câu ${i + 1}`}
+                        onClick={() => go(i)}
+                      >
+                        {i + 1}
+                      </Button>
+                    ))}
+                  </div>
+                </div>
+              ),
+          )}
           <AlertDialogFooter>
             <AlertDialogCancel>Làm tiếp</AlertDialogCancel>
-            <AlertDialogAction onClick={() => onSubmit(session)}>Nộp bài</AlertDialogAction>
+            <AlertDialogAction onClick={() => onSubmit(withTime(session, id))}>Nộp bài</AlertDialogAction>
           </AlertDialogFooter>
         </AlertDialogContent>
       </AlertDialog>
 
       <div className="flex flex-col gap-2 sm:flex-row sm:items-center sm:justify-between">
-        {langToggle}
+        {langToggle ?? (
+          <Badge variant="outline" className="self-start sm:self-auto">
+            Như thi thật: chỉ tiếng Anh
+          </Badge>
+        )}
         <Toggle variant="outline" pressed={flagged} onPressedChange={toggleFlag} aria-label="Đánh dấu câu này để xem lại">
           <Flag data-icon="inline-start" aria-hidden />
           {flagged ? "Bỏ đánh dấu" : "Đánh dấu câu này"}
@@ -488,7 +637,7 @@ function Running({
         </CardHeader>
         <CardContent className="flex flex-col gap-5">
           <div className="flex flex-col gap-2">
-            <QuestionStem q={q} lang={lang} />
+            <QuestionStem q={q} lang={lang} glossary={!strict} />
           </div>
           {isMulti ? (
             <div role="group" aria-label={`Đáp án, chọn ${q.answer.length}`} className="flex flex-col gap-3">
@@ -567,7 +716,7 @@ function Running({
   );
 }
 
-type Filter = "all" | "wrong" | "flagged";
+type Filter = "all" | "wrong" | "flagged" | "changed";
 
 function Result({
   session,
@@ -591,10 +740,34 @@ function Result({
   const [open, setOpen] = useState<string | null>(null);
   const unscored = new Set(session.unscored ?? []);
 
+  // Đổi đáp án: so đáp án đầy đủ đầu tiên với đáp án cuối.
+  const changes = session.ids.flatMap((id, i) => {
+    const first = session.first?.[id];
+    const final = session.answers[id] ?? [];
+    const q = byId.get(id)!;
+    if (!first || (first.length === final.length && first.every((k) => final.includes(k)))) return [];
+    const a = isCorrect(q, first);
+    const b = isCorrect(q, final);
+    return [{ id, n: i + 1, kind: a && !b ? "toWrong" : !a && b ? "toRight" : "same" }];
+  });
+  const changed = new Set(changes.map((c) => c.id));
+  const toWrong = changes.filter((c) => c.kind === "toWrong").length;
+  const toRight = changes.filter((c) => c.kind === "toRight").length;
+  const times = session.time ? session.ids.map((id, i) => ({ id, n: i + 1, ms: session.time?.[id] ?? 0 })) : [];
+  const spent = times.reduce((s, t) => s + t.ms, 0);
+  const slowest = [...times].sort((a, b) => b.ms - a.ms).slice(0, 3).filter((t) => t.ms >= 1000);
+  const paceSec = (session.endsAt - session.startedAt) / 1000 / session.ids.length;
+
   const items = session.ids
     .map((id, i) => ({ id, n: i + 1, q: byId.get(id)!, picked: session.answers[id] ?? [] }))
     .filter((x) =>
-      filter === "all" ? true : filter === "wrong" ? !isCorrect(x.q, x.picked) : session.flags.includes(x.id),
+      filter === "all"
+        ? true
+        : filter === "wrong"
+          ? !isCorrect(x.q, x.picked)
+          : filter === "changed"
+            ? changed.has(x.id)
+            : session.flags.includes(x.id),
     );
 
   return (
@@ -618,6 +791,14 @@ function Result({
             </span>
             <span className="text-sm text-muted-foreground tabular-nums">
               Đúng {r.correct}/{r.total} câu tính điểm · Mốc {PASS_PERCENT}% · Thời gian {formatClock(r.seconds)}
+            </span>
+            <span className="text-sm tabular-nums">
+              Điểm quy đổi ước tính: <span className="font-medium">{estimateScaled(r.percent)}</span>/1000 (đạt từ{" "}
+              {SCALE_PASS})
+            </span>
+            <span className="text-xs text-muted-foreground">
+              Ước tính: quy {PASS_PERCENT}% số câu tính điểm về mốc {SCALE_PASS}. Exam guide không công bố cách quy đổi
+              từ số câu đúng sang điểm.
             </span>
             {unscored.size > 0 && (
               <span className="text-xs text-muted-foreground tabular-nums">
@@ -648,6 +829,50 @@ function Result({
           })}
         </ul>
       </section>
+
+      {times.length > 0 && (
+        <section className="flex flex-col gap-3">
+          <SectionTitle>Cách làm bài</SectionTitle>
+          <div className="grid gap-4 sm:grid-cols-3">
+            <Card size="sm">
+              <CardHeader>
+                <CardDescription>Trung bình mỗi câu</CardDescription>
+                <CardTitle className="text-2xl font-semibold tabular-nums">
+                  {formatClock(spent / 1000 / session.ids.length)}
+                </CardTitle>
+              </CardHeader>
+              <CardContent className="text-xs text-muted-foreground tabular-nums">
+                Nhịp của đề: {formatClock(paceSec)} mỗi câu
+              </CardContent>
+            </Card>
+            <Card size="sm">
+              <CardHeader>
+                <CardDescription>Đổi đáp án từ đúng sang sai</CardDescription>
+                <CardTitle className="text-2xl font-semibold tabular-nums">{toWrong}</CardTitle>
+              </CardHeader>
+              <CardContent className="text-xs text-muted-foreground tabular-nums">
+                Từ sai sang đúng: {toRight} · tổng {changes.length} câu đổi
+              </CardContent>
+            </Card>
+            <Card size="sm">
+              <CardHeader>
+                <CardDescription>Câu làm lâu nhất</CardDescription>
+                <CardTitle className="text-2xl font-semibold tabular-nums">
+                  {slowest[0] ? formatClock(slowest[0].ms / 1000) : "00:00"}
+                </CardTitle>
+              </CardHeader>
+              <CardContent className="text-xs text-muted-foreground tabular-nums">
+                {slowest.map((t) => `Câu ${t.n}: ${formatClock(t.ms / 1000)}`).join(" · ") || "Chưa có dữ liệu"}
+              </CardContent>
+            </Card>
+          </div>
+          {toWrong > toRight && (
+            <p className="m-0 text-sm text-muted-foreground">
+              Bạn đổi từ đúng sang sai nhiều hơn ngược lại: chỉ đổi đáp án khi tìm ra lý do cụ thể trong đề.
+            </p>
+          )}
+        </section>
+      )}
 
       {r.traps.length > 0 && (
         <section className="flex flex-col gap-3">
@@ -683,6 +908,7 @@ function Result({
             [
               ["wrong", "Câu sai / bỏ trống"],
               ["flagged", "Đã đánh dấu"],
+              ...(changes.length ? ([["changed", "Đổi đáp án"]] as const) : []),
               ["all", "Tất cả"],
             ] as const
           ).map(([k, label]) => (

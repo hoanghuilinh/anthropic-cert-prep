@@ -4,7 +4,7 @@ import type { Lesson } from "./types.ts";
 export const PROJECTS_SKILLS: Lesson[] = [
   {
     slug: "projects-skills/what-are-projects",
-    domain: "projects-skills",
+    domain: "config-knowledge",
     title: "Project là gì và khi nào nên dùng",
     summary: "Phân biệt Project với một cuộc chat thường, và biết Project giúp gì (và không giúp gì) cho công việc lặp lại.",
     keyPoints: [
@@ -42,7 +42,7 @@ export const PROJECTS_SKILLS: Lesson[] = [
   },
   {
     slug: "projects-skills/project-instructions",
-    domain: "projects-skills",
+    domain: "config-knowledge",
     title: "Viết và cập nhật Project instructions, Project knowledge",
     summary: "Khi kết quả trong Project sai theo một kiểu lặp lại, sửa ở nguồn (instructions, knowledge) thay vì sửa từng đầu ra.",
     keyPoints: [
@@ -79,7 +79,7 @@ export const PROJECTS_SKILLS: Lesson[] = [
   },
   {
     slug: "projects-skills/shared-templates",
-    domain: "projects-skills",
+    domain: "workflow-design",
     title: "Project dùng chung cho nhóm",
     summary: "Cách lập và quản lý một Project mà nhiều người cùng dùng để kết quả nhất quán.",
     keyPoints: [
@@ -115,7 +115,7 @@ export const PROJECTS_SKILLS: Lesson[] = [
   },
   {
     slug: "projects-skills/skills",
-    domain: "projects-skills",
+    domain: "config-knowledge",
     title: "Skill: đóng gói quy trình lặp lại",
     summary: "Khi nào chọn Skill thay vì Project hay gõ lại hướng dẫn, và vì sao mô tả của Skill quan trọng.",
     keyPoints: [
@@ -152,7 +152,7 @@ export const PROJECTS_SKILLS: Lesson[] = [
   },
   {
     slug: "projects-skills/memory-and-incognito",
-    domain: "projects-skills",
+    domain: "capability-selection",
     title: "Memory, chat search, preferences và incognito",
     summary: "Chọn đúng cách để Claude nhớ (hoặc không nhớ) thông tin giữa các cuộc chat.",
     keyPoints: [

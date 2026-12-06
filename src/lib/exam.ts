@@ -13,7 +13,11 @@ export type Scorable = Pick<Question, "id" | "domain" | "answer" | "trapTags">;
 export const EXAM_PRESETS = [
   { id: "short", label: "Đề ngắn", count: 20, minutes: 35, unscored: 0 },
   { id: "full", label: "Đề đầy đủ", count: 70, minutes: 120, unscored: 10 },
+  /** Dồn câu vào domain đang yếu và câu từng sai (không phải định dạng đề thật). */
+  { id: "weak", label: "Đề điểm yếu", count: 20, minutes: 35, unscored: 0 },
 ] as const;
+/** Số câu đã làm tối thiểu để chọn Đề điểm yếu. */
+export const WEAK_MIN_ANSWERED = 20;
 export type ExamPresetId = (typeof EXAM_PRESETS)[number]["id"];
 export const DEFAULT_PRESET: ExamPresetId = "full";
 /**
@@ -21,6 +25,29 @@ export const DEFAULT_PRESET: ExamPresetId = "full";
  * không phải đúng 72% số câu), nên app chỉ dùng 70% làm mốc ước lượng.
  */
 export const PASS_PERCENT = 70;
+
+/** Thang điểm và mốc đạt của đề thật (exam guide). */
+export const SCALE_MIN = 100;
+export const SCALE_MAX = 1000;
+export const SCALE_PASS = 720;
+
+/**
+ * Điểm quy đổi ƯỚC TÍNH từ phần trăm câu đúng: nội suy tuyến tính hai đoạn sao cho 0% thành 100,
+ * PASS_PERCENT thành 720 và 100% thành 1000. Đề thật không công bố cách quy đổi; chỉ để tham khảo.
+ */
+export function estimateScaled(percent: number): number {
+  const p = Math.max(0, Math.min(100, percent));
+  const v =
+    p <= PASS_PERCENT
+      ? SCALE_MIN + (p / PASS_PERCENT) * (SCALE_PASS - SCALE_MIN)
+      : SCALE_PASS + ((p - PASS_PERCENT) / (100 - PASS_PERCENT)) * (SCALE_MAX - SCALE_PASS);
+  return Math.round(v);
+}
+
+/** Mốc nhắc giờ (phút còn lại): chỉ nhắc mốc nhỏ hơn nửa thời gian bài. */
+export function reminderMinutes(totalMinutes: number): number[] {
+  return [30, 10].filter((m) => m < totalMinutes / 2);
+}
 
 export interface ExamSession {
   cert: string;
@@ -36,6 +63,12 @@ export interface ExamSession {
   answers: Record<string, OptionKey[]>;
   /** Câu thử nghiệm không tính điểm (chọn ngẫu nhiên, chỉ lộ ra sau khi nộp). Bài cũ không có = tính hết. */
   unscored?: string[];
+  /** Như thi thật: chỉ tiếng Anh, không popup thuật ngữ, không có câu sắp xếp thứ tự. */
+  strict?: boolean;
+  /** Thời gian xem từng câu (ms), cộng dồn mỗi lần rời câu. */
+  time?: Record<string, number>;
+  /** Đáp án đầy đủ đầu tiên của từng câu, để biết câu nào đổi đáp án. */
+  first?: Record<string, OptionKey[]>;
   flags: string[];
   startedAt: number;
   endsAt: number;
@@ -90,6 +123,8 @@ export function pickQuestions<T extends Pick<Question, "domain">>(
   pool: T[],
   count: number,
   domains: Pick<Domain, "id" | "weight">[] = [],
+  /** Thứ hạng ưu tiên trong một domain (nhỏ lấy trước, cùng hạng thì ngẫu nhiên). */
+  rank?: (q: T) => number,
 ): T[] {
   const n = Math.min(count, pool.length);
   const byDomain = new Map<string, T[]>();
@@ -126,7 +161,29 @@ export function pickQuestions<T extends Pick<Question, "domain">>(
     left -= given;
     open = open.filter((g) => g.take < g.qs.length);
   }
-  return shuffle(groups.flatMap((g) => shuffle(g.qs).slice(0, g.take)));
+  const order = (qs: T[]) => {
+    const s = shuffle(qs);
+    return rank ? s.map((q) => ({ q, r: rank(q) })).sort((a, b) => a.r - b.r).map((x) => x.q) : s;
+  };
+  return shuffle(groups.flatMap((g) => order(g.qs).slice(0, g.take)));
+}
+
+/**
+ * Trọng số domain cho Đề điểm yếu: domain càng sai nhiều càng nhiều câu (100 trừ % đúng, tối thiểu 10);
+ * domain chưa làm câu nào tính như đúng 50%. Trong mỗi domain: câu lần gần nhất sai, rồi câu chưa làm, rồi câu khác.
+ */
+export function weakPlan(
+  domains: Pick<Domain, "id">[],
+  pool: Pick<Question, "id" | "domain">[],
+  last: Map<string, boolean>,
+): { weights: { id: string; weight: number }[]; rank: (q: Pick<Question, "id">) => number } {
+  const weights = domains.map((d) => {
+    const done = pool.filter((q) => q.domain === d.id && last.has(q.id));
+    const pct = done.length ? (done.filter((q) => last.get(q.id)).length / done.length) * 100 : 50;
+    return { id: d.id, weight: Math.max(10, 100 - pct) };
+  });
+  const rank = (q: Pick<Question, "id">) => (last.get(q.id) === false ? 0 : last.has(q.id) ? 2 : 1);
+  return { weights, rank };
 }
 
 export function isCorrect(q: Pick<Question, "answer">, picked: OptionKey[] = []): boolean {

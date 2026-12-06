@@ -1,3 +1,4 @@
+import { CERTS } from "../certs.ts";
 import { DEPTH } from "./depth/index.ts";
 import { FEATURES } from "./features.ts";
 import { AI_FLUENCY, MODELS_CONTEXT, RESPONSIBLE_USE } from "./others.ts";
@@ -8,10 +9,12 @@ import type { Lesson } from "./types.ts";
 
 export type { Lesson };
 
-/** Bài học CCAO-F, xếp theo thứ tự domain trong certs.ts; phần đào sâu ghép theo slug. */
-export const LESSONS: Lesson[] = [...PROJECTS_SKILLS, ...RELIABILITY, ...FEATURES, ...PROMPTING, ...RESPONSIBLE_USE, ...MODELS_CONTEXT, ...AI_FLUENCY].map(
-  (l) => (DEPTH[l.slug] ? { ...l, depth: DEPTH[l.slug] } : l),
-);
+const DOMAIN_ORDER = CERTS[0].domains.map((d) => d.id);
+
+/** Bài học CCAO-F, xếp theo thứ tự domain trong certs.ts (sort ổn định); phần đào sâu ghép theo slug. */
+export const LESSONS: Lesson[] = [...PROMPTING, ...RELIABILITY, ...FEATURES, ...MODELS_CONTEXT, ...AI_FLUENCY, ...PROJECTS_SKILLS, ...RESPONSIBLE_USE]
+  .map((l) => (DEPTH[l.slug] ? { ...l, depth: DEPTH[l.slug] } : l))
+  .sort((a, b) => DOMAIN_ORDER.indexOf(a.domain) - DOMAIN_ORDER.indexOf(b.domain));
 
 export function getLesson(slug: string): Lesson | undefined {
   return LESSONS.find((l) => l.slug === slug);

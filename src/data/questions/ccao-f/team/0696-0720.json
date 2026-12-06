@@ -8,7 +8,7 @@
       "notes": []
     },
     "cert": "CCAO-F",
-    "domain": "responsible-use",
+    "domain": "responsible-governance",
     "type": "single",
     "stem": {
       "en": "A procurement specialist at a packaging manufacturer wants Claude to compare three suppliers' bids for a resin contract and draft a recommendation for the purchasing director. Each bid arrived under a signed non-disclosure agreement. The company's AI policy names customer personal data and payroll records as restricted and says nothing about supplier documents. The specialist's Claude workspace is approved for internal documents. Which action should the specialist take first?",
@@ -76,7 +76,7 @@
       "notes": []
     },
     "cert": "CCAO-F",
-    "domain": "projects-skills",
+    "domain": "workflow-design",
     "type": "single",
     "stem": {
       "en": "Six project coordinators at an architecture firm produce a weekly site progress report in one shared Project. All six have edit access, and several have changed the Project instructions to suit their own clients. The section order now varies from week to week, and two coordinators have reversed each other's edits. The completion figures, calculated with code execution, remain correct. The firm wants one standard layout. Which change will best keep the reports consistent?",
@@ -142,7 +142,7 @@
       ]
     },
     "cert": "CCAO-F",
-    "domain": "reliability",
+    "domain": "output-quality",
     "type": "single",
     "stem": {
       "en": "A team pilots Claude-generated dependency reports across three projects. Reviewers find the task links accurate, but severity ratings vary for similar risks, and escalation recommendations are too vague to act on.\n\nWhich is the correct order of steps before deciding on a wider rollout?",
@@ -231,7 +231,7 @@
       "notes": []
     },
     "cert": "CCAO-F",
-    "domain": "models-context",
+    "domain": "capability-selection",
     "type": "single",
     "stem": {
       "en": "An office manager at an architecture firm must give the managing partner a half-page comparison of two copier lease offers on monthly cost, contract length, and service response time. Her folder holds the two final quotes, three earlier quotes that the vendors later replaced, both product brochures, and a long email thread from the negotiations. She is writing her first prompt in a new chat. Which approach gives Claude the best basis for a usable first draft?",
@@ -299,7 +299,7 @@
       "notes": []
     },
     "cert": "CCAO-F",
-    "domain": "responsible-use",
+    "domain": "responsible-governance",
     "type": "single",
     "stem": {
       "en": "A client services manager at an accounting firm compares the quarter's Claude use with the company AI policy. The policy says client names and tax ID numbers must be removed from ledger exports before upload. The accountants agreed among themselves to upload full exports for their largest clients, because they think the rule is unnecessary in the company-approved workspace. Every accountant can state the rule correctly, and no problem has been reported. Which corrective action should the manager take?",
@@ -367,7 +367,7 @@
       "notes": []
     },
     "cert": "CCAO-F",
-    "domain": "features",
+    "domain": "output-quality",
     "type": "single",
     "stem": {
       "en": "Claude returned forty findings from interviews, documents, and survey comments as one long inline answer. Leaders need to see the most consequential issues first, with supporting evidence and an owner for each action, and they will track progress monthly.\n\nWhich way of organizing the output is BEST?",
@@ -439,7 +439,7 @@
       "notes": []
     },
     "cert": "CCAO-F",
-    "domain": "projects-skills",
+    "domain": "config-knowledge",
     "type": "multi",
     "stem": {
       "en": "A safety coordinator at a plastics plant shares a Project with two colleagues for the weekly safety bulletin. Its instructions set the audience and tone. Each week's incident log is added to the Project's knowledge, which now holds eleven logs, and recent bulletins include incidents from earlier weeks. Three weeks ago, the team agreed on a three-level severity scale in one chat, but new chats do not apply it. Which two changes should the coordinator make? (Select TWO.)",
@@ -520,7 +520,7 @@
       ]
     },
     "cert": "CCAO-F",
-    "domain": "ai-fluency",
+    "domain": "workflow-design",
     "type": "single",
     "stem": {
       "en": "A customer service lead at a freight forwarding company will brief regional directors who have little AI experience on a four-week pilot. Claude drafted replies to shipment-delay complaints in a Project that holds the compensation policy, and an agent reviewed and sent every reply. Average handling time fell from 12 to 7 minutes. Agents corrected two drafts that stated the wrong compensation amount. Which description should the lead give the directors?",
@@ -586,7 +586,7 @@
       ]
     },
     "cert": "CCAO-F",
-    "domain": "reliability",
+    "domain": "output-quality",
     "type": "single",
     "stem": {
       "en": "A communications officer asked Claude to summarise a 30-page annual report. The summary includes a direct quote attributed to the chief executive that the officer does not recognise. What is the most appropriate first step?",
@@ -645,7 +645,7 @@
       "notes": []
     },
     "cert": "CCAO-F",
-    "domain": "ai-fluency",
+    "domain": "output-quality",
     "type": "single",
     "stem": {
       "en": "A category analyst at a grocery cooperative asked Claude to summarize three months of uploaded delivery records into a note on late deliveries. The note lists 11 late deliveries, with dates, for one supplier. She read it once, and her team used it to start Monday's discussion. The purchasing director now wants to send the same note to that supplier to support a penalty claim under the supply contract. Which action should the analyst take before the note goes to the supplier?",
@@ -713,7 +713,7 @@
       "notes": []
     },
     "cert": "CCAO-F",
-    "domain": "responsible-use",
+    "domain": "output-quality",
     "type": "multi",
     "stem": {
       "en": "A finance analyst at a regional grocery chain proposes that Claude use code-executed analysis on the monthly sales export to draft a store-performance summary. Executives use the summary to decide which stores receive remodeling funds. The export holds no customer or employee data. The analyst's classification note says only: \"Appropriate with safeguards. A person will review.\" The risk committee returns the note as incomplete. Which two additions would make the classification well supported? (Select TWO.)",
@@ -792,7 +792,7 @@
       "notes": []
     },
     "cert": "CCAO-F",
-    "domain": "ai-fluency",
+    "domain": "workflow-design",
     "type": "single",
     "stem": {
       "en": "A sustainability coordinator at a packaging manufacturer used Research to build a brief on new recycling rules in five states. Each statement in the brief links to a source. She opened the sources for 10 statements: 9 matched, and 1 gave an effective date that the linked page actually lists for a different state. The sales vice president, who has little AI experience, asks whether the links mean the brief can go to customers as written. Which explanation should the coordinator give?",
@@ -860,7 +860,7 @@
       "notes": []
     },
     "cert": "CCAO-F",
-    "domain": "projects-skills",
+    "domain": "config-knowledge",
     "type": "single",
     "stem": {
       "en": "A coordinator drafts a monthly newsletter in a Project. In every new chat, Claude places the event calendar at the end, so the coordinator sends the same correction to move it to the top, which works each time. What is the right adjustment?",
@@ -930,7 +930,7 @@
       ]
     },
     "cert": "CCAO-F",
-    "domain": "prompting",
+    "domain": "task-prompting",
     "type": "single",
     "stem": {
       "en": "An HR team's Project instructions read, in full, \"Be helpful and accurate.\" Outputs vary widely in format and tone.\n\nWhich revision is most likely to improve consistency?",
@@ -989,7 +989,7 @@
       "notes": []
     },
     "cert": "CCAO-F",
-    "domain": "models-context",
+    "domain": "capability-selection",
     "type": "single",
     "stem": {
       "en": "An operations assistant is choosing among Haiku, Sonnet, and Opus for recurring meeting briefs that combine decisions, owners, and follow-up notes. The task needs solid writing quality and moderate usage efficiency rather than maximum speed or specialist reasoning.\n\nWhich starting choice best fits?",
@@ -1061,7 +1061,7 @@
       "notes": []
     },
     "cert": "CCAO-F",
-    "domain": "reliability",
+    "domain": "output-quality",
     "type": "single",
     "stem": {
       "en": "A planner asks Claude for a hotel's meeting room rates. The hotel changed its prices two weeks ago. Claude gives exact figures in a normal chat without searching the web. What should the planner do before booking?",
@@ -1129,7 +1129,7 @@
       "notes": []
     },
     "cert": "CCAO-F",
-    "domain": "projects-skills",
+    "domain": "config-knowledge",
     "type": "single",
     "stem": {
       "en": "An apprenticeship office needs a shared Claude workspace for recurring recruitment briefings. Staff should reuse the same approved policies and persistent instructions across related conversations.\n\nWhich feature best fits?",
@@ -1200,7 +1200,7 @@
       "notes": []
     },
     "cert": "CCAO-F",
-    "domain": "features",
+    "domain": "config-knowledge",
     "type": "single",
     "stem": {
       "en": "An events coordinator at a conference planning company turns on the Gmail connector and asks Claude to compare catering quotes from five vendors. Each vendor sent a short email with the quote attached as a PDF. Claude's comparison correctly lists each sender, date, and attachment file name, but it contains no prices or menu details from the PDFs. A more detailed prompt gave the same result. Which action is most likely to produce a complete comparison?",
@@ -1268,7 +1268,7 @@
       "notes": []
     },
     "cert": "CCAO-F",
-    "domain": "features",
+    "domain": "config-knowledge",
     "type": "multi",
     "stem": {
       "en": "A cross-functional team wants Claude to prepare monthly operating reviews from connected records, departmental comments, and the previous month's action items. Last quarter, two reviews reported action items as closed when their owners had not finished them.\n\nWhich two design choices BEST create a dependable reusable workflow? (Select two)",
@@ -1351,7 +1351,7 @@
       "notes": []
     },
     "cert": "CCAO-F",
-    "domain": "projects-skills",
+    "domain": "workflow-design",
     "type": "single",
     "stem": {
       "en": "A Claude Project's knowledge files hold a company's approved wording for client notices. Policy allows only the Project's maintainer to change that wording, but fifteen colleagues need to chat in the Project daily. Which sharing choice follows the policy?",
@@ -1419,7 +1419,7 @@
       "notes": []
     },
     "cert": "CCAO-F",
-    "domain": "responsible-use",
+    "domain": "responsible-governance",
     "type": "multi",
     "stem": {
       "en": "An HR team plans to use Claude to find themes in 300 exit-interview notes. Policy allows this only with data minimization and accountable HR review. The notes include names, health disclosures, and unresolved allegations, and leaders want only aggregate themes.\n\nWhich two actions should the team take? (Select two)",
@@ -1502,7 +1502,7 @@
       "notes": []
     },
     "cert": "CCAO-F",
-    "domain": "prompting",
+    "domain": "task-prompting",
     "type": "single",
     "stem": {
       "en": "A training coordinator asks Claude for a monthly course outline and replies \"not quite right, try again\" when the draft disappoints. Each new version changes but still misses. What should the coordinator do next?",
@@ -1572,7 +1572,7 @@
       ]
     },
     "cert": "CCAO-F",
-    "domain": "prompting",
+    "domain": "task-prompting",
     "type": "multi",
     "stem": {
       "en": "A marketing lead is writing Project instructions for a social-media drafting assistant. Which two instructions are well formed? (Choose two.) Each correct answer presents a complete solution.",
@@ -1642,7 +1642,7 @@
       "notes": []
     },
     "cert": "CCAO-F",
-    "domain": "reliability",
+    "domain": "output-quality",
     "type": "single",
     "stem": {
       "en": "A team updated its reporting Project's standing instructions to fix a flaw that appeared in every weekly report. Ten teammates run the report each week. What should the team do before fully relying on the change?",
@@ -1706,7 +1706,7 @@
       "notes": []
     },
     "cert": "CCAO-F",
-    "domain": "reliability",
+    "domain": "output-quality",
     "type": "single",
     "stem": {
       "en": "Claude drafts a historical exhibition note using two approved records that list different dates for the same opening ceremony.\n\nWhat should the curator do before publishing the date?",

@@ -41,7 +41,7 @@ npm run audit:vi                  # đo bản tiếng Việt có làm lộ đáp
 - `src/app/`: các trang. `/practice`, `/exam`, `/review` (ôn câu sai), `/flashcards`, `/lessons`, `/glossary`, `/stats`, mỗi trang theo `[cert]`.
 - `src/components/`: khung trang `AppShell` (thanh trên, chế độ tập trung) và `AppSidebar` (điều hướng khai báo ở `src/lib/nav.ts`), `Dashboard` (Trang chủ), `QuestionCard` (một câu, giải thích, từ khoá), `Practice`, `Exam`, `Review`, `Flashcards`, `Glossary`, `Stats`, `LessonRead`, `RichText` (tooltip thuật ngữ, gạch chân từ khoá), `DueCount` (huy hiệu).
 - `src/lib/`: `types.ts` (schema `Question`, `TRAP_TAGS`), `kv.ts` (localStorage + chuyển đổi dữ liệu cũ), `storage.ts`, `review.ts` (lặp lại ngắt quãng 1/3/7 ngày cho Ôn câu sai; Flashcard chỉ lật thẻ, không có lịch ôn), `exam.ts`, `stats.ts`, `questionLoader.ts` (tải nội dung câu khi cần từ `/data/q/<id>`; các trang chỉ nhận danh mục nhẹ `QUESTION_META`, xem mục "Lưu ý kích thước" trong `docs/ENRICHMENT.md`).
-- `src/data/certs.ts`: chứng chỉ và 7 domain CCAO-F.
+- `src/data/certs.ts`: chứng chỉ và 6 domain chính thức CCAO-F (exam guide v1.1) kèm 18 kỹ năng.
 - `src/data/questionSets.ts`: các bộ đề (Bộ đề chính, Claude biên soạn, Bộ đề sưu tầm...), bộ lọc ở Luyện tập, Thi thử, Ôn câu sai và Thống kê (`SetPicker`, lựa chọn dùng chung; lịch sử thi ghi lại bộ đề). Thêm bộ mới: khai báo ở đây, thêm id vào `QuestionSetId`, gắn `set` cho từng câu.
 - `src/data/questions/ccao-f/team/`: câu của team (giữ số gốc), theo lô `0001-0020.json`…, liệt kê trong `team/index.ts`.
 - `src/data/questions/ccao-f/ai/`: câu Claude tự viết, mỗi domain một file.
@@ -51,7 +51,7 @@ npm run audit:vi                  # đo bản tiếng Việt có làm lộ đáp
 - `data/source/ccao-f-extra-118.json`: 118 câu gốc của bộ sưu tầm (dữ liệu thô).
 - `data/drafts/`: nháp lô đang làm giàu (không vào app).
 - `scripts/validate-questions.ts`, `scripts/enrich/`, `scripts/audit-vi-length.mjs`.
-- `docs/`: `HANDOFF.md`, `NUMBERING.md`, `ENRICHMENT.md`, `ENRICHMENT-PROGRESS.md`, `ccao-f-analysis.md`.
+- `docs/`: `HANDOFF.md`, `exam-guide-ccao-f.md` (thông tin chính thức về kỳ thi), `NUMBERING.md`, `ENRICHMENT.md`, `ENRICHMENT-PROGRESS.md`, `ccao-f-analysis.md`.
 
 ## Schema câu hỏi (rút gọn, xem `src/lib/types.ts`)
 
@@ -60,14 +60,16 @@ npm run audit:vi                  # đo bản tiếng Việt có làm lộ đáp
 ## Đánh số (chi tiết: `docs/NUMBERING.md`)
 
 - Câu team: `ccao-f-001` … `ccao-f-810` đúng số gốc; câu team thêm sau từ `ccao-f-811`.
-- Câu tự viết: `ccao-f-ai-001` … `ccao-f-ai-300` (đủ 300 câu, theo đích domain trong `docs/ccao-f-analysis.md`).
+- Câu tự viết: `ccao-f-ai-001` … `ccao-f-ai-300` (đủ 300 câu).
 - Câu sưu tầm: `ccao-f-x-001` … `ccao-f-x-118`, giữ số gốc trong bộ.
 - Không đánh số lại, không dùng lại số.
 
 ## Chuẩn chất lượng
 
+- **Thông tin về kỳ thi phải đúng thực tế.** Số câu, thời gian, điểm đạt, domain, chính sách thi chỉ lấy từ exam guide chính thức (tóm tắt và link ở `docs/exam-guide-ccao-f.md`). Không tự đặt số; chưa có nguồn chính thức thì ghi rõ trên giao diện là giả định. Exam guide đổi thì cập nhật `docs/exam-guide-ccao-f.md`, `src/data/certs.ts`, `src/data/examInfo.ts`, `src/lib/exam.ts` cùng lúc.
+
 - Câu team: giữ nguyên nghĩa, đáp án và chữ tiếng Anh gốc; chỉ sửa lỗi hiển thị rõ ràng và ghi vào `original.notes`. Quy trình và chuẩn từng trường: `docs/ENRICHMENT.md`.
-- Câu tự viết: viết mới hoàn toàn, có bản dịch, từ khoá tín hiệu, giải thích cho mọi đáp án, mẹo nhớ, link tài liệu chính thức; chia đều đáp án đúng A/B/C/D; giữ tỷ lệ domain theo `docs/ccao-f-analysis.md`.
+- Câu tự viết: viết mới hoàn toàn, có bản dịch, từ khoá tín hiệu, giải thích cho mọi đáp án, mẹo nhớ, link tài liệu chính thức; chia đều đáp án đúng A/B/C/D; ưu tiên domain còn ít câu so với tỷ lệ chính thức trong `docs/exam-guide-ccao-f.md`.
 - Bài học: đọc 3–5 phút, có đủ các phần đào sâu (validator kiểm tra).
 - Mọi thay đổi dữ liệu phải qua `npm run validate` và `npm run build` trước khi commit.
 
