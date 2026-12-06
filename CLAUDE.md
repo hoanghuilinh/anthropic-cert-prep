@@ -19,6 +19,10 @@ Linh làm ở **hai máy** (máy công ty, máy nhà): luôn `git pull` trước
 
 **Mọi thay đổi UI phải tuân theo `docs/ui-rules.md`** (shadcn/ui preset `b1HXwyDE8`, Tailwind, chỉ token màu, có chế độ tối). Icon của dự án này là **Lucide**: Linh đã duyệt ngoại lệ này, dự án không dùng bộ [HL] Icons.
 
+Quy tắc UI dưới đây được nạp tự động vào mọi phiên (import), coi như đã đọc; vẫn đọc lại file khi sửa UI để chắc có bản mới nhất:
+
+@docs/ui-rules.md
+
 Next.js 16 (App Router, Turbopack) + React 19 + TypeScript, Tailwind CSS v4 + shadcn/ui (preset `b1HXwyDE8`, component ở `src/components/ui/`, token ở `src/app/globals.css`), tiến độ học lưu ở localStorage (`src/lib/kv.ts`); đăng nhập bằng Google thì đồng bộ giữa các máy qua Supabase (`src/lib/sync.ts`, gộp dữ liệu ở `src/lib/syncMerge.ts`, bảng ở `supabase/progress.sql`). Không có server riêng. Node 22.6+ (validator chạy file `.ts` bằng `--experimental-strip-types`).
 
 ```bash
