@@ -3,7 +3,7 @@
 import Link from "next/link";
 import { useEffect, useMemo, useState } from "react";
 import { ChevronDown, ExternalLink, Layers, Search } from "lucide-react";
-import { GLOSSARY, type GlossaryTerm } from "@/data/glossary.ts";
+import { EXTENDED_LABEL, GLOSSARY, type GlossaryTerm } from "@/data/glossary.ts";
 import { useStoredState } from "@/lib/storage.ts";
 import { SORTED_TERMS, WEAK_FILTER, fold } from "@/lib/terms.ts";
 import type { Cert } from "@/lib/types.ts";
@@ -303,6 +303,7 @@ function TermCard({
                 <Highlight text={t.term} q={q} />
               </strong>
               <Badge variant="secondary">{domainName}</Badge>
+              {t.extended && <Badge variant="outline">{EXTENDED_LABEL}</Badge>}
             </div>
             <WeakToggle active={weak} onToggle={onToggleWeak} className="shrink-0" />
           </div>

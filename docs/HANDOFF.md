@@ -10,7 +10,7 @@ Dành cho một phiên Claude Code mới (máy khác hoặc tài khoản khác),
   - **Thi thử:** Đề đầy đủ theo đề thật CCAO-F (exam guide v1.1, từ 7/12/2026): 70 câu / 120 phút, 10 câu thử nghiệm không tính điểm chọn ngẫu nhiên, chỉ lộ ra sau khi nộp (`unscored` trong `ExamSession`). Đề ngắn 20 câu / 35 phút. Đề thật đạt từ 720/1000 (điểm quy đổi); app dùng mốc tham khảo 70% số câu tính điểm. Trước 2026-12-06 app để 40 câu / 50 phút do tự đặt, không theo exam guide: đổi định dạng đề phải đối chiếu exam guide chính thức và ghi nguồn. Chia câu theo tỷ lệ domain đích (`weight` trong `src/data/certs.ts`), xáo thứ tự đáp án từng câu.
   - **Ôn câu sai:** lặp lại ngắt quãng 1/3/7 ngày.
   - **Lộ trình** 4 giai đoạn (thiết lập 3 câu hỏi), thẻ **Hôm nay** ở Trang chủ.
-  - **Flashcard** 53 thẻ thuật ngữ, vào là học ngay (không lịch ôn), lọc được thẻ "Chưa nắm"; **Bài học** (29 bài, 3–5 phút); **Thuật ngữ** (53, có "Đừng nhầm với" và đánh dấu "Chưa nắm").
+  - **Flashcard** 64 thẻ thuật ngữ, vào là học ngay (không lịch ôn), lọc được thẻ "Chưa nắm"; **Bài học** (29 bài, 3–5 phút); **Thuật ngữ** (64, có "Đừng nhầm với" và đánh dấu "Chưa nắm").
   - **Thống kê:** mức sẵn sàng, có công thức minh bạch.
   - Tiến độ học lưu ở localStorage.
 - Bộ lọc bộ đề (`SetPicker`) có ở Luyện tập, Thi thử, Ôn câu sai và Thống kê. Lựa chọn dùng chung giữa các trang; lịch sử thi ghi lại bộ đề.

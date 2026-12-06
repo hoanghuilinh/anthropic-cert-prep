@@ -1,7 +1,7 @@
 "use client";
 
 import { usePathname } from "next/navigation";
-import type { GlossaryTerm } from "@/data/glossary.ts";
+import { EXTENDED_LABEL, type GlossaryTerm } from "@/data/glossary.ts";
 import { Popover, PopoverContent, PopoverTrigger } from "@/components/ui/popover.tsx";
 import { Confusables, WeakToggle, useWeakTerms } from "./WeakTerm.tsx";
 
@@ -31,6 +31,7 @@ export function TermPopover({ word, term }: { word: string; term: GlossaryTerm }
           <WeakToggle active={weak.ids.includes(term.id)} onToggle={() => weak.toggle(term.id)} className="-mt-1 -mr-2 shrink-0" />
         </div>
         <p className="m-0">{term.vi}</p>
+        {term.extended && <p className="m-0 text-xs text-muted-foreground">{EXTENDED_LABEL}: kiến thức mở rộng, đề thi không tập trung vào đây.</p>}
         <Confusables id={term.id} slug={slug} />
       </PopoverContent>
     </Popover>

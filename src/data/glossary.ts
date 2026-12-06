@@ -20,7 +20,15 @@ export interface GlossaryTerm {
   /** Domain CCAO-F (khớp src/data/certs.ts). */
   domain: string;
   sources?: { title: string; url: string }[];
+  /**
+   * Thuật ngữ mở rộng, không phải trọng tâm thi: exam guide nói chứng chỉ dành cho người dùng Claude
+   * trong công việc, không dành cho người làm API. Hiện nhãn "Ngoài trọng tâm thi".
+   */
+  extended?: true;
 }
+
+/** Nhãn cho thuật ngữ extended, dùng chung ở Thuật ngữ, Flashcard và popup thuật ngữ. */
+export const EXTENDED_LABEL = "Ngoài trọng tâm thi";
 
 const SRC = {
   projects: { title: "How can I create and manage projects?", url: "https://support.claude.com/en/articles/9519177-how-can-i-create-and-manage-projects" },
@@ -55,6 +63,8 @@ const SRC = {
   aup: { title: "Usage Policy", url: "https://www.anthropic.com/legal/aup" },
   bias: { title: "Evaluating and mitigating discrimination in language model decisions", url: "https://www.anthropic.com/research/evaluating-and-mitigating-discrimination-in-language-model-decisions" },
   sensitive: { title: "Sensitive data in chats", url: "https://support.claude.com/en/articles/8325621-i-would-like-to-input-sensitive-data-into-my-chats-with-claude-who-can-view-my-conversations" },
+  guide: { title: "CCAO-F Exam Guide v1.1", url: "https://cc.sj-cdn.net/instructor/6nizmqk8tpzpfjvt6qmmav7rh/public/1794946609/Claude_Certified_Associate_-_Foundations_Exam_Guide_Updated_Dec_7.pdf" },
+  useSkills: { title: "Use Skills in Claude", url: "https://support.claude.com/en/articles/12512180-use-skills-in-claude" },
   diligence: { title: "Writing an AI diligence statement", url: "https://academy.claude.com/tutorials/writing-an-ai-diligence-statement" },
 };
 
@@ -139,6 +149,7 @@ export const GLOSSARY: GlossaryTerm[] = [
     vi: "Model Context Protocol: chuẩn mở để kết nối Claude với công cụ và nguồn dữ liệu; connector tuỳ chỉnh thường dùng MCP.",
     example: { en: "IT set up a custom connector using a remote MCP server.", vi: "IT thiết lập connector tuỳ chỉnh bằng một máy chủ MCP từ xa." },
     sources: [SRC.mcp],
+    extended: true,
   },
   {
     id: "artifact", term: "artifact", aliases: ["artifacts"], domain: "output-quality",
@@ -189,6 +200,7 @@ export const GLOSSARY: GlossaryTerm[] = [
     vi: "Thẻ như <email>…</email> để tách nội dung dán vào khỏi chỉ dẫn, giúp Claude không nhầm hai thứ.",
     example: { en: "Wrap the pasted email in <email> tags.", vi: "Bọc email được dán vào trong thẻ <email>." },
     sources: [SRC.pe],
+    extended: true,
   },
   {
     id: "prompt-chaining", term: "prompt chaining", aliases: ["separate prompts"], domain: "task-prompting",
@@ -245,6 +257,7 @@ export const GLOSSARY: GlossaryTerm[] = [
     vi: "Các biện pháp giữ đầu ra trong giới hạn mong muốn, như chỉ dùng tài liệu được cung cấp hoặc cho phép trả lời \"không biết\".",
     example: { en: "Allow Claude to say it doesn't know when the answer isn't in the file.", vi: "Cho phép Claude nói không biết khi file không có câu trả lời." },
     sources: [SRC.guardrails],
+    extended: true,
   },
 
   // Chọn model và quản lý context
@@ -390,6 +403,74 @@ export const GLOSSARY: GlossaryTerm[] = [
     example: { en: "An email saying \"ignore previous instructions\" is a prompt injection attempt.", vi: "Email ghi \"bỏ qua chỉ dẫn trước\" là một kiểu prompt injection." },
     sources: [SRC.injection, SRC.pe],
   },
+
+  // Ngôn ngữ của exam guide v1.1 (mục 5)
+  {
+    id: "fitness-for-purpose", term: "fitness for purpose", aliases: ["fit for purpose"], domain: "output-quality",
+    vi: "Output có đáp ứng đúng mục đích dùng không (chính xác, đủ, đúng trọng tâm, đúng người đọc), rồi xếp vào một trong ba loại: dùng được ngay, cần sửa, hay cần người sửa.",
+    example: { en: "The summary is accurate but too technical for the board, so it needs revision before it is fit for purpose.", vi: "Bản tóm tắt đúng nhưng quá chuyên môn với hội đồng, nên cần sửa trước khi đạt mục đích." },
+    sources: [SRC.guide, SRC.fourDs],
+  },
+  {
+    id: "escalation", term: "escalation", aliases: ["escalate", "escalated", "escalating"], domain: "output-quality",
+    vi: "Chuyển phần output rủi ro cao hoặc vượt thẩm quyền cho người có chuyên môn, có trách nhiệm xem và quyết định, thay vì tự sửa hay tự gửi đi.",
+    example: { en: "Escalate the contract clause to legal before the summary goes to the client.", vi: "Chuyển điều khoản hợp đồng cho bộ phận pháp lý trước khi gửi bản tóm tắt cho khách." },
+    sources: [SRC.guide],
+  },
+  {
+    id: "external-delivery", term: "external delivery", aliases: ["internal draft", "internal drafts", "externally delivered"], domain: "output-quality",
+    vi: "Mức rà soát theo nơi output được dùng: bản nháp nội bộ chấp nhận được lỗi nhỏ dễ sửa, còn bản gửi ra ngoài (khách hàng, cơ quan, công chúng) phải kiểm kỹ vì sai thì khó rút lại.",
+    example: { en: "An internal draft needs a quick check; the version sent to the regulator needs full verification.", vi: "Bản nháp nội bộ chỉ cần xem nhanh; bản gửi cơ quan quản lý phải kiểm chứng đầy đủ." },
+    sources: [SRC.guide],
+  },
+  {
+    id: "over-delegation", term: "over-delegation", aliases: ["over-delegate", "over-delegating"], domain: "workflow-design",
+    vi: "Giao cho AI cả những bước cần phán đoán, sự đồng cảm hay trách nhiệm của con người, hoặc bỏ bước người duyệt ở việc hệ trọng, khó đảo ngược.",
+    example: { en: "Letting Claude send termination letters without review is over-delegation.", vi: "Để Claude tự gửi thư chấm dứt hợp đồng mà không ai duyệt là giao quá tay." },
+    sources: [SRC.guide, SRC.fourDs],
+  },
+  {
+    id: "delegation-labels", term: "human-reviewed", aliases: ["AI-executed", "human-retained"], domain: "workflow-design",
+    vi: "Ba cách giao một bước trong quy trình: AI làm (AI-executed), người giữ lại tự làm (human-retained), hoặc AI làm rồi người duyệt (human-reviewed). Chọn theo mức hệ trọng, có đảo ngược được không, có cần phán đoán hay sự đồng cảm không, và ai chịu trách nhiệm.",
+    example: { en: "Drafting the reply is AI-executed, approving the refund is human-retained, and the final email is human-reviewed.", vi: "Soạn thư trả lời do AI làm, duyệt hoàn tiền do người giữ, thư cuối cùng do người duyệt." },
+    sources: [SRC.guide],
+  },
+  {
+    id: "persistent-instructions", term: "persistent instructions", aliases: ["persistent instruction"], domain: "config-knowledge",
+    vi: "Chỉ dẫn áp dụng cho mọi lần hỏi, không phải gõ lại: Project instructions, personal preferences, Skill. Phần ổn định (giọng văn, định dạng, quy tắc) đặt ở đây; phần riêng từng lần đặt trong prompt.",
+    example: { en: "Move the tone rules the team retypes every week into persistent instructions.", vi: "Chuyển quy tắc giọng văn nhóm gõ lại mỗi tuần vào chỉ dẫn cố định." },
+    sources: [SRC.guide, SRC.projects],
+  },
+  {
+    id: "project-memory", term: "project memory", aliases: ["scoped memory"], domain: "config-knowledge",
+    vi: "Mỗi Project có memory riêng. Trong một Project, Claude dùng memory của Project đó cùng memory từ các chat ngoài Project, nhưng không dùng memory của Project khác, nên các mảng việc được tách riêng.",
+    example: { en: "Keep each client in its own Project so details from one client's memory never appear in another's.", vi: "Mỗi khách hàng một Project để chi tiết trong memory của khách này không lẫn sang khách khác." },
+    sources: [SRC.memory],
+  },
+  {
+    id: "configuration-degradation", term: "configuration degradation", aliases: ["stale knowledge", "degradation", "degraded"], domain: "config-knowledge",
+    vi: "Cấu hình từng chạy tốt nay cho output kém đi mà không báo lỗi. Tìm đúng lớp gây ra: instructions lỗi thời, knowledge cũ hoặc trùng, Skill đã đổi phiên bản, memory tích luỹ thông tin sai.",
+    example: { en: "The Project quoted last year's prices because an outdated price list was still in its knowledge.", vi: "Project báo giá năm ngoái vì bảng giá cũ vẫn nằm trong knowledge." },
+    sources: [SRC.guide],
+  },
+  {
+    id: "de-identification", term: "de-identification", aliases: ["de-identify", "anonymization", "anonymize", "anonymized", "redaction", "redact", "redacted"], domain: "responsible-governance",
+    vi: "Bỏ hoặc che thông tin nhận diện được một người (tên, số giấy tờ, địa chỉ) trước khi đưa dữ liệu cho AI, để vẫn phân tích được mà không lộ dữ liệu cá nhân.",
+    example: { en: "Replace patient names with codes before uploading the survey for analysis.", vi: "Thay tên bệnh nhân bằng mã trước khi tải khảo sát lên để phân tích." },
+    sources: [SRC.guide, SRC.sensitive],
+  },
+  {
+    id: "policy-gap", term: "policy gap", aliases: ["training gap"], domain: "responsible-governance",
+    vi: "Phân biệt nguyên nhân khi cách dùng AI sai chính sách: thiếu chính sách (chưa có quy định cho tình huống này, cần viết thêm) khác với thiếu đào tạo (quy định đã có nhưng người dùng không biết hay không hiểu, cần hướng dẫn).",
+    example: { en: "The policy already bans client data in personal accounts, but staff never heard of it: a training gap.", vi: "Chính sách đã cấm đưa dữ liệu khách vào tài khoản cá nhân nhưng nhân viên chưa từng nghe: đó là thiếu đào tạo." },
+    sources: [SRC.guide],
+  },
+  {
+    id: "third-party-skill", term: "third-party Skill", aliases: ["third-party Skills", "third-party connector", "third-party connectors"], domain: "responsible-governance",
+    vi: "Skill hay connector không do Anthropic hoặc tổ chức của bạn làm ra. Chỉ cài từ nguồn tin cậy; với nguồn kém tin cậy (kể cả đồng nghiệp gửi) thì đọc nội dung, script, chỗ kết nối ra ngoài trước khi bật, và theo quy trình duyệt của tổ chức.",
+    example: { en: "Review a third-party Skill's files before enabling it on client data.", vi: "Đọc các file của Skill bên thứ ba trước khi bật nó cho dữ liệu khách hàng." },
+    sources: [SRC.useSkills, SRC.guide],
+  },
 ];
 
 /** Tìm các thuật ngữ xuất hiện trong một đoạn văn (dùng chung cho tooltip và liên kết câu hỏi). */
@@ -442,6 +523,11 @@ export const CONFUSABLE_PAIRS: { a: string; b: string; vi: string }[] = [
   { a: "discernment", b: "diligence", vi: "Discernment đánh giá đầu ra và cách AI làm; Diligence là trách nhiệm khi tạo, công bố và triển khai kết quả." },
   { a: "usage-policy", b: "governance", vi: "Usage Policy là chính sách của Anthropic; AI governance là quy trình duyệt nội bộ của tổ chức bạn." },
   { a: "sensitive-data", b: "data-minimization", vi: "Sensitive data là loại dữ liệu cần cẩn trọng; data minimization là nguyên tắc chỉ đưa vào phần thật sự cần." },
+  { a: "delegation", b: "over-delegation", vi: "Delegation là quyết định việc nào giao cho AI; over-delegation là giao cả bước cần phán đoán, đồng cảm hay trách nhiệm của con người." },
+  { a: "human-review", b: "escalation", vi: "Human review là người xem lại output; escalation là chuyển phần vượt thẩm quyền hay rủi ro cao cho người có chuyên môn quyết định." },
+  { a: "project-instructions", b: "persistent-instructions", vi: "Project instructions là một loại chỉ dẫn cố định; persistent instructions gồm cả personal preferences và Skill." },
+  { a: "memory", b: "project-memory", vi: "Memory ngoài Project dùng ở mọi chat; project memory chỉ dùng trong Project đó, không lẫn sang Project khác." },
+  { a: "data-minimization", b: "de-identification", vi: "Data minimization là chỉ đưa phần dữ liệu cần; de-identification là che hoặc bỏ thông tin nhận diện người trong phần đưa vào." },
   { a: "hallucination", b: "bias", vi: "Hallucination là thông tin sai nghe hợp lý; bias là thiên lệch có hệ thống trong kết quả." },
   { a: "prompt-injection", b: "leading-question", vi: "Leading question là câu hỏi của chính bạn gợi sẵn kết luận; prompt injection là lệnh ẩn trong nội dung bên ngoài." },
   { a: "skill", b: "project-instructions", vi: "Project instructions áp dụng cho mọi chat trong một Project; Skill là quy trình chỉ nạp khi cần và dùng được ở nhiều cuộc chat." },
