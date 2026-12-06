@@ -5706,5 +5706,609 @@
       }
     ],
     "source": "ai"
+  },
+  {
+    "id": "ccao-f-ai-448",
+    "cert": "CCAO-F",
+    "domain": "output-quality",
+    "skill": "review-depth",
+    "type": "single",
+    "stem": {
+      "en": "Claude drafts a press release announcing a product recall, including affected batch numbers and safety instructions. How closely should the communications lead review it?",
+      "vi": "Claude soạn thông cáo báo chí về đợt thu hồi sản phẩm, có số lô bị ảnh hưởng và hướng dẫn an toàn. Trưởng nhóm truyền thông nên xem lại kỹ tới đâu?"
+    },
+    "options": [
+      {
+        "key": "A",
+        "en": "A quick skim for tone, since press releases follow a standard format.",
+        "vi": "Đọc lướt về giọng điệu, vì thông cáo theo khuôn chuẩn.",
+        "why": "Sai. Số lô và hướng dẫn an toàn sai có hậu quả nghiêm trọng."
+      },
+      {
+        "key": "B",
+        "en": "Have Claude check the batch numbers against its earlier draft. and fix any numbers that differ before the release goes out",
+        "vi": "Nhờ Claude đối chiếu số lô với bản nháp trước của nó. và sửa số nào lệch trước khi thông cáo được gửi cho báo chí và khách hàng",
+        "why": "Sai. AI tự kiểm không thay cho đối chiếu nguồn."
+      },
+      {
+        "key": "C",
+        "en": "Verify every batch number and instruction against the quality team's records, and get sign-off from safety and legal.",
+        "vi": "Đối chiếu từng số lô và hướng dẫn với hồ sơ của nhóm chất lượng, và lấy xác nhận của bộ phận an toàn và pháp chế.",
+        "why": "Đúng. Công khai, liên quan an toàn: xem kỹ và chuyển người có thẩm quyền duyệt."
+      },
+      {
+        "key": "D",
+        "en": "Publish it now and correct any errors in a follow-up release.",
+        "vi": "Đăng ngay và sửa lỗi trong thông cáo tiếp theo.",
+        "why": "Sai. Lỗi về an toàn khó rút lại."
+      }
+    ],
+    "answer": [
+      "C"
+    ],
+    "keywords": [
+      {
+        "stem": "product recall",
+        "option": "get sign-off from safety and legal"
+      }
+    ],
+    "tip": "Nội dung công khai liên quan an toàn: kiểm từng chi tiết với nguồn và chuyển người có thẩm quyền.",
+    "asks": "Xác định mức xem lại và chuyển cấp.",
+    "lessonRef": "responsible-use/human-oversight",
+    "trapTags": [
+      "ai-self-check",
+      "remove-human-review"
+    ],
+    "sources": [
+      {
+        "title": "CCAO-F Exam Guide v1.1",
+        "url": "https://cc.sj-cdn.net/instructor/6nizmqk8tpzpfjvt6qmmav7rh/public/1794946609/Claude_Certified_Associate_-_Foundations_Exam_Guide_Updated_Dec_7.pdf"
+      }
+    ],
+    "source": "ai"
+  },
+  {
+    "id": "ccao-f-ai-449",
+    "cert": "CCAO-F",
+    "domain": "output-quality",
+    "skill": "review-depth",
+    "type": "single",
+    "stem": {
+      "en": "While reviewing a Claude-drafted client email, an account manager notices it commits to a delivery date she is not authorized to promise. What should she do?",
+      "vi": "Khi xem lại email gửi khách do Claude soạn, một quản lý tài khoản thấy email cam kết ngày giao hàng mà cô không có quyền hứa. Cô nên làm gì?"
+    },
+    "options": [
+      {
+        "key": "A",
+        "en": "Escalate to the person who can approve the date, and hold the email until confirmed.",
+        "vi": "Chuyển lên người có quyền duyệt ngày giao, và giữ email lại tới khi được xác nhận.",
+        "why": "Đúng. Vượt thẩm quyền thì escalate trước khi gửi."
+      },
+      {
+        "key": "B",
+        "en": "Send it, since the client will appreciate a firm date.",
+        "vi": "Gửi luôn, vì khách sẽ thích ngày giao cụ thể.",
+        "why": "Sai. Hứa vượt thẩm quyền."
+      },
+      {
+        "key": "C",
+        "en": "Ask Claude whether the date is realistic, and send if it agrees.",
+        "vi": "Hỏi Claude ngày đó có khả thi không, gửi nếu nó đồng ý.",
+        "why": "Sai. Claude không có thẩm quyền hay dữ liệu vận hành."
+      },
+      {
+        "key": "D",
+        "en": "Delete the date and send the email without mentioning delivery at all.",
+        "vi": "Xoá ngày giao và gửi email không nhắc gì tới giao hàng.",
+        "why": "Sai. Né vấn đề, khách vẫn cần thông tin."
+      }
+    ],
+    "answer": [
+      "A"
+    ],
+    "keywords": [
+      {
+        "stem": "not authorized to promise",
+        "option": "Escalate to the person who can approve"
+      }
+    ],
+    "tip": "Output vượt thẩm quyền của mình: escalate, giữ lại tới khi có người duyệt.",
+    "asks": "Nhận ra lúc cần chuyển cấp.",
+    "lessonRef": "responsible-use/human-oversight",
+    "trapTags": [
+      "ai-self-check",
+      "partial-fix"
+    ],
+    "sources": [
+      {
+        "title": "CCAO-F Exam Guide v1.1",
+        "url": "https://cc.sj-cdn.net/instructor/6nizmqk8tpzpfjvt6qmmav7rh/public/1794946609/Claude_Certified_Associate_-_Foundations_Exam_Guide_Updated_Dec_7.pdf"
+      }
+    ],
+    "source": "ai"
+  },
+  {
+    "id": "ccao-f-ai-450",
+    "cert": "CCAO-F",
+    "domain": "output-quality",
+    "skill": "review-depth",
+    "type": "single",
+    "stem": {
+      "en": "Which situation is the clearest case for escalating a Claude-assisted output instead of approving it yourself?",
+      "vi": "Tình huống nào rõ nhất là nên chuyển cấp output có Claude hỗ trợ thay vì tự duyệt?"
+    },
+    "options": [
+      {
+        "key": "A",
+        "en": "An internal meeting summary has a typo in one attendee's name.",
+        "vi": "Biên bản họp nội bộ sai chính tả tên một người dự.",
+        "why": "Sai. Lỗi nhỏ, tự sửa được."
+      },
+      {
+        "key": "B",
+        "en": "A draft reply to a customer uses a slightly informal greeting. that some customers may find too casual for the topic",
+        "vi": "Bản nháp trả lời khách có lời chào hơi thân mật. mà một số khách hàng có thể thấy quá xuề xoà so với chủ đề đang trao đổi",
+        "why": "Sai. Chỉnh giọng điệu, tự xử lý được."
+      },
+      {
+        "key": "C",
+        "en": "A team newsletter draft is longer than usual.",
+        "vi": "Bản nháp bản tin nhóm dài hơn thường lệ.",
+        "why": "Sai. Không cần chuyển cấp."
+      },
+      {
+        "key": "D",
+        "en": "A draft response to a regulator interprets a legal requirement in a way you are not qualified to judge.",
+        "vi": "Bản nháp trả lời cơ quan quản lý diễn giải một yêu cầu pháp lý theo cách bạn không đủ chuyên môn để đánh giá.",
+        "why": "Đúng. Vượt chuyên môn và có hệ quả pháp lý: chuyển người đủ chuyên môn."
+      }
+    ],
+    "answer": [
+      "D"
+    ],
+    "keywords": [
+      {
+        "stem": "escalating",
+        "option": "not qualified to judge"
+      }
+    ],
+    "tip": "Chuyển cấp khi vượt chuyên môn hoặc thẩm quyền, nhất là có hệ quả pháp lý.",
+    "asks": "Phân biệt tự duyệt và chuyển cấp.",
+    "lessonRef": "responsible-use/human-oversight",
+    "trapTags": [
+      "excessive-review"
+    ],
+    "sources": [
+      {
+        "title": "CCAO-F Exam Guide v1.1",
+        "url": "https://cc.sj-cdn.net/instructor/6nizmqk8tpzpfjvt6qmmav7rh/public/1794946609/Claude_Certified_Associate_-_Foundations_Exam_Guide_Updated_Dec_7.pdf"
+      }
+    ],
+    "source": "ai"
+  },
+  {
+    "id": "ccao-f-ai-451",
+    "cert": "CCAO-F",
+    "domain": "output-quality",
+    "skill": "review-depth",
+    "type": "single",
+    "stem": {
+      "en": "A team uses Claude to tag 2,000 support tickets by topic for a monthly trend chart. Tags are rarely wrong and a few errors barely change the chart. What review level fits?",
+      "vi": "Một nhóm dùng Claude gắn nhãn chủ đề cho 2.000 phiếu hỗ trợ để vẽ biểu đồ xu hướng hằng tháng. Nhãn hiếm khi sai và vài lỗi gần như không đổi biểu đồ. Mức xem lại nào phù hợp?"
+    },
+    "options": [
+      {
+        "key": "A",
+        "en": "Review every ticket's tag before building the chart.",
+        "vi": "Xem lại nhãn của từng phiếu trước khi vẽ biểu đồ.",
+        "why": "Sai. Quá mức so với rủi ro."
+      },
+      {
+        "key": "B",
+        "en": "Check a random sample each month and investigate if the error rate rises.",
+        "vi": "Kiểm mẫu ngẫu nhiên hằng tháng, tìm hiểu nếu tỷ lệ lỗi tăng.",
+        "why": "Đúng. Rủi ro thấp, khối lượng lớn: kiểm mẫu và theo dõi."
+      },
+      {
+        "key": "C",
+        "en": "No review at all, since the chart is only for internal use.",
+        "vi": "Không xem lại gì, vì biểu đồ chỉ dùng nội bộ.",
+        "why": "Sai. Vẫn cần kiểm mẫu để phát hiện lỗi hệ thống."
+      },
+      {
+        "key": "D",
+        "en": "Have a second person independently re-tag all tickets for comparison. later",
+        "vi": "Để người thứ hai tự gắn nhãn lại toàn bộ phiếu để so sánh. sau đó",
+        "why": "Sai. Tốn công không tương xứng."
+      }
+    ],
+    "answer": [
+      "B"
+    ],
+    "keywords": [
+      {
+        "stem": "barely change the chart",
+        "option": "random sample"
+      }
+    ],
+    "tip": "Khối lượng lớn, rủi ro thấp: kiểm mẫu ngẫu nhiên và theo dõi tỷ lệ lỗi.",
+    "asks": "Chọn mức xem lại cho việc hàng loạt.",
+    "lessonRef": "responsible-use/human-oversight",
+    "trapTags": [
+      "excessive-review",
+      "remove-human-review"
+    ],
+    "sources": [
+      {
+        "title": "CCAO-F Exam Guide v1.1",
+        "url": "https://cc.sj-cdn.net/instructor/6nizmqk8tpzpfjvt6qmmav7rh/public/1794946609/Claude_Certified_Associate_-_Foundations_Exam_Guide_Updated_Dec_7.pdf"
+      }
+    ],
+    "source": "ai"
+  },
+  {
+    "id": "ccao-f-ai-452",
+    "cert": "CCAO-F",
+    "domain": "output-quality",
+    "skill": "review-depth",
+    "type": "multi",
+    "stem": {
+      "en": "A paralegal reviews a Claude summary of a deposition. Which TWO parts deserve the closest check? (Choose two.)",
+      "vi": "Một trợ lý luật sư xem lại bản tóm tắt lời khai do Claude tạo. HAI phần nào cần kiểm kỹ nhất? (Chọn hai.)"
+    },
+    "options": [
+      {
+        "key": "A",
+        "en": "Direct quotations attributed to the witness.",
+        "vi": "Các câu trích dẫn gán cho nhân chứng.",
+        "why": "Đúng. Trích sai lời khai có hệ quả pháp lý."
+      },
+      {
+        "key": "B",
+        "en": "The order of section headings in the summary.",
+        "vi": "Thứ tự các tiêu đề mục trong bản tóm tắt.",
+        "why": "Sai. Ít rủi ro."
+      },
+      {
+        "key": "C",
+        "en": "Dates and times of the events described.",
+        "vi": "Ngày giờ của các sự kiện được mô tả.",
+        "why": "Đúng. Chi tiết cụ thể dễ sai và quan trọng."
+      },
+      {
+        "key": "D",
+        "en": "Whether the summary uses bullet points or paragraphs.",
+        "vi": "Bản tóm tắt dùng gạch đầu dòng hay đoạn văn.",
+        "why": "Sai. Định dạng không ảnh hưởng nội dung."
+      }
+    ],
+    "answer": [
+      "A",
+      "C"
+    ],
+    "keywords": [
+      {
+        "stem": "closest check",
+        "option": "Direct quotations"
+      },
+      {
+        "stem": "deposition",
+        "option": "Dates and times"
+      }
+    ],
+    "tip": "Tập trung xem kỹ trích dẫn và chi tiết cụ thể (ngày, số) vì dễ sai và hậu quả lớn.",
+    "asks": "Chọn phần cần kiểm kỹ.",
+    "lessonRef": "responsible-use/human-oversight",
+    "trapTags": [
+      "plausible-but-unrelated"
+    ],
+    "sources": [
+      {
+        "title": "CCAO-F Exam Guide v1.1",
+        "url": "https://cc.sj-cdn.net/instructor/6nizmqk8tpzpfjvt6qmmav7rh/public/1794946609/Claude_Certified_Associate_-_Foundations_Exam_Guide_Updated_Dec_7.pdf"
+      }
+    ],
+    "source": "ai"
+  },
+  {
+    "id": "ccao-f-ai-453",
+    "cert": "CCAO-F",
+    "domain": "output-quality",
+    "skill": "review-depth",
+    "type": "single",
+    "stem": {
+      "en": "A junior analyst is unsure whether a Claude-generated market-size figure in a client deck is right but has no way to verify it before the meeting in an hour. What is the best action?",
+      "vi": "Một chuyên viên mới không chắc con số quy mô thị trường do Claude tạo trong bộ slide gửi khách có đúng không, nhưng không có cách kiểm trước cuộc họp trong một giờ nữa. Hành động tốt nhất là gì?"
+    },
+    "options": [
+      {
+        "key": "A",
+        "en": "Keep the figure, since removing it would weaken the deck.",
+        "vi": "Giữ con số, vì bỏ đi sẽ làm bộ slide yếu hơn.",
+        "why": "Sai. Trình bày số chưa kiểm cho khách là rủi ro."
+      },
+      {
+        "key": "B",
+        "en": "Replace it with a rounder number that sounds more reasonable.",
+        "vi": "Thay bằng số tròn nghe hợp lý hơn.",
+        "why": "Sai. Tự bịa số khác."
+      },
+      {
+        "key": "C",
+        "en": "Flag it to the engagement lead, and remove it or label it as unverified until checked.",
+        "vi": "Báo cho trưởng dự án, và bỏ số đó hoặc ghi rõ chưa kiểm chứng tới khi kiểm xong.",
+        "why": "Đúng. Không kiểm được thì chuyển cấp và không trình bày như sự thật."
+      },
+      {
+        "key": "D",
+        "en": "Ask Claude to confirm the figure and keep it if Claude says it is correct. before the meeting",
+        "vi": "Nhờ Claude xác nhận và giữ nếu Claude nói đúng. trước khi bước vào cuộc họp với khách",
+        "why": "Sai. AI tự xác nhận không phải kiểm chứng."
+      }
+    ],
+    "answer": [
+      "C"
+    ],
+    "keywords": [
+      {
+        "stem": "no way to verify it",
+        "option": "Flag it to the engagement lead"
+      }
+    ],
+    "tip": "Không kiểm được trước khi dùng: báo người phụ trách, bỏ hoặc ghi rõ chưa kiểm.",
+    "asks": "Xử lý output không kiểm được kịp.",
+    "lessonRef": "responsible-use/human-oversight",
+    "trapTags": [
+      "ai-self-check",
+      "remove-human-review"
+    ],
+    "sources": [
+      {
+        "title": "CCAO-F Exam Guide v1.1",
+        "url": "https://cc.sj-cdn.net/instructor/6nizmqk8tpzpfjvt6qmmav7rh/public/1794946609/Claude_Certified_Associate_-_Foundations_Exam_Guide_Updated_Dec_7.pdf"
+      }
+    ],
+    "source": "ai"
+  },
+  {
+    "id": "ccao-f-ai-454",
+    "cert": "CCAO-F",
+    "domain": "output-quality",
+    "skill": "output-adaptation",
+    "type": "single",
+    "stem": {
+      "en": "A data analyst needs Claude's analysis of quarterly sales to be imported into the company's dashboard tool, which accepts CSV files. Which output format should she request?",
+      "vi": "Một chuyên viên dữ liệu cần đưa phân tích doanh số quý của Claude vào công cụ dashboard của công ty, công cụ nhận tệp CSV. Cô nên yêu cầu định dạng output nào?"
+    },
+    "options": [
+      {
+        "key": "A",
+        "en": "A narrative summary in prose with the figures described in sentences.",
+        "vi": "Tóm tắt bằng văn xuôi, số liệu mô tả trong câu.",
+        "why": "Sai. Công cụ không nhập được văn xuôi."
+      },
+      {
+        "key": "B",
+        "en": "A CSV with clearly named columns matching the dashboard's expected fields.",
+        "vi": "Tệp CSV có tên cột rõ ràng, khớp với các trường dashboard cần.",
+        "why": "Đúng. Đúng định dạng hệ thống đích nhận."
+      },
+      {
+        "key": "C",
+        "en": "A slide deck with one chart per region for each product line in the quarterly sales.",
+        "vi": "Bộ slide với mỗi vùng một biểu đồ cho từng dòng sản phẩm trong doanh số quý.",
+        "why": "Sai. Hợp trình bày, không hợp nhập dữ liệu."
+      },
+      {
+        "key": "D",
+        "en": "An artifact with an interactive chart.",
+        "vi": "Một artifact có biểu đồ tương tác.",
+        "why": "Sai. Không đưa được vào dashboard."
+      }
+    ],
+    "answer": [
+      "B"
+    ],
+    "keywords": [
+      {
+        "stem": "accepts CSV files",
+        "option": "A CSV with clearly named columns"
+      }
+    ],
+    "tip": "Output đưa vào hệ thống khác: chọn định dạng có cấu trúc hệ thống đó nhận.",
+    "asks": "Chọn định dạng cho hệ thống đích.",
+    "lessonRef": "prompting/audience-and-context",
+    "trapTags": [
+      "wrong-feature"
+    ],
+    "sources": [
+      {
+        "title": "CCAO-F Exam Guide v1.1",
+        "url": "https://cc.sj-cdn.net/instructor/6nizmqk8tpzpfjvt6qmmav7rh/public/1794946609/Claude_Certified_Associate_-_Foundations_Exam_Guide_Updated_Dec_7.pdf"
+      }
+    ],
+    "source": "ai"
+  },
+  {
+    "id": "ccao-f-ai-455",
+    "cert": "CCAO-F",
+    "domain": "output-quality",
+    "skill": "output-adaptation",
+    "type": "single",
+    "stem": {
+      "en": "A customer success manager needs the same product-update information for three audiences: engineers, account managers, and customers. What is the best approach with Claude?",
+      "vi": "Một quản lý chăm sóc khách hàng cần cùng thông tin cập nhật sản phẩm cho ba nhóm người đọc: kỹ sư, quản lý tài khoản và khách hàng. Cách tốt nhất khi dùng Claude là gì?"
+    },
+    "options": [
+      {
+        "key": "A",
+        "en": "Write one version and send it to all three groups to keep the message consistent., so nobody receives conflicting information",
+        "vi": "Viết một bản và gửi cả ba nhóm để thông điệp nhất quán., để không nhóm nào nhận được thông tin lệch nhau hay mâu thuẫn",
+        "why": "Sai. Một bản không hợp cả ba nhóm."
+      },
+      {
+        "key": "B",
+        "en": "Ask Claude for the most technical version so nobody misses details.",
+        "vi": "Nhờ Claude viết bản kỹ thuật nhất để không ai bỏ lỡ chi tiết.",
+        "why": "Sai. Khách và quản lý tài khoản khó đọc."
+      },
+      {
+        "key": "C",
+        "en": "Ask Claude for three versions from the same facts, each focused on what that audience needs to know and do.",
+        "vi": "Nhờ Claude viết ba bản từ cùng dữ kiện, mỗi bản tập trung vào điều nhóm đó cần biết và cần làm.",
+        "why": "Đúng. Cùng dữ kiện, điều chỉnh theo người đọc."
+      },
+      {
+        "key": "D",
+        "en": "Send only the customer version, since it is the simplest to understand.",
+        "vi": "Chỉ gửi bản cho khách, vì dễ hiểu nhất.",
+        "why": "Sai. Kỹ sư thiếu chi tiết cần thiết."
+      }
+    ],
+    "answer": [
+      "C"
+    ],
+    "keywords": [
+      {
+        "stem": "three audiences",
+        "option": "three versions from the same facts"
+      }
+    ],
+    "tip": "Nhiều người đọc: cùng dữ kiện, mỗi bản theo nhu cầu của từng nhóm.",
+    "asks": "Điều chỉnh một nội dung cho nhiều người đọc.",
+    "lessonRef": "prompting/audience-and-context",
+    "trapTags": [
+      "partial-fix"
+    ],
+    "sources": [
+      {
+        "title": "CCAO-F Exam Guide v1.1",
+        "url": "https://cc.sj-cdn.net/instructor/6nizmqk8tpzpfjvt6qmmav7rh/public/1794946609/Claude_Certified_Associate_-_Foundations_Exam_Guide_Updated_Dec_7.pdf"
+      }
+    ],
+    "source": "ai"
+  },
+  {
+    "id": "ccao-f-ai-456",
+    "cert": "CCAO-F",
+    "domain": "output-quality",
+    "skill": "output-adaptation",
+    "type": "single",
+    "stem": {
+      "en": "A team lead asks Claude for a reusable onboarding checklist that new hires will open, tick off, and that she will keep refining over several weeks. Which output fits best?",
+      "vi": "Một trưởng nhóm nhờ Claude làm checklist hội nhập dùng lại được, nhân viên mới sẽ mở ra, đánh dấu, và cô sẽ chỉnh dần trong vài tuần. Output nào phù hợp nhất?"
+    },
+    "options": [
+      {
+        "key": "A",
+        "en": "An artifact she can edit over time and share with new hires.",
+        "vi": "Một artifact cô có thể chỉnh dần và chia sẻ cho nhân viên mới.",
+        "why": "Đúng. Nội dung độc lập, dùng lại, chỉnh nhiều lượt và chia sẻ."
+      },
+      {
+        "key": "B",
+        "en": "A short answer in the chat that she copies into an email each time.",
+        "vi": "Câu trả lời ngắn trong chat mà cô chép vào email mỗi lần.",
+        "why": "Sai. Khó dùng lại và cập nhật."
+      },
+      {
+        "key": "C",
+        "en": "A CSV file of tasks for import into a database.",
+        "vi": "Tệp CSV các việc để nhập vào cơ sở dữ liệu.",
+        "why": "Sai. Không có hệ thống nào cần nhập."
+      },
+      {
+        "key": "D",
+        "en": "A long prose explanation of why onboarding matters, with research on retention.",
+        "vi": "Bài văn dài giải thích vì sao hội nhập quan trọng, kèm nghiên cứu về giữ chân nhân viên.",
+        "why": "Sai. Không phải checklist dùng được."
+      }
+    ],
+    "answer": [
+      "A"
+    ],
+    "keywords": [
+      {
+        "stem": "keep refining",
+        "option": "edit over time"
+      }
+    ],
+    "tip": "Nội dung dùng lại, chỉnh nhiều lượt và chia sẻ: artifact.",
+    "asks": "Chọn định dạng output theo cách dùng.",
+    "lessonRef": "prompting/audience-and-context",
+    "trapTags": [
+      "wrong-feature",
+      "plausible-but-unrelated"
+    ],
+    "sources": [
+      {
+        "title": "CCAO-F Exam Guide v1.1",
+        "url": "https://cc.sj-cdn.net/instructor/6nizmqk8tpzpfjvt6qmmav7rh/public/1794946609/Claude_Certified_Associate_-_Foundations_Exam_Guide_Updated_Dec_7.pdf"
+      },
+      {
+        "title": "What are artifacts and how do I use them?",
+        "url": "https://support.claude.com/en/articles/17153992-what-are-artifacts-and-how-do-i-use-them"
+      }
+    ],
+    "source": "ai"
+  },
+  {
+    "id": "ccao-f-ai-457",
+    "cert": "CCAO-F",
+    "domain": "output-quality",
+    "skill": "output-adaptation",
+    "type": "single",
+    "stem": {
+      "en": "A researcher has a detailed Claude-written literature review for academics. She now needs to brief a city council, whose members have five minutes per item. What should she ask Claude for?",
+      "vi": "Một nhà nghiên cứu có bản tổng quan tài liệu chi tiết do Claude viết cho giới học thuật. Giờ cô cần trình bày cho hội đồng thành phố, mỗi mục chỉ có năm phút. Cô nên nhờ Claude điều gì?"
+    },
+    "options": [
+      {
+        "key": "A",
+        "en": "A shorter version with the same academic terms and full citations.",
+        "vi": "Bản ngắn hơn, giữ thuật ngữ học thuật và đầy đủ trích dẫn.",
+        "why": "Sai. Vẫn viết cho người đọc học thuật."
+      },
+      {
+        "key": "B",
+        "en": "A plain-language brief: the main finding, what it means for the city, and the decision options.",
+        "vi": "Bản ngắn bằng ngôn ngữ thường: phát hiện chính, ý nghĩa với thành phố, và các phương án quyết định.",
+        "why": "Đúng. Hợp người nghe, thời lượng và mục đích ra quyết định."
+      },
+      {
+        "key": "C",
+        "en": "The full review, so council members can read what interests them.",
+        "vi": "Toàn bộ bản tổng quan, để thành viên đọc phần mình quan tâm.",
+        "why": "Sai. Quá dài cho năm phút."
+      },
+      {
+        "key": "D",
+        "en": "A list of all the sources so the council can verify the research itself.",
+        "vi": "Danh sách mọi nguồn để hội đồng tự kiểm nghiên cứu.",
+        "why": "Sai. Không giúp ra quyết định trong năm phút."
+      }
+    ],
+    "answer": [
+      "B"
+    ],
+    "keywords": [
+      {
+        "stem": "five minutes per item",
+        "option": "a plain-language brief"
+      }
+    ],
+    "tip": "Đổi người đọc và thời lượng: ngôn ngữ thường, ý chính, ý nghĩa, phương án quyết định.",
+    "asks": "Điều chỉnh output học thuật cho người ra quyết định.",
+    "lessonRef": "prompting/audience-and-context",
+    "trapTags": [
+      "partial-fix"
+    ],
+    "sources": [
+      {
+        "title": "CCAO-F Exam Guide v1.1",
+        "url": "https://cc.sj-cdn.net/instructor/6nizmqk8tpzpfjvt6qmmav7rh/public/1794946609/Claude_Certified_Associate_-_Foundations_Exam_Guide_Updated_Dec_7.pdf"
+      }
+    ],
+    "source": "ai"
   }
 ]
