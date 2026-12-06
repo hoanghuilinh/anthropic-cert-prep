@@ -10,7 +10,7 @@ Dành cho một phiên Claude Code mới (máy khác hoặc tài khoản khác),
   - **Thi thử:** 20 câu / 25 phút hoặc 40 câu / 50 phút, mốc tham khảo 70%. Chia câu theo tỷ lệ domain đích (`weight` trong `src/data/certs.ts`), xáo thứ tự đáp án từng câu.
   - **Ôn câu sai:** lặp lại ngắt quãng 1/3/7 ngày.
   - **Lộ trình** 4 giai đoạn (thiết lập 3 câu hỏi), thẻ **Hôm nay** ở Trang chủ.
-  - **Flashcard** 53 thẻ thuật ngữ, vào là học ngay (không lịch ôn), **Bài học** (29 bài, 3–5 phút), **Thuật ngữ** (53).
+  - **Flashcard** 53 thẻ thuật ngữ, vào là học ngay (không lịch ôn), lọc được thẻ "Chưa nắm"; **Bài học** (29 bài, 3–5 phút); **Thuật ngữ** (53, có "Đừng nhầm với" và đánh dấu "Chưa nắm").
   - **Thống kê:** mức sẵn sàng, có công thức minh bạch.
   - Tiến độ học lưu ở localStorage.
 - Bộ lọc bộ đề (`SetPicker`) có ở Luyện tập, Thi thử, Ôn câu sai và Thống kê. Lựa chọn dùng chung giữa các trang; lịch sử thi ghi lại bộ đề.
@@ -49,6 +49,10 @@ Cách làm hiện tại: mỗi việc một nhánh `claude/<chủ đề>-<số>`
 | #12 | Flashcard làm lại: bỏ lượt học, lịch ôn và tự chấm; lọc domain, mặt trước Thuật ngữ / Nghĩa, thứ tự Mặc định / Xáo thẻ, danh sách thẻ, vuốt trên màn hình cảm ứng. Thứ tự A–Z dùng chung với Thuật ngữ (`src/lib/terms.ts`); trang Thuật ngữ có nút "Lật thẻ này". Bỏ huy hiệu thẻ đến hạn ở thanh bên, Trang chủ, Hôm nay. |
 | #13 | Thi thử: ô ngôn ngữ cạnh ô bộ đề (lưới 2 cột), nút "Bắt đầu" đứng riêng. |
 | #14 | `Select` dùng chung: nhãn dài rút gọn bằng "…", chevron luôn hiện, `title` là nhãn đầy đủ (sửa ở `ui/select.tsx`). |
+| #15, #16 | Ôn câu sai, Thống kê: ô bộ đề trong lưới 2 cột; khoảng cách giữa các khối `gap-6`. |
+| #17 | Thuật ngữ: bỏ "Lật thẻ này" và "Có trong N câu"; chế độ Gọn / Chi tiết, chỉ mục A–Z, tô chữ khớp khi tìm, dòng "Đừng nhầm với" (`CONFUSABLE_PAIRS` trong `src/data/glossary.ts`), đánh dấu "Chưa nắm" (`terms:weak`, lọc ở Thuật ngữ và Flashcard). Bỏ footer; miễn trừ ngắn ở chân thanh bên. Mô tả trang nói rõ quy tắc viết hoa thuật ngữ (giữ cách viết trong đề). |
+| #18 | `WeakToggle`, `Confusables`, `useWeakTerms` dùng chung (`src/components/WeakTerm.tsx`); "Thuật ngữ liên quan" cuối bài học có định nghĩa, "Đừng nhầm với", "Chưa nắm"; thẻ Hôm nay có việc phụ "Ôn N thuật ngữ chưa nắm" (Flashcard `?filter=weak`). |
+| PR kế tiếp | Popup thuật ngữ trong câu hỏi có "Đừng nhầm với" và "Chưa nắm"; thêm 12 cặp dễ nhầm (34 cặp, 52/53 thuật ngữ có cặp, trừ AI Fluency); `PageHeader` giữ nút bên phải khi mô tả dài. |
 
 Quy tắc thanh công cụ (lưới cột bằng nhau) và vị trí nút sang trang liên quan đã ghi ở mục 5, 6 của `docs/ui-rules.md`; ô bộ đề đứng một mình (Ôn câu sai, Thống kê) cũng đặt trong lưới 2 cột.
 
