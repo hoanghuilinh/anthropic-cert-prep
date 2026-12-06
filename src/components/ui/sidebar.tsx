@@ -473,9 +473,7 @@ const sidebarMenuButtonVariants = cva(
   {
     variants: {
       variant: {
-        // Hover (sáng): nền trắng nổi lên kèm bóng nhẹ, rõ hơn nền xám trên thanh bên xám nhạt. Tối: giữ nền accent (bóng không thấy trên nền tối).
-        default:
-          "transition-[width,height,padding,background-color,box-shadow] hover:bg-background hover:shadow-sm hover:text-sidebar-accent-foreground active:bg-background data-open:hover:bg-background dark:hover:bg-sidebar-accent dark:hover:shadow-none dark:active:bg-sidebar-accent dark:data-open:hover:bg-sidebar-accent",
+        default: "hover:bg-sidebar-accent hover:text-sidebar-accent-foreground",
         outline:
           "bg-background shadow-[0_0_0_1px_hsl(var(--sidebar-border))] hover:bg-sidebar-accent hover:text-sidebar-accent-foreground hover:shadow-[0_0_0_1px_hsl(var(--sidebar-accent))]",
       },

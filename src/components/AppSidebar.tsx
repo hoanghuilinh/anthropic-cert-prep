@@ -48,7 +48,7 @@ function CertSwitcher({ section, cert }: { section: string; cert: string }) {
         <Tooltip>
           <TooltipTrigger asChild>
             <DropdownMenuTrigger asChild>
-              <SidebarMenuButton size="lg" aria-label={`Chứng chỉ: ${current.code}. Đổi chứng chỉ`} className="data-open:bg-background data-open:shadow-sm dark:data-open:bg-sidebar-accent dark:data-open:shadow-none">
+              <SidebarMenuButton size="lg" aria-label={`Chứng chỉ: ${current.code}. Đổi chứng chỉ`} className="data-open:bg-sidebar-accent">
                 <CertLogo code={current.code} />
                 <span className="flex min-w-0 flex-1 flex-col leading-tight">
                   <span className="truncate font-medium">{current.code}</span>
@@ -101,9 +101,12 @@ function CertSwitcher({ section, cert }: { section: string; cert: string }) {
   );
 }
 
-/** Mục đang mở: nổi lên như một thẻ (nền background, viền mảnh), đủ rõ ở cả sáng và tối mà không dùng chữ amber. */
+/**
+ * Mục đang mở: nổi lên như một thẻ (nền background, viền mảnh), đủ rõ ở cả sáng và tối mà không dùng chữ amber.
+ * Rê chuột lên mục đang mở: vẫn nền trắng, bóng đậm hơn (mục chưa mở thì hover nền xám như cũ). Tối: giữ nền accent.
+ */
 const activeItem =
-  "data-active:bg-background data-active:shadow-xs data-active:ring-1 data-active:ring-sidebar-border dark:data-active:bg-sidebar-accent";
+  "transition-[width,height,padding,box-shadow] data-active:bg-background data-active:shadow-xs data-active:ring-1 data-active:ring-sidebar-border data-active:hover:bg-background data-active:hover:shadow-md dark:data-active:bg-sidebar-accent dark:data-active:hover:bg-sidebar-accent dark:data-active:hover:shadow-none";
 
 function NavLink({ item, cert, active, due }: { item: NavItem; cert: string; active: boolean; due: number | null }) {
   const { setOpenMobile } = useSidebar();

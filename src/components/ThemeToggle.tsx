@@ -1,7 +1,7 @@
 "use client";
 
 import { useSyncExternalStore } from "react";
-import { Monitor, Moon, Sun, type LucideIcon } from "lucide-react";
+import { Moon, Sun, type LucideIcon } from "lucide-react";
 import { useTheme } from "next-themes";
 import { SidebarMenuButton, SidebarMenuItem } from "@/components/ui/sidebar.tsx";
 import { ToggleGroup, ToggleGroupItem } from "@/components/ui/toggle-group.tsx";
@@ -9,7 +9,6 @@ import { ToggleGroup, ToggleGroupItem } from "@/components/ui/toggle-group.tsx";
 const OPTIONS: { value: string; label: string; hint: string; icon: LucideIcon }[] = [
   { value: "light", label: "Sáng", hint: "Giao diện sáng", icon: Sun },
   { value: "dark", label: "Tối", hint: "Giao diện tối", icon: Moon },
-  { value: "system", label: "Tự động", hint: "Theo hệ điều hành", icon: Monitor },
 ];
 
 const noop = () => () => {};
@@ -17,11 +16,11 @@ const noop = () => () => {};
 const useMounted = () => useSyncExternalStore(noop, () => true, () => false);
 
 /**
- * Giao diện sáng / tối / theo hệ điều hành, ở chân thanh bên: dải chọn kiểu tab (nền muted, mục đang chọn là
+ * Giao diện sáng / tối (mặc định sáng, next-themes nhớ lựa chọn gần nhất), ở chân thanh bên: dải chọn kiểu tab (nền muted, mục đang chọn là
  * viên trắng nổi lên). Thanh bên thu gọn thì thay bằng một nút icon bấm để đổi sáng / tối.
  */
 export function ThemeToggle() {
-  const { theme, resolvedTheme, setTheme } = useTheme();
+  const { theme, setTheme } = useTheme();
   const mounted = useMounted();
   return (
     <SidebarMenuItem>
@@ -29,7 +28,7 @@ export function ThemeToggle() {
         type="single"
         spacing={0.5}
         aria-label="Giao diện"
-        value={mounted ? (theme ?? "system") : ""}
+        value={mounted ? (theme === "dark" ? "dark" : "light") : ""}
         onValueChange={(v) => v && setTheme(v)}
         className="w-full rounded-2xl bg-muted p-0.5 group-data-[collapsible=icon]:hidden"
       >
@@ -49,7 +48,7 @@ export function ThemeToggle() {
       <SidebarMenuButton
         tooltip="Sáng / tối"
         aria-label="Đổi giao diện sáng / tối"
-        onClick={() => setTheme(resolvedTheme === "dark" ? "light" : "dark")}
+        onClick={() => setTheme(theme === "dark" ? "light" : "dark")}
         className="hidden group-data-[collapsible=icon]:flex"
       >
         <Moon className="dark:hidden" aria-hidden />

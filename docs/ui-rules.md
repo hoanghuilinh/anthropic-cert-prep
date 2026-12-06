@@ -20,7 +20,7 @@ Nền tảng: **shadcn/ui + Tailwind CSS v4**, preset `b1HXwyDE8` ([xem preset](
 - Component shadcn: `src/components/ui/`. Thêm bằng `npx shadcn@latest add <tên>`, không chép tay. Được sửa trong `ui/` để thêm variant dùng chung (ví dụ `success` của Badge); ghi lại trong mục 4.
 - Component của app: `src/components/`. Ghép class bằng `cn()` từ `@/lib/utils`.
 - Không còn CSS cũ: mọi kiểu dáng viết bằng class Tailwind dùng token trong `globals.css` hoặc component trong `src/components/ui/`. Không tạo lại file CSS riêng cho trang.
-- Dark mode: class `.dark` trên `<html>`, quản lý bằng `next-themes` (`src/components/theme-provider.tsx`), mặc định theo hệ điều hành, có nút chuyển ở header.
+- Dark mode: class `.dark` trên `<html>`, quản lý bằng `next-themes` (`src/components/theme-provider.tsx`), mặc định sáng, nhớ lựa chọn gần nhất của người dùng (không có chế độ theo hệ điều hành), chọn ở chân thanh bên.
 
 ## 2. Màu
 
@@ -143,8 +143,8 @@ Khung do `src/components/AppShell.tsx` dựng (shadcn `Sidebar`, `collapsible="i
   - Giữa: nav chia nhóm có `SidebarGroupLabel`: **Tổng quan** (Trang chủ, Lộ trình, Thống kê), **Luyện thi** (Luyện tập, Thi thử, Ôn câu sai), **Học** (Bài học, Flashcard, Thuật ngữ). Thêm tính năng: thêm một mục vào `NAV` đúng nhóm, kèm icon trong bảng mục 8.
   - Mục đang mở: `aria-current="page"`, nổi lên như thẻ (sáng: `bg-background` + `ring-1 ring-sidebar-border` + `shadow-xs`; tối: `bg-sidebar-accent`), chữ `font-medium`. Không dùng chữ amber.
   - Số câu đến hạn (Ôn câu sai): `SidebarMenuBadge` nền `primary`; khi thu gọn thay bằng chấm `size-2 bg-primary` trên icon, số vẫn có trong Tooltip.
-  - Hover một mục (sáng): nền `background` kèm `shadow-sm`, nổi lên rõ hơn trên nền xám của thanh bên; tối: nền `sidebar-accent`, không bóng. Đặt sẵn ở variant `default` của `SidebarMenuButton` trong `ui/sidebar.tsx`, không tự thêm ở từng mục. Mục đang mở khác hover ở viền `ring-1` và chữ `font-medium`.
-  - Chân: dải chọn **Giao diện** (`ThemeToggle`): `ToggleGroup` kiểu tab, nền `bg-muted`, mục đang chọn là viên `bg-background shadow-sm`; ba mục Sáng (`Sun`), Tối (`Moon`), Tự động (`Monitor`, theo hệ điều hành, mặc định). Thanh bên thu gọn thì thay bằng một nút icon đổi sáng / tối. Dưới là tài khoản: thẻ `bg-background ring-1 ring-sidebar-border shadow-xs` (tối: `bg-sidebar-accent`), avatar chữ cái đầu, tên, email; menu mở sang phải, trên mobile mở lên trên.
+  - Hover: mục chưa mở nền `sidebar-accent` (xám, mặc định của preset). Mục đang mở giữ nền trắng, bóng đậm lên `shadow-md` (sáng); tối giữ nền `sidebar-accent`, không bóng.
+  - Chân: dải chọn **Giao diện** (`ThemeToggle`): `ToggleGroup` kiểu tab, nền `bg-muted`, mục đang chọn là viên `bg-background shadow-sm`; hai mục Sáng (`Sun`, mặc định) và Tối (`Moon`), nhớ lựa chọn gần nhất. Thanh bên thu gọn thì thay bằng một nút icon đổi sáng / tối. Dưới là tài khoản: thẻ `bg-background ring-1 ring-sidebar-border shadow-xs`, rê chuột hoặc mở menu thì `shadow-md` như mục đang mở (tối: `bg-sidebar-accent`), avatar chữ cái đầu, tên, email; menu mở sang phải, trên mobile mở lên trên.
 - **Dưới `lg` (1024px)** thanh bên thành `Sheet` trượt từ trái (`useIsMobile` trong `src/hooks/use-mobile.ts`), mở bằng nút ở thanh trên; bấm một mục thì Sheet tự đóng.
 - **Thanh trên** của vùng nội dung: `sticky top-0 z-30 h-14 border-b bg-background/80 backdrop-blur`; nút thu / mở (icon `PanelLeft`, Tooltip "Thanh bên (Ctrl + B)"), dưới `lg` thêm logo CertPrep (`size-6`, chữ "CertPrep" từ `sm`, dẫn về Trang chủ) vì thanh bên đang ẩn, `Separator` dọc, rồi `Breadcrumb` "CCAO-F > Luyện tập" (mã chứng chỉ ẩn dưới `sm`; trang con như một bài học thì tên mục là link). Thanh dính riêng của trang (đồng hồ thi thử) đặt `top-14 z-20`.
 - **Chế độ tập trung:** trang gọi `useFocusMode(true)` (`src/components/FocusMode.tsx`) thì thanh bên thu về icon, người dùng vẫn mở lại được; rời trang thì trở lại lựa chọn cũ. Đang dùng cho lúc làm bài Thi thử (bài làm tự lưu nên không cần hỏi khi rời trang).
@@ -242,7 +242,7 @@ Ký hiệu A/B/C/D: ô tròn `size-6 rounded-full border text-xs font-medium`, �
 | Thu / mở thanh bên | `PanelLeft` |
 | Trang chủ | `House` |
 | Mở menu chọn (chứng chỉ, tài khoản) | `ChevronsUpDown` |
-| Sáng / tối / tự động theo hệ điều hành | `Sun` / `Moon` / `Monitor` |
+| Sáng / tối | `Sun` / `Moon` |
 | Thời gian thi, chế độ Thi thử | `Timer` |
 | Chế độ Luyện tập / Theo domain | `ListChecks` / `LayoutGrid` |
 | Chế độ Ôn câu sai | `RotateCcw` |
