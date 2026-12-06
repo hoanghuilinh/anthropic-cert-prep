@@ -19,6 +19,7 @@ import { Tooltip, TooltipContent, TooltipTrigger } from "@/components/ui/tooltip
 import { BrandLogo } from "./BrandLogo.tsx";
 import { AppSidebar } from "./AppSidebar.tsx";
 import { FocusContext } from "./FocusMode.tsx";
+import { PlanBar } from "./PlanBar.tsx";
 
 /** Cookie do SidebarProvider ghi mỗi khi người dùng thu / mở thanh bên. */
 const SIDEBAR_COOKIE = "sidebar_state";
@@ -44,13 +45,19 @@ export function AppShell({ children }: { children: React.ReactNode }) {
     setFocusOpen(false);
   }, []);
 
+  const { section, cert } = parsePath(usePathname());
+
   return (
     <FocusContext.Provider value={setFocus}>
       <SidebarProvider open={focus ? focusOpen : userOpen} onOpenChange={focus ? setFocusOpen : setUserOpen}>
         <AppSidebar />
         <SidebarInset className="min-w-0">
           <TopBar />
-          <div className="mx-auto flex w-full max-w-4xl flex-1 flex-col px-4 py-6 sm:px-6 sm:py-8">{children}</div>
+          <div className="mx-auto flex w-full max-w-4xl flex-1 flex-col gap-6 px-4 py-6 sm:px-6 sm:py-8">
+            {/* Đang làm bài thi (chế độ tập trung) thì ẩn để không phân tán. */}
+            {!focus && <PlanBar section={section} cert={cert} />}
+            {children}
+          </div>
           <footer className="mx-auto w-full max-w-4xl px-4 pb-6 sm:px-6">
             <Separator className="mb-6" />
             <p className="m-0 text-xs leading-relaxed text-muted-foreground">

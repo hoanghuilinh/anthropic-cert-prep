@@ -42,6 +42,7 @@ export default async function LessonsIndexPage({ params }: { params: Promise<{ c
       <PageHeader
         title={`Bài học ${cert.code}`}
         description="Mỗi bài tóm ý chính, khi nào dùng, ví dụ tình huống, bẫy hay gặp khi thi và phần nhớ nhanh, kèm câu luyện tập của bài."
+        when="trước khi luyện câu của một domain, hoặc khi sai nhiều ở domain đó."
       />
       <LessonIndex cert={certSlug(cert.code)} groups={groups} />
     </div>

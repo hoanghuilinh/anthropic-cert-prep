@@ -4,6 +4,7 @@ import Link from "next/link";
 import { CalendarDays, ChevronDown, ChevronRight, CircleCheck, Settings2 } from "lucide-react";
 import { DAILY_QUESTIONS, formatDate, type Plan, type PlanStep } from "@/lib/plan.ts";
 import type { Cert, QuestionMeta } from "@/lib/types.ts";
+import { setPlanTrail } from "@/lib/planTrail.ts";
 import { cn } from "@/lib/utils.ts";
 import { Badge } from "@/components/ui/badge.tsx";
 import { Button } from "@/components/ui/button.tsx";
@@ -71,6 +72,7 @@ export function Roadmap({ cert, questions }: { cert: Cert; questions: QuestionMe
               {phase.steps.map((s, i) => (
                 <StepRow
                   key={s.id}
+                  cert={cert.code.toLowerCase()}
                   step={s}
                   number={numbers.get(s.id)!}
                   current={plan.current?.id === s.id}
@@ -144,7 +146,10 @@ function Summary({ plan, settings, code }: { plan: Plan; settings: NonNullable<R
               <span className="text-muted-foreground">{plan.nextTask.detail}</span>
             </div>
             <Button asChild>
-              <Link href={plan.nextTask.href}>
+              <Link
+                href={plan.nextTask.href}
+                onClick={() => setPlanTrail({ cert: code.toLowerCase(), step: plan.current!.title, task: plan.nextTask!.label })}
+              >
                 Tiếp tục
                 <ChevronRight data-icon="inline-end" aria-hidden />
               </Link>
@@ -157,7 +162,7 @@ function Summary({ plan, settings, code }: { plan: Plan; settings: NonNullable<R
 }
 
 /** Một chặng: dấu trạng thái, tên, tiến độ; chặng đang làm mở sẵn các việc, chặng khác bấm để mở. */
-function StepRow({ step, number, current, last }: { step: PlanStep; number: number; current: boolean; last: boolean }) {
+function StepRow({ cert, step, number, current, last }: { cert: string; step: PlanStep; number: number; current: boolean; last: boolean }) {
   const marker = step.done ? (
     <CircleCheck className="size-6 text-success" aria-hidden />
   ) : (
@@ -215,7 +220,9 @@ function StepRow({ step, number, current, last }: { step: PlanStep; number: numb
                   </span>
                   {!t.done && (
                     <Button variant={primary ? "default" : "outline"} size="sm" asChild>
-                      <Link href={t.href}>{primary ? "Bắt đầu" : "Mở"}</Link>
+                      <Link href={t.href} onClick={() => setPlanTrail({ cert, step: step.title, task: t.label })}>
+                        {primary ? "Bắt đầu" : "Mở"}
+                      </Link>
                     </Button>
                   )}
                 </li>

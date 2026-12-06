@@ -4,6 +4,7 @@ import Link from "next/link";
 import type { LucideIcon } from "lucide-react";
 import { ChevronRight, Flame, Layers, RotateCcw, Timer } from "lucide-react";
 import { DAILY_QUESTIONS, type Plan, type PlanSettings } from "@/lib/plan.ts";
+import { setPlanTrail } from "@/lib/planTrail.ts";
 import { Badge } from "@/components/ui/badge.tsx";
 import { Button } from "@/components/ui/button.tsx";
 import { Card, CardContent, CardDescription, CardFooter, CardHeader, CardTitle } from "@/components/ui/card.tsx";
@@ -74,7 +75,10 @@ export function TodayCard({
               <span className="text-muted-foreground tabular-nums">{plan.nextTask.detail}</span>
             </div>
             <Button asChild>
-              <Link href={plan.nextTask.href}>
+              <Link
+                href={plan.nextTask.href}
+                onClick={() => setPlanTrail({ cert: slug, step: plan.current!.title, task: plan.nextTask!.label })}
+              >
                 Tiếp tục
                 <ChevronRight data-icon="inline-end" aria-hidden />
               </Link>
