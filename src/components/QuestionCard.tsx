@@ -18,7 +18,8 @@ import {
 import { TRAP_TAGS, type Domain, type OptionKey, type Question } from "@/lib/types.ts";
 import { GLOSSARY, termsInText } from "@/data/glossary.ts";
 import { getLesson } from "@/data/lessons/index.ts";
-import type { LangMode } from "@/lib/storage.ts";
+import { daysAgo, type LastResult } from "@/lib/practice.ts";
+import { useNow, type LangMode } from "@/lib/storage.ts";
 import { cn } from "@/lib/utils.ts";
 import { Badge } from "@/components/ui/badge.tsx";
 import { Button } from "@/components/ui/button.tsx";
@@ -51,6 +52,7 @@ export function QuestionCard({
   q,
   domain,
   lang,
+  last,
   onAnswered,
   review,
   order,
@@ -58,6 +60,8 @@ export function QuestionCard({
   q: Question;
   domain?: Domain;
   lang: LangMode;
+  /** Lần trả lời gần nhất trước đó (Luyện tập): hiện nhãn "Lần trước" cho tới khi kiểm tra lần này. */
+  last?: LastResult;
   onAnswered?: (correct: boolean, picked: OptionKey[]) => void;
   /** Chế độ xem lại (sau khi thi): hiện sẵn lựa chọn đã nộp và toàn bộ giải thích. */
   review?: OptionKey[];
@@ -68,6 +72,7 @@ export function QuestionCard({
   order?: OptionKey[];
 }) {
   const uid = useId();
+  const now = useNow();
   const [picked, setPicked] = useState<OptionKey[]>(review ?? []);
   const [checked, setChecked] = useState(review !== undefined);
   const [hint, setHint] = useState(false);
@@ -159,6 +164,13 @@ export function QuestionCard({
         <Badge variant="outline" className="tabular-nums" title={ID_TITLE[q.source]}>
           {q.source === "team" ? `Câu #${q.original?.n}` : q.source === "extra" ? `Sưu tầm #${q.original?.n}` : `AI #${q.id.slice(-3)}`}
         </Badge>
+        {last && !checked && now > 0 && (
+          <Badge variant={last.correct ? "success" : "destructive"} className="sm:ml-auto">
+            {last.correct ? <Check aria-hidden /> : <X aria-hidden />}
+            Lần trước {last.correct ? "đúng" : "sai"}
+            {last.picked.length > 0 && `, chọn ${[...last.picked].sort().join(", ")}`}, {daysAgo(last.at, now)}
+          </Badge>
+        )}
       </CardHeader>
 
       <CardContent className="flex flex-col gap-5">

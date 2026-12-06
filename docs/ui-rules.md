@@ -106,6 +106,7 @@ Không tự viết lại thứ shadcn đã có. Chưa có thì `shadcn add` trư
 | Phần thu gọn ("Cách tính", "Giải thích gốc") | `Collapsible` | Không dùng `<details>` |
 | Đường kẻ | `Separator` | |
 | Đang tải | `Skeleton` | |
+| Danh sách câu (Luyện tập) | `Sheet` | Bên phải từ `lg`, từ dưới lên dưới `lg`. Xem mục 6 "Luyện tập" |
 
 **Badge**, variant thống nhất:
 
@@ -146,6 +147,12 @@ Khung do `src/components/AppShell.tsx` dựng (shadcn `Sidebar`, `collapsible="i
 - **Thanh trên** của vùng nội dung: `sticky top-0 z-30 h-14 border-b bg-background/80 backdrop-blur`; nút thu / mở (icon `PanelLeft`, Tooltip "Thanh bên (Ctrl + B)"), dưới `lg` thêm logo CertPrep (`size-6`, chữ "CertPrep" từ `sm`, dẫn về Trang chủ) vì thanh bên đang ẩn, `Separator` dọc, rồi `Breadcrumb` "CCAO-F > Luyện tập" (mã chứng chỉ ẩn dưới `sm`; trang con như một bài học thì tên mục là link). Thanh dính riêng của trang (đồng hồ thi thử) đặt `top-14 z-20`.
 - **Chế độ tập trung:** trang gọi `useFocusMode(true)` (`src/components/FocusMode.tsx`) thì thanh bên thu về icon, người dùng vẫn mở lại được; rời trang thì trở lại lựa chọn cũ. Đang dùng cho lúc làm bài Thi thử (bài làm tự lưu nên không cần hỏi khi rời trang).
 - Mỗi trang mở đầu bằng khối tiêu đề: h1 theo thang chữ, dưới là caption mô tả ngắn (`text-sm text-muted-foreground`).
+- **Luyện tập** (`Practice`):
+  - Dòng trên thanh tiến độ: nút `outline` `size="sm"` "Câu 200/810" (icon `Grid3x3`) mở **danh sách câu** (`Sheet`, `QuestionList`); bên phải là tiến độ thật của bộ lọc "Đã làm 200/810 · Đúng 80%" (tính từ các lần trả lời đã lưu, không về 0 khi tải lại trang). `Progress` thể hiện số câu đã làm, không phải vị trí câu đang xem.
+  - Danh sách câu: chú thích màu kèm số câu (Chưa làm, Đúng, Sai, Đang xem), `ToggleGroup` lọc Tất cả / Chưa làm / Sai / Đúng, ô `Input` "Tới câu số", lưới ô số chia nhóm 50 câu, nút chính "Tới câu chưa làm tiếp theo". Bấm một ô thì nhảy tới câu đó và đóng Sheet; mở Sheet thì cuộn và focus ô đang xem.
+  - Ô số: chưa làm `border`; đúng `border-success bg-success/10 text-success`; sai `border-destructive bg-destructive/10 text-destructive`; đang xem thêm `ring-2 ring-primary ring-offset-2`, `aria-current`. Mỗi ô có `aria-label` nói rõ trạng thái ("Câu 12, sai"), không chỉ dựa vào màu. Trạng thái lấy theo lần trả lời gần nhất của câu (mọi chế độ).
+  - Vị trí câu đang xem được nhớ theo từng bộ lọc (chứng chỉ, bộ đề, domain hoặc bài học), lưu bằng mã câu ở khoá `practice:pos`, đồng bộ qua tài khoản như tiến độ khác. Mở lại ở giữa danh sách thì hiện dòng "Tiếp tục từ câu N" kèm nút `ghost` "Làm lại từ câu 1".
+  - Câu đã làm có Badge "Lần trước: đúng / sai" ở đầu thẻ (variant `success` / `destructive`, kèm đáp án đã chọn và thời điểm), ẩn sau khi kiểm tra lần này.
 - Footer: trong cùng container với nội dung, `Separator` ở trên, chữ `text-xs text-muted-foreground`.
 - **Trang chủ** là bảng điều khiển của chứng chỉ (`Dashboard`): người mới thấy thẻ giới thiệu, một nút chính "Bắt đầu luyện tập" và lộ trình 3 bước; người đã học thấy 4 stat card (mức sẵn sàng, câu đã làm, tỷ lệ đúng, thi thử gần nhất), "Việc nên làm hôm nay" (bài thi dở, câu và thẻ đến hạn, domain yếu nhất dưới 70%, thi thử nếu quá 7 ngày, luyện câu mới; mục đầu có ô icon `bg-primary` và Badge "Nên làm trước") và tiến độ theo domain.
 
@@ -212,6 +219,7 @@ Ký hiệu A/B/C/D: ô tròn `size-6 rounded-full border text-xs font-medium`, �
 | Chế độ Luyện tập / Theo domain | `ListChecks` / `LayoutGrid` |
 | Chế độ Ôn câu sai | `RotateCcw` |
 | Thuật ngữ / Thống kê | `BookA` / `ChartColumn` |
+| Danh sách câu (Luyện tập) | `Grid3x3` |
 | Tìm kiếm | `Search` |
 
 ## 9. Biểu đồ

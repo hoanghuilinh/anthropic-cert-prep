@@ -8,6 +8,8 @@ import type { ExamRecord, ExamSession } from "@/lib/exam.ts";
 import { PASS_PERCENT } from "@/lib/exam.ts";
 import { useHydrated, useNow, useSrsItems, useStoredValue } from "@/lib/storage.ts";
 import { computeStats, type AttemptLike } from "@/lib/stats.ts";
+import { POS_KEY, positionKey, type PracticePositions } from "@/lib/practice.ts";
+import { filterBySet } from "@/data/questionSets.ts";
 import type { Cert, QuestionMeta } from "@/lib/types.ts";
 import { cn } from "@/lib/utils.ts";
 import { Badge } from "@/components/ui/badge.tsx";
@@ -20,9 +22,11 @@ import { CertLogo } from "./BrandLogo.tsx";
 import { LoginNudge } from "./LoginNudge.tsx";
 import { PageHeader, SectionTitle } from "./PageHeader.tsx";
 import { StatCard } from "./StatCard.tsx";
+import { setName, useQuestionSet } from "./SetPicker.tsx";
 
 const NO_ATTEMPTS: AttemptLike[] = [];
 const NO_EXAMS: ExamRecord[] = [];
+const NO_POSITIONS: PracticePositions = {};
 const DAY = 86_400_000;
 /** Lâu hơn số ngày này chưa thi thử thì gợi ý thi một đề. */
 const EXAM_GAP_DAYS = 7;
@@ -62,6 +66,12 @@ export function Dashboard({
   const reviewDue = useDueCount(slug);
   const cardDue = useCardDueCount(slug);
   const now = useNow();
+  // Vị trí Luyện tập của bộ đề đang chọn (không lọc domain): gợi ý "Luyện tiếp từ câu N".
+  const [qset] = useQuestionSet();
+  const positions = useStoredValue<PracticePositions>(POS_KEY, NO_POSITIONS);
+  const setQuestions = useMemo(() => filterBySet(questions, qset), [questions, qset]);
+  const savedId = positions[positionKey(cert.code, qset, {})]?.id;
+  const resumeIndex = savedId ? setQuestions.findIndex((x) => x.id === savedId) : -1;
 
   const s = useMemo(
     () => (review ? computeStats(cert, questions, attempts, exams, review) : null),
@@ -142,8 +152,11 @@ export function Dashboard({
   actions.push({
     key: "practice",
     icon: ListChecks,
-    title: "Luyện tiếp câu mới",
-    caption: `Đã làm ${s.answered} trên ${s.totalQuestions} câu của ngân hàng.`,
+    title: resumeIndex > 0 ? `Luyện tiếp từ câu ${resumeIndex + 1}` : "Luyện tiếp câu mới",
+    caption:
+      resumeIndex > 0
+        ? `${setName(qset)}, ${setQuestions.length} câu. Đã làm ${s.answered} trên ${s.totalQuestions} câu của ngân hàng.`
+        : `Đã làm ${s.answered} trên ${s.totalQuestions} câu của ngân hàng.`,
     href: `/practice/${slug}`,
   });
 

@@ -1,0 +1,47 @@
+import { readJSON, writeJSON } from "./kv.ts";
+
+/** Vị trí câu đang xem ở Luyện tập, theo từng bộ lọc. Lưu mã câu (không lưu số thứ tự) để thêm câu mới không làm lệch. */
+export type PracticePositions = Record<string, { id: string; at: number }>;
+
+export const POS_KEY = "practice:pos";
+
+/** Khoá của một bộ lọc: chứng chỉ, bộ đề, rồi bài học hoặc domain (không lọc thì "all"). */
+export function positionKey(cert: string, set: string, filter: { domain?: string; lesson?: string }): string {
+  return [cert, set, filter.lesson ? `lesson:${filter.lesson}` : filter.domain ? `domain:${filter.domain}` : "all"].join("|");
+}
+
+export function savePosition(key: string, id: string): void {
+  const all = readJSON<PracticePositions>(POS_KEY, {});
+  if (all[key]?.id === id) return;
+  writeJSON(POS_KEY, { ...all, [key]: { id, at: Date.now() } });
+}
+
+export interface LastResult {
+  correct: boolean;
+  picked: string[];
+  at: number;
+}
+
+/** Lần trả lời gần nhất của mỗi câu (mọi chế độ: Luyện tập, Thi thử, Ôn câu sai). */
+export function lastResults(attempts: { qid: string; correct: boolean; picked?: string[]; at: number }[]): Map<string, LastResult> {
+  const out = new Map<string, LastResult>();
+  for (const a of attempts) {
+    const prev = out.get(a.qid);
+    if (!prev || a.at >= prev.at) out.set(a.qid, { correct: a.correct, picked: a.picked ?? [], at: a.at });
+  }
+  return out;
+}
+
+export type QuestionStatus = "todo" | "correct" | "wrong";
+
+export function statusOf(last: Map<string, LastResult>, id: string): QuestionStatus {
+  const r = last.get(id);
+  return !r ? "todo" : r.correct ? "correct" : "wrong";
+}
+
+/** "hôm nay", "hôm qua", "3 ngày trước" (theo ngày lịch trên máy). */
+export function daysAgo(at: number, now: number): string {
+  const day = (t: number) => Math.floor((t - new Date(t).getTimezoneOffset() * 60_000) / 86_400_000);
+  const n = day(now) - day(at);
+  return n <= 0 ? "hôm nay" : n === 1 ? "hôm qua" : `${n} ngày trước`;
+}
