@@ -1,9 +1,11 @@
 import Image from "next/image";
 import { cn } from "@/lib/utils.ts";
 
-/** Logo CertPrep (cũng là favicon, `src/app/icon.png`). Trang trí, đi kèm chữ "CertPrep" nên `alt` rỗng. */
+/** Logo CertPrep (SVG, cũng là favicon `src/app/icon.svg`). Trang trí, đi kèm chữ "CertPrep" nên `alt` rỗng. */
 export function BrandLogo({ className }: { className?: string }) {
-  return <Image src="/brand/logo.png" alt="" width={64} height={64} className={cn("size-8 shrink-0", className)} />;
+  return (
+    <Image src="/brand/logo.svg" unoptimized alt="" width={64} height={64} className={cn("size-8 shrink-0", className)} />
+  );
 }
 
 /**
