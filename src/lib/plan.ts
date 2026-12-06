@@ -273,6 +273,8 @@ export function buildPlan(input: PlanInput) {
   ];
 
   const doneCount = core.filter((s) => s.done).length;
+  // Tổng chặng hiển thị tính cả Nước rút để khớp với số thứ tự trên trang Lộ trình.
+  const allSteps = [...core, sprintStep];
   const current = sprintActive ? sprintStep : (core.find((s) => !s.done) ?? (examDay !== null && daysLeft! >= 0 ? sprintStep : null));
   const nextTask = current?.tasks.find((t) => !t.done && !t.optional) ?? current?.tasks.find((t) => !t.done) ?? null;
 
@@ -296,8 +298,8 @@ export function buildPlan(input: PlanInput) {
   return {
     phases,
     steps: core,
-    doneCount,
-    totalSteps: core.length,
+    doneCount: allSteps.filter((s) => s.done).length,
+    totalSteps: allSteps.length,
     current,
     nextTask,
     daysLeft,
