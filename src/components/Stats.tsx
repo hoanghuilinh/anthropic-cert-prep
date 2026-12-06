@@ -134,7 +134,7 @@ export function Stats({ cert, questions }: { cert: Cert; questions: QuestionMeta
   const examData = s.exams.map((e, i) => ({ n: `Lần ${i + 1}`, percent: e.percent, detail: `${e.correct}/${e.total} câu, ${fmtDate(e.at)}` }));
 
   return (
-    <div className="flex flex-col gap-8">
+    <div className="flex flex-col gap-6">
       <div className="flex flex-col gap-4">
         <PageHeader
           title={`Thống kê ${cert.code}`}
