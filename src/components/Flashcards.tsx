@@ -15,6 +15,7 @@ import { Progress } from "@/components/ui/progress.tsx";
 import { Select, SelectContent, SelectGroup, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select.tsx";
 import { Sheet, SheetContent, SheetDescription, SheetHeader, SheetTitle, SheetTrigger } from "@/components/ui/sheet.tsx";
 import { ToggleGroup, ToggleGroupItem } from "@/components/ui/toggle-group.tsx";
+import { Tooltip, TooltipContent, TooltipTrigger } from "@/components/ui/tooltip.tsx";
 import { PageHeader } from "./PageHeader.tsx";
 
 function Kbd({ children }: { children: React.ReactNode }) {
@@ -38,6 +39,14 @@ const POS_KEY = "cards:pos";
 const NO_IDS: string[] = [];
 const NO_POS: Positions = {};
 const SWIPE_PX = 50;
+const FRONTS: { value: Front; label: string; hint: string }[] = [
+  { value: "term", label: "Thuật ngữ", hint: "Mặt trước là thuật ngữ tiếng Anh, lật để xem nghĩa" },
+  { value: "meaning", label: "Nghĩa", hint: "Mặt trước là nghĩa tiếng Việt, lật để xem thuật ngữ" },
+];
+const ORDERS: { value: Order; label: string; hint: string }[] = [
+  { value: "default", label: "Mặc định", hint: "Thứ tự A–Z, giống trang Thuật ngữ" },
+  { value: "shuffle", label: "Xáo thẻ", hint: "Thứ tự ngẫu nhiên, giữ nguyên tới khi bấm Xáo lại" },
+];
 
 const posKey = (order: Order, domain: string) => `${order}:${domain || "all"}`;
 const asPositions = (v: unknown): Positions => (v && typeof v === "object" && !Array.isArray(v) ? (v as Positions) : NO_POS);
@@ -160,9 +169,16 @@ export function Flashcards({ cert }: { cert: Cert }) {
         title={`Flashcard thuật ngữ ${cert.code}`}
         description={`${SORTED_TERMS.length} thẻ thuật ngữ, cùng thứ tự A–Z với trang Thuật ngữ. Lật thẻ để xem nghĩa và ví dụ.`}
         when="lúc rảnh vài phút, để nhớ tên tính năng và thuật ngữ tiếng Anh trong đề."
-      />
+      >
+        <Button variant="outline" asChild>
+          <Link href={`/glossary/${slug}`}>
+            <BookA data-icon="inline-start" aria-hidden />
+            Bảng thuật ngữ
+          </Link>
+        </Button>
+      </PageHeader>
 
-      <div className="grid gap-2 *:min-w-0 sm:grid-cols-2">
+      <div className="flex flex-wrap items-center gap-2">
         <Select
           value={validDomain || "all"}
           onValueChange={(v) => {
@@ -170,7 +186,7 @@ export function Flashcards({ cert }: { cert: Cert }) {
             setFlipped(false);
           }}
         >
-          <SelectTrigger className="w-full min-w-0 *:data-[slot=select-value]:min-w-0" aria-label="Lọc theo domain">
+          <SelectTrigger className="w-full min-w-0 *:data-[slot=select-value]:min-w-0 sm:w-auto sm:min-w-48 sm:flex-1" aria-label="Lọc theo domain">
             <SelectValue />
           </SelectTrigger>
           <SelectContent>
@@ -195,16 +211,20 @@ export function Flashcards({ cert }: { cert: Cert }) {
             setFlipped(false);
           }}
           aria-label="Mặt trước của thẻ"
-          className="w-full"
+          className="w-full sm:w-fit"
         >
-          <ToggleGroupItem value="term" className="grow">
-            Trước: thuật ngữ
-          </ToggleGroupItem>
-          <ToggleGroupItem value="meaning" className="grow">
-            Trước: nghĩa
-          </ToggleGroupItem>
+          {FRONTS.map((f) => (
+            <Tooltip key={f.value}>
+              <TooltipTrigger asChild>
+                <ToggleGroupItem value={f.value} className="grow">
+                  {f.label}
+                </ToggleGroupItem>
+              </TooltipTrigger>
+              <TooltipContent side="bottom">{f.hint}</TooltipContent>
+            </Tooltip>
+          ))}
         </ToggleGroup>
-        <div className="flex gap-2">
+        <div className="flex w-full gap-2 sm:w-fit">
           <ToggleGroup
             type="single"
             variant="outline"
@@ -212,28 +232,30 @@ export function Flashcards({ cert }: { cert: Cert }) {
             value={order}
             onValueChange={(v) => v && changeOrder(v as Order)}
             aria-label="Thứ tự thẻ"
-            className="min-w-0 grow"
+            className="min-w-0 grow sm:w-fit"
           >
-            <ToggleGroupItem value="default" className="grow">
-              Mặc định
-            </ToggleGroupItem>
-            <ToggleGroupItem value="shuffle" className="grow">
-              Xáo thẻ
-            </ToggleGroupItem>
+            {ORDERS.map((o) => (
+              <Tooltip key={o.value}>
+                <TooltipTrigger asChild>
+                  <ToggleGroupItem value={o.value} className="grow">
+                    {o.label}
+                  </ToggleGroupItem>
+                </TooltipTrigger>
+                <TooltipContent side="bottom">{o.hint}</TooltipContent>
+              </Tooltip>
+            ))}
           </ToggleGroup>
           {order === "shuffle" && (
-            <Button variant="ghost" onClick={reshuffle}>
-              <Shuffle data-icon="inline-start" aria-hidden />
-              Xáo lại
-            </Button>
+            <Tooltip>
+              <TooltipTrigger asChild>
+                <Button variant="outline" size="icon" onClick={reshuffle} aria-label="Xáo lại">
+                  <Shuffle aria-hidden />
+                </Button>
+              </TooltipTrigger>
+              <TooltipContent side="bottom">Xáo lại</TooltipContent>
+            </Tooltip>
           )}
         </div>
-        <Button variant="outline" asChild className="sm:justify-self-end">
-          <Link href={`/glossary/${slug}`}>
-            <BookA data-icon="inline-start" aria-hidden />
-            Bảng thuật ngữ
-          </Link>
-        </Button>
       </div>
 
       {t && (

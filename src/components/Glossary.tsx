@@ -54,7 +54,7 @@ export function Glossary({ cert, usage }: { cert: Cert; usage: Record<string, st
         description={`${GLOSSARY.length} thuật ngữ. Giữ nguyên tên tiếng Anh như trong đề; định nghĩa tiếng Việt ngắn gọn để nhớ nhanh.`}
         when="tra cứu khi gặp thuật ngữ lạ trong câu hỏi hoặc bài học."
       >
-        <Button asChild>
+        <Button variant="outline" asChild>
           <Link href={`/flashcards/${slug}`}>
             <Layers data-icon="inline-start" aria-hidden />
             Học bằng flashcard
