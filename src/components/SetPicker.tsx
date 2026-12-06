@@ -3,7 +3,7 @@
 import { QUESTION_SETS, setOf, type QuestionSetFilter, type SetFields } from "@/data/questionSets.ts";
 import { useStoredState } from "@/lib/storage.ts";
 import { cn } from "@/lib/utils.ts";
-import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select.tsx";
+import { Select, SelectContent, SelectGroup, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select.tsx";
 
 /** Bộ đề đang chọn, lưu trên máy và dùng chung cho Luyện tập, Thi thử, Ôn câu sai và Thống kê. */
 export function useQuestionSet() {
@@ -39,16 +39,18 @@ export function SetPicker({
         <SelectValue />
       </SelectTrigger>
       <SelectContent>
-        <SelectItem value="all">Tất cả bộ đề ({questions.length} câu)</SelectItem>
-        {QUESTION_SETS.map((s) => {
-          const n = count(s.id);
-          const label = n === 0 ? emptyLabel : showTarget && s.target && n < s.target ? `${n}/${s.target} câu` : `${n} câu`;
-          return (
-            <SelectItem key={s.id} value={s.id} disabled={n === 0}>
-              {s.name} ({label})
-            </SelectItem>
-          );
-        })}
+        <SelectGroup>
+          <SelectItem value="all">Tất cả bộ đề ({questions.length} câu)</SelectItem>
+          {QUESTION_SETS.map((s) => {
+            const n = count(s.id);
+            const label = n === 0 ? emptyLabel : showTarget && s.target && n < s.target ? `${n}/${s.target} câu` : `${n} câu`;
+            return (
+              <SelectItem key={s.id} value={s.id} disabled={n === 0}>
+                {s.name} ({label})
+              </SelectItem>
+            );
+          })}
+        </SelectGroup>
       </SelectContent>
     </Select>
   );

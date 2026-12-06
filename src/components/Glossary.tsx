@@ -9,7 +9,7 @@ import { Badge } from "@/components/ui/badge.tsx";
 import { Button } from "@/components/ui/button.tsx";
 import { Card, CardContent } from "@/components/ui/card.tsx";
 import { Input } from "@/components/ui/input.tsx";
-import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select.tsx";
+import { Select, SelectContent, SelectGroup, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select.tsx";
 import { PageHeader } from "./PageHeader.tsx";
 
 const SHOW_QUESTIONS = 5;
@@ -77,12 +77,14 @@ export function Glossary({ cert, usage }: { cert: Cert; usage: Record<string, st
             <SelectValue />
           </SelectTrigger>
           <SelectContent>
-            <SelectItem value="all">Tất cả domain ({GLOSSARY.length})</SelectItem>
-            {cert.domains.map((d) => (
-              <SelectItem key={d.id} value={d.id}>
-                {d.name.vi} ({GLOSSARY.filter((t) => t.domain === d.id).length})
-              </SelectItem>
-            ))}
+            <SelectGroup>
+              <SelectItem value="all">Tất cả domain ({GLOSSARY.length})</SelectItem>
+              {cert.domains.map((d) => (
+                <SelectItem key={d.id} value={d.id}>
+                  {d.name.vi} ({GLOSSARY.filter((t) => t.domain === d.id).length})
+                </SelectItem>
+              ))}
+            </SelectGroup>
           </SelectContent>
         </Select>
       </div>

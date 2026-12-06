@@ -11,7 +11,7 @@ import { Badge } from "@/components/ui/badge.tsx";
 import { Button } from "@/components/ui/button.tsx";
 import { Card, CardContent } from "@/components/ui/card.tsx";
 import { Progress } from "@/components/ui/progress.tsx";
-import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select.tsx";
+import { Select, SelectContent, SelectGroup, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select.tsx";
 import { ToggleGroup, ToggleGroupItem } from "@/components/ui/toggle-group.tsx";
 import { HowItWorks } from "./HowItWorks.tsx";
 import { PageHeader } from "./PageHeader.tsx";
@@ -261,12 +261,14 @@ export function Flashcards({ cert }: { cert: Cert }) {
             <SelectValue />
           </SelectTrigger>
           <SelectContent>
-            <SelectItem value="all">Tất cả domain ({GLOSSARY.length} thẻ)</SelectItem>
-            {cert.domains.map((d) => (
-              <SelectItem key={d.id} value={d.id}>
-                {d.name.vi} ({GLOSSARY.filter((t) => t.domain === d.id).length})
-              </SelectItem>
-            ))}
+            <SelectGroup>
+              <SelectItem value="all">Tất cả domain ({GLOSSARY.length} thẻ)</SelectItem>
+              {cert.domains.map((d) => (
+                <SelectItem key={d.id} value={d.id}>
+                  {d.name.vi} ({GLOSSARY.filter((t) => t.domain === d.id).length})
+                </SelectItem>
+              ))}
+            </SelectGroup>
           </SelectContent>
         </Select>
       </div>

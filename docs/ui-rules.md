@@ -78,7 +78,7 @@ Không tự viết lại thứ shadcn đã có. Chưa có thì `shadcn add` trư
 | Việc | Component | Quy tắc |
 |---|---|---|
 | Nút | `Button` | `default` (amber) cho hành động chính, `outline` cho hành động phụ, `ghost` cho nút chữ hay nút icon, `destructive` cho xoá. Không quá một nút `default` trong một nhóm. |
-| Ô chọn (bộ đề, domain, chứng chỉ) | `Select` | Không dùng `<select>` native. Trigger đặt `w-full` (hoặc độ rộng cố định); chevron do `SelectTrigger` tự đặt ở padding phải. Danh sách luôn bung xuống dưới ô chọn (`position="popper"`, `align="start"`, mặc định trong `ui/select.tsx`), rộng ít nhất bằng ô chọn; không dùng kiểu `item-aligned` đè lên ô. Cần tìm kiếm thì dùng Combobox (`Popover` + `Command`). |
+| Ô chọn (bộ đề, domain, chứng chỉ) | `Select` | Không dùng `<select>` native. Trigger đặt `w-full` (hoặc độ rộng cố định); chevron do `SelectTrigger` tự đặt ở padding phải. Danh sách luôn bung xuống dưới ô chọn (`position="popper"`, `align="start"`, mặc định trong `ui/select.tsx`), rộng ít nhất bằng ô chọn; không dùng kiểu `item-aligned` đè lên ô. Luôn bọc các `SelectItem` trong `<SelectGroup>`: ở style Rhea, khoảng đệm quanh option (`p-1`, đồng tâm với bo góc popup) nằm ở `SelectGroup`, thiếu nó thì option dính sát mép. Cần tìm kiếm thì dùng Combobox (`Popover` + `Command`). |
 | Song ngữ / Luyện đọc tiếng Anh | `ToggleGroup type="single" variant="outline"` | Luôn có một mục được chọn (bỏ qua giá trị rỗng). |
 | Chuyển tab nội dung (ví dụ trong Thống kê) | `Tabs` | |
 | Đáp án một lựa chọn | `RadioGroup` dạng card | Xem mục 7 |

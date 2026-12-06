@@ -2,7 +2,7 @@
 
 import type { Cert, CertCode } from "@/lib/types.ts";
 import { cn } from "@/lib/utils.ts";
-import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select.tsx";
+import { Select, SelectContent, SelectGroup, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select.tsx";
 
 /** Ô chọn chứng chỉ (mã, tên, số câu); chứng chỉ chưa có câu hiện "Sắp có" và không chọn được. */
 export function CertPicker({
@@ -28,14 +28,16 @@ export function CertPicker({
         </SelectValue>
       </SelectTrigger>
       <SelectContent>
-        {certs.map((c) => (
-          <SelectItem key={c.code} value={c.code} disabled={c.status === "soon"}>
-            <span className="font-medium">{c.code}</span>
-            <span className="text-muted-foreground">
-              {c.status === "soon" ? "Sắp có" : counts ? `${counts[c.code] ?? 0} câu` : c.name}
-            </span>
-          </SelectItem>
-        ))}
+        <SelectGroup>
+          {certs.map((c) => (
+            <SelectItem key={c.code} value={c.code} disabled={c.status === "soon"}>
+              <span className="font-medium">{c.code}</span>
+              <span className="text-muted-foreground">
+                {c.status === "soon" ? "Sắp có" : counts ? `${counts[c.code] ?? 0} câu` : c.name}
+              </span>
+            </SelectItem>
+          ))}
+        </SelectGroup>
       </SelectContent>
     </Select>
   );
