@@ -231,7 +231,7 @@ export function Exam({ cert, questions }: { cert: Cert; questions: QuestionMeta[
             Đề đầy đủ giống đề thật CCAO-F (từ 7/12/2026): 70 câu trong 120 phút, trong đó 10 câu thử nghiệm không
             tính điểm. Bạn không biết câu nào không tính cho tới khi nộp bài, nên hãy làm hết mọi câu.
           </li>
-          <li>Câu hỏi chọn ngẫu nhiên, chia theo tỷ lệ domain ước lượng từ đề thật; thứ tự đáp án cũng được xáo.</li>
+          <li>Câu hỏi chọn ngẫu nhiên, chia theo tỷ lệ 6 domain trong exam guide chính thức; thứ tự đáp án cũng được xáo.</li>
           <li>Không hiện đáp án trong lúc làm. Có thể đánh dấu câu để xem lại trước khi nộp.</li>
           <li>
             Hết giờ bài tự nộp. Đề thật chấm theo thang 100–1000, đạt từ 720 điểm; app dùng mốc tham khảo{" "}

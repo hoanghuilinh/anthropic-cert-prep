@@ -1,7 +1,7 @@
 /**
  * Bài học ngắn (đọc 3–5 phút). Nội dung tự viết dựa trên tài liệu chính thức của
  * Anthropic và các khái niệm rút ra từ phân tích đề (docs/ccao-f-analysis.md).
- * slug khớp với lessonRef của câu hỏi, dạng "<domain>/<tên-bài>".
+ * slug khớp với lessonRef của câu hỏi, dạng "<chủ đề>/<tên-bài>". Tiền tố là nhóm chủ đề cũ, giữ nguyên để link không đổi; domain chính thức nằm ở trường domain.
  */
 export interface Lesson {
   slug: string;

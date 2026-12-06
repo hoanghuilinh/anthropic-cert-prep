@@ -10,7 +10,7 @@
       ]
     },
     "cert": "CCAO-F",
-    "domain": "prompting",
+    "domain": "task-prompting",
     "type": "single",
     "stem": {
       "en": "A consultant must produce a due-diligence brief in two days from finance records, customer interviews, operating procedures, and current market evidence. Every finding in the brief must be traceable to its source.\n\nWhich is the correct order of planning steps?",
@@ -98,7 +98,7 @@
       "notes": []
     },
     "cert": "CCAO-F",
-    "domain": "reliability",
+    "domain": "output-quality",
     "type": "single",
     "stem": {
       "en": "A property management team has used Claude for two months to draft replies to tenant maintenance requests. Reviewers fix mistakes before sending, but nobody records what they changed. What should the team do next to improve the workflow?",
@@ -162,7 +162,7 @@
       "notes": []
     },
     "cert": "CCAO-F",
-    "domain": "projects-skills",
+    "domain": "config-knowledge",
     "type": "single",
     "stem": {
       "en": "A sustainability analyst at a regional water utility is building a leak-reduction plan for the board in a Project whose knowledge holds only the utility's style guide. In three separate chats there, Claude listed nine requirements from the board's memo, ran Research on other utilities, and used code-executed analysis on 24 months of repair records. In a new chat in the Project, the plan draft uses general industry figures and ignores several requirements. Which action should the analyst take first?",
@@ -230,7 +230,7 @@
       "notes": []
     },
     "cert": "CCAO-F",
-    "domain": "projects-skills",
+    "domain": "workflow-design",
     "type": "single",
     "stem": {
       "en": "A procurement analyst at a regional water utility produces a monthly supplier scorecard. Each month she pastes a long prompt from her personal notes into a new chat, uploads the delivery spreadsheet, and corrects the report layout by hand. Twice, an on-time delivery rate was slightly wrong. Next month a colleague will take over the scorecard and maintain its scoring rules. Her department already uses shared Projects. Which redesign best prepares the workflow for the handoff?",
@@ -298,7 +298,7 @@
       "notes": []
     },
     "cert": "CCAO-F",
-    "domain": "features",
+    "domain": "capability-selection",
     "type": "single",
     "stem": {
       "en": "An associate receives a vague request to examine coworking membership prices. Discovery clarifies that the team needs a structured, sourced summary of five competing providers, rather than ideas for setting its own prices.\n\nWhich prompting strategy fits?",
@@ -370,7 +370,7 @@
       "notes": []
     },
     "cert": "CCAO-F",
-    "domain": "ai-fluency",
+    "domain": "output-quality",
     "type": "single",
     "stem": {
       "en": "A reviewer accepts most of a Claude-drafted community grant brief but identifies three specific corrections. The accepted sections already meet the agreed requirements.\n\nWhat should the associate do next?",
@@ -444,7 +444,7 @@
       ]
     },
     "cert": "CCAO-F",
-    "domain": "models-context",
+    "domain": "capability-selection",
     "type": "single",
     "stem": {
       "en": "A long Claude conversation about a neighborhood energy-saving project has drifted into unrelated topics. You want to restart with a clear account of the work that remains.\n\nWhich is the correct order of conversation-transition steps?",
@@ -532,7 +532,7 @@
       "notes": []
     },
     "cert": "CCAO-F",
-    "domain": "ai-fluency",
+    "domain": "workflow-design",
     "type": "single",
     "stem": {
       "en": "For a month, a logistics team has drafted shipment-delay notices with a Claude-assisted workflow, noting each draft that needed correction in a shared log. They now want an improved second version. What should the team do first?",
@@ -600,7 +600,7 @@
       "notes": []
     },
     "cert": "CCAO-F",
-    "domain": "models-context",
+    "domain": "capability-selection",
     "type": "single",
     "stem": {
       "en": "A policy analyst must combine three conflicting studies into one recommendation, and a subtle misreading would be costly to correct later. A detailed prompt to Sonnet still missed how two of the findings interact. What should the analyst do next?",
@@ -668,7 +668,7 @@
       "notes": []
     },
     "cert": "CCAO-F",
-    "domain": "prompting",
+    "domain": "task-prompting",
     "type": "single",
     "stem": {
       "en": "An operations lead at a boutique hotel group uploads three laundry bids and the owners' requirements memo, then asks Claude in one request for a bid comparison, a cost summary, a timeline for switching suppliers, and a staff notice. The eleven-page result compares bids on price alone, although the memo ranks turnaround time first, and its timeline describes the old contract's history. She found both problems only after reading the whole result. Which action should the operations lead take first on the next attempt?",
@@ -732,7 +732,7 @@
       "notes": []
     },
     "cert": "CCAO-F",
-    "domain": "features",
+    "domain": "config-knowledge",
     "type": "single",
     "stem": {
       "en": "An associate uploaded the team's style guide to her private Project as a PDF last quarter. The guide is a Google Doc that colleagues edit monthly. Claude's drafts now follow outdated rules. What is the best fix?",
@@ -800,7 +800,7 @@
       "notes": []
     },
     "cert": "CCAO-F",
-    "domain": "prompting",
+    "domain": "task-prompting",
     "type": "single",
     "stem": {
       "en": "An office manager drafting a policy memo with Claude has replied \"make it better\" three times. Each new version is different, but none is closer to what he wants. What should he do next?",
@@ -868,7 +868,7 @@
       "notes": []
     },
     "cert": "CCAO-F",
-    "domain": "projects-skills",
+    "domain": "config-knowledge",
     "type": "single",
     "stem": {
       "en": "An event planner creates a Project and writes in its description that answers must address venue staff in plain, step-by-step language. Claude's replies in the Project still read like generic prose. What should the planner do?",
@@ -936,7 +936,7 @@
       "notes": []
     },
     "cert": "CCAO-F",
-    "domain": "features",
+    "domain": "output-quality",
     "type": "single",
     "stem": {
       "en": "A manager keeps a long style guide as a Claude artifact. When she requests a small fix, Claude's new version also changes wording in sections that leadership already approved. How should she request the next edit?",
@@ -1004,7 +1004,7 @@
       "notes": []
     },
     "cert": "CCAO-F",
-    "domain": "responsible-use",
+    "domain": "responsible-governance",
     "type": "single",
     "stem": {
       "en": "A finance analyst at a furniture retailer must calculate the exact lease savings from eight planned store closures that have not been announced. The team's Store Performance Project is shared with eleven members, and by habit the team adds every source file to the Project's knowledge. Company policy approves the Claude workspace for confidential files but allows only the analyst and the finance director to see the closure list. Which way of working meets the policy?",
@@ -1072,7 +1072,7 @@
       "notes": []
     },
     "cert": "CCAO-F",
-    "domain": "features",
+    "domain": "output-quality",
     "type": "single",
     "stem": {
       "en": "An HR team needs three outputs from Claude this week: a quick answer to one manager's leave question, a ten-page handbook section that will be revised with legal, and a list of 200 policy updates to be imported into a tracking spreadsheet.\n\nWhich output formats BEST fit these three needs?",
@@ -1143,7 +1143,7 @@
       "notes": []
     },
     "cert": "CCAO-F",
-    "domain": "projects-skills",
+    "domain": "config-knowledge",
     "type": "single",
     "stem": {
       "en": "A quality lead at a food packaging plant shares a Project that shift supervisors use to draft handover notes. The notes were uniform for four months. Three weeks ago, a supervisor with edit access added \"Describe every open issue in full detail\" to instructions that already said \"Keep each note under 150 words.\" Since then, some notes run 400 words and others cut issues short. The shift log template in the Project's knowledge is unchanged. Which action should the quality lead take first?",
@@ -1215,7 +1215,7 @@
       "notes": []
     },
     "cert": "CCAO-F",
-    "domain": "reliability",
+    "domain": "output-quality",
     "type": "single",
     "stem": {
       "en": "A public briefing drafted with Claude Research states that \"62 percent of small businesses\" plan to adopt a new payment standard. The citation points to a news article, which in turn quotes an industry survey whose methodology the article does not describe.\n\nWhat is the BEST fact-checking step before publication?",
@@ -1289,7 +1289,7 @@
       ]
     },
     "cert": "CCAO-F",
-    "domain": "reliability",
+    "domain": "output-quality",
     "type": "single",
     "stem": {
       "en": "A competitor brief generated by Claude includes three citations that open unrelated pages and do not support their claims. A marketing associate plans to use the brief in a strategy meeting next week, where leaders may act on its findings.\n\nWhich is the correct order of steps before the meeting?",
@@ -1377,7 +1377,7 @@
       "notes": []
     },
     "cert": "CCAO-F",
-    "domain": "reliability",
+    "domain": "output-quality",
     "type": "single",
     "stem": {
       "en": "A communications associate uploads a government report and asks Claude to summarize it. The summary includes a direct quotation attributed to the report's author, which will appear in a press release. What should the associate do first?",
@@ -1445,7 +1445,7 @@
       "notes": []
     },
     "cert": "CCAO-F",
-    "domain": "projects-skills",
+    "domain": "config-knowledge",
     "type": "single",
     "stem": {
       "en": "A local-history society is creating Project instructions for recurring exhibit-description drafts.\n\nWhat should the associate do before drafting or testing those instructions?",
@@ -1518,7 +1518,7 @@
       ]
     },
     "cert": "CCAO-F",
-    "domain": "projects-skills",
+    "domain": "config-knowledge",
     "type": "multi",
     "stem": {
       "en": "An operations team is choosing which files to add as knowledge to a Project that answers staff questions about procedures.\n\nWhich two files are appropriate to include? (Choose two.) Each correct answer presents a complete solution.",
@@ -1588,7 +1588,7 @@
       "notes": []
     },
     "cert": "CCAO-F",
-    "domain": "models-context",
+    "domain": "capability-selection",
     "type": "single",
     "stem": {
       "en": "In a new chat, an analyst attaches two regulatory documents and asks for a deep comparison. She is using the fast model she normally uses for formatting work. She has already revised the prompt twice, adding comparison criteria and an output format, but the response is still shallow. What should she try next?",
@@ -1658,7 +1658,7 @@
       ]
     },
     "cert": "CCAO-F",
-    "domain": "responsible-use",
+    "domain": "responsible-governance",
     "type": "multi",
     "stem": {
       "en": "A health-promotion officer is preparing to use Claude to analyse free-text responses from a community survey.\n\nWhich two considerations are most important before the responses are uploaded? (Choose two.) Each correct answer presents part of the solution.",
@@ -1727,7 +1727,7 @@
       "notes": []
     },
     "cert": "CCAO-F",
-    "domain": "ai-fluency",
+    "domain": "workflow-design",
     "type": "single",
     "stem": {
       "en": "A practice manager at a veterinary clinic is mapping the weekly client follow-up workflow before adding Claude. The steps are: sort the week's visits by follow-up type; count overdue vaccinations per veterinarian for the director's monthly report; draft about 60 vaccination reminder emails from an approved template, which a receptionist checks before sending; and write a short sympathy note to each owner whose pet died. The veterinarians have often known these families for years. Which step should be kept for a person?",

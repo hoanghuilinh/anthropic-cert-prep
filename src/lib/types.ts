@@ -115,10 +115,19 @@ export interface Domain {
   id: string;
   name: Bilingual;
   /**
-   * Tỷ lệ đích của domain trong đề thật (phần trăm, ước lượng). Thi thử chia câu theo
+   * Tỷ lệ của domain trong đề thật (phần trăm, theo exam guide chính thức). Thi thử chia câu theo
    * tỷ lệ này; thiếu thì chia theo số câu của domain trong bộ đề.
    */
   weight?: number;
+  /** Kỹ năng chính thức của domain (exam guide), tên tiếng Anh giữ nguyên, kèm diễn giải tiếng Việt. */
+  skills?: DomainSkill[];
+}
+
+export interface DomainSkill {
+  en: string;
+  vi: string;
+  /** Diễn giải ngắn bằng tiếng Việt, bám sát mô tả trong exam guide. */
+  desc: string;
 }
 
 export interface Cert {

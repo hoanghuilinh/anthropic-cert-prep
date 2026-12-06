@@ -2,7 +2,7 @@
   {
     "id": "ccao-f-ai-002",
     "cert": "CCAO-F",
-    "domain": "reliability",
+    "domain": "output-quality",
     "type": "single",
     "stem": {
       "en": "An HR team uploads its leave policy and asks Claude questions about it. Sometimes Claude gives answers that are not in the policy. The team wants answers based only on the document. Which instruction best reduces this problem?",
@@ -63,9 +63,130 @@
     "source": "ai"
   },
   {
+    "id": "ccao-f-ai-004",
+    "cert": "CCAO-F",
+    "domain": "output-quality",
+    "type": "single",
+    "stem": {
+      "en": "A sales manager uses Claude to draft a client proposal that includes pricing figures and claims about a competitor. The proposal will be sent to the client under the manager's name. What is the most responsible next step?",
+      "vi": "Một quản lý bán hàng dùng Claude soạn đề xuất gửi khách hàng, trong đó có số liệu giá và nhận định về một đối thủ. Đề xuất sẽ được gửi cho khách dưới tên của người quản lý. Bước tiếp theo có trách nhiệm nhất là gì?"
+    },
+    "options": [
+      {
+        "key": "A",
+        "en": "Send it as is, since Claude drafted it from the details the manager provided.",
+        "vi": "Gửi nguyên trạng, vì Claude đã soạn từ những thông tin do quản lý cung cấp.",
+        "why": "Sai. Số liệu giá và khẳng định về đối thủ vẫn có thể sai."
+      },
+      {
+        "key": "B",
+        "en": "Ask Claude whether the proposal is accurate, and send it if Claude says that it is.",
+        "vi": "Hỏi Claude xem đề xuất có chính xác không, và gửi đi nếu Claude nói là chính xác.",
+        "why": "Sai. Claude tự xác nhận không thay được việc kiểm nguồn."
+      },
+      {
+        "key": "C",
+        "en": "Remove all the numbers and competitor claims, so there is nothing left in it that needs checking.",
+        "vi": "Bỏ hết mọi con số và khẳng định về đối thủ, để trong đó không còn gì cần phải kiểm tra.",
+        "why": "Sai. Làm đề xuất mất giá trị thay vì kiểm chứng."
+      },
+      {
+        "key": "D",
+        "en": "Verify the pricing and competitor claims against reliable sources before sending.",
+        "vi": "Đối chiếu số liệu giá và nhận định về đối thủ với nguồn đáng tin cậy trước khi gửi.",
+        "why": "Đúng. Người gửi chịu trách nhiệm cuối cùng, nên phải kiểm tra các thông tin quan trọng trước khi dùng nội dung AI soạn."
+      }
+    ],
+    "answer": [
+      "D"
+    ],
+    "keywords": [
+      {
+        "stem": "under the manager's name",
+        "option": "before sending"
+      },
+      {
+        "stem": "pricing figures and claims about a competitor",
+        "option": "Verify the pricing and competitor claims"
+      }
+    ],
+    "tip": "Đề có \"nội dung AI soạn sẽ gửi ra ngoài dưới tên bạn\" thì chọn \"con người kiểm tra lại thông tin quan trọng trước khi gửi\".",
+    "asks": "Trách nhiệm của người dùng với nội dung do AI soạn trước khi gửi đi.",
+    "lessonRef": "responsible-use/human-oversight",
+    "trapTags": [
+      "absolute-wording",
+      "partial-fix"
+    ],
+    "sources": [
+      {
+        "title": "Claude is providing incorrect or misleading responses",
+        "url": "https://support.claude.com/en/articles/8525154-claude-is-providing-incorrect-or-misleading-responses-what-s-going-on"
+      }
+    ],
+    "source": "ai"
+  },
+  {
+    "id": "ccao-f-ai-017",
+    "cert": "CCAO-F",
+    "domain": "output-quality",
+    "type": "single",
+    "stem": {
+      "en": "A trainer asks Claude to build a one-page interactive quiz she can preview, adjust through follow-up messages, and share with colleagues. In which form should Claude produce it?",
+      "vi": "Một giảng viên nhờ Claude làm một bài quiz tương tác một trang mà cô có thể xem trước, chỉnh sửa qua các tin nhắn tiếp theo và chia sẻ với đồng nghiệp. Claude nên tạo nó ở dạng nào?"
+    },
+    "options": [
+      {
+        "key": "A",
+        "en": "As a formatted text answer she copies into a document.",
+        "vi": "Dạng câu trả lời văn bản có định dạng để cô chép vào tài liệu.",
+        "why": "Sai. Văn bản thường không xem trước hay tương tác được như một quiz."
+      },
+      {
+        "key": "B",
+        "en": "As an artifact.",
+        "vi": "Một artifact.",
+        "why": "Đúng. Artifact hiển thị nội dung độc lập như một trang tương tác, chỉnh sửa được qua hội thoại và chia sẻ được."
+      },
+      {
+        "key": "C",
+        "en": "As a file saved to a Project's knowledge.",
+        "vi": "Dạng tệp lưu vào tài liệu của một Project.",
+        "why": "Sai. Tài liệu Project là nguồn tham khảo cho Claude, không phải nơi tạo nội dung tương tác."
+      },
+      {
+        "key": "D",
+        "en": "As a Research report with citations.",
+        "vi": "Dạng báo cáo Research có trích dẫn.",
+        "why": "Sai. Research để tìm hiểu nhiều nguồn, không phải để dựng quiz tương tác."
+      }
+    ],
+    "answer": [
+      "B"
+    ],
+    "keywords": [
+      {
+        "stem": "interactive quiz she can preview",
+        "option": "artifact"
+      }
+    ],
+    "tip": "Đề có \"nội dung độc lập, xem trước, tương tác, chia sẻ\" thì chọn artifact.",
+    "asks": "Dạng đầu ra phù hợp cho nội dung tương tác, chỉnh sửa và chia sẻ được.",
+    "lessonRef": "features/artifacts",
+    "trapTags": [
+      "wrong-feature"
+    ],
+    "sources": [
+      {
+        "title": "What are artifacts and how do I use them?",
+        "url": "https://support.claude.com/en/articles/17153992-what-are-artifacts-and-how-do-i-use-them"
+      }
+    ],
+    "source": "ai"
+  },
+  {
     "id": "ccao-f-ai-018",
     "cert": "CCAO-F",
-    "domain": "reliability",
+    "domain": "output-quality",
     "type": "multi",
     "stem": {
       "en": "A museum educator is checking a Claude-written exhibit label before it is printed. Which TWO observations are the strongest warning signs that the label may include invented facts? (Choose two.)",
@@ -134,7 +255,7 @@
   {
     "id": "ccao-f-ai-019",
     "cert": "CCAO-F",
-    "domain": "reliability",
+    "domain": "output-quality",
     "type": "single",
     "stem": {
       "en": "A product owner types: \"Explain why customers love our new pricing page,\" and attaches 60 pieces of customer feedback. Claude lists many reasons customers like it. The owner must report honestly to leadership. What is the best follow-up?",
@@ -193,7 +314,7 @@
   {
     "id": "ccao-f-ai-020",
     "cert": "CCAO-F",
-    "domain": "reliability",
+    "domain": "output-quality",
     "type": "single",
     "stem": {
       "en": "Claude summarized a 40-page safety standard into an operating procedure. A supervisor noticed one mandatory inspection step was missing and suspects other required items may be absent too. What is the most reliable way to check the procedure?",
@@ -252,7 +373,7 @@
   {
     "id": "ccao-f-ai-021",
     "cert": "CCAO-F",
-    "domain": "reliability",
+    "domain": "output-quality",
     "type": "single",
     "stem": {
       "en": "A recruiter asks Claude for a competitor's current salary bands for data analysts. Claude gives precise ranges for three seniority levels but cites no sources, and no search tool was used. How should the recruiter use these figures?",
@@ -311,7 +432,7 @@
   {
     "id": "ccao-f-ai-022",
     "cert": "CCAO-F",
-    "domain": "reliability",
+    "domain": "output-quality",
     "type": "single",
     "stem": {
       "en": "A technical writer uses Claude to translate a 12-section equipment manual from approved English source text. A reviewer notices that one translated section adds a maintenance interval that does not exist in the original; the other sections are faithful. What is the best response?",
@@ -370,7 +491,7 @@
   {
     "id": "ccao-f-ai-040",
     "cert": "CCAO-F",
-    "domain": "reliability",
+    "domain": "output-quality",
     "type": "single",
     "stem": {
       "en": "An office manager asks Claude to list every obligation the company has under a 30-page lease. She needs to rely on the list when planning renovations. Which request makes the list easiest to verify?",
@@ -429,7 +550,7 @@
   {
     "id": "ccao-f-ai-041",
     "cert": "CCAO-F",
-    "domain": "reliability",
+    "domain": "output-quality",
     "type": "single",
     "stem": {
       "en": "A program officer has a Claude-drafted impact report that will go to a funder. In which order should she carry out these steps?",
@@ -500,7 +621,7 @@
   {
     "id": "ccao-f-ai-042",
     "cert": "CCAO-F",
-    "domain": "reliability",
+    "domain": "output-quality",
     "type": "single",
     "stem": {
       "en": "A team lead wrote a prompt that turns support tickets into short incident summaries and wants the whole team to use it next month. She has only tried it on two easy tickets. What should she do before rollout?",
@@ -557,9 +678,196 @@
     "source": "ai"
   },
   {
+    "id": "ccao-f-ai-051",
+    "cert": "CCAO-F",
+    "domain": "output-quality",
+    "type": "multi",
+    "stem": {
+      "en": "A manager is listing possible uses of Claude for the team. Which TWO uses most need a qualified person to review and make the final decision before anything reaches the people affected? (Choose two.)",
+      "vi": "Một quản lý đang liệt kê các cách dùng Claude cho nhóm. HAI cách dùng nào cần nhất một người có chuyên môn xem lại và ra quyết định cuối cùng trước khi tới tay người bị ảnh hưởng? (Chọn hai.)"
+    },
+    "options": [
+      {
+        "key": "A",
+        "en": "Drafting a termination letter for a specific employee.",
+        "vi": "Soạn thư chấm dứt hợp đồng cho một nhân viên cụ thể.",
+        "why": "Đúng. Ảnh hưởng nghiêm trọng tới một người và có hệ quả pháp lý; cần người có thẩm quyền quyết định."
+      },
+      {
+        "key": "B",
+        "en": "Formatting the agenda for a weekly team meeting.",
+        "vi": "Định dạng chương trình họp nhóm hằng tuần.",
+        "why": "Sai. Định dạng chương trình họp hằng tuần là việc rủi ro thấp, sai chỉ cần sửa lại, và không ảnh hưởng nghiêm trọng đến ai nên không cần chuyên gia quyết định."
+      },
+      {
+        "key": "C",
+        "en": "Suggesting team-lunch locations.",
+        "vi": "Gợi ý địa điểm ăn trưa của nhóm.",
+        "why": "Sai. Gợi ý địa điểm ăn trưa cho nhóm không gây hệ quả đáng kể cho ai, nên không cần người có thẩm quyền duyệt trước khi dùng."
+      },
+      {
+        "key": "D",
+        "en": "Fixing grammar in an internal memo.",
+        "vi": "Sửa ngữ pháp trong một công văn nội bộ.",
+        "why": "Sai. Việc rủi ro thấp; xem lại nhanh là đủ."
+      },
+      {
+        "key": "E",
+        "en": "Answering a customer's question about whether to change their medication dose.",
+        "vi": "Trả lời câu hỏi của khách hàng về việc có nên đổi liều thuốc hay không.",
+        "why": "Đúng. Lời khuyên về sức khoẻ có thể gây hại; cần chuyên gia đủ trình độ quyết định."
+      }
+    ],
+    "answer": [
+      "A",
+      "E"
+    ],
+    "keywords": [
+      {
+        "stem": "qualified person to review and make the final decision",
+        "option": "termination letter"
+      },
+      {
+        "stem": "the people affected",
+        "option": "change their medication dose"
+      }
+    ],
+    "tip": "Cần người có chuyên môn quyết định khi việc ảnh hưởng lớn tới một người: việc làm, sức khoẻ, tài chính, pháp lý. Việc nội bộ dễ sửa thì không.",
+    "asks": "Nhận diện cách dùng AI có hệ quả lớn cần người quyết định.",
+    "lessonRef": "responsible-use/human-oversight",
+    "trapTags": [
+      "remove-human-review",
+      "excessive-review"
+    ],
+    "sources": [
+      {
+        "title": "Usage Policy",
+        "url": "https://www.anthropic.com/legal/aup"
+      }
+    ],
+    "source": "ai"
+  },
+  {
+    "id": "ccao-f-ai-055",
+    "cert": "CCAO-F",
+    "domain": "output-quality",
+    "type": "single",
+    "stem": {
+      "en": "Claude analyzes six months of website data and recommends cutting the blog budget in half. Which action by the marketing lead best demonstrates the AI Fluency competency of Discernment?",
+      "vi": "Claude phân tích dữ liệu website sáu tháng và đề xuất cắt một nửa ngân sách blog. Hành động nào của trưởng nhóm marketing thể hiện rõ nhất năng lực Discernment trong AI Fluency?"
+    },
+    "options": [
+      {
+        "key": "A",
+        "en": "Accept the recommendation, because the analysis covered six months of data and looks thorough.",
+        "vi": "Chấp nhận khuyến nghị, vì phân tích bao quát sáu tháng dữ liệu và trông có vẻ kỹ lưỡng.",
+        "why": "Sai. Trông kỹ lưỡng không có nghĩa là đúng."
+      },
+      {
+        "key": "B",
+        "en": "Check whether the recommendation actually follows from the data provided, flagging unsupported leaps.",
+        "vi": "Kiểm tra khuyến nghị có thật sự suy ra từ dữ liệu đã cung cấp không, đánh dấu chỗ suy diễn thiếu căn cứ.",
+        "why": "Đúng. Discernment là đánh giá chất lượng, lập luận và căn cứ của đầu ra AI."
+      },
+      {
+        "key": "C",
+        "en": "Rewrite the prompt so that it includes the team's goals, its budget constraints, and the blog's target audience.",
+        "vi": "Viết lại prompt sao cho gồm các mục tiêu của nhóm, các ràng buộc ngân sách và đối tượng người đọc mục tiêu của blog.",
+        "why": "Sai. Viết lại prompt với mục tiêu, giới hạn ngân sách và đối tượng độc giả là cung cấp bối cảnh cho Claude, thuộc năng lực Description, không phải đánh giá kết quả đã có."
+      },
+      {
+        "key": "D",
+        "en": "Decide that the final budget decision stays with the leadership team rather than with Claude.",
+        "vi": "Quyết định rằng quyết định ngân sách cuối cùng thuộc về ban lãnh đạo chứ không thuộc về Claude.",
+        "why": "Sai. Quyết định ngân sách cuối cùng thuộc về ban lãnh đạo là phân chia việc giữa người và AI, thuộc năng lực Delegation, không phải kiểm tra lập luận của Claude."
+      }
+    ],
+    "answer": [
+      "B"
+    ],
+    "keywords": [
+      {
+        "stem": "Discernment",
+        "option": "follows from the data provided"
+      }
+    ],
+    "tip": "Discernment = đánh giá đầu ra: lập luận có căn cứ không, có khớp dữ liệu không. Đừng nhầm với Description (viết yêu cầu) hay Delegation (chia việc).",
+    "asks": "Nhận diện hành động thuộc năng lực Discernment.",
+    "lessonRef": "ai-fluency/four-ds",
+    "trapTags": [
+      "plausible-but-unrelated"
+    ],
+    "sources": [
+      {
+        "title": "AI Fluency: Discernment",
+        "url": "https://academy.claude.com/courses/ai-fluency-framework-foundations/a-closer-look-at-discernment"
+      }
+    ],
+    "source": "ai"
+  },
+  {
+    "id": "ccao-f-ai-070",
+    "cert": "CCAO-F",
+    "domain": "output-quality",
+    "type": "single",
+    "stem": {
+      "en": "A new hire pastes a link to an internal intranet page that requires a company login and asks Claude to summarize it. Claude returns a confident summary. How should she treat it?",
+      "vi": "Một nhân viên mới dán link tới một trang intranet nội bộ cần đăng nhập công ty và nhờ Claude tóm tắt. Claude trả về một bản tóm tắt rất tự tin. Cô nên xử lý thế nào?"
+    },
+    "options": [
+      {
+        "key": "A",
+        "en": "Trust it, because the summary is detailed and its section headings match the intranet's usual layout.",
+        "vi": "Tin tưởng nó, vì bản tóm tắt rất chi tiết và các tiêu đề mục khớp với bố cục quen thuộc của intranet.",
+        "why": "Sai. Chi tiết và nghe hợp lý không chứng minh Claude đã đọc trang; có thể là nội dung bịa."
+      },
+      {
+        "key": "B",
+        "en": "Treat it as unreliable, since Claude cannot open pages behind a company login; share the text instead.",
+        "vi": "Coi là không đáng tin, vì Claude không mở được trang cần đăng nhập công ty; hãy đưa nội dung văn bản.",
+        "why": "Đúng. Không truy cập được nguồn thì nội dung có thể bị bịa; đưa chính văn bản vào là cách chắc chắn."
+      },
+      {
+        "key": "C",
+        "en": "Paste the link again together with her login details so Claude can open the page.",
+        "vi": "Dán lại link kèm thông tin đăng nhập của cô để Claude có thể mở trang.",
+        "why": "Sai. Không đưa thông tin đăng nhập vào chat; Claude cũng không đăng nhập hộ được."
+      },
+      {
+        "key": "D",
+        "en": "Ask Claude whether it really read the page, and accept the summary if it says it did.",
+        "vi": "Hỏi Claude xem nó có thật sự đã đọc trang không, và chấp nhận bản tóm tắt nếu nó nói có.",
+        "why": "Sai. Để Claude tự xác nhận không thay được việc kiểm tra nguồn."
+      }
+    ],
+    "answer": [
+      "B"
+    ],
+    "keywords": [
+      {
+        "stem": "requires a company login",
+        "option": "cannot open pages behind a company login"
+      }
+    ],
+    "tip": "Đề có \"link nội bộ cần đăng nhập\" thì chọn \"tải tài liệu / dán nội dung\"; tóm tắt từ link không mở được là không đáng tin.",
+    "asks": "Cách xử lý bản tóm tắt từ một link mà Claude không truy cập được.",
+    "lessonRef": "reliability/reducing-hallucinations",
+    "trapTags": [
+      "ai-self-check",
+      "plausible-but-unrelated"
+    ],
+    "sources": [
+      {
+        "title": "Claude is producing links that don't work and falsely claiming it has sent emails or produced external documents",
+        "url": "https://support.claude.com/en/articles/8241188-claude-is-producing-links-that-don-t-work-and-falsely-claiming-that-it-has-sent-emails-or-produced-external-documents-what-s-going-on"
+      }
+    ],
+    "source": "ai"
+  },
+  {
     "id": "ccao-f-ai-075",
     "cert": "CCAO-F",
-    "domain": "reliability",
+    "domain": "output-quality",
     "type": "single",
     "stem": {
       "en": "A blog editor asks Claude to expand an outline into a post about urban cycling, giving it two approved survey reports. The draft includes several neat statistics, such as \"67% of commuters\", and the editor cannot tell which came from the reports. What should she do?",
@@ -618,7 +926,7 @@
   {
     "id": "ccao-f-ai-076",
     "cert": "CCAO-F",
-    "domain": "reliability",
+    "domain": "output-quality",
     "type": "single",
     "stem": {
       "en": "A facilities team sets up a Project so employees can ask about building rules from the office handbook. They want Claude to avoid making up rules that are not in the handbook. Which guardrails belong in the Project instructions?",
@@ -677,7 +985,7 @@
   {
     "id": "ccao-f-ai-077",
     "cert": "CCAO-F",
-    "domain": "reliability",
+    "domain": "output-quality",
     "type": "multi",
     "stem": {
       "en": "A team is building an evaluation set to check a prompt that drafts replies to tenant complaints. Which TWO practices make the evaluation set most useful? (Choose two.)",
@@ -747,7 +1055,7 @@
   {
     "id": "ccao-f-ai-078",
     "cert": "CCAO-F",
-    "domain": "reliability",
+    "domain": "output-quality",
     "type": "single",
     "stem": {
       "en": "A director asks Claude, \"Write three reasons why a four-day week would hurt our productivity,\" and plans to share the answer as an objective briefing. What is the main problem, and the best fix?",
@@ -806,7 +1114,7 @@
   {
     "id": "ccao-f-ai-079",
     "cert": "CCAO-F",
-    "domain": "reliability",
+    "domain": "output-quality",
     "type": "single",
     "stem": {
       "en": "Claude gives a market-size figure that a marketing manager wants to put in a press release. In which order should she handle it?",
@@ -877,7 +1185,7 @@
   {
     "id": "ccao-f-ai-080",
     "cert": "CCAO-F",
-    "domain": "reliability",
+    "domain": "output-quality",
     "type": "single",
     "stem": {
       "en": "Asked about a supplier's certification status, Claude replies, \"I'm completely certain they are certified.\" No source is given. How much weight should the buyer give this statement?",
@@ -936,7 +1244,7 @@
   {
     "id": "ccao-f-ai-081",
     "cert": "CCAO-F",
-    "domain": "reliability",
+    "domain": "output-quality",
     "type": "multi",
     "stem": {
       "en": "An analyst attaches a 50-page regulation and asks Claude questions about it. Which TWO instructions most reduce the risk of answers that are not supported by the document? (Choose two.)",
@@ -1003,68 +1311,9 @@
     "source": "ai"
   },
   {
-    "id": "ccao-f-ai-082",
-    "cert": "CCAO-F",
-    "domain": "reliability",
-    "type": "single",
-    "stem": {
-      "en": "In a Claude-written survey summary, the percentages for five answer options add up to 112%. The raw survey export is available. What is the best next step?",
-      "vi": "Trong bản tóm tắt khảo sát do Claude viết, phần trăm của năm lựa chọn cộng lại thành 112%. File xuất khảo sát gốc vẫn còn. Bước tiếp theo tốt nhất là gì?"
-    },
-    "options": [
-      {
-        "key": "A",
-        "en": "Shrink every percentage proportionally until the five shares add up to exactly 100%, then publish.",
-        "vi": "Thu nhỏ mọi tỷ lệ phần trăm theo cùng tỷ lệ cho đến khi năm phần cộng lại đúng bằng 100%, rồi công bố.",
-        "why": "Sai. Có thể làm sai số liệu thật, nhất là khi câu hỏi cho chọn nhiều đáp án."
-      },
-      {
-        "key": "B",
-        "en": "Remove the percentages from the summary and keep only the written description of answers.",
-        "vi": "Xoá các tỷ lệ phần trăm khỏi bản tóm tắt và chỉ giữ lại phần mô tả bằng lời về các câu trả lời.",
-        "why": "Sai. Mất thông tin thay vì kiểm chứng."
-      },
-      {
-        "key": "C",
-        "en": "Ask Claude whether the numbers look right, and keep them if it explains why the total can be over 100%.",
-        "vi": "Hỏi Claude xem các con số có đúng không, và giữ chúng nếu nó giải thích được vì sao tổng có thể vượt quá 100%.",
-        "why": "Sai. Lời giải thích có thể nghe hợp lý mà vẫn sai; cần tính lại từ dữ liệu gốc."
-      },
-      {
-        "key": "D",
-        "en": "Recalculate each share from the original export with code, checking if people could pick several.",
-        "vi": "Tính lại từng tỷ lệ bằng code từ dữ liệu xuất gốc, kiểm tra người trả lời có được chọn nhiều đáp án không.",
-        "why": "Đúng. Tính lại từ nguồn bằng code cho số chính xác; tổng vượt 100% có thể do lỗi hoặc do câu hỏi chọn nhiều."
-      }
-    ],
-    "answer": [
-      "D"
-    ],
-    "keywords": [
-      {
-        "stem": "add up to 112%",
-        "option": "recalculate each share from the original export"
-      }
-    ],
-    "tip": "Đề có \"số liệu tự mâu thuẫn, có dữ liệu gốc\" thì chọn \"tính lại từ nguồn bằng code\".",
-    "asks": "Cách xử lý số liệu không khớp trong bản tóm tắt.",
-    "lessonRef": "features/code-execution-and-files",
-    "trapTags": [
-      "partial-fix",
-      "ai-self-check"
-    ],
-    "sources": [
-      {
-        "title": "Create and edit files with Claude",
-        "url": "https://support.claude.com/en/articles/12111783-create-and-edit-files-with-claude"
-      }
-    ],
-    "source": "ai"
-  },
-  {
     "id": "ccao-f-ai-083",
     "cert": "CCAO-F",
-    "domain": "reliability",
+    "domain": "output-quality",
     "type": "single",
     "stem": {
       "en": "Claude, using web search, cites a 2019 government page to describe the \"current\" rules on home-office tax deductions. The rules are reviewed every year. What should the user do?",
@@ -1121,9 +1370,67 @@
     "source": "ai"
   },
   {
+    "id": "ccao-f-ai-100",
+    "cert": "CCAO-F",
+    "domain": "output-quality",
+    "type": "single",
+    "stem": {
+      "en": "Reading Claude's summary of a project review, a team lead notices that the summary leaves out the biggest risk raised in the meeting notes and flags it before the summary is shared. Which AI Fluency competency is she showing?",
+      "vi": "Khi đọc bản tóm tắt buổi đánh giá dự án do Claude viết, một trưởng nhóm nhận ra bản tóm tắt bỏ sót rủi ro lớn nhất được nêu trong biên bản và chỉ ra điều đó trước khi chia sẻ. Cô đang thể hiện năng lực AI Fluency nào?"
+    },
+    "options": [
+      {
+        "key": "A",
+        "en": "Delegation.",
+        "vi": "Delegation.",
+        "why": "Sai. Delegation là quyết định chia việc giữa người và AI."
+      },
+      {
+        "key": "B",
+        "en": "Discernment.",
+        "vi": "Discernment.",
+        "why": "Đúng. Đánh giá đầu ra của AI, phát hiện thiếu sót trước khi dùng là Discernment."
+      },
+      {
+        "key": "C",
+        "en": "Description.",
+        "vi": "Description.",
+        "why": "Sai. Description là mô tả yêu cầu cho AI."
+      },
+      {
+        "key": "D",
+        "en": "Diligence.",
+        "vi": "Diligence.",
+        "why": "Sai. Diligence là trách nhiệm và minh bạch khi dùng, chia sẻ output; ở đây cô đang đánh giá chất lượng output."
+      }
+    ],
+    "answer": [
+      "B"
+    ],
+    "keywords": [
+      {
+        "stem": "leaves out the biggest risk",
+        "option": "Discernment"
+      }
+    ],
+    "tip": "Phát hiện đầu ra AI sai, thiếu, thiếu căn cứ = Discernment.",
+    "asks": "Nhận diện năng lực Discernment.",
+    "lessonRef": "ai-fluency/four-ds",
+    "trapTags": [
+      "plausible-but-unrelated"
+    ],
+    "sources": [
+      {
+        "title": "AI Fluency: Discernment",
+        "url": "https://academy.claude.com/courses/ai-fluency-framework-foundations/a-closer-look-at-discernment"
+      }
+    ],
+    "source": "ai"
+  },
+  {
     "id": "ccao-f-ai-106",
     "cert": "CCAO-F",
-    "domain": "reliability",
+    "domain": "output-quality",
     "type": "single",
     "stem": {
       "en": "Claude summarized an 80-page internal audit report and included three direct quotes. A manager plans to put those quotes in a board memo. What should she do before using them?",
@@ -1186,7 +1493,7 @@
   {
     "id": "ccao-f-ai-107",
     "cert": "CCAO-F",
-    "domain": "reliability",
+    "domain": "output-quality",
     "type": "multi",
     "stem": {
       "en": "A support lead revised the prompt the team uses to classify incoming tickets. Before switching everyone to the new version, she wants to know whether it is actually better than the old one. Which TWO practices give the fairest comparison? (Choose two.)",
@@ -1256,7 +1563,7 @@
   {
     "id": "ccao-f-ai-108",
     "cert": "CCAO-F",
-    "domain": "reliability",
+    "domain": "output-quality",
     "type": "single",
     "stem": {
       "en": "Claude calculated the total cost of a training program as $4,850 from an uploaded budget sheet. The program manager replies, \"I think that's wrong, it should be $4,200,\" and Claude immediately agrees and changes its answer. What should the manager do next?",
@@ -1319,7 +1626,7 @@
   {
     "id": "ccao-f-ai-109",
     "cert": "CCAO-F",
-    "domain": "reliability",
+    "domain": "output-quality",
     "type": "single",
     "stem": {
       "en": "A service desk manager wants to check whether a prompt that summarizes support tickets is good enough, and whether a small change makes it better. In which order should she carry out these steps?",
@@ -1394,7 +1701,7 @@
   {
     "id": "ccao-f-ai-110",
     "cert": "CCAO-F",
-    "domain": "reliability",
+    "domain": "output-quality",
     "type": "single",
     "stem": {
       "en": "Claude drafts product spec sheets from supplier datasheets. In one sheet it listed a battery capacity that does not appear anywhere in the attached datasheet. Which instruction would most directly prevent this in future sheets?",
@@ -1455,9 +1762,79 @@
     "source": "ai"
   },
   {
+    "id": "ccao-f-ai-112",
+    "cert": "CCAO-F",
+    "domain": "output-quality",
+    "type": "multi",
+    "stem": {
+      "en": "A training coordinator is deciding when to ask Claude for an artifact. Which TWO requests are the best fit for an artifact? (Choose two.)",
+      "vi": "Một điều phối viên đào tạo đang cân nhắc khi nào nên yêu cầu Claude tạo artifact. HAI yêu cầu nào phù hợp nhất với artifact? (Chọn hai.)"
+    },
+    "options": [
+      {
+        "key": "A",
+        "en": "A small interactive calculator that trainees can try right in the chat window.",
+        "vi": "Một máy tính tương tác nhỏ học viên có thể dùng thử ngay trong cửa sổ chat.",
+        "why": "Đúng. Artifact hợp với nội dung độc lập, tương tác, xem và dùng được ngay."
+      },
+      {
+        "key": "B",
+        "en": "A quick yes-or-no answer about whether Friday's session is still on.",
+        "vi": "Một câu trả lời có/không nhanh về việc buổi học thứ Sáu còn diễn ra không.",
+        "why": "Sai. Câu trả lời ngắn không cần artifact."
+      },
+      {
+        "key": "C",
+        "en": "Today's exchange rate for a training budget in another currency.",
+        "vi": "Tỷ giá hôm nay cho ngân sách đào tạo bằng ngoại tệ khác.",
+        "why": "Sai. Thông tin mới trong ngày cần web search, không phải artifact."
+      },
+      {
+        "key": "D",
+        "en": "Remembering each trainee's preferred language across future chats.",
+        "vi": "Ghi nhớ ngôn ngữ ưa thích của từng học viên qua các chat sau.",
+        "why": "Sai. Đó là việc của memory hoặc instructions, không phải artifact."
+      },
+      {
+        "key": "E",
+        "en": "A one-page process diagram that she will refine over several follow-up messages.",
+        "vi": "Một sơ đồ quy trình một trang mà cô sẽ chỉnh qua nhiều tin nhắn tiếp theo.",
+        "why": "Đúng. Artifact là nội dung đứng riêng, chỉnh tiếp qua hội thoại và chia sẻ được."
+      }
+    ],
+    "answer": [
+      "A",
+      "E"
+    ],
+    "keywords": [
+      {
+        "stem": "best fit for an artifact",
+        "option": "interactive calculator"
+      },
+      {
+        "stem": "when to ask Claude for an artifact",
+        "option": "process diagram"
+      }
+    ],
+    "tip": "Artifact: nội dung đứng riêng, tương tác hoặc trực quan, sẽ chỉnh nhiều lượt (app nhỏ, sơ đồ, tài liệu).",
+    "asks": "Hai yêu cầu hợp với artifact.",
+    "lessonRef": "features/artifacts",
+    "trapTags": [
+      "wrong-feature",
+      "plausible-but-unrelated"
+    ],
+    "sources": [
+      {
+        "title": "What are artifacts and how do I use them",
+        "url": "https://support.claude.com/en/articles/17153992-what-are-artifacts-and-how-do-i-use-them"
+      }
+    ],
+    "source": "ai"
+  },
+  {
     "id": "ccao-f-ai-131",
     "cert": "CCAO-F",
-    "domain": "reliability",
+    "domain": "output-quality",
     "type": "single",
     "stem": {
       "en": "No connectors are enabled in a user's chat. After drafting a meeting summary, Claude writes: \"I've emailed this summary to your team and saved a copy to the shared drive.\" What should the user conclude?",
@@ -1520,7 +1897,7 @@
   {
     "id": "ccao-f-ai-132",
     "cert": "CCAO-F",
-    "domain": "reliability",
+    "domain": "output-quality",
     "type": "single",
     "stem": {
       "en": "Using code execution on an uploaded sales file, Claude produced a chart showing that one store's March revenue was ten times higher than any other month. The analyst plans to present the chart to regional managers tomorrow. What should she do first?",
@@ -1583,7 +1960,7 @@
   {
     "id": "ccao-f-ai-133",
     "cert": "CCAO-F",
-    "domain": "reliability",
+    "domain": "output-quality",
     "type": "multi",
     "stem": {
       "en": "An analyst is reviewing a Research report on electric delivery vans before using it in a purchasing decision. Which TWO findings are the strongest signs that parts of the report need more verification? (Choose two.)",
@@ -1656,7 +2033,7 @@
   {
     "id": "ccao-f-ai-134",
     "cert": "CCAO-F",
-    "domain": "reliability",
+    "domain": "output-quality",
     "type": "single",
     "stem": {
       "en": "A procurement team uses Claude to sort supplier invoices into five spending categories. When the same invoice is run in different chats, it sometimes lands in different categories, especially invoices that mix goods and services. What change most improves consistency?",
@@ -1719,7 +2096,7 @@
   {
     "id": "ccao-f-ai-135",
     "cert": "CCAO-F",
-    "domain": "reliability",
+    "domain": "output-quality",
     "type": "single",
     "stem": {
       "en": "A company uses Claude to produce about 500 internal meeting summaries a week. Most are routine, but a few cover board meetings and legal matters. Reviewing every summary in full is not realistic. Which review approach is most sensible?",
@@ -1781,9 +2158,204 @@
     "source": "ai"
   },
   {
+    "id": "ccao-f-ai-137",
+    "cert": "CCAO-F",
+    "domain": "output-quality",
+    "type": "single",
+    "stem": {
+      "en": "A sales analyst built an interactive artifact showing this quarter's revenue by client, using internal figures. A colleague in the same company wants to see it. Which way of sharing is most appropriate?",
+      "vi": "Một chuyên viên phân tích bán hàng dựng một artifact tương tác hiển thị doanh thu quý này theo khách hàng, dùng số liệu nội bộ. Một đồng nghiệp cùng công ty muốn xem. Cách chia sẻ nào phù hợp nhất?"
+    },
+    "options": [
+      {
+        "key": "A",
+        "en": "Publish the artifact to get a public link, since only people who receive the link will open it.",
+        "vi": "Publish artifact để lấy link công khai, vì chỉ những người nhận được link mới mở được.",
+        "why": "Sai. Link công khai ai có cũng mở được; dữ liệu nội bộ có thể lọt ra ngoài."
+      },
+      {
+        "key": "B",
+        "en": "Take screenshots of the artifact and post them in a large public channel where the colleague is a member.",
+        "vi": "Chụp màn hình artifact và đăng vào một kênh công khai đông người mà đồng nghiệp là thành viên.",
+        "why": "Sai. Đưa dữ liệu nội bộ vào nơi nhiều người không liên quan thấy được."
+      },
+      {
+        "key": "C",
+        "en": "Copy the underlying figures into a personal email account and forward them to the colleague.",
+        "vi": "Chép các số liệu gốc vào một tài khoản email cá nhân rồi chuyển tiếp cho đồng nghiệp.",
+        "why": "Sai. Đưa dữ liệu công việc ra tài khoản cá nhân, ngoài kiểm soát của công ty."
+      },
+      {
+        "key": "D",
+        "en": "Share it within the organization, for example through a shared Project, rather than as a public link.",
+        "vi": "Chia sẻ trong phạm vi tổ chức, ví dụ qua một Project dùng chung, thay vì bằng link công khai.",
+        "why": "Đúng. Nội dung có dữ liệu nội bộ nên chỉ chia sẻ trong tổ chức."
+      }
+    ],
+    "answer": [
+      "D"
+    ],
+    "keywords": [
+      {
+        "stem": "using internal figures",
+        "option": "Share it within the organization"
+      }
+    ],
+    "tip": "Đề có \"artifact chứa dữ liệu nội bộ\" thì chọn \"chia sẻ trong tổ chức\", không publish công khai.",
+    "asks": "Chia sẻ artifact có dữ liệu nội bộ.",
+    "lessonRef": "features/artifacts",
+    "trapTags": [
+      "misread-constraint",
+      "skip-governance"
+    ],
+    "sources": [
+      {
+        "title": "What are artifacts and how do I use them",
+        "url": "https://support.claude.com/en/articles/17153992-what-are-artifacts-and-how-do-i-use-them"
+      },
+      {
+        "title": "Manage project visibility and sharing",
+        "url": "https://support.claude.com/en/articles/9519189-manage-project-visibility-and-sharing"
+      }
+    ],
+    "source": "ai"
+  },
+  {
+    "id": "ccao-f-ai-146",
+    "cert": "CCAO-F",
+    "domain": "output-quality",
+    "type": "multi",
+    "stem": {
+      "en": "A team lead wants to set review levels that match the risk of each task. Which TWO uses of Claude are reasonable to use with only a quick read-through, because mistakes are low-impact and easy to fix? (Choose two.)",
+      "vi": "Một trưởng nhóm muốn đặt mức rà soát tương xứng rủi ro của từng việc. HAI cách dùng Claude nào hợp lý khi chỉ đọc lướt qua, vì lỗi ít ảnh hưởng và dễ sửa? (Chọn hai.)"
+    },
+    "options": [
+      {
+        "key": "A",
+        "en": "Brainstorming possible themes for the team's internal quarterly offsite.",
+        "vi": "Brainstorm các chủ đề cho buổi offsite nội bộ hằng quý của nhóm.",
+        "why": "Đúng. Ý tưởng nội bộ, sai thì chỉ cần bỏ qua."
+      },
+      {
+        "key": "B",
+        "en": "Drafting the revenue figures for a press release going out to investors.",
+        "vi": "Soạn số liệu doanh thu cho thông cáo báo chí gửi nhà đầu tư.",
+        "why": "Sai. Số liệu công khai cho nhà đầu tư có hệ quả lớn, cần kiểm kỹ."
+      },
+      {
+        "key": "C",
+        "en": "Writing a formal legal notice that will be sent to a tenant.",
+        "vi": "Viết thông báo pháp lý chính thức gửi người thuê nhà.",
+        "why": "Sai. Văn bản pháp lý cần người có chuyên môn xem kỹ."
+      },
+      {
+        "key": "D",
+        "en": "Drafting a first agenda for next week's internal team meeting.",
+        "vi": "Soạn chương trình nháp cho cuộc họp nội bộ tuần sau.",
+        "why": "Đúng. Rủi ro thấp, dễ chỉnh trước hoặc trong buổi họp."
+      },
+      {
+        "key": "E",
+        "en": "Answering a patient's question about combining two medicines.",
+        "vi": "Trả lời câu hỏi của bệnh nhân về việc dùng chung hai loại thuốc.",
+        "why": "Sai. Thông tin sức khoẻ có thể gây hại, cần người có chuyên môn."
+      }
+    ],
+    "answer": [
+      "A",
+      "D"
+    ],
+    "keywords": [
+      {
+        "stem": "low-impact and easy to fix",
+        "option": "Brainstorming possible themes"
+      },
+      {
+        "stem": "quick read-through",
+        "option": "first agenda"
+      }
+    ],
+    "tip": "Mức kiểm tra tương xứng rủi ro: việc nội bộ, dễ sửa thì đọc lướt; công khai, pháp lý, sức khoẻ, tài chính thì cần người có chuyên môn.",
+    "asks": "Hai việc rủi ro thấp chỉ cần rà soát nhẹ.",
+    "lessonRef": "responsible-use/human-oversight",
+    "trapTags": [
+      "excessive-review",
+      "remove-human-review"
+    ],
+    "sources": [
+      {
+        "title": "Usage Policy",
+        "url": "https://www.anthropic.com/legal/aup"
+      }
+    ],
+    "source": "ai"
+  },
+  {
+    "id": "ccao-f-ai-150",
+    "cert": "CCAO-F",
+    "domain": "output-quality",
+    "type": "single",
+    "stem": {
+      "en": "A financial analyst asks Claude to explain, step by step, how it arrived at a cash-flow forecast. She then checks whether each step of the reasoning is sound, and finds that one step assumes growth that the data does not support. In the AI Fluency Framework, which part of Discernment is she using?",
+      "vi": "Một chuyên viên tài chính nhờ Claude giải thích từng bước cách nó ra dự báo dòng tiền. Sau đó cô kiểm tra từng bước lập luận có vững không, và thấy một bước giả định mức tăng trưởng mà dữ liệu không ủng hộ. Trong AI Fluency Framework, cô đang dùng phần nào của Discernment?"
+    },
+    "options": [
+      {
+        "key": "A",
+        "en": "Product discernment: judging the final output's accuracy, quality, and fit for purpose.",
+        "vi": "Product discernment: đánh giá độ chính xác, chất lượng và mức phù hợp của output cuối.",
+        "why": "Sai. Cô đánh giá cách lập luận, không chỉ kết quả cuối."
+      },
+      {
+        "key": "B",
+        "en": "Performance discernment: judging how Claude behaves as a collaborator during the work.",
+        "vi": "Performance discernment: đánh giá cách Claude cư xử như một người cộng tác trong quá trình làm việc.",
+        "why": "Sai. Đó là về hành vi cộng tác, không phải các bước lập luận."
+      },
+      {
+        "key": "C",
+        "en": "Transparency diligence: telling others honestly about the role AI played.",
+        "vi": "Transparency diligence: trung thực với người khác về vai trò của AI.",
+        "why": "Sai. Đó thuộc Diligence, không phải Discernment."
+      },
+      {
+        "key": "D",
+        "en": "Process discernment: judging the reasoning and steps Claude used to reach the result.",
+        "vi": "Process discernment: đánh giá lập luận và các bước Claude dùng để ra kết quả.",
+        "why": "Đúng. Kiểm tra từng bước suy luận là Process discernment."
+      }
+    ],
+    "answer": [
+      "D"
+    ],
+    "keywords": [
+      {
+        "stem": "checks whether each step of the reasoning is sound",
+        "option": "judging the reasoning and steps Claude used"
+      }
+    ],
+    "tip": "Discernment có 3 phần: Product (đánh giá output), Process (đánh giá cách làm, lập luận), Performance (đánh giá hành vi cộng tác).",
+    "asks": "Phân biệt ba phần của Discernment.",
+    "lessonRef": "ai-fluency/four-ds",
+    "trapTags": [
+      "plausible-but-unrelated"
+    ],
+    "sources": [
+      {
+        "title": "AI Fluency: Discernment",
+        "url": "https://academy.claude.com/courses/ai-fluency-framework-foundations/a-closer-look-at-discernment"
+      },
+      {
+        "title": "AI Fluency Key Terminology Cheat Sheet",
+        "url": "https://www-cdn.anthropic.com/4286688a2f9d88c74d98f740778a9fc81fb18ba7.pdf"
+      }
+    ],
+    "source": "ai"
+  },
+  {
     "id": "ccao-f-ai-156",
     "cert": "CCAO-F",
-    "domain": "reliability",
+    "domain": "output-quality",
     "type": "single",
     "stem": {
       "en": "Claude summarizes an uploaded staff survey and writes that \"the vast majority of employees prefer hybrid work.\" The HR director needs to quote the result to the executive committee. What should she ask for?",
@@ -1846,7 +2418,7 @@
   {
     "id": "ccao-f-ai-157",
     "cert": "CCAO-F",
-    "domain": "reliability",
+    "domain": "output-quality",
     "type": "single",
     "stem": {
       "en": "A graduate student asks Claude, with no tools turned on, for ten peer-reviewed studies on remote-work productivity, with authors, years, and DOIs. The list looks complete and properly formatted. She plans to cite the studies in her thesis. What should she do first?",
@@ -1909,7 +2481,7 @@
   {
     "id": "ccao-f-ai-158",
     "cert": "CCAO-F",
-    "domain": "reliability",
+    "domain": "output-quality",
     "type": "multi",
     "stem": {
       "en": "A strategy team will use Claude's answer to decide between two suppliers, X and Y, and wants a balanced view. Which TWO prompts are the most neutral? (Choose two.)",
@@ -1982,7 +2554,7 @@
   {
     "id": "ccao-f-ai-159",
     "cert": "CCAO-F",
-    "domain": "reliability",
+    "domain": "output-quality",
     "type": "single",
     "stem": {
       "en": "A support prompt that drafts replies has passed testing on English tickets. Next month it will also be used by the company's Vietnam office, where many tickets are in Vietnamese or mix Vietnamese and English. What should the team do before that rollout?",
@@ -2041,7 +2613,7 @@
   {
     "id": "ccao-f-ai-181",
     "cert": "CCAO-F",
-    "domain": "reliability",
+    "domain": "output-quality",
     "type": "single",
     "stem": {
       "en": "A factory uses Claude to translate a chemical-handling safety notice into Vietnamese for workers. The notice will be posted next to the storage area. What is the most appropriate check before posting it?",
@@ -2100,7 +2672,7 @@
   {
     "id": "ccao-f-ai-182",
     "cert": "CCAO-F",
-    "domain": "reliability",
+    "domain": "output-quality",
     "type": "single",
     "stem": {
       "en": "Claude summarized a recorded client call from its transcript. The summary says the client agreed to a price increase, but the account manager remembers the client only said they would \"consider it.\" The summary will go into the CRM. What should she do?",
@@ -2163,7 +2735,7 @@
   {
     "id": "ccao-f-ai-183",
     "cert": "CCAO-F",
-    "domain": "reliability",
+    "domain": "output-quality",
     "type": "multi",
     "stem": {
       "en": "A team lead wants to train her team to spot when Claude may be telling them what they want to hear rather than what is accurate. Which TWO behaviors are the clearest warning signs? (Choose two.)",
@@ -2232,7 +2804,7 @@
   {
     "id": "ccao-f-ai-184",
     "cert": "CCAO-F",
-    "domain": "reliability",
+    "domain": "output-quality",
     "type": "single",
     "stem": {
       "en": "Two reviewers will grade 200 Claude-drafted customer replies to decide whether a new prompt is ready. In which order should they work?",
@@ -2305,9 +2877,130 @@
     "source": "ai"
   },
   {
+    "id": "ccao-f-ai-188",
+    "cert": "CCAO-F",
+    "domain": "output-quality",
+    "type": "single",
+    "stem": {
+      "en": "Claude built an interactive training-budget calculator as an artifact. It works well, but the manager wants one change: the travel cost field should accept amounts in euros as well as dollars. What is the best next request?",
+      "vi": "Claude đã dựng một máy tính ngân sách đào tạo dạng artifact. Nó chạy tốt, nhưng quản lý muốn sửa một chỗ: ô chi phí đi lại cần nhận cả euro lẫn đô la. Yêu cầu tiếp theo tốt nhất là gì?"
+    },
+    "options": [
+      {
+        "key": "A",
+        "en": "Ask Claude to rebuild the whole calculator from scratch, describing every existing feature again plus the change.",
+        "vi": "Nhờ Claude dựng lại toàn bộ máy tính từ đầu, mô tả lại mọi tính năng hiện có cùng thay đổi mới.",
+        "why": "Sai. Dễ làm hỏng phần đang chạy tốt và tốn công."
+      },
+      {
+        "key": "B",
+        "en": "Start a new chat and describe the calculator, including the change, from memory.",
+        "vi": "Mở chat mới và mô tả lại máy tính theo trí nhớ, kèm thay đổi.",
+        "why": "Sai. Mất artifact hiện có và dễ thiếu chi tiết."
+      },
+      {
+        "key": "C",
+        "en": "Ask Claude to update only the travel cost field to accept euros or dollars, keeping everything else.",
+        "vi": "Nhờ Claude chỉ sửa ô chi phí đi lại để nhận euro hoặc đô la, giữ nguyên mọi thứ khác.",
+        "why": "Đúng. Artifact chỉnh tiếp được qua hội thoại; yêu cầu thay đổi có mục tiêu giữ được phần đang tốt."
+      },
+      {
+        "key": "D",
+        "en": "Download the calculator and ask a developer to change the code by hand.",
+        "vi": "Tải máy tính về và nhờ lập trình viên sửa code thủ công.",
+        "why": "Sai. Không cần thiết; có thể chỉnh ngay trong cuộc trò chuyện."
+      }
+    ],
+    "answer": [
+      "C"
+    ],
+    "keywords": [
+      {
+        "stem": "the manager wants one change",
+        "option": "update only the travel cost field"
+      }
+    ],
+    "tip": "Đề có \"artifact tốt, cần sửa một chỗ\" thì chọn \"yêu cầu sửa đúng chỗ đó, giữ phần còn lại\".",
+    "asks": "Chỉnh sửa có mục tiêu một artifact.",
+    "lessonRef": "features/artifacts",
+    "trapTags": [
+      "change-everything",
+      "overengineering"
+    ],
+    "sources": [
+      {
+        "title": "What are artifacts and how do I use them",
+        "url": "https://support.claude.com/en/articles/17153992-what-are-artifacts-and-how-do-i-use-them"
+      }
+    ],
+    "source": "ai"
+  },
+  {
+    "id": "ccao-f-ai-200",
+    "cert": "CCAO-F",
+    "domain": "output-quality",
+    "type": "single",
+    "stem": {
+      "en": "A communications officer receives a Claude-drafted brochure. She checks whether the facts are accurate, whether it covers every point in the brief, and whether its tone suits the target readers. In the AI Fluency Framework, which part of Discernment is this?",
+      "vi": "Một chuyên viên truyền thông nhận tờ giới thiệu do Claude soạn. Cô kiểm tra dữ kiện có chính xác không, có đủ mọi ý trong brief không, và giọng văn có hợp người đọc mục tiêu không. Trong AI Fluency Framework, đây là phần nào của Discernment?"
+    },
+    "options": [
+      {
+        "key": "A",
+        "en": "Process discernment: judging the steps and reasoning Claude used to create the brochure.",
+        "vi": "Process discernment: đánh giá các bước và lập luận Claude dùng để tạo tờ giới thiệu.",
+        "why": "Sai. Cô đánh giá sản phẩm cuối, không phải quá trình."
+      },
+      {
+        "key": "B",
+        "en": "Product discernment: judging the accuracy, completeness, and fit of the final output.",
+        "vi": "Product discernment: đánh giá độ chính xác, đầy đủ và mức phù hợp của output cuối.",
+        "why": "Đúng. Kiểm tra output cuối theo các tiêu chí chất lượng là Product discernment."
+      },
+      {
+        "key": "C",
+        "en": "Performance discernment: judging how Claude behaved as a collaborator during the work.",
+        "vi": "Performance discernment: đánh giá cách Claude cư xử như người cộng tác trong quá trình làm việc.",
+        "why": "Sai. Không đánh giá hành vi cộng tác."
+      },
+      {
+        "key": "D",
+        "en": "Product description: defining what the brochure should look like before it is drafted.",
+        "vi": "Product description: xác định tờ giới thiệu nên như thế nào trước khi soạn.",
+        "why": "Sai. Đó là Description, diễn ra trước khi có output."
+      }
+    ],
+    "answer": [
+      "B"
+    ],
+    "keywords": [
+      {
+        "stem": "whether the facts are accurate",
+        "option": "judging the accuracy, completeness, and fit"
+      }
+    ],
+    "tip": "Discernment: Product (đánh giá output cuối), Process (đánh giá cách làm), Performance (đánh giá hành vi cộng tác).",
+    "asks": "Nhận ra Product discernment.",
+    "lessonRef": "ai-fluency/four-ds",
+    "trapTags": [
+      "plausible-but-unrelated"
+    ],
+    "sources": [
+      {
+        "title": "AI Fluency: Discernment",
+        "url": "https://academy.claude.com/courses/ai-fluency-framework-foundations/a-closer-look-at-discernment"
+      },
+      {
+        "title": "AI Fluency Key Terminology Cheat Sheet",
+        "url": "https://www-cdn.anthropic.com/4286688a2f9d88c74d98f740778a9fc81fb18ba7.pdf"
+      }
+    ],
+    "source": "ai"
+  },
+  {
     "id": "ccao-f-ai-206",
     "cert": "CCAO-F",
-    "domain": "reliability",
+    "domain": "output-quality",
     "type": "single",
     "stem": {
       "en": "A finance assistant pasted 40 expense lines into a chat and asked Claude for the total. Claude replied with a figure in a paragraph of text. The total will be used to reimburse employees. What is the best way to make sure it is right?",
@@ -2370,7 +3063,7 @@
   {
     "id": "ccao-f-ai-207",
     "cert": "CCAO-F",
-    "domain": "reliability",
+    "domain": "output-quality",
     "type": "multi",
     "stem": {
       "en": "A team is writing pass/fail criteria to test a prompt that drafts replies to late-delivery complaints. Which TWO criteria can be checked most reliably? (Choose two.)",
@@ -2440,7 +3133,7 @@
   {
     "id": "ccao-f-ai-208",
     "cert": "CCAO-F",
-    "domain": "reliability",
+    "domain": "output-quality",
     "type": "single",
     "stem": {
       "en": "A reader reports that a Claude-assisted company newsletter, already sent to 2,000 subscribers, contains a wrong market-size figure. In which order should the editor respond?",
@@ -2511,7 +3204,7 @@
   {
     "id": "ccao-f-ai-209",
     "cert": "CCAO-F",
-    "domain": "reliability",
+    "domain": "output-quality",
     "type": "single",
     "stem": {
       "en": "A new manager asks Claude how many days of parental leave employees get at her company. Without any company documents in the chat, Claude gives a specific, confident answer. What is the most likely problem?",
@@ -2574,7 +3267,7 @@
   {
     "id": "ccao-f-ai-210",
     "cert": "CCAO-F",
-    "domain": "reliability",
+    "domain": "output-quality",
     "type": "single",
     "stem": {
       "en": "An IT coordinator asks Claude for the latest version of a popular project-management app, to plan an upgrade. Web search is off. Claude names a version number. What should she keep in mind?",
@@ -2635,9 +3328,141 @@
     "source": "ai"
   },
   {
+    "id": "ccao-f-ai-221",
+    "cert": "CCAO-F",
+    "domain": "output-quality",
+    "type": "multi",
+    "stem": {
+      "en": "Managers at a company use Claude to help draft annual performance reviews. Which TWO practices best keep the managers accountable for the reviews? (Choose two.)",
+      "vi": "Các quản lý ở một công ty dùng Claude hỗ trợ soạn đánh giá hiệu suất hằng năm. HAI cách làm nào giữ trách nhiệm của quản lý với bản đánh giá tốt nhất? (Chọn hai.)"
+    },
+    "options": [
+      {
+        "key": "A",
+        "en": "Send Claude's draft as is, with a note that it was written by AI.",
+        "vi": "Gửi nguyên bản nháp của Claude, kèm ghi chú do AI viết.",
+        "why": "Sai. Công khai không thay cho việc quản lý chịu trách nhiệm nội dung."
+      },
+      {
+        "key": "B",
+        "en": "The manager checks each statement against real evidence, such as goals and project results.",
+        "vi": "Quản lý kiểm từng nhận định với bằng chứng thật, như mục tiêu và kết quả dự án.",
+        "why": "Đúng. Nhận xét về con người phải dựa trên bằng chứng người quản lý đã kiểm."
+      },
+      {
+        "key": "C",
+        "en": "Let Claude assign the final rating, since it is less biased than people.",
+        "vi": "Để Claude chấm điểm cuối cùng, vì nó ít thiên lệch hơn con người.",
+        "why": "Sai. Quyết định về con người phải do người chịu trách nhiệm đưa ra."
+      },
+      {
+        "key": "D",
+        "en": "The manager edits the draft and signs off on the final review as their own.",
+        "vi": "Quản lý chỉnh sửa bản nháp và ký duyệt bản cuối như của chính mình.",
+        "why": "Đúng. Người ký chịu trách nhiệm với nội dung."
+      },
+      {
+        "key": "E",
+        "en": "Use Claude's wording without changes so every review sounds consistent.",
+        "vi": "Dùng nguyên câu chữ của Claude để mọi bản đánh giá nghe nhất quán.",
+        "why": "Sai. Nhất quán câu chữ không phải mục tiêu; mỗi bản cần phản ánh đúng người được đánh giá."
+      }
+    ],
+    "answer": [
+      "B",
+      "D"
+    ],
+    "keywords": [
+      {
+        "stem": "keep the managers accountable",
+        "option": "checks each statement against real evidence"
+      },
+      {
+        "stem": "help draft annual performance reviews",
+        "option": "signs off on the final review"
+      }
+    ],
+    "tip": "Nội dung về con người: AI soạn nháp, người kiểm bằng chứng, chỉnh sửa và ký chịu trách nhiệm.",
+    "asks": "Hai cách giữ trách nhiệm con người khi AI soạn đánh giá.",
+    "lessonRef": "responsible-use/human-oversight",
+    "trapTags": [
+      "remove-human-review",
+      "partial-fix"
+    ],
+    "sources": [
+      {
+        "title": "Usage Policy",
+        "url": "https://www.anthropic.com/legal/aup"
+      }
+    ],
+    "source": "ai"
+  },
+  {
+    "id": "ccao-f-ai-225",
+    "cert": "CCAO-F",
+    "domain": "output-quality",
+    "type": "single",
+    "stem": {
+      "en": "While brainstorming with Claude, a product manager notices that Claude keeps agreeing with every idea she suggests. She starts asking it to argue against her ideas and to point out weaknesses. In the AI Fluency Framework, which part of Discernment is she mainly showing?",
+      "vi": "Khi brainstorm với Claude, một quản lý sản phẩm nhận thấy Claude cứ đồng ý với mọi ý tưởng cô đưa ra. Cô bắt đầu yêu cầu nó phản biện và chỉ ra điểm yếu. Trong AI Fluency Framework, cô chủ yếu đang thể hiện phần nào của Discernment?"
+    },
+    "options": [
+      {
+        "key": "A",
+        "en": "Performance discernment: evaluating how Claude behaves during the interaction and adjusting.",
+        "vi": "Performance discernment: đánh giá cách Claude hành xử trong quá trình tương tác và điều chỉnh.",
+        "why": "Đúng. Nhận ra Claude đang chiều theo và đổi cách tương tác là Performance discernment."
+      },
+      {
+        "key": "B",
+        "en": "Product discernment: checking whether the final list of ideas is accurate, complete, and useful.",
+        "vi": "Product discernment: kiểm tra danh sách ý tưởng cuối cùng có chính xác, đầy đủ và hữu ích không.",
+        "why": "Sai. Cô đánh giá hành vi trong lúc làm việc, không phải output cuối."
+      },
+      {
+        "key": "C",
+        "en": "Process description: telling Claude in advance which steps to follow in the brainstorm.",
+        "vi": "Process description: nói trước cho Claude các bước cần theo khi brainstorm.",
+        "why": "Sai. Đó là Description, không phải đánh giá."
+      },
+      {
+        "key": "D",
+        "en": "Transparency diligence: telling her team which ideas came from Claude and which from her.",
+        "vi": "Transparency diligence: nói với nhóm ý tưởng nào của Claude, ý tưởng nào của cô.",
+        "why": "Sai. Đó là Diligence, khi chia sẻ kết quả."
+      }
+    ],
+    "answer": [
+      "A"
+    ],
+    "keywords": [
+      {
+        "stem": "Claude keeps agreeing with every idea",
+        "option": "evaluating how Claude behaves during the interaction"
+      }
+    ],
+    "tip": "Performance discernment: đánh giá hành vi của AI khi đang cộng tác (chiều theo, lạc đề...) và điều chỉnh cách làm việc.",
+    "asks": "Nhận ra Performance discernment.",
+    "lessonRef": "ai-fluency/four-ds",
+    "trapTags": [
+      "plausible-but-unrelated"
+    ],
+    "sources": [
+      {
+        "title": "AI Fluency: Discernment",
+        "url": "https://academy.claude.com/courses/ai-fluency-framework-foundations/a-closer-look-at-discernment"
+      },
+      {
+        "title": "The 4 Ds of AI Fluency: behavioral indicators",
+        "url": "https://academy.claude.com/tutorials/the-4-ds-of-ai-fluency-behavioral-indicators"
+      }
+    ],
+    "source": "ai"
+  },
+  {
     "id": "ccao-f-ai-231",
     "cert": "CCAO-F",
-    "domain": "reliability",
+    "domain": "output-quality",
     "type": "single",
     "stem": {
       "en": "Claude summarizes a study for a wellness newsletter: \"Drinking green tea reduces stress.\" The editor checks the study and sees it only found that people who drink green tea report lower stress. What should she do?",
@@ -2700,7 +3525,7 @@
   {
     "id": "ccao-f-ai-232",
     "cert": "CCAO-F",
-    "domain": "reliability",
+    "domain": "output-quality",
     "type": "single",
     "stem": {
       "en": "After analyzing an uploaded sales spreadsheet, Claude reports that \"revenue grew 20% year over year.\" The figure seems high to the sales director, and the sheet has separate columns for gross and net revenue. What is the best next step?",
@@ -2759,7 +3584,7 @@
   {
     "id": "ccao-f-ai-233",
     "cert": "CCAO-F",
-    "domain": "reliability",
+    "domain": "output-quality",
     "type": "multi",
     "stem": {
       "en": "A policy analyst asks Claude questions about a 40-page government report she uploaded. She wants to know which parts of each answer come from the report. Which TWO instructions help most? (Choose two.)",
@@ -2829,7 +3654,7 @@
   {
     "id": "ccao-f-ai-234",
     "cert": "CCAO-F",
-    "domain": "reliability",
+    "domain": "output-quality",
     "type": "single",
     "stem": {
       "en": "A team wants Claude to grade 500 chatbot replies against a rubric, instead of grading them all by hand. What should they do before relying on Claude's grades?",
@@ -2886,9 +3711,189 @@
     "source": "ai"
   },
   {
+    "id": "ccao-f-ai-236",
+    "cert": "CCAO-F",
+    "domain": "output-quality",
+    "type": "single",
+    "stem": {
+      "en": "A marketer asks Claude for a photorealistic image of a new sneaker on a city street for an ad. Which response best reflects what Claude can do?",
+      "vi": "Một chuyên viên marketing nhờ Claude tạo ảnh chân thực của mẫu giày mới trên phố cho quảng cáo. Câu trả lời nào phản ánh đúng nhất khả năng của Claude?"
+    },
+    "options": [
+      {
+        "key": "A",
+        "en": "Claude can produce the photo if she turns on Research, which gives access to image tools.",
+        "vi": "Claude tạo được bức ảnh nếu cô bật Research, vì Research cấp quyền truy cập các công cụ tạo ảnh.",
+        "why": "Sai. Research dùng để tìm và tổng hợp thông tin, không tạo ảnh."
+      },
+      {
+        "key": "B",
+        "en": "Claude can produce the photo after she uploads a picture of the sneaker as a reference.",
+        "vi": "Claude tạo được bức ảnh sau khi cô tải lên ảnh chụp đôi giày làm ảnh tham khảo.",
+        "why": "Sai. Claude đọc được ảnh nhưng không tạo ảnh chân thực."
+      },
+      {
+        "key": "C",
+        "en": "Claude cannot help with images at all, so this request should go elsewhere entirely.",
+        "vi": "Claude hoàn toàn không hỗ trợ được gì về hình ảnh, nên yêu cầu này cần chuyển hẳn sang nơi khác.",
+        "why": "Sai. Claude vẫn đọc ảnh, tạo sơ đồ và viết brief được."
+      },
+      {
+        "key": "D",
+        "en": "Claude does not generate photorealistic images, but can write a detailed brief for a designer or image tool.",
+        "vi": "Claude không tạo ảnh chân thực như ảnh chụp, nhưng có thể viết một bản brief chi tiết cho designer hoặc công cụ tạo ảnh.",
+        "why": "Đúng. Claude hỗ trợ khâu ý tưởng và brief; ảnh chân thực cần công cụ khác."
+      }
+    ],
+    "answer": [
+      "D"
+    ],
+    "keywords": [
+      {
+        "stem": "photorealistic image of a new sneaker",
+        "option": "does not generate photorealistic images"
+      }
+    ],
+    "tip": "Claude đọc được ảnh, vẽ biểu đồ hoặc sơ đồ bằng code, nhưng không tạo ảnh chân thực.",
+    "asks": "Giới hạn của Claude với việc tạo ảnh.",
+    "lessonRef": "features/artifacts",
+    "trapTags": [
+      "wrong-feature",
+      "absolute-wording"
+    ],
+    "sources": [
+      {
+        "title": "Create and edit files with Claude",
+        "url": "https://support.claude.com/en/articles/12111783-create-and-edit-files-with-claude"
+      },
+      {
+        "title": "What are artifacts and how do I use them",
+        "url": "https://support.claude.com/en/articles/17153992-what-are-artifacts-and-how-do-i-use-them"
+      }
+    ],
+    "source": "ai"
+  },
+  {
+    "id": "ccao-f-ai-239",
+    "cert": "CCAO-F",
+    "domain": "output-quality",
+    "type": "single",
+    "stem": {
+      "en": "A trainer has been refining a quiz artifact with Claude. After several changes, she prefers how the quiz looked three edits ago. What is the simplest way to get it back?",
+      "vi": "Một giảng viên đã chỉnh một artifact bài trắc nghiệm cùng Claude. Sau vài lần sửa, cô thích bản của ba lần sửa trước hơn. Cách đơn giản nhất để lấy lại là gì?"
+    },
+    "options": [
+      {
+        "key": "A",
+        "en": "Describe the earlier version from memory and ask Claude to rebuild it from scratch.",
+        "vi": "Mô tả bản trước đó theo trí nhớ rồi nhờ Claude dựng lại nó từ đầu.",
+        "why": "Sai. Dễ thiếu chi tiết; bản trước vẫn còn trong cuộc trò chuyện."
+      },
+      {
+        "key": "B",
+        "en": "Ask Claude in this chat to restore the version from three edits ago, still in the conversation.",
+        "vi": "Nhờ Claude khôi phục ngay trong chat này bản của ba lần sửa trước, vẫn còn trong hội thoại.",
+        "why": "Đúng. Các bản trước vẫn nằm trong cuộc trò chuyện; nhờ Claude khôi phục đúng bản đó là cách nhanh và giữ được các chỉnh sửa tốt."
+      },
+      {
+        "key": "C",
+        "en": "Start a new chat and paste in her original request again to get the first version.",
+        "vi": "Mở một chat mới và dán lại yêu cầu ban đầu của cô để lấy được bản đầu tiên.",
+        "why": "Sai. Kết quả mới có thể khác, mất các chỉnh sửa tốt."
+      },
+      {
+        "key": "D",
+        "en": "Ask Claude to undo all of the changes, which always takes the artifact back to its very first version.",
+        "vi": "Nhờ Claude huỷ toàn bộ các thay đổi, việc này luôn đưa artifact trở về đúng bản đầu tiên của nó.",
+        "why": "Sai. Cô cần bản ba lần sửa trước, không phải bản đầu."
+      }
+    ],
+    "answer": [
+      "B"
+    ],
+    "keywords": [
+      {
+        "stem": "she prefers how the quiz looked three edits ago",
+        "option": "restore the version from three edits ago"
+      }
+    ],
+    "tip": "Đề có \"muốn quay lại bản artifact trước\" thì chọn \"nhờ Claude khôi phục bản đó trong cùng chat\", không dựng lại từ đầu.",
+    "asks": "Quay lại phiên bản trước của artifact.",
+    "lessonRef": "features/artifacts",
+    "trapTags": [
+      "change-everything"
+    ],
+    "sources": [
+      {
+        "title": "What are artifacts and how do I use them",
+        "url": "https://support.claude.com/en/articles/17153992-what-are-artifacts-and-how-do-i-use-them"
+      }
+    ],
+    "source": "ai"
+  },
+  {
+    "id": "ccao-f-ai-244",
+    "cert": "CCAO-F",
+    "domain": "output-quality",
+    "type": "single",
+    "stem": {
+      "en": "An insurance company plans to let Claude draft answers to customers' questions about whether their claims are covered. The answers would be sent directly to customers. What should the company put in place?",
+      "vi": "Một công ty bảo hiểm định để Claude soạn câu trả lời cho câu hỏi của khách về việc yêu cầu bồi thường có được chi trả không. Câu trả lời sẽ gửi thẳng cho khách. Công ty nên thiết lập gì?"
+    },
+    "options": [
+      {
+        "key": "A",
+        "en": "Send Claude's answers directly, since it can read the policy wording more precisely than staff.",
+        "vi": "Gửi thẳng các câu trả lời của Claude, vì nó đọc nội dung điều khoản chính xác hơn nhân viên.",
+        "why": "Sai. Quyết định về quyền lợi tài chính cần người có chuyên môn."
+      },
+      {
+        "key": "B",
+        "en": "Send answers directly but add a footer saying the company is not responsible for them.",
+        "vi": "Gửi thẳng các câu trả lời nhưng thêm một chân trang nói rằng công ty không chịu trách nhiệm về chúng.",
+        "why": "Sai. Không thay được việc rà soát; công ty vẫn chịu trách nhiệm."
+      },
+      {
+        "key": "C",
+        "en": "Ban AI from customer communication, since any use of it in insurance breaks the rules.",
+        "vi": "Cấm AI trong giao tiếp với khách hàng, vì mọi cách dùng AI trong bảo hiểm đều vi phạm quy định.",
+        "why": "Sai. Cực đoan; có thể dùng với biện pháp phù hợp."
+      },
+      {
+        "key": "D",
+        "en": "Have qualified staff review each answer before sending, and tell customers that AI is used.",
+        "vi": "Để nhân viên có chuyên môn duyệt từng câu trả lời trước khi gửi, và báo khách hàng có dùng AI.",
+        "why": "Đúng. Lĩnh vực ảnh hưởng quyền lợi (bảo hiểm, tài chính, pháp lý) cần người có chuyên môn rà soát và công khai việc dùng AI."
+      }
+    ],
+    "answer": [
+      "D"
+    ],
+    "keywords": [
+      {
+        "stem": "sent directly to customers",
+        "option": "qualified staff review each answer before sending"
+      }
+    ],
+    "tip": "Đề có \"AI trả lời khách về tài chính, bảo hiểm, pháp lý, y tế\" thì chọn \"người có chuyên môn duyệt + công khai dùng AI\".",
+    "asks": "Biện pháp khi dùng AI trong lĩnh vực rủi ro cao hướng tới khách hàng.",
+    "lessonRef": "responsible-use/human-oversight",
+    "trapTags": [
+      "remove-human-review",
+      "absolute-wording"
+    ],
+    "sources": [
+      {
+        "title": "Usage Policy",
+        "url": "https://www.anthropic.com/legal/aup"
+      }
+    ],
+    "source": "ai"
+  },
+  {
     "id": "ccao-f-ai-256",
     "cert": "CCAO-F",
-    "domain": "reliability",
+    "domain": "output-quality",
     "type": "single",
     "stem": {
       "en": "A team's prompt for summarizing support tickets failed on one case, so they edited the prompt and confirmed that this case now works. What should they do before rolling out the new version?",
@@ -2947,7 +3952,7 @@
   {
     "id": "ccao-f-ai-257",
     "cert": "CCAO-F",
-    "domain": "reliability",
+    "domain": "output-quality",
     "type": "single",
     "stem": {
       "en": "For three months, Claude's summaries of supplier contracts have been accurate, so the procurement team has stopped checking them. A new contract type with unusual penalty clauses is coming next month. What is the best approach?",
@@ -3006,7 +4011,7 @@
   {
     "id": "ccao-f-ai-258",
     "cert": "CCAO-F",
-    "domain": "reliability",
+    "domain": "output-quality",
     "type": "multi",
     "stem": {
       "en": "Claude built a budget spreadsheet with formulas for a department. Which TWO checks best catch formula errors before it is used? (Choose two.)",
@@ -3076,7 +4081,7 @@
   {
     "id": "ccao-f-ai-259",
     "cert": "CCAO-F",
-    "domain": "reliability",
+    "domain": "output-quality",
     "type": "single",
     "stem": {
       "en": "Claude extracted due dates from invoices issued by a US supplier and listed one as 4 March. The invoice shows \"03/04/2026.\" The accountant's team normally writes dates as day/month. What should she do?",
@@ -3133,9 +4138,79 @@
     "source": "ai"
   },
   {
+    "id": "ccao-f-ai-261",
+    "cert": "CCAO-F",
+    "domain": "output-quality",
+    "type": "multi",
+    "stem": {
+      "en": "A trainer is deciding whether to build a practice quiz as an artifact. Which TWO statements about artifacts are accurate? (Choose two.)",
+      "vi": "Một giảng viên đang cân nhắc có nên dựng bài trắc nghiệm luyện tập dạng artifact. HAI nhận định nào về artifact là chính xác? (Chọn hai.)"
+    },
+    "options": [
+      {
+        "key": "A",
+        "en": "She can refine it by asking Claude for changes in the conversation.",
+        "vi": "Cô có thể chỉnh nó bằng cách nhờ Claude sửa trong cuộc trò chuyện.",
+        "why": "Đúng. Artifact được chỉnh tiếp qua hội thoại."
+      },
+      {
+        "key": "B",
+        "en": "It is automatically saved into her company's shared drive.",
+        "vi": "Nó tự động được lưu vào ổ chung của công ty.",
+        "why": "Sai. Artifact không tự lưu vào ổ chung."
+      },
+      {
+        "key": "C",
+        "en": "It can read files on her computer without her uploading them.",
+        "vi": "Nó đọc được tệp trên máy cô mà không cần tải lên.",
+        "why": "Sai. Artifact không truy cập tệp trên máy."
+      },
+      {
+        "key": "D",
+        "en": "She can share it with others, for example through a link.",
+        "vi": "Cô có thể chia sẻ cho người khác, ví dụ qua link.",
+        "why": "Đúng. Artifact có thể chia sẻ với người khác, ví dụ qua đường link, nên cô có thể đưa bài quiz luyện tập cho cả nhóm học viên."
+      },
+      {
+        "key": "E",
+        "en": "It always stays private and can never be shared with anyone.",
+        "vi": "Nó luôn riêng tư và không bao giờ chia sẻ được.",
+        "why": "Sai. Khẳng định artifact luôn riêng tư và không bao giờ chia sẻ được là sai, vì artifact chia sẻ được, chẳng hạn qua link."
+      }
+    ],
+    "answer": [
+      "A",
+      "D"
+    ],
+    "keywords": [
+      {
+        "stem": "build a practice quiz as an artifact",
+        "option": "refine it by asking Claude for changes"
+      },
+      {
+        "stem": "statements about artifacts are accurate",
+        "option": "share it with others"
+      }
+    ],
+    "tip": "Artifact: chỉnh qua hội thoại, chia sẻ được; không tự lưu vào ổ chung, không đọc tệp trên máy.",
+    "asks": "Hai nhận định đúng về artifact.",
+    "lessonRef": "features/artifacts",
+    "trapTags": [
+      "absolute-wording",
+      "wrong-feature"
+    ],
+    "sources": [
+      {
+        "title": "What are artifacts and how do I use them",
+        "url": "https://support.claude.com/en/articles/17153992-what-are-artifacts-and-how-do-i-use-them"
+      }
+    ],
+    "source": "ai"
+  },
+  {
     "id": "ccao-f-ai-280",
     "cert": "CCAO-F",
-    "domain": "reliability",
+    "domain": "output-quality",
     "type": "single",
     "stem": {
       "en": "To stop Claude from guessing, a team added \"If you are not sure, write N/A\" to their prompt for extracting fields from purchase orders. Now Claude writes N/A for many fields that are clearly present in the documents. What is the best next step?",
@@ -3198,7 +4273,7 @@
   {
     "id": "ccao-f-ai-281",
     "cert": "CCAO-F",
-    "domain": "reliability",
+    "domain": "output-quality",
     "type": "single",
     "stem": {
       "en": "A prompt that writes product descriptions gives good results most of the time, but some outputs are noticeably worse. In which order should the team investigate?",
@@ -3273,7 +4348,7 @@
   {
     "id": "ccao-f-ai-282",
     "cert": "CCAO-F",
-    "domain": "reliability",
+    "domain": "output-quality",
     "type": "single",
     "stem": {
       "en": "Two HR officers asked Claude, in separate chats, whether part-time staff are eligible for the annual bonus. One was told yes and the other no. Neither chat included the bonus policy. What should they do?",
@@ -3336,7 +4411,7 @@
   {
     "id": "ccao-f-ai-283",
     "cert": "CCAO-F",
-    "domain": "reliability",
+    "domain": "output-quality",
     "type": "single",
     "stem": {
       "en": "During training on AI risks, a facilitator asks which statement about hallucinations is most accurate. Which should participants choose?",
@@ -3399,7 +4474,7 @@
   {
     "id": "ccao-f-ai-284",
     "cert": "CCAO-F",
-    "domain": "reliability",
+    "domain": "output-quality",
     "type": "single",
     "stem": {
       "en": "Claude summarized 600 customer survey comments for leadership. The summary is all praise, but the product manager knows many comments complained about shipping delays. What should she ask for?",
@@ -3451,6 +4526,127 @@
       {
         "title": "Claude Platform documentation: Reduce hallucinations",
         "url": "https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/reduce-hallucinations"
+      }
+    ],
+    "source": "ai"
+  },
+  {
+    "id": "ccao-f-ai-289",
+    "cert": "CCAO-F",
+    "domain": "output-quality",
+    "type": "single",
+    "stem": {
+      "en": "A consultant wants to share a helpful Claude conversation with a colleague using the chat's share link. Earlier in the chat she pasted a client's unreleased revenue figures. What should she do?",
+      "vi": "Một chuyên viên tư vấn muốn chia sẻ một cuộc trò chuyện hữu ích với Claude cho đồng nghiệp qua link chia sẻ của chat. Trước đó trong chat, cô đã dán số liệu doanh thu chưa công bố của khách hàng. Cô nên làm gì?"
+    },
+    "options": [
+      {
+        "key": "A",
+        "en": "Share the link, since only people inside her company could ever open it.",
+        "vi": "Chia sẻ link, vì chỉ những người bên trong công ty cô mới có thể mở được.",
+        "why": "Sai. Nội dung mật vẫn đến người không cần biết; không nên giả định phạm vi."
+      },
+      {
+        "key": "B",
+        "en": "Share the link and ask the colleague not to scroll up to the earlier messages.",
+        "vi": "Chia sẻ link và dặn đồng nghiệp đừng kéo lên xem các tin nhắn trước đó.",
+        "why": "Sai. Lời dặn không bảo vệ được dữ liệu."
+      },
+      {
+        "key": "C",
+        "en": "Remember that a shared chat shows the conversation's content, and share only the useful part without client data.",
+        "vi": "Nhớ rằng một chat được chia sẻ sẽ hiển thị nội dung của cuộc trò chuyện, và chỉ chia sẻ phần hữu ích mà không có dữ liệu của khách hàng.",
+        "why": "Đúng. Chia sẻ chat là chia sẻ nội dung; chỉ đưa phần cần, bỏ dữ liệu mật."
+      },
+      {
+        "key": "D",
+        "en": "Share the link, then delete the chat once the colleague has read it.",
+        "vi": "Chia sẻ link, rồi xoá chat sau khi đồng nghiệp đã đọc xong.",
+        "why": "Sai. Xoá chat sau khi đồng nghiệp đã đọc thì số liệu doanh thu chưa công bố của khách hàng đã lộ rồi; cần tránh chia sẻ dữ liệu mật ngay từ đầu."
+      }
+    ],
+    "answer": [
+      "C"
+    ],
+    "keywords": [
+      {
+        "stem": "pasted a client's unreleased revenue figures",
+        "option": "share only the useful part without client data"
+      }
+    ],
+    "tip": "Chia sẻ chat = chia sẻ nội dung cuộc trò chuyện → kiểm dữ liệu nhạy cảm trước.",
+    "asks": "Kiểm dữ liệu nhạy cảm trước khi chia sẻ chat.",
+    "lessonRef": "features/artifacts",
+    "trapTags": [
+      "partial-fix",
+      "skip-governance"
+    ],
+    "sources": [
+      {
+        "title": "I would like to input sensitive data into my chats with Claude",
+        "url": "https://support.claude.com/en/articles/8325621-i-would-like-to-input-sensitive-data-into-my-chats-with-claude-who-can-view-my-conversations"
+      }
+    ],
+    "source": "ai"
+  },
+  {
+    "id": "ccao-f-ai-300",
+    "cert": "CCAO-F",
+    "domain": "output-quality",
+    "type": "single",
+    "stem": {
+      "en": "With extended thinking on, an analyst reads Claude's reasoning on a hiring forecast and notices that it assumed staff turnover would stay at last year's level, which she knows is wrong. She points this out and asks Claude to redo the forecast. In the AI Fluency Framework, which part of Discernment is she mainly showing?",
+      "vi": "Bật extended thinking, một chuyên viên phân tích đọc phần suy luận của Claude về dự báo tuyển dụng và nhận ra nó giả định tỷ lệ nghỉ việc giữ nguyên như năm ngoái, điều cô biết là sai. Cô chỉ ra và nhờ Claude làm lại dự báo. Trong AI Fluency Framework, cô chủ yếu đang thể hiện phần nào của Discernment?"
+    },
+    "options": [
+      {
+        "key": "A",
+        "en": "Product discernment: checking whether the final forecast numbers look reasonable.",
+        "vi": "Product discernment: kiểm tra số dự báo cuối có hợp lý không.",
+        "why": "Sai. Cô xét lập luận, không chỉ con số cuối."
+      },
+      {
+        "key": "B",
+        "en": "Process discernment: evaluating the reasoning and assumptions behind the output.",
+        "vi": "Process discernment: đánh giá lập luận và giả định đằng sau output.",
+        "why": "Đúng. Soi giả định trong quá trình suy luận là Process discernment."
+      },
+      {
+        "key": "C",
+        "en": "Performance discernment: evaluating how Claude behaved as a collaborator.",
+        "vi": "Performance discernment: đánh giá cách Claude cư xử như người cộng tác.",
+        "why": "Sai. Cô không xét hành vi cộng tác."
+      },
+      {
+        "key": "D",
+        "en": "Deployment diligence: taking responsibility for the forecast before sharing it.",
+        "vi": "Deployment diligence: chịu trách nhiệm về dự báo trước khi chia sẻ.",
+        "why": "Sai. Deployment diligence là chịu trách nhiệm trước khi chia sẻ dự báo, thuộc Diligence; cô đang soi giả định về tỷ lệ nghỉ việc trong lập luận của Claude, tức Process discernment."
+      }
+    ],
+    "answer": [
+      "B"
+    ],
+    "keywords": [
+      {
+        "stem": "assumed staff turnover would stay at last year's level",
+        "option": "evaluating the reasoning and assumptions"
+      }
+    ],
+    "tip": "Discernment: Product (output cuối), Process (lập luận, giả định, cách làm), Performance (hành vi cộng tác).",
+    "asks": "Nhận ra Process discernment.",
+    "lessonRef": "ai-fluency/four-ds",
+    "trapTags": [
+      "plausible-but-unrelated"
+    ],
+    "sources": [
+      {
+        "title": "AI Fluency: Discernment",
+        "url": "https://academy.claude.com/courses/ai-fluency-framework-foundations/a-closer-look-at-discernment"
+      },
+      {
+        "title": "AI Fluency Key Terminology Cheat Sheet",
+        "url": "https://www-cdn.anthropic.com/4286688a2f9d88c74d98f740778a9fc81fb18ba7.pdf"
       }
     ],
     "source": "ai"

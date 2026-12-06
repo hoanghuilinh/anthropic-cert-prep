@@ -8,7 +8,7 @@
       "notes": []
     },
     "cert": "CCAO-F",
-    "domain": "responsible-use",
+    "domain": "responsible-governance",
     "type": "single",
     "stem": {
       "en": "A marketing team needs Claude to analyze confidential campaign results before an internal budget review. Policy allows this data only in approved private Projects open to authorized staff, and bans sharing outside the company before approval. One analyst suggests using a personal account to move faster.\n\nWhich action is MOST appropriate?",
@@ -80,7 +80,7 @@
       "notes": []
     },
     "cert": "CCAO-F",
-    "domain": "projects-skills",
+    "domain": "config-knowledge",
     "type": "single",
     "stem": {
       "en": "A benefits team's Project answers staff questions from uploaded policy documents. When a question is not covered by any file, Claude invents a confident answer, and this happens again in every new chat. What configuration change should the team make?",
@@ -148,7 +148,7 @@
       "notes": []
     },
     "cert": "CCAO-F",
-    "domain": "models-context",
+    "domain": "capability-selection",
     "type": "single",
     "stem": {
       "en": "A guest experience manager at a hotel group needs to sort 1,100 short post-stay comments into six fixed categories, each with a one-line written definition. The results go into an internal weekly count, and a wrongly sorted comment can be moved later. She wants the result before a noon meeting and must save enough of her plan's usage limit for a long contract comparison that afternoon. Which model and effort selection best fits the sorting task?",
@@ -216,7 +216,7 @@
       "notes": []
     },
     "cert": "CCAO-F",
-    "domain": "ai-fluency",
+    "domain": "output-quality",
     "type": "single",
     "stem": {
       "en": "A Claude-generated partnership review contains all six required headings. Its continuity-risk section discusses only staffing, although the specification requires staffing, funding, and access risks.\n\nWhich assessment is best supported?",
@@ -288,7 +288,7 @@
       "notes": []
     },
     "cert": "CCAO-F",
-    "domain": "prompting",
+    "domain": "task-prompting",
     "type": "single",
     "stem": {
       "en": "A fleet coordinator pastes three years of vehicle maintenance records and asks Claude to \"determine which vehicles we should replace.\" Claude returns a short list with no explanation. Which revision should the coordinator try?",
@@ -360,7 +360,7 @@
       "notes": []
     },
     "cert": "CCAO-F",
-    "domain": "models-context",
+    "domain": "capability-selection",
     "type": "single",
     "stem": {
       "en": "An administrator has used one chat all day for many small, unrelated tasks, and Claude's replies now confuse details from different tasks. Her next request is also unrelated to anything earlier. What should she do?",
@@ -428,7 +428,7 @@
       "notes": []
     },
     "cert": "CCAO-F",
-    "domain": "projects-skills",
+    "domain": "config-knowledge",
     "type": "single",
     "stem": {
       "en": "An associate adds \"Write in a formal register and use British spelling\" to her account-wide Instructions for Claude setting because one client's Project requires it. Now every unrelated chat comes out formal as well. What should the associate change?",
@@ -496,7 +496,7 @@
       "notes": []
     },
     "cert": "CCAO-F",
-    "domain": "prompting",
+    "domain": "task-prompting",
     "type": "single",
     "stem": {
       "en": "An HR specialist uses Claude to turn 60 job descriptions into one-page summaries for a talent portal that requires five fixed headings and approved job-family terms. The first ten summaries vary in heading order, detail, and terminology.\n\nWhich change will most improve consistency?",
@@ -570,7 +570,7 @@
       ]
     },
     "cert": "CCAO-F",
-    "domain": "projects-skills",
+    "domain": "config-knowledge",
     "type": "single",
     "stem": {
       "en": "You are the owner of a shared Project used by a team of twelve. A policy the Project relies on has changed.\n\nWhich is the correct order of steps?",
@@ -646,7 +646,7 @@
       "notes": []
     },
     "cert": "CCAO-F",
-    "domain": "ai-fluency",
+    "domain": "workflow-design",
     "type": "single",
     "stem": {
       "en": "A recruiting team uses Claude every week to turn interview notes into candidate summaries. The workflow feels slow, but no one can say which steps take the time. What should the team do first?",
@@ -714,7 +714,7 @@
       "notes": []
     },
     "cert": "CCAO-F",
-    "domain": "responsible-use",
+    "domain": "responsible-governance",
     "type": "single",
     "stem": {
       "en": "A people operations manager at a freight company compares this review cycle's Claude use with the AI policy, which requires every employee's review to meet the same standard. Supervisors draft summaries from their own notes and read each draft. Night-shift supervisors asked Claude to \"summarize the concerns in these notes\"; day-shift supervisors asked it to \"summarize this employee's year\". The notes are similar across shifts, but night-shift summaries read more negatively. Which corrective action is most likely to close this gap?",
@@ -778,7 +778,7 @@
       "notes": []
     },
     "cert": "CCAO-F",
-    "domain": "responsible-use",
+    "domain": "responsible-governance",
     "type": "single",
     "stem": {
       "en": "On a law firm's Claude Team plan, a paralegal's chat contains a client's confidential settlement draft. Claude misstates a key date, and the paralegal wants it corrected. What should the paralegal do?",
@@ -850,7 +850,7 @@
       "notes": []
     },
     "cert": "CCAO-F",
-    "domain": "features",
+    "domain": "output-quality",
     "type": "single",
     "stem": {
       "en": "An associate refined an event announcement in an artifact over several feedback rounds. The director wants to try a very different angle but may still choose the current draft. How should the associate create the new version?",
@@ -918,7 +918,7 @@
       "notes": []
     },
     "cert": "CCAO-F",
-    "domain": "features",
+    "domain": "output-quality",
     "type": "single",
     "stem": {
       "en": "An operations analyst wants to build a process map with Claude, refine it over several rounds of feedback, and then share the finished visual with colleagues who were not part of the original conversation.\n\nWhich Claude output approach is MOST appropriate?",
@@ -989,7 +989,7 @@
       "notes": []
     },
     "cert": "CCAO-F",
-    "domain": "projects-skills",
+    "domain": "config-knowledge",
     "type": "single",
     "stem": {
       "en": "A customer service lead at a freight company shares a Project with four colleagues for drafting replies to quote requests. Its knowledge holds a few sample replies. Its instructions contain four tone and format rules, followed by the full text of the surcharge schedule and the service-area list, which operations reissues every quarter. At the last reissue, a colleague updating the schedule deleted two rules by mistake. Which change best fits this use case?",
@@ -1061,7 +1061,7 @@
       "notes": []
     },
     "cert": "CCAO-F",
-    "domain": "reliability",
+    "domain": "output-quality",
     "type": "single",
     "stem": {
       "en": "An enrollment planning analyst at a university uploads the registrar's fall enrollment report and the finance office's tuition report. She asks Claude for a one-page briefing for the dean, who will use the number of new students to set next year's teaching budget. The briefing gives the count as 1,240. The registrar's report says 1,240, the finance report says 1,198, and neither explains the difference. The briefing's other figures match both reports. What should the analyst do with the briefing?",
@@ -1125,7 +1125,7 @@
       "notes": []
     },
     "cert": "CCAO-F",
-    "domain": "responsible-use",
+    "domain": "responsible-governance",
     "type": "single",
     "stem": {
       "en": "A marketing coordinator at an online furniture retailer notes that a new sofa line has only four customer reviews. The coordinator proposes that Claude write 40 five-star reviews in varied customer voices, to be posted on the product pages under invented first names. Every product detail would come from the accurate specification sheet, and the reviews could be deleted at any time. The marketing director asks for a classification. Which classification is the best fit?",
@@ -1189,7 +1189,7 @@
       "notes": []
     },
     "cert": "CCAO-F",
-    "domain": "prompting",
+    "domain": "task-prompting",
     "type": "single",
     "stem": {
       "en": "A city library is exploring concepts for a new volunteer onboarding experience. The current workshop aims to generate breadth, and a later workshop will compare trade-offs and narrow the options.\n\nWhich prompt best fits the current stage?",
@@ -1263,7 +1263,7 @@
       ]
     },
     "cert": "CCAO-F",
-    "domain": "ai-fluency",
+    "domain": "workflow-design",
     "type": "single",
     "stem": {
       "en": "An operations manager at Kerrigan Freight is presenting a Claude-assisted invoice-triage workflow to the executive team.\n\nWhich statement best communicates Claude's value and its limitations?",
@@ -1322,7 +1322,7 @@
       "notes": []
     },
     "cert": "CCAO-F",
-    "domain": "reliability",
+    "domain": "output-quality",
     "type": "multi",
     "stem": {
       "en": "A program office compares three Claude-generated steering summaries. One is concise but hides dependencies, one is complete but mixes facts with assumptions, and one is clear but cites outdated source dates. Sponsors will use the chosen summary to approve funding.\n\nWhich two actions should guide selection? (Select two)",
@@ -1405,7 +1405,7 @@
       "notes": []
     },
     "cert": "CCAO-F",
-    "domain": "projects-skills",
+    "domain": "config-knowledge",
     "type": "single",
     "stem": {
       "en": "An account director at a public relations agency drafts weekly press materials for two clients that compete in the same market. Each client has its own brand guide and spokesperson biographies and wants a different tone. The agency's seven-step procedure for building the monthly coverage report is the same for every client. One client's details must never appear in the other's drafts. Which configuration best fits these needs?",
@@ -1477,7 +1477,7 @@
       "notes": []
     },
     "cert": "CCAO-F",
-    "domain": "features",
+    "domain": "config-knowledge",
     "type": "single",
     "stem": {
       "en": "A grant coordinator connects Google Drive and asks Claude to summarize a budget spreadsheet that sits in a folder only the finance lead can open. Claude reports that it cannot find the file. What should the coordinator do?",
@@ -1545,7 +1545,7 @@
       "notes": []
     },
     "cert": "CCAO-F",
-    "domain": "responsible-use",
+    "domain": "output-quality",
     "type": "single",
     "stem": {
       "en": "A teacher uses Claude to turn their own grading notes into end-of-term comments for each student in a class. Before the comments go to families, which review step addresses the main ethical risk?",
@@ -1609,7 +1609,7 @@
       "notes": []
     },
     "cert": "CCAO-F",
-    "domain": "features",
+    "domain": "capability-selection",
     "type": "single",
     "stem": {
       "en": "A consultant uses Research on the Claude mobile app to prepare a client briefing. The client's internal files are in her Google Drive, which is connected to Claude, but the report cites only public web pages, and no error is shown. What should she do?",
@@ -1677,7 +1677,7 @@
       "notes": []
     },
     "cert": "CCAO-F",
-    "domain": "models-context",
+    "domain": "capability-selection",
     "type": "multi",
     "stem": {
       "en": "A library research team is organizing several lengthy sources for a Claude evaluation task. It needs the model to distinguish evidence from different publications and find the passages most important to the final question.\n\nWhich two input practices help? (Select two)",

@@ -8,7 +8,7 @@
       "notes": []
     },
     "cert": "CCAO-F",
-    "domain": "ai-fluency",
+    "domain": "responsible-governance",
     "type": "single",
     "stem": {
       "en": "Claude summarizes employee-engagement comments by stating that younger staff resist accountability. The source comments use inconsistent age labels, include opposing examples, and mostly describe unclear role expectations across teams.\n\nWhat should the review team identify as the main problem?",
@@ -80,7 +80,7 @@
       "notes": []
     },
     "cert": "CCAO-F",
-    "domain": "models-context",
+    "domain": "capability-selection",
     "type": "single",
     "stem": {
       "en": "A planning chat has run for weeks and includes several long pasted documents, completed decisions, and abandoned options. Claude's answers about details from early in the chat are becoming vaguer, and the team still needs those documents for the next phase.\n\nWhat should the team do?",
@@ -156,7 +156,7 @@
       "notes": []
     },
     "cert": "CCAO-F",
-    "domain": "features",
+    "domain": "config-knowledge",
     "type": "single",
     "stem": {
       "en": "An associate has connected Claude to Google Workspace. She asks Claude to reply to a supplier and confirm next week's delivery date. Claude drafts the email and requests approval to send it. What should the associate do?",
@@ -224,7 +224,7 @@
       "notes": []
     },
     "cert": "CCAO-F",
-    "domain": "projects-skills",
+    "domain": "config-knowledge",
     "type": "single",
     "stem": {
       "en": "Through repeated feedback rounds, a recruiter has refined a multi-step procedure that makes Claude's candidate summaries meet her requirements. She currently retypes the steps in every chat, both inside and outside her hiring Project. Where should she capture the fix so it persists?",
@@ -292,7 +292,7 @@
       "notes": []
     },
     "cert": "CCAO-F",
-    "domain": "reliability",
+    "domain": "output-quality",
     "type": "single",
     "stem": {
       "en": "A cooperative reviews Claude's recommendation to merge four local packing stations into a central site. The response cites evidence for operating savings and feasibility, but the same documents also describe equipment-transfer costs and concern about longer collection journeys. It omits those points.\n\nWhich response best addresses the defect?",
@@ -364,7 +364,7 @@
       "notes": []
     },
     "cert": "CCAO-F",
-    "domain": "projects-skills",
+    "domain": "config-knowledge",
     "type": "single",
     "stem": {
       "en": "A Project's custom instructions name each metric a monthly report must include. The team renamed one metric and replaced its definition file in the Project knowledge, but new chats still use the old name. What should be updated next?",
@@ -432,7 +432,7 @@
       "notes": []
     },
     "cert": "CCAO-F",
-    "domain": "prompting",
+    "domain": "task-prompting",
     "type": "single",
     "stem": {
       "en": "A facilities planner at a community college is preparing an office relocation pack for the dean. At the start of the chat, Claude listed six steps and the output of each, and the planner confirmed that list together with three written limits, including a four-page maximum. She checked each output as it arrived. Claude has now combined the outputs into one pack, which reads smoothly. Which action should the planner take before the pack goes to the dean?",
@@ -500,7 +500,7 @@
       "notes": []
     },
     "cert": "CCAO-F",
-    "domain": "reliability",
+    "domain": "output-quality",
     "type": "single",
     "stem": {
       "en": "Claude's summary of a monthly service report states that average response time improved by 18 percent. The figure will appear in an executive performance update, but the summary does not show the calculation or the period it compares against.\n\nWhat is the MOST appropriate validation step?",
@@ -572,7 +572,7 @@
       "notes": []
     },
     "cert": "CCAO-F",
-    "domain": "features",
+    "domain": "capability-selection",
     "type": "single",
     "stem": {
       "en": "With web search turned on, an associate asks Claude whether a new state rule requires changing the company's product labels. Claude answers yes and links two government web pages. Reprinting every label would be costly to reverse. What should the associate do before recommending the change?",
@@ -640,7 +640,7 @@
       "notes": []
     },
     "cert": "CCAO-F",
-    "domain": "ai-fluency",
+    "domain": "workflow-design",
     "type": "single",
     "stem": {
       "en": "A sales team uses Claude to draft customer rate quotes, and a coordinator approves every quote before it is sent. A draft client announcement calls the quotes \"fully automated by AI.\" What should the associate recommend instead?",
@@ -704,7 +704,7 @@
       "notes": []
     },
     "cert": "CCAO-F",
-    "domain": "features",
+    "domain": "config-knowledge",
     "type": "single",
     "stem": {
       "en": "An associate uses the Google Drive connector to open a quarterly report in Google Docs. Claude summarizes the written sections well but says it cannot see the trend chart embedded in the document. What should the associate do?",
@@ -772,7 +772,7 @@
       "notes": []
     },
     "cert": "CCAO-F",
-    "domain": "prompting",
+    "domain": "task-prompting",
     "type": "single",
     "stem": {
       "en": "Claude produces generic recommendations for reducing project delays. The prompt asked only for ways to speed up delivery, with no schedule data, known bottlenecks, team constraints, or definition of what a successful improvement would look like.\n\nWhat is the MOST likely cause?",
@@ -844,7 +844,7 @@
       "notes": []
     },
     "cert": "CCAO-F",
-    "domain": "reliability",
+    "domain": "output-quality",
     "type": "single",
     "stem": {
       "en": "Claude produces a confident briefing on an archive digitization project.\n\nWhich review question most directly distinguishes a plausible account from a verified one?",
@@ -915,7 +915,7 @@
       "notes": []
     },
     "cert": "CCAO-F",
-    "domain": "responsible-use",
+    "domain": "responsible-governance",
     "type": "single",
     "stem": {
       "en": "Four departments use their own Claude instructions for the same regulated reporting process. The instructions have drifted apart, and nobody is responsible for updating them when policy or reporting rules change. An external auditor will review the process next quarter.\n\nWhich governance action is BEST?",
@@ -987,7 +987,7 @@
       "notes": []
     },
     "cert": "CCAO-F",
-    "domain": "features",
+    "domain": "capability-selection",
     "type": "single",
     "stem": {
       "en": "A marketing team is planning entry into a new region. The work draws on internal brand guidance and on current competitor, customer, and regulatory information, and the final launch plan will go to leadership for approval.\n\nWhich Claude workflow BEST supports the work?",
@@ -1059,7 +1059,7 @@
       "notes": []
     },
     "cert": "CCAO-F",
-    "domain": "projects-skills",
+    "domain": "config-knowledge",
     "type": "single",
     "stem": {
       "en": "A warranty support supervisor at an appliance manufacturer runs a shared Project where support staff draft replies to dealer questions. The current warranty terms are in the Project's knowledge, and the instructions cover only tone and length. Replies to covered questions are accurate. When a dealer asks about a case the terms do not address, drafts state confident coverage decisions that differ from one staff member to another. Company policy sends such cases to the claims team. Which change is most likely to make these replies uniform?",
@@ -1127,7 +1127,7 @@
       "notes": []
     },
     "cert": "CCAO-F",
-    "domain": "prompting",
+    "domain": "task-prompting",
     "type": "single",
     "stem": {
       "en": "A sales planning analyst at a bicycle manufacturer is preparing a memo on state e-bike rebate programs. Her first request names four states and asks for \"a friendly 300-word overview\" of their programs. The reply reads well and gives a rebate amount and an application deadline for each state, but it lists no sources. Her second request will ask which states the sales team should target first. Which revision to the first request would best let her check the findings before the second request builds on them?",
@@ -1195,7 +1195,7 @@
       "notes": []
     },
     "cert": "CCAO-F",
-    "domain": "prompting",
+    "domain": "task-prompting",
     "type": "single",
     "stem": {
       "en": "A facilities analyst has a technical report from Claude showing that a planned building retrofit will not pay back within five years. The building owners' board needs a one-page version. Which change belongs in the adapted version?",
@@ -1263,7 +1263,7 @@
       "notes": []
     },
     "cert": "CCAO-F",
-    "domain": "responsible-use",
+    "domain": "responsible-governance",
     "type": "single",
     "stem": {
       "en": "An HR associate is listing ways the team could use Claude next quarter. Policy allows approved analysis of minimized data, requires human decisions on individual employment matters, and bans entering medical details into AI tools.\n\nWhich proposed use is INAPPROPRIATE under these rules?",
@@ -1337,7 +1337,7 @@
       ]
     },
     "cert": "CCAO-F",
-    "domain": "responsible-use",
+    "domain": "output-quality",
     "type": "single",
     "stem": {
       "en": "You are deciding whether a Claude-drafted statement about service eligibility can be sent to members of a recreation club. The club maintains an escalation policy for consequential or unverified claims.\n\nWhich is the correct order of escalation-decision steps?",
@@ -1425,7 +1425,7 @@
       "notes": []
     },
     "cert": "CCAO-F",
-    "domain": "responsible-use",
+    "domain": "responsible-governance",
     "type": "single",
     "stem": {
       "en": "A shared Project can access procurement files and draft supplier messages. Some members are authorized to approve contracts, while others may only prepare analysis. An internal audit next quarter will review who approved each supplier commitment.\n\nWhich control design BEST supports organizational governance?",
@@ -1497,7 +1497,7 @@
       "notes": []
     },
     "cert": "CCAO-F",
-    "domain": "ai-fluency",
+    "domain": "workflow-design",
     "type": "single",
     "stem": {
       "en": "A payroll specialist at a restaurant group proposes that location managers ask Claude for the minimum wage and overtime rules in the group's six states and use the answers when approving weekly timesheets. Claude would answer from its general knowledge, with no documents provided. Two states changed their rules this year. The payroll team keeps a rate sheet that it updates after every change. Which classification is the best fit?",
@@ -1565,7 +1565,7 @@
       "notes": []
     },
     "cert": "CCAO-F",
-    "domain": "ai-fluency",
+    "domain": "workflow-design",
     "type": "multi",
     "stem": {
       "en": "A city recreation department is deciding which parts of a Claude-assisted registration process people should retain.\n\nWhich two considerations most directly support the AI Fluency Framework Delegation decision? (Select two)",
@@ -1648,7 +1648,7 @@
       "notes": []
     },
     "cert": "CCAO-F",
-    "domain": "projects-skills",
+    "domain": "config-knowledge",
     "type": "single",
     "stem": {
       "en": "A consulting team wants Claude to apply the same approved terminology, section order, and reporting conventions in every conversation for one client engagement. The rules must not affect the team's other clients, and the engagement lead must be able to update them in one place.\n\nWhere should the team place these requirements?",
@@ -1720,7 +1720,7 @@
       "notes": []
     },
     "cert": "CCAO-F",
-    "domain": "models-context",
+    "domain": "capability-selection",
     "type": "single",
     "stem": {
       "en": "Company policy keeps web search turned off. For a market analysis, an associate turns on extended thinking, and the response includes step-by-step reasoning and several industry statistics. How should the associate check the statistics before using them?",

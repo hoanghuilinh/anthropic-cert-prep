@@ -20,7 +20,8 @@ if (!from || !to || to < from) {
 type Src = { n: number; type: string; question: string; options: { key: string; text: string }[]; correct: string[]; explanation: string; links?: { text: string; href: string }[] };
 const bank: Src[] = JSON.parse(readFileSync(join(root, "data", "source", "ccao-f-810.json"), "utf8")).questions;
 
-// Gợi ý domain theo link tài liệu (giống cách phân loại trong docs/ccao-f-analysis.md). Chỉ là gợi ý, cần đọc đề để chốt.
+// Gợi ý domain theo link tài liệu, dùng id 7 nhóm cũ (docs/ccao-f-analysis.md). Domain trong app nay là 6 domain chính thức
+// (docs/exam-guide-ccao-f.md): chỉ coi đây là gợi ý chủ đề, chốt domain theo kỹ năng chính thức.
 const RULES: [string, RegExp][] = [
   ["ai-fluency", /4-ds-of-ai-fluency|ai-fluency|teaching-and-learning-ai|diligence-statement|discernment/],
   ["responsible-use", /legal\/aup|usage-policy|sensitive-data|owns-and-manages-the-data|roles-and-permissions|audit-logs|privacy\.|data-processor|commercial-terms|legal\/archive|discrimination|cowork-safely|role-based-permissions|project-sharing-for-your-organization|baa|tool-access/],

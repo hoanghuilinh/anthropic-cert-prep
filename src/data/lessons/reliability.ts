@@ -4,7 +4,7 @@ import type { Lesson } from "./types.ts";
 export const RELIABILITY: Lesson[] = [
   {
     slug: "reliability/reducing-hallucinations",
-    domain: "reliability",
+    domain: "output-quality",
     title: "Hallucination: nhận diện và giảm thiểu",
     summary: "Nhận ra dấu hiệu nội dung bịa và cách viết yêu cầu để câu trả lời bám vào nguồn.",
     keyPoints: [
@@ -40,7 +40,7 @@ export const RELIABILITY: Lesson[] = [
   },
   {
     slug: "reliability/verify-against-source",
-    domain: "reliability",
+    domain: "output-quality",
     title: "Kiểm chứng với nguồn gốc",
     summary: "Cách kiểm tra có hệ thống trước khi dùng nội dung do Claude soạn.",
     keyPoints: [
@@ -77,7 +77,7 @@ export const RELIABILITY: Lesson[] = [
   },
   {
     slug: "reliability/leading-questions",
-    domain: "reliability",
+    domain: "output-quality",
     title: "Câu hỏi dẫn dắt",
     summary: "Vì sao câu hỏi đã giả định sẵn kết luận cho ra câu trả lời một chiều, và cách hỏi khách quan.",
     keyPoints: [
@@ -110,7 +110,7 @@ export const RELIABILITY: Lesson[] = [
   },
   {
     slug: "reliability/testing-prompts",
-    domain: "reliability",
+    domain: "output-quality",
     title: "Kiểm thử prompt trước khi dùng rộng",
     summary: "Xây một evaluation set nhỏ để biết prompt có đủ tốt cho cả nhóm hay chưa.",
     keyPoints: [

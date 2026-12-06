@@ -2,7 +2,7 @@
   {
     "id": "ccao-f-ai-006",
     "cert": "CCAO-F",
-    "domain": "projects-skills",
+    "domain": "config-knowledge",
     "type": "single",
     "stem": {
       "en": "A purchasing coordinator keeps a Claude Project for vendor evaluations. Last month the company changed its scoring rubric from three criteria to five, but new evaluations from the Project still use the old three criteria. What should the coordinator do first?",
@@ -61,7 +61,7 @@
   {
     "id": "ccao-f-ai-007",
     "cert": "CCAO-F",
-    "domain": "projects-skills",
+    "domain": "config-knowledge",
     "type": "single",
     "stem": {
       "en": "A localization team translates app text using the same five style rules: preferred terms, button-length limits, tone, date formats, and placeholders. New team members keep forgetting some rules when they work with Claude. What is the most effective way to make Claude apply the rules consistently for everyone?",
@@ -124,7 +124,7 @@
   {
     "id": "ccao-f-ai-008",
     "cert": "CCAO-F",
-    "domain": "projects-skills",
+    "domain": "config-knowledge",
     "type": "multi",
     "stem": {
       "en": "A volunteer coordinator moves her monthly newsletter work into a Claude Project. Which TWO changes can she correctly expect? (Choose two.)",
@@ -192,239 +192,75 @@
     "source": "ai"
   },
   {
-    "id": "ccao-f-ai-009",
+    "id": "ccao-f-ai-015",
     "cert": "CCAO-F",
-    "domain": "projects-skills",
-    "type": "single",
+    "domain": "config-knowledge",
+    "type": "multi",
     "stem": {
-      "en": "An HR generalist wants to ask Claude a one-off question about drafting a sensitive personal letter. She does not want this conversation saved to her chat history or used by Memory. Which option fits best?",
-      "vi": "Một chuyên viên nhân sự muốn hỏi Claude một câu duy nhất về cách soạn một lá thư cá nhân nhạy cảm. Cô không muốn cuộc trò chuyện này được lưu vào lịch sử chat hay được Memory sử dụng. Lựa chọn nào phù hợp nhất?"
+      "en": "A project coordinator wants Claude to draft a status update that combines this week's notes stored in the team's Google Drive with the latest public announcement from a key supplier. Which TWO capabilities should she turn on? (Choose two.)",
+      "vi": "Một điều phối viên dự án muốn Claude soạn bản cập nhật tiến độ kết hợp ghi chú tuần này lưu trên Google Drive của nhóm với thông báo công khai mới nhất của một nhà cung cấp chính. Cô nên bật HAI khả năng nào? (Chọn hai.)"
     },
     "options": [
       {
         "key": "A",
-        "en": "Use an incognito chat.",
-        "vi": "Dùng chat ẩn danh (incognito).",
-        "why": "Đúng. Chat incognito không lưu vào lịch sử và không đưa vào Memory, hợp với câu hỏi một lần cần riêng tư."
+        "en": "The Google Drive connector.",
+        "vi": "Connector Google Drive.",
+        "why": "Đúng. Connector cho Claude đọc tài liệu trong Google Drive mà không phải tải lên thủ công."
       },
       {
         "key": "B",
-        "en": "Create a new Project just for the letter.",
-        "vi": "Tạo một Project mới chỉ cho lá thư.",
-        "why": "Sai. Chat trong Project vẫn được lưu vào lịch sử."
+        "en": "Incognito mode, so the supplier's details stay private.",
+        "vi": "Chế độ incognito, để thông tin nhà cung cấp được giữ kín.",
+        "why": "Sai. Incognito chỉ không lưu lịch sử, không giúp lấy tài liệu hay tin mới."
       },
       {
         "key": "C",
-        "en": "Ask Claude at the end of the chat not to remember the conversation.",
-        "vi": "Cuối chat, bảo Claude đừng ghi nhớ cuộc trò chuyện.",
-        "why": "Sai. Chat vẫn nằm trong lịch sử; incognito mới là cách đúng từ đầu."
+        "en": "Web search.",
+        "vi": "Web search.",
+        "why": "Đúng. Thông báo công khai mới nhất cần tra trên web."
       },
       {
         "key": "D",
-        "en": "Ask the question in her existing team Project, where only teammates can see it.",
-        "vi": "Hỏi trong Project hiện có của nhóm, nơi chỉ đồng nghiệp thấy.",
-        "why": "Sai. Câu hỏi riêng tư không nên để trong Project chung với đồng nghiệp."
+        "en": "Extended thinking, so Claude reasons more carefully about the update.",
+        "vi": "Extended thinking, để Claude suy luận kỹ hơn về bản cập nhật.",
+        "why": "Sai. Suy luận thêm không cấp quyền truy cập Drive hay tin công khai mới."
+      },
+      {
+        "key": "E",
+        "en": "Memory, so Claude recalls what went into last week's update.",
+        "vi": "Memory, để Claude nhớ nội dung bản cập nhật tuần trước.",
+        "why": "Sai. Memory nhớ bối cảnh các chat trước, không đọc ghi chú tuần này trên Drive hay tin công khai mới."
       }
     ],
     "answer": [
-      "A"
+      "A",
+      "C"
     ],
     "keywords": [
       {
-        "stem": "not want this conversation saved to her chat history",
-        "option": "incognito chat"
+        "stem": "stored in the team's Google Drive",
+        "option": "Google Drive connector"
+      },
+      {
+        "stem": "latest public announcement",
+        "option": "Web search"
       }
     ],
-    "tip": "Đề có \"một lần, không muốn lưu lịch sử / Memory\" thì chọn \"incognito chat\".",
-    "asks": "Cách trò chuyện với Claude mà không lưu lịch sử và không vào Memory.",
-    "lessonRef": "projects-skills/memory-and-incognito",
+    "tip": "Tài liệu nội bộ trên dịch vụ khác thì chọn connector; tin công khai mới thì chọn web search.",
+    "asks": "Hai khả năng cần bật để lấy cả tài liệu nội bộ lẫn tin công khai mới.",
+    "lessonRef": "features/connectors",
     "trapTags": [
-      "wrong-feature"
+      "wrong-feature",
+      "plausible-but-unrelated"
     ],
     "sources": [
       {
-        "title": "Use incognito chats",
-        "url": "https://support.claude.com/en/articles/12260368-use-incognito-chats"
-      }
-    ],
-    "source": "ai"
-  },
-  {
-    "id": "ccao-f-ai-010",
-    "cert": "CCAO-F",
-    "domain": "projects-skills",
-    "type": "single",
-    "stem": {
-      "en": "Five regional teams share one Project template for customer newsletters. Each team has quietly edited the instructions, and nobody can tell which version is the approved standard. Outputs now vary by region. What is the best fix?",
-      "vi": "Năm nhóm khu vực dùng chung một mẫu Project để làm bản tin khách hàng. Mỗi nhóm đã lặng lẽ sửa instructions, và không ai biết đâu là phiên bản chuẩn đã duyệt. Kết quả giờ khác nhau theo khu vực. Cách sửa tốt nhất là gì?"
-    },
-    "options": [
-      {
-        "key": "A",
-        "en": "Let each region keep its own version, since local teams know their customers best.",
-        "vi": "Để mỗi khu vực giữ phiên bản riêng, vì các nhóm địa phương hiểu khách hàng của mình nhất.",
-        "why": "Sai. Duy trì đúng tình trạng không nhất quán đang gặp."
+        "title": "Use connectors to extend Claude's capabilities",
+        "url": "https://support.claude.com/en/articles/11176164-use-connectors-to-extend-claude-s-capabilities"
       },
       {
-        "key": "B",
-        "en": "Delete the Project and have every region write its own prompts from scratch.",
-        "vi": "Xoá Project đi và để mỗi khu vực tự viết các prompt riêng của mình từ đầu.",
-        "why": "Sai. Xoá Project rồi để mỗi vùng tự viết prompt riêng chỉ nhân thêm số phiên bản và mất luôn chuẩn chung, nên kết quả còn khác nhau nhiều hơn."
-      },
-      {
-        "key": "C",
-        "en": "Ask Claude to merge all five versions automatically into one set of instructions.",
-        "vi": "Nhờ Claude tự động gộp cả năm phiên bản thành một bộ instructions duy nhất.",
-        "why": "Sai. Không ai phê duyệt bản gộp và không có quy trình quản lý thay đổi sau này."
-      },
-      {
-        "key": "D",
-        "en": "Assign an owner, log and test changes, and publish one approved baseline.",
-        "vi": "Giao một người phụ trách, ghi lại và thử thay đổi, rồi công bố một bản chuẩn đã duyệt.",
-        "why": "Đúng. Mẫu dùng chung cần người sở hữu, lịch sử phiên bản và bước kiểm thử để mọi nhóm dùng cùng một chuẩn."
-      }
-    ],
-    "answer": [
-      "D"
-    ],
-    "keywords": [
-      {
-        "stem": "nobody can tell which version is the approved standard",
-        "option": "publish one approved baseline"
-      }
-    ],
-    "tip": "Đề có \"mẫu dùng chung bị sửa lung tung\" thì chọn \"người phụ trách + lịch sử thay đổi + thử nghiệm + bản chuẩn\".",
-    "asks": "Cách quản lý một mẫu Project dùng chung cho nhiều nhóm.",
-    "lessonRef": "projects-skills/shared-templates",
-    "trapTags": [
-      "skip-governance",
-      "overengineering"
-    ],
-    "sources": [
-      {
-        "title": "Manage project visibility and sharing",
-        "url": "https://support.claude.com/en/articles/9519189-manage-project-visibility-and-sharing"
-      }
-    ],
-    "source": "ai"
-  },
-  {
-    "id": "ccao-f-ai-011",
-    "cert": "CCAO-F",
-    "domain": "projects-skills",
-    "type": "single",
-    "stem": {
-      "en": "A consultant often switches between client engagements and is tired of re-explaining her role, writing style, and preferred report format at the start of each new chat. Which feature most directly reduces this repeated setup across her general chats?",
-      "vi": "Một chuyên viên tư vấn thường chuyển qua lại giữa các dự án khách hàng và mệt vì phải giải thích lại vai trò, văn phong và định dạng báo cáo ưa thích ở đầu mỗi cuộc chat mới. Tính năng nào giảm trực tiếp nhất việc thiết lập lặp lại này trong các cuộc chat thông thường?"
-    },
-    "options": [
-      {
-        "key": "A",
-        "en": "Incognito chats, so each chat starts fresh.",
-        "vi": "Incognito chat, để mỗi chat bắt đầu mới hoàn toàn.",
-        "why": "Sai. Incognito không dùng memory, ngược với nhu cầu."
-      },
-      {
-        "key": "B",
-        "en": "Personal preferences and Memory.",
-        "vi": "Thiết lập cá nhân (preferences) và Memory.",
-        "why": "Đúng. Preferences và Memory giúp Claude dùng lại thông tin về bạn và cách làm việc của bạn giữa các cuộc chat."
-      },
-      {
-        "key": "C",
-        "en": "A higher effort setting, so Claude infers her style.",
-        "vi": "Mức effort cao hơn, để Claude tự suy ra phong cách của cô.",
-        "why": "Sai. Effort không ghi nhớ thông tin qua các chat."
-      },
-      {
-        "key": "D",
-        "en": "A separate Project for each client engagement.",
-        "vi": "Một Project riêng cho mỗi khách hàng.",
-        "why": "Sai. Project giữ ngữ cảnh theo khách hàng, nhưng đề hỏi về các chat chung; vai trò và văn phong của cô áp dụng mọi nơi."
-      }
-    ],
-    "answer": [
-      "B"
-    ],
-    "keywords": [
-      {
-        "stem": "re-explaining her role, writing style, and preferred report format",
-        "option": "Personal preferences and Memory"
-      }
-    ],
-    "tip": "Đề có \"lặp lại thông tin về bản thân ở mọi chat\" thì chọn \"preferences / Memory\". Lặp lại một quy trình thì chọn Skill; bối cảnh của một mảng việc thì chọn Project.",
-    "asks": "Tính năng giúp Claude nhớ thông tin chung về người dùng giữa các cuộc chat.",
-    "lessonRef": "projects-skills/memory-and-incognito",
-    "trapTags": [
-      "wrong-feature"
-    ],
-    "sources": [
-      {
-        "title": "Understanding Claude's personalization features",
-        "url": "https://support.claude.com/en/articles/10185728-understanding-claude-s-personalization-features"
-      },
-      {
-        "title": "Use chat search and memory",
-        "url": "https://support.claude.com/en/articles/11817273-use-claude-s-chat-search-and-memory-to-build-on-previous-context"
-      }
-    ],
-    "source": "ai"
-  },
-  {
-    "id": "ccao-f-ai-036",
-    "cert": "CCAO-F",
-    "domain": "projects-skills",
-    "type": "single",
-    "stem": {
-      "en": "Four account managers on a Team plan each uploaded their own copies of the client style guide and pricing sheet into separate Projects. The copies have drifted apart, and clients notice inconsistent proposals. What is the simplest way to keep everyone aligned?",
-      "vi": "Bốn quản lý khách hàng trong gói Team mỗi người tự tải bản sao hướng dẫn văn phong và bảng giá của khách hàng vào Project riêng. Các bản sao dần lệch nhau, và khách hàng nhận thấy các đề xuất không nhất quán. Cách đơn giản nhất để mọi người thống nhất là gì?"
-    },
-    "options": [
-      {
-        "key": "A",
-        "en": "Keep one Project with the current files and instructions, shared with all four managers.",
-        "vi": "Giữ một Project duy nhất với các file và instructions hiện hành, chia sẻ cho cả bốn quản lý.",
-        "why": "Đúng. Một Project dùng chung là một nguồn duy nhất cho instructions và tài liệu, nên không còn bản sao lệch nhau."
-      },
-      {
-        "key": "B",
-        "en": "Ask each manager to compare their files with the others every Friday and fix differences.",
-        "vi": "Nhờ mỗi quản lý so sánh file của mình với những người khác vào mỗi thứ Sáu và sửa các chỗ khác biệt.",
-        "why": "Sai. Thủ công, dễ sót, vẫn giữ bốn bản sao."
-      },
-      {
-        "key": "C",
-        "en": "Tell Claude in each chat which manager's version of the files is the correct one.",
-        "vi": "Nói với Claude trong mỗi chat rằng bản file của quản lý nào là bản đúng.",
-        "why": "Sai. Nói với Claude trong từng chat bản nào là đúng không loại bỏ các bản sao lệch nhau, và còn phụ thuộc từng người nhớ làm mỗi lần."
-      },
-      {
-        "key": "D",
-        "en": "Stop using Projects and paste the latest files into each chat as they are needed.",
-        "vi": "Ngừng dùng Project và dán các file mới nhất vào mỗi chat khi cần đến.",
-        "why": "Sai. Dán tệp mới nhất vào từng chat là lặp lại việc thủ công, mỗi người vẫn dùng bản riêng nên dễ lệch và dễ sai hơn một Project dùng chung."
-      }
-    ],
-    "answer": [
-      "A"
-    ],
-    "keywords": [
-      {
-        "stem": "copies have drifted apart",
-        "option": "Keep one Project with the current files"
-      }
-    ],
-    "tip": "Đề có \"mỗi người một bản sao, dần lệch nhau\" thì chọn \"một Project dùng chung, chia sẻ cho cả nhóm\".",
-    "asks": "Cách giữ một nguồn tài liệu và hướng dẫn thống nhất cho cả nhóm.",
-    "lessonRef": "projects-skills/shared-templates",
-    "trapTags": [
-      "partial-fix",
-      "wrong-feature"
-    ],
-    "sources": [
-      {
-        "title": "Manage project visibility and sharing",
-        "url": "https://support.claude.com/en/articles/9519189-manage-project-visibility-and-sharing"
+        "title": "Use Google Workspace connectors",
+        "url": "https://support.claude.com/en/articles/10166901-use-google-workspace-connectors"
       }
     ],
     "source": "ai"
@@ -432,7 +268,7 @@
   {
     "id": "ccao-f-ai-037",
     "cert": "CCAO-F",
-    "domain": "projects-skills",
+    "domain": "config-knowledge",
     "type": "multi",
     "stem": {
       "en": "A marketing associate is deciding where to put different kinds of reusable context. Which TWO pairings of need and feature are correct? (Choose two.)",
@@ -505,7 +341,7 @@
   {
     "id": "ccao-f-ai-038",
     "cert": "CCAO-F",
-    "domain": "projects-skills",
+    "domain": "config-knowledge",
     "type": "single",
     "stem": {
       "en": "A Project's knowledge contains both last year's and this year's price list. Claude sometimes quotes old prices and sometimes new ones. What is the best fix?",
@@ -562,68 +398,9 @@
     "source": "ai"
   },
   {
-    "id": "ccao-f-ai-039",
-    "cert": "CCAO-F",
-    "domain": "projects-skills",
-    "type": "single",
-    "stem": {
-      "en": "With Memory turned on, Claude keeps writing in a formal tone for an analyst who now prefers a casual tone for internal notes. The old preference seems to have been remembered. What should she do?",
-      "vi": "Khi bật Memory, Claude cứ viết giọng trang trọng cho một chuyên viên, trong khi giờ cô muốn giọng thân mật cho ghi chú nội bộ. Có vẻ sở thích cũ đã được ghi nhớ. Cô nên làm gì?"
-    },
-    "options": [
-      {
-        "key": "A",
-        "en": "Delete her account and start over with a new one so the old preference is gone.",
-        "vi": "Xoá tài khoản và bắt đầu lại bằng một tài khoản mới để sở thích cũ biến mất.",
-        "why": "Sai. Quá mức; có thể chỉnh memory trực tiếp."
-      },
-      {
-        "key": "B",
-        "en": "Use only incognito chats from now on, so Claude stops applying any remembered preference.",
-        "vi": "Từ nay chỉ dùng incognito chat, để Claude ngừng áp dụng bất kỳ sở thích nào đã được ghi nhớ.",
-        "why": "Sai. Mất luôn lợi ích của memory chỉ vì một sở thích cũ."
-      },
-      {
-        "key": "C",
-        "en": "Review what Claude has remembered and correct or remove the outdated tone preference.",
-        "vi": "Xem lại những gì Claude đã ghi nhớ và sửa hoặc xoá sở thích giọng văn đã lỗi thời.",
-        "why": "Đúng. Memory có thể được xem lại và chỉnh sửa, nên sửa đúng chỗ sai là cách gọn nhất."
-      },
-      {
-        "key": "D",
-        "en": "Add \"be casual\" to every message she sends for internal notes from now on.",
-        "vi": "Từ nay thêm \"hãy viết thân mật\" vào mọi tin nhắn cô gửi cho ghi chú nội bộ.",
-        "why": "Sai. Sở thích cũ vẫn còn trong memory; cách sửa tạm bợ."
-      }
-    ],
-    "answer": [
-      "C"
-    ],
-    "keywords": [
-      {
-        "stem": "The old preference seems to have been remembered",
-        "option": "correct or remove the outdated tone preference"
-      }
-    ],
-    "tip": "Đề có \"Memory nhớ sai / nhớ thông tin cũ\" thì chọn \"xem lại và sửa Memory\".",
-    "asks": "Cách xử lý khi Memory giữ một sở thích đã lỗi thời.",
-    "lessonRef": "projects-skills/memory-and-incognito",
-    "trapTags": [
-      "partial-fix",
-      "overengineering"
-    ],
-    "sources": [
-      {
-        "title": "Use chat search and memory",
-        "url": "https://support.claude.com/en/articles/11817273-use-claude-s-chat-search-and-memory-to-build-on-previous-context"
-      }
-    ],
-    "source": "ai"
-  },
-  {
     "id": "ccao-f-ai-056",
     "cert": "CCAO-F",
-    "domain": "projects-skills",
+    "domain": "config-knowledge",
     "type": "single",
     "stem": {
       "en": "A compliance team keeps adding policy documents to one Project, and its knowledge now holds hundreds of files. A member asks whether Claude can still use all of them. Which explanation is most accurate?",
@@ -680,67 +457,9 @@
     "source": "ai"
   },
   {
-    "id": "ccao-f-ai-057",
-    "cert": "CCAO-F",
-    "domain": "projects-skills",
-    "type": "single",
-    "stem": {
-      "en": "Last Tuesday a planner agreed on catering numbers with Claude in a chat she can no longer find. Today she wants to continue from those numbers instead of starting over. Which feature helps most directly?",
-      "vi": "Thứ Ba tuần trước, một người lập kế hoạch đã chốt số suất ăn với Claude trong một cuộc chat mà giờ cô không tìm thấy. Hôm nay cô muốn tiếp tục từ các con số đó thay vì làm lại. Tính năng nào giúp trực tiếp nhất?"
-    },
-    "options": [
-      {
-        "key": "A",
-        "en": "Chat search, so Claude can find the earlier chat and reuse the agreed numbers.",
-        "vi": "Tìm kiếm chat, để Claude tìm lại chat trước và dùng lại các con số đã thống nhất.",
-        "why": "Đúng. Chat search cho Claude tìm nội dung trong các cuộc chat trước để tiếp tục công việc."
-      },
-      {
-        "key": "B",
-        "en": "An incognito chat, so she can start again without the old details getting in the way.",
-        "vi": "Một incognito chat, để cô bắt đầu lại mà không bị các chi tiết cũ cản trở.",
-        "why": "Sai. Incognito không truy cập chat cũ."
-      },
-      {
-        "key": "C",
-        "en": "A higher effort setting, so Claude reconstructs the numbers more carefully.",
-        "vi": "Mức effort cao hơn, để Claude dựng lại các con số cẩn thận hơn.",
-        "why": "Sai. Effort không giúp tìm lại cuộc trò chuyện; con số dựng lại có thể sai."
-      },
-      {
-        "key": "D",
-        "en": "Web search, so Claude can look up typical catering numbers for an event that size.",
-        "vi": "Web search, để Claude tra cứu số suất ăn thông thường cho một sự kiện có quy mô như vậy.",
-        "why": "Sai. Con số đã thống nhất nằm trong chat cũ, không phải trên web."
-      }
-    ],
-    "answer": [
-      "A"
-    ],
-    "keywords": [
-      {
-        "stem": "a chat she can no longer find",
-        "option": "Chat search"
-      }
-    ],
-    "tip": "Đề có \"tìm lại nội dung đã bàn trong chat cũ\" thì chọn chat search.",
-    "asks": "Tính năng giúp tiếp tục từ nội dung của một cuộc chat trước.",
-    "lessonRef": "projects-skills/memory-and-incognito",
-    "trapTags": [
-      "wrong-feature"
-    ],
-    "sources": [
-      {
-        "title": "Use chat search and memory",
-        "url": "https://support.claude.com/en/articles/11817273-use-claude-s-chat-search-and-memory-to-build-on-previous-context"
-      }
-    ],
-    "source": "ai"
-  },
-  {
     "id": "ccao-f-ai-058",
     "cert": "CCAO-F",
-    "domain": "projects-skills",
+    "domain": "config-knowledge",
     "type": "multi",
     "stem": {
       "en": "A training coordinator is choosing files for a Project that helps write course descriptions. Which TWO files are most appropriate to add to the Project knowledge? (Choose two.)",
@@ -810,7 +529,7 @@
   {
     "id": "ccao-f-ai-059",
     "cert": "CCAO-F",
-    "domain": "projects-skills",
+    "domain": "config-knowledge",
     "type": "single",
     "stem": {
       "en": "A procurement officer works across many unrelated chats and three Projects. She always wants each answer to begin with a one-line summary, wherever she is working. Where is the best place to set this?",
@@ -869,7 +588,7 @@
   {
     "id": "ccao-f-ai-060",
     "cert": "CCAO-F",
-    "domain": "projects-skills",
+    "domain": "config-knowledge",
     "type": "single",
     "stem": {
       "en": "A team created a Skill for drafting meeting minutes, but Claude rarely uses it when people ask for minutes. The Skill's description just says \"Helpful formatting stuff.\" What is the most likely fix?",
@@ -926,139 +645,9 @@
     "source": "ai"
   },
   {
-    "id": "ccao-f-ai-061",
-    "cert": "CCAO-F",
-    "domain": "projects-skills",
-    "type": "single",
-    "stem": {
-      "en": "An operations lead is setting up a new Project for weekly supplier updates that her whole team will use. In which order should she work?",
-      "vi": "Một trưởng nhóm vận hành đang lập Project mới cho bản cập nhật nhà cung cấp hằng tuần, cả nhóm sẽ dùng. Cô nên làm theo thứ tự nào?"
-    },
-    "steps": [
-      {
-        "en": "Share the Project with the team.",
-        "vi": "Chia sẻ Project cho cả nhóm."
-      },
-      {
-        "en": "Define the Project's purpose and who will use it.",
-        "vi": "Xác định mục đích của Project và ai sẽ dùng."
-      },
-      {
-        "en": "Add the current reference files and write the instructions.",
-        "vi": "Thêm tài liệu tham chiếu hiện hành và viết instructions."
-      },
-      {
-        "en": "Test it on a real weekly update and adjust.",
-        "vi": "Thử với một bản cập nhật thật trong tuần và điều chỉnh."
-      }
-    ],
-    "options": [
-      {
-        "key": "A",
-        "en": "2, 3, 4, 1",
-        "vi": "2, 3, 4, 1",
-        "why": "Đúng. Rõ mục đích trước, rồi tài liệu và instructions, thử nghiệm, và chỉ chia sẻ khi đã ổn."
-      },
-      {
-        "key": "B",
-        "en": "1, 2, 3, 4",
-        "vi": "1, 2, 3, 4",
-        "why": "Sai. Chia sẻ trước khi thiết lập và thử thì cả nhóm dùng một Project chưa hoàn chỉnh."
-      },
-      {
-        "key": "C",
-        "en": "3, 2, 1, 4",
-        "vi": "3, 2, 1, 4",
-        "why": "Sai. Chọn tài liệu khi chưa rõ mục đích dễ thừa hoặc thiếu."
-      },
-      {
-        "key": "D",
-        "en": "2, 3, 1, 4",
-        "vi": "2, 3, 1, 4",
-        "why": "Sai. Nên thử và chỉnh trước khi cả nhóm bắt đầu dùng."
-      }
-    ],
-    "answer": [
-      "A"
-    ],
-    "keywords": [],
-    "tip": "Lập Project dùng chung: mục đích → tài liệu + instructions → thử → mới chia sẻ.",
-    "asks": "Trình tự thiết lập một Project cho cả nhóm.",
-    "lessonRef": "projects-skills/shared-templates",
-    "trapTags": [
-      "skip-governance"
-    ],
-    "sources": [
-      {
-        "title": "How can I create and manage projects?",
-        "url": "https://support.claude.com/en/articles/9519177-how-can-i-create-and-manage-projects"
-      }
-    ],
-    "source": "ai"
-  },
-  {
-    "id": "ccao-f-ai-062",
-    "cert": "CCAO-F",
-    "domain": "projects-skills",
-    "type": "single",
-    "stem": {
-      "en": "During team training, someone asks what actually happens with an incognito chat. Which statement is accurate?",
-      "vi": "Trong buổi đào tạo nhóm, có người hỏi điều gì thực sự xảy ra với một incognito chat. Phát biểu nào chính xác?"
-    },
-    "options": [
-      {
-        "key": "A",
-        "en": "It keeps the chat hidden from Anthropic, so the content is never processed.",
-        "vi": "Nó giấu chat khỏi Anthropic, nên nội dung không bao giờ được xử lý.",
-        "why": "Sai. Nội dung vẫn được gửi và xử lý để trả lời; chỉ không lưu vào lịch sử và memory."
-      },
-      {
-        "key": "B",
-        "en": "It allows content that company policy would otherwise forbid.",
-        "vi": "Nó cho phép những nội dung mà chính sách của công ty vốn cấm.",
-        "why": "Sai. Incognito chỉ ảnh hưởng việc lưu lịch sử và memory; chính sách của công ty vẫn áp dụng, nên không cho phép nội dung bị cấm."
-      },
-      {
-        "key": "C",
-        "en": "It is not saved to chat history and is not used for Memory.",
-        "vi": "Nó không được lưu vào lịch sử chat và không được dùng cho Memory.",
-        "why": "Đúng. Đây là đặc điểm chính của incognito chat."
-      },
-      {
-        "key": "D",
-        "en": "It automatically shares the chat with the rest of the team.",
-        "vi": "Nó tự động chia sẻ chat với những người còn lại trong nhóm.",
-        "why": "Sai. Incognito chỉ không lưu chat vào lịch sử và memory, không có chuyện tự chia sẻ chat với đồng nghiệp."
-      }
-    ],
-    "answer": [
-      "C"
-    ],
-    "keywords": [
-      {
-        "stem": "incognito chat",
-        "option": "not saved to chat history"
-      }
-    ],
-    "tip": "Incognito = không lưu lịch sử, không vào Memory. Nó KHÔNG lách được chính sách.",
-    "asks": "Hiểu đúng incognito chat làm gì và không làm gì.",
-    "lessonRef": "projects-skills/memory-and-incognito",
-    "trapTags": [
-      "skip-governance",
-      "plausible-but-unrelated"
-    ],
-    "sources": [
-      {
-        "title": "Use incognito chats",
-        "url": "https://support.claude.com/en/articles/12260368-use-incognito-chats"
-      }
-    ],
-    "source": "ai"
-  },
-  {
     "id": "ccao-f-ai-063",
     "cert": "CCAO-F",
-    "domain": "projects-skills",
+    "domain": "config-knowledge",
     "type": "multi",
     "stem": {
       "en": "Which TWO observations most clearly suggest that a team's Project instructions need to be reviewed? (Choose two.)",
@@ -1125,68 +714,9 @@
     "source": "ai"
   },
   {
-    "id": "ccao-f-ai-064",
-    "cert": "CCAO-F",
-    "domain": "projects-skills",
-    "type": "single",
-    "stem": {
-      "en": "A consultant with Memory turned on realizes Claude now refers to a client's confidential merger plans in unrelated chats. Which response is most appropriate?",
-      "vi": "Một chuyên viên tư vấn bật Memory nhận ra Claude giờ nhắc tới kế hoạch sáp nhập bảo mật của một khách hàng trong các cuộc chat không liên quan. Cách xử lý phù hợp nhất là gì?"
-    },
-    "options": [
-      {
-        "key": "A",
-        "en": "Ignore it, since only she can see her own chats and the memory stays private to her own account.",
-        "vi": "Bỏ qua, vì chỉ có cô xem được các chat của mình và memory chỉ nằm riêng trong tài khoản của cô.",
-        "why": "Sai. Thông tin mật vẫn bị đưa vào ngữ cảnh không liên quan, có thể lọt vào tài liệu gửi người khác."
-      },
-      {
-        "key": "B",
-        "en": "Ask Claude in the next chat to promise never to mention the merger plans again.",
-        "vi": "Trong chat tiếp theo, yêu cầu Claude hứa sẽ không bao giờ nhắc đến kế hoạch sáp nhập nữa.",
-        "why": "Sai. Lời hứa không xoá dữ liệu đã lưu trong memory."
-      },
-      {
-        "key": "C",
-        "en": "Turn Memory off and on again so it starts from an empty state the next day.",
-        "vi": "Tắt rồi bật lại Memory để sang ngày hôm sau nó bắt đầu từ trạng thái trống.",
-        "why": "Sai. Không chắc xoá được nội dung đã lưu; cần xem và xoá trực tiếp."
-      },
-      {
-        "key": "D",
-        "en": "Review what Memory stored, remove the client details, and use incognito for confidential work.",
-        "vi": "Xem lại những gì Memory đã lưu, xoá chi tiết về khách hàng, dùng incognito cho việc bảo mật.",
-        "why": "Đúng. Memory xem và sửa được; incognito phù hợp với nội dung không nên được ghi nhớ."
-      }
-    ],
-    "answer": [
-      "D"
-    ],
-    "keywords": [
-      {
-        "stem": "confidential merger plans in unrelated chats",
-        "option": "remove the client details"
-      }
-    ],
-    "tip": "Đề có \"Memory giữ thông tin nhạy cảm\" thì chọn \"xem lại, xoá trong Memory + dùng incognito cho việc bảo mật\".",
-    "asks": "Cách xử lý khi Memory lưu thông tin bảo mật.",
-    "lessonRef": "projects-skills/memory-and-incognito",
-    "trapTags": [
-      "ai-self-check",
-      "partial-fix"
-    ],
-    "sources": [
-      {
-        "title": "Use chat search and memory",
-        "url": "https://support.claude.com/en/articles/11817273-use-claude-s-chat-search-and-memory-to-build-on-previous-context"
-      }
-    ],
-    "source": "ai"
-  },
-  {
     "id": "ccao-f-ai-065",
     "cert": "CCAO-F",
-    "domain": "projects-skills",
+    "domain": "config-knowledge",
     "type": "single",
     "stem": {
       "en": "An assistant needs Claude to translate one short thank-you note into Spanish, once. A colleague suggests creating a Project with instructions and reference files first. What is the most sensible approach?",
@@ -1243,9 +773,127 @@
     "source": "ai"
   },
   {
+    "id": "ccao-f-ai-066",
+    "cert": "CCAO-F",
+    "domain": "config-knowledge",
+    "type": "single",
+    "stem": {
+      "en": "A support team wants Claude to read tickets from the company's in-house ticketing system, which has no ready-made connector. IT is willing to help. What is the most suitable approach?",
+      "vi": "Một nhóm hỗ trợ muốn Claude đọc ticket từ hệ thống ticket tự xây của công ty, vốn chưa có connector dựng sẵn. IT sẵn sàng hỗ trợ. Cách nào phù hợp nhất?"
+    },
+    "options": [
+      {
+        "key": "A",
+        "en": "Have IT build and approve a custom connector using MCP (Model Context Protocol).",
+        "vi": "Để IT xây dựng và duyệt một connector tuỳ chỉnh dùng MCP (Model Context Protocol).",
+        "why": "Đúng. MCP là chuẩn mở để kết nối Claude với công cụ và nguồn dữ liệu; connector tuỳ chỉnh phù hợp khi chưa có sẵn."
+      },
+      {
+        "key": "B",
+        "en": "Copy the relevant tickets into chats by hand each morning, removing any personal details.",
+        "vi": "Mỗi sáng chép thủ công các ticket liên quan vào chat, đồng thời xoá mọi thông tin cá nhân.",
+        "why": "Sai. Làm được nhưng tốn công lặp lại; có cách bền vững hơn khi IT sẵn sàng hỗ trợ."
+      },
+      {
+        "key": "C",
+        "en": "Turn on web search so Claude can look up the tickets in the system.",
+        "vi": "Bật web search để Claude có thể tra các ticket trong hệ thống.",
+        "why": "Sai. Hệ thống nội bộ không truy cập được qua web search."
+      },
+      {
+        "key": "D",
+        "en": "Export all tickets once and upload them to a Project as a permanent reference.",
+        "vi": "Xuất toàn bộ ticket một lần và tải lên một Project làm tài liệu tham chiếu cố định.",
+        "why": "Sai. Ticket mới phát sinh liên tục nên bản xuất một lần nhanh chóng lỗi thời."
+      }
+    ],
+    "answer": [
+      "A"
+    ],
+    "keywords": [
+      {
+        "stem": "no ready-made connector",
+        "option": "custom connector using MCP"
+      }
+    ],
+    "tip": "Đề có \"hệ thống nội bộ, chưa có connector\" thì chọn \"connector tuỳ chỉnh qua MCP, có IT duyệt\".",
+    "asks": "Cách kết nối Claude với một hệ thống nội bộ chưa có connector.",
+    "lessonRef": "features/connectors",
+    "trapTags": [
+      "wrong-feature",
+      "skip-governance"
+    ],
+    "sources": [
+      {
+        "title": "Get started with custom connectors using remote MCP",
+        "url": "https://support.claude.com/en/articles/11175166-get-started-with-custom-connectors-using-remote-mcp"
+      }
+    ],
+    "source": "ai"
+  },
+  {
+    "id": "ccao-f-ai-069",
+    "cert": "CCAO-F",
+    "domain": "config-knowledge",
+    "type": "single",
+    "stem": {
+      "en": "An executive assistant wants Claude to suggest meeting times next week that fit both her manager's existing appointments and a client's stated availability. Her company has approved the Google Calendar connector. What should she do?",
+      "vi": "Một trợ lý điều hành muốn Claude gợi ý giờ họp tuần sau, vừa với lịch hiện có của sếp vừa với thời gian rảnh khách hàng đã báo. Công ty đã duyệt connector Google Calendar. Cô nên làm gì?"
+    },
+    "options": [
+      {
+        "key": "A",
+        "en": "Ask Claude to estimate the manager's usual schedule from past emails she pastes in.",
+        "vi": "Yêu cầu Claude ước đoán lịch thường lệ của sếp từ các email cũ mà cô dán vào.",
+        "why": "Sai. Ước đoán không phản ánh lịch hẹn thật tuần tới."
+      },
+      {
+        "key": "B",
+        "en": "Turn on Research so Claude can search for the manager's calendar and the client's availability.",
+        "vi": "Bật Research để Claude có thể tìm kiếm lịch của sếp cô và thời gian rảnh của khách hàng.",
+        "why": "Sai. Lịch nội bộ không có trên web; cần connector đã được duyệt."
+      },
+      {
+        "key": "C",
+        "en": "Enable the approved Google Calendar connector and give Claude the client's availability.",
+        "vi": "Bật connector Google Calendar đã duyệt và đưa Claude thời gian rảnh của khách hàng.",
+        "why": "Đúng. Connector cho Claude đọc lịch thật trong phạm vi được cấp, kết hợp với thông tin khách đã báo."
+      },
+      {
+        "key": "D",
+        "en": "Upload a screenshot of last month's calendar and ask Claude to assume it repeats.",
+        "vi": "Tải lên ảnh chụp màn hình lịch tháng trước và bảo Claude giả định lịch sẽ lặp lại.",
+        "why": "Sai. Lịch cũ không phản ánh các cuộc hẹn tuần tới."
+      }
+    ],
+    "answer": [
+      "C"
+    ],
+    "keywords": [
+      {
+        "stem": "approved the Google Calendar connector",
+        "option": "Enable the approved Google Calendar connector"
+      }
+    ],
+    "tip": "Dữ liệu nằm ở dịch vụ đã được duyệt (lịch, email, kho tài liệu) thì dùng connector tương ứng.",
+    "asks": "Cách cho Claude dùng dữ liệu lịch thật để gợi ý giờ họp.",
+    "lessonRef": "features/connectors",
+    "trapTags": [
+      "wrong-feature",
+      "outdated-practice"
+    ],
+    "sources": [
+      {
+        "title": "Use Google Workspace connectors",
+        "url": "https://support.claude.com/en/articles/10166901-use-google-workspace-connectors"
+      }
+    ],
+    "source": "ai"
+  },
+  {
     "id": "ccao-f-ai-101",
     "cert": "CCAO-F",
-    "domain": "projects-skills",
+    "domain": "config-knowledge",
     "type": "single",
     "stem": {
       "en": "A finance team writes month-end variance commentary in many different chats and Projects. Every time, they follow the same procedure: a fixed layout, a materiality threshold, and a small script that checks the totals. They want Claude to apply this procedure wherever they work, without pasting it in each time. What should they set up?",
@@ -1310,146 +958,9 @@
     "source": "ai"
   },
   {
-    "id": "ccao-f-ai-102",
-    "cert": "CCAO-F",
-    "domain": "projects-skills",
-    "type": "single",
-    "stem": {
-      "en": "On a Team plan, a team lead shares the department's onboarding Project. One new colleague should be able to chat in the Project and see its knowledge, but should not change its instructions or files. What is the best way to set this up?",
-      "vi": "Trên gói Team, một trưởng nhóm chia sẻ Project hướng dẫn nhân viên mới của phòng. Một đồng nghiệp mới cần chat được trong Project và xem tài liệu của nó, nhưng không được sửa instructions hay tệp. Cách thiết lập tốt nhất là gì?"
-    },
-    "options": [
-      {
-        "key": "A",
-        "en": "Give the colleague edit access and ask them in a message not to change anything.",
-        "vi": "Cấp quyền chỉnh sửa cho đồng nghiệp và nhắn họ đừng thay đổi gì.",
-        "why": "Sai. Dựa vào lời nhắc thay vì phân quyền; vẫn có thể sửa nhầm."
-      },
-      {
-        "key": "B",
-        "en": "Download the knowledge files and send them to the colleague by email.",
-        "vi": "Tải các tệp tài liệu xuống và gửi email cho đồng nghiệp.",
-        "why": "Sai. Mất instructions của Project và tạo thêm bản sao rời rạc dễ lỗi thời."
-      },
-      {
-        "key": "C",
-        "en": "Create a separate copy of the Project just for the colleague, so the original instructions and files always stay safe.",
-        "vi": "Tạo một bản sao Project riêng cho đồng nghiệp để instructions và tệp của bản gốc luôn an toàn.",
-        "why": "Sai. Hai bản sẽ dần lệch nhau khi bản gốc được cập nhật."
-      },
-      {
-        "key": "D",
-        "en": "Share the Project with the colleague using the permission that allows use but not editing.",
-        "vi": "Chia sẻ Project với đồng nghiệp bằng quyền chỉ dùng, không được chỉnh sửa.",
-        "why": "Đúng. Project chia sẻ có mức quyền \"Can use\" (dùng và xem) tách với \"Can edit\" (sửa instructions, tài liệu)."
-      }
-    ],
-    "answer": [
-      "D"
-    ],
-    "keywords": [
-      {
-        "stem": "should not change its instructions or files",
-        "option": "allows use but not editing"
-      }
-    ],
-    "tip": "Đề có \"được dùng Project nhưng không được sửa\" thì chọn chia sẻ với quyền chỉ dùng (Can use).",
-    "asks": "Mức quyền chia sẻ Project phù hợp.",
-    "lessonRef": "projects-skills/shared-templates",
-    "trapTags": [
-      "partial-fix",
-      "overengineering"
-    ],
-    "sources": [
-      {
-        "title": "Manage project visibility and sharing",
-        "url": "https://support.claude.com/en/articles/9519189-manage-project-visibility-and-sharing"
-      },
-      {
-        "title": "How can I create and manage projects?",
-        "url": "https://support.claude.com/en/articles/9519177-how-can-i-create-and-manage-projects"
-      }
-    ],
-    "source": "ai"
-  },
-  {
-    "id": "ccao-f-ai-103",
-    "cert": "CCAO-F",
-    "domain": "projects-skills",
-    "type": "multi",
-    "stem": {
-      "en": "A consultant turns on Memory and works on two clients, each in its own Project. Which TWO statements about how memory works are accurate? (Choose two.)",
-      "vi": "Một chuyên viên tư vấn bật Memory và làm cho hai khách hàng, mỗi khách hàng một Project. HAI nhận định nào về cách memory hoạt động là chính xác? (Chọn hai.)"
-    },
-    "options": [
-      {
-        "key": "A",
-        "en": "Each Project keeps its own separate memory, so details from one client's Project do not carry into the other.",
-        "vi": "Mỗi Project có memory riêng, nên chi tiết từ Project của khách hàng này không sang Project kia.",
-        "why": "Đúng. Memory và tìm kiếm chat được tách theo từng Project."
-      },
-      {
-        "key": "B",
-        "en": "Memory stores a full copy of every uploaded file so Claude can quote them later in any chat.",
-        "vi": "Memory lưu nguyên bản mọi tệp đã tải lên để Claude trích dẫn lại trong bất kỳ chat nào.",
-        "why": "Sai. Memory tóm tắt bối cảnh hữu ích, không lưu nguyên văn mọi tệp."
-      },
-      {
-        "key": "C",
-        "en": "She can view and edit what Claude remembers, and can ask Claude to forget specific details.",
-        "vi": "Cô có thể xem và sửa những gì Claude ghi nhớ, và có thể yêu cầu Claude quên chi tiết cụ thể.",
-        "why": "Đúng. Người dùng xem, chỉnh sửa memory trong cài đặt và có thể bảo Claude quên thông tin."
-      },
-      {
-        "key": "D",
-        "en": "Incognito chats are added to memory, but they are hidden from the chat list.",
-        "vi": "Incognito chat vẫn được đưa vào memory, chỉ bị ẩn khỏi danh sách chat.",
-        "why": "Sai. Incognito chat không được lưu vào lịch sử và không dùng cho memory."
-      },
-      {
-        "key": "E",
-        "en": "Once Memory is turned on, it applies to every chat and can never be paused.",
-        "vi": "Một khi bật Memory, nó áp dụng cho mọi chat và không bao giờ tạm dừng được.",
-        "why": "Sai. Có thể tắt hoặc tạm dừng memory; từ tuyệt đối \"never\" là dấu hiệu bẫy."
-      }
-    ],
-    "answer": [
-      "A",
-      "C"
-    ],
-    "keywords": [
-      {
-        "stem": "each in its own Project",
-        "option": "Each Project keeps its own separate memory"
-      },
-      {
-        "stem": "how memory works",
-        "option": "view and edit what Claude remembers"
-      }
-    ],
-    "tip": "Memory: tách theo Project, người dùng xem/sửa/bảo quên được, incognito không vào memory.",
-    "asks": "Hai nhận định đúng về phạm vi và quyền kiểm soát memory.",
-    "lessonRef": "projects-skills/memory-and-incognito",
-    "trapTags": [
-      "absolute-wording",
-      "plausible-but-unrelated"
-    ],
-    "sources": [
-      {
-        "title": "Use chat search and memory",
-        "url": "https://support.claude.com/en/articles/11817273-use-claude-s-chat-search-and-memory-to-build-on-previous-context"
-      },
-      {
-        "title": "Use incognito chats",
-        "url": "https://support.claude.com/en/articles/12260368-use-incognito-chats"
-      }
-    ],
-    "source": "ai"
-  },
-  {
     "id": "ccao-f-ai-104",
     "cert": "CCAO-F",
-    "domain": "projects-skills",
+    "domain": "config-knowledge",
     "type": "single",
     "stem": {
       "en": "A communications team wants to turn its press-release routine into a Skill that everyone can use. In which order should they carry out these steps?",
@@ -1528,7 +1039,7 @@
   {
     "id": "ccao-f-ai-105",
     "cert": "CCAO-F",
-    "domain": "projects-skills",
+    "domain": "config-knowledge",
     "type": "single",
     "stem": {
       "en": "A marketing Project's instructions say: \"Always write in a formal, corporate tone.\" The team now also uses the Project for short social media posts, and those posts come out stiff and formal. The formal tone is still right for client documents. What is the best fix?",
@@ -1589,9 +1100,68 @@
     "source": "ai"
   },
   {
+    "id": "ccao-f-ai-113",
+    "cert": "CCAO-F",
+    "domain": "config-knowledge",
+    "type": "single",
+    "stem": {
+      "en": "A project team keeps its delivery plan in a Google Doc that several people edit every day. Team members upload a copy of the doc to Claude, but answers are often based on an outdated version. What is the best fix?",
+      "vi": "Một nhóm dự án lưu kế hoạch triển khai trong một Google Doc mà nhiều người sửa mỗi ngày. Thành viên tải bản sao tài liệu lên Claude, nhưng câu trả lời thường dựa trên phiên bản đã cũ. Cách khắc phục tốt nhất là gì?"
+    },
+    "options": [
+      {
+        "key": "A",
+        "en": "Use the Google Drive connector so Claude reads the current doc from Drive, not an old uploaded copy.",
+        "vi": "Dùng connector Google Drive để Claude đọc bản hiện tại trên Drive, không dùng bản cũ tải lên.",
+        "why": "Đúng. Connector cho Claude đọc tài liệu ngay tại nguồn, tránh bản sao lỗi thời."
+      },
+      {
+        "key": "B",
+        "en": "Ask everyone to upload a fresh copy of the doc at the start of every chat and delete the older copies.",
+        "vi": "Yêu cầu mọi người tải lên một bản sao mới của tài liệu ở đầu mỗi chat và xoá các bản sao cũ hơn.",
+        "why": "Sai. Vẫn thủ công và dễ quên; không giải quyết tận gốc."
+      },
+      {
+        "key": "C",
+        "en": "Paste the whole delivery plan into the Project instructions.",
+        "vi": "Dán toàn bộ kế hoạch triển khai vào instructions của Project.",
+        "why": "Sai. Instructions dành cho quy tắc ổn định; nội dung đổi hằng ngày sẽ nhanh lỗi thời."
+      },
+      {
+        "key": "D",
+        "en": "Turn on web search so Claude can find the latest version of the doc.",
+        "vi": "Bật web search để Claude có thể tìm phiên bản mới nhất của tài liệu.",
+        "why": "Sai. Tài liệu nội bộ không công khai; web search không truy cập được."
+      }
+    ],
+    "answer": [
+      "A"
+    ],
+    "keywords": [
+      {
+        "stem": "several people edit every day",
+        "option": "Google Drive connector"
+      }
+    ],
+    "tip": "Đề có \"tài liệu nội bộ thay đổi liên tục, bản tải lên bị cũ\" thì chọn connector tới nguồn.",
+    "asks": "Tránh dùng bản sao tài liệu lỗi thời.",
+    "lessonRef": "features/connectors",
+    "trapTags": [
+      "wrong-feature",
+      "partial-fix"
+    ],
+    "sources": [
+      {
+        "title": "Use Google Workspace connectors",
+        "url": "https://support.claude.com/en/articles/10166901-use-google-workspace-connectors"
+      }
+    ],
+    "source": "ai"
+  },
+  {
     "id": "ccao-f-ai-126",
     "cert": "CCAO-F",
-    "domain": "projects-skills",
+    "domain": "config-knowledge",
     "type": "single",
     "stem": {
       "en": "A legal operations lead built a contract-review Skill that the compliance team has tested and approved. Leadership wants every employee in the company's Enterprise organization to use this same approved version. What is the best way to roll it out?",
@@ -1652,72 +1222,9 @@
     "source": "ai"
   },
   {
-    "id": "ccao-f-ai-127",
-    "cert": "CCAO-F",
-    "domain": "projects-skills",
-    "type": "single",
-    "stem": {
-      "en": "A marketing specialist is moving to Claude from another AI assistant, where she spent months building up remembered context about her role, clients, and writing style. She wants Claude to start with that context instead of learning it all again. What should she do?",
-      "vi": "Một chuyên viên marketing chuyển sang Claude từ một trợ lý AI khác, nơi cô đã mất nhiều tháng tích luỹ ngữ cảnh được ghi nhớ về vai trò, khách hàng và văn phong của mình. Cô muốn Claude bắt đầu với ngữ cảnh đó thay vì học lại từ đầu. Cô nên làm gì?"
-    },
-    "options": [
-      {
-        "key": "A",
-        "en": "Use Claude's memory import to bring in the context exported from her previous assistant, then review it.",
-        "vi": "Dùng tính năng nhập memory của Claude để đưa vào ngữ cảnh đã xuất từ trợ lý trước đây của cô, rồi xem lại nó.",
-        "why": "Đúng. Claude cho phép nhập memory từ trợ lý AI khác; nên xem lại nội dung sau khi nhập."
-      },
-      {
-        "key": "B",
-        "en": "Start an incognito chat and paste her whole history from the other assistant into it.",
-        "vi": "Mở một incognito chat và dán toàn bộ lịch sử của cô từ trợ lý kia vào đó.",
-        "why": "Sai. Incognito không lưu vào memory nên ngữ cảnh sẽ mất khi đóng chat."
-      },
-      {
-        "key": "C",
-        "en": "Upload her old chat transcripts to every new chat so Claude can read her background each time.",
-        "vi": "Tải bản ghi các chat cũ của cô lên mọi chat mới để Claude đọc được bối cảnh của cô mỗi lần.",
-        "why": "Sai. Lặp lại thủ công, tốn hạn mức, và không phải cách ghi nhớ lâu dài."
-      },
-      {
-        "key": "D",
-        "en": "Keep using Claude normally and wait several months for Memory to rebuild the same context.",
-        "vi": "Cứ dùng Claude bình thường và chờ vài tháng để Memory tự dựng lại cùng ngữ cảnh đó.",
-        "why": "Sai. Có cách nhanh hơn là nhập memory, không cần chờ."
-      }
-    ],
-    "answer": [
-      "A"
-    ],
-    "keywords": [
-      {
-        "stem": "instead of learning it all again",
-        "option": "Use Claude's memory import"
-      }
-    ],
-    "tip": "Đề có \"chuyển từ trợ lý AI khác, muốn giữ ngữ cảnh đã ghi nhớ\" thì chọn \"nhập memory\".",
-    "asks": "Mang ngữ cảnh đã ghi nhớ từ trợ lý khác sang Claude.",
-    "lessonRef": "projects-skills/memory-and-incognito",
-    "trapTags": [
-      "wrong-feature",
-      "partial-fix"
-    ],
-    "sources": [
-      {
-        "title": "Claude Help Center: Import and export your memory from Claude",
-        "url": "https://support.claude.com/en/articles/12123587-import-and-export-your-memory-from-claude"
-      },
-      {
-        "title": "Use chat search and memory",
-        "url": "https://support.claude.com/en/articles/11817273-use-claude-s-chat-search-and-memory-to-build-on-previous-context"
-      }
-    ],
-    "source": "ai"
-  },
-  {
     "id": "ccao-f-ai-128",
     "cert": "CCAO-F",
-    "domain": "projects-skills",
+    "domain": "config-knowledge",
     "type": "multi",
     "stem": {
       "en": "During an internal workshop, staff ask how Skills behave in Claude. Which TWO statements are accurate? (Choose two.)",
@@ -1789,72 +1296,9 @@
     "source": "ai"
   },
   {
-    "id": "ccao-f-ai-129",
-    "cert": "CCAO-F",
-    "domain": "projects-skills",
-    "type": "single",
-    "stem": {
-      "en": "A team lead owns the Project her whole department uses for client proposals, and she has been quietly maintaining its instructions and files. She is moving to another department next week. What should she do first?",
-      "vi": "Một trưởng nhóm sở hữu Project cả phòng dùng để soạn đề xuất cho khách hàng, và cô vẫn âm thầm duy trì instructions cùng các tệp của nó. Tuần sau cô chuyển sang phòng khác. Cô nên làm gì trước tiên?"
-    },
-    "options": [
-      {
-        "key": "A",
-        "en": "Make a private copy of the Project for herself, so the latest version is saved somewhere safe.",
-        "vi": "Tạo một bản sao riêng của Project cho mình, để phiên bản mới nhất được lưu ở một nơi an toàn.",
-        "why": "Sai. Bản sao riêng không giúp phòng cũ duy trì Project."
-      },
-      {
-        "key": "B",
-        "en": "Lock the instructions by removing everyone's access until a new owner is chosen.",
-        "vi": "Khoá instructions bằng cách gỡ quyền truy cập của mọi người cho đến khi có chủ mới được chọn.",
-        "why": "Sai. Làm gián đoạn công việc của cả phòng."
-      },
-      {
-        "key": "C",
-        "en": "Leave everything as it is, since the Project will keep working without anyone maintaining it.",
-        "vi": "Để nguyên mọi thứ như hiện tại, vì Project sẽ vẫn tiếp tục hoạt động mà không cần ai duy trì.",
-        "why": "Sai. Instructions và tệp sẽ lỗi thời khi quy định thay đổi mà không ai cập nhật."
-      },
-      {
-        "key": "D",
-        "en": "Name a successor, give them edit access, and hand over what the instructions cover and why.",
-        "vi": "Chọn người kế nhiệm, cấp quyền chỉnh sửa, bàn giao nội dung instructions cùng lý do.",
-        "why": "Đúng. Project dùng chung cần người phụ trách rõ ràng để tiếp tục bảo trì."
-      }
-    ],
-    "answer": [
-      "D"
-    ],
-    "keywords": [
-      {
-        "stem": "She is moving to another department next week",
-        "option": "Name a successor, give them edit access"
-      }
-    ],
-    "tip": "Đề có \"người duy trì Project dùng chung sắp rời đi\" thì chọn \"chọn người kế nhiệm, cấp quyền sửa, bàn giao\".",
-    "asks": "Bàn giao trách nhiệm bảo trì Project dùng chung.",
-    "lessonRef": "projects-skills/shared-templates",
-    "trapTags": [
-      "partial-fix",
-      "overengineering"
-    ],
-    "sources": [
-      {
-        "title": "Manage project visibility and sharing",
-        "url": "https://support.claude.com/en/articles/9519189-manage-project-visibility-and-sharing"
-      },
-      {
-        "title": "How can I create and manage projects?",
-        "url": "https://support.claude.com/en/articles/9519177-how-can-i-create-and-manage-projects"
-      }
-    ],
-    "source": "ai"
-  },
-  {
     "id": "ccao-f-ai-130",
     "cert": "CCAO-F",
-    "domain": "projects-skills",
+    "domain": "config-knowledge",
     "type": "single",
     "stem": {
       "en": "A customer service team wants every agent's Claude-drafted replies to follow the same greeting, sign-off, and escalation wording. One agent suggests that each person simply tell Claude these rules so Memory picks them up. What is the better approach?",
@@ -1917,7 +1361,7 @@
   {
     "id": "ccao-f-ai-151",
     "cert": "CCAO-F",
-    "domain": "projects-skills",
+    "domain": "config-knowledge",
     "type": "single",
     "stem": {
       "en": "Over a year, members of a sales team have added rules to their shared Project's instructions whenever something went wrong. The instructions now contain about forty rules, and a few contradict each other, such as \"keep proposals under two pages\" and \"always include the full pricing appendix.\" Outputs are unpredictable. What is the best fix?",
@@ -1980,7 +1424,7 @@
   {
     "id": "ccao-f-ai-152",
     "cert": "CCAO-F",
-    "domain": "projects-skills",
+    "domain": "config-knowledge",
     "type": "single",
     "stem": {
       "en": "An account manager handles one major client. Her work draws on that client's brief, contract, meeting notes, and past presentations, all of which change over time. A colleague suggests packaging all of this as a Skill. Which option fits her situation best?",
@@ -2040,146 +1484,9 @@
     "source": "ai"
   },
   {
-    "id": "ccao-f-ai-153",
-    "cert": "CCAO-F",
-    "domain": "projects-skills",
-    "type": "multi",
-    "stem": {
-      "en": "A quality team maintains a shared Project that answers questions about manufacturing procedures. Which TWO practices best keep its knowledge reliable over time? (Choose two.)",
-      "vi": "Một nhóm chất lượng duy trì Project dùng chung để trả lời câu hỏi về quy trình sản xuất. HAI cách làm nào giữ tài liệu của Project đáng tin cậy lâu dài nhất? (Chọn hai.)"
-    },
-    "options": [
-      {
-        "key": "A",
-        "en": "Add every file that anyone sends to the team, just in case it is useful later.",
-        "vi": "Thêm mọi file mà bất kỳ ai gửi cho nhóm, phòng khi sau này có ích.",
-        "why": "Sai. Tài liệu không liên quan làm loãng kết quả truy xuất."
-      },
-      {
-        "key": "B",
-        "en": "Remove a superseded procedure as soon as its new version is added.",
-        "vi": "Gỡ một quy trình đã bị thay thế ngay khi phiên bản mới của nó được thêm vào.",
-        "why": "Đúng. Bản cũ còn lại sẽ khiến Claude có thể trích nhầm."
-      },
-      {
-        "key": "C",
-        "en": "Keep both old and new versions of each procedure so that the history is preserved.",
-        "vi": "Giữ cả bản cũ và bản mới của mỗi quy trình để lịch sử được lưu giữ.",
-        "why": "Sai. Lịch sử nên lưu ở hệ thống quản lý tài liệu, không phải trong knowledge Claude dùng để trả lời."
-      },
-      {
-        "key": "D",
-        "en": "Let each member upload their own copy of key procedures for their shift.",
-        "vi": "Để mỗi thành viên tải lên bản sao riêng của các quy trình chính cho ca làm việc của mình.",
-        "why": "Sai. Mỗi người tự tải bản sao riêng của quy trình sẽ tạo nhiều phiên bản lệch nhau trong knowledge, khiến Claude có thể trích sai quy trình."
-      },
-      {
-        "key": "E",
-        "en": "Give files clear names that show the procedure, version, and effective date.",
-        "vi": "Đặt tên file rõ ràng, thể hiện quy trình, phiên bản và ngày có hiệu lực.",
-        "why": "Đúng. Tên rõ giúp người duy trì và việc truy xuất tìm đúng tài liệu."
-      }
-    ],
-    "answer": [
-      "B",
-      "E"
-    ],
-    "keywords": [
-      {
-        "stem": "keep its knowledge reliable",
-        "option": "Remove a superseded procedure"
-      },
-      {
-        "stem": "over time",
-        "option": "version, and effective date"
-      }
-    ],
-    "tip": "Giữ knowledge Project đáng tin: gỡ bản cũ khi có bản mới, đặt tên rõ phiên bản và ngày hiệu lực.",
-    "asks": "Hai cách bảo trì knowledge của Project.",
-    "lessonRef": "projects-skills/shared-templates",
-    "trapTags": [
-      "plausible-but-unrelated",
-      "partial-fix"
-    ],
-    "sources": [
-      {
-        "title": "How can I create and manage projects?",
-        "url": "https://support.claude.com/en/articles/9519177-how-can-i-create-and-manage-projects"
-      },
-      {
-        "title": "RAG for projects",
-        "url": "https://support.claude.com/en/articles/11473015-retrieval-augmented-generation-rag-for-projects"
-      }
-    ],
-    "source": "ai"
-  },
-  {
-    "id": "ccao-f-ai-154",
-    "cert": "CCAO-F",
-    "domain": "projects-skills",
-    "type": "single",
-    "stem": {
-      "en": "On a Team plan, an HR specialist creates a Project containing salary bands and performance notes. She later discovers that it is visible to everyone in the organization. Only the three HR partners should have access. What should she do?",
-      "vi": "Trên gói Team, một chuyên viên nhân sự tạo Project chứa khung lương và ghi chú đánh giá hiệu suất. Sau đó cô phát hiện Project hiển thị với mọi người trong tổ chức. Chỉ ba HR partner được quyền truy cập. Cô nên làm gì?"
-    },
-    "options": [
-      {
-        "key": "A",
-        "en": "Rename the Project to something vague so that other employees are less likely to open it.",
-        "vi": "Đổi tên Project thành một cái tên mơ hồ để các nhân viên khác ít có khả năng mở nó hơn.",
-        "why": "Sai. Dữ liệu vẫn truy cập được; giấu tên không phải kiểm soát quyền."
-      },
-      {
-        "key": "B",
-        "en": "Add a line to the instructions telling Claude to refuse questions from anyone outside HR.",
-        "vi": "Thêm một dòng vào instructions bảo Claude từ chối các câu hỏi của bất kỳ ai ngoài phòng nhân sự.",
-        "why": "Sai. Instructions không phải cơ chế phân quyền; tài liệu vẫn hiển thị."
-      },
-      {
-        "key": "C",
-        "en": "Delete the salary file and keep the rest of the Project visible to the whole organization.",
-        "vi": "Xoá file khung lương và để phần còn lại của Project hiển thị cho cả tổ chức.",
-        "why": "Sai. Ghi chú đánh giá hiệu suất vẫn bị lộ."
-      },
-      {
-        "key": "D",
-        "en": "Change the Project's visibility so that it is shared only with the three HR partners.",
-        "vi": "Đổi chế độ hiển thị của Project để nó chỉ được chia sẻ với ba HR partner.",
-        "why": "Đúng. Quyền truy cập phải được giới hạn đúng người bằng cài đặt chia sẻ."
-      }
-    ],
-    "answer": [
-      "D"
-    ],
-    "keywords": [
-      {
-        "stem": "Only the three HR partners should have access",
-        "option": "shared only with the three HR partners"
-      }
-    ],
-    "tip": "Đề có \"Project chứa dữ liệu nhạy cảm đang hiển thị quá rộng\" thì chọn \"đổi cài đặt chia sẻ cho đúng người\".",
-    "asks": "Giới hạn quyền truy cập Project có dữ liệu nhạy cảm.",
-    "lessonRef": "projects-skills/shared-templates",
-    "trapTags": [
-      "partial-fix",
-      "wrong-layer"
-    ],
-    "sources": [
-      {
-        "title": "Manage project visibility and sharing",
-        "url": "https://support.claude.com/en/articles/9519189-manage-project-visibility-and-sharing"
-      },
-      {
-        "title": "Roles and permissions",
-        "url": "https://support.claude.com/en/articles/9267276-roles-and-permissions"
-      }
-    ],
-    "source": "ai"
-  },
-  {
     "id": "ccao-f-ai-155",
     "cert": "CCAO-F",
-    "domain": "projects-skills",
+    "domain": "config-knowledge",
     "type": "single",
     "stem": {
       "en": "A team's report-writing Skill includes a template file for the final layout. Claude now uses the Skill when asked for reports, but the reports ignore the template's layout. The Skill's instructions never mention the template. What is the most likely fix?",
@@ -2240,60 +1547,153 @@
     "source": "ai"
   },
   {
-    "id": "ccao-f-ai-176",
+    "id": "ccao-f-ai-160",
     "cert": "CCAO-F",
-    "domain": "projects-skills",
+    "domain": "config-knowledge",
     "type": "single",
     "stem": {
-      "en": "Working inside her \"Q3 Launch\" Project, a marketer asks Claude to find a pricing decision she made weeks ago in an ordinary chat outside any Project. Claude says it cannot find it. What is the most likely explanation?",
-      "vi": "Đang làm việc trong Project \"Q3 Launch\", một chuyên viên marketing nhờ Claude tìm một quyết định về giá cô đã đưa ra vài tuần trước trong một chat thường, nằm ngoài mọi Project. Claude nói không tìm thấy. Lời giải thích khả dĩ nhất là gì?"
+      "en": "A company on a Team plan wants its sales staff to use a newly requested CRM connector with Claude. In which order should these steps happen?",
+      "vi": "Một công ty dùng gói Team muốn nhân viên bán hàng dùng một connector CRM mới được đề xuất với Claude. Các bước sau nên diễn ra theo thứ tự nào?"
     },
+    "steps": [
+      {
+        "en": "Each salesperson connects with their own account and reviews the permissions requested.",
+        "vi": "Mỗi nhân viên kết nối bằng tài khoản của mình và xem các quyền được yêu cầu."
+      },
+      {
+        "en": "Confirm that the connector is approved under the company's IT and data policies.",
+        "vi": "Xác nhận connector được phê duyệt theo chính sách CNTT và dữ liệu của công ty."
+      },
+      {
+        "en": "Share short usage guidance with the sales team.",
+        "vi": "Gửi hướng dẫn sử dụng ngắn cho nhóm bán hàng."
+      },
+      {
+        "en": "An admin enables the connector for the organization.",
+        "vi": "Admin bật connector cho tổ chức."
+      },
+      {
+        "en": "Test it on a non-sensitive request to check that it returns the right records.",
+        "vi": "Thử với một yêu cầu không nhạy cảm để kiểm tra nó trả về đúng bản ghi."
+      }
+    ],
     "options": [
       {
         "key": "A",
-        "en": "Chat search only works for chats from the last few days, so older decisions are lost for good.",
-        "vi": "Tìm kiếm chat chỉ hoạt động với chat vài ngày gần đây, nên quyết định cũ đã mất hẳn.",
-        "why": "Sai. Không có giới hạn kiểu đó; vấn đề nằm ở phạm vi Project."
+        "en": "4, 2, 1, 5, 3",
+        "vi": "4, 2, 1, 5, 3",
+        "why": "Sai. Admin bật connector (4) trước khi xác nhận được phê duyệt (2)."
       },
       {
         "key": "B",
-        "en": "Memory and chat search inside a Project are kept separate from chats outside it, so she should look outside the Project.",
-        "vi": "Memory và tìm kiếm chat trong Project được tách khỏi chat bên ngoài, nên cô nên tìm ở ngoài Project.",
-        "why": "Đúng. Mỗi Project có phạm vi memory và tìm kiếm riêng, tách khỏi chat thường."
+        "en": "2, 4, 1, 5, 3",
+        "vi": "2, 4, 1, 5, 3",
+        "why": "Đúng. Phê duyệt → admin bật → từng người kết nối, xem quyền → thử yêu cầu không nhạy cảm → hướng dẫn cả nhóm."
       },
       {
         "key": "C",
-        "en": "The decision was deleted automatically because it was made outside a Project.",
-        "vi": "Quyết định đã bị tự động xoá vì được đưa ra bên ngoài Project.",
-        "why": "Sai. Chat thường không bị xoá chỉ vì nằm ngoài Project."
+        "en": "2, 1, 4, 5, 3",
+        "vi": "2, 1, 4, 5, 3",
+        "why": "Sai. Nhân viên chưa kết nối được (1) khi admin chưa bật connector (4)."
       },
       {
         "key": "D",
-        "en": "Claude needs extended thinking and a higher effort setting before it can search back through conversations that are several weeks old.",
-        "vi": "Claude cần bật extended thinking và mức effort cao hơn thì mới tìm lại được các cuộc trò chuyện từ vài tuần trước.",
-        "why": "Sai. Effort không thay đổi phạm vi tìm kiếm."
+        "en": "2, 4, 3, 1, 5",
+        "vi": "2, 4, 3, 1, 5",
+        "why": "Sai. Hướng dẫn cả nhóm (3) trước khi thử (5) có thể phải sửa lại hướng dẫn."
       }
     ],
     "answer": [
       "B"
     ],
-    "keywords": [
-      {
-        "stem": "in an ordinary chat outside any Project",
-        "option": "kept separate from chats outside it"
-      }
-    ],
-    "tip": "Đề có \"trong Project không tìm được chat bên ngoài\" thì chọn \"memory và tìm kiếm tách theo Project\".",
-    "asks": "Phạm vi tìm kiếm chat theo Project.",
-    "lessonRef": "projects-skills/memory-and-incognito",
+    "keywords": [],
+    "tip": "Triển khai connector: phê duyệt → admin bật → người dùng kết nối, xem quyền → thử an toàn → hướng dẫn.",
+    "asks": "Thứ tự triển khai connector cho tổ chức.",
+    "lessonRef": "features/connectors",
     "trapTags": [
-      "plausible-but-unrelated",
-      "wrong-layer"
+      "skip-governance"
     ],
     "sources": [
       {
-        "title": "Use chat search and memory",
-        "url": "https://support.claude.com/en/articles/11817273-use-claude-s-chat-search-and-memory-to-build-on-previous-context"
+        "title": "Use connectors to extend Claude's capabilities",
+        "url": "https://support.claude.com/en/articles/11176164-use-connectors-to-extend-claude-s-capabilities"
+      },
+      {
+        "title": "Roles and permissions",
+        "url": "https://support.claude.com/en/articles/9267276-roles-and-permissions"
+      }
+    ],
+    "source": "ai"
+  },
+  {
+    "id": "ccao-f-ai-163",
+    "cert": "CCAO-F",
+    "domain": "config-knowledge",
+    "type": "multi",
+    "stem": {
+      "en": "A department has approved the Gmail and Google Drive connectors. Which TWO tasks benefit most from these connectors? (Choose two.)",
+      "vi": "Một phòng ban đã được duyệt connector Gmail và Google Drive. HAI việc nào hưởng lợi nhiều nhất từ các connector này? (Chọn hai.)"
+    },
+    "options": [
+      {
+        "key": "A",
+        "en": "Summarize this week's unread emails from a key client and list the requests in them.",
+        "vi": "Tóm tắt các email chưa đọc trong tuần này từ một khách hàng quan trọng và liệt kê các yêu cầu trong đó.",
+        "why": "Đúng. Email nằm trong Gmail; connector cho Claude đọc trực tiếp."
+      },
+      {
+        "key": "B",
+        "en": "Rewrite a paragraph the user has already pasted into the chat.",
+        "vi": "Viết lại một đoạn văn mà người dùng đã dán sẵn vào chat.",
+        "why": "Sai. Đoạn văn đã được dán vào chat nên Claude có sẵn nội dung, không cần connector để lấy dữ liệu từ Gmail hay Google Drive."
+      },
+      {
+        "key": "C",
+        "en": "Explain the difference between a budget and a forecast.",
+        "vi": "Giải thích sự khác biệt giữa ngân sách và dự báo.",
+        "why": "Sai. Câu hỏi kiến thức, không cần dữ liệu nội bộ."
+      },
+      {
+        "key": "D",
+        "en": "Find last quarter's board deck in the shared drive and pull out its key figures.",
+        "vi": "Tìm bộ slide họp hội đồng của quý trước trong ổ dùng chung và trích ra các số liệu chính.",
+        "why": "Đúng. Tài liệu nằm trong Google Drive."
+      },
+      {
+        "key": "E",
+        "en": "Calculate averages from a CSV file the user just uploaded to the chat.",
+        "vi": "Tính các giá trị trung bình từ một file CSV mà người dùng vừa tải lên chat.",
+        "why": "Sai. Tệp đã có trong chat; dùng code execution."
+      }
+    ],
+    "answer": [
+      "A",
+      "D"
+    ],
+    "keywords": [
+      {
+        "stem": "benefit most from these connectors",
+        "option": "unread emails"
+      },
+      {
+        "stem": "approved the Gmail and Google Drive connectors",
+        "option": "in the shared drive"
+      }
+    ],
+    "tip": "Connector hữu ích khi dữ liệu nằm ở dịch vụ khác (email, ổ chung); nội dung đã có trong chat thì không cần.",
+    "asks": "Hai việc cần connector Gmail, Google Drive.",
+    "lessonRef": "features/connectors",
+    "trapTags": [
+      "wrong-feature"
+    ],
+    "sources": [
+      {
+        "title": "Use Google Workspace connectors",
+        "url": "https://support.claude.com/en/articles/10166901-use-google-workspace-connectors"
+      },
+      {
+        "title": "Use connectors to extend Claude's capabilities",
+        "url": "https://support.claude.com/en/articles/11176164-use-connectors-to-extend-claude-s-capabilities"
       }
     ],
     "source": "ai"
@@ -2301,7 +1701,7 @@
   {
     "id": "ccao-f-ai-177",
     "cert": "CCAO-F",
-    "domain": "projects-skills",
+    "domain": "config-knowledge",
     "type": "single",
     "stem": {
       "en": "An agency uses a Project to write weekly client updates. The content is accurate, but the layout changes from week to week, and clients have asked for a consistent format. What is the best change?",
@@ -2360,7 +1760,7 @@
   {
     "id": "ccao-f-ai-178",
     "cert": "CCAO-F",
-    "domain": "projects-skills",
+    "domain": "config-knowledge",
     "type": "multi",
     "stem": {
       "en": "A company is deciding what to turn into Skills. Which TWO are the best fits for a Skill? (Choose two.)",
@@ -2433,7 +1833,7 @@
   {
     "id": "ccao-f-ai-179",
     "cert": "CCAO-F",
-    "domain": "projects-skills",
+    "domain": "config-knowledge",
     "type": "single",
     "stem": {
       "en": "An HR coordinator is preparing a Project to answer new hires' questions during their first month. She is about to share it with every new employee. Which file should she remove from the Project knowledge first?",
@@ -2495,7 +1895,7 @@
   {
     "id": "ccao-f-ai-180",
     "cert": "CCAO-F",
-    "domain": "projects-skills",
+    "domain": "config-knowledge",
     "type": "single",
     "stem": {
       "en": "A product team agreed on several naming and pricing decisions in one long chat inside their Project. When teammates start new chats in the same Project, Claude does not reliably reflect those decisions. What is the most effective fix?",
@@ -2558,7 +1958,7 @@
   {
     "id": "ccao-f-ai-201",
     "cert": "CCAO-F",
-    "domain": "projects-skills",
+    "domain": "config-knowledge",
     "type": "single",
     "stem": {
       "en": "A team built a Skill for writing press releases. Since it was turned on, Claude keeps applying the press-release format in unrelated chats, such as internal meeting notes and quick emails. What should the Skill's owner change first?",
@@ -2621,7 +2021,7 @@
   {
     "id": "ccao-f-ai-202",
     "cert": "CCAO-F",
-    "domain": "projects-skills",
+    "domain": "config-knowledge",
     "type": "single",
     "stem": {
       "en": "Before sharing a Skill with the whole company, an analyst reviews its files. One script contains the password for a shared reporting account, written directly into the code. What should she do?",
@@ -2684,7 +2084,7 @@
   {
     "id": "ccao-f-ai-203",
     "cert": "CCAO-F",
-    "domain": "projects-skills",
+    "domain": "config-knowledge",
     "type": "multi",
     "stem": {
       "en": "A customer-service manager is setting up a Project. Which TWO items belong in the Project instructions rather than as knowledge files? (Choose two.)",
@@ -2757,7 +2157,7 @@
   {
     "id": "ccao-f-ai-204",
     "cert": "CCAO-F",
-    "domain": "projects-skills",
+    "domain": "config-knowledge",
     "type": "single",
     "stem": {
       "en": "A sales manager creates a Skill that explains how to write the weekly pipeline report. She expects it to pull this week's live deal data from the company CRM automatically, but Claude only produces a template with blanks. What is missing?",
@@ -2820,7 +2220,7 @@
   {
     "id": "ccao-f-ai-205",
     "cert": "CCAO-F",
-    "domain": "projects-skills",
+    "domain": "config-knowledge",
     "type": "single",
     "stem": {
       "en": "A small agency serves three clients that compete with each other. Each client's account team uses Claude for strategy work. How should the agency set up Projects?",
@@ -2883,7 +2283,7 @@
   {
     "id": "ccao-f-ai-226",
     "cert": "CCAO-F",
-    "domain": "projects-skills",
+    "domain": "config-knowledge",
     "type": "single",
     "stem": {
       "en": "A Project's instructions say \"Always follow the steps in Onboarding-Checklist-v2.\" Last month the team replaced that file with Onboarding-Checklist-v3 and deleted v2. Since then, Claude's answers about onboarding have been vague. What should the Project owner do?",
@@ -2942,7 +2342,7 @@
   {
     "id": "ccao-f-ai-227",
     "cert": "CCAO-F",
-    "domain": "projects-skills",
+    "domain": "config-knowledge",
     "type": "single",
     "stem": {
       "en": "A recruiter's team keeps its interview guides in a Project. She opens a normal chat from the home screen and asks for the standard questions for a data analyst role, but Claude gives generic questions instead of the team's. What is the most likely reason?",
@@ -3002,88 +2402,9 @@
     "source": "ai"
   },
   {
-    "id": "ccao-f-ai-228",
-    "cert": "CCAO-F",
-    "domain": "projects-skills",
-    "type": "single",
-    "stem": {
-      "en": "An operations lead needs to update a Skill that 300 employees use for writing incident reports. In which order should she make the change?",
-      "vi": "Một trưởng nhóm vận hành cần cập nhật một Skill mà 300 nhân viên dùng để viết báo cáo sự cố. Cô nên thực hiện theo thứ tự nào?"
-    },
-    "steps": [
-      {
-        "en": "Replace the version used across the organization with the approved update.",
-        "vi": "Thay phiên bản dùng trong toàn tổ chức bằng bản cập nhật đã duyệt."
-      },
-      {
-        "en": "Make the changes in a separate test copy of the Skill.",
-        "vi": "Sửa trên một bản sao thử nghiệm riêng của Skill."
-      },
-      {
-        "en": "Tell users what changed and where to send feedback.",
-        "vi": "Báo cho người dùng điều gì đã thay đổi và gửi góp ý ở đâu."
-      },
-      {
-        "en": "Test the copy on several real incident examples and compare with the current version.",
-        "vi": "Thử bản sao với vài sự cố thật và so với phiên bản hiện tại."
-      },
-      {
-        "en": "Get the update reviewed by the people responsible for the process.",
-        "vi": "Nhờ người phụ trách quy trình duyệt bản cập nhật."
-      }
-    ],
-    "options": [
-      {
-        "key": "A",
-        "en": "2, 1, 4, 5, 3",
-        "vi": "2, 1, 4, 5, 3",
-        "why": "Sai. Thay bản dùng chung (1) trước khi thử và duyệt."
-      },
-      {
-        "key": "B",
-        "en": "2, 5, 4, 1, 3",
-        "vi": "2, 5, 4, 1, 3",
-        "why": "Sai. Duyệt (5) trước khi có kết quả thử (4) thì duyệt thiếu căn cứ."
-      },
-      {
-        "key": "C",
-        "en": "4, 2, 5, 1, 3",
-        "vi": "4, 2, 5, 1, 3",
-        "why": "Sai. Thử (4) trước khi có bản sửa (2)."
-      },
-      {
-        "key": "D",
-        "en": "2, 4, 5, 1, 3",
-        "vi": "2, 4, 5, 1, 3",
-        "why": "Đúng. Sửa trên bản sao → thử với ví dụ thật → duyệt → thay bản dùng chung → thông báo."
-      }
-    ],
-    "answer": [
-      "D"
-    ],
-    "keywords": [],
-    "tip": "Cập nhật Skill dùng chung: bản sao → thử → duyệt → triển khai → thông báo.",
-    "asks": "Thứ tự cập nhật một Skill dùng chung.",
-    "lessonRef": "projects-skills/shared-templates",
-    "trapTags": [
-      "misread-constraint"
-    ],
-    "sources": [
-      {
-        "title": "Provision and manage skills for your organization",
-        "url": "https://support.claude.com/en/articles/13119606-provision-and-manage-skills-for-your-organization"
-      },
-      {
-        "title": "What are Skills?",
-        "url": "https://support.claude.com/en/articles/12512176-what-are-skills"
-      }
-    ],
-    "source": "ai"
-  },
-  {
     "id": "ccao-f-ai-229",
     "cert": "CCAO-F",
-    "domain": "projects-skills",
+    "domain": "config-knowledge",
     "type": "single",
     "stem": {
       "en": "A grant writer wants Claude to match the style of her organization's past successful proposals whenever she drafts in her \"Grants\" Project. What setup works best?",
@@ -3144,74 +2465,60 @@
     "source": "ai"
   },
   {
-    "id": "ccao-f-ai-230",
+    "id": "ccao-f-ai-235",
     "cert": "CCAO-F",
-    "domain": "projects-skills",
-    "type": "multi",
+    "domain": "config-knowledge",
+    "type": "single",
     "stem": {
-      "en": "A nurse educator uses Claude both for personal study and in her hospital team's shared Project. Which TWO items belong in her personal preferences rather than in the team Project? (Choose two.)",
-      "vi": "Một điều dưỡng giảng dạy dùng Claude cho việc tự học và trong Project chung của nhóm bệnh viện. HAI mục nào nên đặt trong personal preferences của cô thay vì Project của nhóm? (Chọn hai.)"
+      "en": "A sales rep uses an approved connector that lets Claude create and send calendar invites. Claude has prepared invites for 12 client meetings across three time zones. What should he do before they are sent?",
+      "vi": "Một nhân viên bán hàng dùng connector đã duyệt cho phép Claude tạo và gửi lời mời lịch. Claude đã chuẩn bị lời mời cho 12 cuộc họp với khách hàng ở ba múi giờ. Anh nên làm gì trước khi gửi?"
     },
     "options": [
       {
         "key": "A",
-        "en": "\"I am a nurse, so explain clinical terms at a professional level.\"",
-        "vi": "\"Tôi là điều dưỡng, nên hãy giải thích các thuật ngữ lâm sàng ở mức chuyên môn.\"",
-        "why": "Đúng. Thông tin về bản thân, áp dụng cho mọi chat của cô."
+        "en": "Let them go out right away, since the connector has already been approved by IT.",
+        "vi": "Cho gửi đi ngay lập tức, vì connector đã được IT duyệt.",
+        "why": "Sai. Duyệt connector không có nghĩa từng lời mời đều đúng."
       },
       {
         "key": "B",
-        "en": "The ward's escalation policy for patient falls.",
-        "vi": "Quy trình báo cáo khi bệnh nhân té ngã của khoa.",
-        "why": "Sai. Quy định của nhóm thuộc Project."
+        "en": "Ask Claude to double-check that all of the details are right, and send them if it says yes.",
+        "vi": "Nhờ Claude kiểm tra lại xem mọi chi tiết đã đúng chưa, và gửi nếu nó trả lời là đúng.",
+        "why": "Sai. Claude tự xác nhận không thay việc người kiểm."
       },
       {
         "key": "C",
-        "en": "The team's template for shift handover notes.",
-        "vi": "Mẫu ghi chú bàn giao ca của nhóm.",
-        "why": "Sai. Tài liệu dùng chung thuộc Project."
+        "en": "Review the attendees, dates, and time zones in each invite before approving the send.",
+        "vi": "Xem lại người tham dự, ngày và múi giờ trong từng lời mời trước khi duyệt cho gửi.",
+        "why": "Đúng. Hành động gửi ra ngoài qua connector cần người kiểm trước, nhất là khi có múi giờ."
       },
       {
         "key": "D",
-        "en": "\"I prefer short answers with the key point first.\"",
-        "vi": "\"Tôi thích câu trả lời ngắn, nêu ý chính trước.\"",
-        "why": "Đúng. Sở thích cá nhân áp dụng ở mọi nơi cô dùng Claude."
-      },
-      {
-        "key": "E",
-        "en": "The list of medicines approved for use on the ward.",
-        "vi": "Danh sách các loại thuốc được phê duyệt sử dụng ở khoa.",
-        "why": "Sai. Tài liệu tham khảo của nhóm thuộc Project."
+        "en": "Disconnect the connector and send all 12 invites by hand from his calendar instead.",
+        "vi": "Ngắt connector và tự gửi cả 12 lời mời bằng tay từ lịch của mình.",
+        "why": "Sai. Bỏ lợi ích công cụ thay vì kiểm soát bước rủi ro."
       }
     ],
     "answer": [
-      "A",
-      "D"
+      "C"
     ],
     "keywords": [
       {
-        "stem": "belong in her personal preferences",
-        "option": "I am a nurse"
-      },
-      {
-        "stem": "rather than in the team Project",
-        "option": "I prefer short answers"
+        "stem": "across three time zones",
+        "option": "Review the attendees, dates, and time zones"
       }
     ],
-    "tip": "Personal preferences: thông tin và sở thích của riêng bạn. Project: quy trình, mẫu, tài liệu của nhóm.",
-    "asks": "Phân biệt personal preferences và Project.",
-    "lessonRef": "projects-skills/memory-and-incognito",
+    "tip": "Đề có \"Claude sắp gửi, đăng, tạo gì đó ra ngoài qua connector\" thì chọn \"người xem lại chi tiết trước khi duyệt\".",
+    "asks": "Kiểm tra hành động qua connector trước khi thực hiện.",
+    "lessonRef": "features/connectors",
     "trapTags": [
-      "wrong-feature"
+      "remove-human-review",
+      "ai-self-check"
     ],
     "sources": [
       {
-        "title": "Understanding Claude's personalization features",
-        "url": "https://support.claude.com/en/articles/10185728-understanding-claude-s-personalization-features"
-      },
-      {
-        "title": "What are projects?",
-        "url": "https://support.claude.com/en/articles/9517075-what-are-projects"
+        "title": "Use connectors to extend Claude's capabilities",
+        "url": "https://support.claude.com/en/articles/11176164-use-connectors-to-extend-claude-s-capabilities"
       }
     ],
     "source": "ai"
@@ -3219,7 +2526,7 @@
   {
     "id": "ccao-f-ai-251",
     "cert": "CCAO-F",
-    "domain": "projects-skills",
+    "domain": "config-knowledge",
     "type": "single",
     "stem": {
       "en": "A finance manager prepares the same weekly cash report in a Project that holds the template and instructions. For two months she has kept adding each new week to one very long chat, and responses are getting slower and less focused. What should she do?",
@@ -3280,72 +2587,9 @@
     "source": "ai"
   },
   {
-    "id": "ccao-f-ai-252",
-    "cert": "CCAO-F",
-    "domain": "projects-skills",
-    "type": "single",
-    "stem": {
-      "en": "Two departments each built their own \"report writing\" Skill, with different section orders and tone rules. Employees who have both turned on get inconsistent reports. What is the best fix?",
-      "vi": "Hai phòng ban mỗi bên tạo một Skill \"viết báo cáo\" riêng, khác nhau về thứ tự các phần và quy tắc giọng văn. Nhân viên bật cả hai thì nhận báo cáo không nhất quán. Cách khắc phục tốt nhất là gì?"
-    },
-    "options": [
-      {
-        "key": "A",
-        "en": "Agree on one standard, merge into a single Skill with a clear owner, and retire the other.",
-        "vi": "Thống nhất một chuẩn, gộp thành một Skill có người phụ trách rõ ràng, loại Skill còn lại.",
-        "why": "Đúng. Một nguồn chuẩn có chủ sở hữu tránh mâu thuẫn."
-      },
-      {
-        "key": "B",
-        "en": "Keep both Skills, but rename them so that employees can tell the two apart more easily.",
-        "vi": "Giữ cả hai Skill, nhưng đổi tên chúng để nhân viên có thể phân biệt hai Skill dễ dàng hơn.",
-        "why": "Sai. Đổi tên chỉ giúp phân biệt; hai Skill vẫn có thứ tự phần và quy tắc giọng văn khác nhau, nên nhân viên bật cả hai vẫn nhận báo cáo không nhất quán."
-      },
-      {
-        "key": "C",
-        "en": "Ask employees to describe the section order they want at the start of every report request.",
-        "vi": "Yêu cầu nhân viên mô tả thứ tự các phần mà họ muốn ngay ở đầu mỗi yêu cầu viết báo cáo.",
-        "why": "Sai. Mỗi người một kiểu, mất lợi ích của Skill."
-      },
-      {
-        "key": "D",
-        "en": "Add a line to each Skill telling Claude to ignore the other department's Skill.",
-        "vi": "Thêm một dòng vào mỗi Skill để bảo Claude bỏ qua Skill của phòng ban còn lại.",
-        "why": "Sai. Chỉ dẫn mâu thuẫn nhau, không giải quyết gốc."
-      }
-    ],
-    "answer": [
-      "A"
-    ],
-    "keywords": [
-      {
-        "stem": "get inconsistent reports",
-        "option": "merge into a single Skill with a clear owner"
-      }
-    ],
-    "tip": "Đề có \"hai Skill chồng chéo, mâu thuẫn\" thì chọn \"thống nhất, gộp thành một, có chủ sở hữu\".",
-    "asks": "Xử lý Skill trùng lặp, mâu thuẫn.",
-    "lessonRef": "projects-skills/shared-templates",
-    "trapTags": [
-      "partial-fix",
-      "skip-governance"
-    ],
-    "sources": [
-      {
-        "title": "Provision and manage skills for your organization",
-        "url": "https://support.claude.com/en/articles/13119606-provision-and-manage-skills-for-your-organization"
-      },
-      {
-        "title": "What are Skills?",
-        "url": "https://support.claude.com/en/articles/12512176-what-are-skills"
-      }
-    ],
-    "source": "ai"
-  },
-  {
     "id": "ccao-f-ai-253",
     "cert": "CCAO-F",
-    "domain": "projects-skills",
+    "domain": "config-knowledge",
     "type": "multi",
     "stem": {
       "en": "A new team member asks how Project instructions work. Which TWO statements are accurate? (Choose two.)",
@@ -3412,84 +2656,9 @@
     "source": "ai"
   },
   {
-    "id": "ccao-f-ai-254",
-    "cert": "CCAO-F",
-    "domain": "projects-skills",
-    "type": "single",
-    "stem": {
-      "en": "A team's old Project has outdated files and messy instructions. The lead decides to replace it with a new Project. In which order should she do this?",
-      "vi": "Project cũ của một nhóm có tệp lỗi thời và instructions lộn xộn. Trưởng nhóm quyết định thay bằng Project mới. Cô nên làm theo thứ tự nào?"
-    },
-    "steps": [
-      {
-        "en": "Archive the old Project once the team has moved over.",
-        "vi": "Lưu trữ Project cũ khi cả nhóm đã chuyển sang."
-      },
-      {
-        "en": "Create the new Project with current files and clear instructions.",
-        "vi": "Tạo Project mới với tệp hiện hành và instructions rõ ràng."
-      },
-      {
-        "en": "Share the new Project with the team and announce the switch.",
-        "vi": "Chia sẻ Project mới cho nhóm và thông báo việc chuyển đổi."
-      },
-      {
-        "en": "Test the new Project with the team's common requests.",
-        "vi": "Thử Project mới với các yêu cầu thường gặp của nhóm."
-      }
-    ],
-    "options": [
-      {
-        "key": "A",
-        "en": "2, 3, 4, 1",
-        "vi": "2, 3, 4, 1",
-        "why": "Sai. Chia sẻ (3) trước khi thử (4) thì cả nhóm gặp lỗi chưa được phát hiện."
-      },
-      {
-        "key": "B",
-        "en": "1, 2, 4, 3",
-        "vi": "1, 2, 4, 3",
-        "why": "Sai. Lưu trữ Project cũ (1) trước khi có bản thay thế làm gián đoạn công việc."
-      },
-      {
-        "key": "C",
-        "en": "2, 4, 1, 3",
-        "vi": "2, 4, 1, 3",
-        "why": "Sai. Lưu trữ Project cũ (1) trước khi nhóm chuyển sang."
-      },
-      {
-        "key": "D",
-        "en": "2, 4, 3, 1",
-        "vi": "2, 4, 3, 1",
-        "why": "Đúng. Tạo → thử → chia sẻ và thông báo → lưu trữ bản cũ."
-      }
-    ],
-    "answer": [
-      "D"
-    ],
-    "keywords": [],
-    "tip": "Thay Project: tạo mới → thử → chia sẻ, thông báo → lưu trữ bản cũ.",
-    "asks": "Thứ tự thay một Project cũ.",
-    "lessonRef": "projects-skills/shared-templates",
-    "trapTags": [
-      "misread-constraint"
-    ],
-    "sources": [
-      {
-        "title": "How can I create and manage projects?",
-        "url": "https://support.claude.com/en/articles/9519177-how-can-i-create-and-manage-projects"
-      },
-      {
-        "title": "Manage project visibility and sharing",
-        "url": "https://support.claude.com/en/articles/9519189-manage-project-visibility-and-sharing"
-      }
-    ],
-    "source": "ai"
-  },
-  {
     "id": "ccao-f-ai-255",
     "cert": "CCAO-F",
-    "domain": "projects-skills",
+    "domain": "config-knowledge",
     "type": "single",
     "stem": {
       "en": "A Vietnamese sales team's Project contains product documents written only in English. Team members want to ask questions and get answers in Vietnamese. What is the simplest approach?",
@@ -3545,72 +2714,9 @@
     "source": "ai"
   },
   {
-    "id": "ccao-f-ai-276",
-    "cert": "CCAO-F",
-    "domain": "projects-skills",
-    "type": "single",
-    "stem": {
-      "en": "A new analyst joins a team that keeps its reporting templates, data definitions, and instructions in a shared Project. The lead is about to email her all the files so she can upload them to her own chats. What is the better approach?",
-      "vi": "Một chuyên viên phân tích mới vào nhóm, nơi mẫu báo cáo, định nghĩa dữ liệu và instructions được lưu trong một Project chung. Trưởng nhóm định gửi email toàn bộ tệp để cô tải lên các chat của mình. Cách nào tốt hơn?"
-    },
-    "options": [
-      {
-        "key": "A",
-        "en": "Email the files and also paste the instructions, so she has her own complete copy.",
-        "vi": "Gửi email các tệp và dán kèm instructions, để cô có bản sao đầy đủ của riêng mình.",
-        "why": "Sai. Tạo bản sao riêng dễ lệch phiên bản với nhóm."
-      },
-      {
-        "key": "B",
-        "en": "Share the Project with her, so she works from the same files and instructions as the team.",
-        "vi": "Chia sẻ Project cho cô, để cô làm việc với cùng tệp và instructions như cả nhóm.",
-        "why": "Đúng. Project chung giữ một nguồn thống nhất, cập nhật một chỗ cho mọi người."
-      },
-      {
-        "key": "C",
-        "en": "Ask her to create her own Project and rebuild the instructions from what she learns.",
-        "vi": "Nhờ cô tự tạo Project riêng và viết lại instructions theo những gì cô học được.",
-        "why": "Sai. Trùng lặp công sức và dễ khác chuẩn của nhóm."
-      },
-      {
-        "key": "D",
-        "en": "Turn on Memory for her account, so that Claude gradually learns the team's standards over the coming weeks.",
-        "vi": "Bật Memory cho tài khoản của cô, để Claude dần học chuẩn của nhóm trong vài tuần tới.",
-        "why": "Sai. Memory là cá nhân, không thay Project dùng chung."
-      }
-    ],
-    "answer": [
-      "B"
-    ],
-    "keywords": [
-      {
-        "stem": "about to email her all the files",
-        "option": "Share the Project with her"
-      }
-    ],
-    "tip": "Người mới vào nhóm → chia sẻ Project chung, không gửi bản sao tệp.",
-    "asks": "Đưa thành viên mới vào Project chung.",
-    "lessonRef": "projects-skills/shared-templates",
-    "trapTags": [
-      "partial-fix",
-      "wrong-feature"
-    ],
-    "sources": [
-      {
-        "title": "Manage project visibility and sharing",
-        "url": "https://support.claude.com/en/articles/9519189-manage-project-visibility-and-sharing"
-      },
-      {
-        "title": "What are projects?",
-        "url": "https://support.claude.com/en/articles/9517075-what-are-projects"
-      }
-    ],
-    "source": "ai"
-  },
-  {
     "id": "ccao-f-ai-277",
     "cert": "CCAO-F",
-    "domain": "projects-skills",
+    "domain": "config-knowledge",
     "type": "single",
     "stem": {
       "en": "An employee has the company's brand-deck Skill turned on. She asks Claude for \"a few slides for tomorrow's partner call,\" and Claude makes plain slides without the brand style. What is the quickest way to get branded slides now?",
@@ -3673,7 +2779,7 @@
   {
     "id": "ccao-f-ai-278",
     "cert": "CCAO-F",
-    "domain": "projects-skills",
+    "domain": "config-knowledge",
     "type": "multi",
     "stem": {
       "en": "An operations manager is about to share a Project with the whole department of 80 people. Which TWO items should be removed from its knowledge first? (Choose two.)",
@@ -3739,65 +2845,6 @@
       {
         "title": "I would like to input sensitive data into my chats with Claude",
         "url": "https://support.claude.com/en/articles/8325621-i-would-like-to-input-sensitive-data-into-my-chats-with-claude-who-can-view-my-conversations"
-      }
-    ],
-    "source": "ai"
-  },
-  {
-    "id": "ccao-f-ai-279",
-    "cert": "CCAO-F",
-    "domain": "projects-skills",
-    "type": "single",
-    "stem": {
-      "en": "A team lead wants to delete an old Project to tidy up the workspace. Several colleagues may still use it, and some files in it exist nowhere else. What should she do first?",
-      "vi": "Một trưởng nhóm muốn xoá một Project cũ cho gọn không gian làm việc. Vài đồng nghiệp có thể vẫn dùng nó, và một số tệp trong đó không có ở nơi nào khác. Cô nên làm gì trước?"
-    },
-    "options": [
-      {
-        "key": "A",
-        "en": "Delete it now, since anyone who still needs it can easily rebuild it from their memory.",
-        "vi": "Xoá ngay bây giờ, vì ai vẫn còn cần thì có thể dễ dàng dựng lại nó từ trí nhớ của mình.",
-        "why": "Sai. Mất tệp không có bản nào khác."
-      },
-      {
-        "key": "B",
-        "en": "Keep it forever, since deleting any Project risks losing some information that someone might need one day.",
-        "vi": "Giữ mãi mãi, vì xoá bất kỳ Project nào cũng có nguy cơ mất một số thông tin mà một ngày nào đó ai đó có thể cần.",
-        "why": "Sai. Cực đoan; có thể xoá an toàn nếu chuẩn bị."
-      },
-      {
-        "key": "C",
-        "en": "Check who still uses it, save any files that exist only there, and give notice before deleting.",
-        "vi": "Kiểm tra xem ai còn dùng nó, lưu các file chỉ tồn tại ở đó, và báo trước trước khi xoá.",
-        "why": "Đúng. Xoá là việc khó đảo ngược; cần lưu dữ liệu và báo người liên quan."
-      },
-      {
-        "key": "D",
-        "en": "Rename it \"OLD - do not use\" and remove all of the instructions, but keep the files.",
-        "vi": "Đổi tên thành \"CŨ - không dùng\" và gỡ hết instructions, nhưng giữ lại các file.",
-        "why": "Sai. Không dọn được và người đang dùng bị ảnh hưởng mà không được báo."
-      }
-    ],
-    "answer": [
-      "C"
-    ],
-    "keywords": [
-      {
-        "stem": "some files in it exist nowhere else",
-        "option": "save any files that exist only there"
-      }
-    ],
-    "tip": "Xoá Project dùng chung: kiểm ai đang dùng, lưu tệp duy nhất, báo trước.",
-    "asks": "Chuẩn bị trước khi xoá Project dùng chung.",
-    "lessonRef": "projects-skills/shared-templates",
-    "trapTags": [
-      "absolute-wording",
-      "skip-governance"
-    ],
-    "sources": [
-      {
-        "title": "How can I create and manage projects?",
-        "url": "https://support.claude.com/en/articles/9519177-how-can-i-create-and-manage-projects"
       }
     ],
     "source": "ai"

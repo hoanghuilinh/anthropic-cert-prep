@@ -8,7 +8,7 @@
       "notes": []
     },
     "cert": "CCAO-F",
-    "domain": "prompting",
+    "domain": "task-prompting",
     "type": "single",
     "stem": {
       "en": "A foundation is adapting a Claude-generated quarterly funding narrative for a four-minute donor briefing. Donors need the headline result and the next-period outlook to be clear.\n\nWhich structure best fits that audience?",
@@ -80,7 +80,7 @@
       "notes": []
     },
     "cert": "CCAO-F",
-    "domain": "reliability",
+    "domain": "output-quality",
     "type": "single",
     "stem": {
       "en": "A development director at a regional food bank uploads four quarterly program reports and asks Claude for an annual impact report for a foundation that funds the food bank. The draft reads well, and she has already checked the budget section against her own records. The executive summary says households served rose 12 percent. A table in the body shows a 7 percent rise. What is the most appropriate next step?",
@@ -146,7 +146,7 @@
       ]
     },
     "cert": "CCAO-F",
-    "domain": "models-context",
+    "domain": "capability-selection",
     "type": "single",
     "stem": {
       "en": "A support team must route about 40,000 short customer messages a week into a stable eleven-category taxonomy. Results feed a live queue, supervisors spot-check a daily sample, and leadership wants the lowest cost that meets the agreed accuracy target.\n\nWhich starting approach is BEST?",
@@ -229,7 +229,7 @@
       ]
     },
     "cert": "CCAO-F",
-    "domain": "prompting",
+    "domain": "task-prompting",
     "type": "multi",
     "stem": {
       "en": "A sales coordinator is drafting a prompt for Claude to turn notes from a client meeting into a follow-up email.\n\nWhich two elements should the prompt include? (Select TWO.) Each correct answer presents part of the solution.",
@@ -299,7 +299,7 @@
       "notes": []
     },
     "cert": "CCAO-F",
-    "domain": "ai-fluency",
+    "domain": "output-quality",
     "type": "single",
     "stem": {
       "en": "Claude recommends closing a customer service channel because its satisfaction scores are the lowest. The supporting data also shows that this channel handles the most complex cases, which tend to score lower on every channel.\n\nWhich review is MOST important?",
@@ -371,7 +371,7 @@
       "notes": []
     },
     "cert": "CCAO-F",
-    "domain": "reliability",
+    "domain": "output-quality",
     "type": "multi",
     "stem": {
       "en": "A consultant must draft an engaging transformation proposal for a client's leadership team. It must include current industry facts, and the client has asked that evidence be clearly separated from the consultant's recommendations.\n\nWhich two prompt instructions are MOST appropriate? (Select two)",
@@ -454,7 +454,7 @@
       "notes": []
     },
     "cert": "CCAO-F",
-    "domain": "features",
+    "domain": "output-quality",
     "type": "single",
     "stem": {
       "en": "A membership director at a science museum asked Claude three weeks ago to create a Claude doc for the trustees. The doc includes a chart of monthly renewals, built from a membership spreadsheet that Claude read through the Google Drive connector. At that time, she checked the text and the chart against the spreadsheet. Her team has since added two more months of renewals to the spreadsheet. The trustees meet tomorrow. Which action should she take before sharing the doc?",
@@ -522,7 +522,7 @@
       "notes": []
     },
     "cert": "CCAO-F",
-    "domain": "responsible-use",
+    "domain": "responsible-governance",
     "type": "single",
     "stem": {
       "en": "An accounts manager wants Claude to draft personalized payment reminder letters for 30 overdue customers from a list of names, balances, and account numbers. Company policy restricts sharing customer financial data with AI tools. What should the manager do?",
@@ -590,7 +590,7 @@
       "notes": []
     },
     "cert": "CCAO-F",
-    "domain": "projects-skills",
+    "domain": "config-knowledge",
     "type": "single",
     "stem": {
       "en": "A property management office uses a shared Project to draft tenant notices about repairs and outages. Three coordinators each write their own prompts, and the notices differ: some leave out the office phone line, and some promise a repair date, which company policy forbids. The tenant handbook is already in the Project's knowledge, and the building, issue, and dates change with every notice. Which change is most likely to make the notices uniform?",
@@ -662,7 +662,7 @@
       "notes": []
     },
     "cert": "CCAO-F",
-    "domain": "prompting",
+    "domain": "task-prompting",
     "type": "multi",
     "stem": {
       "en": "A team uses Claude to assess a possible market expansion across customer demand, operating readiness, and regulatory constraints. An earlier attempt produced one blended answer in which a regulatory blocker was buried under optimistic demand figures.\n\nWhich two actions BEST structure the request for dependable analysis? (Select two)",
@@ -745,7 +745,7 @@
       "notes": []
     },
     "cert": "CCAO-F",
-    "domain": "responsible-use",
+    "domain": "responsible-governance",
     "type": "multi",
     "stem": {
       "en": "An operations lead at a property management company compares three months of the team's Claude use with the company AI policy. The policy requires a manager to review every tenant-facing letter before sending and says nothing about Skills. The lead finds nine lease-renewal letters sent unreviewed during a busy month, and a coordinator using a meeting-summary Skill downloaded from a public forum. Neither has caused a known error. Which two corrective actions should the operations lead take? (Select TWO.)",
@@ -820,7 +820,7 @@
       "notes": []
     },
     "cert": "CCAO-F",
-    "domain": "ai-fluency",
+    "domain": "workflow-design",
     "type": "single",
     "stem": {
       "en": "A communications lead is reporting a Claude pilot to department heads who are considering adoption. First-draft time fell by 40 percent on three tested content types, but reviewers still checked every fact against approved sources, and two content types were never tested.\n\nWhich message BEST sets realistic expectations?",
@@ -892,7 +892,7 @@
       "notes": []
     },
     "cert": "CCAO-F",
-    "domain": "projects-skills",
+    "domain": "capability-selection",
     "type": "single",
     "stem": {
       "en": "A project manager at a construction firm uses a Client Updates Project, with memory turned on, to draft weekly progress emails. Three weeks ago the client's site contact left and the handover date moved, and she replaced the contact sheet and schedule in the Project knowledge that day. Drafts still greet the former contact and sometimes state the old date. The Project instructions cover only tone and layout. In the first month, she had told Claude both details in Project chats. Which action should the manager take first?",
@@ -960,7 +960,7 @@
       "notes": []
     },
     "cert": "CCAO-F",
-    "domain": "projects-skills",
+    "domain": "config-knowledge",
     "type": "multi",
     "stem": {
       "en": "A recurring Claude workflow repeats the same reference uploads and sometimes sends unchecked drafts to a scheduling system.\n\nWhich two changes most directly address those operational problems? (Select two)",
@@ -1043,7 +1043,7 @@
       "notes": []
     },
     "cert": "CCAO-F",
-    "domain": "prompting",
+    "domain": "task-prompting",
     "type": "multi",
     "stem": {
       "en": "A consultant must compare onboarding procedures across four regions, identify policy differences, estimate their operational impact, and recommend a common process. Each region has its own source documents and its own reviewer who knows local practice.\n\nWhich two planning actions are MOST appropriate? (Select two)",
@@ -1126,7 +1126,7 @@
       "notes": []
     },
     "cert": "CCAO-F",
-    "domain": "models-context",
+    "domain": "capability-selection",
     "type": "single",
     "stem": {
       "en": "An events manager at a trade association needs a two-page sponsor information sheet. She has uploaded the approved price table, the brand voice guide, and last year's sheet, and her prompt states the audience, the four sponsor levels, and the layout. Her director will review the sheet before it is sent. She needs a draft within the hour, and a colleague advises using the most capable model at the highest effort level for anything sponsors will read. Which selection should the manager make for this draft?",
@@ -1202,7 +1202,7 @@
       "notes": []
     },
     "cert": "CCAO-F",
-    "domain": "prompting",
+    "domain": "task-prompting",
     "type": "single",
     "stem": {
       "en": "A communications associate needs a 220-word quarterly update for branch managers in five districts. The approved key messages and district details are available. An older newsletter is useful only as a tone example.\n\nWhich prompt gives Claude the strongest first-draft specification?",
@@ -1274,7 +1274,7 @@
       "notes": []
     },
     "cert": "CCAO-F",
-    "domain": "models-context",
+    "domain": "capability-selection",
     "type": "single",
     "stem": {
       "en": "A procurement analyst at a hospital network uses Haiku for all her work to save her plan's usage. Claude gets her short supplier emails right on the first try. Each weekly bid comparison, which checks three long bids against a detailed requirements document, takes about eight correction rounds and most of a morning, and she now reaches her usage limit by Thursday. Which change is most likely to keep her within the limit and shorten the time each comparison takes?",
@@ -1342,7 +1342,7 @@
       "notes": []
     },
     "cert": "CCAO-F",
-    "domain": "responsible-use",
+    "domain": "responsible-governance",
     "type": "multi",
     "stem": {
       "en": "A proposal writer at an engineering consulting firm wants to enable a custom Skill that the firm's finance team built 18 months ago to format cost tables. Finance colleagues use it every day. The writer's Claude account has a Google Drive connector that can open client contracts and bid pricing. The firm revised its AI policy last quarter and lets each employee decide whether to enable internal Skills. Which two actions should the writer take? (Select TWO.)",
@@ -1417,7 +1417,7 @@
       "notes": []
     },
     "cert": "CCAO-F",
-    "domain": "features",
+    "domain": "capability-selection",
     "type": "single",
     "stem": {
       "en": "A manager has already shortlisted the competitors that matter and asks Claude to use web search for their current prices before this week's purchasing decision. Claude lists specific prices with links to the source pages. What is the most reliable check before acting on the answer?",
@@ -1485,7 +1485,7 @@
       "notes": []
     },
     "cert": "CCAO-F",
-    "domain": "models-context",
+    "domain": "capability-selection",
     "type": "single",
     "stem": {
       "en": "A strategy consultant is preparing a board memo on entering a new market. The evidence conflicts, several assumptions need testing, and the memo must compare risks and trade-offs transparently. The consultant has two days and a flexible budget.\n\nWhich Claude model is the BEST starting choice?",
@@ -1559,7 +1559,7 @@
       ]
     },
     "cert": "CCAO-F",
-    "domain": "models-context",
+    "domain": "capability-selection",
     "type": "single",
     "stem": {
       "en": "A business analyst has been working in one long chat with Claude for three days, covering four unrelated pieces of work. Claude has started mixing details from the different pieces. What is the most appropriate action?",
@@ -1618,7 +1618,7 @@
       "notes": []
     },
     "cert": "CCAO-F",
-    "domain": "reliability",
+    "domain": "output-quality",
     "type": "single",
     "stem": {
       "en": "Claude recommends combining three community training venues into one. Its cited documents support operating savings and practical feasibility, but two also describe relocation expenses and concerns about access for distant learners. The recommendation omits both issues.\n\nWhat concern most warrants action?",
@@ -1690,7 +1690,7 @@
       "notes": []
     },
     "cert": "CCAO-F",
-    "domain": "features",
+    "domain": "capability-selection",
     "type": "single",
     "stem": {
       "en": "An analyst uses web search in Claude to summarize a competitor's new pricing, and the answer includes three source links and a quote. Before adding the summary to a team briefing, what should the analyst do?",
@@ -1758,7 +1758,7 @@
       "notes": []
     },
     "cert": "CCAO-F",
-    "domain": "features",
+    "domain": "capability-selection",
     "type": "multi",
     "stem": {
       "en": "A member services supervisor at a credit union needs a one-page letter telling members about new overdraft fees. Her draft prompt names members as the readers and attaches two files. In the finance team's Word document, the new fees appear only in a chart pasted as a picture. Last year's fee letter has the tone she wants but lists the old fees. Which two actions are most likely to produce a usable first draft? (Select TWO.)",

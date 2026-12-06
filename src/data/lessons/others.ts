@@ -4,7 +4,7 @@ import type { Lesson } from "./types.ts";
 export const RESPONSIBLE_USE: Lesson[] = [
   {
     slug: "responsible-use/ai-policy",
-    domain: "responsible-use",
+    domain: "responsible-governance",
     title: "Làm việc trong khuôn khổ chính sách AI của tổ chức",
     summary: "Khi chính sách cho phép, cấm, hoặc chưa nói tới một cách dùng AI, bạn nên làm gì.",
     keyPoints: [
@@ -39,7 +39,7 @@ export const RESPONSIBLE_USE: Lesson[] = [
   },
   {
     slug: "responsible-use/data-minimization",
-    domain: "responsible-use",
+    domain: "responsible-governance",
     title: "Dữ liệu nhạy cảm và tối giản dữ liệu",
     summary: "Chỉ đưa vào AI những dữ liệu thật sự cần cho câu hỏi.",
     keyPoints: [
@@ -70,7 +70,7 @@ export const RESPONSIBLE_USE: Lesson[] = [
   },
   {
     slug: "responsible-use/human-oversight",
-    domain: "responsible-use",
+    domain: "output-quality",
     title: "Con người giám sát các quyết định có hệ quả",
     summary: "Khi nào bắt buộc có người xem lại và quyết định, và khi nào giám sát nhẹ là đủ.",
     keyPoints: [
@@ -102,7 +102,7 @@ export const RESPONSIBLE_USE: Lesson[] = [
   },
   {
     slug: "responsible-use/disclosure",
-    domain: "responsible-use",
+    domain: "responsible-governance",
     title: "Minh bạch về việc dùng AI",
     summary: "Khai báo việc dùng AI khi được yêu cầu, và luôn có người chịu trách nhiệm về nội dung.",
     keyPoints: [
@@ -132,7 +132,7 @@ export const RESPONSIBLE_USE: Lesson[] = [
   },
   {
     slug: "responsible-use/prompt-injection",
-    domain: "responsible-use",
+    domain: "responsible-governance",
     title: "Prompt injection",
     summary: "Khi nội dung bên ngoài chứa câu lệnh nhắm vào AI.",
     keyPoints: [
@@ -164,7 +164,7 @@ export const RESPONSIBLE_USE: Lesson[] = [
 export const MODELS_CONTEXT: Lesson[] = [
   {
     slug: "models-context/choosing-a-model",
-    domain: "models-context",
+    domain: "capability-selection",
     title: "Chọn model: Haiku, Sonnet, Opus hay Fable",
     summary: "Chọn model theo độ khó, mức quan trọng, khối lượng và yêu cầu tốc độ, chi phí.",
     keyPoints: [
@@ -198,7 +198,7 @@ export const MODELS_CONTEXT: Lesson[] = [
   },
   {
     slug: "models-context/effort-and-thinking",
-    domain: "models-context",
+    domain: "capability-selection",
     title: "Effort và extended thinking",
     summary: "Điều chỉnh mức suy nghĩ cho tương xứng với độ khó của việc.",
     keyPoints: [
@@ -232,7 +232,7 @@ export const MODELS_CONTEXT: Lesson[] = [
   },
   {
     slug: "models-context/long-conversations",
-    domain: "models-context",
+    domain: "capability-selection",
     title: "Context window, token và cuộc chat dài",
     summary: "Vì sao chat dài và tài liệu lớn làm chậm, quên quyết định cũ, tốn hạn mức, và cách xử lý.",
     keyPoints: [
@@ -268,7 +268,7 @@ export const MODELS_CONTEXT: Lesson[] = [
 export const AI_FLUENCY: Lesson[] = [
   {
     slug: "ai-fluency/four-ds",
-    domain: "ai-fluency",
+    domain: "workflow-design",
     title: "Khung 4D của AI Fluency",
     summary: "Phân biệt bốn năng lực Delegation, Description, Discernment, Diligence: đề hay hỏi \"hành động này thuộc năng lực nào\".",
     keyPoints: [
@@ -301,7 +301,7 @@ export const AI_FLUENCY: Lesson[] = [
   },
   {
     slug: "ai-fluency/delegation",
-    domain: "ai-fluency",
+    domain: "workflow-design",
     title: "Delegation: chia việc giữa người và AI",
     summary: "Giao cho AI phần nó làm tốt, giữ cho con người phần cần phán đoán và trách nhiệm, với mức giám sát tương xứng rủi ro.",
     keyPoints: [
