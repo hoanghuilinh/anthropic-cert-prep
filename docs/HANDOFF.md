@@ -52,7 +52,8 @@ Cách làm hiện tại: mỗi việc một nhánh `claude/<chủ đề>-<số>`
 | #15, #16 | Ôn câu sai, Thống kê: ô bộ đề trong lưới 2 cột; khoảng cách giữa các khối `gap-6`. |
 | #17 | Thuật ngữ: bỏ "Lật thẻ này" và "Có trong N câu"; chế độ Gọn / Chi tiết, chỉ mục A–Z, tô chữ khớp khi tìm, dòng "Đừng nhầm với" (`CONFUSABLE_PAIRS` trong `src/data/glossary.ts`), đánh dấu "Chưa nắm" (`terms:weak`, lọc ở Thuật ngữ và Flashcard). Bỏ footer; miễn trừ ngắn ở chân thanh bên. Mô tả trang nói rõ quy tắc viết hoa thuật ngữ (giữ cách viết trong đề). |
 | #18 | `WeakToggle`, `Confusables`, `useWeakTerms` dùng chung (`src/components/WeakTerm.tsx`); "Thuật ngữ liên quan" cuối bài học có định nghĩa, "Đừng nhầm với", "Chưa nắm"; thẻ Hôm nay có việc phụ "Ôn N thuật ngữ chưa nắm" (Flashcard `?filter=weak`). |
-| PR kế tiếp | Popup thuật ngữ trong câu hỏi có "Đừng nhầm với" và "Chưa nắm"; thêm 12 cặp dễ nhầm (34 cặp, 52/53 thuật ngữ có cặp, trừ AI Fluency); `PageHeader` giữ nút bên phải khi mô tả dài. |
+| #19 | Popup thuật ngữ trong câu hỏi có "Đừng nhầm với" và "Chưa nắm"; thêm 12 cặp dễ nhầm (34 cặp, 52/53 thuật ngữ có cặp, trừ AI Fluency); `PageHeader` giữ nút bên phải khi mô tả dài. |
+| #20 | Thanh bên: rê chuột lên mục đang mở thì vẫn nền trắng, bóng đậm hơn (`shadow-md`), mục chưa mở vẫn xám; thẻ tài khoản trắng; dải chọn Sáng / Tối (`ThemeToggle`, kiểu tab, có icon), mặc định sáng, nhớ lựa chọn và đồng bộ qua tài khoản (khoá `theme`, `ThemeSync` trong `theme-provider.tsx`), màu thanh địa chỉ theo giao diện. Bỏ dòng miễn trừ ở chân thanh bên và chữ "không chính thức" trong mô tả trang. |
 
 Quy tắc thanh công cụ (lưới cột bằng nhau) và vị trí nút sang trang liên quan đã ghi ở mục 5, 6 của `docs/ui-rules.md`; ô bộ đề đứng một mình (Ôn câu sai, Thống kê) cũng đặt trong lưới 2 cột.
 
