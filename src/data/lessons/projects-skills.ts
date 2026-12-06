@@ -166,7 +166,7 @@ export const PROJECTS_SKILLS: Lesson[] = [
       "Personal preferences (trong Settings mới tên là \"Instructions for Claude\"): thiết lập chung bạn tự viết (vai trò, văn phong, định dạng), áp dụng cho mọi cuộc chat.",
       "Memory: Claude nhớ thông tin về bạn và công việc giữa các cuộc chat; bạn có thể xem lại, sửa hoặc xoá điều đã nhớ. Mỗi Project có memory riêng, không lẫn sang Project khác.",
       "Chat search (gói trả phí): Claude tìm lại nội dung trong các cuộc chat trước để tiếp tục công việc; trong một Project thì chỉ tìm trong Project đó.",
-      "Incognito chat: không lưu vào lịch sử, không dùng và không thêm vào Memory, chỉ mở được ngoài Project. Chat vẫn được lưu giữ ít nhất 30 ngày, và không làm một việc bị chính sách cấm trở nên được phép. Muốn bỏ qua Memory mà vẫn giữ chat: tắt Memory trong menu \"+\" trước tin nhắn đầu.",
+      "Incognito chat: không lưu vào lịch sử, không dùng và không thêm vào Memory, chỉ mở được ngoài Project. Chat vẫn được lưu giữ 30 ngày vì lý do an toàn (lâu hơn nếu tổ chức đặt thời hạn lưu riêng), và không làm một việc bị chính sách cấm trở nên được phép. Muốn bỏ qua Memory mà vẫn giữ chat: tắt Memory trong menu \"+\" trước tin nhắn đầu.",
     ],
     whenToUse: [
       "Lặp lại thông tin về bản thân ở mọi chat: preferences hoặc Memory.",

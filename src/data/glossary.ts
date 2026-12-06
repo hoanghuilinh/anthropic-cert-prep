@@ -114,7 +114,7 @@ export const GLOSSARY: GlossaryTerm[] = [
   },
   {
     id: "incognito", term: "incognito chat", aliases: ["incognito"], domain: "capability-selection",
-    vi: "Cuộc chat không lưu vào lịch sử, không dùng và không thêm vào Memory; chỉ mở ngoài Project. Vẫn được lưu giữ ít nhất 30 ngày và không lách được chính sách.",
+    vi: "Cuộc chat không lưu vào lịch sử, không dùng và không thêm vào Memory; chỉ mở ngoài Project. Vẫn được lưu giữ 30 ngày (lâu hơn nếu tổ chức đặt thời hạn lưu riêng) và không lách được chính sách.",
     example: { en: "Ask the one-off private question in an incognito chat.", vi: "Hỏi câu riêng tư một lần trong chat incognito." },
     sources: [SRC.incognito],
   },
@@ -153,7 +153,7 @@ export const GLOSSARY: GlossaryTerm[] = [
   },
   {
     id: "artifact", term: "artifact", aliases: ["artifacts"], domain: "output-quality",
-    vi: "Nội dung độc lập Claude tạo ra (trang, tài liệu, công cụ nhỏ) hiển thị riêng, chỉnh sửa qua hội thoại và chia sẻ được.",
+    vi: "Nội dung độc lập Claude tạo ra để dùng lại hoặc đưa cho người khác (tài liệu, slide, bảng tính, dashboard, công cụ nhỏ), mở bên cạnh cuộc chat; chỉnh bằng cách nhắn Claude hoặc sửa trực tiếp, chia sẻ được.",
     example: { en: "Ask Claude to build the quiz as an artifact.", vi: "Nhờ Claude dựng bài quiz dưới dạng artifact." },
     sources: [SRC.artifacts],
   },
