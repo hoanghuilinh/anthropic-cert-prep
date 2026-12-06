@@ -3,6 +3,7 @@
 import { useSyncExternalStore } from "react";
 import { Moon, Sun, type LucideIcon } from "lucide-react";
 import { useTheme } from "next-themes";
+import { writeJSON } from "@/lib/storage.ts";
 import { SidebarMenuButton, SidebarMenuItem } from "@/components/ui/sidebar.tsx";
 import { ToggleGroup, ToggleGroupItem } from "@/components/ui/toggle-group.tsx";
 
@@ -22,6 +23,11 @@ const useMounted = () => useSyncExternalStore(noop, () => true, () => false);
 export function ThemeToggle() {
   const { theme, setTheme } = useTheme();
   const mounted = useMounted();
+  // Ghi cả khoá `theme` của app để lựa chọn đồng bộ qua tài khoản (ThemeSync áp ở máy khác).
+  const choose = (v: string) => {
+    setTheme(v);
+    writeJSON("theme", v);
+  };
   return (
     <SidebarMenuItem>
       <ToggleGroup
@@ -29,7 +35,7 @@ export function ThemeToggle() {
         spacing={0.5}
         aria-label="Giao diện"
         value={mounted ? (theme === "dark" ? "dark" : "light") : ""}
-        onValueChange={(v) => v && setTheme(v)}
+        onValueChange={(v) => v && choose(v)}
         className="w-full rounded-2xl bg-muted p-0.5 group-data-[collapsible=icon]:hidden"
       >
         {OPTIONS.map(({ value, label, hint, icon: Icon }) => (
@@ -48,7 +54,7 @@ export function ThemeToggle() {
       <SidebarMenuButton
         tooltip="Sáng / tối"
         aria-label="Đổi giao diện sáng / tối"
-        onClick={() => setTheme(theme === "dark" ? "light" : "dark")}
+        onClick={() => choose(theme === "dark" ? "light" : "dark")}
         className="hidden group-data-[collapsible=icon]:flex"
       >
         <Moon className="dark:hidden" aria-hidden />

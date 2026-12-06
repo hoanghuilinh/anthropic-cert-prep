@@ -20,7 +20,7 @@ Nền tảng: **shadcn/ui + Tailwind CSS v4**, preset `b1HXwyDE8` ([xem preset](
 - Component shadcn: `src/components/ui/`. Thêm bằng `npx shadcn@latest add <tên>`, không chép tay. Được sửa trong `ui/` để thêm variant dùng chung (ví dụ `success` của Badge); ghi lại trong mục 4.
 - Component của app: `src/components/`. Ghép class bằng `cn()` từ `@/lib/utils`.
 - Không còn CSS cũ: mọi kiểu dáng viết bằng class Tailwind dùng token trong `globals.css` hoặc component trong `src/components/ui/`. Không tạo lại file CSS riêng cho trang.
-- Dark mode: class `.dark` trên `<html>`, quản lý bằng `next-themes` (`src/components/theme-provider.tsx`), mặc định sáng, nhớ lựa chọn gần nhất của người dùng (không có chế độ theo hệ điều hành), chọn ở chân thanh bên.
+- Dark mode: class `.dark` trên `<html>`, quản lý bằng `next-themes` (`src/components/theme-provider.tsx`), mặc định sáng, nhớ lựa chọn gần nhất của người dùng (không có chế độ theo hệ điều hành), chọn ở chân thanh bên. Lựa chọn ghi thêm vào khoá `theme` nên đồng bộ qua tài khoản (`ThemeSync` trong `theme-provider.tsx` áp lựa chọn từ máy khác); màu thanh địa chỉ (`theme-color`) theo giao diện đang dùng.
 
 ## 2. Màu
 

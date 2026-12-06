@@ -27,11 +27,8 @@ export const metadata: Metadata = {
 export const viewport: Viewport = {
   width: "device-width",
   initialScale: 1,
-  themeColor: [
-    // Trùng --background của preset (sáng / tối).
-    { media: "(prefers-color-scheme: light)", color: "oklch(1 0 0)" },
-    { media: "(prefers-color-scheme: dark)", color: "oklch(0.145 0 0)" },
-  ],
+  // Mặc định sáng (trùng --background); sau khi tải, ThemeSync đổi theo giao diện người dùng chọn.
+  themeColor: "oklch(1 0 0)",
 };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
