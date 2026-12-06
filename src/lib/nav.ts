@@ -66,9 +66,3 @@ export function navHref(item: Pick<NavItem, "section">, cert: string): string {
 export function navLabel(section: string): string {
   return NAV.flatMap((g) => g.items).find((i) => i.section === section)?.label ?? "Trang chủ";
 }
-
-/** Chữ viết tắt của chứng chỉ trên ô vuông: CCAO-F thành AOF. */
-export function certMonogram(code: string): string {
-  const [head, tier = ""] = code.split("-");
-  return head.slice(2) + tier;
-}

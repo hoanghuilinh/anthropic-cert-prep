@@ -129,7 +129,7 @@ Không tự viết lại thứ shadcn đã có. Chưa có thì `shadcn add` trư
 Khung do `src/components/AppShell.tsx` dựng (shadcn `Sidebar`, `collapsible="icon"`); điều hướng khai báo ở `src/lib/nav.ts`.
 
 - **Thanh bên** (`AppSidebar`), rộng 16rem, thu gọn còn 3rem (chỉ icon, rê chuột hiện Tooltip). Thu / mở bằng nút ở thanh trên, thanh mảnh ở mép (`SidebarRail`) hoặc Ctrl/Cmd + B; lựa chọn được nhớ qua cookie `sidebar_state`.
-  - Đầu: logo CertPrep (ô `bg-primary` có icon `Check`, dẫn về Trang chủ), dưới là **ô chọn chứng chỉ** (`DropdownMenu`, ô vuông chữ viết tắt `AOF`, mã, cấp bậc). Đổi chứng chỉ thì ở lại cùng mục. Chứng chỉ chưa có nội dung: mờ, Badge `outline` "Sắp có", không chọn được.
+  - Đầu: logo CertPrep (`BrandLogo`, ảnh `public/brand/logo.png`, dẫn về Trang chủ), dưới là **ô chọn chứng chỉ** (`DropdownMenu`, huy hiệu chứng chỉ, mã, cấp bậc). Đổi chứng chỉ thì ở lại cùng mục. Chứng chỉ chưa có nội dung: mờ, Badge `outline` "Sắp có", không chọn được.
   - Giữa: nav chia nhóm có `SidebarGroupLabel`: **Tổng quan** (Trang chủ, Thống kê), **Luyện thi** (Luyện tập, Thi thử, Ôn câu sai), **Học** (Bài học, Flashcard, Thuật ngữ). Thêm tính năng: thêm một mục vào `NAV` đúng nhóm, kèm icon trong bảng mục 8.
   - Mục đang mở: `aria-current="page"`, nổi lên như thẻ (sáng: `bg-background` + `ring-1 ring-sidebar-border` + `shadow-xs`; tối: `bg-sidebar-accent`), chữ `font-medium`. Không dùng chữ amber.
   - Số câu, thẻ đến hạn: `SidebarMenuBadge` nền `primary`; khi thu gọn thay bằng chấm `size-2 bg-primary` trên icon, số vẫn có trong Tooltip.
@@ -140,6 +140,12 @@ Khung do `src/components/AppShell.tsx` dựng (shadcn `Sidebar`, `collapsible="i
 - Mỗi trang mở đầu bằng khối tiêu đề: h1 theo thang chữ, dưới là caption mô tả ngắn (`text-sm text-muted-foreground`).
 - Footer: trong cùng container với nội dung, `Separator` ở trên, chữ `text-xs text-muted-foreground`.
 - **Trang chủ** là bảng điều khiển của chứng chỉ (`Dashboard`): người mới thấy thẻ giới thiệu, một nút chính "Bắt đầu luyện tập" và lộ trình 3 bước; người đã học thấy 4 stat card (mức sẵn sàng, câu đã làm, tỷ lệ đúng, thi thử gần nhất), "Việc nên làm hôm nay" (bài thi dở, câu và thẻ đến hạn, domain yếu nhất dưới 70%, thi thử nếu quá 7 ngày, luyện câu mới; mục đầu có ô icon `bg-primary` và Badge "Nên làm trước") và tiến độ theo domain.
+
+### Logo và huy hiệu chứng chỉ
+
+- Logo CertPrep: `public/brand/logo.png` (128px), favicon `src/app/icon.png` (256px) và `src/app/apple-icon.png` (180px), cùng một hình. Dùng qua `BrandLogo` (`src/components/BrandLogo.tsx`).
+- Mỗi chứng chỉ một huy hiệu tròn, màu riêng: `public/certs/<mã thường>.png` (128px), dùng qua `CertLogo`. Hiện có: CCAO-F hồng, CCDV-F xanh lá, CCDV-P tím, CCAR-F xanh dương, CCAR-P chàm. Chứng chỉ "Sắp có" hiện `opacity-60`.
+- Đây là ảnh, không phải icon: được ngoại lệ quy tắc màu ở mục 2 và quy tắc icon ở mục 8. Luôn đi kèm tên hoặc mã bằng chữ nên `alt=""`. Thêm chứng chỉ mới: thêm ảnh 128px vào `public/certs/`.
 
 ## 7. Trạng thái ô đáp án
 

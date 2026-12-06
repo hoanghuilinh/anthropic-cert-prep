@@ -4,8 +4,7 @@ import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
 import { Check, ChevronsUpDown } from "lucide-react";
 import { CERTS, certSlug } from "@/data/certs.ts";
-import { NAV, certMonogram, navHref, parsePath, type NavItem } from "@/lib/nav.ts";
-import { cn } from "@/lib/utils.ts";
+import { NAV, navHref, parsePath, type NavItem } from "@/lib/nav.ts";
 import { Badge } from "@/components/ui/badge.tsx";
 import {
   DropdownMenu,
@@ -30,24 +29,10 @@ import {
   useSidebar,
 } from "@/components/ui/sidebar.tsx";
 import { Tooltip, TooltipContent, TooltipTrigger } from "@/components/ui/tooltip.tsx";
+import { BrandLogo, CertLogo } from "./BrandLogo.tsx";
 import { AccountMenu } from "./AccountMenu.tsx";
 import { ThemeToggle } from "./ThemeToggle.tsx";
 import { useCardDueCount, useDueCount } from "./DueCount.tsx";
-
-/** Ô vuông chữ viết tắt của chứng chỉ (AOF, DVP...). */
-function Monogram({ code, muted }: { code: string; muted?: boolean }) {
-  return (
-    <span
-      aria-hidden
-      className={cn(
-        "flex size-8 shrink-0 items-center justify-center rounded-xl border text-xs font-semibold tabular-nums",
-        muted ? "bg-muted text-muted-foreground" : "bg-background text-foreground",
-      )}
-    >
-      {certMonogram(code)}
-    </span>
-  );
-}
 
 /** Logo và tên trang, dẫn về Trang chủ. */
 function Brand() {
@@ -56,9 +41,7 @@ function Brand() {
     <SidebarMenuItem>
       <SidebarMenuButton size="lg" tooltip="CertPrep, Trang chủ" asChild>
         <Link href="/" onClick={() => setOpenMobile(false)} className="no-underline">
-          <span aria-hidden className="flex size-8 shrink-0 items-center justify-center rounded-xl bg-primary text-primary-foreground">
-            <Check className="size-5" strokeWidth={3} />
-          </span>
+          <BrandLogo />
           <span className="flex min-w-0 flex-col leading-tight">
             <span className="truncate font-semibold tracking-tight">CertPrep</span>
             <span className="truncate text-xs text-muted-foreground">Luyện thi chứng chỉ Claude</span>
@@ -84,7 +67,7 @@ function CertSwitcher({ section, cert }: { section: string; cert: string }) {
           <TooltipTrigger asChild>
             <DropdownMenuTrigger asChild>
               <SidebarMenuButton size="lg" aria-label={`Chứng chỉ: ${current.code}. Đổi chứng chỉ`} className="data-open:bg-sidebar-accent">
-                <Monogram code={current.code} />
+                <CertLogo code={current.code} />
                 <span className="flex min-w-0 flex-1 flex-col leading-tight">
                   <span className="truncate font-medium">{current.code}</span>
                   <span className="truncate text-xs text-muted-foreground">
@@ -116,7 +99,7 @@ function CertSwitcher({ section, cert }: { section: string; cert: string }) {
                   }}
                   className="gap-3"
                 >
-                  <Monogram code={c.code} muted={soon} />
+                  <CertLogo code={c.code} muted={soon} />
                   <span className="flex min-w-0 flex-1 flex-col leading-tight">
                     <span className="font-medium">{c.code}</span>
                     <span className="truncate text-xs text-muted-foreground">{c.name}</span>
