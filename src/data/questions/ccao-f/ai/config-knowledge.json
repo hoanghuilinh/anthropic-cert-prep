@@ -1791,8 +1791,8 @@
     "skill": "project-configuration",
     "type": "multi",
     "stem": {
-      "en": "A company is deciding what to turn into Skills. Which TWO are the best fits for a Skill? (Choose two.)",
-      "vi": "Một công ty đang cân nhắc nên biến những gì thành Skill. HAI thứ nào phù hợp nhất với Skill? (Chọn hai.)"
+      "en": "Staff keep pasting the same long instructions into many chats, so a company is deciding what to turn into Skills. Which TWO are the best fits for a Skill? (Choose two.)",
+      "vi": "Nhân viên cứ dán cùng một đoạn hướng dẫn dài vào nhiều chat, nên công ty đang cân nhắc nên biến những gì thành Skill. HAI thứ nào phù hợp nhất với Skill? (Chọn hai.)"
     },
     "options": [
       {
@@ -2633,8 +2633,8 @@
     "skill": "persistent-instructions",
     "type": "multi",
     "stem": {
-      "en": "A new team member asks how Project instructions work. Which TWO statements are accurate? (Choose two.)",
-      "vi": "Một thành viên mới hỏi instructions của Project hoạt động thế nào. HAI nhận định nào chính xác? (Chọn hai.)"
+      "en": "After the team complains about output format, a team lead edits the instructions in their shared Project. A new team member asks how Project instructions work. Which TWO statements are accurate? (Choose two.)",
+      "vi": "Sau khi nhóm phàn nàn về định dạng output, trưởng nhóm sửa instructions trong Project dùng chung. Một thành viên mới hỏi instructions của Project hoạt động thế nào. HAI nhận định nào chính xác? (Chọn hai.)"
     },
     "options": [
       {

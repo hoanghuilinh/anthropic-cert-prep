@@ -636,8 +636,8 @@
     "skill": "capability-selection",
     "type": "multi",
     "stem": {
-      "en": "Which TWO requests most clearly need web search turned on? (Choose two.)",
-      "vi": "HAI yêu cầu nào rõ ràng nhất là cần bật web search? (Chọn hai.)"
+      "en": "A purchasing coordinator has a list of tasks for Claude this week and wants web search turned on only where it is needed. Which TWO requests most clearly need web search turned on? (Choose two.)",
+      "vi": "Một điều phối viên mua hàng có danh sách việc nhờ Claude trong tuần và chỉ muốn bật web search ở việc thật sự cần. HAI yêu cầu nào rõ ràng nhất là cần bật web search? (Chọn hai.)"
     },
     "options": [
       {
@@ -893,8 +893,8 @@
     "skill": "context-memory",
     "type": "single",
     "stem": {
-      "en": "During team training, someone asks what actually happens with an incognito chat. Which statement is accurate?",
-      "vi": "Trong buổi đào tạo nhóm, có người hỏi điều gì thực sự xảy ra với một incognito chat. Phát biểu nào chính xác?"
+      "en": "A manager wants to brainstorm next year's team structure without it shaping Claude's later replies, so she considers an incognito chat. Before relying on it, she checks what it actually does. Which statement is accurate?",
+      "vi": "Một quản lý muốn lên ý tưởng cơ cấu nhóm năm sau mà không để việc này ảnh hưởng tới các câu trả lời sau của Claude, nên cân nhắc dùng incognito chat. Trước khi dựa vào nó, cô kiểm xem nó thực sự làm gì. Nhận định nào chính xác?"
     },
     "options": [
       {
@@ -953,8 +953,8 @@
     "skill": "capability-selection",
     "type": "multi",
     "stem": {
-      "en": "Which TWO pairings of task and feature are most appropriate? (Choose two.)",
-      "vi": "HAI cặp công việc – tính năng nào phù hợp nhất? (Chọn hai.)"
+      "en": "An operations analyst has five tasks this week and wants to use the right feature for each instead of turning everything on. Which TWO pairings of task and feature are most appropriate? (Choose two.)",
+      "vi": "Một chuyên viên vận hành có năm việc trong tuần và muốn dùng đúng tính năng cho từng việc thay vì bật hết. HAI cặp công việc và tính năng nào phù hợp nhất? (Chọn hai.)"
     },
     "options": [
       {
@@ -1084,8 +1084,8 @@
     "skill": "capability-selection",
     "type": "multi",
     "stem": {
-      "en": "Which TWO requests benefit most from Claude's code execution? (Choose two.)",
-      "vi": "HAI yêu cầu nào được lợi nhiều nhất từ code execution của Claude? (Chọn hai.)"
+      "en": "A sales operations lead is deciding which of this week's requests to run with code execution turned on. Which TWO requests benefit most from Claude's code execution? (Choose two.)",
+      "vi": "Một trưởng nhóm vận hành kinh doanh đang chọn yêu cầu nào trong tuần nên chạy với code execution. HAI yêu cầu nào được lợi nhiều nhất từ code execution của Claude? (Chọn hai.)"
     },
     "options": [
       {
@@ -1526,8 +1526,8 @@
     "skill": "model-effort",
     "type": "single",
     "stem": {
-      "en": "Which request is most likely to benefit from turning on extended thinking?",
-      "vi": "Yêu cầu nào nhiều khả năng được lợi nhất khi bật extended thinking?"
+      "en": "An office manager can turn on extended thinking but wants to use it only where the extra reasoning time pays off. Which request is most likely to benefit from turning on extended thinking?",
+      "vi": "Một quản lý văn phòng có thể bật extended thinking nhưng chỉ muốn dùng khi thời gian suy luận thêm thực sự đáng. Yêu cầu nào nhiều khả năng được lợi nhất khi bật extended thinking?"
     },
     "options": [
       {
@@ -2811,8 +2811,8 @@
     "skill": "capability-selection",
     "type": "multi",
     "stem": {
-      "en": "A new employee asks what web search in Claude does. Which TWO statements are accurate? (Choose two.)",
-      "vi": "Một nhân viên mới hỏi web search trong Claude làm được gì. HAI nhận định nào chính xác? (Chọn hai.)"
+      "en": "A new employee plans to check competitor announcements for a client report and asks what web search in Claude does before relying on it. Which TWO statements are accurate? (Choose two.)",
+      "vi": "Một nhân viên mới định kiểm các thông báo của đối thủ cho báo cáo gửi khách và hỏi web search trong Claude làm được gì trước khi dựa vào nó. HAI nhận định nào chính xác? (Chọn hai.)"
     },
     "options": [
       {
