@@ -70,7 +70,7 @@ export const RELIABILITY: Lesson[] = [
       "\"Nguồn là trang chính phủ nên chắc chắn đúng\" dù trang đã cũ nhiều năm.",
     ],
     recap: [
-      "Liệt kê điều quan trọng → đối chiếu nguồn → sửa → mới gửi.",
+      "Liệt kê điều quan trọng, đối chiếu nguồn, sửa, rồi mới gửi.",
       "Trích dẫn + vị trí giúp kiểm tra nhanh; checklist giúp không sót.",
       "Chính thức chưa chắc đã hiện hành.",
     ],
@@ -105,7 +105,7 @@ export const RELIABILITY: Lesson[] = [
       "\"Claude sẽ tự cân bằng\": không, nó trả lời đúng câu được hỏi.",
     ],
     recap: [
-      "Câu hỏi định sẵn kết luận → câu trả lời một chiều.",
+      "Câu hỏi định sẵn kết luận thì nhận câu trả lời một chiều.",
       "Hỏi trung lập + tiêu chí + cả hai phía + bám dữ liệu.",
     ],
     terms: ["leading-question"],

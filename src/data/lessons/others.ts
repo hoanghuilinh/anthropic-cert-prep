@@ -11,8 +11,9 @@ export const RESPONSIBLE_USE: Lesson[] = [
     keyPoints: [
       "Chính sách cấm rõ ràng: không đưa thông tin đó vào AI; dùng quy trình được duyệt. Incognito, che tên hay đổi công cụ đều không lách được.",
       "Chính sách chưa nói tới: \"không cấm\" không có nghĩa là \"được phép\". Ghi lại ai bị ảnh hưởng, rủi ro gì, rồi hỏi nhóm quản trị AI hoặc nơi duyệt được chỉ định.",
-      "Cách dùng mới: mô tả cách dùng và người bị ảnh hưởng → xác định dữ liệu và độ nhạy cảm → xin duyệt → chạy thử nhỏ có người xem lại.",
+      "Cách dùng mới: mô tả cách dùng và người bị ảnh hưởng, xác định dữ liệu và độ nhạy cảm, xin duyệt, rồi chạy thử nhỏ có người xem lại.",
       "Bên cạnh chính sách công ty, việc dùng Claude còn phải tuân theo Usage Policy của Anthropic.",
+      "Khi thấy cách dùng sai chính sách, tìm đúng nguyên nhân: thiếu chính sách (chưa có quy định cho tình huống này, cần bổ sung) hay thiếu đào tạo (quy định đã có nhưng người dùng không biết hoặc không hiểu, cần hướng dẫn). Cách khắc phục phải nhắm đúng nguyên nhân.",
     ],
     whenToUse: [
       "Định dùng AI cho việc mới, nhất là có dữ liệu khách hàng hay nhân sự.",
@@ -33,9 +34,9 @@ export const RESPONSIBLE_USE: Lesson[] = [
     ],
     recap: [
       "Cấm: không làm, dùng quy trình duyệt. Chưa rõ: ghi rủi ro, hỏi nơi có thẩm quyền.",
-      "Cách dùng mới: mô tả → dữ liệu → duyệt → thử có người xem.",
+      "Cách dùng mới: mô tả, dữ liệu, duyệt, rồi thử có người xem.",
     ],
-    terms: ["governance", "usage-policy", "sensitive-data", "incognito"],
+    terms: ["governance", "usage-policy", "sensitive-data", "incognito", "policy-gap"],
     sources: [S.aup, S.sensitive],
   },
   {
@@ -49,6 +50,7 @@ export const RESPONSIBLE_USE: Lesson[] = [
       "Trước khi tải file: xem mọi tab, sheet và cột ẩn để biết file chứa gì.",
       "Data minimization: bỏ hoặc thay các trường định danh không cần; gộp dữ liệu (theo phòng ban, theo tháng) khi không cần từng dòng cá nhân.",
       "Đổi tên cột, đổi tên file hay dặn Claude \"đừng nhìn cột này\" không phải là tối giản dữ liệu.",
+      "Trước khi tải dữ liệu lên để phân tích bằng code execution, áp dụng cùng quy tắc như mọi lần chia sẻ: chỉ tải phần cần, đã che hoặc gộp, và được chính sách cho phép. Dùng incognito hay xoá chat sau đó không làm việc đã chia sẻ trở thành đúng chính sách.",
     ],
     whenToUse: [
       "Phân tích file khách hàng, bệnh nhân, nhân viên.",
@@ -65,9 +67,9 @@ export const RESPONSIBLE_USE: Lesson[] = [
       "\"Đặt tên file trung tính\".",
     ],
     recap: [
-      "Xem kỹ file → bỏ trường không cần → gộp khi đủ dùng.",
+      "Xem kỹ file, bỏ trường không cần, gộp khi đủ dùng.",
     ],
-    terms: ["data-minimization", "sensitive-data", "upload"],
+    terms: ["data-minimization", "sensitive-data", "upload", "de-identification"],
     sources: [S.sensitive],
   },
   {
@@ -81,6 +83,7 @@ export const RESPONSIBLE_USE: Lesson[] = [
       "Tự động từ chối hay tự động duyệt đều là bỏ con người khỏi quyết định.",
       "AI có thể phản ánh thiên lệch (bias); với quyết định về con người, cần kiểm tra đầu ra xem có thiên lệch không.",
       "Ngược lại, việc nội bộ, rủi ro thấp, dễ sửa không cần duyệt từng mục.",
+      "Mức rà soát theo nơi dùng: bản nháp nội bộ khác bản gửi ra ngoài (khách hàng, cơ quan, công chúng). Phần vượt chuyên môn hay thẩm quyền của bạn thì chuyển (escalate) cho người phụ trách quyết định.",
     ],
     whenToUse: [
       "Sàng lọc hồ sơ, xét hỗ trợ, thư chấm dứt hợp đồng, tư vấn sức khoẻ.",
@@ -100,7 +103,7 @@ export const RESPONSIBLE_USE: Lesson[] = [
       "Hệ quả lớn với con người: người quyết định + kiểm tra bias + khiếu nại được.",
       "Rủi ro thấp: giám sát nhẹ.",
     ],
-    terms: ["human-review", "bias", "usage-policy"],
+    terms: ["human-review", "bias", "usage-policy", "escalation", "external-delivery"],
     sources: [S.aup, S.bias],
   },
   {
@@ -197,7 +200,7 @@ export const MODELS_CONTEXT: Lesson[] = [
     ],
     recap: [
       "Đơn giản + nhiều: Haiku. Brief rõ, thường ngày: Sonnet. Dài, mơ hồ, quan trọng: Opus, khó nhất: Fable.",
-      "Chưa đạt: sửa prompt → tăng effort → mới đổi model.",
+      "Chưa đạt: sửa prompt trước, rồi tăng effort, sau cùng mới đổi model.",
     ],
     terms: ["haiku", "sonnet", "opus", "fable", "effort"],
     sources: [S.models, S.modelsDoc],
@@ -266,7 +269,7 @@ export const MODELS_CONTEXT: Lesson[] = [
     ],
     recap: [
       "Nhiều nội dung = nhiều token = chậm, tốn hạn mức.",
-      "Tổng kết → chat mới; chỉ mang thứ cần; tài liệu ổn định vào Project.",
+      "Tổng kết rồi mở chat mới; chỉ mang thứ cần; tài liệu ổn định vào Project.",
     ],
     terms: ["context-window", "token", "usage-limit", "project"],
     sources: [S.context, S.limits],
@@ -318,7 +321,8 @@ export const AI_FLUENCY: Lesson[] = [
       "AI làm tốt: tính toán, tổng hợp, soạn nháp, phân loại khối lượng lớn.",
       "Con người giữ: phán đoán giá trị, cân nhắc tác động tới con người, quyết định có hệ quả, việc cần thẩm quyền.",
       "Mức giám sát nên tương xứng: việc rủi ro thấp, dễ sửa thì kiểm tra ngẫu nhiên; việc có hệ quả lớn thì người xem lại kỹ và quyết định.",
-      "Khi cân nhắc giao việc, xét: sai thì có sửa được không, hậu quả cho ai, ai chịu trách nhiệm.",
+      "Xét từng bước theo các tiêu chí Delegation: sai thì có đảo ngược được không, mức độ hệ trọng, có cần phán đoán hay sự đồng cảm của con người không, ai chịu trách nhiệm. Rồi gắn một trong ba nhãn: AI làm (AI-executed), người giữ (human-retained), AI làm và người duyệt (human-reviewed).",
+      "Giao quá tay (over-delegation): giao cho AI cả bước cần phán đoán, đồng cảm, trách nhiệm, hoặc bỏ bước người duyệt ở việc hệ trọng, khó đảo ngược.",
     ],
     whenToUse: [
       "Thiết kế một quy trình có AI tham gia.",
@@ -340,7 +344,7 @@ export const AI_FLUENCY: Lesson[] = [
       "AI: tính, tổng hợp, soạn nháp. Người: phán đoán, quyết định, chịu trách nhiệm.",
       "Giám sát tương xứng rủi ro.",
     ],
-    terms: ["delegation", "human-review", "code-execution"],
+    terms: ["delegation", "human-review", "code-execution", "over-delegation", "delegation-labels"],
     sources: [S.delegation, S.fourDs],
   },
 ];

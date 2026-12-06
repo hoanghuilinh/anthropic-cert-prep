@@ -89,6 +89,7 @@ export const PROJECTS_SKILLS: Lesson[] = [
       "Một nguồn duy nhất: một Project dùng chung tốt hơn mỗi người một bản sao, vì bản sao sẽ dần lệch nhau.",
       "Trình tự lập: xác định mục đích và người dùng, thêm tài liệu và instructions, thử với việc thật, rồi mới chia sẻ.",
       "Mẫu dùng chung cần người phụ trách, ghi lại thay đổi kèm lý do, thử trước khi áp dụng và công bố một bản chuẩn.",
+      "Bàn giao cho đồng nghiệp sẽ phụ trách từ nay: ghi lại mục đích, cách chạy, nguồn dữ liệu, bước kiểm tra, ai duyệt và khi nào cần cập nhật, để quy trình vẫn chạy đúng khi bạn không còn tham gia.",
       "Trên gói Team hoặc Enterprise, Project có thể chia sẻ với đồng nghiệp với quyền Can view (dùng) hoặc Can edit (sửa instructions, knowledge). Chat của mỗi người trong Project vẫn riêng tư nếu họ không tự chia sẻ.",
     ],
     whenToUse: [
@@ -110,7 +111,7 @@ export const PROJECTS_SKILLS: Lesson[] = [
     ],
     recap: [
       "Một Project dùng chung thay cho nhiều bản sao.",
-      "Mục đích → tài liệu + instructions → thử → chia sẻ.",
+      "Mục đích, rồi tài liệu và instructions, thử, rồi mới chia sẻ.",
       "Mẫu dùng chung cần người phụ trách, lịch sử thay đổi, bản chuẩn.",
     ],
     terms: ["project", "project-instructions"],
@@ -127,6 +128,7 @@ export const PROJECTS_SKILLS: Lesson[] = [
       "Skill dùng được ở nhiều cuộc chat, kể cả ngoài một Project cụ thể, và có thể chia sẻ cho nhóm; trên gói Team, Enterprise, Owner có thể cấp Skill cho cả tổ chức.",
       "Claude dựa vào phần mô tả của Skill để biết khi nào dùng. Mô tả mơ hồ thì Skill ít được dùng.",
       "Khi quy trình thay đổi, cập nhật Skill rồi chạy thử.",
+      "Chọn đúng chỗ cho từng yêu cầu: quy tắc luôn áp dụng trong một mảng việc đặt ở Project instructions; tài liệu tham khảo đặt ở knowledge; quy trình nhiều bước dùng lại ở nhiều nơi đóng gói thành Skill. Skill được chia sẻ tự cập nhật khi người tạo sửa; chỉ cài Skill từ nguồn tin cậy.",
     ],
     whenToUse: [
       "Bạn hay nhóm gõ lại cùng một quy trình nhiều bước ở nhiều cuộc chat.",
@@ -151,7 +153,7 @@ export const PROJECTS_SKILLS: Lesson[] = [
       "Mô tả Skill phải nói rõ làm gì và khi nào dùng.",
       "Bối cảnh một mảng việc: Project. Thông tin về bạn: preferences / Memory.",
     ],
-    terms: ["skill", "project", "preferences", "memory"],
+    terms: ["skill", "project", "preferences", "memory", "third-party-skill", "persistent-instructions"],
     sources: [S.skills, S.useSkills],
   },
   {

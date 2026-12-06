@@ -38,6 +38,7 @@ export const S = {
   delegation: { title: "A closer look at Delegation", url: "https://academy.claude.com/courses/ai-fluency-framework-foundations/a-closer-look-at-delegation" },
   discernment: { title: "A closer look at Discernment", url: "https://academy.claude.com/courses/ai-fluency-framework-foundations/a-closer-look-at-discernment" },
   diligence: { title: "Writing an AI diligence statement", url: "https://academy.claude.com/tutorials/writing-an-ai-diligence-statement" },
+  guide: { title: "CCAO-F Exam Guide v1.1", url: "https://cc.sj-cdn.net/instructor/6nizmqk8tpzpfjvt6qmmav7rh/public/1794946609/Claude_Certified_Associate_-_Foundations_Exam_Guide_Updated_Dec_7.pdf" },
   aup: { title: "Usage Policy", url: "https://www.anthropic.com/legal/aup" },
   sensitive: { title: "Sensitive data in chats", url: "https://support.claude.com/en/articles/8325621-i-would-like-to-input-sensitive-data-into-my-chats-with-claude-who-can-view-my-conversations" },
   bias: { title: "Evaluating and mitigating discrimination in language model decisions", url: "https://www.anthropic.com/research/evaluating-and-mitigating-discrimination-in-language-model-decisions" },
