@@ -121,7 +121,7 @@ export function Glossary({ cert }: { cert: Cert }) {
     <div className="flex flex-col gap-6">
       <PageHeader
         title={`Thuật ngữ ${cert.code}`}
-        description={`${GLOSSARY.length} thuật ngữ. Giữ nguyên tên tiếng Anh như trong đề; định nghĩa tiếng Việt ngắn gọn, dễ hiểu.`}
+        description={`${GLOSSARY.length} thuật ngữ. Giữ nguyên tên tiếng Anh như trong đề (viết hoa khi là tên riêng như tính năng, model, khung; viết thường khi là khái niệm chung); định nghĩa tiếng Việt ngắn gọn, dễ hiểu.`}
         when="tra cứu khi gặp thuật ngữ lạ trong câu hỏi hoặc bài học."
       >
         <Button variant="outline" asChild>
