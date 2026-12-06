@@ -1,5 +1,6 @@
 import { Fragment, type ReactNode } from "react";
 import { GLOSSARY_RE, termForMatch } from "@/data/glossary.ts";
+import { TermPopover } from "./TermPopover.tsx";
 
 export interface Mark {
   phrase: string;
@@ -11,9 +12,9 @@ const escape = (s: string) => s.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
 
 /**
  * Hiển thị chuỗi tiếng Anh: gạch chân các cụm từ khoá tín hiệu (marks) và gắn
- * tooltip tiếng Việt cho thuật ngữ trong bảng thuật ngữ (lần xuất hiện đầu tiên
+ * nghĩa tiếng Việt (Popover) cho thuật ngữ trong bảng thuật ngữ (lần xuất hiện đầu tiên
  * của mỗi thuật ngữ trong đoạn). Link sang trang Thuật ngữ nằm ở phần kết quả của câu
- * (tooltip có thể nằm trong nút đáp án nên không chứa link).
+ * (Popover có thể nằm trong ô đáp án nên không chứa link).
  */
 export function RichText({ text, marks = [], glossary = true }: { text: string; marks?: Mark[]; glossary?: boolean }) {
   const markLookup = new Map(marks.map((m) => [m.phrase.toLowerCase(), m.n]));
@@ -33,9 +34,13 @@ export function RichText({ text, marks = [], glossary = true }: { text: string; 
     if (n !== undefined) {
       if (i > last) out.push(text.slice(last, i));
       out.push(
-        <mark key={i} className="kw" data-n={n}>
+        <mark
+          key={i}
+          data-n={n}
+          className="rounded-sm bg-primary/10 px-0.5 text-inherit underline decoration-primary decoration-2 underline-offset-4"
+        >
           {word}
-          <sup className="kw-n">{n}</sup>
+          <sup className="ml-0.5 text-xs font-semibold">{n}</sup>
         </mark>,
       );
       last = i + word.length;
@@ -45,14 +50,7 @@ export function RichText({ text, marks = [], glossary = true }: { text: string; 
     if (!t || seen.has(t.id)) continue;
     seen.add(t.id);
     if (i > last) out.push(text.slice(last, i));
-    out.push(
-      <span key={i} className="term" tabIndex={0} aria-label={`${word}: ${t.vi}`}>
-        {word}
-        <span className="term-tip" role="tooltip">
-          {t.vi}
-        </span>
-      </span>,
-    );
+    out.push(<TermPopover key={i} word={word} vi={t.vi} />);
     last = i + word.length;
   }
   if (last < text.length) out.push(text.slice(last));

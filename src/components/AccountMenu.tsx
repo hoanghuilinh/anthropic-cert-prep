@@ -1,6 +1,17 @@
 "use client";
 
-import { useEffect, useRef, useState, useSyncExternalStore } from "react";
+import { useEffect, useState, useSyncExternalStore } from "react";
+import { LogIn, LogOut, RefreshCw } from "lucide-react";
+import { cn } from "@/lib/utils.ts";
+import { Button } from "@/components/ui/button.tsx";
+import {
+  DropdownMenu,
+  DropdownMenuContent,
+  DropdownMenuItem,
+  DropdownMenuLabel,
+  DropdownMenuSeparator,
+  DropdownMenuTrigger,
+} from "@/components/ui/dropdown-menu.tsx";
 import {
   SYNC_ENABLED,
   getSyncState,
@@ -16,94 +27,82 @@ const SERVER_STATE: SyncState = { phase: "loading" };
 const fmtTime = (t: number) => new Date(t).toLocaleTimeString("vi-VN", { hour: "2-digit", minute: "2-digit" });
 
 /**
- * Nút tài khoản trên thanh điều hướng. Chưa đăng nhập: "Đăng nhập" bằng Google.
+ * Nút tài khoản trên header. Chưa đăng nhập: "Đăng nhập" bằng Google.
  * Đã đăng nhập: chữ cái đầu và tên; tiến độ tự lưu vào tài khoản, không cần thao tác.
  */
 export function AccountMenu() {
   const s = useSyncExternalStore(subscribeSync, getSyncState, () => SERVER_STATE);
-  const [open, setOpen] = useState(false);
-  const root = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
     startSync();
   }, []);
-  useEffect(() => {
-    if (!open) return;
-    const close = (e: MouseEvent) => {
-      if (!root.current?.contains(e.target as Node)) setOpen(false);
-    };
-    const esc = (e: KeyboardEvent) => e.key === "Escape" && setOpen(false);
-    document.addEventListener("mousedown", close);
-    document.addEventListener("keydown", esc);
-    return () => {
-      document.removeEventListener("mousedown", close);
-      document.removeEventListener("keydown", esc);
-    };
-  }, [open]);
 
   if (!SYNC_ENABLED) return null;
   const signedIn = !!s.email && s.phase !== "signed-out" && s.phase !== "loading";
   const label = s.name?.split(" ").at(-1) || s.email?.split("@")[0] || "";
 
   return (
-    <div className="account" ref={root}>
-      {signedIn ? (
-        <button
-          type="button"
-          className="nav-link account-trigger"
-          aria-expanded={open}
-          aria-label={`Tài khoản ${s.email}`}
-          onClick={() => setOpen(!open)}
-        >
-          <span className={`account-initial${s.phase === "error" ? " has-error" : ""}`} aria-hidden>
-            {(label[0] ?? "?").toUpperCase()}
-          </span>
-          <span className="account-name">{label}</span>
-        </button>
-      ) : (
-        <button
-          type="button"
-          className="nav-link account-trigger account-login"
-          aria-expanded={open}
-          disabled={s.phase === "loading"}
-          onClick={() => setOpen(!open)}
-        >
-          Đăng nhập
-        </button>
-      )}
-      {open && (
-        <div className="account-pop" role="dialog" aria-label={signedIn ? "Tài khoản" : "Đăng nhập"}>
-          {signedIn ? <SignedIn s={s} /> : <SignIn />}
-        </div>
-      )}
-    </div>
+    <DropdownMenu>
+      <DropdownMenuTrigger asChild>
+        {signedIn ? (
+          <Button variant="ghost" aria-label={`Tài khoản ${s.email}`}>
+            <span
+              aria-hidden
+              className={cn(
+                "flex size-6 items-center justify-center rounded-full bg-muted text-xs font-semibold",
+                s.phase === "error" && "bg-destructive/10 text-destructive",
+              )}
+            >
+              {(label[0] ?? "?").toUpperCase()}
+            </span>
+            <span className="hidden sm:inline">{label}</span>
+          </Button>
+        ) : (
+          <Button variant="outline" disabled={s.phase === "loading"}>
+            Đăng nhập
+          </Button>
+        )}
+      </DropdownMenuTrigger>
+      <DropdownMenuContent align="end" className="w-72">
+        {signedIn ? <SignedIn s={s} /> : <SignIn />}
+      </DropdownMenuContent>
+    </DropdownMenu>
   );
 }
 
 function SignedIn({ s }: { s: SyncState }) {
   return (
     <>
-      <div>
-        {s.name && <p className="account-pop-name">{s.name}</p>}
-        <p className="muted small">{s.email}</p>
-      </div>
+      <DropdownMenuLabel className="flex flex-col gap-0.5">
+        {s.name && <span className="text-sm font-medium text-foreground">{s.name}</span>}
+        <span className="text-xs font-normal text-muted-foreground">{s.email}</span>
+      </DropdownMenuLabel>
+      <DropdownMenuSeparator />
       {s.phase === "error" ? (
         <>
-          <p className="account-error small">Chưa lưu được tiến độ vào tài khoản: {s.error}</p>
-          <button type="button" className="btn" onClick={() => void syncNow()}>
+          <p className="px-2 py-1.5 text-xs text-destructive">Chưa lưu được tiến độ vào tài khoản: {s.error}</p>
+          <DropdownMenuItem
+            onSelect={(e) => {
+              e.preventDefault();
+              void syncNow();
+            }}
+          >
+            <RefreshCw aria-hidden />
             Thử lại
-          </button>
+          </DropdownMenuItem>
         </>
       ) : (
-        <p className="muted small">
+        <p className="px-2 py-1.5 text-xs text-muted-foreground">
           {s.phase === "syncing"
             ? "Đang lưu tiến độ…"
             : `Tiến độ tự lưu vào tài khoản, dùng được trên mọi máy.${s.lastSync ? ` Lưu lần cuối lúc ${fmtTime(s.lastSync)}.` : ""}`}
         </p>
       )}
-      <button type="button" className="btn btn-ghost" onClick={() => void signOut()}>
+      <DropdownMenuSeparator />
+      <DropdownMenuItem onSelect={() => void signOut()}>
+        <LogOut aria-hidden />
         Đăng xuất
-      </button>
+      </DropdownMenuItem>
     </>
   );
 }
@@ -113,18 +112,19 @@ function SignIn() {
   const [error, setError] = useState<string | null>(null);
   return (
     <>
-      <div>
-        <p className="account-pop-name">Đăng nhập để lưu tiến độ</p>
-        <p className="muted small">
-          Tiến độ được lưu vào tài khoản và dùng được trên mọi máy. Không đăng nhập vẫn học bình thường, tiến độ chỉ lưu trên
-          máy này.
-        </p>
-      </div>
-      <button
-        type="button"
-        className="btn"
+      <DropdownMenuLabel className="flex flex-col gap-1">
+        <span className="text-sm font-medium text-foreground">Đăng nhập để lưu tiến độ</span>
+        <span className="text-xs font-normal text-muted-foreground">
+          Tiến độ được lưu vào tài khoản và dùng được trên mọi máy. Không đăng nhập vẫn học bình thường, tiến độ chỉ lưu
+          trên máy này.
+        </span>
+      </DropdownMenuLabel>
+      <DropdownMenuSeparator />
+      <DropdownMenuItem
         disabled={busy}
-        onClick={async () => {
+        onSelect={async (e) => {
+          // Giữ menu mở để thấy trạng thái và lỗi (nếu có).
+          e.preventDefault();
           setBusy(true);
           setError(null);
           const err = await signInWithGoogle();
@@ -135,9 +135,10 @@ function SignIn() {
           }
         }}
       >
+        <LogIn aria-hidden />
         {busy ? "Đang chuyển sang Google…" : "Tiếp tục với Google"}
-      </button>
-      {error && <p className="account-error small">{error}</p>}
+      </DropdownMenuItem>
+      {error && <p className="px-2 py-1.5 text-xs text-destructive">{error}</p>}
     </>
   );
 }

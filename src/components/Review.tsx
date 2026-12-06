@@ -2,6 +2,7 @@
 
 import Link from "next/link";
 import { useEffect, useMemo, useState } from "react";
+import { ChevronRight, SquareStop } from "lucide-react";
 import { STAGES, backfillFromAttempts, reviewAnswer, summarize, type ReviewItem } from "@/lib/review.ts";
 import { readJSON, recordAttempt, useNow, useSrsItems, useStoredState, type Attempt, type LangMode } from "@/lib/storage.ts";
 import { prefetchQuestions, useQuestions } from "@/lib/questionLoader.ts";
@@ -11,6 +12,15 @@ import { QuestionCard } from "./QuestionCard.tsx";
 import { QuestionLoading } from "./QuestionLoading.tsx";
 import { SetNote, SetPicker, useQuestionSet } from "./SetPicker.tsx";
 import { filterBySet } from "@/data/questionSets.ts";
+import { cn } from "@/lib/utils.ts";
+import { Badge } from "@/components/ui/badge.tsx";
+import { Button } from "@/components/ui/button.tsx";
+import { Card, CardContent } from "@/components/ui/card.tsx";
+import { Progress } from "@/components/ui/progress.tsx";
+import { HowItWorks } from "./HowItWorks.tsx";
+import { LangToggle } from "./LangToggle.tsx";
+import { PageHeader, SectionTitle } from "./PageHeader.tsx";
+import { StatCard } from "./StatCard.tsx";
 
 /** Ôn sớm tối đa bao nhiêu câu khi hôm nay không còn câu đến hạn. */
 const EARLY_LIMIT = 10;
@@ -49,19 +59,10 @@ export function Review({ cert, questions }: { cert: Cert; questions: QuestionMet
 
   const now = useNow();
 
-  if (!items) return <p className="empty">Đang tải…</p>;
+  if (!items) return <p className="m-0 py-12 text-center text-sm text-muted-foreground">Đang tải…</p>;
   const s = summarize(items);
 
-  const langToggle = (
-    <div className="seg" role="group" aria-label="Ngôn ngữ hiển thị">
-      <button type="button" aria-pressed={lang === "bilingual"} onClick={() => setLang("bilingual")}>
-        Song ngữ
-      </button>
-      <button type="button" aria-pressed={lang === "english"} onClick={() => setLang("english")}>
-        Luyện đọc tiếng Anh
-      </button>
-    </div>
-  );
+  const langToggle = <LangToggle value={lang} onChange={setLang} />;
 
   const begin = (ids: string[]) => {
     setQueue(ids);
@@ -79,19 +80,17 @@ export function Review({ cert, questions }: { cert: Cert; questions: QuestionMet
     const before = items.find((x) => x.qid === qid);
     const outcome = outcomes.find((o) => o.qid === qid);
     return (
-      <div className="review">
-        <div className="toolbar">
-          <span className="chip">{cert.code} · Ôn câu sai</span>
-          {langToggle}
-        </div>
-        <div className="progress-row">
-          <span>
-            Câu {index + 1}/{queue.length}
-          </span>
-          <span>{before && !before.mastered ? stageLabel(before.stage) : ""}</span>
-        </div>
-        <div className="progress-bar" aria-hidden>
-          <span style={{ width: `${((index + 1) / queue.length) * 100}%` }} />
+      <div className="flex flex-col gap-6">
+        <PageHeader title={`Ôn câu sai ${cert.code}`} description="Trả lời lại các câu đến hạn. Đúng thì lên mốc, sai thì về mốc 1 ngày." />
+        {langToggle}
+        <div className="flex flex-col gap-2">
+          <div className="flex justify-between text-xs text-muted-foreground tabular-nums">
+            <span>
+              Câu {index + 1}/{queue.length}
+            </span>
+            <span>{before && !before.mastered ? stageLabel(before.stage) : ""}</span>
+          </div>
+          <Progress value={((index + 1) / queue.length) * 100} aria-label="Tiến độ lượt ôn" />
         </div>
 
         {full ? (
@@ -113,7 +112,13 @@ export function Review({ cert, questions }: { cert: Cert; questions: QuestionMet
         )}
 
         {outcome && (
-          <p className={`srs-note ${outcome.correct ? "ok" : "bad"}`} aria-live="polite">
+          <p
+            aria-live="polite"
+            className={cn(
+              "m-0 rounded-2xl px-4 py-3 text-sm",
+              outcome.correct ? "bg-success/10 text-success" : "bg-destructive/10 text-destructive",
+            )}
+          >
             {outcome.after.mastered
               ? "Đúng ở mốc 7 ngày: câu này đã thuộc, ra khỏi hàng ôn."
               : outcome.correct
@@ -122,21 +127,22 @@ export function Review({ cert, questions }: { cert: Cert; questions: QuestionMet
           </p>
         )}
 
-        <nav className="pager">
-          <button type="button" className="btn btn-ghost" onClick={() => setQueue(null)}>
+        <nav aria-label="Chuyển câu" className="flex justify-between gap-2">
+          <Button variant="outline" size="lg" onClick={() => setQueue(null)}>
+            <SquareStop data-icon="inline-start" aria-hidden />
             Dừng
-          </button>
-          <button
-            type="button"
-            className="btn"
+          </Button>
+          <Button
+            size="lg"
             disabled={!outcome}
             onClick={() => {
               setIndex(index + 1);
               window.scrollTo({ top: 0 });
             }}
           >
-            {index === queue.length - 1 ? "Xem kết quả" : "Câu tiếp →"}
-          </button>
+            {index === queue.length - 1 ? "Xem kết quả" : "Câu tiếp"}
+            <ChevronRight data-icon="inline-end" aria-hidden />
+          </Button>
         </nav>
       </div>
     );
@@ -147,26 +153,26 @@ export function Review({ cert, questions }: { cert: Cert; questions: QuestionMet
     const right = outcomes.filter((o) => o.correct).length;
     const mastered = outcomes.filter((o) => o.after.mastered).length;
     return (
-      <div className="review">
-        <section className="score-card is-pass">
-          <div className="score-big">
-            {right}/{outcomes.length}
-          </div>
-          <div>
-            <strong>Xong lượt ôn hôm nay</strong>
-            <p>
+      <div className="flex flex-col gap-6">
+        <PageHeader title="Xong lượt ôn" description={cert.code} />
+        <Card>
+          <CardContent className="flex flex-col gap-4 sm:flex-row sm:items-center">
+            <span className="text-5xl font-semibold tracking-tight tabular-nums">
+              {right}/{outcomes.length}
+            </span>
+            <p className="m-0 text-sm text-muted-foreground">
               {right} câu đúng (lên mốc), {outcomes.length - right} câu sai (về mốc 1 ngày)
               {mastered > 0 && `, ${mastered} câu đã thuộc`}.
             </p>
-          </div>
-        </section>
-        <div className="row" style={{ marginTop: "1rem" }}>
-          <button type="button" className="btn" onClick={() => setQueue(null)}>
+          </CardContent>
+        </Card>
+        <div className="flex flex-wrap gap-2">
+          <Button size="lg" onClick={() => setQueue(null)}>
             Về màn Ôn câu sai
-          </button>
-          <Link href={`/practice/${cert.code.toLowerCase()}`} className="btn btn-ghost">
-            Luyện tập tiếp
-          </Link>
+          </Button>
+          <Button size="lg" variant="outline" asChild>
+            <Link href={`/practice/${cert.code.toLowerCase()}`}>Luyện tập tiếp</Link>
+          </Button>
         </div>
       </div>
     );
@@ -176,10 +182,13 @@ export function Review({ cert, questions }: { cert: Cert; questions: QuestionMet
   const early = s.upcoming.slice(0, EARLY_LIMIT);
   const active = s.due.length + s.upcoming.length;
   return (
-    <div className="review">
-      <h1>Ôn câu sai {cert.code}</h1>
+    <div className="flex flex-col gap-6">
+      <PageHeader
+        title={`Ôn câu sai ${cert.code}`}
+        description="Câu sai hoặc bỏ trống được hẹn ôn lại theo mốc 1, 3 rồi 7 ngày."
+      />
 
-      <div className="toolbar">
+      <div className="flex flex-col gap-2">
         <SetPicker
           questions={(allItems ?? []).filter((x) => !x.mastered).map((x) => allById.get(x.qid)!)}
           value={qset}
@@ -187,88 +196,88 @@ export function Review({ cert, questions }: { cert: Cert; questions: QuestionMet
           emptyLabel="không có câu"
           showTarget={false}
         />
+        <SetNote value={qset} />
       </div>
-      <SetNote value={qset} />
 
-      <section className={`due-card${s.due.length ? " has-due" : ""}`}>
-        <div className="score-big">{s.due.length}</div>
-        <div>
-          <strong>câu cần ôn hôm nay</strong>
-          <p className="muted">
-            {s.due.length
-              ? "Gồm các câu bạn từng làm sai hoặc bỏ trống đã đến hạn."
-              : s.nextDue
-                ? `Không còn câu đến hạn. Lần ôn tiếp theo: ${fmtDate(s.nextDue)}.`
-                : "Chưa có câu sai nào. Làm Luyện tập hoặc Thi thử, câu sai sẽ tự vào đây."}
-          </p>
+      <Card className={cn(s.due.length > 0 && "ring-primary/40")}>
+        <CardContent className="flex flex-col gap-4 sm:flex-row sm:items-center">
+          <span className="text-5xl font-semibold tracking-tight tabular-nums">{s.due.length}</span>
+          <div className="flex flex-col gap-1">
+            <span className="font-medium">câu cần ôn hôm nay</span>
+            <span className="text-sm text-muted-foreground">
+              {s.due.length
+                ? "Gồm các câu bạn từng làm sai hoặc bỏ trống đã đến hạn."
+                : s.nextDue
+                  ? `Không còn câu đến hạn. Lần ôn tiếp theo: ${fmtDate(s.nextDue)}.`
+                  : "Chưa có câu sai nào. Làm Luyện tập hoặc Thi thử, câu sai sẽ tự vào đây."}
+            </span>
+          </div>
+        </CardContent>
+      </Card>
+
+      {(s.due.length > 0 || early.length > 0 || active === 0) && (
+        <div className="flex flex-wrap gap-2">
+          {s.due.length > 0 ? (
+            <Button size="lg" onClick={() => begin(s.due.map((x) => x.qid))}>
+              Bắt đầu ôn ({s.due.length} câu)
+            </Button>
+          ) : (
+            early.length > 0 && (
+              <Button size="lg" variant="outline" onClick={() => begin(early.map((x) => x.qid))}>
+                Ôn sớm {early.length} câu sắp đến hạn
+              </Button>
+            )
+          )}
+          {active === 0 && (
+            <>
+              <Button size="lg" asChild>
+                <Link href={`/practice/${cert.code.toLowerCase()}`}>Luyện tập</Link>
+              </Button>
+              <Button size="lg" variant="outline" asChild>
+                <Link href={`/exam/${cert.code.toLowerCase()}`}>Thi thử</Link>
+              </Button>
+            </>
+          )}
         </div>
-      </section>
+      )}
 
-      <div className="row" style={{ margin: "1rem 0" }}>
-        {s.due.length > 0 ? (
-          <button type="button" className="btn" onClick={() => begin(s.due.map((x) => x.qid))}>
-            Bắt đầu ôn ({s.due.length} câu)
-          </button>
-        ) : (
-          early.length > 0 && (
-            <button type="button" className="btn btn-ghost" onClick={() => begin(early.map((x) => x.qid))}>
-              Ôn sớm {early.length} câu sắp đến hạn
-            </button>
-          )
-        )}
-        {active === 0 && (
-          <>
-            <Link href={`/practice/${cert.code.toLowerCase()}`} className="btn">
-              Luyện tập
-            </Link>
-            <Link href={`/exam/${cert.code.toLowerCase()}`} className="btn btn-ghost">
-              Thi thử
-            </Link>
-          </>
-        )}
+      <div className="grid grid-cols-2 gap-4 sm:grid-cols-4">
+        {STAGES.map((d, i) => (
+          <StatCard key={d} label={stageLabel(i)} value={s.byStage[i]} />
+        ))}
+        <StatCard label="Đã thuộc" value={s.mastered} />
       </div>
 
-      <ul className="stage-stats">
-        {STAGES.map((d, i) => (
-          <li key={d}>
-            <strong>{s.byStage[i]}</strong>
-            <span>{stageLabel(i)}</span>
-          </li>
-        ))}
-        <li>
-          <strong>{s.mastered}</strong>
-          <span>Đã thuộc</span>
-        </li>
-      </ul>
-
-      <details className="how">
-        <summary>Cách tính lịch ôn</summary>
+      <HowItWorks title="Cách tính lịch ôn">
         <ul>
           <li>Câu sai hoặc bỏ trống ở Luyện tập, Thi thử hay Ôn câu sai được hẹn ôn lại sau 1 ngày.</li>
-          <li>Ôn đúng thì lên mốc tiếp theo: 1 → 3 → 7 ngày. Đúng ở mốc 7 ngày là đã thuộc.</li>
+          <li>Ôn đúng thì lên mốc tiếp theo: 1, 3 rồi 7 ngày. Đúng ở mốc 7 ngày là đã thuộc.</li>
           <li>Ôn sai thì về lại mốc 1 ngày.</li>
           <li>Ôn sớm cũng tính như ôn đúng hạn. Lịch lưu trên máy này.</li>
         </ul>
-      </details>
+      </HowItWorks>
 
       {active > 0 && (
-        <>
-          <h2>Hàng ôn ({active} câu)</h2>
-          <ul className="queue">
+        <section className="flex flex-col gap-3">
+          <SectionTitle>Hàng ôn ({active} câu)</SectionTitle>
+          <ul className="m-0 flex list-none flex-col gap-2 p-0">
             {[...s.due, ...s.upcoming].map((x) => {
               const q = allById.get(x.qid)!;
+              const due = x.due <= now;
               return (
-                <li key={x.qid}>
-                  <span className={`dot ${x.due <= now ? "bad" : "ok"}`} aria-hidden />
-                  <span className="review-stem">{q.preview}</span>
-                  <span className="queue-meta">
-                    {stageLabel(x.stage)} · {x.due <= now ? "đến hạn" : fmtDate(x.due)}
+                <li key={x.qid} className="flex items-center gap-3 rounded-2xl border bg-card px-4 py-3 text-sm">
+                  <span className="min-w-0 flex-1 truncate" lang="en">
+                    {q.preview}
                   </span>
+                  <span className="shrink-0 text-xs text-muted-foreground tabular-nums">{stageLabel(x.stage)}</span>
+                  <Badge variant={due ? "default" : "outline"} className="shrink-0">
+                    {due ? "Đến hạn" : fmtDate(x.due)}
+                  </Badge>
                 </li>
               );
             })}
           </ul>
-        </>
+        </section>
       )}
     </div>
   );

@@ -2,6 +2,8 @@
 
 import { QUESTION_SETS, setOf, type QuestionSetFilter, type SetFields } from "@/data/questionSets.ts";
 import { useStoredState } from "@/lib/storage.ts";
+import { cn } from "@/lib/utils.ts";
+import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select.tsx";
 
 /** Bộ đề đang chọn, lưu trên máy và dùng chung cho Luyện tập, Thi thử, Ôn câu sai và Thống kê. */
 export function useQuestionSet() {
@@ -21,32 +23,34 @@ export function SetPicker({
   onChange,
   emptyLabel = "sắp có",
   showTarget = true,
+  className,
 }: {
   questions: SetFields[];
   value: QuestionSetFilter;
   onChange: (next: QuestionSetFilter) => void;
   emptyLabel?: string;
   showTarget?: boolean;
+  className?: string;
 }) {
   const count = (id: string) => questions.filter((q) => setOf(q) === id).length;
   return (
-    <select
-      className="domain-select set-select"
-      aria-label="Chọn bộ đề"
-      value={value}
-      onChange={(e) => onChange(e.target.value as QuestionSetFilter)}
-    >
-      <option value="all">Tất cả bộ đề ({questions.length} câu)</option>
-      {QUESTION_SETS.map((s) => {
-        const n = count(s.id);
-        const label = n === 0 ? emptyLabel : showTarget && s.target && n < s.target ? `${n}/${s.target} câu` : `${n} câu`;
-        return (
-          <option key={s.id} value={s.id} disabled={n === 0}>
-            {s.name} ({label})
-          </option>
-        );
-      })}
-    </select>
+    <Select value={value} onValueChange={(v) => onChange(v as QuestionSetFilter)}>
+      <SelectTrigger className={cn("w-full min-w-0 *:data-[slot=select-value]:min-w-0", className)} aria-label="Chọn bộ đề">
+        <SelectValue />
+      </SelectTrigger>
+      <SelectContent>
+        <SelectItem value="all">Tất cả bộ đề ({questions.length} câu)</SelectItem>
+        {QUESTION_SETS.map((s) => {
+          const n = count(s.id);
+          const label = n === 0 ? emptyLabel : showTarget && s.target && n < s.target ? `${n}/${s.target} câu` : `${n} câu`;
+          return (
+            <SelectItem key={s.id} value={s.id} disabled={n === 0}>
+              {s.name} ({label})
+            </SelectItem>
+          );
+        })}
+      </SelectContent>
+    </Select>
   );
 }
 
@@ -59,5 +63,5 @@ export function setName(value: QuestionSetFilter | undefined): string {
 export function SetNote({ value }: { value: QuestionSetFilter }) {
   const s = QUESTION_SETS.find((x) => x.id === value);
   if (!s) return null;
-  return <p className="muted small set-note">{s.description}</p>;
+  return <p className="m-0 text-xs text-muted-foreground">{s.description}</p>;
 }

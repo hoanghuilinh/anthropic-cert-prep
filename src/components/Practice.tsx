@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { useRouter, useSearchParams } from "next/navigation";
 import { useEffect, useMemo, useState } from "react";
+import { ChevronLeft, ChevronRight } from "lucide-react";
 import { CERTS, certSlug } from "@/data/certs.ts";
 import { getLesson } from "@/data/lessons/index.ts";
 import { recordAttempt, useHydrated, useStoredState, type LangMode } from "@/lib/storage.ts";
@@ -14,6 +15,11 @@ import { QuestionLoading } from "./QuestionLoading.tsx";
 import { LoginNudge } from "./LoginNudge.tsx";
 import { SetNote, SetPicker, useQuestionSet } from "./SetPicker.tsx";
 import { filterBySet } from "@/data/questionSets.ts";
+import { Button } from "@/components/ui/button.tsx";
+import { Progress } from "@/components/ui/progress.tsx";
+import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select.tsx";
+import { LangToggle } from "./LangToggle.tsx";
+import { PageHeader } from "./PageHeader.tsx";
 
 export function Practice({
   cert,
@@ -74,82 +80,90 @@ export function Practice({
     if (jumping) return;
     prefetchQuestions(questions.slice(index + 1, index + 3).map((x) => x.id));
   }, [questions, index, jumping]);
-  const setDomain = (id: string) => {
+  const resetScore = () => {
     setIndex(0);
     setScore({ done: 0, correct: 0 });
+  };
+
+  const setDomain = (id: string) => {
+    resetScore();
     router.replace(`/practice/${certSlug(cert.code)}${id ? `?domain=${id}` : ""}`);
   };
 
   return (
-    <div className="practice">
-      <div className="toolbar">
-        <CertPicker
-          certs={CERTS}
-          value={cert.code}
-          counts={counts}
-          onChange={(code) => router.push(`/practice/${certSlug(code)}`)}
-        />
-        <Link href={`/exam/${certSlug(cert.code)}`} className="btn btn-ghost toolbar-link">
-          Thi thử
-        </Link>
-        <SetPicker
-          questions={certQuestions}
-          value={qset}
-          onChange={(next) => {
-            setIndex(0);
-            setScore({ done: 0, correct: 0 });
-            setQset(next);
-          }}
-        />
-        <select
-          className="domain-select"
-          aria-label="Lọc theo domain"
-          value={domain?.id ?? ""}
-          onChange={(e) => setDomain(e.target.value)}
-        >
-          <option value="">Tất cả domain ({allQuestions.length} câu)</option>
-          {cert.domains.map((d) => (
-            <option key={d.id} value={d.id}>
-              {d.name.vi} ({allQuestions.filter((x) => x.domain === d.id).length} câu)
-            </option>
-          ))}
-        </select>
-        <div className="seg" role="group" aria-label="Ngôn ngữ hiển thị">
-          <button type="button" aria-pressed={lang === "bilingual"} onClick={() => setLang("bilingual")}>
-            Song ngữ
-          </button>
-          <button type="button" aria-pressed={lang === "english"} onClick={() => setLang("english")}>
-            Luyện đọc tiếng Anh
-          </button>
+    <div className="flex flex-col gap-6">
+      <PageHeader
+        title={`Luyện tập ${cert.code}`}
+        description="Làm từng câu, xem giải thích ngay sau khi chọn. Tiến độ lưu trên máy này."
+      />
+
+      <div className="flex flex-col gap-3">
+        <div className="grid gap-2 *:min-w-0 sm:grid-cols-2">
+          <CertPicker
+            certs={CERTS}
+            value={cert.code}
+            counts={counts}
+            onChange={(code) => router.push(`/practice/${certSlug(code)}`)}
+          />
+          <SetPicker
+            questions={certQuestions}
+            value={qset}
+            onChange={(next) => {
+              resetScore();
+              setQset(next);
+            }}
+          />
+          <Select value={domain?.id ?? "all"} onValueChange={(v) => setDomain(v === "all" ? "" : v)}>
+            <SelectTrigger className="w-full min-w-0 *:data-[slot=select-value]:min-w-0" aria-label="Lọc theo domain">
+              <SelectValue />
+            </SelectTrigger>
+            <SelectContent>
+              <SelectItem value="all">Tất cả domain ({allQuestions.length} câu)</SelectItem>
+              {cert.domains.map((d) => (
+                <SelectItem key={d.id} value={d.id}>
+                  {d.name.vi} ({allQuestions.filter((x) => x.domain === d.id).length} câu)
+                </SelectItem>
+              ))}
+            </SelectContent>
+          </Select>
+          <LangToggle value={lang} onChange={setLang} className="sm:w-full" />
         </div>
+        <SetNote value={qset} />
       </div>
 
-      <SetNote value={qset} />
       <LoginNudge />
 
       {lesson && (
-        <p className="notice small">
-          Đang luyện {questions.length} câu của bài <Link href={`/lessons/${certSlug(cert.code)}/${lesson.slug}`}>{lesson.title}</Link>.{" "}
-          <button type="button" className="link-btn" onClick={() => setDomain("")}>
+        <div className="flex flex-wrap items-center justify-between gap-2 rounded-2xl bg-muted/50 px-4 py-3 text-sm">
+          <p className="m-0">
+            Đang luyện {questions.length} câu của bài{" "}
+            <Link href={`/lessons/${certSlug(cert.code)}/${lesson.slug}`} className="text-foreground underline underline-offset-4">
+              {lesson.title}
+            </Link>
+            .
+          </p>
+          <Button variant="ghost" size="sm" onClick={() => setDomain("")}>
             Luyện tất cả câu
-          </button>
-        </p>
+          </Button>
+        </div>
       )}
 
       {!meta ? (
-        <p className="empty">{certQuestions.length ? "Bộ lọc này chưa có câu hỏi." : "Chứng chỉ này chưa có câu hỏi."}</p>
+        <p className="m-0 py-12 text-center text-sm text-muted-foreground">
+          {certQuestions.length ? "Bộ lọc này chưa có câu hỏi." : "Chứng chỉ này chưa có câu hỏi."}
+        </p>
       ) : (
         <>
-          <div className="progress-row">
-            <span>
-              Câu {index + 1}/{questions.length}
-            </span>
-            <span>
-              Đúng {score.correct}/{score.done}
-            </span>
-          </div>
-          <div className="progress-bar" aria-hidden>
-            <span style={{ width: `${((index + 1) / questions.length) * 100}%` }} />
+          <div className="flex flex-col gap-2">
+            <div className="flex justify-between text-xs text-muted-foreground tabular-nums">
+              <span>
+                Câu {index + 1}/{questions.length}
+              </span>
+              <span>
+                Đúng {score.correct}/{score.done}
+              </span>
+            </div>
+            <Progress value={((index + 1) / questions.length) * 100} aria-label="Tiến độ trong bộ lọc" />
           </div>
 
           {q ? (
@@ -167,21 +181,22 @@ export function Practice({
             <QuestionLoading failed={loaded.failed} onRetry={loaded.retry} />
           )}
 
-          <nav className="pager">
-            <button type="button" className="btn btn-ghost" disabled={index === 0} onClick={() => setIndex(index - 1)}>
-              ← Câu trước
-            </button>
-            <button
-              type="button"
-              className="btn"
+          <nav aria-label="Chuyển câu" className="flex justify-between gap-2">
+            <Button variant="outline" size="lg" disabled={index === 0} onClick={() => setIndex(index - 1)}>
+              <ChevronLeft data-icon="inline-start" aria-hidden />
+              Câu trước
+            </Button>
+            <Button
+              size="lg"
               disabled={index === questions.length - 1}
               onClick={() => {
                 setIndex(index + 1);
                 window.scrollTo({ top: 0, behavior: "smooth" });
               }}
             >
-              Câu tiếp →
-            </button>
+              Câu tiếp
+              <ChevronRight data-icon="inline-end" aria-hidden />
+            </Button>
           </nav>
         </>
       )}

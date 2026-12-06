@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import Link from "next/link";
+import { ComingSoon } from "@/components/ComingSoon.tsx";
 import { notFound } from "next/navigation";
 import { Stats } from "@/components/Stats.tsx";
 import { CERTS, certSlug, getCert } from "@/data/certs.ts";
@@ -18,14 +18,7 @@ export default async function StatsPage({ params }: { params: Promise<{ cert: st
   const cert = getCert((await params).cert);
   if (!cert) notFound();
   if (cert.status === "soon") {
-    return (
-      <div className="placeholder">
-        <h1>{cert.code}: Sắp có</h1>
-        <p>
-          Hiện bạn có thể xem thống kê của <Link href="/stats/ccao-f">CCAO-F</Link>.
-        </p>
-      </div>
-    );
+    return <ComingSoon code={cert.code} text="Hiện bạn có thể xem thống kê của CCAO-F." href="/stats/ccao-f" />;
   }
   return <Stats cert={cert} questions={QUESTION_META[cert.code]} />;
 }

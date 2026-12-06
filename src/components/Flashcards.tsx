@@ -2,16 +2,34 @@
 
 import Link from "next/link";
 import { useCallback, useEffect, useMemo, useState } from "react";
+import { BookOpen, Check, RotateCcw, SquareStop } from "lucide-react";
 import { GLOSSARY, type GlossaryTerm } from "@/data/glossary.ts";
 import { STAGES, cardSrs, summarize } from "@/lib/review.ts";
 import { useSrsItems, useStoredState } from "@/lib/storage.ts";
 import type { Cert } from "@/lib/types.ts";
+import { Badge } from "@/components/ui/badge.tsx";
+import { Button } from "@/components/ui/button.tsx";
+import { Card, CardContent } from "@/components/ui/card.tsx";
+import { Progress } from "@/components/ui/progress.tsx";
+import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select.tsx";
+import { ToggleGroup, ToggleGroupItem } from "@/components/ui/toggle-group.tsx";
+import { HowItWorks } from "./HowItWorks.tsx";
+import { PageHeader } from "./PageHeader.tsx";
+import { StatCard } from "./StatCard.tsx";
+
+function Kbd({ children }: { children: React.ReactNode }) {
+  return (
+    <kbd className="rounded-md border bg-muted px-1.5 font-mono text-xs text-muted-foreground" aria-hidden>
+      {children}
+    </kbd>
+  );
+}
 
 /** Số thẻ mới đưa vào mỗi lượt học. */
 export const NEW_PER_SESSION = 10;
 
 type Front = "term" | "meaning";
-type Card = { term: GlossaryTerm; isNew: boolean };
+type FlashItem = { term: GlossaryTerm; isNew: boolean };
 
 const fmtDate = (t: number) => new Date(t).toLocaleDateString("vi-VN", { weekday: "short", day: "2-digit", month: "2-digit" });
 
@@ -23,7 +41,7 @@ export function Flashcards({ cert }: { cert: Cert }) {
   const items = useMemo(() => stored?.filter((x) => byId.has(x.qid.slice(prefix.length))) ?? null, [stored, prefix, byId]);
   const [front, setFront] = useStoredState<Front>("cards:front", "term");
   const [domain, setDomain] = useStoredState<string>("cards:domain", "");
-  const [queue, setQueue] = useState<Card[] | null>(null);
+  const [queue, setQueue] = useState<FlashItem[] | null>(null);
   const [index, setIndex] = useState(0);
   const [flipped, setFlipped] = useState(false);
   const [requeued, setRequeued] = useState<Set<string>>(new Set());
@@ -65,7 +83,7 @@ export function Flashcards({ cert }: { cert: Cert }) {
     return () => window.removeEventListener("keydown", onKey);
   }, [card, flipped, grade]);
 
-  if (!items) return <p className="empty">Đang tải…</p>;
+  if (!items) return <p className="m-0 py-12 text-center text-sm text-muted-foreground">Đang tải…</p>;
 
   const inDomain = (t: GlossaryTerm) => !domain || t.domain === domain;
   const s = summarize(items);
@@ -74,7 +92,7 @@ export function Flashcards({ cert }: { cert: Cert }) {
   const newCards = GLOSSARY.filter((t) => !seen.has(t.id) && inDomain(t));
   const domainName = (id: string) => cert.domains.find((d) => d.id === id)?.name.vi ?? id;
 
-  const start = (cards: Card[]) => {
+  const start = (cards: FlashItem[]) => {
     setQueue(cards);
     setIndex(0);
     setFlipped(false);
@@ -89,57 +107,76 @@ export function Flashcards({ cert }: { cert: Cert }) {
     const showTerm = front === "term" ? !flipped : flipped;
     const st = cardSrs.get(prefix + t.id);
     return (
-      <div className="flash">
-        <div className="progress-row">
-          <span>
-            Thẻ {index + 1}/{queue.length}
-          </span>
-          <span>{card.isNew ? "Thẻ mới" : st && !st.mastered ? `Mốc ${STAGES[st.stage]} ngày` : ""}</span>
-        </div>
-        <div className="progress-bar" aria-hidden>
-          <span style={{ width: `${((index + 1) / queue.length) * 100}%` }} />
+      <div className="flex flex-col gap-6">
+        <PageHeader title={`Flashcard thuật ngữ ${cert.code}`} />
+        <div className="flex flex-col gap-2">
+          <div className="flex justify-between text-xs text-muted-foreground tabular-nums">
+            <span>
+              Thẻ {index + 1}/{queue.length}
+            </span>
+            <span>{card.isNew ? "Thẻ mới" : st && !st.mastered ? `Mốc ${STAGES[st.stage]} ngày` : ""}</span>
+          </div>
+          <Progress value={((index + 1) / queue.length) * 100} aria-label="Tiến độ lượt học" />
         </div>
 
-        <button type="button" className={`flashcard${flipped ? " is-flipped" : ""}`} onClick={() => setFlipped((f) => !f)} aria-live="polite">
-          <span className="chip chip-soft">{domainName(t.domain)}</span>
+        <button
+          type="button"
+          onClick={() => setFlipped((f) => !f)}
+          aria-live="polite"
+          aria-label={flipped ? "Mặt sau của thẻ, bấm để lật lại" : "Mặt trước của thẻ, bấm để lật"}
+          className="flex min-h-64 w-full flex-col items-center justify-center gap-4 rounded-3xl bg-card p-6 text-center shadow-sm ring-1 ring-foreground/5 outline-none transition-colors hover:bg-muted/30 focus-visible:ring-3 focus-visible:ring-ring/30 dark:ring-foreground/10"
+        >
+          <Badge variant="secondary">{domainName(t.domain)}</Badge>
           {showTerm ? (
-            <span className="flash-term" lang="en">
+            <span className="text-2xl font-semibold tracking-tight" lang="en">
               {t.term}
             </span>
           ) : (
-            <span className="flash-def">{t.vi}</span>
+            <span className="text-lg">{t.vi}</span>
           )}
           {flipped && (
-            <span className="flash-ex">
+            <span className="flex max-w-prose flex-col gap-1 text-sm">
               <span lang="en">{t.example.en}</span>
-              <span className="vi">{t.example.vi}</span>
+              <span className="text-muted-foreground">{t.example.vi}</span>
             </span>
           )}
-          {!flipped && <span className="muted small">Bấm để lật thẻ (phím Space)</span>}
+          {!flipped && (
+            <span className="text-xs text-muted-foreground">
+              Bấm để lật thẻ <Kbd>Space</Kbd>
+            </span>
+          )}
         </button>
 
-        {flipped ? (
-          <div className="grade-row">
-            <button type="button" className="btn btn-again" onClick={() => grade(false)}>
-              Chưa nhớ <small>(1)</small>
-            </button>
-            <button type="button" className="btn btn-known" onClick={() => grade(true)}>
-              Nhớ <small>(2)</small>
-            </button>
-          </div>
-        ) : (
-          <div className="grade-row">
-            <button type="button" className="btn" onClick={() => setFlipped(true)}>
+        <div className="grid grid-cols-2 gap-2">
+          {flipped ? (
+            <>
+              <Button size="lg" variant="outline" onClick={() => grade(false)}>
+                <RotateCcw data-icon="inline-start" aria-hidden />
+                Chưa nhớ <Kbd>1</Kbd>
+              </Button>
+              <Button size="lg" onClick={() => grade(true)}>
+                <Check data-icon="inline-start" aria-hidden />
+                Nhớ <Kbd>2</Kbd>
+              </Button>
+            </>
+          ) : (
+            <Button size="lg" className="col-span-2" onClick={() => setFlipped(true)}>
               Lật thẻ
-            </button>
-          </div>
-        )}
-        <p className="muted small center">
-          <Link href={`/glossary/${slug}#${t.id}`}>Xem thuật ngữ trong bảng</Link> ·{" "}
-          <button type="button" className="link-btn" onClick={() => setQueue(null)}>
+            </Button>
+          )}
+        </div>
+        <div className="flex flex-wrap justify-center gap-2">
+          <Button variant="ghost" size="sm" asChild>
+            <Link href={`/glossary/${slug}#${t.id}`}>
+              <BookOpen data-icon="inline-start" aria-hidden />
+              Xem thuật ngữ trong bảng
+            </Link>
+          </Button>
+          <Button variant="ghost" size="sm" onClick={() => setQueue(null)}>
+            <SquareStop data-icon="inline-start" aria-hidden />
             Dừng
-          </button>
-        </p>
+          </Button>
+        </div>
       </div>
     );
   }
@@ -147,97 +184,108 @@ export function Flashcards({ cert }: { cert: Cert }) {
   // Xong lượt
   if (queue && !card) {
     return (
-      <div className="flash">
-        <section className="score-card is-pass">
-          <div className="score-big">{tally.known}</div>
-          <div>
-            <strong>Xong lượt flashcard</strong>
-            <p>
+      <div className="flex flex-col gap-6">
+        <PageHeader title="Xong lượt flashcard" description={cert.code} />
+        <Card>
+          <CardContent className="flex flex-col gap-4 sm:flex-row sm:items-center">
+            <span className="text-5xl font-semibold tracking-tight tabular-nums">{tally.known}</span>
+            <p className="m-0 text-sm text-muted-foreground">
               {tally.known} lần Nhớ, {tally.again} lần Chưa nhớ. Thẻ Chưa nhớ sẽ gặp lại sau 1 ngày.
             </p>
-          </div>
-        </section>
-        <div className="row" style={{ marginTop: "1rem" }}>
-          <button type="button" className="btn" onClick={() => setQueue(null)}>
+          </CardContent>
+        </Card>
+        <div className="flex flex-wrap gap-2">
+          <Button size="lg" onClick={() => setQueue(null)}>
             Về màn Flashcard
-          </button>
-          <Link href={`/glossary/${slug}`} className="btn btn-ghost">
-            Bảng thuật ngữ
-          </Link>
+          </Button>
+          <Button size="lg" variant="outline" asChild>
+            <Link href={`/glossary/${slug}`}>Bảng thuật ngữ</Link>
+          </Button>
         </div>
       </div>
     );
   }
 
   // Tổng quan
-  const plan: Card[] = [...dueCards.map((term) => ({ term, isNew: false })), ...newCards.slice(0, NEW_PER_SESSION).map((term) => ({ term, isNew: true }))];
+  const plan: FlashItem[] = [...dueCards.map((term) => ({ term, isNew: false })), ...newCards.slice(0, NEW_PER_SESSION).map((term) => ({ term, isNew: true }))];
   return (
-    <div className="flash">
-      <h1>Flashcard thuật ngữ {cert.code}</h1>
+    <div className="flex flex-col gap-6">
+      <PageHeader
+        title={`Flashcard thuật ngữ ${cert.code}`}
+        description="Lật thẻ, tự chấm Nhớ hoặc Chưa nhớ; thẻ được hẹn ôn lại theo mốc 1, 3 rồi 7 ngày."
+      />
 
-      <section className={`due-card${dueCards.length ? " has-due" : ""}`}>
-        <div className="score-big">{dueCards.length}</div>
-        <div>
-          <strong>thẻ đến hạn ôn hôm nay</strong>
-          <p className="muted">
-            {newCards.length > 0 ? `${newCards.length} thẻ chưa học. ` : "Đã học hết thẻ mới. "}
-            {!dueCards.length && s.nextDue ? `Lần ôn tiếp theo: ${fmtDate(s.nextDue)}.` : ""}
-          </p>
-        </div>
-      </section>
+      <Card className={dueCards.length > 0 ? "ring-primary/40" : undefined}>
+        <CardContent className="flex flex-col gap-4 sm:flex-row sm:items-center">
+          <span className="text-5xl font-semibold tracking-tight tabular-nums">{dueCards.length}</span>
+          <div className="flex flex-col gap-1">
+            <span className="font-medium">thẻ đến hạn ôn hôm nay</span>
+            <span className="text-sm text-muted-foreground">
+              {newCards.length > 0 ? `${newCards.length} thẻ chưa học. ` : "Đã học hết thẻ mới. "}
+              {!dueCards.length && s.nextDue ? `Lần ôn tiếp theo: ${fmtDate(s.nextDue)}.` : ""}
+            </span>
+          </div>
+        </CardContent>
+      </Card>
 
-      <div className="row" style={{ margin: "1rem 0" }}>
-        <button type="button" className="btn" disabled={!plan.length} onClick={() => start(plan)}>
+      <div className="flex flex-wrap gap-2">
+        <Button size="lg" disabled={!plan.length} onClick={() => start(plan)}>
           {plan.length
             ? `Bắt đầu (${dueCards.length} đến hạn${newCards.length ? ` + ${Math.min(NEW_PER_SESSION, newCards.length)} thẻ mới` : ""})`
             : "Không có thẻ để học"}
-        </button>
-        <Link href={`/glossary/${slug}`} className="btn btn-ghost">
-          Bảng thuật ngữ
-        </Link>
+        </Button>
+        <Button size="lg" variant="outline" asChild>
+          <Link href={`/glossary/${slug}`}>Bảng thuật ngữ</Link>
+        </Button>
       </div>
 
-      <div className="row flash-settings">
-        <div className="seg" role="group" aria-label="Mặt trước của thẻ">
-          <button type="button" aria-pressed={front === "term"} onClick={() => setFront("term")}>
-            Thuật ngữ → Nghĩa
-          </button>
-          <button type="button" aria-pressed={front === "meaning"} onClick={() => setFront("meaning")}>
-            Nghĩa → Thuật ngữ
-          </button>
-        </div>
-        <select className="domain-select" aria-label="Lọc theo domain" value={domain} onChange={(e) => setDomain(e.target.value)}>
-          <option value="">Tất cả domain ({GLOSSARY.length} thẻ)</option>
-          {cert.domains.map((d) => (
-            <option key={d.id} value={d.id}>
-              {d.name.vi} ({GLOSSARY.filter((t) => t.domain === d.id).length})
-            </option>
-          ))}
-        </select>
+      <div className="grid gap-2 *:min-w-0 sm:grid-cols-2">
+        <ToggleGroup
+          type="single"
+          variant="outline"
+          spacing={0}
+          value={front}
+          onValueChange={(v) => v && setFront(v as Front)}
+          aria-label="Mặt trước của thẻ"
+          className="w-full"
+        >
+          <ToggleGroupItem value="term" className="grow">
+            Trước: thuật ngữ
+          </ToggleGroupItem>
+          <ToggleGroupItem value="meaning" className="grow">
+            Trước: nghĩa
+          </ToggleGroupItem>
+        </ToggleGroup>
+        <Select value={domain || "all"} onValueChange={(v) => setDomain(v === "all" ? "" : v)}>
+          <SelectTrigger className="w-full min-w-0 *:data-[slot=select-value]:min-w-0" aria-label="Lọc theo domain">
+            <SelectValue />
+          </SelectTrigger>
+          <SelectContent>
+            <SelectItem value="all">Tất cả domain ({GLOSSARY.length} thẻ)</SelectItem>
+            {cert.domains.map((d) => (
+              <SelectItem key={d.id} value={d.id}>
+                {d.name.vi} ({GLOSSARY.filter((t) => t.domain === d.id).length})
+              </SelectItem>
+            ))}
+          </SelectContent>
+        </Select>
       </div>
 
-      <ul className="stage-stats">
+      <div className="grid grid-cols-2 gap-4 sm:grid-cols-4">
         {STAGES.map((d, i) => (
-          <li key={d}>
-            <strong>{s.byStage[i]}</strong>
-            <span>Mốc {d} ngày</span>
-          </li>
+          <StatCard key={d} label={`Mốc ${d} ngày`} value={s.byStage[i]} />
         ))}
-        <li>
-          <strong>{s.mastered}</strong>
-          <span>Đã thuộc</span>
-        </li>
-      </ul>
+        <StatCard label="Đã thuộc" value={s.mastered} />
+      </div>
 
-      <details className="how">
-        <summary>Cách tính lịch ôn thẻ</summary>
+      <HowItWorks title="Cách tính lịch ôn thẻ">
         <ul>
           <li>Mỗi lượt gồm các thẻ đến hạn và tối đa {NEW_PER_SESSION} thẻ mới.</li>
-          <li>Lật thẻ rồi tự chấm: Nhớ thì lên mốc 1 → 3 → 7 ngày, Nhớ ở mốc 7 ngày là đã thuộc.</li>
+          <li>Lật thẻ rồi tự chấm: Nhớ thì lên mốc 1, 3 rồi 7 ngày; Nhớ ở mốc 7 ngày là đã thuộc.</li>
           <li>Chưa nhớ thì về mốc 1 ngày và gặp lại một lần ở cuối lượt.</li>
           <li>Phím tắt: Space lật thẻ, 1 Chưa nhớ, 2 Nhớ. Lịch lưu trên máy này.</li>
         </ul>
-      </details>
+      </HowItWorks>
     </div>
   );
 }

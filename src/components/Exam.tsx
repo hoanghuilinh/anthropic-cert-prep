@@ -1,7 +1,8 @@
 "use client";
 
 import Link from "next/link";
-import { useCallback, useEffect, useMemo, useState } from "react";
+import { useCallback, useEffect, useId, useMemo, useState } from "react";
+import { Check, ChevronDown, ChevronLeft, ChevronRight, Flag, Timer, X } from "lucide-react";
 import {
   DEFAULT_PRESET,
   EXAM_PRESETS,
@@ -19,11 +20,32 @@ import { removeKey } from "@/lib/kv.ts";
 import { readJSON, recordAttempt, useHydrated, useNow, useStoredState, useStoredValue, writeJSON, type LangMode } from "@/lib/storage.ts";
 import { loadQuestions, useQuestions } from "@/lib/questionLoader.ts";
 import { TRAP_TAGS, type Cert, type OptionKey, type Question, type QuestionMeta } from "@/lib/types.ts";
-import { QuestionCard } from "./QuestionCard.tsx";
+import { cn } from "@/lib/utils.ts";
+import { filterBySet } from "@/data/questionSets.ts";
+import {
+  AlertDialog,
+  AlertDialogAction,
+  AlertDialogCancel,
+  AlertDialogContent,
+  AlertDialogDescription,
+  AlertDialogFooter,
+  AlertDialogHeader,
+  AlertDialogTitle,
+} from "@/components/ui/alert-dialog.tsx";
+import { Badge } from "@/components/ui/badge.tsx";
+import { Button } from "@/components/ui/button.tsx";
+import { Card, CardContent, CardHeader } from "@/components/ui/card.tsx";
+import { Checkbox } from "@/components/ui/checkbox.tsx";
+import { Progress } from "@/components/ui/progress.tsx";
+import { RadioGroup, RadioGroupItem } from "@/components/ui/radio-group.tsx";
+import { Toggle } from "@/components/ui/toggle.tsx";
+import { ToggleGroup, ToggleGroupItem } from "@/components/ui/toggle-group.tsx";
+import { LangToggle } from "./LangToggle.tsx";
+import { PageHeader, SectionTitle } from "./PageHeader.tsx";
+import { OptionCard, QuestionCard, QuestionStem } from "./QuestionCard.tsx";
+import { RichText as RichTextLite } from "./RichText.tsx";
 import { QuestionLoading } from "./QuestionLoading.tsx";
 import { SetNote, SetPicker, setName, useQuestionSet } from "./SetPicker.tsx";
-import { filterBySet } from "@/data/questionSets.ts";
-import { RichText } from "./RichText.tsx";
 
 const NO_HISTORY: ExamRecord[] = [];
 
@@ -123,18 +145,9 @@ export function Exam({ cert, questions }: { cert: Cert; questions: QuestionMeta[
     [save, questions, cert, byId],
   );
 
-  if (phase === "loading") return <p className="empty">Đang tải…</p>;
+  if (phase === "loading") return <p className="m-0 py-12 text-center text-sm text-muted-foreground">Đang tải…</p>;
 
-  const langToggle = (
-    <div className="seg" role="group" aria-label="Ngôn ngữ hiển thị">
-      <button type="button" aria-pressed={lang === "bilingual"} onClick={() => setLang("bilingual")}>
-        Song ngữ
-      </button>
-      <button type="button" aria-pressed={lang === "english"} onClick={() => setLang("english")}>
-        Chỉ tiếng Anh
-      </button>
-    </div>
-  );
+  const langToggle = <LangToggle value={lang} onChange={setLang} englishLabel="Chỉ tiếng Anh" />;
 
   if ((phase === "running" || phase === "result") && session && !full.ready) {
     return <QuestionLoading failed={full.failed} onRetry={full.retry} />;
@@ -173,102 +186,133 @@ export function Exam({ cert, questions }: { cert: Cert; questions: QuestionMeta[
 
   const inProgress = session && !session.submittedAt;
   return (
-    <div className="exam-setup">
-      <h1>Thi thử {cert.code}</h1>
-      <p className="muted">{cert.name}</p>
+    <div className="flex flex-col gap-6">
+      <PageHeader title={`Thi thử ${cert.code}`} description={cert.name} />
 
       {inProgress && (
-        <div className="notice">
-          <p>
-            Bạn có một bài đang làm dở ({Object.keys(session.answers).length}/{session.ids.length} câu đã trả lời
-            {session.endsAt > now ? `, còn ${formatClock((session.endsAt - now) / 1000)}` : ", đã hết giờ"}).
-          </p>
-          <div className="row">
-            {session.endsAt > now ? (
-              <button type="button" className="btn" onClick={() => setPhase("running")}>
-                Làm tiếp
-              </button>
-            ) : (
-              <button type="button" className="btn" onClick={() => submit(session)}>
-                Xem kết quả
-              </button>
-            )}
-            <button type="button" className="btn btn-ghost" onClick={() => save(null)}>
-              Bỏ bài này
-            </button>
-          </div>
-        </div>
+        <Card size="sm">
+          <CardContent className="flex flex-col gap-3 text-sm sm:flex-row sm:items-center sm:justify-between">
+            <p className="m-0">
+              Bạn có một bài đang làm dở ({Object.keys(session.answers).length}/{session.ids.length} câu đã trả lời
+              {session.endsAt > now ? `, còn ${formatClock((session.endsAt - now) / 1000)}` : ", đã hết giờ"}).
+            </p>
+            <div className="flex shrink-0 gap-2">
+              {session.endsAt > now ? (
+                <Button onClick={() => setPhase("running")}>Làm tiếp</Button>
+              ) : (
+                <Button onClick={() => submit(session)}>Xem kết quả</Button>
+              )}
+              <Button variant="ghost" onClick={() => save(null)}>
+                Bỏ bài này
+              </Button>
+            </div>
+          </CardContent>
+        </Card>
       )}
 
-      <h2>Bộ đề</h2>
-      <div className="toolbar">
+      <section className="flex flex-col gap-3">
+        <SectionTitle>Bộ đề</SectionTitle>
         <SetPicker questions={questions} value={qset} onChange={setQset} />
-      </div>
-      <SetNote value={qset} />
+        <SetNote value={qset} />
+      </section>
 
-      <h2>Chọn đề</h2>
-      <div className="preset-grid" role="radiogroup" aria-label="Chọn đề">
-        {EXAM_PRESETS.map((p) => (
-          <button
-            key={p.id}
-            type="button"
-            role="radio"
-            aria-checked={preset === p.id}
-            className={`preset${preset === p.id ? " is-active" : ""}`}
-            onClick={() => setPreset(p.id)}
-          >
-            <strong>{p.label}</strong>
-            <span>
-              {Math.min(p.count, pool.length)} câu · {p.minutes} phút
-            </span>
-          </button>
-        ))}
-      </div>
+      <section className="flex flex-col gap-3">
+        <SectionTitle>Chọn đề</SectionTitle>
+        <PresetPicker value={preset} onChange={setPreset} poolSize={pool.length} />
+        <ul className="m-0 flex list-disc flex-col gap-1 pl-5 text-sm text-muted-foreground">
+          <li>Câu hỏi chọn ngẫu nhiên, chia theo tỷ lệ domain ước lượng từ đề thật; thứ tự đáp án cũng được xáo.</li>
+          <li>Không hiện đáp án trong lúc làm. Có thể đánh dấu câu để xem lại trước khi nộp.</li>
+          <li>Hết giờ bài tự nộp. Mốc đạt tham khảo: {PASS_PERCENT}%.</li>
+          <li>Bài đang làm được lưu trên máy này; tải lại trang vẫn làm tiếp được.</li>
+        </ul>
+      </section>
 
       {prepFailed && (
-        <p className="notice" role="alert">
+        <p role="alert" className="m-0 rounded-2xl bg-destructive/10 px-4 py-3 text-sm text-destructive">
           Không tải được đề. Hãy kiểm tra kết nối mạng rồi bấm Bắt đầu lại.
         </p>
       )}
 
-      <ul className="rules">
-        <li>Câu hỏi chọn ngẫu nhiên, chia theo tỷ lệ domain ước lượng từ đề thật; thứ tự đáp án cũng được xáo.</li>
-        <li>Không hiện đáp án trong lúc làm. Có thể đánh dấu câu để xem lại trước khi nộp.</li>
-        <li>Hết giờ bài tự nộp. Mốc đạt tham khảo: {PASS_PERCENT}%.</li>
-        <li>Bài đang làm được lưu trên máy này; tải lại trang vẫn làm tiếp được.</li>
-      </ul>
-
-      <div className="row">
-        <button type="button" className="btn" onClick={start} disabled={!!inProgress || pool.length === 0 || preparing}>
+      <div className="flex flex-col gap-2 sm:flex-row sm:items-center">
+        <Button size="lg" onClick={start} disabled={!!inProgress || pool.length === 0 || preparing}>
           {preparing ? "Đang chuẩn bị đề…" : "Bắt đầu"}
-        </button>
+        </Button>
         {langToggle}
       </div>
 
       {history.length > 0 && (
-        <>
-          <h2>Lần thi trước</h2>
-          <ul className="history">
+        <section className="flex flex-col gap-3">
+          <SectionTitle>Lần thi trước</SectionTitle>
+          <ul className="m-0 flex list-none flex-col gap-2 p-0">
             {[...history]
               .reverse()
               .slice(0, 5)
               .map((r) => {
                 const pct = Math.round((r.correct / r.total) * 100);
                 return (
-                  <li key={r.at}>
-                    <span>{new Date(r.at).toLocaleString("vi-VN")}</span>
-                    <span className="muted small">{setName(r.set)}</span>
-                    <span>
+                  <li
+                    key={r.at}
+                    className="flex flex-wrap items-center gap-x-4 gap-y-1 rounded-2xl border bg-card px-4 py-3 text-sm"
+                  >
+                    <span className="tabular-nums">{new Date(r.at).toLocaleString("vi-VN")}</span>
+                    <span className="text-xs text-muted-foreground">{setName(r.set)}</span>
+                    <span className="ml-auto text-muted-foreground tabular-nums">
                       {r.correct}/{r.total} câu
                     </span>
-                    <strong className={pct >= PASS_PERCENT ? "ok" : "bad"}>{pct}%</strong>
+                    <Badge variant={pct >= PASS_PERCENT ? "success" : "destructive"} className="tabular-nums">
+                      {pct}%
+                    </Badge>
                   </li>
                 );
               })}
           </ul>
-        </>
+        </section>
       )}
     </div>
+  );
+}
+
+/** Chọn đề ngắn / đầy đủ: RadioGroup dạng card. */
+function PresetPicker({
+  value,
+  onChange,
+  poolSize,
+}: {
+  value: ExamPresetId;
+  onChange: (id: ExamPresetId) => void;
+  poolSize: number;
+}) {
+  const uid = useId();
+  return (
+    <RadioGroup
+      aria-label="Chọn đề"
+      value={value}
+      onValueChange={(v) => onChange(v as ExamPresetId)}
+      className="grid gap-3 sm:grid-cols-2"
+    >
+      {EXAM_PRESETS.map((p) => {
+        const on = value === p.id;
+        return (
+          <label
+            key={p.id}
+            htmlFor={`${uid}-${p.id}`}
+            className={cn(
+              "flex cursor-pointer items-center gap-3 rounded-2xl border bg-card p-4 transition-colors",
+              "has-[:focus-visible]:border-ring has-[:focus-visible]:ring-3 has-[:focus-visible]:ring-ring/30",
+              on ? "border-primary bg-primary/5" : "hover:bg-muted/50",
+            )}
+          >
+            <RadioGroupItem id={`${uid}-${p.id}`} value={p.id} />
+            <span className="flex flex-col gap-0.5">
+              <span className="font-medium">{p.label}</span>
+              <span className="text-sm text-muted-foreground tabular-nums">
+                {Math.min(p.count, poolSize)} câu · {p.minutes} phút
+              </span>
+            </span>
+          </label>
+        );
+      })}
+    </RadioGroup>
   );
 }
 
@@ -306,6 +350,7 @@ function Running({
     if (remaining <= 0) onSubmit(session);
   }, [remaining, onSubmit, session]);
 
+  const uid = useId();
   const id = session.ids[index];
   const q = byId.get(id)!;
   const picked = session.answers[id] ?? [];
@@ -331,11 +376,7 @@ function Running({
   const toggleFlag = () =>
     onChange({ ...session, flags: flagged ? session.flags.filter((x) => x !== id) : [...session.flags, id] });
 
-  // Hộp xác nhận nằm ở đầu trang, ngay dưới thanh thời gian: cuộn lên để người dùng thấy.
-  const askSubmit = () => {
-    setConfirming(true);
-    window.scrollTo({ top: 0 });
-  };
+  const askSubmit = () => setConfirming(true);
 
   const go = (i: number) => {
     setIndex(i);
@@ -343,133 +384,172 @@ function Running({
     window.scrollTo({ top: 0 });
   };
 
+  const isMulti = q.type === "multi";
+  const optionCards = options.map((o, i) => {
+    const on = picked.includes(o.key);
+    const htmlFor = `${uid}-${id}-${o.key}`;
+    return (
+      <OptionCard
+        key={o.key}
+        htmlFor={htmlFor}
+        state={on ? "picked" : "idle"}
+        letter={order ? "ABCDEF"[i] : o.key}
+        square={isMulti}
+        control={
+          isMulti ? (
+            <Checkbox id={htmlFor} className="absolute sr-only" checked={on} onCheckedChange={() => choose(o.key)} />
+          ) : (
+            <RadioGroupItem id={htmlFor} value={o.key} className="absolute sr-only" />
+          )
+        }
+      >
+        <span className="text-sm text-foreground sm:text-base" lang="en">
+          <RichTextLite text={o.en} />
+        </span>
+        {showVi && o.vi !== o.en && <span className="text-xs text-muted-foreground sm:text-sm">{o.vi}</span>}
+      </OptionCard>
+    );
+  });
+
   return (
-    <div className="exam">
-      <div className="exam-bar">
-        <span className={`timer${remaining < 300 ? " is-low" : ""}`} aria-live="off" title="Thời gian còn lại">
+    <div className="flex flex-col gap-6">
+      <div className="sticky top-14 z-30 -mx-4 flex items-center gap-3 border-b bg-background/90 px-4 py-2 backdrop-blur sm:-mx-6 sm:px-6">
+        <span
+          className={cn(
+            "inline-flex items-center gap-1.5 font-mono text-lg font-semibold tabular-nums",
+            remaining < 300 && "text-destructive",
+          )}
+          aria-live="off"
+          title="Thời gian còn lại"
+        >
+          <Timer className="size-5" aria-hidden />
           {formatClock(remaining)}
         </span>
-        <span className="muted">
+        <span className="text-sm text-muted-foreground tabular-nums">
           Đã làm {answeredCount}/{session.ids.length}
         </span>
-        <button type="button" className="btn" onClick={askSubmit}>
+        <Button className="ml-auto" onClick={askSubmit}>
           Nộp bài
-        </button>
+        </Button>
       </div>
 
-      {confirming && (
-        <div className="notice" role="alertdialog" aria-label="Xác nhận nộp bài">
-          <p>
-            {unanswered > 0 ? `Còn ${unanswered} câu chưa trả lời. ` : "Bạn đã trả lời tất cả các câu. "}
-            {session.flags.length > 0 && `${session.flags.length} câu đang đánh dấu. `}
-            Nộp bài ngay?
-          </p>
-          <div className="row">
-            <button type="button" className="btn" onClick={() => onSubmit(session)}>
-              Nộp bài
-            </button>
-            <button type="button" className="btn btn-ghost" onClick={() => setConfirming(false)}>
-              Làm tiếp
-            </button>
-          </div>
-        </div>
-      )}
+      <AlertDialog open={confirming} onOpenChange={setConfirming}>
+        <AlertDialogContent>
+          <AlertDialogHeader>
+            <AlertDialogTitle>Nộp bài ngay?</AlertDialogTitle>
+            <AlertDialogDescription>
+              {unanswered > 0 ? `Còn ${unanswered} câu chưa trả lời. ` : "Bạn đã trả lời tất cả các câu. "}
+              {session.flags.length > 0 && `${session.flags.length} câu đang đánh dấu. `}
+              Nộp rồi sẽ không sửa được.
+            </AlertDialogDescription>
+          </AlertDialogHeader>
+          <AlertDialogFooter>
+            <AlertDialogCancel>Làm tiếp</AlertDialogCancel>
+            <AlertDialogAction onClick={() => onSubmit(session)}>Nộp bài</AlertDialogAction>
+          </AlertDialogFooter>
+        </AlertDialogContent>
+      </AlertDialog>
 
-      <div className="row exam-tools">
+      <div className="flex flex-col gap-2 sm:flex-row sm:items-center sm:justify-between">
         {langToggle}
-        <button type="button" className={`btn btn-ghost flag-btn${flagged ? " is-on" : ""}`} aria-pressed={flagged} onClick={toggleFlag}>
+        <Toggle variant="outline" pressed={flagged} onPressedChange={toggleFlag} aria-label="Đánh dấu câu này để xem lại">
+          <Flag data-icon="inline-start" aria-hidden />
           {flagged ? "Bỏ đánh dấu" : "Đánh dấu câu này"}
-        </button>
+        </Toggle>
       </div>
 
-      <article className="qcard">
-        <header className="qcard-head">
-          <span className="chip chip-soft">
+      <Card>
+        <CardHeader className="flex flex-wrap items-center gap-2">
+          <Badge variant="outline" className="tabular-nums">
             Câu {index + 1}/{session.ids.length}
-          </span>
-          <span className="chip chip-soft">
-            {q.steps ? "Sắp xếp thứ tự" : q.type === "multi" ? `Chọn ${q.answer.length} đáp án` : "Chọn 1 đáp án"}
-          </span>
-          {flagged && <span className="chip chip-warn">Đã đánh dấu</span>}
-        </header>
-        <div className="stem">
-          <p className="en">
-            <RichText text={q.stem.en} />
-          </p>
-          {showVi && <p className="vi">{q.stem.vi}</p>}
-          {q.steps && (
-            <ol className="steps">
-              {q.steps.map((s, i) => (
-                <li key={i}>
-                  <span className="en">
-                    <RichText text={s.en} />
-                  </span>
-                  {showVi && <span className="vi">{s.vi}</span>}
-                </li>
-              ))}
-            </ol>
+          </Badge>
+          <Badge variant="outline">
+            {q.steps ? "Sắp xếp thứ tự" : isMulti ? `Chọn ${q.answer.length} đáp án` : "Chọn 1 đáp án"}
+          </Badge>
+          {flagged && (
+            <Badge variant="secondary">
+              <Flag aria-hidden />
+              Đã đánh dấu
+            </Badge>
           )}
-        </div>
-        <ul className="options">
-          {options.map((o, i) => {
-            const on = picked.includes(o.key);
-            return (
-              <li key={o.key}>
-                <button type="button" className={`option${on ? " is-picked" : ""}`} aria-pressed={on} onClick={() => choose(o.key)}>
-                  <span className={`option-key${q.type === "multi" ? " is-square" : ""}`}>{order ? "ABCDEF"[i] : o.key}</span>
-                  <span className="option-body">
-                    <span className="en">
-                      <RichText text={o.en} />
-                    </span>
-                    {showVi && o.vi !== o.en && <span className="vi">{o.vi}</span>}
-                  </span>
-                </button>
-              </li>
-            );
-          })}
-        </ul>
-      </article>
+        </CardHeader>
+        <CardContent className="flex flex-col gap-5">
+          <div className="flex flex-col gap-2">
+            <QuestionStem q={q} showVi={showVi} />
+          </div>
+          {isMulti ? (
+            <div role="group" aria-label={`Đáp án, chọn ${q.answer.length}`} className="flex flex-col gap-3">
+              {optionCards}
+            </div>
+          ) : (
+            <RadioGroup
+              key={id}
+              aria-label="Đáp án"
+              value={picked[0] ?? ""}
+              onValueChange={(v) => choose(v as OptionKey)}
+              className="flex flex-col gap-3"
+            >
+              {optionCards}
+            </RadioGroup>
+          )}
+        </CardContent>
+      </Card>
 
-      <nav className="pager">
-        <button type="button" className="btn btn-ghost" disabled={index === 0} onClick={() => go(index - 1)}>
-          ← Câu trước
-        </button>
+      <nav aria-label="Chuyển câu" className="flex justify-between gap-2">
+        <Button variant="outline" size="lg" disabled={index === 0} onClick={() => go(index - 1)}>
+          <ChevronLeft data-icon="inline-start" aria-hidden />
+          Câu trước
+        </Button>
         {index < session.ids.length - 1 ? (
-          <button type="button" className="btn" onClick={() => go(index + 1)}>
-            Câu tiếp →
-          </button>
+          <Button size="lg" onClick={() => go(index + 1)}>
+            Câu tiếp
+            <ChevronRight data-icon="inline-end" aria-hidden />
+          </Button>
         ) : (
-          <button type="button" className="btn" onClick={askSubmit}>
+          <Button size="lg" onClick={askSubmit}>
             Nộp bài
-          </button>
+          </Button>
         )}
       </nav>
 
-      <section className="palette" aria-label="Danh sách câu hỏi">
-        <h2>Danh sách câu</h2>
-        <div className="palette-grid">
+      <section aria-label="Danh sách câu hỏi" className="flex flex-col gap-3">
+        <SectionTitle>Danh sách câu</SectionTitle>
+        <div className="grid grid-cols-8 gap-2 sm:grid-cols-10">
           {session.ids.map((x, i) => {
             const done = (session.answers[x] ?? []).length > 0;
             const fl = session.flags.includes(x);
             return (
-              <button
+              <Button
                 key={x}
-                type="button"
-                className={`pal${done ? " is-done" : ""}${fl ? " is-flag" : ""}${i === index ? " is-current" : ""}`}
+                size="icon"
+                variant={i === index ? "default" : done ? "secondary" : "outline"}
+                className="relative w-full tabular-nums"
+                aria-current={i === index ? "step" : undefined}
                 onClick={() => go(i)}
                 aria-label={`Câu ${i + 1}${done ? ", đã trả lời" : ", chưa trả lời"}${fl ? ", đã đánh dấu" : ""}`}
               >
                 {i + 1}
-              </button>
+                {fl && <Flag className="absolute -top-1 -right-1 size-3! fill-current" aria-hidden />}
+              </Button>
             );
           })}
         </div>
-        <p className="legend">
-          <span className="pal is-done" aria-hidden /> Đã trả lời <span className="pal" aria-hidden /> Chưa trả lời{" "}
-          <span className="pal is-flag" aria-hidden /> Đánh dấu
+        <p className="m-0 flex flex-wrap items-center gap-x-4 gap-y-1 text-xs text-muted-foreground">
+          <span className="inline-flex items-center gap-1.5">
+            <span className="size-3 rounded-sm bg-secondary ring-1 ring-border" aria-hidden /> Đã trả lời
+          </span>
+          <span className="inline-flex items-center gap-1.5">
+            <span className="size-3 rounded-sm border" aria-hidden /> Chưa trả lời
+          </span>
+          <span className="inline-flex items-center gap-1.5">
+            <span className="size-3 rounded-sm bg-primary" aria-hidden /> Câu đang xem
+          </span>
+          <span className="inline-flex items-center gap-1.5">
+            <Flag className="size-3" aria-hidden /> Đánh dấu
+          </span>
         </p>
       </section>
-      <p className="muted small">{cert.code} · Bài được lưu tự động trên máy này.</p>
+      <p className="m-0 text-xs text-muted-foreground">{cert.code} · Bài được lưu tự động trên máy này.</p>
     </div>
   );
 }
@@ -504,100 +584,147 @@ function Result({
     );
 
   return (
-    <div className="exam-result">
-      <section className={`score-card ${r.passed ? "is-pass" : "is-fail"}`}>
-        <div className="score-big">{r.percent}%</div>
-        <div>
-          <strong>{r.passed ? "Đạt mốc tham khảo" : "Chưa đạt mốc tham khảo"}</strong>
-          <p>
-            Đúng {r.correct}/{r.total} câu · Mốc {PASS_PERCENT}% · Thời gian {formatClock(r.seconds)}
-          </p>
-        </div>
+    <div className="flex flex-col gap-6">
+      <PageHeader title={`Kết quả thi thử ${cert.code}`} description={cert.name} />
+
+      <Card>
+        <CardContent className="flex flex-col gap-4 sm:flex-row sm:items-center">
+          <span
+            className={cn(
+              "text-5xl font-semibold tracking-tight tabular-nums",
+              r.passed ? "text-success" : "text-destructive",
+            )}
+          >
+            {r.percent}%
+          </span>
+          <div className="flex flex-col gap-1">
+            <span className="flex items-center gap-2 font-medium">
+              {r.passed ? <Check className="size-5 text-success" aria-hidden /> : <X className="size-5 text-destructive" aria-hidden />}
+              {r.passed ? "Đạt mốc tham khảo" : "Chưa đạt mốc tham khảo"}
+            </span>
+            <span className="text-sm text-muted-foreground tabular-nums">
+              Đúng {r.correct}/{r.total} câu · Mốc {PASS_PERCENT}% · Thời gian {formatClock(r.seconds)}
+            </span>
+          </div>
+        </CardContent>
+      </Card>
+
+      <section className="flex flex-col gap-3">
+        <SectionTitle>Theo domain</SectionTitle>
+        <ul className="m-0 flex list-none flex-col gap-3 p-0">
+          {r.byDomain.map((d) => {
+            const pct = Math.round((d.correct / d.total) * 100);
+            return (
+              <li key={d.id} className="flex flex-col gap-1.5 text-sm">
+                <div className="flex items-center justify-between gap-3">
+                  <span>{d.name}</span>
+                  <span className="flex items-center gap-2 text-muted-foreground tabular-nums">
+                    {d.correct}/{d.total}
+                    <Badge variant={pct >= PASS_PERCENT ? "success" : "destructive"}>{pct}%</Badge>
+                  </span>
+                </div>
+                <Progress value={pct} aria-label={`${d.name}: ${pct}%`} />
+              </li>
+            );
+          })}
+        </ul>
       </section>
 
-      <h2>Theo domain</h2>
-      <ul className="domain-bars">
-        {r.byDomain.map((d) => {
-          const pct = Math.round((d.correct / d.total) * 100);
-          return (
-            <li key={d.id}>
-              <span className="domain-name">{d.name}</span>
-              <span className="bar" aria-hidden>
-                <span style={{ width: `${pct}%` }} className={pct >= PASS_PERCENT ? "ok" : "bad"} />
-              </span>
-              <span className="domain-num">
-                {d.correct}/{d.total}
-              </span>
-            </li>
-          );
-        })}
-      </ul>
-
       {r.traps.length > 0 && (
-        <>
-          <h2>Kiểu bẫy bạn hay mắc</h2>
-          <ul className="trap-list">
+        <section className="flex flex-col gap-3">
+          <SectionTitle>Kiểu bẫy bạn hay mắc</SectionTitle>
+          <ul className="m-0 flex list-none flex-col gap-2 p-0">
             {r.traps.slice(0, 4).map((t) => (
-              <li key={t.tag}>
-                <span className="chip chip-warn">{TRAP_TAGS[t.tag]}</span> <span className="muted">{t.count} câu sai</span>
+              <li key={t.tag} className="flex items-start justify-between gap-3 text-sm sm:justify-start">
+                <Badge variant="outline" className="h-auto min-h-5 shrink whitespace-normal py-0.5 text-left">
+                  {TRAP_TAGS[t.tag]}
+                </Badge>
+                <span className="shrink-0 whitespace-nowrap text-muted-foreground tabular-nums">{t.count} câu sai</span>
               </li>
             ))}
           </ul>
-        </>
+        </section>
       )}
 
-      <div className="row review-head">
-        <h2>Xem lại từng câu</h2>
-        {langToggle}
-      </div>
-      <div className="seg filter" role="group" aria-label="Lọc câu">
-        {(
-          [
-            ["wrong", "Câu sai / bỏ trống"],
-            ["flagged", "Đã đánh dấu"],
-            ["all", "Tất cả"],
-          ] as const
-        ).map(([k, label]) => (
-          <button key={k} type="button" aria-pressed={filter === k} onClick={() => setFilter(k)}>
-            {label}
-          </button>
-        ))}
-      </div>
+      <section className="flex flex-col gap-3">
+        <div className="flex flex-col gap-2 sm:flex-row sm:items-center sm:justify-between">
+          <SectionTitle>Xem lại từng câu</SectionTitle>
+          {langToggle}
+        </div>
+        <ToggleGroup
+          type="single"
+          variant="outline"
+          spacing={0}
+          value={filter}
+          onValueChange={(v) => v && setFilter(v as Filter)}
+          aria-label="Lọc câu"
+          className="w-full sm:w-fit"
+        >
+          {(
+            [
+              ["wrong", "Câu sai / bỏ trống"],
+              ["flagged", "Đã đánh dấu"],
+              ["all", "Tất cả"],
+            ] as const
+          ).map(([k, label]) => (
+            <ToggleGroupItem key={k} value={k} className="grow">
+              {label}
+            </ToggleGroupItem>
+          ))}
+        </ToggleGroup>
 
-      {items.length === 0 && <p className="muted">Không có câu nào trong mục này.</p>}
-      <ul className="review-list">
-        {items.map((x) => {
-          const ok = isCorrect(x.q, x.picked);
-          const isOpen = open === x.id;
-          return (
-            <li key={x.id}>
-              <button type="button" className="review-row" aria-expanded={isOpen} onClick={() => setOpen(isOpen ? null : x.id)}>
-                <span className={`dot ${ok ? "ok" : "bad"}`} aria-hidden />
-                <span className="review-n">Câu {x.n}</span>
-                <span className="review-stem">{x.q.stem.en}</span>
-                <span className="review-state">{ok ? "Đúng" : x.picked.length ? "Sai" : "Bỏ trống"}</span>
-              </button>
-              {isOpen && (
-                <QuestionCard
-                  q={x.q}
-                  domain={cert.domains.find((d) => d.id === x.q.domain)}
-                  showViGlobal={showVi}
-                  review={x.picked}
-                  order={session.order?.[x.id]}
-                />
-              )}
-            </li>
-          );
-        })}
-      </ul>
+        {items.length === 0 && <p className="m-0 text-sm text-muted-foreground">Không có câu nào trong mục này.</p>}
+        <ul className="m-0 flex list-none flex-col gap-2 p-0">
+          {items.map((x) => {
+            const ok = isCorrect(x.q, x.picked);
+            const isOpen = open === x.id;
+            return (
+              <li key={x.id} className="flex flex-col gap-2">
+                <button
+                  type="button"
+                  aria-expanded={isOpen}
+                  onClick={() => setOpen(isOpen ? null : x.id)}
+                  className="flex w-full items-center gap-3 rounded-2xl border bg-card px-4 py-3 text-left text-sm outline-none transition-colors hover:bg-muted/50 focus-visible:border-ring focus-visible:ring-3 focus-visible:ring-ring/30"
+                >
+                  {ok ? (
+                    <Check className="size-4 shrink-0 text-success" aria-hidden />
+                  ) : (
+                    <X className="size-4 shrink-0 text-destructive" aria-hidden />
+                  )}
+                  <span className="shrink-0 font-medium tabular-nums">Câu {x.n}</span>
+                  <span className="min-w-0 flex-1 truncate text-muted-foreground" lang="en">
+                    {x.q.stem.en}
+                  </span>
+                  <Badge variant={ok ? "success" : "destructive"} className="shrink-0">
+                    {ok ? "Đúng" : x.picked.length ? "Sai" : "Bỏ trống"}
+                  </Badge>
+                  <ChevronDown
+                    className={cn("size-4 shrink-0 text-muted-foreground transition-transform", isOpen && "rotate-180")}
+                    aria-hidden
+                  />
+                </button>
+                {isOpen && (
+                  <QuestionCard
+                    q={x.q}
+                    domain={cert.domains.find((d) => d.id === x.q.domain)}
+                    showViGlobal={showVi}
+                    review={x.picked}
+                    order={session.order?.[x.id]}
+                  />
+                )}
+              </li>
+            );
+          })}
+        </ul>
+      </section>
 
-      <div className="row">
-        <button type="button" className="btn" onClick={onNew}>
+      <div className="flex flex-wrap gap-2">
+        <Button size="lg" onClick={onNew}>
           Làm đề mới
-        </button>
-        <Link href={`/practice/${cert.code.toLowerCase()}`} className="btn btn-ghost">
-          Về luyện tập
-        </Link>
+        </Button>
+        <Button size="lg" variant="outline" asChild>
+          <Link href={`/practice/${cert.code.toLowerCase()}`}>Về luyện tập</Link>
+        </Button>
       </div>
     </div>
   );

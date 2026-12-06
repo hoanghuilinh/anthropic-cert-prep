@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import Link from "next/link";
+import { ComingSoon } from "@/components/ComingSoon.tsx";
 import { notFound } from "next/navigation";
 import { Exam } from "@/components/Exam.tsx";
 import { CERTS, certSlug, getCert } from "@/data/certs.ts";
@@ -18,14 +18,7 @@ export default async function ExamPage({ params }: { params: Promise<{ cert: str
   const cert = getCert((await params).cert);
   if (!cert) notFound();
   if (cert.status === "soon" || QUESTION_META[cert.code].length === 0) {
-    return (
-      <div className="placeholder">
-        <h1>{cert.code}: Sắp có</h1>
-        <p>
-          Chưa có đề thi thử cho {cert.name}. Hiện bạn có thể thi thử <Link href="/exam/ccao-f">CCAO-F</Link>.
-        </p>
-      </div>
-    );
+    return <ComingSoon code={cert.code} text={`Chưa có đề thi thử cho ${cert.name}. Hiện bạn có thể thi thử CCAO-F.`} href="/exam/ccao-f" />;
   }
   return <Exam cert={cert} questions={QUESTION_META[cert.code]} />;
 }

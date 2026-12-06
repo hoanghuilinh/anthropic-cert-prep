@@ -2,8 +2,15 @@
 
 import Link from "next/link";
 import { useMemo, useState } from "react";
+import { ExternalLink, Layers, Search } from "lucide-react";
 import { GLOSSARY } from "@/data/glossary.ts";
 import type { Cert } from "@/lib/types.ts";
+import { Badge } from "@/components/ui/badge.tsx";
+import { Button } from "@/components/ui/button.tsx";
+import { Card, CardContent } from "@/components/ui/card.tsx";
+import { Input } from "@/components/ui/input.tsx";
+import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select.tsx";
+import { PageHeader } from "./PageHeader.tsx";
 
 const SHOW_QUESTIONS = 5;
 
@@ -30,89 +37,106 @@ export function Glossary({ cert, usage }: { cert: Cert; usage: Record<string, st
 
   const domainName = (id: string) => cert.domains.find((d) => d.id === id)?.name.vi ?? id;
 
+  const link = "text-foreground underline underline-offset-4";
+  const toggleOpen = (id: string) =>
+    setOpen((s) => {
+      const n = new Set(s);
+      if (n.has(id)) n.delete(id);
+      else n.add(id);
+      return n;
+    });
+
   return (
-    <div className="glossary">
-      <div className="row glossary-head">
-        <h1>Thuật ngữ {cert.code}</h1>
-        <Link href={`/flashcards/${slug}`} className="btn">
-          Học bằng flashcard
-        </Link>
-      </div>
-      <p className="muted small">
-        {GLOSSARY.length} thuật ngữ. Giữ nguyên tên tiếng Anh như trong đề; định nghĩa tiếng Việt ngắn gọn để nhớ nhanh.
-      </p>
+    <div className="flex flex-col gap-6">
+      <PageHeader
+        title={`Thuật ngữ ${cert.code}`}
+        description={`${GLOSSARY.length} thuật ngữ. Giữ nguyên tên tiếng Anh như trong đề; định nghĩa tiếng Việt ngắn gọn để nhớ nhanh.`}
+      >
+        <Button asChild>
+          <Link href={`/flashcards/${slug}`}>
+            <Layers data-icon="inline-start" aria-hidden />
+            Học bằng flashcard
+          </Link>
+        </Button>
+      </PageHeader>
 
-      <input
-        className="search"
-        type="search"
-        placeholder="Tìm thuật ngữ (không cần gõ dấu)"
-        value={query}
-        onChange={(e) => setQuery(e.target.value)}
-        aria-label="Tìm thuật ngữ"
-      />
-      <div className="chips" role="group" aria-label="Lọc theo domain">
-        <button type="button" className="chip-btn" aria-pressed={!domain} onClick={() => setDomain("")}>
-          Tất cả ({GLOSSARY.length})
-        </button>
-        {cert.domains.map((d) => (
-          <button key={d.id} type="button" className="chip-btn" aria-pressed={domain === d.id} onClick={() => setDomain(domain === d.id ? "" : d.id)}>
-            {d.name.vi} ({GLOSSARY.filter((t) => t.domain === d.id).length})
-          </button>
-        ))}
+      <div className="grid gap-2 *:min-w-0 sm:grid-cols-2">
+        <div className="relative">
+          <Search className="pointer-events-none absolute top-1/2 left-3 size-4 -translate-y-1/2 text-muted-foreground" aria-hidden />
+          <Input
+            type="search"
+            placeholder="Tìm thuật ngữ (không cần gõ dấu)"
+            value={query}
+            onChange={(e) => setQuery(e.target.value)}
+            aria-label="Tìm thuật ngữ"
+            className="pl-9"
+          />
+        </div>
+        <Select value={domain || "all"} onValueChange={(v) => setDomain(v === "all" ? "" : v)}>
+          <SelectTrigger className="w-full min-w-0 *:data-[slot=select-value]:min-w-0" aria-label="Lọc theo domain">
+            <SelectValue />
+          </SelectTrigger>
+          <SelectContent>
+            <SelectItem value="all">Tất cả domain ({GLOSSARY.length})</SelectItem>
+            {cert.domains.map((d) => (
+              <SelectItem key={d.id} value={d.id}>
+                {d.name.vi} ({GLOSSARY.filter((t) => t.domain === d.id).length})
+              </SelectItem>
+            ))}
+          </SelectContent>
+        </Select>
       </div>
 
-      {terms.length === 0 && <p className="muted">Không tìm thấy thuật ngữ phù hợp.</p>}
-      <ul className="term-list">
+      {terms.length === 0 && <p className="m-0 text-sm text-muted-foreground">Không tìm thấy thuật ngữ phù hợp.</p>}
+      <ul className="m-0 flex list-none flex-col gap-4 p-0">
         {terms.map((t) => {
           const qs = usage[t.id] ?? [];
           const expanded = open.has(t.id);
           return (
-            <li key={t.id} id={t.id} className="term-card">
-              <div className="term-title">
-                <strong lang="en">{t.term}</strong>
-                <span className="chip chip-soft">{domainName(t.domain)}</span>
-              </div>
-              <p className="term-def">{t.vi}</p>
-              <p className="term-ex">
-                <span lang="en">{t.example.en}</span>
-                <span className="vi">{t.example.vi}</span>
-              </p>
-              <div className="term-foot small">
-                {qs.length > 0 ? (
-                  <span>
-                    Có trong {qs.length} câu:{" "}
-                    {(expanded ? qs : qs.slice(0, SHOW_QUESTIONS)).map((id, i) => (
-                      <span key={id}>
-                        {i > 0 && ", "}
-                        <Link href={`/practice/${slug}?q=${id}`}>{id.replace(`${slug}-`, "#")}</Link>
+            <li key={t.id} id={t.id} className="group scroll-mt-20">
+              <Card size="sm" className="group-target:ring-2 group-target:ring-primary/40">
+                <CardContent className="flex flex-col gap-3 text-sm">
+                  <div className="flex flex-wrap items-center gap-2">
+                    <strong className="text-base font-semibold" lang="en">
+                      {t.term}
+                    </strong>
+                    <Badge variant="secondary">{domainName(t.domain)}</Badge>
+                  </div>
+                  <p className="m-0 text-sm sm:text-base">{t.vi}</p>
+                  <p className="m-0 flex flex-col gap-1 rounded-xl bg-muted/50 px-3 py-2">
+                    <span lang="en">{t.example.en}</span>
+                    <span className="text-muted-foreground">{t.example.vi}</span>
+                  </p>
+                  <div className="flex flex-col gap-1 text-xs text-muted-foreground">
+                    {qs.length > 0 ? (
+                      <span className="leading-relaxed">
+                        Có trong {qs.length} câu:{" "}
+                        {(expanded ? qs : qs.slice(0, SHOW_QUESTIONS)).map((id, i) => (
+                          <span key={id}>
+                            {i > 0 && ", "}
+                            <Link href={`/practice/${slug}?q=${id}`} className={`${link} tabular-nums`}>
+                              {id.replace(`${slug}-`, "#")}
+                            </Link>
+                          </span>
+                        ))}
+                        {qs.length > SHOW_QUESTIONS && (
+                          <Button variant="ghost" size="xs" className="ml-1" onClick={() => toggleOpen(t.id)} aria-expanded={expanded}>
+                            {expanded ? "Thu gọn" : `và ${qs.length - SHOW_QUESTIONS} câu khác`}
+                          </Button>
+                        )}
                       </span>
-                    ))}
-                    {qs.length > SHOW_QUESTIONS && (
-                      <button
-                        type="button"
-                        className="link-btn"
-                        onClick={() =>
-                          setOpen((s) => {
-                            const n = new Set(s);
-                            if (n.has(t.id)) n.delete(t.id);
-                            else n.add(t.id);
-                            return n;
-                          })
-                        }
-                      >
-                        {expanded ? " Thu gọn" : ` và ${qs.length - SHOW_QUESTIONS} câu khác`}
-                      </button>
+                    ) : (
+                      <span>Chưa có câu hỏi nào dùng thuật ngữ này.</span>
                     )}
-                  </span>
-                ) : (
-                  <span className="muted">Chưa có câu hỏi nào dùng thuật ngữ này.</span>
-                )}
-                {t.sources?.map((s) => (
-                  <a key={s.url} href={s.url} target="_blank" rel="noreferrer">
-                    {s.title} ↗
-                  </a>
-                ))}
-              </div>
+                    {t.sources?.map((s) => (
+                      <a key={s.url} href={s.url} target="_blank" rel="noreferrer" className={`inline-flex items-center gap-1 ${link}`}>
+                        {s.title}
+                        <ExternalLink className="size-3 shrink-0" aria-hidden />
+                      </a>
+                    ))}
+                  </div>
+                </CardContent>
+              </Card>
             </li>
           );
         })}

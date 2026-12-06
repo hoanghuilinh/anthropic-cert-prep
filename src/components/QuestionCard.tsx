@@ -1,10 +1,31 @@
 "use client";
 
 import Link from "next/link";
-import { useState } from "react";
+import { useId, useRef, useState } from "react";
+import {
+  ArrowRight,
+  BookOpen,
+  Bug,
+  Check,
+  ChevronDown,
+  CircleCheck,
+  CircleX,
+  ExternalLink,
+  Highlighter,
+  Languages,
+  Lightbulb,
+  X,
+} from "lucide-react";
 import { TRAP_TAGS, type Domain, type OptionKey, type Question } from "@/lib/types.ts";
 import { GLOSSARY, termsInText } from "@/data/glossary.ts";
 import { getLesson } from "@/data/lessons/index.ts";
+import { cn } from "@/lib/utils.ts";
+import { Badge } from "@/components/ui/badge.tsx";
+import { Button } from "@/components/ui/button.tsx";
+import { Card, CardContent, CardHeader } from "@/components/ui/card.tsx";
+import { Checkbox } from "@/components/ui/checkbox.tsx";
+import { Collapsible, CollapsibleContent, CollapsibleTrigger } from "@/components/ui/collapsible.tsx";
+import { RadioGroup, RadioGroupItem } from "@/components/ui/radio-group.tsx";
 import { RichText, type Mark } from "./RichText.tsx";
 
 const REPO = "https://github.com/hoanghuilinh/anthropic-cert-prep";
@@ -22,6 +43,9 @@ const ID_TITLE: Record<Question["source"], string> = {
 };
 
 const POSITION_LABELS = ["A", "B", "C", "D", "E", "F"] as const;
+const ARROW_KEYS = new Set(["ArrowUp", "ArrowDown", "ArrowLeft", "ArrowRight"]);
+
+export type OptionState = "idle" | "picked" | "correct" | "missed" | "wrong" | "dim";
 
 export function QuestionCard({
   q,
@@ -43,12 +67,15 @@ export function QuestionCard({
    */
   order?: OptionKey[];
 }) {
+  const uid = useId();
   const [picked, setPicked] = useState<OptionKey[]>(review ?? []);
   const [checked, setChecked] = useState(review !== undefined);
   const [hint, setHint] = useState(false);
   /** null = theo thiết lập chung; true/false = bật/tắt riêng cho câu này. */
   const [viOverride, setViOverride] = useState<boolean | null>(null);
   const showVi = viOverride ?? showViGlobal;
+  /** Đang di chuyển bằng phím mũi tên: chỉ đổi lựa chọn, chưa kiểm tra. */
+  const arrowKey = useRef(false);
 
   const isMulti = q.type === "multi";
   const options = order
@@ -59,199 +86,354 @@ export function QuestionCard({
   const correct = picked.length === q.answer.length && q.answer.every((k) => picked.includes(k));
 
   const check = (keys: OptionKey[]) => {
+    if (checked || keys.length === 0) return;
     setChecked(true);
     const ok = keys.length === q.answer.length && q.answer.every((k) => keys.includes(k));
     onAnswered?.(ok, keys);
   };
 
-  const choose = (key: OptionKey) => {
+  const toggle = (key: OptionKey) => {
     if (checked) return;
-    if (isMulti) {
-      setPicked((p) => (p.includes(key) ? p.filter((k) => k !== key) : [...p, key]));
-    } else {
-      setPicked([key]);
-      check([key]);
-    }
+    setPicked((p) => (p.includes(key) ? p.filter((k) => k !== key) : [...p, key]));
+  };
+
+  const stateOf = (key: OptionKey): OptionState => {
+    const isPicked = picked.includes(key);
+    if (!checked) return isPicked ? "picked" : "idle";
+    if (q.answer.includes(key)) return isPicked ? "correct" : "missed";
+    return isPicked ? "wrong" : "dim";
   };
 
   const stemMarks: Mark[] = checked || hint ? q.keywords.map((k, i) => ({ phrase: k.stem, n: i + 1 })) : [];
   const optionMarks: Mark[] = checked ? q.keywords.map((k, i) => ({ phrase: k.option, n: i + 1 })) : [];
 
-  return (
-    <article className="qcard">
-      <header className="qcard-head">
-        <span className="chip">{domain ? domain.name.vi : q.domain}</span>
-        <span className="chip chip-soft">{isMulti ? `Chọn ${q.answer.length} đáp án` : "Chọn 1 đáp án"}</span>
-        <span className="qcard-id" title={ID_TITLE[q.source]}>
-          {q.source === "team" ? `Câu #${q.original?.n}` : q.source === "extra" ? `Sưu tầm #${q.original?.n}` : `AI #${q.id.slice(-3)}`}
+  const optionCards = options.map((o) => {
+    const id = `${uid}-${o.key}`;
+    const state = stateOf(o.key);
+    const isAnswer = q.answer.includes(o.key);
+    return (
+      <OptionCard
+        key={o.key}
+        htmlFor={id}
+        state={state}
+        letter={labelOf(o.key)}
+        square={isMulti}
+        control={
+          isMulti ? (
+            <Checkbox
+              id={id}
+              className="absolute sr-only"
+              checked={picked.includes(o.key)}
+              disabled={checked}
+              onCheckedChange={() => toggle(o.key)}
+            />
+          ) : (
+            <RadioGroupItem
+              id={id}
+              value={o.key}
+              className="absolute sr-only"
+              onClick={() => {
+                if (checked) return;
+                setPicked([o.key]);
+                // Chuột hoặc Space: chọn và kiểm tra ngay. Phím mũi tên: chỉ đổi lựa chọn.
+                if (arrowKey.current) arrowKey.current = false;
+                else check([o.key]);
+              }}
+            />
+          )
+        }
+      >
+        <span className="text-sm text-foreground sm:text-base" lang="en">
+          <RichText text={o.en} marks={isAnswer ? optionMarks : []} />
         </span>
-        <button type="button" className="link-btn" onClick={() => setViOverride(!showVi)}>
-          {showVi ? "Ẩn bản dịch" : "Hiện bản dịch"}
-        </button>
-      </header>
-
-      <div className="stem">
-        <p className="en">
-          <RichText text={q.stem.en} marks={stemMarks} />
-        </p>
-        {showVi && <p className="vi">{q.stem.vi}</p>}
-        {q.steps && (
-          <ol className="steps">
-            {q.steps.map((s, i) => (
-              <li key={i}>
-                <span className="en">
-                  <RichText text={s.en} />
-                </span>
-                {showVi && <span className="vi">{s.vi}</span>}
-              </li>
-            ))}
-          </ol>
+        {showVi && o.vi !== o.en && <span className="text-xs text-muted-foreground sm:text-sm">{o.vi}</span>}
+        {checked && (
+          <span className="mt-1 text-sm text-muted-foreground">
+            <strong className="font-medium text-foreground">{isAnswer ? "Vì sao đúng: " : "Vì sao sai: "}</strong>
+            {o.why.replace(/^(Đúng|Sai)\.\s*/, "")}
+          </span>
         )}
-      </div>
+      </OptionCard>
+    );
+  });
 
-      {!checked && q.keywords.length > 0 && (
-        <button type="button" className="link-btn hint-btn" onClick={() => setHint((h) => !h)}>
-          {hint ? "Ẩn gợi ý từ khoá" : "Gợi ý: gạch chân từ khoá trong đề"}
-        </button>
-      )}
+  return (
+    <Card>
+      <CardHeader className="flex flex-wrap items-center gap-2">
+        <Badge variant="secondary">{domain ? domain.name.vi : q.domain}</Badge>
+        <Badge variant="outline">{isMulti ? `Chọn ${q.answer.length} đáp án` : "Chọn 1 đáp án"}</Badge>
+        <Badge variant="outline" className="tabular-nums" title={ID_TITLE[q.source]}>
+          {q.source === "team" ? `Câu #${q.original?.n}` : q.source === "extra" ? `Sưu tầm #${q.original?.n}` : `AI #${q.id.slice(-3)}`}
+        </Badge>
+        <Button variant="ghost" size="sm" className="ml-auto" onClick={() => setViOverride(!showVi)} aria-pressed={showVi}>
+          <Languages data-icon="inline-start" aria-hidden />
+          {showVi ? "Ẩn bản dịch" : "Hiện bản dịch"}
+        </Button>
+      </CardHeader>
 
-      <ul className="options">
-        {options.map((o) => {
-          const isPicked = picked.includes(o.key);
-          const isAnswer = q.answer.includes(o.key);
-          const state = checked ? (isAnswer ? "is-correct" : isPicked ? "is-wrong" : "is-dim") : isPicked ? "is-picked" : "";
-          return (
-            <li key={o.key}>
-              <button
-                type="button"
-                className={`option ${state}`}
-                onClick={() => choose(o.key)}
-                aria-pressed={isPicked}
-                disabled={checked}
-              >
-                <span className={`option-key${isMulti ? " is-square" : ""}`}>{labelOf(o.key)}</span>
-                <span className="option-body">
-                  <span className="en">
-                    <RichText text={o.en} marks={isAnswer ? optionMarks : []} />
-                  </span>
-                  {showVi && o.vi !== o.en && <span className="vi">{o.vi}</span>}
-                  {checked && (
-                    <span className="why">
-                      <strong>{isAnswer ? "Vì sao đúng: " : "Vì sao sai: "}</strong>
-                      {o.why.replace(/^(Đúng|Sai)\.\s*/, "")}
-                    </span>
-                  )}
-                </span>
-              </button>
-            </li>
-          );
-        })}
-      </ul>
-
-      {isMulti && !checked && (
-        <button type="button" className="btn" disabled={picked.length === 0} onClick={() => check(picked)}>
-          Kiểm tra
-        </button>
-      )}
-
-      {checked && (
-        <section className={`result ${correct ? "is-correct" : "is-wrong"}`} aria-live="polite">
-          <p className="result-title">
-            {correct
-              ? "Chính xác!"
-              : picked.length === 0
-                ? `Bỏ trống. Đáp án: ${answerLabels}`
-                : `Chưa đúng. Đáp án: ${answerLabels}`}
-          </p>
-
-          <dl className="result-grid">
-            {q.asks && (
-              <>
-                <dt>Đề hỏi gì</dt>
-                <dd>{q.asks}</dd>
-              </>
-            )}
-
-            {q.keywords.length > 0 && (
-              <>
-                <dt>Từ khoá tín hiệu</dt>
-                <dd>
-                  <ul className="kw-pairs">
-                    {q.keywords.map((k, i) => (
-                      <li key={i}>
-                        <span className="kw-n-dot">{i + 1}</span>
-                        <em>{k.stem}</em> <span aria-hidden>→</span> <em>{k.option}</em>
-                      </li>
-                    ))}
-                  </ul>
-                </dd>
-              </>
-            )}
-
-            {q.trapTags.length > 0 && (
-              <>
-                <dt>Kiểu bẫy</dt>
-                <dd className="traps">
-                  {q.trapTags.map((t) => (
-                    <span key={t} className="chip chip-warn">
-                      {TRAP_TAGS[t]}
-                    </span>
-                  ))}
-                </dd>
-              </>
-            )}
-          </dl>
-
-          {q.tip && (
-            <div className="tip">
-              <strong>Mẹo nhớ</strong>
-              <p>{q.tip}</p>
-            </div>
+      <CardContent className="flex flex-col gap-5">
+        <div className="flex flex-col gap-2">
+          <QuestionStem q={q} showVi={showVi} marks={stemMarks} />
+          {!checked && q.keywords.length > 0 && (
+            <Button variant="ghost" size="sm" className="self-start" aria-pressed={hint} onClick={() => setHint((h) => !h)}>
+              <Highlighter data-icon="inline-start" aria-hidden />
+              {hint ? "Ẩn gợi ý từ khoá" : "Gợi ý: gạch chân từ khoá trong đề"}
+            </Button>
           )}
+        </div>
 
-          <QuestionTerms q={q} />
+        {isMulti ? (
+          <div role="group" aria-label={`Đáp án, chọn ${q.answer.length}`} className="flex flex-col gap-3">
+            {optionCards}
+          </div>
+        ) : (
+          <RadioGroup
+            aria-label="Đáp án"
+            value={picked[0] ?? ""}
+            disabled={checked}
+            className="flex flex-col gap-3"
+            onKeyDown={(e) => {
+              if (ARROW_KEYS.has(e.key)) arrowKey.current = true;
+              if (e.key === "Enter") check(picked);
+            }}
+            onKeyUp={() => {
+              arrowKey.current = false;
+            }}
+          >
+            {optionCards}
+          </RadioGroup>
+        )}
 
-          {q.original?.explanationEn && (
-            <details className="original-expl">
-              <summary>Giải thích gốc (tiếng Anh)</summary>
-              <p lang="en">{q.original.explanationEn.replace(/\*\*/g, "")}</p>
-              {q.original.notes?.map((n) => (
-                <p key={n} className="muted small">
+        {!checked && (isMulti || picked.length > 0) && (
+          <Button size="lg" className="self-start" disabled={picked.length === 0} onClick={() => check(picked)}>
+            Kiểm tra
+          </Button>
+        )}
+
+        {checked && (
+          <section aria-live="polite" className="flex flex-col gap-4 rounded-2xl bg-muted/50 p-4 text-sm">
+            <p className={cn("m-0 flex items-center gap-2 text-base font-semibold", correct ? "text-success" : "text-destructive")}>
+              {correct ? <CircleCheck className="size-5" aria-hidden /> : <CircleX className="size-5" aria-hidden />}
+              {correct
+                ? "Chính xác!"
+                : picked.length === 0
+                  ? `Bỏ trống. Đáp án: ${answerLabels}`
+                  : `Chưa đúng. Đáp án: ${answerLabels}`}
+            </p>
+
+            <dl className="m-0 grid gap-x-4 gap-y-3 sm:grid-cols-[8rem_1fr]">
+              {q.asks && (
+                <>
+                  <dt className="font-medium text-muted-foreground">Đề hỏi gì</dt>
+                  <dd className="m-0">{q.asks}</dd>
+                </>
+              )}
+
+              {q.keywords.length > 0 && (
+                <>
+                  <dt className="font-medium text-muted-foreground">Từ khoá tín hiệu</dt>
+                  <dd className="m-0">
+                    <ul className="m-0 flex list-none flex-col gap-2 p-0">
+                      {q.keywords.map((k, i) => (
+                        <li key={i} className="flex flex-wrap items-center gap-x-2 gap-y-1">
+                          <span className="flex size-5 shrink-0 items-center justify-center rounded-full bg-primary text-xs font-semibold text-primary-foreground">
+                            {i + 1}
+                          </span>
+                          <em lang="en">{k.stem}</em>
+                          <ArrowRight className="size-4 text-muted-foreground" aria-label="dẫn tới" />
+                          <em lang="en">{k.option}</em>
+                        </li>
+                      ))}
+                    </ul>
+                  </dd>
+                </>
+              )}
+
+              {q.trapTags.length > 0 && (
+                <>
+                  <dt className="font-medium text-muted-foreground">Kiểu bẫy</dt>
+                  <dd className="m-0 flex flex-wrap gap-2">
+                    {q.trapTags.map((t) => (
+                      <Badge key={t} variant="outline">
+                        {TRAP_TAGS[t]}
+                      </Badge>
+                    ))}
+                  </dd>
+                </>
+              )}
+            </dl>
+
+            {q.tip && (
+              <div className="flex gap-3 rounded-xl border bg-card p-3">
+                <Lightbulb className="mt-0.5 size-4 shrink-0 text-muted-foreground" aria-hidden />
+                <div className="flex flex-col gap-1">
+                  <strong className="font-medium">Mẹo nhớ</strong>
+                  <p className="m-0">{q.tip}</p>
+                </div>
+              </div>
+            )}
+
+            <QuestionTerms q={q} />
+
+            {q.original?.explanationEn && (
+              <Collapsible className="flex flex-col gap-2">
+                <CollapsibleTrigger asChild>
+                  <Button variant="ghost" size="sm" className="group self-start">
+                    <ChevronDown data-icon="inline-start" className="transition-transform group-data-[state=open]:rotate-180" aria-hidden />
+                    Giải thích gốc (tiếng Anh)
+                  </Button>
+                </CollapsibleTrigger>
+                <CollapsibleContent className="flex flex-col gap-2">
+                  <p className="m-0 leading-relaxed" lang="en">
+                    {q.original.explanationEn.replace(/\*\*/g, "")}
+                  </p>
+                  {q.original.notes?.map((n) => (
+                    <p key={n} className="m-0 text-xs text-muted-foreground">
+                      Ghi chú: {n}
+                    </p>
+                  ))}
+                </CollapsibleContent>
+              </Collapsible>
+            )}
+            {!q.original?.explanationEn &&
+              q.original?.notes?.map((n) => (
+                <p key={n} className="m-0 text-xs text-muted-foreground">
                   Ghi chú: {n}
                 </p>
               ))}
-            </details>
-          )}
-          {!q.original?.explanationEn && q.original?.notes?.map((n) => (
-            <p key={n} className="muted small">
-              Ghi chú: {n}
-            </p>
-          ))}
 
-          {q.sources && q.sources.length > 0 && (
-            <div className="sources">
-              <strong>Tài liệu chính thức</strong>
-              <ul>
-                {q.sources.map((s) => (
-                  <li key={s.url}>
-                    <a href={s.url} target="_blank" rel="noreferrer">
-                      {s.title}
-                    </a>
-                  </li>
-                ))}
-              </ul>
+            {q.sources && q.sources.length > 0 && (
+              <div className="flex flex-col gap-2">
+                <strong className="font-medium">Tài liệu chính thức</strong>
+                <ul className="m-0 flex list-none flex-col gap-1 p-0">
+                  {q.sources.map((s) => (
+                    <li key={s.url}>
+                      <a
+                        href={s.url}
+                        target="_blank"
+                        rel="noreferrer"
+                        className="inline-flex items-center gap-1.5 text-foreground underline underline-offset-4"
+                      >
+                        {s.title}
+                        <ExternalLink className="size-4 shrink-0 text-muted-foreground" aria-hidden />
+                      </a>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            )}
+
+            <div className="flex flex-wrap gap-2">
+              <Button variant="outline" size="sm" asChild>
+                <Link href={`/lessons/${q.cert.toLowerCase()}/${q.lessonRef}`}>
+                  <BookOpen data-icon="inline-start" aria-hidden />
+                  Học lại bài: {getLesson(q.lessonRef)?.title ?? q.lessonRef}
+                </Link>
+              </Button>
+              <Button variant="ghost" size="sm" asChild>
+                <a href={reportUrl(q)} target="_blank" rel="noreferrer">
+                  <Bug data-icon="inline-start" aria-hidden />
+                  Báo lỗi câu này
+                </a>
+              </Button>
             </div>
-          )}
+          </section>
+        )}
+      </CardContent>
+    </Card>
+  );
+}
 
-          <div className="result-links">
-            <Link href={`/lessons/${q.cert.toLowerCase()}/${q.lessonRef}`}>Học lại bài: {getLesson(q.lessonRef)?.title ?? q.lessonRef}</Link>
-            <a href={reportUrl(q)} target="_blank" rel="noreferrer">
-              Báo lỗi câu này
-            </a>
-          </div>
-        </section>
+const CARD_STATE: Record<OptionState, string> = {
+  idle: "cursor-pointer hover:bg-muted/50",
+  picked: "cursor-pointer border-primary bg-primary/5",
+  correct: "border-success bg-success/10",
+  missed: "border-dashed border-success",
+  wrong: "border-destructive bg-destructive/10",
+  dim: "opacity-70",
+};
+
+const LETTER_STATE: Record<OptionState, string> = {
+  idle: "border-border text-muted-foreground",
+  picked: "border-primary bg-primary text-primary-foreground",
+  correct: "border-success bg-success text-success-foreground",
+  missed: "border-success text-success",
+  wrong: "border-destructive text-destructive",
+  dim: "border-border text-muted-foreground",
+};
+
+const STATE_TEXT: Partial<Record<OptionState, string>> = {
+  correct: "Bạn chọn, đúng",
+  missed: "Đáp án đúng, bạn chưa chọn",
+  wrong: "Bạn chọn, sai",
+};
+
+/** Đề (tiếng Anh, bản dịch, các bước nếu là câu sắp xếp). */
+export function QuestionStem({ q, showVi, marks = [] }: { q: Question; showVi: boolean; marks?: Mark[] }) {
+  return (
+    <>
+      <p className="m-0 text-base leading-relaxed font-medium sm:text-lg" lang="en">
+        <RichText text={q.stem.en} marks={marks} />
+      </p>
+      {showVi && <p className="m-0 text-sm leading-relaxed text-muted-foreground sm:text-base">{q.stem.vi}</p>}
+      {q.steps && (
+        <ol className="m-0 flex list-decimal flex-col gap-1 pl-6 text-sm sm:text-base">
+          {q.steps.map((s, i) => (
+            <li key={i}>
+              <span className="block" lang="en">
+                <RichText text={s.en} />
+              </span>
+              {showVi && <span className="block text-xs text-muted-foreground sm:text-sm">{s.vi}</span>}
+            </li>
+          ))}
+        </ol>
       )}
-    </article>
+    </>
+  );
+}
+
+/** Một ô đáp án: cả ô là label của control (ẩn), chữ cái A/B/C/D thể hiện trạng thái. */
+export function OptionCard({
+  htmlFor,
+  state,
+  letter,
+  square,
+  control,
+  children,
+}: {
+  htmlFor: string;
+  state: OptionState;
+  letter: string;
+  square: boolean;
+  control: React.ReactNode;
+  children: React.ReactNode;
+}) {
+  const stateText = STATE_TEXT[state];
+  return (
+    <label
+      htmlFor={htmlFor}
+      className={cn(
+        "relative flex items-start gap-3 rounded-2xl border bg-card p-4 text-left transition-colors",
+        "has-[:focus-visible]:border-ring has-[:focus-visible]:ring-3 has-[:focus-visible]:ring-ring/30",
+        CARD_STATE[state],
+      )}
+    >
+      {control}
+      <span
+        aria-hidden
+        className={cn(
+          "flex size-6 shrink-0 items-center justify-center border text-xs font-semibold transition-colors",
+          square ? "rounded-md" : "rounded-full",
+          LETTER_STATE[state],
+        )}
+      >
+        {letter}
+      </span>
+      <span className="flex min-w-0 flex-1 flex-col gap-1">{children}</span>
+      {(state === "correct" || state === "missed") && <Check className="size-4 shrink-0 text-success" aria-hidden />}
+      {state === "wrong" && <X className="size-4 shrink-0 text-destructive" aria-hidden />}
+      {stateText && <span className="sr-only">{stateText}</span>}
+    </label>
   );
 }
 
@@ -261,13 +443,15 @@ function QuestionTerms({ q }: { q: Question }) {
   const terms = GLOSSARY.filter((t) => ids.has(t.id));
   if (!terms.length) return null;
   return (
-    <div className="q-terms">
-      <strong>Thuật ngữ trong câu</strong>
-      <div>
+    <div className="flex flex-col gap-2">
+      <strong className="font-medium">Thuật ngữ trong câu</strong>
+      <div className="flex flex-wrap gap-2">
         {terms.map((t) => (
-          <Link key={t.id} href={`/glossary/${q.cert.toLowerCase()}#${t.id}`} className="chip chip-soft">
-            {t.term}
-          </Link>
+          <Badge key={t.id} variant="outline" asChild>
+            <Link href={`/glossary/${q.cert.toLowerCase()}#${t.id}`} className="no-underline">
+              {t.term}
+            </Link>
+          </Badge>
         ))}
       </div>
     </div>
