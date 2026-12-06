@@ -9,6 +9,7 @@
     },
     "cert": "CCAO-F",
     "domain": "responsible-governance",
+    "skill": "use-case-appropriateness",
     "type": "single",
     "stem": {
       "en": "A hiring manager wants Claude to score incoming job applications and automatically email rejections to any candidate who scores below a cutoff. What change would make this use of Claude appropriate?",
@@ -73,6 +74,7 @@
     },
     "cert": "CCAO-F",
     "domain": "task-prompting",
+    "skill": "prompt-construction",
     "type": "single",
     "stem": {
       "en": "A retail cooperative is investigating why its Claude requests often produce vague, off-target writing.\n\nWhich prompt habit most directly explains that failure pattern?",
@@ -144,6 +146,7 @@
     },
     "cert": "CCAO-F",
     "domain": "output-quality",
+    "skill": "output-adaptation",
     "type": "single",
     "stem": {
       "en": "A volunteer coordinator asks Claude to draw a shift-handover diagram, and Claude shows it inline in the chat. The coordinator wants to share the diagram with volunteers next month and keep refining it. What should the coordinator do?",
@@ -215,6 +218,7 @@
     },
     "cert": "CCAO-F",
     "domain": "config-knowledge",
+    "skill": "persistent-instructions",
     "type": "single",
     "stem": {
       "en": "A consultant wants Claude to keep every response concise across all of their chats. For one client, Claude must also apply that client's risk-rating framework, which must never appear in work for other clients.\n\nWhich configuration BEST meets both needs?",
@@ -289,6 +293,7 @@
     },
     "cert": "CCAO-F",
     "domain": "workflow-design",
+    "skill": "delegation-redesign",
     "type": "single",
     "stem": {
       "en": "You are a learning designer using Claude to develop a new induction module.\n\nWhich is the correct order of steps?",
@@ -365,6 +370,7 @@
     },
     "cert": "CCAO-F",
     "domain": "config-knowledge",
+    "skill": "project-configuration",
     "type": "single",
     "stem": {
       "en": "An analyst on a Pro plan keeps more than thirty industry reports in a Project's knowledge base. In every new chat, when she asks about a topic that one specific report covers, Claude's answer draws on other reports and misses that one. What should she try first?",
@@ -433,6 +439,7 @@
     },
     "cert": "CCAO-F",
     "domain": "capability-selection",
+    "skill": "capability-selection",
     "type": "single",
     "stem": {
       "en": "A coordinator writing one email needs a single current fact: the published deadline for a city permit application, which the city changed this year. Which Claude feature fits this lookup best?",
@@ -511,6 +518,7 @@
     },
     "cert": "CCAO-F",
     "domain": "output-quality",
+    "skill": "hallucination-verification",
     "type": "single",
     "stem": {
       "en": "A recruiter asked Claude to draft a shortlisting rationale for a graduate programme. The draft notes that applicants from two named universities \"tend to be stronger communicators\". Which response from the recruiter is most appropriate?",
@@ -572,6 +580,7 @@
     },
     "cert": "CCAO-F",
     "domain": "config-knowledge",
+    "skill": "config-lifecycle",
     "type": "single",
     "stem": {
       "en": "A benefits Project still contains last year's eligibility rules and provider list. New guidance for this plan year has been approved, but employees report that Claude keeps returning outdated answers from the Project.\n\nWhich is the correct order of steps for the Project owner?",
@@ -663,6 +672,7 @@
     },
     "cert": "CCAO-F",
     "domain": "task-prompting",
+    "skill": "prompt-construction",
     "type": "single",
     "stem": {
       "en": "A theatre director gives you a note saying, \"Help us with next season.\" You are turning the vague request into a structured Claude prompt for a planning brief.\n\nWhich is the correct order of prompt-construction steps?",
@@ -751,6 +761,7 @@
     },
     "cert": "CCAO-F",
     "domain": "responsible-governance",
+    "skill": "policy-diligence",
     "type": "multi",
     "stem": {
       "en": "A people-operations team is reviewing ethical risks in a Claude-supported workflow.\n\nWhich two issues deserve the highest priority because of their potential effect on employees? (Select two)",
@@ -833,6 +844,7 @@
     },
     "cert": "CCAO-F",
     "domain": "output-quality",
+    "skill": "fitness-for-purpose",
     "type": "single",
     "stem": {
       "en": "An associate asks Claude to turn their own meeting notes into an action list of tasks, owners, and due dates. The associate will use the list personally to follow up, and nothing in it involves an external or high-impact decision.\n\nWhat level of human review is appropriate?",
@@ -907,6 +919,7 @@
     },
     "cert": "CCAO-F",
     "domain": "output-quality",
+    "skill": "fitness-for-purpose",
     "type": "single",
     "stem": {
       "en": "A recurring Claude workflow began giving outdated shipping guidance right after an approved policy change. The prompt is clear and unchanged, and the workflow worked reliably before. The owner wants to find the root cause before changing models or prompts.\n\nWhich is the correct order of investigation and repair?",
@@ -996,6 +1009,7 @@
     },
     "cert": "CCAO-F",
     "domain": "capability-selection",
+    "skill": "context-memory",
     "type": "multi",
     "stem": {
       "en": "Which TWO statements accurately describe how length limits work in a long Claude conversation? (Select TWO.)",
@@ -1069,6 +1083,7 @@
     },
     "cert": "CCAO-F",
     "domain": "workflow-design",
+    "skill": "repeatable-workflows",
     "type": "multi",
     "stem": {
       "en": "A team spends two days each month preparing a supplier review from email updates, spreadsheet metrics, contract notes, and public risk news. Conflicting figures need owner confirmation, and executives receive a reviewed briefing. The team plans to use Cowork to cut preparation time.\n\nWhich two redesign choices are BEST? (Select two)",

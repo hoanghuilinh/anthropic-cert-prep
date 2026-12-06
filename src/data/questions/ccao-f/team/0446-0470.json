@@ -9,6 +9,7 @@
     },
     "cert": "CCAO-F",
     "domain": "config-knowledge",
+    "skill": "project-configuration",
     "type": "single",
     "stem": {
       "en": "A regional sports association needs a long-running Claude workspace for several coordinators. Across separate chats, they will consult an approved event handbook, accessibility guide, and safety FAQ, and follow the same recurring instructions.\n\nWhich feature is designed for this combination?",
@@ -80,6 +81,7 @@
     },
     "cert": "CCAO-F",
     "domain": "output-quality",
+    "skill": "review-depth",
     "type": "single",
     "stem": {
       "en": "A membership-services associate is triaging Claude-generated drafts for review.\n\nWhich case most clearly increases the impact of an error and supports escalation before external use?",
@@ -154,6 +156,7 @@
     },
     "cert": "CCAO-F",
     "domain": "workflow-design",
+    "skill": "delegation-redesign",
     "type": "single",
     "stem": {
       "en": "A community-engagement officer has to plan a six-week public consultation and has a clear brief: objectives, constraints and a stakeholder list.\n\nWhich use of Claude best supports the planning?",
@@ -213,6 +216,7 @@
     },
     "cert": "CCAO-F",
     "domain": "task-prompting",
+    "skill": "task-decomposition",
     "type": "single",
     "stem": {
       "en": "A communications specialist must analyze 400 resident survey responses about a planned road closure and then draft a short community announcement for the local newsletter. The analysis will decide which resident concerns the announcement addresses.\n\nWhich prompting approach BEST fits these two tasks?",
@@ -285,6 +289,7 @@
     },
     "cert": "CCAO-F",
     "domain": "responsible-governance",
+    "skill": "data-protection",
     "type": "multi",
     "stem": {
       "en": "A housing cooperative has approved connections to its shared project workspace and public reference library. Personnel and payroll systems require separate review that has not occurred, and personal mixed-use storage is outside the approved scope.\n\nWhich two proposed connector setups fit these rules? (Select two)",
@@ -368,6 +373,7 @@
     },
     "cert": "CCAO-F",
     "domain": "workflow-design",
+    "skill": "delegation-redesign",
     "type": "single",
     "stem": {
       "en": "A warehouse supervisor wants Claude to turn approved procedure notes into a draft safety checklist. The supervisor will review and test the checklist on the floor before anyone uses it, and no personal data is involved.\n\nIs this an appropriate use of Claude?",
@@ -442,6 +448,7 @@
     },
     "cert": "CCAO-F",
     "domain": "config-knowledge",
+    "skill": "project-configuration",
     "type": "single",
     "stem": {
       "en": "A grants officer prepares a similar assessment report every fortnight using the same scoring rubric and report template.\n\nWhich Claude feature best fits this pattern of work?",
@@ -500,6 +507,7 @@
     },
     "cert": "CCAO-F",
     "domain": "output-quality",
+    "skill": "output-adaptation",
     "type": "single",
     "stem": {
       "en": "An event planner asks Claude to compare four catering suppliers on price, menus, and reliability. Claude replies with long paragraphs, so it is hard to see which supplier leads on each criterion. What should the planner request?",
@@ -568,6 +576,7 @@
     },
     "cert": "CCAO-F",
     "domain": "responsible-governance",
+    "skill": "policy-diligence",
     "type": "single",
     "stem": {
       "en": "A new AI policy says a Project may be shared only with specific colleagues, never organization-wide. Teams still need to share Projects with specific colleagues every day. Which setting change should the workspace Owner make?",
@@ -636,6 +645,7 @@
     },
     "cert": "CCAO-F",
     "domain": "output-quality",
+    "skill": "fitness-for-purpose",
     "type": "single",
     "stem": {
       "en": "Claude recommends Vendor A for a software purchase. Its own comparison table rates Vendor B higher on cost, implementation time, security, and support, and the recommendation gives no weighting or exception that explains the choice.\n\nWhat is the MOST important evaluation finding?",
@@ -708,6 +718,7 @@
     },
     "cert": "CCAO-F",
     "domain": "output-quality",
+    "skill": "hallucination-verification",
     "type": "single",
     "stem": {
       "en": "A contracts administrator at a construction company uploads a subcontract and asks Claude to draft a termination notice to a roofing subcontractor. The draft is clear and polite. It states a 14-day notice period under \"clause 18.4\". She opens the subcontract: there is no clause 18.4, and clause 16 gives 14 or 30 days depending on the type of breach. The signed letter will be legally binding. Which action should she take with the draft?",
@@ -772,6 +783,7 @@
     },
     "cert": "CCAO-F",
     "domain": "workflow-design",
+    "skill": "delegation-redesign",
     "type": "single",
     "stem": {
       "en": "A transport cooperative asks a Claude associate to help design a simpler passenger-information process.\n\nWhich solution-design activity should the associate perform first?",
@@ -846,6 +858,7 @@
     },
     "cert": "CCAO-F",
     "domain": "responsible-governance",
+    "skill": "policy-diligence",
     "type": "single",
     "stem": {
       "en": "A program director at a scholarship foundation compares last cycle's Claude use with the AI policy. The policy requires a program officer to review every applicant letter drafted with Claude and requires each letter to say that AI assisted. All 60 feedback letters were reviewed and edited by an officer, but none carried the statement. Officers say their edits make the letters their own work. Which action should the director take to close this gap?",
@@ -910,6 +923,7 @@
     },
     "cert": "CCAO-F",
     "domain": "capability-selection",
+    "skill": "context-memory",
     "type": "multi",
     "stem": {
       "en": "A long project-planning conversation now contains outdated scope assumptions, later corrections, and conflicting deadlines from several stakeholders. The team needs a revised schedule built only on verified current information, because it will drive resource commitments across teams.\n\nWhich two actions BEST reset Claude for reliable planning? (Select two)",
@@ -993,6 +1007,7 @@
     },
     "cert": "CCAO-F",
     "domain": "output-quality",
+    "skill": "output-adaptation",
     "type": "single",
     "stem": {
       "en": "An associate drafted a report with Claude in an artifact. Reviewers approved every section except one, which they said is too technical for the community board. What is the most efficient way to fix this?",
@@ -1060,6 +1075,7 @@
     },
     "cert": "CCAO-F",
     "domain": "responsible-governance",
+    "skill": "policy-diligence",
     "type": "single",
     "stem": {
       "en": "A Claude-generated internal note may repeat a restricted funding figure that should not appear in this output. The note has not been shared. The organization's policy requires reporting suspected restricted-data reproduction even before external disclosure.\n\nWhat should the associate do immediately?",
@@ -1132,6 +1148,7 @@
     },
     "cert": "CCAO-F",
     "domain": "output-quality",
+    "skill": "fitness-for-purpose",
     "type": "single",
     "stem": {
       "en": "An institution wants to know whether Claude can turn representative course feedback into useful improvement briefs. Results will decide whether the institution-wide review process changes next term, and faculty want evidence before anything is replaced.\n\nWhich initial approach is BEST?",
@@ -1204,6 +1221,7 @@
     },
     "cert": "CCAO-F",
     "domain": "capability-selection",
+    "skill": "context-memory",
     "type": "multi",
     "stem": {
       "en": "A program manager finds stale work context in Claude's editable Memory. The manager wants to retain useful continuity while updating the outdated details and preserving a record before making changes.\n\nWhich two actions fit? (Select two)",
@@ -1289,6 +1307,7 @@
     },
     "cert": "CCAO-F",
     "domain": "workflow-design",
+    "skill": "repeatable-workflows",
     "type": "single",
     "stem": {
       "en": "You are introducing Claude into a weekly regional museum acquisitions-summary process. Curators will retain responsibility for the final recommendations.\n\nWhich is the correct order of workflow-integration steps?",
@@ -1377,6 +1396,7 @@
     },
     "cert": "CCAO-F",
     "domain": "config-knowledge",
+    "skill": "project-configuration",
     "type": "single",
     "stem": {
       "en": "A shared Project holds 70 files with vague names, duplicate procedures, expired policies, and mixed regional versions. Claude often retrieves the wrong guidance, and staff in two regions have received answers based on the other region's rules.\n\nWhich action is BEST?",
@@ -1449,6 +1469,7 @@
     },
     "cert": "CCAO-F",
     "domain": "config-knowledge",
+    "skill": "project-configuration",
     "type": "single",
     "stem": {
       "en": "A consultant's firm has a multi-step report-formatting procedure that the firm revises several times a year. She needs Claude to apply the procedure consistently in five separate client Projects. Where should she configure the procedure?",
@@ -1517,6 +1538,7 @@
     },
     "cert": "CCAO-F",
     "domain": "task-prompting",
+    "skill": "task-decomposition",
     "type": "single",
     "stem": {
       "en": "An education charity needs an annual report combining fundraising, program delivery, and participant outcomes. Each area has separate sources and owners, and the executive summary must integrate the verified findings.\n\nWhich decomposition approach best supports this work?",
@@ -1589,6 +1611,7 @@
     },
     "cert": "CCAO-F",
     "domain": "output-quality",
+    "skill": "hallucination-verification",
     "type": "multi",
     "stem": {
       "en": "A project manager at a commercial construction firm used Claude to draft a change-order letter from an uploaded cost spreadsheet and the signed contract. Claude wrote the three cost totals in its reply without running any calculation on the file, and the letter quotes clause 14.2 on delay costs. The site team read an internal version quickly last week and raised no concerns. The firm's contracts manager, who reviews outgoing contract correspondence, has not yet seen the letter. The client will sign the change order based on this letter. Which two actions should the project manager take before the letter is sent? (Select TWO.)",
@@ -1668,6 +1691,7 @@
     },
     "cert": "CCAO-F",
     "domain": "capability-selection",
+    "skill": "capability-selection",
     "type": "multi",
     "stem": {
       "en": "An educator uses Claude Research to prepare guidance for students on an admissions policy that changed this month. The draft cites several secondary articles, and two of them give different effective dates for the new requirements.\n\nWhich two validation actions are MOST appropriate before sharing the guidance? (Select two)",
@@ -1751,6 +1775,7 @@
     },
     "cert": "CCAO-F",
     "domain": "responsible-governance",
+    "skill": "data-protection",
     "type": "single",
     "stem": {
       "en": "An organization permits Claude for internal drafting but prohibits entering unreleased financial results. A project manager has just received this quarter's unreleased results and needs to build a board presentation from them by tomorrow.\n\nWhat is the MOST appropriate action?",

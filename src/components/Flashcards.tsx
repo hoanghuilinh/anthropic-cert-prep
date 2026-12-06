@@ -3,7 +3,7 @@
 import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
 import { BookA, ChevronLeft, ChevronRight, Grid3x3, Shuffle } from "lucide-react";
-import type { GlossaryTerm } from "@/data/glossary.ts";
+import { EXTENDED_LABEL, type GlossaryTerm } from "@/data/glossary.ts";
 import { readJSON, writeJSON } from "@/lib/kv.ts";
 import { useStoredState } from "@/lib/storage.ts";
 import { SORTED_TERMS, WEAK_FILTER } from "@/lib/terms.ts";
@@ -297,9 +297,11 @@ export function Flashcards({ cert }: { cert: Cert }) {
             aria-label={flipped ? "Mặt sau của thẻ, bấm để lật lại" : "Mặt trước của thẻ, bấm để lật"}
             className="relative flex min-h-64 w-full touch-pan-y flex-col items-center justify-center gap-4 rounded-3xl bg-card px-6 pt-10 pb-6 text-center shadow-sm ring-1 ring-foreground/5 outline-none transition-colors hover:bg-muted/30 focus-visible:ring-3 focus-visible:ring-ring/30 dark:ring-foreground/10"
           >
-            {(!validDomain || validDomain === WEAK_FILTER) && (
+            {(!validDomain || validDomain === WEAK_FILTER || t.extended) && (
               <span className="absolute top-4 right-5 left-5 truncate text-left text-xs text-muted-foreground">
-                {domainName(t.domain)}
+                {[!validDomain || validDomain === WEAK_FILTER ? domainName(t.domain) : null, t.extended ? EXTENDED_LABEL : null]
+                  .filter(Boolean)
+                  .join(" · ")}
               </span>
             )}
             {showTerm ? (

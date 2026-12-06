@@ -6,13 +6,14 @@ import { PROJECTS_SKILLS } from "./projects-skills.ts";
 import { PROMPTING } from "./prompting.ts";
 import { RELIABILITY } from "./reliability.ts";
 import type { Lesson } from "./types.ts";
+import { V11_LESSONS } from "./v11.ts";
 
 export type { Lesson };
 
 const DOMAIN_ORDER = CERTS[0].domains.map((d) => d.id);
 
 /** Bài học CCAO-F, xếp theo thứ tự domain trong certs.ts (sort ổn định); phần đào sâu ghép theo slug. */
-export const LESSONS: Lesson[] = [...PROMPTING, ...RELIABILITY, ...FEATURES, ...MODELS_CONTEXT, ...AI_FLUENCY, ...PROJECTS_SKILLS, ...RESPONSIBLE_USE]
+export const LESSONS: Lesson[] = [...PROMPTING, ...RELIABILITY, ...FEATURES, ...MODELS_CONTEXT, ...AI_FLUENCY, ...PROJECTS_SKILLS, ...RESPONSIBLE_USE, ...V11_LESSONS]
   .map((l) => (DEPTH[l.slug] ? { ...l, depth: DEPTH[l.slug] } : l))
   .sort((a, b) => DOMAIN_ORDER.indexOf(a.domain) - DOMAIN_ORDER.indexOf(b.domain));
 

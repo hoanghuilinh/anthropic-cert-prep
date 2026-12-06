@@ -3,6 +3,7 @@
     "id": "ccao-f-ai-002",
     "cert": "CCAO-F",
     "domain": "output-quality",
+    "skill": "hallucination-verification",
     "type": "single",
     "stem": {
       "en": "An HR team uploads its leave policy and asks Claude questions about it. Sometimes Claude gives answers that are not in the policy. The team wants answers based only on the document. Which instruction best reduces this problem?",
@@ -66,6 +67,7 @@
     "id": "ccao-f-ai-004",
     "cert": "CCAO-F",
     "domain": "output-quality",
+    "skill": "review-depth",
     "type": "single",
     "stem": {
       "en": "A sales manager uses Claude to draft a client proposal that includes pricing figures and claims about a competitor. The proposal will be sent to the client under the manager's name. What is the most responsible next step?",
@@ -129,6 +131,7 @@
     "id": "ccao-f-ai-017",
     "cert": "CCAO-F",
     "domain": "output-quality",
+    "skill": "output-adaptation",
     "type": "single",
     "stem": {
       "en": "A trainer asks Claude to build a one-page interactive quiz she can preview, adjust through follow-up messages, and share with colleagues. In which form should Claude produce it?",
@@ -187,6 +190,7 @@
     "id": "ccao-f-ai-018",
     "cert": "CCAO-F",
     "domain": "output-quality",
+    "skill": "hallucination-verification",
     "type": "multi",
     "stem": {
       "en": "A museum educator is checking a Claude-written exhibit label before it is printed. Which TWO observations are the strongest warning signs that the label may include invented facts? (Choose two.)",
@@ -256,6 +260,7 @@
     "id": "ccao-f-ai-019",
     "cert": "CCAO-F",
     "domain": "output-quality",
+    "skill": "hallucination-verification",
     "type": "single",
     "stem": {
       "en": "A product owner types: \"Explain why customers love our new pricing page,\" and attaches 60 pieces of customer feedback. Claude lists many reasons customers like it. The owner must report honestly to leadership. What is the best follow-up?",
@@ -315,6 +320,7 @@
     "id": "ccao-f-ai-020",
     "cert": "CCAO-F",
     "domain": "output-quality",
+    "skill": "hallucination-verification",
     "type": "single",
     "stem": {
       "en": "Claude summarized a 40-page safety standard into an operating procedure. A supervisor noticed one mandatory inspection step was missing and suspects other required items may be absent too. What is the most reliable way to check the procedure?",
@@ -374,6 +380,7 @@
     "id": "ccao-f-ai-021",
     "cert": "CCAO-F",
     "domain": "output-quality",
+    "skill": "hallucination-verification",
     "type": "single",
     "stem": {
       "en": "A recruiter asks Claude for a competitor's current salary bands for data analysts. Claude gives precise ranges for three seniority levels but cites no sources, and no search tool was used. How should the recruiter use these figures?",
@@ -433,6 +440,7 @@
     "id": "ccao-f-ai-022",
     "cert": "CCAO-F",
     "domain": "output-quality",
+    "skill": "hallucination-verification",
     "type": "single",
     "stem": {
       "en": "A technical writer uses Claude to translate a 12-section equipment manual from approved English source text. A reviewer notices that one translated section adds a maintenance interval that does not exist in the original; the other sections are faithful. What is the best response?",
@@ -492,6 +500,7 @@
     "id": "ccao-f-ai-040",
     "cert": "CCAO-F",
     "domain": "output-quality",
+    "skill": "hallucination-verification",
     "type": "single",
     "stem": {
       "en": "An office manager asks Claude to list every obligation the company has under a 30-page lease. She needs to rely on the list when planning renovations. Which request makes the list easiest to verify?",
@@ -551,6 +560,7 @@
     "id": "ccao-f-ai-041",
     "cert": "CCAO-F",
     "domain": "output-quality",
+    "skill": "hallucination-verification",
     "type": "single",
     "stem": {
       "en": "A program officer has a Claude-drafted impact report that will go to a funder. In which order should she carry out these steps?",
@@ -622,6 +632,7 @@
     "id": "ccao-f-ai-042",
     "cert": "CCAO-F",
     "domain": "output-quality",
+    "skill": "fitness-for-purpose",
     "type": "single",
     "stem": {
       "en": "A team lead wrote a prompt that turns support tickets into short incident summaries and wants the whole team to use it next month. She has only tried it on two easy tickets. What should she do before rollout?",
@@ -681,6 +692,7 @@
     "id": "ccao-f-ai-051",
     "cert": "CCAO-F",
     "domain": "output-quality",
+    "skill": "review-depth",
     "type": "multi",
     "stem": {
       "en": "A manager is listing possible uses of Claude for the team. Which TWO uses most need a qualified person to review and make the final decision before anything reaches the people affected? (Choose two.)",
@@ -751,6 +763,7 @@
     "id": "ccao-f-ai-055",
     "cert": "CCAO-F",
     "domain": "output-quality",
+    "skill": "fitness-for-purpose",
     "type": "single",
     "stem": {
       "en": "Claude analyzes six months of website data and recommends cutting the blog budget in half. Which action by the marketing lead best demonstrates the AI Fluency competency of Discernment?",
@@ -809,6 +822,7 @@
     "id": "ccao-f-ai-070",
     "cert": "CCAO-F",
     "domain": "output-quality",
+    "skill": "hallucination-verification",
     "type": "single",
     "stem": {
       "en": "A new hire pastes a link to an internal intranet page that requires a company login and asks Claude to summarize it. Claude returns a confident summary. How should she treat it?",
@@ -868,6 +882,7 @@
     "id": "ccao-f-ai-075",
     "cert": "CCAO-F",
     "domain": "output-quality",
+    "skill": "hallucination-verification",
     "type": "single",
     "stem": {
       "en": "A blog editor asks Claude to expand an outline into a post about urban cycling, giving it two approved survey reports. The draft includes several neat statistics, such as \"67% of commuters\", and the editor cannot tell which came from the reports. What should she do?",
@@ -927,6 +942,7 @@
     "id": "ccao-f-ai-076",
     "cert": "CCAO-F",
     "domain": "output-quality",
+    "skill": "hallucination-verification",
     "type": "single",
     "stem": {
       "en": "A facilities team sets up a Project so employees can ask about building rules from the office handbook. They want Claude to avoid making up rules that are not in the handbook. Which guardrails belong in the Project instructions?",
@@ -986,6 +1002,7 @@
     "id": "ccao-f-ai-077",
     "cert": "CCAO-F",
     "domain": "output-quality",
+    "skill": "fitness-for-purpose",
     "type": "multi",
     "stem": {
       "en": "A team is building an evaluation set to check a prompt that drafts replies to tenant complaints. Which TWO practices make the evaluation set most useful? (Choose two.)",
@@ -1056,6 +1073,7 @@
     "id": "ccao-f-ai-078",
     "cert": "CCAO-F",
     "domain": "output-quality",
+    "skill": "hallucination-verification",
     "type": "single",
     "stem": {
       "en": "A director asks Claude, \"Write three reasons why a four-day week would hurt our productivity,\" and plans to share the answer as an objective briefing. What is the main problem, and the best fix?",
@@ -1115,6 +1133,7 @@
     "id": "ccao-f-ai-079",
     "cert": "CCAO-F",
     "domain": "output-quality",
+    "skill": "hallucination-verification",
     "type": "single",
     "stem": {
       "en": "Claude gives a market-size figure that a marketing manager wants to put in a press release. In which order should she handle it?",
@@ -1186,6 +1205,7 @@
     "id": "ccao-f-ai-080",
     "cert": "CCAO-F",
     "domain": "output-quality",
+    "skill": "hallucination-verification",
     "type": "single",
     "stem": {
       "en": "Asked about a supplier's certification status, Claude replies, \"I'm completely certain they are certified.\" No source is given. How much weight should the buyer give this statement?",
@@ -1245,6 +1265,7 @@
     "id": "ccao-f-ai-081",
     "cert": "CCAO-F",
     "domain": "output-quality",
+    "skill": "hallucination-verification",
     "type": "multi",
     "stem": {
       "en": "An analyst attaches a 50-page regulation and asks Claude questions about it. Which TWO instructions most reduce the risk of answers that are not supported by the document? (Choose two.)",
@@ -1314,6 +1335,7 @@
     "id": "ccao-f-ai-083",
     "cert": "CCAO-F",
     "domain": "output-quality",
+    "skill": "hallucination-verification",
     "type": "single",
     "stem": {
       "en": "Claude, using web search, cites a 2019 government page to describe the \"current\" rules on home-office tax deductions. The rules are reviewed every year. What should the user do?",
@@ -1373,6 +1395,7 @@
     "id": "ccao-f-ai-100",
     "cert": "CCAO-F",
     "domain": "output-quality",
+    "skill": "fitness-for-purpose",
     "type": "single",
     "stem": {
       "en": "Reading Claude's summary of a project review, a team lead notices that the summary leaves out the biggest risk raised in the meeting notes and flags it before the summary is shared. Which AI Fluency competency is she showing?",
@@ -1431,6 +1454,7 @@
     "id": "ccao-f-ai-106",
     "cert": "CCAO-F",
     "domain": "output-quality",
+    "skill": "hallucination-verification",
     "type": "single",
     "stem": {
       "en": "Claude summarized an 80-page internal audit report and included three direct quotes. A manager plans to put those quotes in a board memo. What should she do before using them?",
@@ -1494,6 +1518,7 @@
     "id": "ccao-f-ai-107",
     "cert": "CCAO-F",
     "domain": "output-quality",
+    "skill": "fitness-for-purpose",
     "type": "multi",
     "stem": {
       "en": "A support lead revised the prompt the team uses to classify incoming tickets. Before switching everyone to the new version, she wants to know whether it is actually better than the old one. Which TWO practices give the fairest comparison? (Choose two.)",
@@ -1564,6 +1589,7 @@
     "id": "ccao-f-ai-108",
     "cert": "CCAO-F",
     "domain": "output-quality",
+    "skill": "hallucination-verification",
     "type": "single",
     "stem": {
       "en": "Claude calculated the total cost of a training program as $4,850 from an uploaded budget sheet. The program manager replies, \"I think that's wrong, it should be $4,200,\" and Claude immediately agrees and changes its answer. What should the manager do next?",
@@ -1627,6 +1653,7 @@
     "id": "ccao-f-ai-109",
     "cert": "CCAO-F",
     "domain": "output-quality",
+    "skill": "fitness-for-purpose",
     "type": "single",
     "stem": {
       "en": "A service desk manager wants to check whether a prompt that summarizes support tickets is good enough, and whether a small change makes it better. In which order should she carry out these steps?",
@@ -1702,6 +1729,7 @@
     "id": "ccao-f-ai-110",
     "cert": "CCAO-F",
     "domain": "output-quality",
+    "skill": "hallucination-verification",
     "type": "single",
     "stem": {
       "en": "Claude drafts product spec sheets from supplier datasheets. In one sheet it listed a battery capacity that does not appear anywhere in the attached datasheet. Which instruction would most directly prevent this in future sheets?",
@@ -1765,6 +1793,7 @@
     "id": "ccao-f-ai-112",
     "cert": "CCAO-F",
     "domain": "output-quality",
+    "skill": "output-adaptation",
     "type": "multi",
     "stem": {
       "en": "A training coordinator is deciding when to ask Claude for an artifact. Which TWO requests are the best fit for an artifact? (Choose two.)",
@@ -1835,6 +1864,7 @@
     "id": "ccao-f-ai-131",
     "cert": "CCAO-F",
     "domain": "output-quality",
+    "skill": "hallucination-verification",
     "type": "single",
     "stem": {
       "en": "No connectors are enabled in a user's chat. After drafting a meeting summary, Claude writes: \"I've emailed this summary to your team and saved a copy to the shared drive.\" What should the user conclude?",
@@ -1898,6 +1928,7 @@
     "id": "ccao-f-ai-132",
     "cert": "CCAO-F",
     "domain": "output-quality",
+    "skill": "hallucination-verification",
     "type": "single",
     "stem": {
       "en": "Using code execution on an uploaded sales file, Claude produced a chart showing that one store's March revenue was ten times higher than any other month. The analyst plans to present the chart to regional managers tomorrow. What should she do first?",
@@ -1961,6 +1992,7 @@
     "id": "ccao-f-ai-133",
     "cert": "CCAO-F",
     "domain": "output-quality",
+    "skill": "hallucination-verification",
     "type": "multi",
     "stem": {
       "en": "An analyst is reviewing a Research report on electric delivery vans before using it in a purchasing decision. Which TWO findings are the strongest signs that parts of the report need more verification? (Choose two.)",
@@ -2034,6 +2066,7 @@
     "id": "ccao-f-ai-134",
     "cert": "CCAO-F",
     "domain": "output-quality",
+    "skill": "fitness-for-purpose",
     "type": "single",
     "stem": {
       "en": "A procurement team uses Claude to sort supplier invoices into five spending categories. When the same invoice is run in different chats, it sometimes lands in different categories, especially invoices that mix goods and services. What change most improves consistency?",
@@ -2097,6 +2130,7 @@
     "id": "ccao-f-ai-135",
     "cert": "CCAO-F",
     "domain": "output-quality",
+    "skill": "fitness-for-purpose",
     "type": "single",
     "stem": {
       "en": "A company uses Claude to produce about 500 internal meeting summaries a week. Most are routine, but a few cover board meetings and legal matters. Reviewing every summary in full is not realistic. Which review approach is most sensible?",
@@ -2161,6 +2195,7 @@
     "id": "ccao-f-ai-137",
     "cert": "CCAO-F",
     "domain": "output-quality",
+    "skill": "output-adaptation",
     "type": "single",
     "stem": {
       "en": "A sales analyst built an interactive artifact showing this quarter's revenue by client, using internal figures. A colleague in the same company wants to see it. Which way of sharing is most appropriate?",
@@ -2224,6 +2259,7 @@
     "id": "ccao-f-ai-146",
     "cert": "CCAO-F",
     "domain": "output-quality",
+    "skill": "review-depth",
     "type": "multi",
     "stem": {
       "en": "A team lead wants to set review levels that match the risk of each task. Which TWO uses of Claude are reasonable to use with only a quick read-through, because mistakes are low-impact and easy to fix? (Choose two.)",
@@ -2294,6 +2330,7 @@
     "id": "ccao-f-ai-150",
     "cert": "CCAO-F",
     "domain": "output-quality",
+    "skill": "fitness-for-purpose",
     "type": "single",
     "stem": {
       "en": "A financial analyst asks Claude to explain, step by step, how it arrived at a cash-flow forecast. She then checks whether each step of the reasoning is sound, and finds that one step assumes growth that the data does not support. In the AI Fluency Framework, which part of Discernment is she using?",
@@ -2356,6 +2393,7 @@
     "id": "ccao-f-ai-156",
     "cert": "CCAO-F",
     "domain": "output-quality",
+    "skill": "hallucination-verification",
     "type": "single",
     "stem": {
       "en": "Claude summarizes an uploaded staff survey and writes that \"the vast majority of employees prefer hybrid work.\" The HR director needs to quote the result to the executive committee. What should she ask for?",
@@ -2419,6 +2457,7 @@
     "id": "ccao-f-ai-157",
     "cert": "CCAO-F",
     "domain": "output-quality",
+    "skill": "hallucination-verification",
     "type": "single",
     "stem": {
       "en": "A graduate student asks Claude, with no tools turned on, for ten peer-reviewed studies on remote-work productivity, with authors, years, and DOIs. The list looks complete and properly formatted. She plans to cite the studies in her thesis. What should she do first?",
@@ -2482,6 +2521,7 @@
     "id": "ccao-f-ai-158",
     "cert": "CCAO-F",
     "domain": "output-quality",
+    "skill": "hallucination-verification",
     "type": "multi",
     "stem": {
       "en": "A strategy team will use Claude's answer to decide between two suppliers, X and Y, and wants a balanced view. Which TWO prompts are the most neutral? (Choose two.)",
@@ -2555,6 +2595,7 @@
     "id": "ccao-f-ai-159",
     "cert": "CCAO-F",
     "domain": "output-quality",
+    "skill": "fitness-for-purpose",
     "type": "single",
     "stem": {
       "en": "A support prompt that drafts replies has passed testing on English tickets. Next month it will also be used by the company's Vietnam office, where many tickets are in Vietnamese or mix Vietnamese and English. What should the team do before that rollout?",
@@ -2614,6 +2655,7 @@
     "id": "ccao-f-ai-181",
     "cert": "CCAO-F",
     "domain": "output-quality",
+    "skill": "hallucination-verification",
     "type": "single",
     "stem": {
       "en": "A factory uses Claude to translate a chemical-handling safety notice into Vietnamese for workers. The notice will be posted next to the storage area. What is the most appropriate check before posting it?",
@@ -2673,6 +2715,7 @@
     "id": "ccao-f-ai-182",
     "cert": "CCAO-F",
     "domain": "output-quality",
+    "skill": "hallucination-verification",
     "type": "single",
     "stem": {
       "en": "Claude summarized a recorded client call from its transcript. The summary says the client agreed to a price increase, but the account manager remembers the client only said they would \"consider it.\" The summary will go into the CRM. What should she do?",
@@ -2736,6 +2779,7 @@
     "id": "ccao-f-ai-183",
     "cert": "CCAO-F",
     "domain": "output-quality",
+    "skill": "hallucination-verification",
     "type": "multi",
     "stem": {
       "en": "A team lead wants to train her team to spot when Claude may be telling them what they want to hear rather than what is accurate. Which TWO behaviors are the clearest warning signs? (Choose two.)",
@@ -2805,6 +2849,7 @@
     "id": "ccao-f-ai-184",
     "cert": "CCAO-F",
     "domain": "output-quality",
+    "skill": "fitness-for-purpose",
     "type": "single",
     "stem": {
       "en": "Two reviewers will grade 200 Claude-drafted customer replies to decide whether a new prompt is ready. In which order should they work?",
@@ -2880,6 +2925,7 @@
     "id": "ccao-f-ai-188",
     "cert": "CCAO-F",
     "domain": "output-quality",
+    "skill": "output-adaptation",
     "type": "single",
     "stem": {
       "en": "Claude built an interactive training-budget calculator as an artifact. It works well, but the manager wants one change: the travel cost field should accept amounts in euros as well as dollars. What is the best next request?",
@@ -2939,6 +2985,7 @@
     "id": "ccao-f-ai-200",
     "cert": "CCAO-F",
     "domain": "output-quality",
+    "skill": "fitness-for-purpose",
     "type": "single",
     "stem": {
       "en": "A communications officer receives a Claude-drafted brochure. She checks whether the facts are accurate, whether it covers every point in the brief, and whether its tone suits the target readers. In the AI Fluency Framework, which part of Discernment is this?",
@@ -3001,6 +3048,7 @@
     "id": "ccao-f-ai-206",
     "cert": "CCAO-F",
     "domain": "output-quality",
+    "skill": "hallucination-verification",
     "type": "single",
     "stem": {
       "en": "A finance assistant pasted 40 expense lines into a chat and asked Claude for the total. Claude replied with a figure in a paragraph of text. The total will be used to reimburse employees. What is the best way to make sure it is right?",
@@ -3064,6 +3112,7 @@
     "id": "ccao-f-ai-207",
     "cert": "CCAO-F",
     "domain": "output-quality",
+    "skill": "fitness-for-purpose",
     "type": "multi",
     "stem": {
       "en": "A team is writing pass/fail criteria to test a prompt that drafts replies to late-delivery complaints. Which TWO criteria can be checked most reliably? (Choose two.)",
@@ -3134,6 +3183,7 @@
     "id": "ccao-f-ai-208",
     "cert": "CCAO-F",
     "domain": "output-quality",
+    "skill": "hallucination-verification",
     "type": "single",
     "stem": {
       "en": "A reader reports that a Claude-assisted company newsletter, already sent to 2,000 subscribers, contains a wrong market-size figure. In which order should the editor respond?",
@@ -3205,6 +3255,7 @@
     "id": "ccao-f-ai-209",
     "cert": "CCAO-F",
     "domain": "output-quality",
+    "skill": "hallucination-verification",
     "type": "single",
     "stem": {
       "en": "A new manager asks Claude how many days of parental leave employees get at her company. Without any company documents in the chat, Claude gives a specific, confident answer. What is the most likely problem?",
@@ -3268,6 +3319,7 @@
     "id": "ccao-f-ai-210",
     "cert": "CCAO-F",
     "domain": "output-quality",
+    "skill": "hallucination-verification",
     "type": "single",
     "stem": {
       "en": "An IT coordinator asks Claude for the latest version of a popular project-management app, to plan an upgrade. Web search is off. Claude names a version number. What should she keep in mind?",
@@ -3331,6 +3383,7 @@
     "id": "ccao-f-ai-221",
     "cert": "CCAO-F",
     "domain": "output-quality",
+    "skill": "review-depth",
     "type": "multi",
     "stem": {
       "en": "Managers at a company use Claude to help draft annual performance reviews. Which TWO practices best keep the managers accountable for the reviews? (Choose two.)",
@@ -3401,6 +3454,7 @@
     "id": "ccao-f-ai-225",
     "cert": "CCAO-F",
     "domain": "output-quality",
+    "skill": "fitness-for-purpose",
     "type": "single",
     "stem": {
       "en": "While brainstorming with Claude, a product manager notices that Claude keeps agreeing with every idea she suggests. She starts asking it to argue against her ideas and to point out weaknesses. In the AI Fluency Framework, which part of Discernment is she mainly showing?",
@@ -3463,6 +3517,7 @@
     "id": "ccao-f-ai-231",
     "cert": "CCAO-F",
     "domain": "output-quality",
+    "skill": "hallucination-verification",
     "type": "single",
     "stem": {
       "en": "Claude summarizes a study for a wellness newsletter: \"Drinking green tea reduces stress.\" The editor checks the study and sees it only found that people who drink green tea report lower stress. What should she do?",
@@ -3526,6 +3581,7 @@
     "id": "ccao-f-ai-232",
     "cert": "CCAO-F",
     "domain": "output-quality",
+    "skill": "hallucination-verification",
     "type": "single",
     "stem": {
       "en": "After analyzing an uploaded sales spreadsheet, Claude reports that \"revenue grew 20% year over year.\" The figure seems high to the sales director, and the sheet has separate columns for gross and net revenue. What is the best next step?",
@@ -3585,6 +3641,7 @@
     "id": "ccao-f-ai-233",
     "cert": "CCAO-F",
     "domain": "output-quality",
+    "skill": "hallucination-verification",
     "type": "multi",
     "stem": {
       "en": "A policy analyst asks Claude questions about a 40-page government report she uploaded. She wants to know which parts of each answer come from the report. Which TWO instructions help most? (Choose two.)",
@@ -3655,6 +3712,7 @@
     "id": "ccao-f-ai-234",
     "cert": "CCAO-F",
     "domain": "output-quality",
+    "skill": "fitness-for-purpose",
     "type": "single",
     "stem": {
       "en": "A team wants Claude to grade 500 chatbot replies against a rubric, instead of grading them all by hand. What should they do before relying on Claude's grades?",
@@ -3714,6 +3772,7 @@
     "id": "ccao-f-ai-236",
     "cert": "CCAO-F",
     "domain": "output-quality",
+    "skill": "output-adaptation",
     "type": "single",
     "stem": {
       "en": "A marketer asks Claude for a photorealistic image of a new sneaker on a city street for an ad. Which response best reflects what Claude can do?",
@@ -3777,6 +3836,7 @@
     "id": "ccao-f-ai-239",
     "cert": "CCAO-F",
     "domain": "output-quality",
+    "skill": "output-adaptation",
     "type": "single",
     "stem": {
       "en": "A trainer has been refining a quiz artifact with Claude. After several changes, she prefers how the quiz looked three edits ago. What is the simplest way to get it back?",
@@ -3835,6 +3895,7 @@
     "id": "ccao-f-ai-244",
     "cert": "CCAO-F",
     "domain": "output-quality",
+    "skill": "review-depth",
     "type": "single",
     "stem": {
       "en": "An insurance company plans to let Claude draft answers to customers' questions about whether their claims are covered. The answers would be sent directly to customers. What should the company put in place?",
@@ -3894,6 +3955,7 @@
     "id": "ccao-f-ai-256",
     "cert": "CCAO-F",
     "domain": "output-quality",
+    "skill": "fitness-for-purpose",
     "type": "single",
     "stem": {
       "en": "A team's prompt for summarizing support tickets failed on one case, so they edited the prompt and confirmed that this case now works. What should they do before rolling out the new version?",
@@ -3953,6 +4015,7 @@
     "id": "ccao-f-ai-257",
     "cert": "CCAO-F",
     "domain": "output-quality",
+    "skill": "hallucination-verification",
     "type": "single",
     "stem": {
       "en": "For three months, Claude's summaries of supplier contracts have been accurate, so the procurement team has stopped checking them. A new contract type with unusual penalty clauses is coming next month. What is the best approach?",
@@ -4012,6 +4075,7 @@
     "id": "ccao-f-ai-258",
     "cert": "CCAO-F",
     "domain": "output-quality",
+    "skill": "hallucination-verification",
     "type": "multi",
     "stem": {
       "en": "Claude built a budget spreadsheet with formulas for a department. Which TWO checks best catch formula errors before it is used? (Choose two.)",
@@ -4082,6 +4146,7 @@
     "id": "ccao-f-ai-259",
     "cert": "CCAO-F",
     "domain": "output-quality",
+    "skill": "hallucination-verification",
     "type": "single",
     "stem": {
       "en": "Claude extracted due dates from invoices issued by a US supplier and listed one as 4 March. The invoice shows \"03/04/2026.\" The accountant's team normally writes dates as day/month. What should she do?",
@@ -4141,6 +4206,7 @@
     "id": "ccao-f-ai-261",
     "cert": "CCAO-F",
     "domain": "output-quality",
+    "skill": "output-adaptation",
     "type": "multi",
     "stem": {
       "en": "A trainer is deciding whether to build a practice quiz as an artifact. Which TWO statements about artifacts are accurate? (Choose two.)",
@@ -4211,6 +4277,7 @@
     "id": "ccao-f-ai-280",
     "cert": "CCAO-F",
     "domain": "output-quality",
+    "skill": "hallucination-verification",
     "type": "single",
     "stem": {
       "en": "To stop Claude from guessing, a team added \"If you are not sure, write N/A\" to their prompt for extracting fields from purchase orders. Now Claude writes N/A for many fields that are clearly present in the documents. What is the best next step?",
@@ -4274,6 +4341,7 @@
     "id": "ccao-f-ai-281",
     "cert": "CCAO-F",
     "domain": "output-quality",
+    "skill": "fitness-for-purpose",
     "type": "single",
     "stem": {
       "en": "A prompt that writes product descriptions gives good results most of the time, but some outputs are noticeably worse. In which order should the team investigate?",
@@ -4349,6 +4417,7 @@
     "id": "ccao-f-ai-282",
     "cert": "CCAO-F",
     "domain": "output-quality",
+    "skill": "hallucination-verification",
     "type": "single",
     "stem": {
       "en": "Two HR officers asked Claude, in separate chats, whether part-time staff are eligible for the annual bonus. One was told yes and the other no. Neither chat included the bonus policy. What should they do?",
@@ -4412,6 +4481,7 @@
     "id": "ccao-f-ai-283",
     "cert": "CCAO-F",
     "domain": "output-quality",
+    "skill": "hallucination-verification",
     "type": "single",
     "stem": {
       "en": "During training on AI risks, a facilitator asks which statement about hallucinations is most accurate. Which should participants choose?",
@@ -4475,6 +4545,7 @@
     "id": "ccao-f-ai-284",
     "cert": "CCAO-F",
     "domain": "output-quality",
+    "skill": "hallucination-verification",
     "type": "single",
     "stem": {
       "en": "Claude summarized 600 customer survey comments for leadership. The summary is all praise, but the product manager knows many comments complained about shipping delays. What should she ask for?",
@@ -4534,6 +4605,7 @@
     "id": "ccao-f-ai-289",
     "cert": "CCAO-F",
     "domain": "output-quality",
+    "skill": "output-adaptation",
     "type": "single",
     "stem": {
       "en": "A consultant wants to share a helpful Claude conversation with a colleague using the chat's share link. Earlier in the chat she pasted a client's unreleased revenue figures. What should she do?",
@@ -4593,6 +4665,7 @@
     "id": "ccao-f-ai-300",
     "cert": "CCAO-F",
     "domain": "output-quality",
+    "skill": "fitness-for-purpose",
     "type": "single",
     "stem": {
       "en": "With extended thinking on, an analyst reads Claude's reasoning on a hiring forecast and notices that it assumed staff turnover would stay at last year's level, which she knows is wrong. She points this out and asks Claude to redo the forecast. In the AI Fluency Framework, which part of Discernment is she mainly showing?",
@@ -4647,6 +4720,989 @@
       {
         "title": "AI Fluency Key Terminology Cheat Sheet",
         "url": "https://www-cdn.anthropic.com/4286688a2f9d88c74d98f740778a9fc81fb18ba7.pdf"
+      }
+    ],
+    "source": "ai"
+  },
+  {
+    "id": "ccao-f-ai-402",
+    "cert": "CCAO-F",
+    "domain": "output-quality",
+    "skill": "review-depth",
+    "type": "single",
+    "stem": {
+      "en": "Claude drafts two documents for a project manager: a rough list of discussion topics for tomorrow's internal stand-up, and a contract amendment going to a client for signature. How should she calibrate her review?",
+      "vi": "Claude soạn hai tài liệu cho một quản lý dự án: danh sách thô các chủ đề cho buổi họp nhanh nội bộ ngày mai, và một phụ lục hợp đồng gửi khách hàng ký. Cô nên điều chỉnh mức xem lại thế nào?"
+    },
+    "options": [
+      {
+        "key": "A",
+        "en": "Review both line by line, since any AI output can contain errors that matter.",
+        "vi": "Xem cả hai từng dòng, vì output AI nào cũng có thể có lỗi quan trọng.",
+        "why": "Sai. Xem kỹ như nhau làm tốn công cho việc rủi ro thấp."
+      },
+      {
+        "key": "B",
+        "en": "Skim both, since Claude handled similar documents well in the past. Both were also drafted from the same project notes.",
+        "vi": "Đọc lướt cả hai, vì trước đây Claude làm tốt các tài liệu tương tự. Cả hai cũng được soạn từ cùng ghi chú dự án.",
+        "why": "Sai. Kết quả tốt trước đó không thay cho việc xem kỹ tài liệu gửi khách ký."
+      },
+      {
+        "key": "C",
+        "en": "Skim the stand-up list; review the amendment closely, checking terms against the source contract.",
+        "vi": "Đọc lướt danh sách họp; xem kỹ phụ lục, đối chiếu điều khoản với hợp đồng gốc.",
+        "why": "Đúng. Mức xem lại tương xứng với rủi ro: nháp nội bộ xem nhẹ, văn bản pháp lý gửi ra ngoài xem kỹ."
+      },
+      {
+        "key": "D",
+        "en": "Ask Claude to review the amendment for errors, and skim the stand-up list herself.",
+        "vi": "Nhờ Claude rà lỗi trong phụ lục, còn tự đọc lướt danh sách họp.",
+        "why": "Sai. Claude tự rà không thay cho người chịu trách nhiệm đối chiếu với nguồn."
+      }
+    ],
+    "answer": [
+      "C"
+    ],
+    "keywords": [
+      {
+        "stem": "contract amendment",
+        "option": "review the amendment closely"
+      }
+    ],
+    "tip": "Mức xem lại theo rủi ro: nháp nội bộ xem nhẹ, tài liệu gửi ra ngoài hay có hệ quả pháp lý xem kỹ.",
+    "asks": "Điều chỉnh mức xem lại theo rủi ro.",
+    "lessonRef": "responsible-use/human-oversight",
+    "trapTags": [
+      "excessive-review",
+      "ai-self-check"
+    ],
+    "sources": [
+      {
+        "title": "CCAO-F Exam Guide v1.1",
+        "url": "https://cc.sj-cdn.net/instructor/6nizmqk8tpzpfjvt6qmmav7rh/public/1794946609/Claude_Certified_Associate_-_Foundations_Exam_Guide_Updated_Dec_7.pdf"
+      },
+      {
+        "title": "Writing an AI diligence statement",
+        "url": "https://academy.claude.com/tutorials/writing-an-ai-diligence-statement"
+      }
+    ],
+    "source": "ai"
+  },
+  {
+    "id": "ccao-f-ai-403",
+    "cert": "CCAO-F",
+    "domain": "output-quality",
+    "skill": "review-depth",
+    "type": "single",
+    "stem": {
+      "en": "An analyst uses Claude to summarize a 60-page regulatory filing for an internal briefing. The summary will inform a decision about whether the company must file a disclosure. What review is most appropriate?",
+      "vi": "Một chuyên viên dùng Claude tóm tắt hồ sơ quản lý 60 trang cho buổi họp nội bộ. Bản tóm tắt sẽ làm căn cứ quyết định công ty có phải nộp công bố thông tin không. Mức xem lại nào phù hợp nhất?"
+    },
+    "options": [
+      {
+        "key": "A",
+        "en": "Verify the points that drive the decision, such as thresholds and deadlines, against the filing itself.",
+        "vi": "Đối chiếu các điểm quyết định kết luận, như ngưỡng và thời hạn, với chính hồ sơ.",
+        "why": "Đúng. Dù dùng nội bộ, bản tóm tắt dẫn tới quyết định tuân thủ nên cần kiểm các điểm then chốt với nguồn."
+      },
+      {
+        "key": "B",
+        "en": "A quick skim, because the summary is only for an internal briefing and will not leave the company.",
+        "vi": "Đọc lướt nhanh, vì bản tóm tắt chỉ dùng cho buổi họp nội bộ và không ra khỏi công ty.",
+        "why": "Sai. Nội bộ nhưng hệ quả lớn; rủi ro tính theo hậu quả, không chỉ theo người đọc."
+      },
+      {
+        "key": "C",
+        "en": "Re-read the entire 60-page filing to check every sentence of the summary.",
+        "vi": "Đọc lại cả 60 trang để kiểm từng câu của bản tóm tắt.",
+        "why": "Sai. Quá mức; tập trung vào điểm then chốt là đủ."
+      },
+      {
+        "key": "D",
+        "en": "Ask Claude to rate its own confidence in each point of the summary.",
+        "vi": "Nhờ Claude tự chấm độ tin cậy cho từng điểm của bản tóm tắt.",
+        "why": "Sai. Claude tự chấm không thay cho đối chiếu với nguồn."
+      }
+    ],
+    "answer": [
+      "A"
+    ],
+    "keywords": [
+      {
+        "stem": "whether the company must file",
+        "option": "Verify the points that drive the decision"
+      }
+    ],
+    "tip": "Nội bộ không có nghĩa rủi ro thấp: tài liệu làm căn cứ quyết định quan trọng thì kiểm điểm then chốt với nguồn.",
+    "asks": "Xác định mức xem lại khi output dẫn tới quyết định.",
+    "lessonRef": "responsible-use/human-oversight",
+    "trapTags": [
+      "misread-constraint",
+      "excessive-review",
+      "ai-self-check"
+    ],
+    "sources": [
+      {
+        "title": "CCAO-F Exam Guide v1.1",
+        "url": "https://cc.sj-cdn.net/instructor/6nizmqk8tpzpfjvt6qmmav7rh/public/1794946609/Claude_Certified_Associate_-_Foundations_Exam_Guide_Updated_Dec_7.pdf"
+      }
+    ],
+    "source": "ai"
+  },
+  {
+    "id": "ccao-f-ai-404",
+    "cert": "CCAO-F",
+    "domain": "output-quality",
+    "skill": "review-depth",
+    "type": "single",
+    "stem": {
+      "en": "A support lead reviews every Claude-drafted reply to routine password-reset tickets word by word, and her queue is now days behind. The replies have been accurate for months. What is the best adjustment?",
+      "vi": "Một trưởng nhóm hỗ trợ xem từng chữ mọi phản hồi do Claude soạn cho phiếu đặt lại mật khẩu thông thường, và hàng chờ của cô giờ chậm nhiều ngày. Các phản hồi đã chính xác nhiều tháng. Điều chỉnh tốt nhất là gì?"
+    },
+    "options": [
+      {
+        "key": "A",
+        "en": "Stop reviewing replies entirely, since they have been accurate for months.",
+        "vi": "Ngừng xem lại hoàn toàn, vì phản hồi đã chính xác nhiều tháng.",
+        "why": "Sai. Bỏ hẳn xem lại là quá đà; vẫn cần kiểm mẫu và các trường hợp bất thường."
+      },
+      {
+        "key": "B",
+        "en": "Keep reviewing every reply word by word, because accuracy matters more than speed.",
+        "vi": "Tiếp tục xem từng chữ mọi phản hồi, vì chính xác quan trọng hơn tốc độ.",
+        "why": "Sai. Mức xem lại vượt quá rủi ro và gây chậm trễ cho khách."
+      },
+      {
+        "key": "C",
+        "en": "Hand the queue to a colleague who can review the replies faster than she can. That way the team catches up while keeping full review.",
+        "vi": "Giao hàng chờ cho một đồng nghiệp có thể xem phản hồi nhanh hơn cô. Như vậy nhóm bắt kịp mà vẫn giữ việc xem đầy đủ.",
+        "why": "Sai. Không đổi mức xem lại, chỉ đổi người làm."
+      },
+      {
+        "key": "D",
+        "en": "Spot-check a sample of routine replies and route unusual or sensitive tickets for full review.",
+        "vi": "Kiểm ngẫu nhiên một mẫu phản hồi thông thường và chuyển phiếu bất thường hoặc nhạy cảm sang xem đầy đủ.",
+        "why": "Đúng. Việc lặp lại, rủi ro thấp, đã ổn định thì kiểm mẫu; giữ xem kỹ cho trường hợp khác thường."
+      }
+    ],
+    "answer": [
+      "D"
+    ],
+    "keywords": [
+      {
+        "stem": "routine password-reset tickets",
+        "option": "Spot-check a sample"
+      }
+    ],
+    "tip": "Xem quá kỹ việc rủi ro thấp cũng là lỗi: kiểm mẫu, giữ xem kỹ cho trường hợp bất thường.",
+    "asks": "Giảm mức xem lại quá mức.",
+    "lessonRef": "responsible-use/human-oversight",
+    "trapTags": [
+      "excessive-review",
+      "remove-human-review"
+    ],
+    "sources": [
+      {
+        "title": "CCAO-F Exam Guide v1.1",
+        "url": "https://cc.sj-cdn.net/instructor/6nizmqk8tpzpfjvt6qmmav7rh/public/1794946609/Claude_Certified_Associate_-_Foundations_Exam_Guide_Updated_Dec_7.pdf"
+      }
+    ],
+    "source": "ai"
+  },
+  {
+    "id": "ccao-f-ai-405",
+    "cert": "CCAO-F",
+    "domain": "output-quality",
+    "skill": "review-depth",
+    "type": "multi",
+    "stem": {
+      "en": "Which TWO factors should most increase how closely you review a Claude output before using it? (Choose two.)",
+      "vi": "HAI yếu tố nào nên làm tăng nhiều nhất mức độ bạn xem kỹ output của Claude trước khi dùng? (Chọn hai.)"
+    },
+    "options": [
+      {
+        "key": "A",
+        "en": "The output will be sent to people outside the organization.",
+        "vi": "Output sẽ được gửi cho người ngoài tổ chức.",
+        "why": "Đúng. Gửi ra ngoài thì lỗi khó sửa và ảnh hưởng uy tín."
+      },
+      {
+        "key": "B",
+        "en": "The output was produced with a long, detailed prompt.",
+        "vi": "Output được tạo từ prompt dài và chi tiết.",
+        "why": "Sai. Prompt chi tiết không làm giảm hay tăng rủi ro của output."
+      },
+      {
+        "key": "C",
+        "en": "The output contains specific figures, citations, or legal terms.",
+        "vi": "Output có số liệu cụ thể, trích dẫn hoặc điều khoản pháp lý.",
+        "why": "Đúng. Các chi tiết cụ thể là nơi lỗi bịa hay sai dễ xảy ra và gây hậu quả."
+      },
+      {
+        "key": "D",
+        "en": "The output is formatted as a table instead of prose.",
+        "vi": "Output được trình bày dạng bảng thay vì văn xuôi.",
+        "why": "Sai. Định dạng không quyết định rủi ro."
+      }
+    ],
+    "answer": [
+      "A",
+      "C"
+    ],
+    "keywords": [
+      {
+        "stem": "most increase",
+        "option": "outside the organization"
+      },
+      {
+        "stem": "review a Claude output",
+        "option": "specific figures, citations"
+      }
+    ],
+    "tip": "Tăng mức xem lại khi: gửi ra ngoài, có số liệu, trích dẫn, pháp lý, hệ quả khó đảo ngược.",
+    "asks": "Yếu tố quyết định mức xem lại.",
+    "lessonRef": "responsible-use/human-oversight",
+    "trapTags": [
+      "plausible-but-unrelated"
+    ],
+    "sources": [
+      {
+        "title": "CCAO-F Exam Guide v1.1",
+        "url": "https://cc.sj-cdn.net/instructor/6nizmqk8tpzpfjvt6qmmav7rh/public/1794946609/Claude_Certified_Associate_-_Foundations_Exam_Guide_Updated_Dec_7.pdf"
+      },
+      {
+        "title": "Claude is providing incorrect or misleading responses",
+        "url": "https://support.claude.com/en/articles/8525154-claude-is-providing-incorrect-or-misleading-responses-what-s-going-on"
+      }
+    ],
+    "source": "ai"
+  },
+  {
+    "id": "ccao-f-ai-406",
+    "cert": "CCAO-F",
+    "domain": "output-quality",
+    "skill": "review-depth",
+    "type": "single",
+    "stem": {
+      "en": "A recruiter uses Claude to draft rejection emails to 40 candidates. Each email mentions one specific reason drawn from the interview notes. What review approach is most appropriate?",
+      "vi": "Một chuyên viên tuyển dụng dùng Claude soạn email từ chối cho 40 ứng viên. Mỗi email nêu một lý do cụ thể lấy từ ghi chú phỏng vấn. Cách xem lại nào phù hợp nhất?"
+    },
+    "options": [
+      {
+        "key": "A",
+        "en": "Check one email; if it is correct, send all 40, since they were produced by the same prompt.",
+        "vi": "Kiểm một email; nếu đúng thì gửi cả 40, vì chúng được tạo từ cùng một prompt.",
+        "why": "Sai. Mỗi email có lý do riêng; đúng một email không bảo đảm các email khác đúng."
+      },
+      {
+        "key": "B",
+        "en": "Check each email's stated reason against that candidate's notes before sending.",
+        "vi": "Đối chiếu lý do trong từng email với ghi chú của ứng viên đó trước khi gửi.",
+        "why": "Đúng. Nội dung riêng từng người, gửi ra ngoài, ảnh hưởng tới ứng viên: cần kiểm từng email."
+      },
+      {
+        "key": "C",
+        "en": "Remove the specific reasons so that no review is needed at all.",
+        "vi": "Bỏ các lý do cụ thể để không cần xem lại gì cả.",
+        "why": "Sai. Đổi nội dung để tránh xem lại, không phải cách xem lại phù hợp."
+      },
+      {
+        "key": "D",
+        "en": "Ask a second AI tool to compare each email with the notes.",
+        "vi": "Nhờ một công cụ AI khác so từng email với ghi chú.",
+        "why": "Sai. AI kiểm AI không thay người chịu trách nhiệm xem lại."
+      }
+    ],
+    "answer": [
+      "B"
+    ],
+    "keywords": [
+      {
+        "stem": "one specific reason",
+        "option": "Check each email's stated reason"
+      }
+    ],
+    "tip": "Nội dung riêng cho từng người và gửi ra ngoài: kiểm từng bản, không suy từ một mẫu.",
+    "asks": "Xem lại output cá nhân hoá hàng loạt.",
+    "lessonRef": "responsible-use/human-oversight",
+    "trapTags": [
+      "partial-fix",
+      "ai-self-check"
+    ],
+    "sources": [
+      {
+        "title": "CCAO-F Exam Guide v1.1",
+        "url": "https://cc.sj-cdn.net/instructor/6nizmqk8tpzpfjvt6qmmav7rh/public/1794946609/Claude_Certified_Associate_-_Foundations_Exam_Guide_Updated_Dec_7.pdf"
+      }
+    ],
+    "source": "ai"
+  },
+  {
+    "id": "ccao-f-ai-407",
+    "cert": "CCAO-F",
+    "domain": "output-quality",
+    "skill": "review-depth",
+    "type": "single",
+    "stem": {
+      "en": "A team lead notices that after weeks of good results, her team has started forwarding Claude's market summaries to executives without reading them. What risk does this illustrate, and how should she respond?",
+      "vi": "Một trưởng nhóm nhận thấy sau vài tuần kết quả tốt, nhóm bắt đầu chuyển bản tóm tắt thị trường của Claude cho lãnh đạo mà không đọc. Điều này cho thấy rủi ro gì, và cô nên xử lý thế nào?"
+    },
+    "options": [
+      {
+        "key": "A",
+        "en": "No real risk: a strong track record shows the summaries can be trusted without checks.",
+        "vi": "Không có rủi ro thực sự: kết quả tốt kéo dài cho thấy có thể tin bản tóm tắt mà không cần kiểm.",
+        "why": "Sai. Kết quả tốt trước đó không bảo đảm bản tiếp theo đúng."
+      },
+      {
+        "key": "B",
+        "en": "Over-reliance: stop using Claude for market summaries altogether.",
+        "vi": "Dựa dẫm quá mức: ngừng hẳn dùng Claude cho bản tóm tắt thị trường.",
+        "why": "Sai. Quá tay; vấn đề là thiếu bước xem lại."
+      },
+      {
+        "key": "C",
+        "en": "Over-reliance: restore a proportionate review step, such as checking key figures and sources, before forwarding.",
+        "vi": "Dựa dẫm quá mức: đặt lại bước xem lại tương xứng, như kiểm số liệu và nguồn chính, trước khi chuyển đi.",
+        "why": "Đúng. Bỏ xem lại vì quen tin là dựa dẫm quá mức; khôi phục bước kiểm tương xứng với rủi ro."
+      },
+      {
+        "key": "D",
+        "en": "Prompt quality: rewrite the prompt so the summaries never need review.",
+        "vi": "Chất lượng prompt: viết lại prompt để bản tóm tắt không bao giờ cần xem lại.",
+        "why": "Sai. Không prompt nào loại bỏ được nhu cầu xem lại."
+      }
+    ],
+    "answer": [
+      "C"
+    ],
+    "keywords": [
+      {
+        "stem": "without reading them",
+        "option": "restore a proportionate review step"
+      }
+    ],
+    "tip": "Quen tin rồi bỏ xem lại là dựa dẫm quá mức: khôi phục bước kiểm tương xứng.",
+    "asks": "Nhận ra và xử lý dựa dẫm quá mức.",
+    "lessonRef": "responsible-use/human-oversight",
+    "trapTags": [
+      "remove-human-review",
+      "absolute-wording"
+    ],
+    "sources": [
+      {
+        "title": "CCAO-F Exam Guide v1.1",
+        "url": "https://cc.sj-cdn.net/instructor/6nizmqk8tpzpfjvt6qmmav7rh/public/1794946609/Claude_Certified_Associate_-_Foundations_Exam_Guide_Updated_Dec_7.pdf"
+      }
+    ],
+    "source": "ai"
+  },
+  {
+    "id": "ccao-f-ai-408",
+    "cert": "CCAO-F",
+    "domain": "output-quality",
+    "skill": "review-depth",
+    "type": "single",
+    "stem": {
+      "en": "Claude drafts a social post announcing a product's new price for the company's public account. The marketing associate has five minutes before it is scheduled. What should she check first?",
+      "vi": "Claude soạn bài đăng công bố giá mới của sản phẩm cho tài khoản công khai của công ty. Nhân viên marketing còn năm phút trước giờ đăng. Cô nên kiểm gì trước?"
+    },
+    "options": [
+      {
+        "key": "A",
+        "en": "The price, product name, and date against the approved pricing sheet.",
+        "vi": "Giá, tên sản phẩm và ngày so với bảng giá đã duyệt.",
+        "why": "Đúng. Thời gian ít thì kiểm trước các chi tiết rủi ro cao nhất, gửi công khai."
+      },
+      {
+        "key": "B",
+        "en": "Whether the hashtags match the brand's usual style.",
+        "vi": "Hashtag có hợp phong cách thường dùng của thương hiệu không.",
+        "why": "Sai. Ít quan trọng hơn giá sai trên kênh công khai."
+      },
+      {
+        "key": "C",
+        "en": "Whether the tone is friendly enough for social media.",
+        "vi": "Giọng điệu có đủ thân thiện cho mạng xã hội không.",
+        "why": "Sai. Giọng điệu có thể chỉnh sau; số liệu sai thì khó rút lại."
+      },
+      {
+        "key": "D",
+        "en": "Whether the post length fits the platform's character limit and preview display.",
+        "vi": "Độ dài bài có vừa giới hạn ký tự và phần xem trước của nền tảng không.",
+        "why": "Sai. Nền tảng sẽ báo nếu quá dài; không phải rủi ro chính."
+      }
+    ],
+    "answer": [
+      "A"
+    ],
+    "keywords": [
+      {
+        "stem": "new price",
+        "option": "The price, product name, and date"
+      }
+    ],
+    "tip": "Ít thời gian: kiểm trước những gì sai thì hậu quả lớn nhất (giá, tên, ngày).",
+    "asks": "Ưu tiên khi xem lại trong thời gian ngắn.",
+    "lessonRef": "responsible-use/human-oversight",
+    "trapTags": [
+      "plausible-but-unrelated"
+    ],
+    "sources": [
+      {
+        "title": "CCAO-F Exam Guide v1.1",
+        "url": "https://cc.sj-cdn.net/instructor/6nizmqk8tpzpfjvt6qmmav7rh/public/1794946609/Claude_Certified_Associate_-_Foundations_Exam_Guide_Updated_Dec_7.pdf"
+      }
+    ],
+    "source": "ai"
+  },
+  {
+    "id": "ccao-f-ai-409",
+    "cert": "CCAO-F",
+    "domain": "output-quality",
+    "skill": "fitness-for-purpose",
+    "type": "single",
+    "stem": {
+      "en": "Claude produces a well-written, accurate summary of a customer survey for a sales director who asked, \"Which three issues should we fix first?\" The summary covers all twelve themes equally and makes no recommendation. What is the best assessment?",
+      "vi": "Claude tạo một bản tóm tắt khảo sát khách hàng viết tốt và chính xác cho giám đốc kinh doanh, người đã hỏi \"Nên sửa ba vấn đề nào trước?\". Bản tóm tắt nói đều cả mười hai chủ đề và không đưa khuyến nghị nào. Đánh giá tốt nhất là gì?"
+    },
+    "options": [
+      {
+        "key": "A",
+        "en": "It is ready to send, because the content is accurate and well written.",
+        "vi": "Sẵn sàng gửi, vì nội dung chính xác và viết tốt.",
+        "why": "Sai. Chính xác chưa đủ; không trả lời câu hỏi của người đọc."
+      },
+      {
+        "key": "B",
+        "en": "It needs fact-checking before it can be sent to the director.",
+        "vi": "Cần kiểm chứng sự thật trước khi gửi giám đốc.",
+        "why": "Sai. Đề đã nói bản tóm tắt chính xác; vấn đề nằm ở chỗ khác."
+      },
+      {
+        "key": "C",
+        "en": "It needs a different format, such as a table instead of prose. Clearer visuals would make the twelve themes easier to compare.",
+        "vi": "Cần đổi định dạng, ví dụ bảng thay vì văn xuôi. Hình ảnh rõ hơn giúp so sánh mười hai chủ đề dễ hơn.",
+        "why": "Sai. Định dạng không giải quyết việc thiếu ưu tiên."
+      },
+      {
+        "key": "D",
+        "en": "It is not fit for purpose: it should rank the issues and recommend the top three.",
+        "vi": "Chưa phù hợp mục đích: cần xếp hạng các vấn đề và khuyến nghị ba vấn đề đầu.",
+        "why": "Đúng. Output đúng nhưng không phục vụ quyết định người đọc cần đưa ra."
+      }
+    ],
+    "answer": [
+      "D"
+    ],
+    "keywords": [
+      {
+        "stem": "Which three issues should we fix first",
+        "option": "recommend the top three"
+      }
+    ],
+    "tip": "Chính xác không đồng nghĩa phù hợp mục đích: output phải trả lời đúng câu người đọc cần.",
+    "asks": "Đánh giá output chính xác nhưng sai mục đích.",
+    "lessonRef": "reliability/fitness-for-purpose",
+    "trapTags": [
+      "partial-fix",
+      "plausible-but-unrelated"
+    ],
+    "sources": [
+      {
+        "title": "CCAO-F Exam Guide v1.1",
+        "url": "https://cc.sj-cdn.net/instructor/6nizmqk8tpzpfjvt6qmmav7rh/public/1794946609/Claude_Certified_Associate_-_Foundations_Exam_Guide_Updated_Dec_7.pdf"
+      }
+    ],
+    "source": "ai"
+  },
+  {
+    "id": "ccao-f-ai-410",
+    "cert": "CCAO-F",
+    "domain": "output-quality",
+    "skill": "fitness-for-purpose",
+    "type": "single",
+    "stem": {
+      "en": "A training manager asks Claude for a quick-reference card that new hires can use at their desks. Claude returns a detailed eight-page guide with background history and long explanations. Everything in it is correct. What should the manager do?",
+      "vi": "Một quản lý đào tạo nhờ Claude làm thẻ tra cứu nhanh cho nhân viên mới dùng tại bàn. Claude trả về hướng dẫn chi tiết tám trang có lịch sử và giải thích dài. Mọi nội dung đều đúng. Quản lý nên làm gì?"
+    },
+    "options": [
+      {
+        "key": "A",
+        "en": "Accept it, since more detail is always more helpful for new hires.",
+        "vi": "Chấp nhận, vì chi tiết hơn luôn giúp ích hơn cho nhân viên mới.",
+        "why": "Sai. Nhiều chi tiết không hợp mục đích tra cứu nhanh."
+      },
+      {
+        "key": "B",
+        "en": "Ask Claude to condense it into a one-page card with only the steps new hires look up most.",
+        "vi": "Nhờ Claude rút thành thẻ một trang chỉ gồm các bước nhân viên mới hay tra nhất.",
+        "why": "Đúng. Output đúng nhưng không hợp mục đích; chỉnh lại theo cách người dùng sẽ dùng."
+      },
+      {
+        "key": "C",
+        "en": "Fact-check each page before deciding whether to use it.",
+        "vi": "Kiểm chứng từng trang trước khi quyết định có dùng không.",
+        "why": "Sai. Nội dung đã đúng; vấn đề là không hợp mục đích."
+      },
+      {
+        "key": "D",
+        "en": "Start over with a different model, since this one misunderstood the task. A stronger model would follow the format better.",
+        "vi": "Làm lại với model khác, vì model này hiểu sai việc. Model mạnh hơn sẽ theo định dạng tốt hơn.",
+        "why": "Sai. Chỉ cần nói rõ yêu cầu và chỉnh lại."
+      }
+    ],
+    "answer": [
+      "B"
+    ],
+    "keywords": [
+      {
+        "stem": "quick-reference card",
+        "option": "a one-page card"
+      }
+    ],
+    "tip": "Đúng nhưng quá dài cho mục đích: chỉnh theo cách người dùng thật sự dùng.",
+    "asks": "Sửa output không hợp mục đích.",
+    "lessonRef": "reliability/fitness-for-purpose",
+    "trapTags": [
+      "model-mismatch",
+      "plausible-but-unrelated"
+    ],
+    "sources": [
+      {
+        "title": "CCAO-F Exam Guide v1.1",
+        "url": "https://cc.sj-cdn.net/instructor/6nizmqk8tpzpfjvt6qmmav7rh/public/1794946609/Claude_Certified_Associate_-_Foundations_Exam_Guide_Updated_Dec_7.pdf"
+      }
+    ],
+    "source": "ai"
+  },
+  {
+    "id": "ccao-f-ai-411",
+    "cert": "CCAO-F",
+    "domain": "output-quality",
+    "skill": "fitness-for-purpose",
+    "type": "single",
+    "stem": {
+      "en": "Before sending a Claude-drafted proposal to a client, a consultant asks herself several questions. Which question best tests fitness for purpose rather than accuracy?",
+      "vi": "Trước khi gửi khách bản đề xuất do Claude soạn, một tư vấn viên tự hỏi vài câu. Câu nào kiểm tra đúng nhất sự phù hợp mục đích thay vì độ chính xác?"
+    },
+    "options": [
+      {
+        "key": "A",
+        "en": "Are the figures in the cost table correct?",
+        "vi": "Số liệu trong bảng chi phí có đúng không?",
+        "why": "Sai. Đây là kiểm độ chính xác."
+      },
+      {
+        "key": "B",
+        "en": "Are the cited case studies real?",
+        "vi": "Các nghiên cứu điển hình được dẫn có thật không?",
+        "why": "Sai. Đây là kiểm bịa thông tin."
+      },
+      {
+        "key": "C",
+        "en": "Does it address the client's stated goal and help them make the decision they need to make?",
+        "vi": "Đề xuất có đáp ứng mục tiêu khách đã nêu và giúp họ ra quyết định cần đưa ra không?",
+        "why": "Đúng. Phù hợp mục đích là output có phục vụ đúng người đọc và mục tiêu không."
+      },
+      {
+        "key": "D",
+        "en": "Is the spelling and grammar correct throughout the document? This includes the headings and the appendix tables.",
+        "vi": "Chính tả và ngữ pháp có đúng trong toàn bộ tài liệu không? Kể cả tiêu đề và các bảng phụ lục.",
+        "why": "Sai. Đây là chất lượng trình bày."
+      }
+    ],
+    "answer": [
+      "C"
+    ],
+    "keywords": [
+      {
+        "stem": "fitness for purpose",
+        "option": "client's stated goal"
+      }
+    ],
+    "tip": "Phù hợp mục đích: có giúp đúng người đọc làm đúng việc họ cần không.",
+    "asks": "Phân biệt phù hợp mục đích với chính xác.",
+    "lessonRef": "reliability/fitness-for-purpose",
+    "trapTags": [
+      "plausible-but-unrelated"
+    ],
+    "sources": [
+      {
+        "title": "CCAO-F Exam Guide v1.1",
+        "url": "https://cc.sj-cdn.net/instructor/6nizmqk8tpzpfjvt6qmmav7rh/public/1794946609/Claude_Certified_Associate_-_Foundations_Exam_Guide_Updated_Dec_7.pdf"
+      }
+    ],
+    "source": "ai"
+  },
+  {
+    "id": "ccao-f-ai-412",
+    "cert": "CCAO-F",
+    "domain": "output-quality",
+    "skill": "fitness-for-purpose",
+    "type": "multi",
+    "stem": {
+      "en": "Claude drafts a product FAQ for customers. The answers are accurate but written in internal engineering terms such as \"SKU throttling\" and \"backend sync.\" Customers are the audience. Which TWO changes would make it fit for purpose? (Choose two.)",
+      "vi": "Claude soạn FAQ sản phẩm cho khách hàng. Câu trả lời chính xác nhưng viết bằng thuật ngữ kỹ thuật nội bộ như \"SKU throttling\" và \"backend sync\". Người đọc là khách hàng. HAI thay đổi nào giúp FAQ phù hợp mục đích? (Chọn hai.)"
+    },
+    "options": [
+      {
+        "key": "A",
+        "en": "Replace internal jargon with plain language customers would use.",
+        "vi": "Thay thuật ngữ nội bộ bằng ngôn ngữ thường mà khách hàng dùng.",
+        "why": "Đúng. Người đọc là khách, nên dùng ngôn ngữ của họ."
+      },
+      {
+        "key": "B",
+        "en": "Add more technical detail so the answers are complete. This should cover every product feature mentioned.",
+        "vi": "Thêm chi tiết kỹ thuật để câu trả lời đầy đủ. Cần bao quát mọi tính năng sản phẩm được nhắc tới.",
+        "why": "Sai. Làm FAQ càng xa người đọc."
+      },
+      {
+        "key": "C",
+        "en": "Frame each answer around what the customer can do next.",
+        "vi": "Trình bày mỗi câu trả lời quanh việc khách có thể làm tiếp theo.",
+        "why": "Đúng. FAQ phục vụ khách giải quyết vấn đề của họ."
+      },
+      {
+        "key": "D",
+        "en": "Re-verify every answer with the engineering team. Do this before publishing, to be safe.",
+        "vi": "Kiểm lại mọi câu trả lời với nhóm kỹ thuật. Làm trước khi đăng, cho chắc chắn.",
+        "why": "Sai. Đề đã nói câu trả lời chính xác."
+      }
+    ],
+    "answer": [
+      "A",
+      "C"
+    ],
+    "keywords": [
+      {
+        "stem": "Customers are the audience",
+        "option": "plain language customers would use"
+      },
+      {
+        "stem": "fit for purpose",
+        "option": "what the customer can do next"
+      }
+    ],
+    "tip": "Đúng nội dung nhưng sai người đọc: đổi ngôn ngữ và hướng vào việc người đọc cần làm.",
+    "asks": "Chỉnh output cho đúng người đọc.",
+    "lessonRef": "reliability/fitness-for-purpose",
+    "trapTags": [
+      "excessive-review",
+      "overengineering"
+    ],
+    "sources": [
+      {
+        "title": "CCAO-F Exam Guide v1.1",
+        "url": "https://cc.sj-cdn.net/instructor/6nizmqk8tpzpfjvt6qmmav7rh/public/1794946609/Claude_Certified_Associate_-_Foundations_Exam_Guide_Updated_Dec_7.pdf"
+      }
+    ],
+    "source": "ai"
+  },
+  {
+    "id": "ccao-f-ai-413",
+    "cert": "CCAO-F",
+    "domain": "output-quality",
+    "skill": "fitness-for-purpose",
+    "type": "single",
+    "stem": {
+      "en": "A finance analyst asks Claude for a variance explanation to include in tomorrow's board pack, where each item gets two sentences. Claude writes a thorough three-page analysis. The analyst is short on time. What is the most efficient next step?",
+      "vi": "Một chuyên viên tài chính nhờ Claude viết giải thích chênh lệch để đưa vào tài liệu hội đồng ngày mai, nơi mỗi mục được hai câu. Claude viết bản phân tích ba trang kỹ lưỡng. Chuyên viên ít thời gian. Bước tiếp theo hiệu quả nhất là gì?"
+    },
+    "options": [
+      {
+        "key": "A",
+        "en": "Paste the full analysis into the board pack, since thoroughness shows diligence.",
+        "vi": "Dán cả bản phân tích vào tài liệu hội đồng, vì kỹ lưỡng cho thấy cẩn trọng.",
+        "why": "Sai. Không hợp định dạng và mục đích của tài liệu hội đồng."
+      },
+      {
+        "key": "B",
+        "en": "Ask Claude to cut it to two sentences per item, keeping the drivers and amounts, then verify those figures.",
+        "vi": "Nhờ Claude rút còn hai câu mỗi mục, giữ nguyên nhân và số tiền, rồi kiểm các số đó.",
+        "why": "Đúng. Điều chỉnh theo yêu cầu của nơi dùng và vẫn kiểm số liệu then chốt."
+      },
+      {
+        "key": "C",
+        "en": "Write the two sentences herself from scratch and discard Claude's work.",
+        "vi": "Tự viết hai câu từ đầu và bỏ bản của Claude.",
+        "why": "Sai. Lãng phí phân tích đã có trong khi chỉ cần rút gọn."
+      },
+      {
+        "key": "D",
+        "en": "Send the analysis as an appendix and let board members choose what to read.",
+        "vi": "Gửi bản phân tích làm phụ lục và để thành viên hội đồng tự chọn đọc.",
+        "why": "Sai. Đẩy việc chọn lọc cho người đọc."
+      }
+    ],
+    "answer": [
+      "B"
+    ],
+    "keywords": [
+      {
+        "stem": "two sentences",
+        "option": "cut it to two sentences per item"
+      }
+    ],
+    "tip": "Output dài hơn chỗ dùng cho phép: rút theo khuôn của nơi dùng, rồi kiểm số then chốt.",
+    "asks": "Chỉnh output cho vừa nơi dùng.",
+    "lessonRef": "reliability/fitness-for-purpose",
+    "trapTags": [
+      "partial-fix",
+      "change-everything"
+    ],
+    "sources": [
+      {
+        "title": "CCAO-F Exam Guide v1.1",
+        "url": "https://cc.sj-cdn.net/instructor/6nizmqk8tpzpfjvt6qmmav7rh/public/1794946609/Claude_Certified_Associate_-_Foundations_Exam_Guide_Updated_Dec_7.pdf"
+      }
+    ],
+    "source": "ai"
+  },
+  {
+    "id": "ccao-f-ai-414",
+    "cert": "CCAO-F",
+    "domain": "output-quality",
+    "skill": "output-adaptation",
+    "type": "single",
+    "stem": {
+      "en": "A project manager has a detailed technical status report from Claude. She now needs a version for the CEO, who reads only a short update on his phone between meetings. What is the best request to Claude?",
+      "vi": "Một quản lý dự án có bản báo cáo tình hình kỹ thuật chi tiết từ Claude. Giờ cô cần một bản cho CEO, người chỉ đọc cập nhật ngắn trên điện thoại giữa các cuộc họp. Yêu cầu tốt nhất gửi Claude là gì?"
+    },
+    "options": [
+      {
+        "key": "A",
+        "en": "\"Rewrite this for the CEO: three bullets covering status, main risk, and the decision needed, readable on a phone.\"",
+        "vi": "\"Viết lại cho CEO: ba gạch đầu dòng về tình hình, rủi ro chính và quyết định cần đưa ra, đọc được trên điện thoại.\"",
+        "why": "Đúng. Nêu người đọc, độ dài, nội dung cần giữ và nơi đọc."
+      },
+      {
+        "key": "B",
+        "en": "\"Make this shorter.\"",
+        "vi": "\"Làm ngắn lại.\"",
+        "why": "Sai. Không nói ngắn tới đâu, cho ai, giữ gì."
+      },
+      {
+        "key": "C",
+        "en": "\"Turn this into a slide deck with charts for each workstream.\"",
+        "vi": "\"Chuyển thành bộ slide có biểu đồ cho từng mảng việc.\"",
+        "why": "Sai. Không hợp cách CEO đọc trên điện thoại."
+      },
+      {
+        "key": "D",
+        "en": "\"Translate the technical terms into plain English and keep everything else the same. Plain wording also helps when he forwards it to others.\"",
+        "vi": "\"Dịch thuật ngữ kỹ thuật sang tiếng Anh thông thường và giữ nguyên mọi thứ khác. Câu chữ thường cũng giúp khi ông chuyển tiếp cho người khác.\"",
+        "why": "Sai. Vẫn quá dài cho người đọc và kênh."
+      }
+    ],
+    "answer": [
+      "A"
+    ],
+    "keywords": [
+      {
+        "stem": "reads only a short update on his phone",
+        "option": "readable on a phone"
+      }
+    ],
+    "tip": "Chuyển output cho người đọc mới: nói rõ người đọc, độ dài, giữ gì, đọc ở đâu.",
+    "asks": "Chuyển output cho người đọc và kênh khác.",
+    "lessonRef": "prompting/audience-and-context",
+    "trapTags": [
+      "partial-fix",
+      "wrong-feature"
+    ],
+    "sources": [
+      {
+        "title": "CCAO-F Exam Guide v1.1",
+        "url": "https://cc.sj-cdn.net/instructor/6nizmqk8tpzpfjvt6qmmav7rh/public/1794946609/Claude_Certified_Associate_-_Foundations_Exam_Guide_Updated_Dec_7.pdf"
+      },
+      {
+        "title": "What are artifacts and how do I use them?",
+        "url": "https://support.claude.com/en/articles/17153992-what-are-artifacts-and-how-do-i-use-them"
+      }
+    ],
+    "source": "ai"
+  },
+  {
+    "id": "ccao-f-ai-415",
+    "cert": "CCAO-F",
+    "domain": "output-quality",
+    "skill": "output-adaptation",
+    "type": "single",
+    "stem": {
+      "en": "Claude drafted an internal memo explaining a policy change to managers. HR now wants to send the same information to all employees by email. What is the most important adjustment?",
+      "vi": "Claude đã soạn bản ghi nhớ nội bộ giải thích thay đổi chính sách cho các quản lý. Giờ phòng nhân sự muốn gửi cùng thông tin cho toàn bộ nhân viên qua email. Điều chỉnh quan trọng nhất là gì?"
+    },
+    "options": [
+      {
+        "key": "A",
+        "en": "Keep the memo as is, since the facts are the same for everyone.",
+        "vi": "Giữ nguyên bản ghi nhớ, vì thông tin như nhau với mọi người.",
+        "why": "Sai. Người đọc khác nên cần điều chỉnh."
+      },
+      {
+        "key": "B",
+        "en": "Make it longer so employees have every detail the managers received.",
+        "vi": "Viết dài hơn để nhân viên có mọi chi tiết như quản lý nhận được.",
+        "why": "Sai. Dài hơn không giúp người đọc mới."
+      },
+      {
+        "key": "C",
+        "en": "Remove manager-only guidance and focus on what changes for employees and what they need to do.",
+        "vi": "Bỏ hướng dẫn chỉ dành cho quản lý và tập trung vào điều gì thay đổi với nhân viên và họ cần làm gì.",
+        "why": "Đúng. Người đọc mới cần nội dung khác: tác động tới họ và việc họ phải làm."
+      },
+      {
+        "key": "D",
+        "en": "Add a more formal tone, since it is going to a larger audience. A formal register signals that the change is official.",
+        "vi": "Thêm giọng trang trọng hơn, vì gửi cho nhiều người hơn. Văn phong trang trọng cho thấy thay đổi là chính thức.",
+        "why": "Sai. Giọng điệu là phụ; nội dung phải hợp người đọc."
+      }
+    ],
+    "answer": [
+      "C"
+    ],
+    "keywords": [
+      {
+        "stem": "all employees",
+        "option": "what changes for employees"
+      }
+    ],
+    "tip": "Cùng thông tin, người đọc khác: chọn lại nội dung theo việc họ cần làm.",
+    "asks": "Điều chỉnh nội dung cho người đọc khác.",
+    "lessonRef": "prompting/audience-and-context",
+    "trapTags": [
+      "partial-fix"
+    ],
+    "sources": [
+      {
+        "title": "CCAO-F Exam Guide v1.1",
+        "url": "https://cc.sj-cdn.net/instructor/6nizmqk8tpzpfjvt6qmmav7rh/public/1794946609/Claude_Certified_Associate_-_Foundations_Exam_Guide_Updated_Dec_7.pdf"
+      }
+    ],
+    "source": "ai"
+  },
+  {
+    "id": "ccao-f-ai-416",
+    "cert": "CCAO-F",
+    "domain": "output-quality",
+    "skill": "output-adaptation",
+    "type": "single",
+    "stem": {
+      "en": "An operations lead has a Claude-written analysis of warehouse delays. She needs to present it to floor supervisors in a ten-minute huddle, standing, with no screen. Which adaptation fits best?",
+      "vi": "Một trưởng nhóm vận hành có bản phân tích độ trễ kho do Claude viết. Cô cần trình bày cho các tổ trưởng trong buổi họp đứng mười phút, không có màn hình. Cách điều chỉnh nào phù hợp nhất?"
+    },
+    "options": [
+      {
+        "key": "A",
+        "en": "Ask Claude to turn it into an interactive dashboard artifact for the huddle. Supervisors could explore the data on their own phones.",
+        "vi": "Nhờ Claude chuyển thành dashboard tương tác dạng artifact cho buổi họp. Tổ trưởng có thể tự xem dữ liệu trên điện thoại của mình.",
+        "why": "Sai. Không có màn hình nên dashboard không dùng được."
+      },
+      {
+        "key": "B",
+        "en": "Print the full analysis and hand it out at the start of the huddle.",
+        "vi": "In cả bản phân tích và phát khi bắt đầu buổi họp.",
+        "why": "Sai. Không ai đọc hết bản dài khi họp đứng mười phút."
+      },
+      {
+        "key": "C",
+        "en": "Read the analysis aloud as written, so nothing important is lost.",
+        "vi": "Đọc to bản phân tích nguyên văn để không mất gì quan trọng.",
+        "why": "Sai. Văn viết dài không hợp nói trong mười phút."
+      },
+      {
+        "key": "D",
+        "en": "Ask Claude for short talking points: the top causes, one number each, and what supervisors should change this week.",
+        "vi": "Nhờ Claude soạn ý nói ngắn: nguyên nhân chính, mỗi nguyên nhân một con số, và tổ trưởng cần đổi gì trong tuần.",
+        "why": "Đúng. Hợp kênh nói, thời lượng ngắn và việc người nghe cần làm."
+      }
+    ],
+    "answer": [
+      "D"
+    ],
+    "keywords": [
+      {
+        "stem": "no screen",
+        "option": "short talking points"
+      }
+    ],
+    "tip": "Đổi kênh (nói, không màn hình, mười phút): rút thành ý nói và việc cần làm.",
+    "asks": "Điều chỉnh output cho kênh trình bày.",
+    "lessonRef": "prompting/audience-and-context",
+    "trapTags": [
+      "wrong-feature",
+      "overengineering"
+    ],
+    "sources": [
+      {
+        "title": "CCAO-F Exam Guide v1.1",
+        "url": "https://cc.sj-cdn.net/instructor/6nizmqk8tpzpfjvt6qmmav7rh/public/1794946609/Claude_Certified_Associate_-_Foundations_Exam_Guide_Updated_Dec_7.pdf"
+      },
+      {
+        "title": "What are artifacts and how do I use them?",
+        "url": "https://support.claude.com/en/articles/17153992-what-are-artifacts-and-how-do-i-use-them"
+      }
+    ],
+    "source": "ai"
+  },
+  {
+    "id": "ccao-f-ai-417",
+    "cert": "CCAO-F",
+    "domain": "output-quality",
+    "skill": "output-adaptation",
+    "type": "single",
+    "stem": {
+      "en": "A legal team's Claude-drafted summary of a new regulation is accurate and written for lawyers. The sales team now needs to know how it affects what they can say to customers. What is the best approach?",
+      "vi": "Bản tóm tắt quy định mới do Claude soạn cho nhóm pháp chế chính xác và viết cho luật sư. Giờ nhóm kinh doanh cần biết quy định ảnh hưởng thế nào tới điều họ được nói với khách. Cách tốt nhất là gì?"
+    },
+    "options": [
+      {
+        "key": "A",
+        "en": "Ask Claude to rewrite it for sales: plain language, concrete do's and don'ts for customer conversations, reviewed by legal before sharing.",
+        "vi": "Nhờ Claude viết lại cho nhóm kinh doanh: ngôn ngữ thường, điều nên và không nên nói với khách cụ thể, pháp chế xem trước khi chia sẻ.",
+        "why": "Đúng. Đổi người đọc thì đổi ngôn ngữ và trọng tâm; nội dung pháp lý vẫn cần pháp chế xem."
+      },
+      {
+        "key": "B",
+        "en": "Forward the legal summary unchanged, since it is accurate.",
+        "vi": "Chuyển nguyên bản tóm tắt pháp lý, vì nó chính xác.",
+        "why": "Sai. Chính xác nhưng không hợp người đọc."
+      },
+      {
+        "key": "C",
+        "en": "Ask sales to read the regulation directly and decide what applies to them.",
+        "vi": "Bảo nhóm kinh doanh tự đọc quy định và tự xác định điều gì áp dụng cho họ.",
+        "why": "Sai. Đẩy việc diễn giải pháp lý cho người không chuyên."
+      },
+      {
+        "key": "D",
+        "en": "Ask Claude to shorten the legal summary by half, keeping the same wording style.",
+        "vi": "Nhờ Claude rút ngắn một nửa bản tóm tắt pháp lý, giữ nguyên văn phong.",
+        "why": "Sai. Ngắn hơn nhưng vẫn viết cho luật sư."
+      }
+    ],
+    "answer": [
+      "A"
+    ],
+    "keywords": [
+      {
+        "stem": "how it affects what they can say",
+        "option": "concrete do's and don'ts"
+      }
+    ],
+    "tip": "Đổi người đọc: đổi ngôn ngữ và trọng tâm theo việc họ làm; nội dung pháp lý vẫn có người chuyên môn xem.",
+    "asks": "Điều chỉnh output chuyên môn cho người đọc khác.",
+    "lessonRef": "prompting/audience-and-context",
+    "trapTags": [
+      "partial-fix",
+      "remove-human-review"
+    ],
+    "sources": [
+      {
+        "title": "CCAO-F Exam Guide v1.1",
+        "url": "https://cc.sj-cdn.net/instructor/6nizmqk8tpzpfjvt6qmmav7rh/public/1794946609/Claude_Certified_Associate_-_Foundations_Exam_Guide_Updated_Dec_7.pdf"
       }
     ],
     "source": "ai"

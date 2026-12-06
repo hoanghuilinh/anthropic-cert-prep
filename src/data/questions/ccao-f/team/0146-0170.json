@@ -9,6 +9,7 @@
     },
     "cert": "CCAO-F",
     "domain": "capability-selection",
+    "skill": "capability-selection",
     "type": "single",
     "stem": {
       "en": "A consultant on a paid plan needs a market overview that pulls together many current sources on eight competitors. Web search in chat answers quick factual questions well, but not this broader investigation. What should the consultant use?",
@@ -77,6 +78,7 @@
     },
     "cert": "CCAO-F",
     "domain": "output-quality",
+    "skill": "hallucination-verification",
     "type": "single",
     "stem": {
       "en": "A nonprofit maps its grant-review workflow to find the current capacity constraint. One stage has a growing queue for six consecutive reporting periods because arrivals repeatedly exceed completions. Another stage takes longer per case but processes work in parallel without a backlog.\n\nWhich evidence most strongly identifies the bottleneck?",
@@ -151,6 +153,7 @@
     },
     "cert": "CCAO-F",
     "domain": "config-knowledge",
+    "skill": "connector-knowledge",
     "type": "single",
     "stem": {
       "en": "A project coordinator wants Claude to answer questions using the team's project documents, which live in Google Drive and change weekly.\n\nWhich approach is most appropriate?",
@@ -210,6 +213,7 @@
     },
     "cert": "CCAO-F",
     "domain": "workflow-design",
+    "skill": "repeatable-workflows",
     "type": "single",
     "stem": {
       "en": "A visitor-services team uses Claude to draft responses to school-group booking requests. Staff must confirm dates, charges, and cancellation commitments before sending a response. A workflow analyst is designing the handoff to the staff member who approves each draft.\n\nWhich design best defines responsibilities and review scope at that handoff?",
@@ -282,6 +286,7 @@
     },
     "cert": "CCAO-F",
     "domain": "responsible-governance",
+    "skill": "policy-diligence",
     "type": "multi",
     "stem": {
       "en": "Which TWO statements accurately describe data governance in a company's Claude Team or Enterprise workspace? (Select TWO.)",
@@ -363,6 +368,7 @@
     },
     "cert": "CCAO-F",
     "domain": "task-prompting",
+    "skill": "prompt-diagnosis",
     "type": "single",
     "stem": {
       "en": "A grants coordinator at a community health nonprofit asks Claude for a 400-word program summary for a foundation's program officer, attaching the annual report and specifying the tone and three sections. The first draft fits the reader, tone, and length, but its outcomes section lists workshops held, not the measured results in the report. She replies \"make it stronger\" twice. Each new version rewrites the opening she liked, and the outcomes section still lists activities. Which next step is most likely to produce a usable draft?",
@@ -432,6 +438,7 @@
     },
     "cert": "CCAO-F",
     "domain": "capability-selection",
+    "skill": "context-memory",
     "type": "single",
     "stem": {
       "en": "A project manager at an architecture firm relies on memory in standalone chats. Memory holds her clients' names, her report format, and her team's roles. For the next three weeks she will work only on a colleague's office relocation, in chats she will reopen each day. Her saved memory should not shape that work or gain anything from it, and her saved topics must be intact when she returns. Which approach best fits these needs?",
@@ -501,6 +508,7 @@
     },
     "cert": "CCAO-F",
     "domain": "capability-selection",
+    "skill": "model-effort",
     "type": "single",
     "stem": {
       "en": "An operations team needs to classify thousands of short, routine customer requests each day into a stable set of twelve categories. Responses must be fast and cost must stay controlled, but misrouted requests create rework for the support team.\n\nWhich model approach is the BEST starting point?",
@@ -574,6 +582,7 @@
     },
     "cert": "CCAO-F",
     "domain": "capability-selection",
+    "skill": "context-memory",
     "type": "single",
     "stem": {
       "en": "A development officer at a food bank has spent three hours in one chat, using Sonnet, drafting a one-time foundation grant application. At the start she set a 200-word limit per section and asked for plain language, and the first sections followed both rules. The last four sections run past 400 words and use technical terms. The chat holds budget figures and wording choices agreed with her director. Which action should she take next?",
@@ -643,6 +652,7 @@
     },
     "cert": "CCAO-F",
     "domain": "config-knowledge",
+    "skill": "config-lifecycle",
     "type": "single",
     "stem": {
       "en": "A compliance team's shared Project still holds last year's policy manual and review checklist. A revised review process was approved this month, and Claude now gives confident answers that follow the old process.\n\nWhich action BEST brings the Project's answers back in line?",
@@ -715,6 +725,7 @@
     },
     "cert": "CCAO-F",
     "domain": "config-knowledge",
+    "skill": "connector-knowledge",
     "type": "single",
     "stem": {
       "en": "A program manager at a public library system needs a summary of the summer reading program's results for the library board. The final figures are in two Google Docs: the attendance report and the approved budget summary. With the Google Drive and Gmail connectors turned on, she asks Claude to summarize the results. The summary includes numbers from an early draft report in her Drive and from staff emails about estimates. Which action is the best way to keep draft and estimated figures out of the summary?",
@@ -780,6 +791,7 @@
     },
     "cert": "CCAO-F",
     "domain": "output-quality",
+    "skill": "hallucination-verification",
     "type": "single",
     "stem": {
       "en": "A budget analyst uploads six cost reports to a Project's knowledge and asks Claude to combine them into one recommendation. The summary gives one savings figure, but the analyst notices the reports do not all agree on it. What should the analyst do next?",
@@ -848,6 +860,7 @@
     },
     "cert": "CCAO-F",
     "domain": "responsible-governance",
+    "skill": "policy-diligence",
     "type": "single",
     "stem": {
       "en": "A student accounts manager at a community college compares the term's Claude use with the AI policy owned by the college's AI governance committee. The policy sets rules for data handling and letter review, and staff followed both, but it says nothing about sorting people into groups. Staff had Claude sort 2,800 students with overdue balances into a payment-plan offer or a registration-hold warning. Most warnings went to part-time evening students. Which action should the manager take?",
@@ -913,6 +926,7 @@
     },
     "cert": "CCAO-F",
     "domain": "responsible-governance",
+    "skill": "data-protection",
     "type": "single",
     "stem": {
       "en": "A membership coordinator at a professional association wants to use code-executed analysis to merge duplicate records in a 3,100-row member list. The same member often appears twice with slightly different spellings of a name or home address. The list also holds personal emails and dues payment history. The data protection officer has approved the team's Claude workspace only for published or anonymized material. Which action should the coordinator take?",
@@ -982,6 +996,7 @@
     },
     "cert": "CCAO-F",
     "domain": "capability-selection",
+    "skill": "capability-selection",
     "type": "single",
     "stem": {
       "en": "A nonprofit team wants Claude's help planning next year's programs. Funder priorities changed recently, so the team's files are out of date, and the board wants each conclusion tied to a source it can check. Which approach fits?",
@@ -1052,6 +1067,7 @@
     },
     "cert": "CCAO-F",
     "domain": "capability-selection",
+    "skill": "model-effort",
     "type": "single",
     "stem": {
       "en": "You are an operations lead choosing a Claude model for a new recurring task.\n\nWhich is the correct order of steps?",
@@ -1127,6 +1143,7 @@
     },
     "cert": "CCAO-F",
     "domain": "output-quality",
+    "skill": "review-depth",
     "type": "single",
     "stem": {
       "en": "A communications team wants Claude to draft routine internal event reminders from approved event details. The reminders contain no sensitive data, and the team already has templates and a standard review process for internal messages.\n\nWhich use is MOST appropriate?",
@@ -1199,6 +1216,7 @@
     },
     "cert": "CCAO-F",
     "domain": "responsible-governance",
+    "skill": "data-protection",
     "type": "single",
     "stem": {
       "en": "A clinic's Claude Enterprise organization activated HIPAA compliance and accepted Anthropic's BAA so staff can work with patient records. A care coordinator wants a newly available Connector to bring those records into her chats. What should she do first?",
@@ -1269,6 +1287,7 @@
     },
     "cert": "CCAO-F",
     "domain": "task-prompting",
+    "skill": "task-decomposition",
     "type": "multi",
     "stem": {
       "en": "A project manager is decomposing \"prepare the quarterly board pack\" into tasks that Claude can help with.\n\nWhich two sub-tasks are well formed for a single prompt each? (Choose two.) Each correct answer presents a complete solution.",
@@ -1339,6 +1358,7 @@
     },
     "cert": "CCAO-F",
     "domain": "workflow-design",
+    "skill": "delegation-redesign",
     "type": "single",
     "stem": {
       "en": "A budget sponsor says the team can remove every human review step because Claude writes polished customer responses.\n\nWhat is the associate's most appropriate initial response?",
@@ -1412,6 +1432,7 @@
     },
     "cert": "CCAO-F",
     "domain": "capability-selection",
+    "skill": "model-effort",
     "type": "single",
     "stem": {
       "en": "A safety coordinator at a construction contractor wants one standard model and effort level for turning weekly site inspection notes into short safety bulletins. Each bulletin must match the hazards in the notes to the correct company safety rule, and a supervisor reviews it before posting. One colleague prefers Haiku because the bulletins are short; another prefers Opus at Max effort because safety matters. Which action should the coordinator take to settle the choice?",
@@ -1485,6 +1506,7 @@
     },
     "cert": "CCAO-F",
     "domain": "output-quality",
+    "skill": "hallucination-verification",
     "type": "single",
     "stem": {
       "en": "A museum associate is using Claude to turn 60 visitor comments into a requirements list for the booking website. The team will check each requirement against the comments before sending the list. Which instruction makes that check practical?",
@@ -1553,6 +1575,7 @@
     },
     "cert": "CCAO-F",
     "domain": "output-quality",
+    "skill": "hallucination-verification",
     "type": "multi",
     "stem": {
       "en": "A communications team receives a Claude draft for a press release. It includes a quotation attributed to an industry report, with a citation link, but the team cannot find the quoted wording anywhere in the linked report.\n\nWhich two actions should the team take? (Select two)",
@@ -1636,6 +1659,7 @@
     },
     "cert": "CCAO-F",
     "domain": "workflow-design",
+    "skill": "delegation-redesign",
     "type": "single",
     "stem": {
       "en": "An organization proposes letting Claude approve supplier suspensions based on delivery delays, complaint summaries, and contract notes. Suspensions can halt production and trigger contract disputes, and the contract notes are sometimes incomplete.\n\nWhich design is MOST appropriate?",
@@ -1709,6 +1733,7 @@
     },
     "cert": "CCAO-F",
     "domain": "config-knowledge",
+    "skill": "project-configuration",
     "type": "single",
     "stem": {
       "en": "An events team settled three venue decisions in one Claude Project chat. Their workspace keeps Claude's memory and past-chat search turned off. A summary drafted in a new chat omits all three decisions. What should the team do?",

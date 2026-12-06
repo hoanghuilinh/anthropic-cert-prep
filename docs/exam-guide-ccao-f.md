@@ -41,7 +41,7 @@ Mục 5 ghi rõ: câu hỏi đo khả năng phán đoán trong tình huống cô
 | 5 | Configuration and Knowledge Management | 15% | `config-knowledge` |
 | 6 | Responsible Use, Data Protection, and Governance | 17% | `responsible-governance` |
 
-Tỷ lệ là phần câu **tính điểm** lấy từ mỗi domain (xấp xỉ). 18 kỹ năng của 6 domain (tên tiếng Anh giữ nguyên, diễn giải tiếng Việt) khai báo ở `src/data/certs.ts`. Bốn năng lực AI Fluency (Delegation, Description, Discernment, Diligence) "nằm dưới mục tiêu của mọi domain" (mục 6), không còn là domain riêng.
+Tỷ lệ là phần câu **tính điểm** lấy từ mỗi domain (xấp xỉ). 21 kỹ năng của 6 domain (tên tiếng Anh giữ nguyên, diễn giải tiếng Việt) khai báo ở `src/data/certs.ts`. Bốn năng lực AI Fluency (Delegation, Description, Discernment, Diligence) "nằm dưới mục tiêu của mọi domain" (mục 6), không còn là domain riêng.
 
 So với v1.0 (7/2026): v1.0 có 60 câu, 7 domain (Prompting and Task Execution 14%, Output Evaluation and Validation 21%, Product and Model Selection 12%, Workflow Integration and Solution Design 16%, Configuration and Knowledge Management 12%, Governance, Risk, and Responsible Use 15%, Troubleshooting and Optimization 10%). Bản 1.1 bỏ domain Troubleshooting and Optimization (nội dung chẩn đoán prompt chuyển vào domain 1, chất lượng cấu hình giảm sút chuyển vào domain 5).
 
@@ -69,4 +69,14 @@ Phân loại này vẫn là của app (exam guide không gắn câu nào vào do
 
 Chưa khớp hoàn toàn với đề thật:
 
-- Bộ câu có 86 câu sắp xếp thứ tự (đáp án dạng "2, 4, 1, 5, 3"). Exam guide v1.1 chỉ nói "scenario-based multiple-choice", không nhắc dạng sắp xếp. Vẫn giữ để luyện, nhưng chế độ "Như thi thật" của Thi thử bỏ các câu này.
+- Bộ câu có 86 câu sắp xếp thứ tự (đáp án dạng "2, 4, 1, 5, 3"). Exam guide v1.1 chỉ nói "scenario-based multiple-choice", không nhắc dạng sắp xếp. Vẫn giữ để luyện, nhưng Đề đầy đủ và chế độ "Như thi thật" của Thi thử bỏ các câu này.
+
+## Gắn kỹ năng cho câu hỏi và bài học (2026-12-06)
+
+Exam guide v1.1 có 21 kỹ năng (domain 1: 3, domain 2: 4, domain 3: 3, domain 4: 4, domain 5: 4, domain 6: 3), mã kỹ năng (`id`) khai báo ở `src/data/certs.ts`. Mỗi câu có trường `skill` (một kỹ năng thuộc đúng domain của câu), mỗi bài học có `skills` (kỹ năng chính đứng đầu). Validator bắt buộc cả hai.
+
+Cách gắn lần đầu: kỹ năng mặc định theo cặp bài học (`lessonRef`) và domain của câu (ví dụ bài iterative-refinement thành Prompt Diagnosis and Iteration, bài connectors trong domain 5 thành Connector and Knowledge Management); với các bài có nội dung trộn (Delegation, 4D, Project, Skill, instructions, chính sách AI, giám sát của con người) thì xét từ khoá trong đề (ví dụ "used to", "outdated", "last year's" sang Configuration Lifecycle and Degradation; "third-party", "Usage Policy" sang Use-Case Appropriateness; trình bày cho lãnh đạo hay người ít biết về AI sang Capability Communication), và 4 câu gắn tay vào End-to-End Deliverable Workflows. Đây vẫn là phân loại của app; gặp câu gắn chưa hợp lý thì sửa trường `skill` của câu đó.
+
+Số câu theo kỹ năng sau lần gắn đầu (ít câu là chỗ cần viết thêm): End-to-End Deliverable Workflows 4, Capability Communication 4, Configuration Lifecycle and Degradation 15, Review Depth and Escalation 23, Connector and Knowledge Management 33, Use-Case Appropriateness 35, Output Adaptation and Format Selection 35; các kỹ năng còn lại từ 40 câu trở lên.
+
+Sau khi viết thêm câu `ccao-f-ai-301…417` (1345 câu): Capability Communication 20, End-to-End Deliverable Workflows 22, Configuration Lifecycle and Degradation 27, Review Depth and Escalation 30, Output Adaptation and Format Selection 39, Task Decomposition 40, Connector and Knowledge Management 40, Use-Case Appropriateness 47; các kỹ năng còn lại từ 50 câu trở lên. Các kỹ năng dưới 40 câu vẫn là chỗ nên viết thêm.

@@ -117,6 +117,7 @@ Không tự viết lại thứ shadcn đã có. Chưa có thì `shadcn add` trư
 | "Chọn 1 đáp án", "Chọn 2 đáp án" | `outline` |
 | "Câu #1", "Sưu tầm #3", "AI #012" | `outline`, chữ `tabular-nums` |
 | Bộ đề, "Sắp có" | `outline` |
+| "Ngoài trọng tâm thi" (thuật ngữ có cờ `extended`, cạnh Badge domain ở trang Thuật ngữ) | `outline` |
 | Kiểu bẫy (sau khi kiểm tra) | `outline` |
 | Thuật ngữ trong câu (link) | `outline` |
 | Đúng / Đạt | `success` (variant thêm trong `badge.tsx`: `bg-success/10 text-success`) |
@@ -170,13 +171,13 @@ Khung do `src/components/AppShell.tsx` dựng (shadcn `Sidebar`, `collapsible="i
   - Nút `outline` "Bảng thuật ngữ" (icon `BookA`) ở khối tiêu đề, cùng chỗ với nút `outline` "Học bằng flashcard" (icon `Layers`) của trang Thuật ngữ.
   - Thanh công cụ theo quy tắc mục 5, `sm:grid-cols-3` như Luyện tập: `Select` lọc domain, `ToggleGroup` mặt trước "Thuật ngữ / Nghĩa", `ToggleGroup` thứ tự "Mặc định / Xáo thẻ"; mỗi mục có Tooltip giải thích. Đang xáo thì dòng "Thẻ N/M" có thêm nút `ghost` `size="sm"` "Xáo lại" (icon `Shuffle`) ở bên phải. Thứ tự xáo được lưu (`cards:shuffle`), tải lại không xáo lại.
   - Nút `outline` `size="sm"` "Thẻ N/M" (icon `Grid3x3`) mở **danh sách thẻ** (`Sheet`, bên phải từ `lg`, từ dưới lên dưới `lg`): mỗi dòng số thứ tự và tên thuật ngữ theo thứ tự đang dùng, dòng đang học `ring-1 ring-primary bg-primary/5`, `aria-current`. Bấm một dòng thì tới thẻ đó và đóng Sheet.
-  - Dưới là `Progress` và thẻ lật (bấm, Space, hoặc vuốt trái / phải trên màn hình cảm ứng để chuyển thẻ). Tên domain là caption `text-xs text-muted-foreground` ở góc trên bên trái thẻ, không dùng Badge (ngoại lệ của bảng Badge, để người học tập trung vào nội dung); đang lọc một domain thì ẩn. Không ghi "Bấm để lật" trên thẻ.
+  - Dưới là `Progress` và thẻ lật (bấm, Space, hoặc vuốt trái / phải trên màn hình cảm ứng để chuyển thẻ). Tên domain là caption `text-xs text-muted-foreground` ở góc trên bên trái thẻ, không dùng Badge (ngoại lệ của bảng Badge, để người học tập trung vào nội dung); đang lọc một domain thì ẩn. Thuật ngữ có cờ `extended` thêm "Ngoài trọng tâm thi" vào cùng dòng caption (cách bằng " · "); popup thuật ngữ thêm một dòng caption giải thích. Không ghi "Bấm để lật" trên thẻ.
   - Hàng nút `size="lg"`: "Thẻ trước" (`outline`), "Lật thẻ" (`default`), "Thẻ tiếp" (`outline`, thẻ cuối là "Về thẻ 1"); dưới `sm` hai nút bên chỉ còn icon, có `aria-label`. Một dòng hướng dẫn caption dưới hàng nút: thiết bị có chuột "Bấm vào thẻ hoặc nhấn Space để lật thẻ, phím mũi tên trái / phải để chuyển thẻ", màn hình cảm ứng (`pointer-coarse:`) "Chạm vào thẻ để lật, vuốt trái / phải để chuyển thẻ".
   - Vị trí thẻ nhớ theo từng thứ tự và domain (`cards:pos`). Flashcard vẫn nhận `?term=<mã>` để mở đúng thẻ.
   - Không có huy hiệu đến hạn cho Flashcard ở thanh bên, Trang chủ hay thẻ Hôm nay.
 - Không có footer và không có dòng miễn trừ trên giao diện (đã bỏ ở chân thanh bên).
 - **Thuật ngữ** (`Glossary`):
-  - Thanh công cụ `sm:grid-cols-3`: ô tìm (`Input`), `Select` lọc (Tất cả, Chưa nắm, từng domain), `ToggleGroup` cách hiển thị "Gọn / Chi tiết" (lưu `terms:view`, mặc định Gọn). Đang lọc thì có dòng đếm "N/53 thuật ngữ".
+  - Thanh công cụ `sm:grid-cols-3`: ô tìm (`Input`), `Select` lọc (Tất cả, Chưa nắm, từng domain), `ToggleGroup` cách hiển thị "Gọn / Chi tiết" (lưu `terms:view`, mặc định Gọn). Đang lọc thì có dòng đếm "N/64 thuật ngữ".
   - Chỉ mục A–Z (`nav`, `sticky top-14 z-20 bg-background`) khi danh sách từ 10 thẻ: mỗi chữ cái một `Button ghost size="icon-sm"`, chữ không có thẻ thì `disabled`; bấm thì cuộn tới thẻ đầu tiên của chữ đó (thẻ có `scroll-mt-28` để không bị thanh trên và chỉ mục che).
   - Thẻ: tên tiếng Anh, Badge domain, nút `ghost` `size="sm"` "Chưa nắm" (icon `Bookmark`, đã đánh dấu thì `BookmarkCheck` và `aria-pressed` nền `muted`) ở góc phải; định nghĩa; dòng "Đừng nhầm với <thuật ngữ>: <điểm khác>" (dữ liệu `CONFUSABLE_PAIRS` trong `src/data/glossary.ts`, hiện ở cả hai thẻ của cặp, tên thuật ngữ là link tới thẻ đó, thẻ vừa tới có `ring-2 ring-primary/40`).
   - Ví dụ song ngữ và link tài liệu chính thức (trên một dòng, tự xuống dòng khi hẹp): chế độ Chi tiết hiện sẵn; chế độ Gọn thu trong `Collapsible` với nút `ghost` `size="xs"` "Ví dụ và nguồn" (icon `ChevronDown`, xoay khi mở); đang tìm mà chữ khớp nằm trong ví dụ thì mở sẵn.

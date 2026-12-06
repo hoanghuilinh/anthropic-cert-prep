@@ -5,6 +5,7 @@ export const FEATURES: Lesson[] = [
   {
     slug: "features/research-vs-web-search",
     domain: "capability-selection",
+    skills: ["capability-selection"],
     title: "Research, web search hay chat thường?",
     summary: "Chọn công cụ vừa đủ: một dữ kiện mới, một bản tổng hợp nhiều nguồn có trích dẫn, hay chỉ cần nội dung đã có.",
     keyPoints: [
@@ -41,12 +42,14 @@ export const FEATURES: Lesson[] = [
   {
     slug: "features/connectors",
     domain: "config-knowledge",
+    skills: ["connector-knowledge"],
     title: "Connector và MCP",
     summary: "Cho Claude dùng dữ liệu ở dịch vụ khác một cách có kiểm soát.",
     keyPoints: [
       "Connector cho Claude truy cập dữ liệu ở dịch vụ khác (ví dụ Google Drive, lịch, email) và có thể thao tác trên đó (tạo, sửa) để dùng trong cuộc chat.",
       "Claude kế thừa quyền của từng người ở dịch vụ gốc: thứ bạn không có quyền xem thì connector cũng không thấy. Trên gói Team, Enterprise, Owner bật connector cho tổ chức (mỗi người vẫn tự xác thực) và có thể giới hạn hành động: cho phép, cần duyệt, hoặc chặn.",
-      "MCP (Model Context Protocol) là chuẩn mở để kết nối Claude với công cụ và nguồn dữ liệu; connector tuỳ chỉnh thường dựa trên MCP.",
+      "Tải tệp lên hay dùng connector: tệp tải lên là bản chụp tại thời điểm tải, hợp với tài liệu ổn định hoặc dùng một lần; connector (hoặc Google Doc thêm qua Drive vào Project riêng tư) lấy bản mới nhất, hợp với nguồn thay đổi thường xuyên. Chỉ chọn đúng tệp, thư mục việc cần để knowledge không nhiễu.",
+      "MCP (Model Context Protocol) là chuẩn mở mà connector tuỳ chỉnh thường dựa vào; đây là kiến thức mở rộng cho người cài đặt, không phải trọng tâm thi.",
       "Kết nối công cụ mới cần theo quy trình duyệt tích hợp của tổ chức.",
     ],
     whenToUse: [
@@ -78,6 +81,7 @@ export const FEATURES: Lesson[] = [
   {
     slug: "features/code-execution-and-files",
     domain: "capability-selection",
+    skills: ["capability-selection"],
     title: "Code execution, tạo file và tải file lên",
     summary: "Khi cần con số chính xác hoặc một file thật để dùng tiếp, hãy để Claude chạy code hoặc tạo file.",
     keyPoints: [
@@ -115,12 +119,14 @@ export const FEATURES: Lesson[] = [
   {
     slug: "features/artifacts",
     domain: "output-quality",
+    skills: ["output-adaptation"],
     title: "Artifact",
     summary: "Khi nào kết quả nên là một artifact thay vì văn bản trong chat.",
     keyPoints: [
       "Artifact là nội dung độc lập Claude tạo ra (trang, tài liệu, công cụ nhỏ, sơ đồ) hiển thị riêng bên cạnh cuộc chat.",
       "Bạn chỉnh artifact qua các tin nhắn tiếp theo và có thể chia sẻ nó.",
       "Artifact là nơi hiển thị nội dung, không phải công cụ tìm thông tin mới hay nơi lưu thông tin về bạn.",
+      "Chọn định dạng theo người đọc và kênh: trả lời ngắn ngay trong chat; artifact cho nội dung cần xem riêng, chỉnh nhiều lượt hay chia sẻ; dữ liệu có cấu trúc (bảng, CSV) khi cần đưa vào hệ thống khác; kết quả code execution khi phép tính phải chính xác; tệp Word, Excel, PowerPoint, PDF do Skill tạo khi cần tài liệu hoàn chỉnh.",
     ],
     whenToUse: [
       "Một trang tương tác như quiz, checklist, máy tính nhỏ.",

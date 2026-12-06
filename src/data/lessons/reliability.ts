@@ -5,6 +5,7 @@ export const RELIABILITY: Lesson[] = [
   {
     slug: "reliability/reducing-hallucinations",
     domain: "output-quality",
+    skills: ["hallucination-verification"],
     title: "Hallucination: nhận diện và giảm thiểu",
     summary: "Nhận ra dấu hiệu nội dung bịa và cách viết yêu cầu để câu trả lời bám vào nguồn.",
     keyPoints: [
@@ -41,6 +42,7 @@ export const RELIABILITY: Lesson[] = [
   {
     slug: "reliability/verify-against-source",
     domain: "output-quality",
+    skills: ["hallucination-verification"],
     title: "Kiểm chứng với nguồn gốc",
     summary: "Cách kiểm tra có hệ thống trước khi dùng nội dung do Claude soạn.",
     keyPoints: [
@@ -68,7 +70,7 @@ export const RELIABILITY: Lesson[] = [
       "\"Nguồn là trang chính phủ nên chắc chắn đúng\" dù trang đã cũ nhiều năm.",
     ],
     recap: [
-      "Liệt kê điều quan trọng → đối chiếu nguồn → sửa → mới gửi.",
+      "Liệt kê điều quan trọng, đối chiếu nguồn, sửa, rồi mới gửi.",
       "Trích dẫn + vị trí giúp kiểm tra nhanh; checklist giúp không sót.",
       "Chính thức chưa chắc đã hiện hành.",
     ],
@@ -78,6 +80,7 @@ export const RELIABILITY: Lesson[] = [
   {
     slug: "reliability/leading-questions",
     domain: "output-quality",
+    skills: ["hallucination-verification"],
     title: "Câu hỏi dẫn dắt",
     summary: "Vì sao câu hỏi đã giả định sẵn kết luận cho ra câu trả lời một chiều, và cách hỏi khách quan.",
     keyPoints: [
@@ -102,7 +105,7 @@ export const RELIABILITY: Lesson[] = [
       "\"Claude sẽ tự cân bằng\": không, nó trả lời đúng câu được hỏi.",
     ],
     recap: [
-      "Câu hỏi định sẵn kết luận → câu trả lời một chiều.",
+      "Câu hỏi định sẵn kết luận thì nhận câu trả lời một chiều.",
       "Hỏi trung lập + tiêu chí + cả hai phía + bám dữ liệu.",
     ],
     terms: ["leading-question"],
@@ -111,6 +114,7 @@ export const RELIABILITY: Lesson[] = [
   {
     slug: "reliability/testing-prompts",
     domain: "output-quality",
+    skills: ["fitness-for-purpose"],
     title: "Kiểm thử prompt trước khi dùng rộng",
     summary: "Xây một evaluation set nhỏ để biết prompt có đủ tốt cho cả nhóm hay chưa.",
     keyPoints: [

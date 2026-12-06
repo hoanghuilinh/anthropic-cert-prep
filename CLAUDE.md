@@ -41,12 +41,12 @@ npm run audit:vi                  # đo bản tiếng Việt có làm lộ đáp
 - `src/app/`: các trang. `/practice`, `/exam`, `/review` (ôn câu sai), `/flashcards`, `/lessons`, `/glossary`, `/stats`, mỗi trang theo `[cert]`.
 - `src/components/`: khung trang `AppShell` (thanh trên, chế độ tập trung) và `AppSidebar` (điều hướng khai báo ở `src/lib/nav.ts`), `Dashboard` (Trang chủ), `QuestionCard` (một câu, giải thích, từ khoá), `Practice`, `Exam`, `Review`, `Flashcards`, `Glossary`, `Stats`, `LessonRead`, `RichText` (tooltip thuật ngữ, gạch chân từ khoá), `DueCount` (huy hiệu).
 - `src/lib/`: `types.ts` (schema `Question`, `TRAP_TAGS`), `kv.ts` (localStorage + chuyển đổi dữ liệu cũ), `storage.ts`, `review.ts` (lặp lại ngắt quãng 1/3/7 ngày cho Ôn câu sai; Flashcard chỉ lật thẻ, không có lịch ôn), `exam.ts`, `stats.ts`, `questionLoader.ts` (tải nội dung câu khi cần từ `/data/q/<id>`; các trang chỉ nhận danh mục nhẹ `QUESTION_META`, xem mục "Lưu ý kích thước" trong `docs/ENRICHMENT.md`).
-- `src/data/certs.ts`: chứng chỉ và 6 domain chính thức CCAO-F (exam guide v1.1) kèm 18 kỹ năng.
+- `src/data/certs.ts`: chứng chỉ và 6 domain chính thức CCAO-F (exam guide v1.1) kèm 21 kỹ năng.
 - `src/data/questionSets.ts`: các bộ đề (Bộ đề chính, Claude biên soạn, Bộ đề sưu tầm...), bộ lọc ở Luyện tập, Thi thử, Ôn câu sai và Thống kê (`SetPicker`, lựa chọn dùng chung; lịch sử thi ghi lại bộ đề). Thêm bộ mới: khai báo ở đây, thêm id vào `QuestionSetId`, gắn `set` cho từng câu.
 - `src/data/questions/ccao-f/team/`: câu của team (giữ số gốc), theo lô `0001-0020.json`…, liệt kê trong `team/index.ts`.
 - `src/data/questions/ccao-f/ai/`: câu Claude tự viết, mỗi domain một file.
 - `src/data/questions/ccao-f/extra/`: bộ đề sưu tầm (118 câu, `ccao-f-x-001`…), đã làm giàu đủ (dịch, giải thích, domain, từ khoá, mẹo nhớ, "đề hỏi gì", bẫy).
-- `src/data/glossary.ts`: 53 thuật ngữ. `src/data/lessons/`: 29 bài học (+ `depth/`).
+- `src/data/glossary.ts`: 64 thuật ngữ (3 thuật ngữ có cờ `extended`, nhãn "Ngoài trọng tâm thi"). `src/data/lessons/`: 29 bài học (+ `depth/`).
 - `data/source/ccao-f-810.json`: 810 câu gốc của team (dữ liệu thô, xem `data/source/README.md`).
 - `data/source/ccao-f-extra-118.json`: 118 câu gốc của bộ sưu tầm (dữ liệu thô).
 - `data/drafts/`: nháp lô đang làm giàu (không vào app).
@@ -60,7 +60,7 @@ npm run audit:vi                  # đo bản tiếng Việt có làm lộ đáp
 ## Đánh số (chi tiết: `docs/NUMBERING.md`)
 
 - Câu team: `ccao-f-001` … `ccao-f-810` đúng số gốc; câu team thêm sau từ `ccao-f-811`.
-- Câu tự viết: `ccao-f-ai-001` … `ccao-f-ai-300` (đủ 300 câu).
+- Câu tự viết: `ccao-f-ai-001` … `ccao-f-ai-417` (300 câu ban đầu, 117 câu viết thêm theo exam guide v1.1); câu mới tiếp từ `ccao-f-ai-418`.
 - Câu sưu tầm: `ccao-f-x-001` … `ccao-f-x-118`, giữ số gốc trong bộ.
 - Không đánh số lại, không dùng lại số.
 

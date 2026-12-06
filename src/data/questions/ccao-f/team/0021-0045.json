@@ -9,6 +9,7 @@
     },
     "cert": "CCAO-F",
     "domain": "task-prompting",
+    "skill": "prompt-construction",
     "type": "single",
     "stem": {
       "en": "A business analyst asks Claude to develop three market scenarios from uncertain and incomplete evidence. Executives want structured alternatives for contingency planning, not a single forecast, and they need to see what could push the market toward each outcome.\n\nWhich approach BEST balances analysis with appropriate creativity?",
@@ -81,6 +82,7 @@
     },
     "cert": "CCAO-F",
     "domain": "responsible-governance",
+    "skill": "policy-diligence",
     "type": "single",
     "stem": {
       "en": "A manager wants Claude to draft rejection notes for several hundred job applicants from recruiters' screening notes. The company's AI policy does not mention hiring but names an AI governance team for unclear cases. What should the manager do first?",
@@ -149,6 +151,7 @@
     },
     "cert": "CCAO-F",
     "domain": "output-quality",
+    "skill": "hallucination-verification",
     "type": "single",
     "stem": {
       "en": "A librarian asks Claude, in a new chat outside any Project, to summarize the library's unpublished draft strategic plan, naming its title but attaching no file. The plan has never been shared with Claude before. Claude replies with a confident, detailed summary of the plan's goals. What should the librarian do?",
@@ -217,6 +220,7 @@
     },
     "cert": "CCAO-F",
     "domain": "config-knowledge",
+    "skill": "connector-knowledge",
     "type": "single",
     "stem": {
       "en": "A market analyst at a furniture retailer keeps the quarterly customer survey report in a 14-page Google Doc. Each store's satisfaction score appears only in six bar charts, inserted as images with the score printed on each bar. She adds the Doc to a chat from Google Drive and asks for a summary for store managers. The summary covers the written commentary accurately but gives no scores. Which action is most likely to add the scores to the summary?",
@@ -285,6 +289,7 @@
     },
     "cert": "CCAO-F",
     "domain": "config-knowledge",
+    "skill": "persistent-instructions",
     "type": "single",
     "stem": {
       "en": "A weekly sales report built in a Claude Project ran reliably for six months. This week finance renamed two columns and added a region, and the new file replaced the old one in Project knowledge. The report now omits the region and mislabels two metrics.\n\nWhich diagnosis is BEST?",
@@ -357,6 +362,7 @@
     },
     "cert": "CCAO-F",
     "domain": "task-prompting",
+    "skill": "prompt-construction",
     "type": "single",
     "stem": {
       "en": "A business analyst must present twelve regional metrics, each with its target variance, a short explanation, and a follow-up owner. Leaders will review the material in a fifteen-minute slot and need to compare regions quickly.\n\nWhich output format is MOST appropriate?",
@@ -429,6 +435,7 @@
     },
     "cert": "CCAO-F",
     "domain": "workflow-design",
+    "skill": "delegation-redesign",
     "type": "single",
     "stem": {
       "en": "A recruiting coordinator at a regional construction company ran a pilot in which Claude drafted 30 job postings for site-labor roles from hiring managers' notes. A recruiter reviewed and published every posting, and drafting time fell from 45 to 15 minutes each. The chief operating officer, who has little AI experience, wants to tell the leadership team that all 200 openings next year, including senior engineering roles the pilot did not cover, will see the same saving. Which statement should the coordinator recommend?",
@@ -493,6 +500,7 @@
     },
     "cert": "CCAO-F",
     "domain": "responsible-governance",
+    "skill": "use-case-appropriateness",
     "type": "multi",
     "stem": {
       "en": "Which TWO practices reflect correctly following an organization's written AI usage policy? (Select TWO.)",
@@ -568,6 +576,7 @@
     },
     "cert": "CCAO-F",
     "domain": "workflow-design",
+    "skill": "delegation-redesign",
     "type": "multi",
     "stem": {
       "en": "The customer-service lead at Marlow Shire Council is identifying where Claude could help the team.\n\nWhich two use cases are the strongest candidates for a first pilot? (Choose two.) Each correct answer presents a complete solution.",
@@ -638,6 +647,7 @@
     },
     "cert": "CCAO-F",
     "domain": "capability-selection",
+    "skill": "capability-selection",
     "type": "single",
     "stem": {
       "en": "A branch services manager at a public library system must present new opening hours to the board in two weeks. She has the board's request memo, which mixes goals, budget limits, and members' questions, and a spreadsheet of hourly visitor counts for nine branches over 18 months. She does not yet know what comparable library systems have changed recently. The board will ask how each figure was produced. Which approach is most likely to produce a plan she can defend?",
@@ -707,6 +717,7 @@
     },
     "cert": "CCAO-F",
     "domain": "responsible-governance",
+    "skill": "data-protection",
     "type": "single",
     "stem": {
       "en": "A fundraising coordinator wants Claude to find regional giving trends in a donor file of gift amounts and postal codes; the names were already removed. She is unsure whether the file is safely anonymized or still sensitive. What should she do?",
@@ -773,6 +784,7 @@
     },
     "cert": "CCAO-F",
     "domain": "workflow-design",
+    "skill": "delegation-redesign",
     "type": "single",
     "stem": {
       "en": "A project manager has notes from six stakeholder interviews about a new leave-request process and wants to use Claude for requirements analysis.\n\nWhich use of Claude is most appropriate?",
@@ -832,6 +844,7 @@
     },
     "cert": "CCAO-F",
     "domain": "output-quality",
+    "skill": "output-adaptation",
     "type": "single",
     "stem": {
       "en": "Claude displays a process diagram directly in the conversation while an associate plans a team rollout. The associate wants to edit the diagram and share it with colleagues over the coming weeks. What should the associate do?",
@@ -900,6 +913,7 @@
     },
     "cert": "CCAO-F",
     "domain": "capability-selection",
+    "skill": "model-effort",
     "type": "single",
     "stem": {
       "en": "A sponsorship coordinator at a city marathon organizer uses Sonnet at its default effort level to draft thank-you letters to 40 business sponsors, and she reads each one before mailing. Her prompt asks for a warm letter to each sponsor on an uploaded list of company and contact names. Every draft so far, including the first, reads well but never mentions the sponsor's level or the race service it paid for; those details are in the sponsor agreement summary. Which change should the coordinator make next?",
@@ -968,6 +982,7 @@
     },
     "cert": "CCAO-F",
     "domain": "config-knowledge",
+    "skill": "project-configuration",
     "type": "single",
     "stem": {
       "en": "A grants officer at a community foundation produces a quarterly donor report in a shared Project. Project instructions set the tone, and Project knowledge holds the program descriptions. A custom Skill she uploaded to her own account applies the layout the board wants. In a trial, two colleagues ran the report in the same Project; their drafts had the right tone and facts but the wrong section order and no summary table. Staff may share custom Skills. Which change will best make the reports consistent?",
@@ -1039,6 +1054,7 @@
     },
     "cert": "CCAO-F",
     "domain": "task-prompting",
+    "skill": "task-decomposition",
     "type": "single",
     "stem": {
       "en": "You are using Claude to help map the experience of a first-time subscriber to a community meal-delivery service.\n\nWhich is the correct order of journey-mapping steps?",
@@ -1127,6 +1143,7 @@
     },
     "cert": "CCAO-F",
     "domain": "capability-selection",
+    "skill": "model-effort",
     "type": "multi",
     "stem": {
       "en": "A legal operations lead is choosing a model for reviewing complex contract clauses. A missed nuance could be costly, and the volume is low: around ten documents a week.\n\nWhich two statements support a sound selection? (Choose two.) Each correct answer presents part of the solution.",
@@ -1197,6 +1214,7 @@
     },
     "cert": "CCAO-F",
     "domain": "config-knowledge",
+    "skill": "persistent-instructions",
     "type": "single",
     "stem": {
       "en": "A user wants Claude to use concise language in all of their own chats. The same user also works in a shared compliance Project that must follow a detailed review checklist and approved terminology for every member.\n\nWhich configuration is BEST?",
@@ -1269,6 +1287,7 @@
     },
     "cert": "CCAO-F",
     "domain": "task-prompting",
+    "skill": "prompt-construction",
     "type": "single",
     "stem": {
       "en": "A product manager asks Claude for five ideas to reduce customer churn, each with a cost estimate, timeline, and owner in a table. The ideas come back safe and nearly identical. Which change fits this type of task?",
@@ -1338,6 +1357,7 @@
     },
     "cert": "CCAO-F",
     "domain": "config-knowledge",
+    "skill": "connector-knowledge",
     "type": "single",
     "stem": {
       "en": "A customer support lead at a home solar installer drafts warranty replies in her own private Project, whose instructions on tone and format still work well. The warranty terms are a Google Doc that the legal team edits several times a month. She uploaded a copy to the Project's knowledge in March, and recent drafts quote a coverage period that legal has since changed. Her company has approved the Google Drive connector. Which change should she make?",
@@ -1407,6 +1427,7 @@
     },
     "cert": "CCAO-F",
     "domain": "config-knowledge",
+    "skill": "persistent-instructions",
     "type": "single",
     "stem": {
       "en": "A quality coordinator at a dairy cooperative prepares a complaint review for plant managers every month. In a new standalone chat each time, she types the same four steps, in order, and three rules, uploads that month's complaint export, and checks each step's output. In May she forgot the rule \"use only the export\", and one finding named a supplier that the export never mentions. Which setup should the coordinator use from now on?",
@@ -1475,6 +1496,7 @@
     },
     "cert": "CCAO-F",
     "domain": "output-quality",
+    "skill": "fitness-for-purpose",
     "type": "single",
     "stem": {
       "en": "A Claude workflow for drafting supplier summaries was piloted in three departments. Two saw large time savings, but in the third, reviewers rewrote most drafts because its source files use different field names and stricter review rules.\n\nWhat should the project lead do NEXT?",
@@ -1547,6 +1569,7 @@
     },
     "cert": "CCAO-F",
     "domain": "capability-selection",
+    "skill": "capability-selection",
     "type": "single",
     "stem": {
       "en": "A travel coordinator must confirm one current fact before booking a trip: whether a city's airport rail link has reopened this month after construction. She needs the answer within a few minutes. Which approach fits this task?",
@@ -1615,6 +1638,7 @@
     },
     "cert": "CCAO-F",
     "domain": "capability-selection",
+    "skill": "context-memory",
     "type": "single",
     "stem": {
       "en": "A facilities coordinator at a university uses Claude daily for unrelated one-off tasks, such as a vendor email or a meeting agenda. She starts each task as a new standalone chat and first types the same background, which is not confidential: her role, the four buildings she manages, and the two directors who read her work. Memory is available to her, but she has not turned it on. Which change best fits how she works?",
@@ -1687,6 +1711,7 @@
     },
     "cert": "CCAO-F",
     "domain": "output-quality",
+    "skill": "hallucination-verification",
     "type": "single",
     "stem": {
       "en": "An office manager at an architecture firm uploads the signed lease and a moving company's quote, then asks Claude for a relocation plan. The 12-page plan is well organized. Its summary gives a total moving cost and a move-in date of June 3, but she notices that the schedule in section 5 says June 17. The partners will use the plan to give notice to the current landlord. Which action should the manager take before the plan goes to the partners?",

@@ -9,6 +9,7 @@
     },
     "cert": "CCAO-F",
     "domain": "task-prompting",
+    "skill": "task-decomposition",
     "type": "multi",
     "stem": {
       "en": "A library team asked Claude for a complete summer reading plan in one prompt. In the result, the events cost more than the budget allows, and the staffing plan ignores the event schedule. How should the team restructure the request? (Select TWO.)",
@@ -86,6 +87,7 @@
     },
     "cert": "CCAO-F",
     "domain": "output-quality",
+    "skill": "hallucination-verification",
     "type": "single",
     "stem": {
       "en": "A scheduler attaches this month's corrected downtime spreadsheet and asks which site had the most downtime. Claude says Site B, but when she asks whether it is sure, it changes its answer to Site C. The team's shared dashboard has not been updated yet and still shows last month's figures. What should the scheduler do?",
@@ -150,6 +152,7 @@
     },
     "cert": "CCAO-F",
     "domain": "workflow-design",
+    "skill": "repeatable-workflows",
     "type": "multi",
     "stem": {
       "en": "Which TWO actions remove recurring friction from a weekly Claude workflow in a way that persists across future runs? (Select TWO.)",
@@ -225,6 +228,7 @@
     },
     "cert": "CCAO-F",
     "domain": "output-quality",
+    "skill": "hallucination-verification",
     "type": "single",
     "stem": {
       "en": "Claude summarizes 300 employee comments on promotion fairness. Its main conclusion echoes a few long, strongly worded comments, while many short neutral or positive comments barely appear. Leaders plan to use the summary to decide whether to redesign the promotion process.\n\nWhat is the BEST response?",
@@ -297,6 +301,7 @@
     },
     "cert": "CCAO-F",
     "domain": "capability-selection",
+    "skill": "context-memory",
     "type": "single",
     "stem": {
       "en": "Late in a long chat about a grant budget, Claude asks for figures it already has and ignores the format agreed earlier. The writer has settled several budget decisions in this chat and needs them for one more week of drafting, and then the proposal is done. What should she do?",
@@ -369,6 +374,7 @@
     },
     "cert": "CCAO-F",
     "domain": "task-prompting",
+    "skill": "prompt-diagnosis",
     "type": "single",
     "stem": {
       "en": "A communications specialist asks Claude to simplify a policy notice for frontline staff. The revision is still dense, uses unexplained acronyms, and keeps long sentences. The specialist has already asked Claude once to make it simpler.\n\nWhat should the specialist do NEXT?",
@@ -441,6 +447,7 @@
     },
     "cert": "CCAO-F",
     "domain": "responsible-governance",
+    "skill": "data-protection",
     "type": "multi",
     "stem": {
       "en": "A people operations lead at a 38-person nonprofit plans to use code-executed analysis to compare engagement survey scores by department. The export lists each employee's name, job title, start date, department, and scores, and the lead has replaced the names with codes. The lead keeps memory turned on for board reporting work. Policy permits AI analysis of employee data only when it is de-identified and requires that such work stay out of memory. Which two steps should the lead take before uploading the file? (Select TWO.)",
@@ -528,6 +535,7 @@
     },
     "cert": "CCAO-F",
     "domain": "capability-selection",
+    "skill": "capability-selection",
     "type": "single",
     "stem": {
       "en": "A resident services manager at a housing cooperative wants to use code-executed analysis to group last year's 1,200 maintenance requests into common themes for a board report. The export has each resident's name, unit number, and phone number, the request date, and a description that the resident typed. The manager has deleted the name, unit, and phone columns. Cooperative policy allows AI analysis of resident data only after identifying details are removed. Which step should the manager take before uploading the file?",
@@ -596,6 +604,7 @@
     },
     "cert": "CCAO-F",
     "domain": "config-knowledge",
+    "skill": "project-configuration",
     "type": "single",
     "stem": {
       "en": "A compliance analyst reviews vendor contracts in a Claude Project. She uploads the same regulatory checklist in every chat so Claude can use it as a source. Which configuration change puts this reference file in the right mechanism?",
@@ -664,6 +673,7 @@
     },
     "cert": "CCAO-F",
     "domain": "capability-selection",
+    "skill": "capability-selection",
     "type": "multi",
     "stem": {
       "en": "A policy analyst at a food producers' trade association used Claude's research feature to draft a bulletin on a new packaging-label rule. About 300 member companies will plan label changes from the bulletin. Claude's report has 14 linked citations. For the rule's effective date, it cites a law firm's blog post. For the small-producer exemption, it cites the regulator's guidance page, which the analyst has seen only through Claude's summary. Which two checks should the analyst make before the bulletin is sent? (Select TWO.)",
@@ -743,6 +753,7 @@
     },
     "cert": "CCAO-F",
     "domain": "responsible-governance",
+    "skill": "data-protection",
     "type": "single",
     "stem": {
       "en": "A corporate development associate at a regional hotel group needs a one-page summary of a 14-page draft term sheet for the deal team's briefing document. The associate normally works in a Board Reporting Project and keeps memory turned on. Company policy approves the Claude workspace for confidential deal documents but requires that deal work stay out of each user's chat history and memory. Which way of working meets the policy?",
@@ -811,6 +822,7 @@
     },
     "cert": "CCAO-F",
     "domain": "output-quality",
+    "skill": "output-adaptation",
     "type": "single",
     "stem": {
       "en": "An associate drafts a quarterly review presentation with Claude. An outside board member who does not use Claude must open the slides in PowerPoint and edit them before the meeting. Which output should the associate request?",
@@ -878,6 +890,7 @@
     },
     "cert": "CCAO-F",
     "domain": "responsible-governance",
+    "skill": "policy-diligence",
     "type": "single",
     "stem": {
       "en": "An associate asks Claude to summarize a published news article about another company's data breach for an internal team brief. Claude stops partway and shows a safety message saying the response was blocked. What should the associate do first?",
@@ -944,6 +957,7 @@
     },
     "cert": "CCAO-F",
     "domain": "task-prompting",
+    "skill": "prompt-diagnosis",
     "type": "single",
     "stem": {
       "en": "A training coordinator is using Claude to design a new onboarding checklist. After the first draft, the HR manager raises two concerns about the sequence of steps; the rest is accepted. What is the most effective way to iterate?",
@@ -1005,6 +1019,7 @@
     },
     "cert": "CCAO-F",
     "domain": "responsible-governance",
+    "skill": "policy-diligence",
     "type": "multi",
     "stem": {
       "en": "A regional manager at Halden Insurance is rolling out Claude to 40 staff.\n\nWhich two actions best support compliance with the organisation's AI governance standards? (Choose two.) Each correct answer presents part of the solution.",
@@ -1075,6 +1090,7 @@
     },
     "cert": "CCAO-F",
     "domain": "config-knowledge",
+    "skill": "project-configuration",
     "type": "single",
     "stem": {
       "en": "A project manager will run weekly risk reviews for six months using the same charter, risk definitions, and escalation rules. Each review produces an updated risk register that sponsors open and comment on separately from the conversation.\n\nWhich Claude setup BEST suits this work?",
@@ -1146,6 +1162,7 @@
     },
     "cert": "CCAO-F",
     "domain": "capability-selection",
+    "skill": "capability-selection",
     "type": "multi",
     "stem": {
       "en": "A food-distribution network uses Claude's file creation and code execution capabilities to generate a weekly allocation table from approved operational data.\n\nWhich two practices best support reliable integration into the recurring workflow? (Select two)",
@@ -1229,6 +1246,7 @@
     },
     "cert": "CCAO-F",
     "domain": "capability-selection",
+    "skill": "context-memory",
     "type": "multi",
     "stem": {
       "en": "In an analyst's long chat inside a Project, Claude has started asking for details she already supplied. The decisions settled in that chat will guide the same quarterly report for the next several quarters. Which TWO actions fit this situation? (Select TWO.)",
@@ -1306,6 +1324,7 @@
     },
     "cert": "CCAO-F",
     "domain": "workflow-design",
+    "skill": "repeatable-workflows",
     "type": "single",
     "stem": {
       "en": "An accounts payable supervisor at a building-supplies wholesaler is redesigning the weekly supplier payment run. On Monday, Claude reads about 300 invoices and matches each to its purchase order, then prepares a payment batch. On Thursday, a clerk uploads the batch to the bank, which pays the suppliers that day. On Friday, the supervisor reviews a report of what was paid. Last month two duplicate invoices were paid, and recovering the money took six weeks. Which change should the supervisor make?",
@@ -1374,6 +1393,7 @@
     },
     "cert": "CCAO-F",
     "domain": "workflow-design",
+    "skill": "delegation-redesign",
     "type": "single",
     "stem": {
       "en": "An operations manager is deciding where Claude could help the team next quarter. Policy allows Claude for internal drafting and analysis, requires human sign-off on safety-related documents, and prohibits automated decisions about individual staff.\n\nWhich proposed use is MOST appropriate?",
@@ -1446,6 +1466,7 @@
     },
     "cert": "CCAO-F",
     "domain": "task-prompting",
+    "skill": "task-decomposition",
     "type": "multi",
     "stem": {
       "en": "A neighborhood health charity is using Claude to redesign volunteer orientation.\n\nBefore specifying exact welcome messages and session dates, which two high-level decomposition steps should the associate complete? (Select two)",
@@ -1529,6 +1550,7 @@
     },
     "cert": "CCAO-F",
     "domain": "capability-selection",
+    "skill": "capability-selection",
     "type": "multi",
     "stem": {
       "en": "A consultancy must investigate this month's competitor announcements, cite the evidence for each finding, and deliver an editable comparison that the client can refine live during a workshop.\n\nWhich two Claude capabilities should the consultancy use? (Select two)",
@@ -1611,6 +1633,7 @@
     },
     "cert": "CCAO-F",
     "domain": "capability-selection",
+    "skill": "context-memory",
     "type": "single",
     "stem": {
       "en": "An independent communications consultant writes press materials for two clients, a regional airport and a boat builder, in standalone chats with memory on. Memory saves her time because it holds each client's style preferences and approval contacts. Over the past two weeks, drafts for the boat builder have named the airport's spokesperson and used the airport's slogan, although her prompts mention neither. Which change should she make?",
@@ -1681,6 +1704,7 @@
     },
     "cert": "CCAO-F",
     "domain": "output-quality",
+    "skill": "hallucination-verification",
     "type": "single",
     "stem": {
       "en": "Claude drafted customer personas from five years of sales data. Rural and older customers are badly underrepresented in that data, and none of the personas describes them, yet the personas will guide a national campaign.\n\nWhat should the marketing team do?",
@@ -1761,6 +1785,7 @@
     },
     "cert": "CCAO-F",
     "domain": "output-quality",
+    "skill": "review-depth",
     "type": "single",
     "stem": {
       "en": "Claude drafts a performance-improvement recommendation from manager notes, attendance records, and employee feedback. The recommendation could lead to an employee's dismissal, and the notes from two managers disagree about the employee's conduct.\n\nWhich review approach is MOST appropriate?",

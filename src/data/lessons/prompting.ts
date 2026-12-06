@@ -5,6 +5,7 @@ export const PROMPTING: Lesson[] = [
   {
     slug: "prompting/audience-and-context",
     domain: "task-prompting",
+    skills: ["prompt-construction"],
     title: "Nêu rõ người đọc, mục đích và bối cảnh",
     summary: "Phần lớn kết quả chung chung đến từ prompt thiếu bối cảnh; thêm đúng thông tin là cách sửa nhanh nhất.",
     keyPoints: [
@@ -38,6 +39,7 @@ export const PROMPTING: Lesson[] = [
   {
     slug: "prompting/structure-and-format",
     domain: "task-prompting",
+    skills: ["prompt-construction"],
     title: "Cấu trúc yêu cầu và định dạng đầu ra",
     summary: "Đánh số yêu cầu, đưa khung mẫu, chọn định dạng hợp với mục đích và tách nội dung dán vào khỏi chỉ dẫn.",
     keyPoints: [
@@ -73,6 +75,7 @@ export const PROMPTING: Lesson[] = [
   {
     slug: "prompting/few-shot-examples",
     domain: "task-prompting",
+    skills: ["prompt-construction"],
     title: "Few-shot: dạy bằng ví dụ",
     summary: "Một hai ví dụ mẫu thường giúp Claude bám định dạng và giọng văn tốt hơn nhiều dòng mô tả.",
     keyPoints: [
@@ -104,12 +107,14 @@ export const PROMPTING: Lesson[] = [
   {
     slug: "prompting/iterative-refinement",
     domain: "task-prompting",
+    skills: ["prompt-diagnosis"],
     title: "Sửa dần qua nhiều vòng",
     summary: "Cải thiện kết quả bằng các thay đổi có mục tiêu và giữ lại những gì đã đạt.",
     keyPoints: [
       "So sánh kết quả với điều mong muốn, xác định khoảng cách, rồi sửa đúng chỗ.",
       "Trong cuộc chat dài, ràng buộc nêu từ đầu có thể bị lấn át; nhắc lại ràng buộc đó cùng những gì đã thống nhất trong một tin nhắn.",
-      "Xây prompt dùng lại được: nêu nhiệm vụ và người đọc → thêm ví dụ và định dạng → thử với dữ liệu thật → chỉnh theo kết quả.",
+      "Xác định lỗi thuộc loại nào: thiếu bối cảnh, chỉ dẫn mơ hồ, thiếu ràng buộc, hay sai chiến lược cho loại việc. Lỗi nhỏ thì sửa tiếp trong chat; chat đã dài và lệch hướng thì tóm tắt điều đã chốt rồi làm lại ở chat mới; sai chiến lược (một prompt cho việc cần nhiều bước, hỏi kiến thức cần nguồn mới mà không dùng Research) thì đổi cách làm.",
+      "Xây prompt dùng lại được: nêu nhiệm vụ và người đọc, thêm ví dụ và định dạng, thử với dữ liệu thật, rồi chỉnh theo kết quả.",
     ],
     whenToUse: [
       "Kết quả gần đúng nhưng còn lệch một chỗ.",
@@ -136,12 +141,13 @@ export const PROMPTING: Lesson[] = [
   {
     slug: "prompting/prompt-chaining",
     domain: "task-prompting",
+    skills: ["task-decomposition"],
     title: "Prompt chaining và chia nhỏ nhiệm vụ",
     summary: "Tách việc lớn thành các bước nối tiếp để dễ kiểm tra và sửa, nhưng đừng chia vụn.",
     keyPoints: [
-      "Prompt chaining: kết quả của bước trước là đầu vào của bước sau (ví dụ rút đầu việc → soạn email).",
+      "Prompt chaining: kết quả của bước trước là đầu vào của bước sau (ví dụ rút đầu việc trước, rồi soạn email).",
       "Lợi ích: mỗi bước dễ kiểm tra, sửa được một bước yếu mà không làm lại tất cả.",
-      "Tài liệu dài nhiều nguồn: thống nhất mục tiêu và dàn ý → soạn từng phần từ nguồn của nó → kiểm tra → tổng hợp phần tóm tắt cuối cùng.",
+      "Tài liệu dài nhiều nguồn: thống nhất mục tiêu và dàn ý, soạn từng phần từ nguồn của nó, kiểm tra, rồi mới tổng hợp phần tóm tắt cuối cùng.",
       "Chia quá vụn khiến nội dung liên quan bị tách rời; gom các ý liên quan vào cùng một phần.",
     ],
     whenToUse: [
@@ -162,7 +168,7 @@ export const PROMPTING: Lesson[] = [
       "\"Guarantees no errors\", \"always faster\".",
     ],
     recap: [
-      "Nhiều nhiệm vụ trong một prompt → tách bước, nối kết quả.",
+      "Nhiều nhiệm vụ trong một prompt: tách bước, nối kết quả.",
       "Tóm tắt luôn làm sau cùng; đừng chia vụn.",
     ],
     terms: ["prompt-chaining", "prompt"],
@@ -171,6 +177,7 @@ export const PROMPTING: Lesson[] = [
   {
     slug: "prompting/brainstorming",
     domain: "task-prompting",
+    skills: ["prompt-construction"],
     title: "Brainstorm với Claude",
     summary: "Muốn ý tưởng mới thì xin nhiều, đa dạng, và chọn lọc sau.",
     keyPoints: [

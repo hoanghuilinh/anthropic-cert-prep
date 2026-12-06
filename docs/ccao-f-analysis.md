@@ -84,3 +84,5 @@ Lô 3 (45 câu, ccao-f-056…100) nâng ngân hàng lên 100 câu, khớp tỷ l
 Lô 2 (20 câu, ccao-f-036…055) thêm 3 câu sắp xếp thứ tự (dạng `steps`) và 4 câu chọn 2 đáp án; tổng hiện có 55 câu, đáp án đúng của câu chọn 1 được cân đều A/B/C/D.
 
 Lô đầu (35 câu, gồm 5 câu mẫu cũ) viết theo tỷ lệ trên, làm tròn: 4 domain lớn mỗi domain 6 câu, sử dụng có trách nhiệm 5 câu, model và AI Fluency mỗi domain 3 câu; khoảng 1/5 là câu chọn 2 đáp án.
+
+**Câu viết thêm theo v1.1 (ccao-f-ai-301…417, 2026-12-06):** 117 câu cho các kỹ năng còn ít câu sau khi gắn kỹ năng: End-to-End Deliverable Workflows 18, Capability Communication 16, Delegation and Workflow Redesign 14, Repeatable Workflow Design 6, Configuration Lifecycle 12, Connector and Knowledge 7, Project Configuration 5, Use-Case Appropriateness 12, Policy and Diligence 7, Data Protection 4, Review Depth 7, Fitness for Purpose 5, Output Adaptation 4. Mỗi lô giữ đáp án đúng chia đều và chỉ dài nhất ở khoảng 4/20 câu (cả bản tiếng Việt, `npm run audit:vi` sạch). Cùng đợt, 8 câu AI kiểu hỏi định nghĩa (044, 062, 068, 072, 097, 178, 187, 253) được viết lại phần đề thành tình huống, giữ nguyên đáp án.

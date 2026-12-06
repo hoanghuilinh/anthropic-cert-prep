@@ -43,7 +43,7 @@ Khác:
 
 ## 2. Bài học (29 bài)
 
-Đối chiếu 18 kỹ năng:
+Đối chiếu 21 kỹ năng:
 
 | Kỹ năng | Bài hiện có | Đánh giá |
 |---|---|---|

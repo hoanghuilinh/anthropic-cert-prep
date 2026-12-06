@@ -103,7 +103,7 @@ export const EXAM_INFO: Partial<Record<CertCode, ExamInfo>> = {
       "Đề đầy đủ của Thi thử giống đề thật: 70 câu, 120 phút, 10 câu không tính điểm chọn ngẫu nhiên và chỉ lộ ra sau khi nộp.",
       "Câu được chia theo tỷ lệ 6 domain chính thức. Việc xếp từng câu vào domain là của app (exam guide không gắn câu nào vào domain).",
       "Điểm quy đổi trong app là ước tính: 70% số câu tính điểm được quy về mốc 720. Đề thật không công bố cách quy đổi.",
-      "Ngân hàng câu có 86 câu sắp xếp thứ tự; exam guide chỉ nói trắc nghiệm theo tình huống, nên chế độ \"Như thi thật\" bỏ dạng này.",
+      "Ngân hàng câu có 86 câu sắp xếp thứ tự; exam guide chỉ nói trắc nghiệm theo tình huống, nên Đề đầy đủ và chế độ \"Như thi thật\" bỏ dạng này (vẫn có trong Luyện tập).",
       "Câu hỏi trong app là câu luyện tập, không phải câu của đề thật (nội dung đề thật được bảo mật theo NDA).",
     ],
   },

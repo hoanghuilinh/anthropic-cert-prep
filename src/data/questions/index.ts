@@ -60,6 +60,7 @@ export function toMeta(q: Question): QuestionMeta {
     preview: preview(q.stem.en),
   };
   if (q.set) m.set = q.set;
+  if (q.skill) m.skill = q.skill;
   if (q.steps) m.ordering = true;
   return m;
 }

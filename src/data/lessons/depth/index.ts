@@ -6,6 +6,7 @@ import { PROJECTS_SKILLS } from "./projects-skills.ts";
 import { PROMPTING } from "./prompting.ts";
 import { RELIABILITY } from "./reliability.ts";
 import { RESPONSIBLE_USE } from "./responsible-use.ts";
+import { V11 } from "./v11.ts";
 
 /** Phần đào sâu của bài học, theo slug. */
 export const DEPTH: Record<string, LessonDepth> = {
@@ -16,4 +17,5 @@ export const DEPTH: Record<string, LessonDepth> = {
   ...RESPONSIBLE_USE,
   ...MODELS_CONTEXT,
   ...AI_FLUENCY,
+  ...V11,
 };

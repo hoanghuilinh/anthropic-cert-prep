@@ -9,6 +9,7 @@
     },
     "cert": "CCAO-F",
     "domain": "responsible-governance",
+    "skill": "policy-diligence",
     "type": "multi",
     "stem": {
       "en": "A public-service unit has approved Claude only for low-risk summaries of permitted operational feedback and internal training material. Employment, clinical, and legal decision-support use cases require separate specialist approval that this unit has not obtained.\n\nWhich two proposals fit its current authorization? (Select two)",
@@ -92,6 +93,7 @@
     },
     "cert": "CCAO-F",
     "domain": "workflow-design",
+    "skill": "delegation-redesign",
     "type": "single",
     "stem": {
       "en": "A clinic's front-desk team suspects patient intake is slow. The process exists only in staff habits, and the busy season starts in six weeks. What should the team do first to find where time is lost with Claude's help?",
@@ -156,6 +158,7 @@
     },
     "cert": "CCAO-F",
     "domain": "workflow-design",
+    "skill": "delegation-redesign",
     "type": "multi",
     "stem": {
       "en": "A team is deciding which proposed uses of Claude to hand over, judging each by how reversible a mistake is, how high the stakes are, and who is accountable. Which TWO tasks are appropriate to delegate, with a person reviewing the output? (Select TWO.)",
@@ -225,6 +228,7 @@
     },
     "cert": "CCAO-F",
     "domain": "capability-selection",
+    "skill": "capability-selection",
     "type": "single",
     "stem": {
       "en": "A revenue analyst at a hotel group uploads a CSV export of 2,300 event bookings and asks Claude for third-quarter revenue by property. Claude replies with a short paragraph, with no calculation shown, that gives a total of \"about $3.1 million\" and names the three highest-earning properties. The figures will go on a slide for the owners' quarterly review on Friday, and the owners compare every figure with their own ledgers. Which action should the analyst take before building the slide?",
@@ -298,6 +302,7 @@
     },
     "cert": "CCAO-F",
     "domain": "output-quality",
+    "skill": "fitness-for-purpose",
     "type": "single",
     "stem": {
       "en": "A weekly inventory summary worked reliably until the source export renamed two columns, switched to a new date format, and added a third warehouse. Claude now leaves out the new warehouse and assigns stock to the wrong aging categories.\n\nWhich diagnosis is MOST likely correct?",
@@ -378,6 +383,7 @@
     },
     "cert": "CCAO-F",
     "domain": "config-knowledge",
+    "skill": "project-configuration",
     "type": "single",
     "stem": {
       "en": "A learning designer at a corporate training firm keeps one Project per client, each with that client's glossary in its knowledge. Her custom Skill contains the firm's six-step procedure for building facilitator guides. Last month she added the first client's glossary and brand guide to the Skill to save time. Since then, guides drafted in the second client's Project have used the first client's terms. Which change best fits this setup?",
@@ -451,6 +457,7 @@
     },
     "cert": "CCAO-F",
     "domain": "responsible-governance",
+    "skill": "data-protection",
     "type": "multi",
     "stem": {
       "en": "A customer-service analyst at Harborleaf Association plans a code-executed analysis of member support records with Claude.\n\nBefore providing the dataset, which two actions best support appropriate data handling? (Select two)",
@@ -534,6 +541,7 @@
     },
     "cert": "CCAO-F",
     "domain": "responsible-governance",
+    "skill": "policy-diligence",
     "type": "single",
     "stem": {
       "en": "A care coordination supervisor at a home care agency compares two months of the team's Claude use with the agency AI policy. The policy allows client health records in Claude only through a route approved by the compliance officer, and none is approved yet. Coordinators paste visit notes into incognito chats to draft care summaries, believing incognito means nothing is kept. The summaries have been accurate. Which corrective action should the supervisor take?",
@@ -605,6 +613,7 @@
     },
     "cert": "CCAO-F",
     "domain": "task-prompting",
+    "skill": "prompt-diagnosis",
     "type": "multi",
     "stem": {
       "en": "A communications officer asked Claude for two versions of a media statement and must choose one.\n\nWhich two criteria are the most useful basis for the comparison? (Choose two.) Each correct answer presents part of the solution.",
@@ -675,6 +684,7 @@
     },
     "cert": "CCAO-F",
     "domain": "workflow-design",
+    "skill": "delegation-redesign",
     "type": "single",
     "stem": {
       "en": "A university services manager explains a proposed Claude-assisted policy briefing process to a mixed audience of coordinators and senior sponsors.\n\nWhich framing best applies Description to stakeholder communication?",
@@ -747,6 +757,7 @@
     },
     "cert": "CCAO-F",
     "domain": "output-quality",
+    "skill": "hallucination-verification",
     "type": "single",
     "stem": {
       "en": "A service supervisor at an appliance repair company asked Claude to draft a written attendance warning for a technician from her notes and an uploaded attendance log. The draft, which she has read only for tone, lists nine late arrivals and two missed customer appointments, with dates. The warning stays inside the company, and HR will place it in the technician's personnel file on Thursday. Which action should the supervisor take before submitting the warning to HR?",
@@ -816,6 +827,7 @@
     },
     "cert": "CCAO-F",
     "domain": "output-quality",
+    "skill": "output-adaptation",
     "type": "single",
     "stem": {
       "en": "A coordinator built an event sign-up tracker as a Claude artifact for his own team. Three departments now rely on it daily and want it connected to the company's internal registration system with guaranteed availability. What should the coordinator do?",
@@ -884,6 +896,7 @@
     },
     "cert": "CCAO-F",
     "domain": "capability-selection",
+    "skill": "model-effort",
     "type": "multi",
     "stem": {
       "en": "Which TWO statements about choosing a model and an effort level in Claude are accurate? (Select TWO.)",
@@ -961,6 +974,7 @@
     },
     "cert": "CCAO-F",
     "domain": "output-quality",
+    "skill": "review-depth",
     "type": "single",
     "stem": {
       "en": "A small-business owner receives 80 applications for two positions. She has Claude score each application against the job posting and plans to reject the lowest-scored applicants without reading their applications herself. What should change before she proceeds?",
@@ -1030,6 +1044,7 @@
     },
     "cert": "CCAO-F",
     "domain": "responsible-governance",
+    "skill": "use-case-appropriateness",
     "type": "single",
     "stem": {
       "en": "An associate at a tax advisory firm wants to use Claude. Firm policy keeps client financial records out of AI tools, and licensed advisors review every recommendation before clients see it. Which use is appropriate?",
@@ -1101,6 +1116,7 @@
     },
     "cert": "CCAO-F",
     "domain": "output-quality",
+    "skill": "review-depth",
     "type": "single",
     "stem": {
       "en": "A finance analyst at Brightmere Energy used Claude to draft a reply to a customer disputing a $3,200 invoice. The draft offers a partial credit.\n\nWhich factor most strongly indicates that a person should review the reply before it is sent?",
@@ -1159,6 +1175,7 @@
     },
     "cert": "CCAO-F",
     "domain": "workflow-design",
+    "skill": "delegation-redesign",
     "type": "single",
     "stem": {
       "en": "A program director at a community college is mapping how evening courses are chosen for cancellation each term. Claude's code-executed analysis calculates enrollment and cost for about 140 courses from a registration export, and the figures matched the registrar's totals last term. Claude then drafts a ranked cancellation list. The final choice also depends on graduation requirements and an employer partnership, which the export does not show. Which workflow design is most appropriate?",
@@ -1230,6 +1247,7 @@
     },
     "cert": "CCAO-F",
     "domain": "output-quality",
+    "skill": "fitness-for-purpose",
     "type": "single",
     "stem": {
       "en": "A Claude-assisted proposal workflow passes basic tests, but it fails when source documents disagree or when stakeholders request exceptions during review. Leaders want to expand access to three more teams next month.\n\nWhich is the correct order of steps before expanding access?",
@@ -1318,6 +1336,7 @@
     },
     "cert": "CCAO-F",
     "domain": "responsible-governance",
+    "skill": "data-protection",
     "type": "single",
     "stem": {
       "en": "An operations team connects Claude to a shared drive for monthly inventory analysis. The same drive also holds payroll and legal folders that have nothing to do with the task, and folder owners change when staff rotate.\n\nWhich setup is BEST?",
@@ -1390,6 +1409,7 @@
     },
     "cert": "CCAO-F",
     "domain": "output-quality",
+    "skill": "hallucination-verification",
     "type": "single",
     "stem": {
       "en": "An operations lead asks Claude to summarize a new packaging regulation. The summary relies on a trade newsletter written before the final rule was published. The lead has the final rule, and warehouse supervisors will change labeling practices next week.\n\nWhat should the lead do before distributing the summary?",
@@ -1463,6 +1483,7 @@
     },
     "cert": "CCAO-F",
     "domain": "workflow-design",
+    "skill": "delegation-redesign",
     "type": "single",
     "stem": {
       "en": "In a pilot, Claude drafts suggested edits (redlines) to contracts and points out clauses that differ from the company's playbook of standard terms. A lawyer approves every change. A director asks why Claude cannot approve the low-risk clauses itself. Which response describes the limitation accurately?",
@@ -1534,6 +1555,7 @@
     },
     "cert": "CCAO-F",
     "domain": "task-prompting",
+    "skill": "task-decomposition",
     "type": "single",
     "stem": {
       "en": "An operations lead asks Claude, in one prompt, to review 40 supplier contracts, extract the renewal dates, flag unfavourable terms and draft renegotiation emails. The output covers some contracts thoroughly and skips others.\n\nWhich change is most likely to fix the problem?",
@@ -1593,6 +1615,7 @@
     },
     "cert": "CCAO-F",
     "domain": "output-quality",
+    "skill": "hallucination-verification",
     "type": "single",
     "stem": {
       "en": "A communications officer at a municipal water utility is using Claude to turn the approved rate schedule, written by the utility's rates analyst, into a one-page notice about a new low-income discount. The notice will be printed and mailed to every household on Friday. She has revised the draft with Claude six times. The last three rounds changed only a few words, and she still cannot tell whether the plain-language eligibility paragraph states the technical rules correctly. Which action should the officer take next?",
@@ -1658,6 +1681,7 @@
     },
     "cert": "CCAO-F",
     "domain": "workflow-design",
+    "skill": "delegation-redesign",
     "type": "single",
     "stem": {
       "en": "A team lead presents a Claude-assisted content workflow to executives. In the pilot, drafting time fell by about half, but editors still corrected factual errors and brand issues in many drafts before publication.\n\nWhich message BEST communicates the workflow's value?",
@@ -1730,6 +1754,7 @@
     },
     "cert": "CCAO-F",
     "domain": "output-quality",
+    "skill": "output-adaptation",
     "type": "single",
     "stem": {
       "en": "A planner's Claude conversation contains two artifacts: a vendor checklist and a communication plan. She asks for a cancellation section, and Claude adds it to the checklist instead. How can she get the section into the communication plan?",

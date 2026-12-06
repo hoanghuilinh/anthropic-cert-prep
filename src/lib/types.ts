@@ -60,6 +60,11 @@ export interface Question {
   cert: CertCode;
   /** Mã domain, khớp với một domain khai báo trong src/data/certs.ts. */
   domain: string;
+  /**
+   * Mã kỹ năng chính thức (DomainSkill.id) trong domain của câu. Do app phân loại (exam guide không gắn
+   * câu nào vào kỹ năng), cách gắn ghi ở docs/exam-guide-ccao-f.md. Bắt buộc với chứng chỉ có khai báo kỹ năng.
+   */
+  skill?: string;
   type: "single" | "multi";
   stem: Bilingual;
   /**
@@ -87,7 +92,7 @@ export interface Question {
  * Phần nhẹ của một câu hỏi, gửi kèm trang để lọc, đếm, chọn đề và chấm điểm.
  * Nội dung đầy đủ tải khi cần qua src/lib/questionLoader.ts (tệp tĩnh /data/q/<id>).
  */
-export type QuestionMeta = Pick<Question, "id" | "source" | "set" | "domain" | "type" | "answer" | "lessonRef" | "trapTags"> & {
+export type QuestionMeta = Pick<Question, "id" | "source" | "set" | "domain" | "skill" | "type" | "answer" | "lessonRef" | "trapTags"> & {
   /** Đầu đề bài tiếng Anh, rút gọn, để hiện trong danh sách. */
   preview: string;
   /** Câu sắp xếp thứ tự (có steps); chỉ ghi khi đúng, để Thi thử "Như thi thật" loại ra. */
@@ -126,6 +131,8 @@ export interface Domain {
 }
 
 export interface DomainSkill {
+  /** Mã kỹ năng, gắn vào câu hỏi (trường skill) và bài học (trường skills). Không đổi khi đã dùng. */
+  id: string;
   en: string;
   vi: string;
   /** Diễn giải ngắn bằng tiếng Việt, bám sát mô tả trong exam guide. */
