@@ -109,4 +109,8 @@ export function recordAttempt(attempt: Attempt): void {
   if (attempt.mode !== "review") noteAnswer(attempt.qid, attempt.correct, attempt.at);
 }
 
-export type LangMode = "bilingual" | "english";
+/**
+ * Ngôn ngữ hiển thị đề và đáp án: song ngữ (tiếng Anh, bản dịch nhỏ bên dưới), chỉ tiếng Anh (luyện đọc
+ * như đề thi thật) hoặc tiếng Việt (bản dịch là chữ chính; tiếng Anh hiện lại khi bấm gợi ý hoặc sau khi kiểm tra).
+ */
+export type LangMode = "bilingual" | "english" | "vietnamese";

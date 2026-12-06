@@ -164,7 +164,7 @@ export function Practice({
               key={q.id}
               q={q}
               domain={cert.domains.find((d) => d.id === q.domain)}
-              showViGlobal={lang === "bilingual"}
+              lang={lang}
               onAnswered={(correct, picked) => {
                 setScore((s) => ({ done: s.done + 1, correct: s.correct + (correct ? 1 : 0) }));
                 recordAttempt({ qid: q.id, correct, picked, at: Date.now() });

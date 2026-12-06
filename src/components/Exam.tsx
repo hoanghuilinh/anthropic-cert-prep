@@ -43,8 +43,7 @@ import { ToggleGroup, ToggleGroupItem } from "@/components/ui/toggle-group.tsx";
 import { useFocusMode } from "./FocusMode.tsx";
 import { LangToggle } from "./LangToggle.tsx";
 import { PageHeader, SectionTitle } from "./PageHeader.tsx";
-import { OptionCard, QuestionCard, QuestionStem } from "./QuestionCard.tsx";
-import { RichText as RichTextLite } from "./RichText.tsx";
+import { OptionCard, OptionText, QuestionCard, QuestionStem } from "./QuestionCard.tsx";
 import { QuestionLoading } from "./QuestionLoading.tsx";
 import { SetNote, SetPicker, setName, useQuestionSet } from "./SetPicker.tsx";
 
@@ -148,7 +147,7 @@ export function Exam({ cert, questions }: { cert: Cert; questions: QuestionMeta[
 
   if (phase === "loading") return <p className="m-0 py-12 text-center text-sm text-muted-foreground">Đang tải…</p>;
 
-  const langToggle = <LangToggle value={lang} onChange={setLang} englishLabel="Chỉ tiếng Anh" />;
+  const langToggle = <LangToggle value={lang} onChange={setLang} />;
 
   if ((phase === "running" || phase === "result") && session && !full.ready) {
     return <QuestionLoading failed={full.failed} onRetry={full.retry} />;
@@ -160,7 +159,7 @@ export function Exam({ cert, questions }: { cert: Cert; questions: QuestionMeta[
         session={session}
         byId={full.questions}
         cert={cert}
-        showVi={lang === "bilingual"}
+        lang={lang}
         langToggle={langToggle}
         onChange={save}
         onSubmit={submit}
@@ -175,7 +174,7 @@ export function Exam({ cert, questions }: { cert: Cert; questions: QuestionMeta[
         questions={questions}
         byId={full.questions}
         cert={cert}
-        showVi={lang === "bilingual"}
+        lang={lang}
         langToggle={langToggle}
         onNew={() => {
           save(null);
@@ -321,7 +320,7 @@ function Running({
   session,
   byId,
   cert,
-  showVi,
+  lang,
   langToggle,
   onChange,
   onSubmit,
@@ -329,7 +328,7 @@ function Running({
   session: ExamSession;
   byId: Map<string, Question>;
   cert: Cert;
-  showVi: boolean;
+  lang: LangMode;
   langToggle: React.ReactNode;
   onChange: (s: ExamSession) => void;
   onSubmit: (s: ExamSession) => void;
@@ -406,10 +405,7 @@ function Running({
           )
         }
       >
-        <span className="text-sm text-foreground sm:text-base" lang="en">
-          <RichTextLite text={o.en} />
-        </span>
-        {showVi && o.vi !== o.en && <span className="text-xs text-muted-foreground sm:text-sm">{o.vi}</span>}
+        <OptionText option={o} lang={lang} />
       </OptionCard>
     );
   });
@@ -478,7 +474,7 @@ function Running({
         </CardHeader>
         <CardContent className="flex flex-col gap-5">
           <div className="flex flex-col gap-2">
-            <QuestionStem q={q} showVi={showVi} />
+            <QuestionStem q={q} lang={lang} />
           </div>
           {isMulti ? (
             <div role="group" aria-label={`Đáp án, chọn ${q.answer.length}`} className="flex flex-col gap-3">
@@ -564,7 +560,7 @@ function Result({
   questions,
   byId,
   cert,
-  showVi,
+  lang,
   langToggle,
   onNew,
 }: {
@@ -572,7 +568,7 @@ function Result({
   questions: QuestionMeta[];
   byId: Map<string, Question>;
   cert: Cert;
-  showVi: boolean;
+  lang: LangMode;
   langToggle: React.ReactNode;
   onNew: () => void;
 }) {
@@ -710,7 +706,7 @@ function Result({
                   <QuestionCard
                     q={x.q}
                     domain={cert.domains.find((d) => d.id === x.q.domain)}
-                    showViGlobal={showVi}
+                    lang={lang}
                     review={x.picked}
                     order={session.order?.[x.id]}
                   />

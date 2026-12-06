@@ -99,7 +99,7 @@ export function Review({ cert, questions }: { cert: Cert; questions: QuestionMet
             q={full}
             order={seeds[qid] === undefined ? undefined : seededShuffle(full.options.map((o) => o.key), seeds[qid])}
             domain={cert.domains.find((d) => d.id === q.domain)}
-            showViGlobal={lang === "bilingual"}
+            lang={lang}
             onAnswered={(correct, picked) => {
               const at = Date.now();
               recordAttempt({ qid, correct, picked, at, mode: "review" });
