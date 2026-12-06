@@ -94,7 +94,9 @@ export function Stats({ cert, questions }: { cert: Cert; questions: QuestionMeta
 
   const setBar = (
     <div className="flex flex-col gap-2">
-      <SetPicker questions={questions} value={qset} onChange={setQset} />
+      <div className="grid gap-2 *:min-w-0 sm:grid-cols-2">
+        <SetPicker questions={questions} value={qset} onChange={setQset} />
+      </div>
       <SetNote value={qset} />
     </div>
   );

@@ -1,4 +1,4 @@
-# Bàn giao (cập nhật 2026-12-05, cuối phiên tối)
+# Bàn giao (cập nhật 2026-12-06)
 
 Dành cho một phiên Claude Code mới (máy khác hoặc tài khoản khác), không có bộ nhớ hay hội thoại trước. Đọc `CLAUDE.md` trước, rồi file này. Mọi thứ cần biết đều nằm trong repo; không phụ thuộc vào bộ nhớ (memory) của phiên cũ.
 
@@ -9,7 +9,8 @@ Dành cho một phiên Claude Code mới (máy khác hoặc tài khoản khác),
   - **Luyện tập:** lọc theo domain `?domain=`, theo bài `?lesson=`, nhảy tới câu `?q=`.
   - **Thi thử:** 20 câu / 25 phút hoặc 40 câu / 50 phút, mốc tham khảo 70%. Chia câu theo tỷ lệ domain đích (`weight` trong `src/data/certs.ts`), xáo thứ tự đáp án từng câu.
   - **Ôn câu sai:** lặp lại ngắt quãng 1/3/7 ngày.
-  - **Flashcard** thuật ngữ, **Bài học** (29 bài, 3–5 phút), **Thuật ngữ** (53).
+  - **Lộ trình** 4 giai đoạn (thiết lập 3 câu hỏi), thẻ **Hôm nay** ở Trang chủ.
+  - **Flashcard** 53 thẻ thuật ngữ, vào là học ngay (không lịch ôn), **Bài học** (29 bài, 3–5 phút), **Thuật ngữ** (53).
   - **Thống kê:** mức sẵn sàng, có công thức minh bạch.
   - Tiến độ học lưu ở localStorage.
 - Bộ lọc bộ đề (`SetPicker`) có ở Luyện tập, Thi thử, Ôn câu sai và Thống kê. Lựa chọn dùng chung giữa các trang; lịch sử thi ghi lại bộ đề.
@@ -23,15 +24,33 @@ Dành cho một phiên Claude Code mới (máy khác hoặc tài khoản khác),
 
 - Dữ liệu thô: `data/source/ccao-f-810.json` (810 câu team) và `data/source/ccao-f-extra-118.json` (118 câu sưu tầm).
 - Bốn chứng chỉ còn lại (CCAR-F, CCAR-P, CCDV-F, CCDV-P) đang để "Sắp có".
-- **Giao diện (2026-12-06):** toàn bộ trang đã làm lại bằng shadcn/ui + Tailwind (preset `b1HXwyDE8`, icon Lucide, chế độ tối). Quy tắc bắt buộc ở `docs/ui-rules.md`; không còn `legacy.css`. Làm trên nhánh `claude/vibrant-mccarthy-3be3ue`, chờ Linh duyệt bản preview Vercel rồi mới gộp vào `main`.
+- **Giao diện (2026-12-06):** toàn bộ trang đã làm lại bằng shadcn/ui + Tailwind (preset `b1HXwyDE8`, icon Lucide, chế độ tối). Quy tắc bắt buộc ở `docs/ui-rules.md`; không còn `legacy.css`. Đã gộp vào `main`.
 
-## 1b. Phiên 2026-12-06: chuyển sang thanh bên (nhánh `claude/stoic-franklin-wbwtuu`, chờ duyệt PR)
+## 1b. Phiên 2026-12-06: chuyển sang thanh bên (PR #3, đã gộp)
 
 - Bỏ top nav, thay bằng **thanh bên** shadcn (`AppShell`, `AppSidebar`, `src/lib/nav.ts`): nav chia nhóm Tổng quan, Luyện thi, Học; chọn chứng chỉ ở đầu; giao diện sáng / tối và tài khoản ở chân; thu gọn còn icon (Ctrl/Cmd + B); dưới 1024px thành Sheet.
 - **Mọi trang cùng độ rộng** `max-w-4xl` (trước đây 3xl và 5xl xen kẽ làm nội dung co dãn khi chuyển trang).
 - **Chế độ tập trung** khi đang làm bài Thi thử: thanh bên tự thu về icon.
 - **Trang chủ thành bảng điều khiển** (`Dashboard`): việc nên làm hôm nay, mức sẵn sàng, tiến độ theo domain; người mới thấy lộ trình 3 bước.
 - Quy tắc mới ở mục 5, 6 của `docs/ui-rules.md`.
+
+## 1c. Phiên 2026-12-06 (tiếp): các PR đã gộp vào `main`
+
+Cách làm hiện tại: mỗi việc một nhánh `claude/<chủ đề>-<số>` tạo từ `main`, mở PR nháp, Linh duyệt ("Duyệt tất cả theo đề xuất") thì squash merge, đợi Vercel deploy rồi kiểm tra web thật bằng Playwright.
+
+| PR | Nội dung |
+|---|---|
+| #4, #5 | Logo CertPrep và favicon SVG, huy hiệu SVG cho 5 chứng chỉ (`public/certs/`). |
+| #6 | Ba chế độ ngôn ngữ Song ngữ / Tiếng Anh / Tiếng Việt (`LangToggle`, thiết lập chung `lang`). |
+| #7 | Trạng thái active của `ToggleGroup` dựa vào `aria-checked` vì Tooltip ghi đè `data-state`. |
+| #8 | Luyện tập: danh sách câu (`Sheet`), nhớ vị trí theo bộ lọc (`practice:pos`), tiến độ thật. |
+| #9, #11 | Lộ trình học (`src/lib/plan.ts`, `Roadmap`, `PlanSetup`, `TodayCard`); tổng số chặng tính cả chặng Nước rút. |
+| #10 | Dòng "Khi nào dùng" ở khối tiêu đề, thanh "Đang theo lộ trình" (`PlanBar`). |
+| #12 | Flashcard làm lại: bỏ lượt học, lịch ôn và tự chấm; lọc domain, mặt trước Thuật ngữ / Nghĩa, thứ tự Mặc định / Xáo thẻ, danh sách thẻ, vuốt trên màn hình cảm ứng. Thứ tự A–Z dùng chung với Thuật ngữ (`src/lib/terms.ts`); trang Thuật ngữ có nút "Lật thẻ này". Bỏ huy hiệu thẻ đến hạn ở thanh bên, Trang chủ, Hôm nay. |
+| #13 | Thi thử: ô ngôn ngữ cạnh ô bộ đề (lưới 2 cột), nút "Bắt đầu" đứng riêng. |
+| #14 | `Select` dùng chung: nhãn dài rút gọn bằng "…", chevron luôn hiện, `title` là nhãn đầy đủ (sửa ở `ui/select.tsx`). |
+
+Quy tắc thanh công cụ (lưới cột bằng nhau) và vị trí nút sang trang liên quan đã ghi ở mục 5, 6 của `docs/ui-rules.md`; ô bộ đề đứng một mình (Ôn câu sai, Thống kê) cũng đặt trong lưới 2 cột.
 
 ## 2. Đã làm trong phiên 2026-12-05
 

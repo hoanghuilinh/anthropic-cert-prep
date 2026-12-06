@@ -190,13 +190,15 @@ export function Review({ cert, questions }: { cert: Cert; questions: QuestionMet
       />
 
       <div className="flex flex-col gap-2">
-        <SetPicker
-          questions={(allItems ?? []).filter((x) => !x.mastered).map((x) => allById.get(x.qid)!)}
-          value={qset}
-          onChange={setQset}
-          emptyLabel="không có câu"
-          showTarget={false}
-        />
+        <div className="grid gap-2 *:min-w-0 sm:grid-cols-2">
+          <SetPicker
+            questions={(allItems ?? []).filter((x) => !x.mastered).map((x) => allById.get(x.qid)!)}
+            value={qset}
+            onChange={setQset}
+            emptyLabel="không có câu"
+            showTarget={false}
+          />
+        </div>
         <SetNote value={qset} />
       </div>
 
