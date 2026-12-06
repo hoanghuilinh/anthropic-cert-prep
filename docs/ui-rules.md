@@ -162,7 +162,14 @@ Khung do `src/components/AppShell.tsx` dựng (shadcn `Sidebar`, `collapsible="i
   - Mỗi giai đoạn là một `Card`, các chặng xếp dọc như stepper: xong `CircleCheck` `text-success`; đang làm ô tròn số `bg-primary text-primary-foreground` (trạng thái active); chưa tới ô tròn số `border text-muted-foreground`. Chặng đang làm mở sẵn các việc, việc kế tiếp là nút chính duy nhất; chặng khác thu gọn (`Collapsible`).
   - Có ngày thi: chia ngày cho từng chặng, hiện ngày dự kiến xong và Badge "Đúng tiến độ" (`success`) hoặc "Chậm N chặng" (`secondary`, kèm gợi ý thêm phút học). Không có ngày thi: ước tính số ngày còn lại theo số phút mỗi ngày.
 - **Thẻ "Hôm nay"** (`TodayCard`, đầu Trang chủ khi đã có lộ trình, thay danh sách "Việc nên làm hôm nay"): chặng đang làm, một việc chính với nút `default` "Tiếp tục", mục tiêu ngày (số câu theo số phút: 15 phút 10 câu, 30 phút 20 câu, 60 phút 40 câu) bằng `Progress`, chuỗi ngày học (icon `Flame`), tối đa 2 việc phụ (bài thi dở, câu sai đến hạn), link `ghost` "Xem lộ trình". Chưa có lộ trình thì Trang chủ hiện thẻ thiết lập; đã chọn "Bỏ qua" thì giữ giao diện cũ.
-- **Flashcard** (`Flashcards`): vào là học ngay, không có lượt, lịch ôn hay tự chấm Nhớ / Chưa nhớ. Trên cùng chỉ có `ToggleGroup` "Trước: thuật ngữ / Trước: nghĩa" và nút `outline` "Bảng thuật ngữ". Dưới là dòng "Thẻ N/53" kèm `Progress`, thẻ lật (bấm hoặc Space), hàng nút `size="lg"`: "Thẻ trước" (`outline`), "Lật thẻ" (`default`), "Thẻ tiếp" (`outline`); phím mũi tên trái / phải chuyển thẻ. Thẻ cuối thì "Thẻ tiếp" quay về thẻ 1. Vị trí thẻ được nhớ ở khoá `cards:pos`. Không có huy hiệu đến hạn cho Flashcard ở thanh bên, Trang chủ hay thẻ Hôm nay.
+- **Flashcard** (`Flashcards`): vào là học ngay, không có lượt, lịch ôn hay tự chấm Nhớ / Chưa nhớ.
+  - Thứ tự thẻ dùng chung với trang Thuật ngữ: A–Z theo tên tiếng Anh (`SORTED_TERMS` trong `src/lib/terms.ts`). Không tự sắp xếp riêng ở trang nào.
+  - Thanh công cụ (lưới `sm:grid-cols-2`): `Select` lọc domain, `ToggleGroup` "Trước: thuật ngữ / Trước: nghĩa", `ToggleGroup` thứ tự "Mặc định / Xáo thẻ" (đang xáo thì thêm nút `ghost` "Xáo lại", icon `Shuffle`), nút `outline` "Bảng thuật ngữ". Thứ tự xáo được lưu (`cards:shuffle`), tải lại không xáo lại.
+  - Nút `outline` `size="sm"` "Thẻ N/M" (icon `Grid3x3`) mở **danh sách thẻ** (`Sheet`, bên phải từ `lg`, từ dưới lên dưới `lg`): mỗi dòng số thứ tự và tên thuật ngữ theo thứ tự đang dùng, dòng đang học `ring-1 ring-primary bg-primary/5`, `aria-current`. Bấm một dòng thì tới thẻ đó và đóng Sheet.
+  - Dưới là `Progress` và thẻ lật (bấm, Space, hoặc vuốt trái / phải trên màn hình cảm ứng để chuyển thẻ). Tên domain là caption `text-xs text-muted-foreground` ở góc trên bên trái thẻ, không dùng Badge (ngoại lệ của bảng Badge, để người học tập trung vào nội dung); đang lọc một domain thì ẩn. Không ghi "Bấm để lật" trên thẻ.
+  - Hàng nút `size="lg"`: "Thẻ trước" (`outline`), "Lật thẻ" (`default`), "Thẻ tiếp" (`outline`, thẻ cuối là "Về thẻ 1"); dưới `sm` hai nút bên chỉ còn icon, có `aria-label`. Một dòng hướng dẫn caption dưới hàng nút: thiết bị có chuột "Bấm vào thẻ hoặc nhấn Space để lật thẻ, phím mũi tên trái / phải để chuyển thẻ", màn hình cảm ứng (`pointer-coarse:`) "Chạm vào thẻ để lật, vuốt trái / phải để chuyển thẻ".
+  - Vị trí thẻ nhớ theo từng thứ tự và domain (`cards:pos`). Trang Thuật ngữ có nút `ghost` "Lật thẻ này" (icon `Layers`) mở Flashcard đúng thẻ đó (`?term=<mã>`).
+  - Không có huy hiệu đến hạn cho Flashcard ở thanh bên, Trang chủ hay thẻ Hôm nay.
 - Footer: trong cùng container với nội dung, `Separator` ở trên, chữ `text-xs text-muted-foreground`.
 - **Trang chủ** là bảng điều khiển của chứng chỉ (`Dashboard`): người mới thấy thẻ giới thiệu, một nút chính "Bắt đầu luyện tập" và lộ trình 3 bước; người đã học thấy 4 stat card (mức sẵn sàng, câu đã làm, tỷ lệ đúng, thi thử gần nhất), "Việc nên làm hôm nay" (bài thi dở, câu sai đến hạn, domain yếu nhất dưới 70%, thi thử nếu quá 7 ngày, luyện câu mới; mục đầu có ô icon `bg-primary` và Badge "Nên làm trước") và tiến độ theo domain.
 
@@ -228,7 +235,8 @@ Ký hiệu A/B/C/D: ô tròn `size-6 rounded-full border text-xs font-medium`, �
 | Chế độ Luyện tập / Theo domain | `ListChecks` / `LayoutGrid` |
 | Chế độ Ôn câu sai | `RotateCcw` |
 | Thuật ngữ / Thống kê | `BookA` / `ChartColumn` |
-| Danh sách câu (Luyện tập) | `Grid3x3` |
+| Danh sách câu (Luyện tập), danh sách thẻ (Flashcard) | `Grid3x3` |
+| Xáo thẻ | `Shuffle` |
 | Lộ trình | `Route` |
 | Chuỗi ngày học | `Flame` |
 | Ngày thi | `CalendarDays` |
