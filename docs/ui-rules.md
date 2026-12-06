@@ -129,13 +129,13 @@ Không tự viết lại thứ shadcn đã có. Chưa có thì `shadcn add` trư
 Khung do `src/components/AppShell.tsx` dựng (shadcn `Sidebar`, `collapsible="icon"`); điều hướng khai báo ở `src/lib/nav.ts`.
 
 - **Thanh bên** (`AppSidebar`), rộng 16rem, thu gọn còn 3rem (chỉ icon, rê chuột hiện Tooltip). Thu / mở bằng nút ở thanh trên, thanh mảnh ở mép (`SidebarRail`) hoặc Ctrl/Cmd + B; lựa chọn được nhớ qua cookie `sidebar_state`.
-  - Đầu: logo CertPrep (`BrandLogo`, ảnh `public/brand/logo.png`, dẫn về Trang chủ), dưới là **ô chọn chứng chỉ** (`DropdownMenu`, huy hiệu chứng chỉ, mã, cấp bậc). Đổi chứng chỉ thì ở lại cùng mục. Chứng chỉ chưa có nội dung: mờ, Badge `outline` "Sắp có", không chọn được.
+  - Đầu: **ô chọn chứng chỉ** (`DropdownMenu`, huy hiệu chứng chỉ, mã, cấp bậc). Không đặt logo CertPrep ở thanh bên: trùng vị trí và vai trò với ô chọn chứng chỉ; Trang chủ đã có mục riêng trong nav. Đổi chứng chỉ thì ở lại cùng mục. Chứng chỉ chưa có nội dung: mờ, Badge `outline` "Sắp có", không chọn được.
   - Giữa: nav chia nhóm có `SidebarGroupLabel`: **Tổng quan** (Trang chủ, Thống kê), **Luyện thi** (Luyện tập, Thi thử, Ôn câu sai), **Học** (Bài học, Flashcard, Thuật ngữ). Thêm tính năng: thêm một mục vào `NAV` đúng nhóm, kèm icon trong bảng mục 8.
   - Mục đang mở: `aria-current="page"`, nổi lên như thẻ (sáng: `bg-background` + `ring-1 ring-sidebar-border` + `shadow-xs`; tối: `bg-sidebar-accent`), chữ `font-medium`. Không dùng chữ amber.
   - Số câu, thẻ đến hạn: `SidebarMenuBadge` nền `primary`; khi thu gọn thay bằng chấm `size-2 bg-primary` trên icon, số vẫn có trong Tooltip.
   - Chân: nút Giao diện sáng / tối, rồi tài khoản (avatar chữ cái đầu, tên, email; menu mở sang phải, trên mobile mở lên trên).
 - **Dưới `lg` (1024px)** thanh bên thành `Sheet` trượt từ trái (`useIsMobile` trong `src/hooks/use-mobile.ts`), mở bằng nút ở thanh trên; bấm một mục thì Sheet tự đóng.
-- **Thanh trên** của vùng nội dung: `sticky top-0 z-30 h-14 border-b bg-background/80 backdrop-blur`; nút thu / mở (icon `PanelLeft`, Tooltip "Thanh bên (Ctrl + B)"), `Separator` dọc, rồi `Breadcrumb` "CCAO-F > Luyện tập" (mã chứng chỉ ẩn dưới `sm`; trang con như một bài học thì tên mục là link). Thanh dính riêng của trang (đồng hồ thi thử) đặt `top-14 z-20`.
+- **Thanh trên** của vùng nội dung: `sticky top-0 z-30 h-14 border-b bg-background/80 backdrop-blur`; nút thu / mở (icon `PanelLeft`, Tooltip "Thanh bên (Ctrl + B)"), dưới `lg` thêm logo CertPrep (`size-6`, chữ "CertPrep" từ `sm`, dẫn về Trang chủ) vì thanh bên đang ẩn, `Separator` dọc, rồi `Breadcrumb` "CCAO-F > Luyện tập" (mã chứng chỉ ẩn dưới `sm`; trang con như một bài học thì tên mục là link). Thanh dính riêng của trang (đồng hồ thi thử) đặt `top-14 z-20`.
 - **Chế độ tập trung:** trang gọi `useFocusMode(true)` (`src/components/FocusMode.tsx`) thì thanh bên thu về icon, người dùng vẫn mở lại được; rời trang thì trở lại lựa chọn cũ. Đang dùng cho lúc làm bài Thi thử (bài làm tự lưu nên không cần hỏi khi rời trang).
 - Mỗi trang mở đầu bằng khối tiêu đề: h1 theo thang chữ, dưới là caption mô tả ngắn (`text-sm text-muted-foreground`).
 - Footer: trong cùng container với nội dung, `Separator` ở trên, chữ `text-xs text-muted-foreground`.
@@ -143,7 +143,7 @@ Khung do `src/components/AppShell.tsx` dựng (shadcn `Sidebar`, `collapsible="i
 
 ### Logo và huy hiệu chứng chỉ
 
-- Logo CertPrep: `public/brand/logo.png` (128px), favicon `src/app/icon.png` (256px) và `src/app/apple-icon.png` (180px), cùng một hình. Dùng qua `BrandLogo` (`src/components/BrandLogo.tsx`).
+- Logo CertPrep: `public/brand/logo.png` (128px), chỉ hiện ở thanh trên dưới `lg`; favicon `src/app/icon.png` (256px) và `src/app/apple-icon.png` (180px), cùng một hình. Dùng qua `BrandLogo` (`src/components/BrandLogo.tsx`).
 - Mỗi chứng chỉ một huy hiệu tròn, màu riêng, dạng SVG (nét ở mọi kích thước): `public/certs/<mã thường>.svg`, dùng qua `CertLogo` (`unoptimized`, Next không tối ưu SVG). Hiện có: CCAO-F xanh lá, CCDV-F xanh dương, CCDV-P chàm, CCAR-F tím, CCAR-P đỏ hồng. Chứng chỉ "Sắp có" hiện `opacity-60`.
 - Đây là ảnh, không phải icon: được ngoại lệ quy tắc màu ở mục 2 và quy tắc icon ở mục 8. Luôn đi kèm tên hoặc mã bằng chữ nên `alt=""`. Thêm chứng chỉ mới: thêm file SVG vào `public/certs/`.
 

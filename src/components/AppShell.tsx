@@ -16,6 +16,7 @@ import {
 import { Separator } from "@/components/ui/separator.tsx";
 import { SidebarInset, SidebarProvider, SidebarTrigger } from "@/components/ui/sidebar.tsx";
 import { Tooltip, TooltipContent, TooltipTrigger } from "@/components/ui/tooltip.tsx";
+import { BrandLogo } from "./BrandLogo.tsx";
 import { AppSidebar } from "./AppSidebar.tsx";
 import { FocusContext } from "./FocusMode.tsx";
 
@@ -80,6 +81,11 @@ function TopBar() {
         </TooltipTrigger>
         <TooltipContent side="bottom">Thanh bên (Ctrl + B)</TooltipContent>
       </Tooltip>
+      {/* Dưới lg thanh bên ẩn trong Sheet: hiện logo để trang vẫn có nhận diện. Từ lg đã có huy hiệu chứng chỉ ở thanh bên. */}
+      <Link href="/" aria-label="CertPrep, Trang chủ" className="flex items-center gap-2 rounded-md font-semibold tracking-tight text-foreground no-underline outline-none focus-visible:ring-3 focus-visible:ring-ring/30 lg:hidden">
+        <BrandLogo className="size-6" />
+        <span className="hidden sm:inline">CertPrep</span>
+      </Link>
       <Separator orientation="vertical" className="mr-1 data-vertical:h-4 data-vertical:self-center" />
       <Breadcrumb className="min-w-0">
         <BreadcrumbList className="flex-nowrap">

@@ -29,28 +29,10 @@ import {
   useSidebar,
 } from "@/components/ui/sidebar.tsx";
 import { Tooltip, TooltipContent, TooltipTrigger } from "@/components/ui/tooltip.tsx";
-import { BrandLogo, CertLogo } from "./BrandLogo.tsx";
+import { CertLogo } from "./BrandLogo.tsx";
 import { AccountMenu } from "./AccountMenu.tsx";
 import { ThemeToggle } from "./ThemeToggle.tsx";
 import { useCardDueCount, useDueCount } from "./DueCount.tsx";
-
-/** Logo và tên trang, dẫn về Trang chủ. */
-function Brand() {
-  const { setOpenMobile } = useSidebar();
-  return (
-    <SidebarMenuItem>
-      <SidebarMenuButton size="lg" tooltip="CertPrep, Trang chủ" asChild>
-        <Link href="/" onClick={() => setOpenMobile(false)} className="no-underline">
-          <BrandLogo />
-          <span className="flex min-w-0 flex-col leading-tight">
-            <span className="truncate font-semibold tracking-tight">CertPrep</span>
-            <span className="truncate text-xs text-muted-foreground">Luyện thi chứng chỉ Claude</span>
-          </span>
-        </Link>
-      </SidebarMenuButton>
-    </SidebarMenuItem>
-  );
-}
 
 /**
  * Chọn chứng chỉ. Đổi chứng chỉ thì ở lại cùng mục (Luyện tập của CCAO-F sang Luyện tập của chứng chỉ mới).
@@ -162,7 +144,6 @@ export function AppSidebar() {
     <Sidebar collapsible="icon">
       <SidebarHeader>
         <SidebarMenu>
-          <Brand />
           <CertSwitcher section={section} cert={cert} />
         </SidebarMenu>
       </SidebarHeader>
