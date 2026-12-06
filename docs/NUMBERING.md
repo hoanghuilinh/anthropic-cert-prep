@@ -12,7 +12,7 @@ Quyết định ngày 2026-12-04.
 
 - **Câu team giữ đúng số thứ tự gốc**: câu số 12 trong bộ 810 câu có id `ccao-f-012` và `original.n = 12`. Không đánh số lại, không lấp chỗ trống.
 - Câu team thêm sau nối tiếp từ 811. Câu 811 trở đi không có trong `data/source/ccao-f-810.json`; khi team đưa câu mới, thêm vào một file nguồn mới (ví dụ `data/source/ccao-f-811-1100.json`) cùng cấu trúc.
-- Câu tự viết có dãy riêng `-ai-` nên không bao giờ trùng số với câu team. Đã đủ 300 câu tự viết (`ccao-f-ai-001…300`); câu 301–482 viết thêm theo exam guide v1.1; câu tiếp theo bắt đầu từ `ccao-f-ai-483`.
+- Câu tự viết có dãy riêng `-ai-` nên không bao giờ trùng số với câu team. Đã đủ 300 câu tự viết (`ccao-f-ai-001…300`); câu 301–512 viết thêm theo exam guide v1.1; câu tiếp theo bắt đầu từ `ccao-f-ai-513`.
 - Câu sưu tầm có dãy riêng `-x-`, giữ số gốc trong bộ (`data/source/ccao-f-extra-118.json`). Bộ sưu tầm khác sau này dùng một chữ khác (ví dụ `-y-`) và một file nguồn riêng.
 - Thứ tự hiển thị trong app: câu team theo số gốc, rồi câu sưu tầm theo số gốc, rồi câu tự viết theo id.
 - Validator (`npm run validate`) kiểm tra: id đúng dạng theo thư mục, `source` khớp, `original.n` bằng số trong id và nằm trong khoảng tên file, và với câu 1–810 thì đáp án, danh sách đáp án, chữ tiếng Anh của đáp án và phần đầu đề phải khớp bản gốc. Câu sưu tầm được kiểm tương tự với `data/source/ccao-f-extra-118.json` (toàn bộ đề, đáp án, chữ tiếng Anh của đáp án).

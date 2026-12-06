@@ -7177,5 +7177,510 @@
       }
     ],
     "source": "ai"
+  },
+  {
+    "id": "ccao-f-ai-505",
+    "cert": "CCAO-F",
+    "domain": "workflow-design",
+    "skill": "repeatable-workflows",
+    "type": "single",
+    "stem": {
+      "en": "Anyone on a team can edit the instructions of its shared reporting Project, and outputs have started to drift as people make quick changes. What is the best fix?",
+      "vi": "Ai trong nhóm cũng sửa được instructions của Project báo cáo dùng chung, và output bắt đầu lệch dần vì mọi người sửa nhanh. Cách sửa tốt nhất là gì?"
+    },
+    "options": [
+      {
+        "key": "A",
+        "en": "Name an owner for the Project and route instruction changes through them.",
+        "vi": "Giao một người phụ trách Project và để mọi thay đổi instructions đi qua người đó.",
+        "why": "Đúng. Có người phụ trách thì thay đổi được kiểm soát."
+      },
+      {
+        "key": "B",
+        "en": "Let each person keep a private copy of the Project with their own instructions so nobody's changes affect anyone else.",
+        "vi": "Để mỗi người giữ bản sao riêng của Project với instructions riêng để thay đổi của ai không ảnh hưởng người khác.",
+        "why": "Sai. Làm mất tính nhất quán của quy trình chung."
+      },
+      {
+        "key": "C",
+        "en": "Lock the instructions permanently so they can never change.",
+        "vi": "Khoá instructions vĩnh viễn để không bao giờ đổi được.",
+        "why": "Sai. Quy trình cần cập nhật khi yêu cầu đổi."
+      },
+      {
+        "key": "D",
+        "en": "Ask Claude to ignore any instruction added in the last month.",
+        "vi": "Dặn Claude bỏ qua mọi instruction thêm trong tháng qua.",
+        "why": "Sai. Không giải quyết gốc rễ."
+      }
+    ],
+    "answer": [
+      "A"
+    ],
+    "keywords": [
+      {
+        "stem": "outputs have started to drift",
+        "option": "Name an owner"
+      }
+    ],
+    "tip": "Quy trình dùng chung cần người phụ trách và cách đổi có kiểm soát.",
+    "asks": "Quản trị cấu hình dùng chung.",
+    "lessonRef": "projects-skills/shared-templates",
+    "trapTags": [
+      "change-everything",
+      "skip-governance"
+    ],
+    "sources": [
+      {
+        "title": "CCAO-F Exam Guide v1.1",
+        "url": "https://cc.sj-cdn.net/instructor/6nizmqk8tpzpfjvt6qmmav7rh/public/1794946609/Claude_Certified_Associate_-_Foundations_Exam_Guide_Updated_Dec_7.pdf"
+      },
+      {
+        "title": "How can I create and manage projects?",
+        "url": "https://support.claude.com/en/articles/9519177-how-can-i-create-and-manage-projects"
+      }
+    ],
+    "source": "ai"
+  },
+  {
+    "id": "ccao-f-ai-506",
+    "cert": "CCAO-F",
+    "domain": "workflow-design",
+    "skill": "repeatable-workflows",
+    "type": "single",
+    "stem": {
+      "en": "An analyst built a reliable Claude workflow for herself and now wants three teammates to use it. What should she document for them?",
+      "vi": "Một chuyên viên đã dựng quy trình Claude ổn định cho riêng mình và giờ muốn ba đồng nghiệp cùng dùng. Cô nên ghi lại gì cho họ?"
+    },
+    "options": [
+      {
+        "key": "A",
+        "en": "Only the final prompt, since the prompt is what makes the workflow work for anyone who copies it.",
+        "vi": "Chỉ prompt cuối, vì prompt là thứ làm quy trình chạy được với bất kỳ ai chép nó.",
+        "why": "Sai. Thiếu đầu vào, bước kiểm và người phụ trách."
+      },
+      {
+        "key": "B",
+        "en": "A screenshot of one good output.",
+        "vi": "Ảnh chụp một output tốt.",
+        "why": "Sai. Không đủ để người khác làm lại."
+      },
+      {
+        "key": "C",
+        "en": "Nothing; teammates should build their own workflows.",
+        "vi": "Không cần; mỗi người tự dựng quy trình.",
+        "why": "Sai. Mất lợi ích của quy trình dùng lại."
+      },
+      {
+        "key": "D",
+        "en": "The steps, required inputs, review checkpoints, and who to ask about changes.",
+        "vi": "Các bước, đầu vào cần có, điểm kiểm tra và người cần hỏi khi có thay đổi.",
+        "why": "Đúng. Đủ để người khác dùng nhất quán và an toàn."
+      }
+    ],
+    "answer": [
+      "D"
+    ],
+    "keywords": [
+      {
+        "stem": "three teammates to use it",
+        "option": "review checkpoints"
+      }
+    ],
+    "tip": "Chia sẻ quy trình: bước, đầu vào, điểm kiểm, người phụ trách.",
+    "asks": "Chuẩn bị quy trình để nhóm dùng lại.",
+    "lessonRef": "projects-skills/shared-templates",
+    "trapTags": [
+      "partial-fix"
+    ],
+    "sources": [
+      {
+        "title": "CCAO-F Exam Guide v1.1",
+        "url": "https://cc.sj-cdn.net/instructor/6nizmqk8tpzpfjvt6qmmav7rh/public/1794946609/Claude_Certified_Associate_-_Foundations_Exam_Guide_Updated_Dec_7.pdf"
+      }
+    ],
+    "source": "ai"
+  },
+  {
+    "id": "ccao-f-ai-507",
+    "cert": "CCAO-F",
+    "domain": "workflow-design",
+    "skill": "repeatable-workflows",
+    "type": "single",
+    "stem": {
+      "en": "A company wants every team's monthly reports, created in many different Projects, to follow the same formatting procedure. Which mechanism fits best?",
+      "vi": "Một công ty muốn báo cáo tháng của mọi nhóm, tạo trong nhiều Project khác nhau, theo cùng một quy trình định dạng. Cơ chế nào phù hợp nhất?"
+    },
+    "options": [
+      {
+        "key": "A",
+        "en": "Copy the formatting rules into each Project's instructions by hand.",
+        "vi": "Chép tay quy tắc định dạng vào instructions của từng Project một.",
+        "why": "Sai. Nhiều bản dễ lệch khi cập nhật."
+      },
+      {
+        "key": "B",
+        "en": "A shared Skill with the formatting procedure, used wherever reports are made.",
+        "vi": "Một Skill dùng chung chứa quy trình định dạng, dùng ở mọi nơi.",
+        "why": "Đúng. Skill là quy trình dùng lại được ở nhiều Project."
+      },
+      {
+        "key": "C",
+        "en": "Ask each employee to remember the rules and include them in their prompts.",
+        "vi": "Nhờ mỗi nhân viên nhớ quy tắc và đưa vào prompt.",
+        "why": "Sai. Dễ quên, dễ lệch."
+      },
+      {
+        "key": "D",
+        "en": "One giant Project that holds every team's reports and documents together.",
+        "vi": "Một Project khổng lồ chứa báo cáo và tài liệu của mọi nhóm.",
+        "why": "Sai. Trộn bối cảnh các nhóm, khó quản lý quyền."
+      }
+    ],
+    "answer": [
+      "B"
+    ],
+    "keywords": [
+      {
+        "stem": "many different Projects",
+        "option": "A shared Skill"
+      }
+    ],
+    "tip": "Quy trình dùng ở nhiều Project: Skill. Bối cảnh riêng một mảng việc: Project.",
+    "asks": "Chọn cơ chế cho quy trình dùng lại.",
+    "lessonRef": "projects-skills/shared-templates",
+    "trapTags": [
+      "wrong-feature",
+      "overengineering"
+    ],
+    "sources": [
+      {
+        "title": "CCAO-F Exam Guide v1.1",
+        "url": "https://cc.sj-cdn.net/instructor/6nizmqk8tpzpfjvt6qmmav7rh/public/1794946609/Claude_Certified_Associate_-_Foundations_Exam_Guide_Updated_Dec_7.pdf"
+      },
+      {
+        "title": "What are Skills?",
+        "url": "https://support.claude.com/en/articles/12512176-what-are-skills"
+      },
+      {
+        "title": "How can I create and manage projects?",
+        "url": "https://support.claude.com/en/articles/9519177-how-can-i-create-and-manage-projects"
+      }
+    ],
+    "source": "ai"
+  },
+  {
+    "id": "ccao-f-ai-508",
+    "cert": "CCAO-F",
+    "domain": "workflow-design",
+    "skill": "repeatable-workflows",
+    "type": "single",
+    "stem": {
+      "en": "A team rolled out a shared Claude workflow for drafting supplier updates three months ago. How should the lead tell whether it is working?",
+      "vi": "Một nhóm triển khai quy trình Claude dùng chung để soạn cập nhật cho nhà cung cấp từ ba tháng trước. Trưởng nhóm nên đánh giá quy trình có hiệu quả không bằng cách nào?"
+    },
+    "options": [
+      {
+        "key": "A",
+        "en": "Ask Claude whether the workflow is effective.",
+        "vi": "Hỏi Claude quy trình có hiệu quả không.",
+        "why": "Sai. AI không thấy kết quả thực tế của nhóm."
+      },
+      {
+        "key": "B",
+        "en": "Count how many chats the team has started each month.",
+        "vi": "Đếm số chat nhóm mở mỗi tháng.",
+        "why": "Sai. Lượng dùng không nói lên chất lượng."
+      },
+      {
+        "key": "C",
+        "en": "Track time saved and rework needed, and review a sample of sent updates.",
+        "vi": "Theo dõi thời gian tiết kiệm, lượng phải sửa lại, và xem một mẫu bản đã gửi.",
+        "why": "Đúng. Đo cả hiệu quả lẫn chất lượng thực tế."
+      },
+      {
+        "key": "D",
+        "en": "Assume it works unless a supplier complains about an update.",
+        "vi": "Coi như hiệu quả trừ khi có nhà cung cấp phàn nàn về một bản cập nhật.",
+        "why": "Sai. Chỉ dựa vào phàn nàn là phát hiện quá muộn."
+      }
+    ],
+    "answer": [
+      "C"
+    ],
+    "keywords": [
+      {
+        "stem": "whether it is working",
+        "option": "Track time saved and rework needed"
+      }
+    ],
+    "tip": "Đánh giá quy trình: đo thời gian, lượng sửa lại và kiểm mẫu output.",
+    "asks": "Đánh giá quy trình dùng lại.",
+    "lessonRef": "projects-skills/shared-templates",
+    "trapTags": [
+      "ai-self-check",
+      "plausible-but-unrelated"
+    ],
+    "sources": [
+      {
+        "title": "CCAO-F Exam Guide v1.1",
+        "url": "https://cc.sj-cdn.net/instructor/6nizmqk8tpzpfjvt6qmmav7rh/public/1794946609/Claude_Certified_Associate_-_Foundations_Exam_Guide_Updated_Dec_7.pdf"
+      }
+    ],
+    "source": "ai"
+  },
+  {
+    "id": "ccao-f-ai-509",
+    "cert": "CCAO-F",
+    "domain": "workflow-design",
+    "skill": "delegation-redesign",
+    "type": "single",
+    "stem": {
+      "en": "A recruiting team maps its hiring workflow: posting jobs, screening for required certifications, scheduling interviews, choosing the final candidate, and calling rejected finalists. Which step should stay with a person?",
+      "vi": "Một nhóm tuyển dụng vẽ quy trình: đăng tin, lọc chứng chỉ bắt buộc, xếp lịch phỏng vấn, chọn ứng viên cuối cùng và gọi điện cho ứng viên vòng cuối không đạt. Bước nào nên để người làm?"
+    },
+    "options": [
+      {
+        "key": "A",
+        "en": "Drafting the job posting from the role description and the company's standard posting template.",
+        "vi": "Soạn tin tuyển dụng từ mô tả vị trí và mẫu tin chuẩn của công ty.",
+        "why": "Sai. Claude soạn được, người duyệt."
+      },
+      {
+        "key": "B",
+        "en": "Proposing interview times from calendars.",
+        "vi": "Đề xuất giờ phỏng vấn từ lịch.",
+        "why": "Sai. Việc hậu cần, dễ sửa."
+      },
+      {
+        "key": "C",
+        "en": "Choosing the hire and calling rejected finalists.",
+        "vi": "Chọn người tuyển và gọi ứng viên không đạt.",
+        "why": "Đúng. Quyết định hệ trọng và việc cần sự đồng cảm của người."
+      },
+      {
+        "key": "D",
+        "en": "Checking applications for the listed certifications.",
+        "vi": "Kiểm hồ sơ có chứng chỉ yêu cầu không.",
+        "why": "Sai. Kiểm theo tiêu chí rõ, có người rà ngoại lệ."
+      }
+    ],
+    "answer": [
+      "C"
+    ],
+    "keywords": [
+      {
+        "stem": "Which step should stay with a person",
+        "option": "Choosing the hire"
+      }
+    ],
+    "tip": "Giữ cho người: quyết định hệ trọng về con người và việc cần đồng cảm.",
+    "asks": "Phân việc theo tiêu chí Delegation.",
+    "lessonRef": "ai-fluency/delegation",
+    "trapTags": [
+      "remove-human-review"
+    ],
+    "sources": [
+      {
+        "title": "CCAO-F Exam Guide v1.1",
+        "url": "https://cc.sj-cdn.net/instructor/6nizmqk8tpzpfjvt6qmmav7rh/public/1794946609/Claude_Certified_Associate_-_Foundations_Exam_Guide_Updated_Dec_7.pdf"
+      },
+      {
+        "title": "A closer look at Delegation",
+        "url": "https://academy.claude.com/courses/ai-fluency-framework-foundations/a-closer-look-at-delegation"
+      }
+    ],
+    "source": "ai"
+  },
+  {
+    "id": "ccao-f-ai-510",
+    "cert": "CCAO-F",
+    "domain": "workflow-design",
+    "skill": "delegation-redesign",
+    "type": "single",
+    "stem": {
+      "en": "A team has Claude draft answers for its customer FAQ and then also has Claude approve them for publication to save time. What is the main problem?",
+      "vi": "Một nhóm để Claude soạn câu trả lời cho FAQ khách hàng rồi cũng để Claude duyệt đăng cho nhanh. Vấn đề chính là gì?"
+    },
+    "options": [
+      {
+        "key": "A",
+        "en": "Over-delegation: the approval step, which carries accountability, should stay with a person.",
+        "vi": "Giao quá tay: bước duyệt, gắn với trách nhiệm, nên để người giữ.",
+        "why": "Đúng. Người soạn và người duyệt trùng nhau, lại là AI."
+      },
+      {
+        "key": "B",
+        "en": "Under-delegation: Claude should also publish the answers directly to the website without any step in between.",
+        "vi": "Giao chưa đủ: Claude nên đăng thẳng câu trả lời lên website, không cần bước nào ở giữa.",
+        "why": "Sai. Đi ngược hướng cần sửa."
+      },
+      {
+        "key": "C",
+        "en": "The FAQ should be written entirely by people instead.",
+        "vi": "FAQ nên do người viết hoàn toàn.",
+        "why": "Sai. Soạn nháp bằng Claude vẫn phù hợp."
+      },
+      {
+        "key": "D",
+        "en": "Claude should use a higher effort level when approving.",
+        "vi": "Claude nên dùng effort cao hơn khi duyệt.",
+        "why": "Sai. Vấn đề là ai giữ trách nhiệm, không phải mức suy nghĩ."
+      }
+    ],
+    "answer": [
+      "A"
+    ],
+    "keywords": [
+      {
+        "stem": "also has Claude approve them",
+        "option": "the approval step"
+      }
+    ],
+    "tip": "Giao quá tay: để AI tự duyệt việc của mình ở bước cần trách nhiệm.",
+    "asks": "Nhận ra giao quá tay.",
+    "lessonRef": "ai-fluency/delegation",
+    "trapTags": [
+      "remove-human-review",
+      "wrong-layer"
+    ],
+    "sources": [
+      {
+        "title": "CCAO-F Exam Guide v1.1",
+        "url": "https://cc.sj-cdn.net/instructor/6nizmqk8tpzpfjvt6qmmav7rh/public/1794946609/Claude_Certified_Associate_-_Foundations_Exam_Guide_Updated_Dec_7.pdf"
+      },
+      {
+        "title": "A closer look at Delegation",
+        "url": "https://academy.claude.com/courses/ai-fluency-framework-foundations/a-closer-look-at-delegation"
+      }
+    ],
+    "source": "ai"
+  },
+  {
+    "id": "ccao-f-ai-511",
+    "cert": "CCAO-F",
+    "domain": "workflow-design",
+    "skill": "delegation-redesign",
+    "type": "single",
+    "stem": {
+      "en": "Each week, a team member spends four hours reformatting 200 internal meeting notes into a standard template by hand. Errors are rare and easy to fix. What redesign fits best?",
+      "vi": "Mỗi tuần, một thành viên mất bốn giờ định dạng lại tay 200 biên bản họp nội bộ theo mẫu chuẩn. Lỗi hiếm và dễ sửa. Cách thiết kế lại nào phù hợp nhất?"
+    },
+    "options": [
+      {
+        "key": "A",
+        "en": "Keep doing it by hand, since reformatting is too simple to need AI.",
+        "vi": "Tiếp tục làm tay, vì định dạng quá đơn giản không cần AI.",
+        "why": "Sai. Giao chưa đủ, phí thời gian."
+      },
+      {
+        "key": "B",
+        "en": "Have two people reformat each note and compare results before filing them in the shared drive.",
+        "vi": "Để hai người cùng định dạng từng biên bản rồi so kết quả trước khi lưu vào ổ chung.",
+        "why": "Sai. Tăng công cho việc rủi ro thấp."
+      },
+      {
+        "key": "C",
+        "en": "Stop using the template so no reformatting is needed.",
+        "vi": "Bỏ mẫu chuẩn để khỏi phải định dạng.",
+        "why": "Sai. Mất lợi ích của mẫu."
+      },
+      {
+        "key": "D",
+        "en": "Delegate it to Claude with the template, and spot-check a few notes each week.",
+        "vi": "Giao cho Claude kèm mẫu, và kiểm ngẫu nhiên vài biên bản mỗi tuần.",
+        "why": "Đúng. Việc lặp lại, rủi ro thấp: giao cho AI, kiểm mẫu."
+      }
+    ],
+    "answer": [
+      "D"
+    ],
+    "keywords": [
+      {
+        "stem": "Errors are rare and easy to fix",
+        "option": "spot-check a few notes"
+      }
+    ],
+    "tip": "Giao chưa đủ cũng là lỗi: việc lặp lại, rủi ro thấp thì giao cho AI, kiểm mẫu.",
+    "asks": "Nhận ra cơ hội giao việc.",
+    "lessonRef": "ai-fluency/delegation",
+    "trapTags": [
+      "excessive-review",
+      "change-everything"
+    ],
+    "sources": [
+      {
+        "title": "CCAO-F Exam Guide v1.1",
+        "url": "https://cc.sj-cdn.net/instructor/6nizmqk8tpzpfjvt6qmmav7rh/public/1794946609/Claude_Certified_Associate_-_Foundations_Exam_Guide_Updated_Dec_7.pdf"
+      },
+      {
+        "title": "A closer look at Delegation",
+        "url": "https://academy.claude.com/courses/ai-fluency-framework-foundations/a-closer-look-at-delegation"
+      }
+    ],
+    "source": "ai"
+  },
+  {
+    "id": "ccao-f-ai-512",
+    "cert": "CCAO-F",
+    "domain": "workflow-design",
+    "skill": "delegation-redesign",
+    "type": "single",
+    "stem": {
+      "en": "Using reversibility as the main criterion, which task is safest to delegate to Claude with only a quick review?",
+      "vi": "Lấy khả năng đảo ngược làm tiêu chí chính, việc nào an toàn nhất để giao cho Claude với chỉ một lần xem nhanh?"
+    },
+    "options": [
+      {
+        "key": "A",
+        "en": "Approving supplier payments over a set amount.",
+        "vi": "Duyệt thanh toán cho nhà cung cấp trên một mức nhất định.",
+        "why": "Sai. Tiền đã chuyển khó lấy lại."
+      },
+      {
+        "key": "B",
+        "en": "Drafting the agenda for next week's internal team meeting.",
+        "vi": "Soạn chương trình họp nội bộ tuần sau của nhóm.",
+        "why": "Đúng. Dễ sửa, ảnh hưởng nhỏ."
+      },
+      {
+        "key": "C",
+        "en": "Sending termination letters to employees.",
+        "vi": "Gửi thư chấm dứt hợp đồng cho nhân viên.",
+        "why": "Sai. Hệ quả lớn, khó đảo ngược."
+      },
+      {
+        "key": "D",
+        "en": "Publishing a public statement about a data breach on behalf of the company on its official website.",
+        "vi": "Đăng tuyên bố công khai về sự cố lộ dữ liệu thay mặt công ty trên website chính thức.",
+        "why": "Sai. Đã công bố thì không rút lại được."
+      }
+    ],
+    "answer": [
+      "B"
+    ],
+    "keywords": [
+      {
+        "stem": "reversibility",
+        "option": "internal team meeting"
+      }
+    ],
+    "tip": "Tiêu chí đảo ngược: việc dễ sửa, ảnh hưởng nhỏ giao được nhiều hơn.",
+    "asks": "Áp tiêu chí đảo ngược khi giao việc.",
+    "lessonRef": "ai-fluency/delegation",
+    "trapTags": [
+      "remove-human-review"
+    ],
+    "sources": [
+      {
+        "title": "CCAO-F Exam Guide v1.1",
+        "url": "https://cc.sj-cdn.net/instructor/6nizmqk8tpzpfjvt6qmmav7rh/public/1794946609/Claude_Certified_Associate_-_Foundations_Exam_Guide_Updated_Dec_7.pdf"
+      },
+      {
+        "title": "A closer look at Delegation",
+        "url": "https://academy.claude.com/courses/ai-fluency-framework-foundations/a-closer-look-at-delegation"
+      }
+    ],
+    "source": "ai"
   }
 ]
