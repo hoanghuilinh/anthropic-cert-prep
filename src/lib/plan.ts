@@ -209,7 +209,7 @@ export function buildPlan(input: PlanInput) {
         label: "Làm một đề thi thử đầy đủ",
         detail: lastFull
           ? `Đạt liên tiếp ${Math.min(streak, EXAMS_IN_A_ROW)}/${EXAMS_IN_A_ROW} đề; xem lại câu sai sau mỗi đề`
-          : "40 câu, 50 phút; xem lại câu sai sau khi nộp",
+          : "70 câu, 120 phút như đề thật; xem lại câu sai sau khi nộp",
         href: `/exam/${slug}`,
         done: streak >= EXAMS_IN_A_ROW,
       },

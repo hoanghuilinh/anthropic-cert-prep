@@ -110,6 +110,9 @@ export function Exam({ cert, questions }: { cert: Cert; questions: QuestionMeta[
       setPreparing(false);
     }
     const now = Date.now();
+    // Câu thử nghiệm như đề thật: chỉ có khi đủ số câu tính điểm.
+    const scored = p.count - p.unscored;
+    const nUnscored = Math.max(0, Math.min(p.unscored, picked.length - scored));
     save({
       cert: cert.code,
       preset,
@@ -118,6 +121,7 @@ export function Exam({ cert, questions }: { cert: Cert; questions: QuestionMeta[
       // Xáo thứ tự đáp án từng câu; chữ cái hiển thị theo vị trí mới.
       order: Object.fromEntries(loaded.map((q) => [q.id, shuffle(q.options.map((o) => o.key))])),
       answers: {},
+      unscored: shuffle(picked.map((q) => q.id)).slice(0, nUnscored),
       flags: [],
       startedAt: now,
       endsAt: now + p.minutes * 60_000,
@@ -223,9 +227,16 @@ export function Exam({ cert, questions }: { cert: Cert; questions: QuestionMeta[
         <SectionTitle>Chọn đề</SectionTitle>
         <PresetPicker value={preset} onChange={setPreset} poolSize={pool.length} />
         <ul className="m-0 flex list-disc flex-col gap-1 pl-5 text-sm text-muted-foreground">
+          <li>
+            Đề đầy đủ giống đề thật CCAO-F (từ 7/12/2026): 70 câu trong 120 phút, trong đó 10 câu thử nghiệm không
+            tính điểm. Bạn không biết câu nào không tính cho tới khi nộp bài, nên hãy làm hết mọi câu.
+          </li>
           <li>Câu hỏi chọn ngẫu nhiên, chia theo tỷ lệ domain ước lượng từ đề thật; thứ tự đáp án cũng được xáo.</li>
           <li>Không hiện đáp án trong lúc làm. Có thể đánh dấu câu để xem lại trước khi nộp.</li>
-          <li>Hết giờ bài tự nộp. Mốc đạt tham khảo: {PASS_PERCENT}%.</li>
+          <li>
+            Hết giờ bài tự nộp. Đề thật chấm theo thang 100–1000, đạt từ 720 điểm; app dùng mốc tham khảo{" "}
+            {PASS_PERCENT}% số câu tính điểm.
+          </li>
           <li>Bài đang làm được lưu trên máy này; tải lại trang vẫn làm tiếp được.</li>
         </ul>
       </section>
@@ -308,7 +319,8 @@ function PresetPicker({
             <span className="flex flex-col gap-0.5">
               <span className="font-medium">{p.label}</span>
               <span className="text-sm text-muted-foreground tabular-nums">
-                {Math.min(p.count, poolSize)} câu · {p.minutes} phút
+                {Math.min(p.count, poolSize)} câu
+                {p.unscored > 0 && poolSize >= p.count && ` (${p.count - p.unscored} tính điểm)`} · {p.minutes} phút
               </span>
             </span>
           </label>
@@ -577,6 +589,7 @@ function Result({
   const r = useMemo(() => scoreExam(session, questions, cert), [session, questions, cert]);
   const [filter, setFilter] = useState<Filter>("wrong");
   const [open, setOpen] = useState<string | null>(null);
+  const unscored = new Set(session.unscored ?? []);
 
   const items = session.ids
     .map((id, i) => ({ id, n: i + 1, q: byId.get(id)!, picked: session.answers[id] ?? [] }))
@@ -604,8 +617,13 @@ function Result({
               {r.passed ? "Đạt mốc tham khảo" : "Chưa đạt mốc tham khảo"}
             </span>
             <span className="text-sm text-muted-foreground tabular-nums">
-              Đúng {r.correct}/{r.total} câu · Mốc {PASS_PERCENT}% · Thời gian {formatClock(r.seconds)}
+              Đúng {r.correct}/{r.total} câu tính điểm · Mốc {PASS_PERCENT}% · Thời gian {formatClock(r.seconds)}
             </span>
+            {unscored.size > 0 && (
+              <span className="text-xs text-muted-foreground tabular-nums">
+                {unscored.size} câu thử nghiệm không tính điểm, có nhãn &quot;Không tính điểm&quot; ở phần xem lại.
+              </span>
+            )}
           </div>
         </CardContent>
       </Card>
@@ -696,6 +714,11 @@ function Result({
                   <span className="min-w-0 flex-1 truncate text-muted-foreground" lang="en">
                     {x.q.stem.en}
                   </span>
+                  {unscored.has(x.id) && (
+                    <Badge variant="outline" className="shrink-0">
+                      Không tính điểm
+                    </Badge>
+                  )}
                   <Badge variant={ok ? "success" : "destructive"} className="shrink-0">
                     {ok ? "Đúng" : x.picked.length ? "Sai" : "Bỏ trống"}
                   </Badge>

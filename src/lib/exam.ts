@@ -4,15 +4,22 @@ import type { Cert, Domain, OptionKey, Question, QuestionSetId, TrapTag } from "
 export type Scorable = Pick<Question, "id" | "domain" | "answer" | "trapTags">;
 
 /**
- * Cấu hình Thi thử. Chưa có số liệu chính thức về đề thi thật, nên đây là mặc định
- * tự chọn: khoảng 75 giây mỗi câu, mốc đạt tham khảo 70%.
+ * Cấu hình Thi thử theo đề thật CCAO-F (exam guide v1.1, áp dụng từ 7/12/2026):
+ * 70 câu trong 120 phút, 60 câu tính điểm và 10 câu thử nghiệm không tính điểm,
+ * thí sinh không biết câu nào không tính. Đề đầy đủ mô phỏng đúng như vậy.
+ * Đề ngắn giữ cùng nhịp (khoảng 1,7 phút mỗi câu), không có câu thử nghiệm.
+ * Đổi định dạng đề thì sửa ở đây và ghi nguồn vào docs/HANDOFF.md.
  */
 export const EXAM_PRESETS = [
-  { id: "short", label: "Đề ngắn", count: 20, minutes: 25 },
-  { id: "full", label: "Đề đầy đủ", count: 40, minutes: 50 },
+  { id: "short", label: "Đề ngắn", count: 20, minutes: 35, unscored: 0 },
+  { id: "full", label: "Đề đầy đủ", count: 70, minutes: 120, unscored: 10 },
 ] as const;
 export type ExamPresetId = (typeof EXAM_PRESETS)[number]["id"];
 export const DEFAULT_PRESET: ExamPresetId = "full";
+/**
+ * Mốc đạt tham khảo. Đề thật chấm theo thang 100–1000, đạt từ 720 điểm (điểm quy đổi,
+ * không phải đúng 72% số câu), nên app chỉ dùng 70% làm mốc ước lượng.
+ */
 export const PASS_PERCENT = 70;
 
 export interface ExamSession {
@@ -27,6 +34,8 @@ export interface ExamSession {
    */
   order?: Record<string, OptionKey[]>;
   answers: Record<string, OptionKey[]>;
+  /** Câu thử nghiệm không tính điểm (chọn ngẫu nhiên, chỉ lộ ra sau khi nộp). Bài cũ không có = tính hết. */
+  unscored?: string[];
   flags: string[];
   startedAt: number;
   endsAt: number;
@@ -136,7 +145,11 @@ export interface ExamResult {
 
 export function scoreExam(session: ExamSession, questions: Scorable[], cert: Cert): ExamResult {
   const byId = new Map(questions.map((q) => [q.id, q]));
-  const qs = session.ids.map((id) => byId.get(id)).filter((q): q is Scorable => !!q);
+  const skip = new Set(session.unscored ?? []);
+  const qs = session.ids
+    .filter((id) => !skip.has(id))
+    .map((id) => byId.get(id))
+    .filter((q): q is Scorable => !!q);
   const domain = new Map<string, { correct: number; total: number }>();
   const traps = new Map<TrapTag, number>();
   let correct = 0;
