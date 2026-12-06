@@ -6,8 +6,15 @@ export type PracticePositions = Record<string, { id: string; at: number }>;
 export const POS_KEY = "practice:pos";
 
 /** Khoá của một bộ lọc: chứng chỉ, bộ đề, rồi bài học hoặc domain (không lọc thì "all"). */
-export function positionKey(cert: string, set: string, filter: { domain?: string; lesson?: string }): string {
-  return [cert, set, filter.lesson ? `lesson:${filter.lesson}` : filter.domain ? `domain:${filter.domain}` : "all"].join("|");
+export function positionKey(cert: string, set: string, filter: { domain?: string; lesson?: string; skill?: string }): string {
+  const f = filter.lesson
+    ? `lesson:${filter.lesson}`
+    : filter.skill
+      ? `skill:${filter.skill}`
+      : filter.domain
+        ? `domain:${filter.domain}`
+        : "all";
+  return [cert, set, f].join("|");
 }
 
 export function savePosition(key: string, id: string): void {

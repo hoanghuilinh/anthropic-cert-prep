@@ -51,7 +51,35 @@ export interface DomainStat {
   percent: number | null;
 }
 
-export function computeStats(cert: Cert, questions: Pick<Question, "id" | "domain" | "trapTags">[], attempts: AttemptLike[], exams: ExamRecord[], review: ReviewItem[]) {
+export interface SkillStat extends Omit<DomainStat, "name"> {
+  /** Domain chứa kỹ năng. */
+  domain: string;
+  en: string;
+  vi: string;
+}
+
+/** Tỷ lệ đúng theo kỹ năng (21 kỹ năng của exam guide), cùng quy ước "lần trả lời gần nhất" như domain. */
+export function skillStats(cert: Cert, questions: Pick<Question, "id" | "skill">[], latest: Map<string, { correct: boolean }>): SkillStat[] {
+  return cert.domains.flatMap((d) =>
+    (d.skills ?? []).map((k) => {
+      const qs = questions.filter((q) => q.skill === k.id);
+      const done = qs.filter((q) => latest.has(q.id));
+      const correct = done.filter((q) => latest.get(q.id)!.correct).length;
+      return {
+        id: k.id,
+        domain: d.id,
+        en: k.en,
+        vi: k.vi,
+        total: qs.length,
+        answered: done.length,
+        correct,
+        percent: done.length ? Math.round((correct / done.length) * 100) : null,
+      };
+    }),
+  );
+}
+
+export function computeStats(cert: Cert, questions: Pick<Question, "id" | "domain" | "trapTags" | "skill">[], attempts: AttemptLike[], exams: ExamRecord[], review: ReviewItem[]) {
   const byId = new Map(questions.map((q) => [q.id, q]));
   const mine = attempts.filter((a) => byId.has(a.qid)).sort((a, b) => a.at - b.at);
 
@@ -111,6 +139,7 @@ export function computeStats(cert: Cert, questions: Pick<Question, "id" | "domai
     answered,
     totalQuestions: questions.length,
     domains,
+    skills: skillStats(cert, questions, latest),
     weakest,
     traps: [...traps].map(([tag, count]) => ({ tag, count })).sort((a, b) => b.count - a.count),
     exams: myExams.map((e) => ({ ...e, percent: Math.round((e.correct / e.total) * 100) })),

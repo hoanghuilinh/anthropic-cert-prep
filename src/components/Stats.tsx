@@ -218,6 +218,8 @@ export function Stats({ cert, questions }: { cert: Cert; questions: QuestionMeta
         )}
       </section>
 
+      <SkillSection s={s} cert={cert} slug={slug} />
+
       <section className="flex flex-col gap-3">
         <SectionTitle>Số câu làm mỗi ngày</SectionTitle>
         <Card size="sm">
@@ -464,6 +466,56 @@ function Suggestions({ s, slug }: { s: StatsData; slug: string }) {
           </li>
         ))}
       </ul>
+    </section>
+  );
+}
+
+/** Tỷ lệ đúng theo 21 kỹ năng của exam guide, nhóm theo domain; mỗi kỹ năng có nút luyện riêng. */
+function SkillSection({ s, cert, slug }: { s: StatsData; cert: Cert; slug: string }) {
+  if (!s.skills.length) return null;
+  return (
+    <section className="flex flex-col gap-3">
+      <SectionTitle>Tỷ lệ đúng theo kỹ năng</SectionTitle>
+      <p className="m-0 text-xs text-muted-foreground">
+        Exam guide chia 6 domain thành {s.skills.length} kỹ năng. Kỹ năng dưới 70% là chỗ nên luyện thêm, kể cả khi cả domain đã đạt.
+      </p>
+      {cert.domains.map((d, i) => {
+        const rows = s.skills.filter((k) => k.domain === d.id);
+        if (!rows.length) return null;
+        return (
+          <div key={d.id} className="flex flex-col gap-2">
+            <p className="m-0 text-xs text-muted-foreground">
+              Domain {i + 1}: {d.name.vi}
+            </p>
+            <ul className="m-0 list-none divide-y rounded-2xl border bg-card p-0">
+              {rows.map((k) => (
+                <li key={k.id} className="flex flex-wrap items-center gap-x-3 gap-y-1 px-4 py-3 text-sm">
+                  <span className="flex min-w-0 flex-1 flex-col gap-0.5">
+                    <span className="font-medium">{k.vi}</span>
+                    <span className="text-xs text-muted-foreground">
+                      <span lang="en">{k.en}</span>
+                      <span className="tabular-nums"> · {k.answered}/{k.total} câu đã làm</span>
+                    </span>
+                  </span>
+                  {k.percent === null ? (
+                    <Badge variant="outline">chưa làm</Badge>
+                  ) : (
+                    <Badge variant={k.percent >= 70 ? "success" : "destructive"} className="tabular-nums">
+                      {k.percent}%
+                    </Badge>
+                  )}
+                  <Button variant="ghost" size="sm" asChild>
+                    <Link href={`/practice/${slug}?skill=${k.id}`}>
+                      Luyện
+                      <ChevronRight data-icon="inline-end" aria-hidden />
+                    </Link>
+                  </Button>
+                </li>
+              ))}
+            </ul>
+          </div>
+        );
+      })}
     </section>
   );
 }

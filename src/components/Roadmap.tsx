@@ -14,6 +14,7 @@ import { Progress } from "@/components/ui/progress.tsx";
 import { Skeleton } from "@/components/ui/skeleton.tsx";
 import { PageHeader } from "./PageHeader.tsx";
 import { PlanDialog, PlanSetupCard } from "./PlanSetup.tsx";
+import { PrepCards } from "./PrepCards.tsx";
 import { usePlan } from "./usePlan.ts";
 
 /** Trang Lộ trình: thiết lập, tóm tắt tiến độ so với lịch, 4 giai đoạn dạng stepper. */
@@ -42,6 +43,7 @@ export function Roadmap({ cert, questions }: { cert: Cert; questions: QuestionMe
       <div className="flex flex-col gap-6">
         {header}
         <PlanSetupCard code={cert.code} />
+        <PrepCards cert={cert} questions={questions} />
       </div>
     );
   }
@@ -83,6 +85,7 @@ export function Roadmap({ cert, questions }: { cert: Cert; questions: QuestionMe
           </CardContent>
         </Card>
       ))}
+      <PrepCards cert={cert} questions={questions} />
     </div>
   );
 }

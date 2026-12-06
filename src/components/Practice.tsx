@@ -43,14 +43,19 @@ export function Practice({
   const domain = cert.domains.find((d) => d.id === domainParam);
   // Lọc theo bài học qua ?lesson=<slug> (nút "Luyện các câu của bài này").
   const lesson = getLesson(params.get("lesson") ?? "");
+  // Lọc theo kỹ năng qua ?skill=<id> (trang Thống kê và Lộ trình dẫn sang đây).
+  const skillParam = params.get("skill");
+  const skill = lesson ? undefined : cert.domains.flatMap((d) => d.skills ?? []).find((k) => k.id === skillParam);
   const questions = useMemo(
     () =>
       lesson
         ? allQuestions.filter((x) => x.lessonRef === lesson.slug)
-        : domain
-          ? allQuestions.filter((x) => x.domain === domain.id)
-          : allQuestions,
-    [allQuestions, domain, lesson],
+        : skill
+          ? allQuestions.filter((x) => x.skill === skill.id)
+          : domain
+            ? allQuestions.filter((x) => x.domain === domain.id)
+            : allQuestions,
+    [allQuestions, domain, lesson, skill],
   );
 
   // Kết quả lần trả lời gần nhất của từng câu: trạng thái trong danh sách câu, tiến độ thật, "Lần trước".
@@ -61,7 +66,7 @@ export function Practice({
   const correctCount = answered.filter((id) => last.get(id)!.correct).length;
 
   // Vị trí câu đang xem, nhớ theo từng bộ lọc (đồng bộ qua tài khoản). Trong phiên, `moved` giữ vị trí vừa chọn.
-  const posKey = positionKey(cert.code, qset, { domain: domain?.id, lesson: lesson?.slug });
+  const posKey = positionKey(cert.code, qset, { domain: domain?.id, lesson: lesson?.slug, skill: skill?.id });
   const positions = useStoredValue<PracticePositions>(POS_KEY, NO_POSITIONS);
   const [moved, setMoved] = useState<{ key: string; id: string } | null>(null);
   const currentId = moved?.key === posKey ? moved.id : positions[posKey]?.id;
@@ -156,6 +161,18 @@ export function Practice({
               {lesson.title}
             </Link>
             .
+          </p>
+          <Button variant="ghost" size="sm" onClick={() => setDomain("")}>
+            Luyện tất cả câu
+          </Button>
+        </div>
+      )}
+
+      {skill && (
+        <div className="flex flex-wrap items-center justify-between gap-2 rounded-2xl bg-muted/50 px-4 py-3 text-sm">
+          <p className="m-0">
+            Đang luyện {questions.length} câu của kỹ năng <span className="font-medium">{skill.vi}</span> (
+            <span lang="en">{skill.en}</span>).
           </p>
           <Button variant="ghost" size="sm" onClick={() => setDomain("")}>
             Luyện tất cả câu
