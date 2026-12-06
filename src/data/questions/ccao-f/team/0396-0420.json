@@ -9,6 +9,7 @@
     },
     "cert": "CCAO-F",
     "domain": "capability-selection",
+    "skill": "capability-selection",
     "type": "multi",
     "stem": {
       "en": "A team uses Claude Research to judge whether a supplier market is consolidating. The draft relies on one trade association forecast, several recent acquisition announcements, and an undated vendor presentation that predicts further mergers.\n\nWhich two validation actions BEST strengthen the conclusion? (Select two)",
@@ -92,6 +93,7 @@
     },
     "cert": "CCAO-F",
     "domain": "task-prompting",
+    "skill": "task-decomposition",
     "type": "single",
     "stem": {
       "en": "A charity adviser splits a funding recommendation into eighteen tiny prompting tasks. The combined draft feels fragmented because closely related evidence and implications appear in separate disconnected sections.\n\nWhich adjustment best addresses the problem?",
@@ -164,6 +166,7 @@
     },
     "cert": "CCAO-F",
     "domain": "config-knowledge",
+    "skill": "config-lifecycle",
     "type": "single",
     "stem": {
       "en": "An HR team's onboarding Project slowly gave worse answers with no error shown. A check found a superseded policy file and an outdated instruction; the team fixed both. What should the team do to catch this decay earlier?",
@@ -232,6 +235,7 @@
     },
     "cert": "CCAO-F",
     "domain": "capability-selection",
+    "skill": "capability-selection",
     "type": "single",
     "stem": {
       "en": "A city clerk asks Claude which public-records rules changed in the past three months. Claude's confident reply has no source links, so Claude did not search the web. What should the clerk do before relying on the list?",
@@ -300,6 +304,7 @@
     },
     "cert": "CCAO-F",
     "domain": "responsible-governance",
+    "skill": "policy-diligence",
     "type": "multi",
     "stem": {
       "en": "A communications team uses Claude to draft a public impact report from internal analysis. Leaders want readers to understand the evidence behind each conclusion and to know who is responsible for what the report says.\n\nWhich two practices are MOST appropriate? (Select two)",
@@ -383,6 +388,7 @@
     },
     "cert": "CCAO-F",
     "domain": "task-prompting",
+    "skill": "prompt-diagnosis",
     "type": "single",
     "stem": {
       "en": "A clinic's front-desk team reuses one prompt each week to draft appointment reminder emails. Recent drafts show several problems at once. The team wants to know which prompt change actually fixes each problem. How should they iterate?",
@@ -451,6 +457,7 @@
     },
     "cert": "CCAO-F",
     "domain": "config-knowledge",
+    "skill": "persistent-instructions",
     "type": "single",
     "stem": {
       "en": "A recruiting team at an architecture firm drafts job postings in a shared Project. Since setup, the Project's only instruction has been \"Write postings that are professional, clear, and inclusive.\" The Project has no knowledge files, and recruiters supply the role details in each request. From the first week, postings have differed: lengths range from 300 to 900 words, section order changes, and some leave out the salary range that firm policy requires. Which change is most likely to make the postings uniform?",
@@ -519,6 +526,7 @@
     },
     "cert": "CCAO-F",
     "domain": "config-knowledge",
+    "skill": "config-lifecycle",
     "type": "single",
     "stem": {
       "en": "A pricing coordinator at a freight forwarding company drafts a weekly customer rate notice in a Project. The notice depends on a surcharge schedule that the finance team keeps in Google Drive and edits at irregular times. She uploads a copy to Project knowledge, and twice in two months the notice quoted outdated surcharges. Staff may use the Google Drive connector, and a colleague takes over the notice next month. Which redesign best prevents outdated surcharges?",
@@ -587,6 +595,7 @@
     },
     "cert": "CCAO-F",
     "domain": "responsible-governance",
+    "skill": "data-protection",
     "type": "multi",
     "stem": {
       "en": "An organization wants to use Claude in workplace investigations that may lead to disciplinary action. The evidence is often incomplete, disputed, and highly sensitive, and the current process is slow because investigators spend days organizing interview records.\n\nWhich two design conclusions are MOST appropriate? (Select two)",
@@ -670,6 +679,7 @@
     },
     "cert": "CCAO-F",
     "domain": "output-quality",
+    "skill": "fitness-for-purpose",
     "type": "single",
     "stem": {
       "en": "An operations manager at a dental group uploads a vendor's brochure, two case studies written by that vendor, and its price sheet, then asks Claude to assess the strengths and weaknesses of the vendor's appointment-reminder service. The assessment lists seven strengths with figures and one minor weakness. She has confirmed that every figure matches the case studies. The partners will use the assessment to decide on a three-year contract. Which action should the manager take before the assessment goes to the partners?",
@@ -734,6 +744,7 @@
     },
     "cert": "CCAO-F",
     "domain": "config-knowledge",
+    "skill": "project-configuration",
     "type": "single",
     "stem": {
       "en": "An associate built and uploaded a custom Skill that formats the team's weekly status reports. The team changed the report template last month, but Claude keeps producing the old layout in every chat. What is the right maintenance step?",
@@ -801,6 +812,7 @@
     },
     "cert": "CCAO-F",
     "domain": "output-quality",
+    "skill": "hallucination-verification",
     "type": "single",
     "stem": {
       "en": "Claude drafts audience descriptions for a regional cycling event. One description assumes that everyone in an age group prefers the same purchasing behavior, although the organizer's survey shows substantial variation.\n\nWhat should the associate do?",
@@ -875,6 +887,7 @@
     },
     "cert": "CCAO-F",
     "domain": "responsible-governance",
+    "skill": "policy-diligence",
     "type": "single",
     "stem": {
       "en": "You are reviewing a Claude-assisted community travel guide for ethical concerns before the publisher releases it to visitors.\n\nWhich is the correct order of ethics-review steps?",
@@ -963,6 +976,7 @@
     },
     "cert": "CCAO-F",
     "domain": "workflow-design",
+    "skill": "repeatable-workflows",
     "type": "single",
     "stem": {
       "en": "An office manager at a dental practice group used Claude to draft a patient leaflet about a new payment plan, working from the lender's financing agreement. After four rounds of revision, she still cannot tell whether the late-fee paragraph matches the agreement. The leaflet goes to the printer on Thursday. She has decided to ask the group's finance director, who negotiated the agreement, to review it. Which handoff is most likely to get her a clear answer before Thursday?",
@@ -1033,6 +1047,7 @@
     },
     "cert": "CCAO-F",
     "domain": "responsible-governance",
+    "skill": "data-protection",
     "type": "single",
     "stem": {
       "en": "A payroll officer wants Claude to find patterns in overtime claims. The spreadsheet contains employee names, tax file numbers and bank details. Policy prohibits sharing identifiable personal data with AI tools.\n\nWhat is the most appropriate action?",
@@ -1092,6 +1107,7 @@
     },
     "cert": "CCAO-F",
     "domain": "output-quality",
+    "skill": "fitness-for-purpose",
     "type": "single",
     "stem": {
       "en": "Claude analyzes employee-engagement comments and concludes that remote workers are less committed. Most comments came from office-based managers, and few remote workers responded. Leaders may use the conclusion to set a workplace policy that mainly affects remote staff.\n\nWhich issue is MOST important?",
@@ -1166,6 +1182,7 @@
     },
     "cert": "CCAO-F",
     "domain": "config-knowledge",
+    "skill": "project-configuration",
     "type": "single",
     "stem": {
       "en": "A policy team spends 20 minutes at the start of every Claude session pasting the same background documents and explaining the house style.\n\nWhich change best optimises the workflow?",
@@ -1225,6 +1242,7 @@
     },
     "cert": "CCAO-F",
     "domain": "workflow-design",
+    "skill": "delegation-redesign",
     "type": "single",
     "stem": {
       "en": "A project manager is asked to connect Claude to the production procurement system through a custom MCP server so that it can approve purchases. The work needs secure integration, permission design, audit logging, and controlled deployment, and the manager is not an integration specialist.\n\nWhat should the manager do?",
@@ -1297,6 +1315,7 @@
     },
     "cert": "CCAO-F",
     "domain": "config-knowledge",
+    "skill": "connector-knowledge",
     "type": "single",
     "stem": {
       "en": "A partnerships coordinator at a regional art museum must arrange one planning call with four lending institutions. Their proposed dates are spread across about 30 Gmail messages from the past two weeks, and replies are still arriving. Her own free time is in Google Calendar and changes daily. The museum has approved the Gmail and Google Calendar connectors. She uses Sonnet at the default effort level and will read any reply before it is sent. Which approach best fits this task?",
@@ -1369,6 +1388,7 @@
     },
     "cert": "CCAO-F",
     "domain": "capability-selection",
+    "skill": "model-effort",
     "type": "single",
     "stem": {
       "en": "A community publishing team uses only Haiku, Sonnet, and Opus among its approved Claude choices.\n\nWhich quick-reference description best distinguishes those three model families in general?",
@@ -1443,6 +1463,7 @@
     },
     "cert": "CCAO-F",
     "domain": "output-quality",
+    "skill": "hallucination-verification",
     "type": "single",
     "stem": {
       "en": "A business analyst asks Claude to summarize quarterly performance from an uploaded spreadsheet. Several percentages in the narrative do not match the source cells, and the summary goes to the leadership team on Friday.\n\nWhich is the correct order of steps before the summary is used?",
@@ -1531,6 +1552,7 @@
     },
     "cert": "CCAO-F",
     "domain": "task-prompting",
+    "skill": "prompt-construction",
     "type": "single",
     "stem": {
       "en": "A communications specialist needs a two-minute spoken update for executives from detailed project notes. Claude keeps producing technical summaries that run well over five minutes and never reach the decisions executives are being asked to make.\n\nWhich instruction BEST improves the result?",
@@ -1603,6 +1625,7 @@
     },
     "cert": "CCAO-F",
     "domain": "output-quality",
+    "skill": "hallucination-verification",
     "type": "single",
     "stem": {
       "en": "A training manager at a credit union uploads a staff survey and two vendor price sheets, then asks Claude, \"Explain why moving to Vendor B's learning platform is the right choice.\" Claude's memo supports Vendor B in four detailed paragraphs and mentions Vendor A's lower price and higher survey score in one short clause. The leadership committee will choose a vendor from this memo. Which action should the manager take before the memo goes to the committee?",
@@ -1667,6 +1690,7 @@
     },
     "cert": "CCAO-F",
     "domain": "workflow-design",
+    "skill": "delegation-redesign",
     "type": "single",
     "stem": {
       "en": "A claims lead at a travel insurer is redesigning how baggage-delay claims are handled. In a two-month pilot, Claude summarized each claim, compared it with the policy wording, and drafted the decision letter; an adjuster then decided the claim and sent the letter. Adjusters changed about one draft in twenty. Most claims are for less than 200 dollars. Each letter is a formal decision signed by a named adjuster. Which design should the lead adopt?",
@@ -1735,6 +1759,7 @@
     },
     "cert": "CCAO-F",
     "domain": "task-prompting",
+    "skill": "prompt-construction",
     "type": "single",
     "stem": {
       "en": "An adult-education coordinator asked Claude for beginner exercises in spreadsheet skills. The first set assumed advanced terms such as pivot tables and lookups, and a second request to \"make them easier\" only shortened the instructions while keeping the same concepts.\n\nWhat is the BEST next iteration?",

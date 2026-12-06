@@ -9,6 +9,7 @@
     },
     "cert": "CCAO-F",
     "domain": "config-knowledge",
+    "skill": "project-configuration",
     "type": "multi",
     "stem": {
       "en": "An analyst on a Claude Pro plan sets up a Project for a recurring monthly report. Which TWO statements accurately describe how her Project will work? (Select TWO.)",
@@ -82,6 +83,7 @@
     },
     "cert": "CCAO-F",
     "domain": "responsible-governance",
+    "skill": "data-protection",
     "type": "single",
     "stem": {
       "en": "A consultant is unsure whether a client's patient-feedback records may be processed with Claude under a new sector regulation and the client's retention policy. The records are sensitive, and the published guidance is ambiguous about AI tools.\n\nWhat should the consultant do?",
@@ -154,6 +156,7 @@
     },
     "cert": "CCAO-F",
     "domain": "output-quality",
+    "skill": "output-adaptation",
     "type": "single",
     "stem": {
       "en": "A training coordinator keeps a welcome guide that changes often. She fixes wording herself, asks Claude to rewrite sections when policies change, and shares the current version with team leads. Which output format fits this guide?",
@@ -222,6 +225,7 @@
     },
     "cert": "CCAO-F",
     "domain": "responsible-governance",
+    "skill": "policy-diligence",
     "type": "single",
     "stem": {
       "en": "An employee-relations specialist wants help drafting notes about an active internal investigation. The organization forbids entering investigation-related information into AI tools during an open case and requires a separate review for any later reuse.\n\nWhat should the specialist do now?",
@@ -294,6 +298,7 @@
     },
     "cert": "CCAO-F",
     "domain": "task-prompting",
+    "skill": "prompt-construction",
     "type": "single",
     "stem": {
       "en": "A quality manager at a food packaging plant needs a one-page summary of a new 14-page allergen changeover procedure for line supervisors, who need only the steps they carry out at each changeover. The procedure was approved last week and replaces a version from two years ago. She is about to open a new chat with Claude. Which prompt is most likely to produce a usable first draft?",
@@ -362,6 +367,7 @@
     },
     "cert": "CCAO-F",
     "domain": "output-quality",
+    "skill": "fitness-for-purpose",
     "type": "multi",
     "stem": {
       "en": "A research office defines two acceptance criteria for a Claude-generated evidence note: factual claims must match the supplied sources, and the note must use the requested format and length. The office has not required a house style or an executive summary.\n\nWhich two checks directly test those agreed criteria? (Select two)",
@@ -445,6 +451,7 @@
     },
     "cert": "CCAO-F",
     "domain": "task-prompting",
+    "skill": "prompt-construction",
     "type": "single",
     "stem": {
       "en": "A team pastes eight pages of complete, current project notes into a chat and adds, at the very end, a one-line request for \"a concise status summary.\" The summaries come back generic, missing decisions, risks, and owners that are clearly in the notes.\n\nWhat is the MOST likely cause?",
@@ -523,6 +530,7 @@
     },
     "cert": "CCAO-F",
     "domain": "task-prompting",
+    "skill": "prompt-construction",
     "type": "single",
     "stem": {
       "en": "A policy analyst uses the same prompt structure for every task: a role, the task and a word limit. It works well for summaries, but brainstorming requests keep returning a short, safe list of ideas. Which adjustment best reflects adapting the prompting strategy to the task type?",
@@ -582,6 +590,7 @@
     },
     "cert": "CCAO-F",
     "domain": "workflow-design",
+    "skill": "delegation-redesign",
     "type": "multi",
     "stem": {
       "en": "An office administrator at a furniture manufacturer is organizing the company's 40th anniversary open house, a one-time event. She has the caterer's signed contract and her own notes on room setup, which together give every time for the day. This afternoon she wants a one-page schedule for the day that she can revise with Claude a few times and then share with five volunteers. She does not normally plan events. Which two choices fit this task? (Select TWO.)",
@@ -669,6 +678,7 @@
     },
     "cert": "CCAO-F",
     "domain": "output-quality",
+    "skill": "hallucination-verification",
     "type": "single",
     "stem": {
       "en": "A communications officer asks Claude what a government agency announced last month. Claude replies with exact dates, direct quotes, and policy details but shows no source links. How should the officer treat this reply?",
@@ -737,6 +747,7 @@
     },
     "cert": "CCAO-F",
     "domain": "responsible-governance",
+    "skill": "data-protection",
     "type": "single",
     "stem": {
       "en": "An investor relations analyst at a publicly traded food distributor needs exact quarterly revenue growth for the company's 40 largest customers, for an earnings call script due before results are announced next week. The analyst has replaced the customer names with codes. Company policy allows customer data in the Claude workspace once names are removed, but a separate rule keeps unreleased financial results in the finance reporting system until they are announced. How should the analyst produce the growth figures?",
@@ -805,6 +816,7 @@
     },
     "cert": "CCAO-F",
     "domain": "task-prompting",
+    "skill": "prompt-construction",
     "type": "single",
     "stem": {
       "en": "An event coordinator asks Claude to write safety instructions for volunteers. The content is accurate but arrives as dense paragraphs, and volunteers need to check off each step on one printed page. Which prompt change closes this gap?",
@@ -873,6 +885,7 @@
     },
     "cert": "CCAO-F",
     "domain": "capability-selection",
+    "skill": "model-effort",
     "type": "multi",
     "stem": {
       "en": "A company produces about 400 routine operational summaries a day and, a few times a month, complex strategic analyses with ambiguous evidence and significant consequences. Finance wants lower model costs, and leadership will not accept weaker strategic analysis.\n\nWhich two practices BEST balance quality, speed, and cost? (Select two)",
@@ -956,6 +969,7 @@
     },
     "cert": "CCAO-F",
     "domain": "workflow-design",
+    "skill": "delegation-redesign",
     "type": "single",
     "stem": {
       "en": "A grants officer at a community foundation uses an approved custom Skill so Claude writes a one-page board summary of each grant application. Two colleagues submitted the same application to Claude and received summaries with the same five sections and requested amount, but different sentences. A program officer reviews every summary. The finance director, who has little AI experience, asks whether the tool is faulty. Which explanation should the grants officer give?",
@@ -1020,6 +1034,7 @@
     },
     "cert": "CCAO-F",
     "domain": "capability-selection",
+    "skill": "capability-selection",
     "type": "single",
     "stem": {
       "en": "A grants analyst at a city transit agency needs exact year-over-year growth rates by district for a board memo on the reduced-fare program. The workbook has two sheets: monthly enrollment totals by district, and a list of applicants with names, addresses, and household income. Agency policy allows combined totals to be used for AI analysis in the approved workspace but forbids uploading individual applicant records. Which approach should the analyst take?",
@@ -1088,6 +1103,7 @@
     },
     "cert": "CCAO-F",
     "domain": "capability-selection",
+    "skill": "capability-selection",
     "type": "single",
     "stem": {
       "en": "A community foundation has uploaded a workbook with six sheets of event expenses. A finance associate must calculate exact totals for each event, reconcile the overall total across the sheets, and give a reviewer a reproducible basis for checking the results.\n\nWhich Claude capability and approach best meet these requirements?",
@@ -1162,6 +1178,7 @@
     },
     "cert": "CCAO-F",
     "domain": "task-prompting",
+    "skill": "prompt-diagnosis",
     "type": "multi",
     "stem": {
       "en": "Claude's first draft of a product FAQ is accurate, but each answer runs to three paragraphs and the language is too technical for first-time customers.\n\nWhich two refinements would most improve the draft? (Choose two.) Each correct answer presents a complete solution.",
@@ -1232,6 +1249,7 @@
     },
     "cert": "CCAO-F",
     "domain": "config-knowledge",
+    "skill": "persistent-instructions",
     "type": "single",
     "stem": {
       "en": "A sports association is preparing Project instructions for recurring tournament notices.\n\nBefore drafting the instructions, which step should the associate take first?",
@@ -1304,6 +1322,7 @@
     },
     "cert": "CCAO-F",
     "domain": "responsible-governance",
+    "skill": "data-protection",
     "type": "multi",
     "stem": {
       "en": "A regional theatre permits Claude for routine recruitment drafting using approved public or de-identified material. Its policy excludes named employee health, payroll, and personnel records from this workflow.\n\nWhich two inputs fit the permitted scope? (Select two)",
@@ -1387,6 +1406,7 @@
     },
     "cert": "CCAO-F",
     "domain": "task-prompting",
+    "skill": "prompt-construction",
     "type": "single",
     "stem": {
       "en": "Claude produced six campaign concepts that all meet the brief, but every one uses the same cautious audience insight, emotional tone, and format. The team needs genuinely different strategic directions while staying within brand and compliance limits.\n\nWhat is the BEST next prompt adjustment?",
@@ -1459,6 +1479,7 @@
     },
     "cert": "CCAO-F",
     "domain": "responsible-governance",
+    "skill": "data-protection",
     "type": "single",
     "stem": {
       "en": "An HR specialist wants Claude to find themes in exit interviews. The records include names, health disclosures, compensation details, and allegations of misconduct against named managers. Policy permits anonymized HR analysis in the approved workspace, and misconduct allegations must go to the investigations team.\n\nWhat should the specialist do?",
@@ -1531,6 +1552,7 @@
     },
     "cert": "CCAO-F",
     "domain": "capability-selection",
+    "skill": "capability-selection",
     "type": "single",
     "stem": {
       "en": "An associate pastes an expense table into a new chat and asks Claude to total each category and summarize trends. Her plan has the Code execution and file creation feature turned on. The summary reads well, but several totals are slightly wrong each time. What is the most effective fix?",
@@ -1601,6 +1623,7 @@
     },
     "cert": "CCAO-F",
     "domain": "output-quality",
+    "skill": "hallucination-verification",
     "type": "single",
     "stem": {
       "en": "You are an analyst validating a Claude-generated summary of a government consultation paper before it goes to your director.\n\nWhich is the correct order of steps?",
@@ -1677,6 +1700,7 @@
     },
     "cert": "CCAO-F",
     "domain": "responsible-governance",
+    "skill": "data-protection",
     "type": "multi",
     "stem": {
       "en": "An employee realizes they pasted a confidential draft into their personal Claude account instead of the company's Claude for Work workspace. The company's incident process says exposed content must stay in place until the policy owner has reviewed what happened. Which TWO actions should the employee take? (Select TWO.)",
@@ -1746,6 +1770,7 @@
     },
     "cert": "CCAO-F",
     "domain": "task-prompting",
+    "skill": "prompt-construction",
     "type": "single",
     "stem": {
       "en": "A warehouse supervisor asks Claude to turn weekly incident reports into a summary table with a cause column. Some reports give no cause, and Claude fills those rows with plausible guesses. Which prompt change fixes this?",

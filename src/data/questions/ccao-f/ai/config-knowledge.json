@@ -3,6 +3,7 @@
     "id": "ccao-f-ai-006",
     "cert": "CCAO-F",
     "domain": "config-knowledge",
+    "skill": "persistent-instructions",
     "type": "single",
     "stem": {
       "en": "A purchasing coordinator keeps a Claude Project for vendor evaluations. Last month the company changed its scoring rubric from three criteria to five, but new evaluations from the Project still use the old three criteria. What should the coordinator do first?",
@@ -62,6 +63,7 @@
     "id": "ccao-f-ai-007",
     "cert": "CCAO-F",
     "domain": "config-knowledge",
+    "skill": "project-configuration",
     "type": "single",
     "stem": {
       "en": "A localization team translates app text using the same five style rules: preferred terms, button-length limits, tone, date formats, and placeholders. New team members keep forgetting some rules when they work with Claude. What is the most effective way to make Claude apply the rules consistently for everyone?",
@@ -125,6 +127,7 @@
     "id": "ccao-f-ai-008",
     "cert": "CCAO-F",
     "domain": "config-knowledge",
+    "skill": "project-configuration",
     "type": "multi",
     "stem": {
       "en": "A volunteer coordinator moves her monthly newsletter work into a Claude Project. Which TWO changes can she correctly expect? (Choose two.)",
@@ -195,6 +198,7 @@
     "id": "ccao-f-ai-015",
     "cert": "CCAO-F",
     "domain": "config-knowledge",
+    "skill": "connector-knowledge",
     "type": "multi",
     "stem": {
       "en": "A project coordinator wants Claude to draft a status update that combines this week's notes stored in the team's Google Drive with the latest public announcement from a key supplier. Which TWO capabilities should she turn on? (Choose two.)",
@@ -269,6 +273,7 @@
     "id": "ccao-f-ai-037",
     "cert": "CCAO-F",
     "domain": "config-knowledge",
+    "skill": "project-configuration",
     "type": "multi",
     "stem": {
       "en": "A marketing associate is deciding where to put different kinds of reusable context. Which TWO pairings of need and feature are correct? (Choose two.)",
@@ -342,6 +347,7 @@
     "id": "ccao-f-ai-038",
     "cert": "CCAO-F",
     "domain": "config-knowledge",
+    "skill": "config-lifecycle",
     "type": "single",
     "stem": {
       "en": "A Project's knowledge contains both last year's and this year's price list. Claude sometimes quotes old prices and sometimes new ones. What is the best fix?",
@@ -401,6 +407,7 @@
     "id": "ccao-f-ai-056",
     "cert": "CCAO-F",
     "domain": "config-knowledge",
+    "skill": "project-configuration",
     "type": "single",
     "stem": {
       "en": "A compliance team keeps adding policy documents to one Project, and its knowledge now holds hundreds of files. A member asks whether Claude can still use all of them. Which explanation is most accurate?",
@@ -460,6 +467,7 @@
     "id": "ccao-f-ai-058",
     "cert": "CCAO-F",
     "domain": "config-knowledge",
+    "skill": "persistent-instructions",
     "type": "multi",
     "stem": {
       "en": "A training coordinator is choosing files for a Project that helps write course descriptions. Which TWO files are most appropriate to add to the Project knowledge? (Choose two.)",
@@ -530,6 +538,7 @@
     "id": "ccao-f-ai-059",
     "cert": "CCAO-F",
     "domain": "config-knowledge",
+    "skill": "persistent-instructions",
     "type": "single",
     "stem": {
       "en": "A procurement officer works across many unrelated chats and three Projects. She always wants each answer to begin with a one-line summary, wherever she is working. Where is the best place to set this?",
@@ -589,6 +598,7 @@
     "id": "ccao-f-ai-060",
     "cert": "CCAO-F",
     "domain": "config-knowledge",
+    "skill": "project-configuration",
     "type": "single",
     "stem": {
       "en": "A team created a Skill for drafting meeting minutes, but Claude rarely uses it when people ask for minutes. The Skill's description just says \"Helpful formatting stuff.\" What is the most likely fix?",
@@ -648,6 +658,7 @@
     "id": "ccao-f-ai-063",
     "cert": "CCAO-F",
     "domain": "config-knowledge",
+    "skill": "persistent-instructions",
     "type": "multi",
     "stem": {
       "en": "Which TWO observations most clearly suggest that a team's Project instructions need to be reviewed? (Choose two.)",
@@ -717,6 +728,7 @@
     "id": "ccao-f-ai-065",
     "cert": "CCAO-F",
     "domain": "config-knowledge",
+    "skill": "project-configuration",
     "type": "single",
     "stem": {
       "en": "An assistant needs Claude to translate one short thank-you note into Spanish, once. A colleague suggests creating a Project with instructions and reference files first. What is the most sensible approach?",
@@ -776,6 +788,7 @@
     "id": "ccao-f-ai-066",
     "cert": "CCAO-F",
     "domain": "config-knowledge",
+    "skill": "connector-knowledge",
     "type": "single",
     "stem": {
       "en": "A support team wants Claude to read tickets from the company's in-house ticketing system, which has no ready-made connector. IT is willing to help. What is the most suitable approach?",
@@ -835,6 +848,7 @@
     "id": "ccao-f-ai-069",
     "cert": "CCAO-F",
     "domain": "config-knowledge",
+    "skill": "connector-knowledge",
     "type": "single",
     "stem": {
       "en": "An executive assistant wants Claude to suggest meeting times next week that fit both her manager's existing appointments and a client's stated availability. Her company has approved the Google Calendar connector. What should she do?",
@@ -894,6 +908,7 @@
     "id": "ccao-f-ai-101",
     "cert": "CCAO-F",
     "domain": "config-knowledge",
+    "skill": "project-configuration",
     "type": "single",
     "stem": {
       "en": "A finance team writes month-end variance commentary in many different chats and Projects. Every time, they follow the same procedure: a fixed layout, a materiality threshold, and a small script that checks the totals. They want Claude to apply this procedure wherever they work, without pasting it in each time. What should they set up?",
@@ -961,6 +976,7 @@
     "id": "ccao-f-ai-104",
     "cert": "CCAO-F",
     "domain": "config-knowledge",
+    "skill": "project-configuration",
     "type": "single",
     "stem": {
       "en": "A communications team wants to turn its press-release routine into a Skill that everyone can use. In which order should they carry out these steps?",
@@ -1040,6 +1056,7 @@
     "id": "ccao-f-ai-105",
     "cert": "CCAO-F",
     "domain": "config-knowledge",
+    "skill": "persistent-instructions",
     "type": "single",
     "stem": {
       "en": "A marketing Project's instructions say: \"Always write in a formal, corporate tone.\" The team now also uses the Project for short social media posts, and those posts come out stiff and formal. The formal tone is still right for client documents. What is the best fix?",
@@ -1103,6 +1120,7 @@
     "id": "ccao-f-ai-113",
     "cert": "CCAO-F",
     "domain": "config-knowledge",
+    "skill": "config-lifecycle",
     "type": "single",
     "stem": {
       "en": "A project team keeps its delivery plan in a Google Doc that several people edit every day. Team members upload a copy of the doc to Claude, but answers are often based on an outdated version. What is the best fix?",
@@ -1162,6 +1180,7 @@
     "id": "ccao-f-ai-126",
     "cert": "CCAO-F",
     "domain": "config-knowledge",
+    "skill": "project-configuration",
     "type": "single",
     "stem": {
       "en": "A legal operations lead built a contract-review Skill that the compliance team has tested and approved. Leadership wants every employee in the company's Enterprise organization to use this same approved version. What is the best way to roll it out?",
@@ -1225,6 +1244,7 @@
     "id": "ccao-f-ai-128",
     "cert": "CCAO-F",
     "domain": "config-knowledge",
+    "skill": "project-configuration",
     "type": "multi",
     "stem": {
       "en": "During an internal workshop, staff ask how Skills behave in Claude. Which TWO statements are accurate? (Choose two.)",
@@ -1299,6 +1319,7 @@
     "id": "ccao-f-ai-130",
     "cert": "CCAO-F",
     "domain": "config-knowledge",
+    "skill": "persistent-instructions",
     "type": "single",
     "stem": {
       "en": "A customer service team wants every agent's Claude-drafted replies to follow the same greeting, sign-off, and escalation wording. One agent suggests that each person simply tell Claude these rules so Memory picks them up. What is the better approach?",
@@ -1362,6 +1383,7 @@
     "id": "ccao-f-ai-151",
     "cert": "CCAO-F",
     "domain": "config-knowledge",
+    "skill": "persistent-instructions",
     "type": "single",
     "stem": {
       "en": "Over a year, members of a sales team have added rules to their shared Project's instructions whenever something went wrong. The instructions now contain about forty rules, and a few contradict each other, such as \"keep proposals under two pages\" and \"always include the full pricing appendix.\" Outputs are unpredictable. What is the best fix?",
@@ -1425,6 +1447,7 @@
     "id": "ccao-f-ai-152",
     "cert": "CCAO-F",
     "domain": "config-knowledge",
+    "skill": "project-configuration",
     "type": "single",
     "stem": {
       "en": "An account manager handles one major client. Her work draws on that client's brief, contract, meeting notes, and past presentations, all of which change over time. A colleague suggests packaging all of this as a Skill. Which option fits her situation best?",
@@ -1487,6 +1510,7 @@
     "id": "ccao-f-ai-155",
     "cert": "CCAO-F",
     "domain": "config-knowledge",
+    "skill": "project-configuration",
     "type": "single",
     "stem": {
       "en": "A team's report-writing Skill includes a template file for the final layout. Claude now uses the Skill when asked for reports, but the reports ignore the template's layout. The Skill's instructions never mention the template. What is the most likely fix?",
@@ -1550,6 +1574,7 @@
     "id": "ccao-f-ai-160",
     "cert": "CCAO-F",
     "domain": "config-knowledge",
+    "skill": "connector-knowledge",
     "type": "single",
     "stem": {
       "en": "A company on a Team plan wants its sales staff to use a newly requested CRM connector with Claude. In which order should these steps happen?",
@@ -1629,6 +1654,7 @@
     "id": "ccao-f-ai-163",
     "cert": "CCAO-F",
     "domain": "config-knowledge",
+    "skill": "connector-knowledge",
     "type": "multi",
     "stem": {
       "en": "A department has approved the Gmail and Google Drive connectors. Which TWO tasks benefit most from these connectors? (Choose two.)",
@@ -1702,6 +1728,7 @@
     "id": "ccao-f-ai-177",
     "cert": "CCAO-F",
     "domain": "config-knowledge",
+    "skill": "persistent-instructions",
     "type": "single",
     "stem": {
       "en": "An agency uses a Project to write weekly client updates. The content is accurate, but the layout changes from week to week, and clients have asked for a consistent format. What is the best change?",
@@ -1761,6 +1788,7 @@
     "id": "ccao-f-ai-178",
     "cert": "CCAO-F",
     "domain": "config-knowledge",
+    "skill": "project-configuration",
     "type": "multi",
     "stem": {
       "en": "A company is deciding what to turn into Skills. Which TWO are the best fits for a Skill? (Choose two.)",
@@ -1834,6 +1862,7 @@
     "id": "ccao-f-ai-179",
     "cert": "CCAO-F",
     "domain": "config-knowledge",
+    "skill": "project-configuration",
     "type": "single",
     "stem": {
       "en": "An HR coordinator is preparing a Project to answer new hires' questions during their first month. She is about to share it with every new employee. Which file should she remove from the Project knowledge first?",
@@ -1896,6 +1925,7 @@
     "id": "ccao-f-ai-180",
     "cert": "CCAO-F",
     "domain": "config-knowledge",
+    "skill": "project-configuration",
     "type": "single",
     "stem": {
       "en": "A product team agreed on several naming and pricing decisions in one long chat inside their Project. When teammates start new chats in the same Project, Claude does not reliably reflect those decisions. What is the most effective fix?",
@@ -1959,6 +1989,7 @@
     "id": "ccao-f-ai-201",
     "cert": "CCAO-F",
     "domain": "config-knowledge",
+    "skill": "project-configuration",
     "type": "single",
     "stem": {
       "en": "A team built a Skill for writing press releases. Since it was turned on, Claude keeps applying the press-release format in unrelated chats, such as internal meeting notes and quick emails. What should the Skill's owner change first?",
@@ -2022,6 +2053,7 @@
     "id": "ccao-f-ai-202",
     "cert": "CCAO-F",
     "domain": "config-knowledge",
+    "skill": "project-configuration",
     "type": "single",
     "stem": {
       "en": "Before sharing a Skill with the whole company, an analyst reviews its files. One script contains the password for a shared reporting account, written directly into the code. What should she do?",
@@ -2085,6 +2117,7 @@
     "id": "ccao-f-ai-203",
     "cert": "CCAO-F",
     "domain": "config-knowledge",
+    "skill": "persistent-instructions",
     "type": "multi",
     "stem": {
       "en": "A customer-service manager is setting up a Project. Which TWO items belong in the Project instructions rather than as knowledge files? (Choose two.)",
@@ -2158,6 +2191,7 @@
     "id": "ccao-f-ai-204",
     "cert": "CCAO-F",
     "domain": "config-knowledge",
+    "skill": "project-configuration",
     "type": "single",
     "stem": {
       "en": "A sales manager creates a Skill that explains how to write the weekly pipeline report. She expects it to pull this week's live deal data from the company CRM automatically, but Claude only produces a template with blanks. What is missing?",
@@ -2221,6 +2255,7 @@
     "id": "ccao-f-ai-205",
     "cert": "CCAO-F",
     "domain": "config-knowledge",
+    "skill": "project-configuration",
     "type": "single",
     "stem": {
       "en": "A small agency serves three clients that compete with each other. Each client's account team uses Claude for strategy work. How should the agency set up Projects?",
@@ -2284,6 +2319,7 @@
     "id": "ccao-f-ai-226",
     "cert": "CCAO-F",
     "domain": "config-knowledge",
+    "skill": "persistent-instructions",
     "type": "single",
     "stem": {
       "en": "A Project's instructions say \"Always follow the steps in Onboarding-Checklist-v2.\" Last month the team replaced that file with Onboarding-Checklist-v3 and deleted v2. Since then, Claude's answers about onboarding have been vague. What should the Project owner do?",
@@ -2343,6 +2379,7 @@
     "id": "ccao-f-ai-227",
     "cert": "CCAO-F",
     "domain": "config-knowledge",
+    "skill": "project-configuration",
     "type": "single",
     "stem": {
       "en": "A recruiter's team keeps its interview guides in a Project. She opens a normal chat from the home screen and asks for the standard questions for a data analyst role, but Claude gives generic questions instead of the team's. What is the most likely reason?",
@@ -2405,6 +2442,7 @@
     "id": "ccao-f-ai-229",
     "cert": "CCAO-F",
     "domain": "config-knowledge",
+    "skill": "persistent-instructions",
     "type": "single",
     "stem": {
       "en": "A grant writer wants Claude to match the style of her organization's past successful proposals whenever she drafts in her \"Grants\" Project. What setup works best?",
@@ -2468,6 +2506,7 @@
     "id": "ccao-f-ai-235",
     "cert": "CCAO-F",
     "domain": "config-knowledge",
+    "skill": "connector-knowledge",
     "type": "single",
     "stem": {
       "en": "A sales rep uses an approved connector that lets Claude create and send calendar invites. Claude has prepared invites for 12 client meetings across three time zones. What should he do before they are sent?",
@@ -2527,6 +2566,7 @@
     "id": "ccao-f-ai-251",
     "cert": "CCAO-F",
     "domain": "config-knowledge",
+    "skill": "project-configuration",
     "type": "single",
     "stem": {
       "en": "A finance manager prepares the same weekly cash report in a Project that holds the template and instructions. For two months she has kept adding each new week to one very long chat, and responses are getting slower and less focused. What should she do?",
@@ -2590,6 +2630,7 @@
     "id": "ccao-f-ai-253",
     "cert": "CCAO-F",
     "domain": "config-knowledge",
+    "skill": "persistent-instructions",
     "type": "multi",
     "stem": {
       "en": "A new team member asks how Project instructions work. Which TWO statements are accurate? (Choose two.)",
@@ -2659,6 +2700,7 @@
     "id": "ccao-f-ai-255",
     "cert": "CCAO-F",
     "domain": "config-knowledge",
+    "skill": "persistent-instructions",
     "type": "single",
     "stem": {
       "en": "A Vietnamese sales team's Project contains product documents written only in English. Team members want to ask questions and get answers in Vietnamese. What is the simplest approach?",
@@ -2717,6 +2759,7 @@
     "id": "ccao-f-ai-277",
     "cert": "CCAO-F",
     "domain": "config-knowledge",
+    "skill": "project-configuration",
     "type": "single",
     "stem": {
       "en": "An employee has the company's brand-deck Skill turned on. She asks Claude for \"a few slides for tomorrow's partner call,\" and Claude makes plain slides without the brand style. What is the quickest way to get branded slides now?",
@@ -2780,6 +2823,7 @@
     "id": "ccao-f-ai-278",
     "cert": "CCAO-F",
     "domain": "config-knowledge",
+    "skill": "project-configuration",
     "type": "multi",
     "stem": {
       "en": "An operations manager is about to share a Project with the whole department of 80 people. Which TWO items should be removed from its knowledge first? (Choose two.)",

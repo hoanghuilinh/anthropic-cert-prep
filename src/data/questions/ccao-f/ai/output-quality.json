@@ -3,6 +3,7 @@
     "id": "ccao-f-ai-002",
     "cert": "CCAO-F",
     "domain": "output-quality",
+    "skill": "hallucination-verification",
     "type": "single",
     "stem": {
       "en": "An HR team uploads its leave policy and asks Claude questions about it. Sometimes Claude gives answers that are not in the policy. The team wants answers based only on the document. Which instruction best reduces this problem?",
@@ -66,6 +67,7 @@
     "id": "ccao-f-ai-004",
     "cert": "CCAO-F",
     "domain": "output-quality",
+    "skill": "review-depth",
     "type": "single",
     "stem": {
       "en": "A sales manager uses Claude to draft a client proposal that includes pricing figures and claims about a competitor. The proposal will be sent to the client under the manager's name. What is the most responsible next step?",
@@ -129,6 +131,7 @@
     "id": "ccao-f-ai-017",
     "cert": "CCAO-F",
     "domain": "output-quality",
+    "skill": "output-adaptation",
     "type": "single",
     "stem": {
       "en": "A trainer asks Claude to build a one-page interactive quiz she can preview, adjust through follow-up messages, and share with colleagues. In which form should Claude produce it?",
@@ -187,6 +190,7 @@
     "id": "ccao-f-ai-018",
     "cert": "CCAO-F",
     "domain": "output-quality",
+    "skill": "hallucination-verification",
     "type": "multi",
     "stem": {
       "en": "A museum educator is checking a Claude-written exhibit label before it is printed. Which TWO observations are the strongest warning signs that the label may include invented facts? (Choose two.)",
@@ -256,6 +260,7 @@
     "id": "ccao-f-ai-019",
     "cert": "CCAO-F",
     "domain": "output-quality",
+    "skill": "hallucination-verification",
     "type": "single",
     "stem": {
       "en": "A product owner types: \"Explain why customers love our new pricing page,\" and attaches 60 pieces of customer feedback. Claude lists many reasons customers like it. The owner must report honestly to leadership. What is the best follow-up?",
@@ -315,6 +320,7 @@
     "id": "ccao-f-ai-020",
     "cert": "CCAO-F",
     "domain": "output-quality",
+    "skill": "hallucination-verification",
     "type": "single",
     "stem": {
       "en": "Claude summarized a 40-page safety standard into an operating procedure. A supervisor noticed one mandatory inspection step was missing and suspects other required items may be absent too. What is the most reliable way to check the procedure?",
@@ -374,6 +380,7 @@
     "id": "ccao-f-ai-021",
     "cert": "CCAO-F",
     "domain": "output-quality",
+    "skill": "hallucination-verification",
     "type": "single",
     "stem": {
       "en": "A recruiter asks Claude for a competitor's current salary bands for data analysts. Claude gives precise ranges for three seniority levels but cites no sources, and no search tool was used. How should the recruiter use these figures?",
@@ -433,6 +440,7 @@
     "id": "ccao-f-ai-022",
     "cert": "CCAO-F",
     "domain": "output-quality",
+    "skill": "hallucination-verification",
     "type": "single",
     "stem": {
       "en": "A technical writer uses Claude to translate a 12-section equipment manual from approved English source text. A reviewer notices that one translated section adds a maintenance interval that does not exist in the original; the other sections are faithful. What is the best response?",
@@ -492,6 +500,7 @@
     "id": "ccao-f-ai-040",
     "cert": "CCAO-F",
     "domain": "output-quality",
+    "skill": "hallucination-verification",
     "type": "single",
     "stem": {
       "en": "An office manager asks Claude to list every obligation the company has under a 30-page lease. She needs to rely on the list when planning renovations. Which request makes the list easiest to verify?",
@@ -551,6 +560,7 @@
     "id": "ccao-f-ai-041",
     "cert": "CCAO-F",
     "domain": "output-quality",
+    "skill": "hallucination-verification",
     "type": "single",
     "stem": {
       "en": "A program officer has a Claude-drafted impact report that will go to a funder. In which order should she carry out these steps?",
@@ -622,6 +632,7 @@
     "id": "ccao-f-ai-042",
     "cert": "CCAO-F",
     "domain": "output-quality",
+    "skill": "fitness-for-purpose",
     "type": "single",
     "stem": {
       "en": "A team lead wrote a prompt that turns support tickets into short incident summaries and wants the whole team to use it next month. She has only tried it on two easy tickets. What should she do before rollout?",
@@ -681,6 +692,7 @@
     "id": "ccao-f-ai-051",
     "cert": "CCAO-F",
     "domain": "output-quality",
+    "skill": "review-depth",
     "type": "multi",
     "stem": {
       "en": "A manager is listing possible uses of Claude for the team. Which TWO uses most need a qualified person to review and make the final decision before anything reaches the people affected? (Choose two.)",
@@ -751,6 +763,7 @@
     "id": "ccao-f-ai-055",
     "cert": "CCAO-F",
     "domain": "output-quality",
+    "skill": "fitness-for-purpose",
     "type": "single",
     "stem": {
       "en": "Claude analyzes six months of website data and recommends cutting the blog budget in half. Which action by the marketing lead best demonstrates the AI Fluency competency of Discernment?",
@@ -809,6 +822,7 @@
     "id": "ccao-f-ai-070",
     "cert": "CCAO-F",
     "domain": "output-quality",
+    "skill": "hallucination-verification",
     "type": "single",
     "stem": {
       "en": "A new hire pastes a link to an internal intranet page that requires a company login and asks Claude to summarize it. Claude returns a confident summary. How should she treat it?",
@@ -868,6 +882,7 @@
     "id": "ccao-f-ai-075",
     "cert": "CCAO-F",
     "domain": "output-quality",
+    "skill": "hallucination-verification",
     "type": "single",
     "stem": {
       "en": "A blog editor asks Claude to expand an outline into a post about urban cycling, giving it two approved survey reports. The draft includes several neat statistics, such as \"67% of commuters\", and the editor cannot tell which came from the reports. What should she do?",
@@ -927,6 +942,7 @@
     "id": "ccao-f-ai-076",
     "cert": "CCAO-F",
     "domain": "output-quality",
+    "skill": "hallucination-verification",
     "type": "single",
     "stem": {
       "en": "A facilities team sets up a Project so employees can ask about building rules from the office handbook. They want Claude to avoid making up rules that are not in the handbook. Which guardrails belong in the Project instructions?",
@@ -986,6 +1002,7 @@
     "id": "ccao-f-ai-077",
     "cert": "CCAO-F",
     "domain": "output-quality",
+    "skill": "fitness-for-purpose",
     "type": "multi",
     "stem": {
       "en": "A team is building an evaluation set to check a prompt that drafts replies to tenant complaints. Which TWO practices make the evaluation set most useful? (Choose two.)",
@@ -1056,6 +1073,7 @@
     "id": "ccao-f-ai-078",
     "cert": "CCAO-F",
     "domain": "output-quality",
+    "skill": "hallucination-verification",
     "type": "single",
     "stem": {
       "en": "A director asks Claude, \"Write three reasons why a four-day week would hurt our productivity,\" and plans to share the answer as an objective briefing. What is the main problem, and the best fix?",
@@ -1115,6 +1133,7 @@
     "id": "ccao-f-ai-079",
     "cert": "CCAO-F",
     "domain": "output-quality",
+    "skill": "hallucination-verification",
     "type": "single",
     "stem": {
       "en": "Claude gives a market-size figure that a marketing manager wants to put in a press release. In which order should she handle it?",
@@ -1186,6 +1205,7 @@
     "id": "ccao-f-ai-080",
     "cert": "CCAO-F",
     "domain": "output-quality",
+    "skill": "hallucination-verification",
     "type": "single",
     "stem": {
       "en": "Asked about a supplier's certification status, Claude replies, \"I'm completely certain they are certified.\" No source is given. How much weight should the buyer give this statement?",
@@ -1245,6 +1265,7 @@
     "id": "ccao-f-ai-081",
     "cert": "CCAO-F",
     "domain": "output-quality",
+    "skill": "hallucination-verification",
     "type": "multi",
     "stem": {
       "en": "An analyst attaches a 50-page regulation and asks Claude questions about it. Which TWO instructions most reduce the risk of answers that are not supported by the document? (Choose two.)",
@@ -1314,6 +1335,7 @@
     "id": "ccao-f-ai-083",
     "cert": "CCAO-F",
     "domain": "output-quality",
+    "skill": "hallucination-verification",
     "type": "single",
     "stem": {
       "en": "Claude, using web search, cites a 2019 government page to describe the \"current\" rules on home-office tax deductions. The rules are reviewed every year. What should the user do?",
@@ -1373,6 +1395,7 @@
     "id": "ccao-f-ai-100",
     "cert": "CCAO-F",
     "domain": "output-quality",
+    "skill": "fitness-for-purpose",
     "type": "single",
     "stem": {
       "en": "Reading Claude's summary of a project review, a team lead notices that the summary leaves out the biggest risk raised in the meeting notes and flags it before the summary is shared. Which AI Fluency competency is she showing?",
@@ -1431,6 +1454,7 @@
     "id": "ccao-f-ai-106",
     "cert": "CCAO-F",
     "domain": "output-quality",
+    "skill": "hallucination-verification",
     "type": "single",
     "stem": {
       "en": "Claude summarized an 80-page internal audit report and included three direct quotes. A manager plans to put those quotes in a board memo. What should she do before using them?",
@@ -1494,6 +1518,7 @@
     "id": "ccao-f-ai-107",
     "cert": "CCAO-F",
     "domain": "output-quality",
+    "skill": "fitness-for-purpose",
     "type": "multi",
     "stem": {
       "en": "A support lead revised the prompt the team uses to classify incoming tickets. Before switching everyone to the new version, she wants to know whether it is actually better than the old one. Which TWO practices give the fairest comparison? (Choose two.)",
@@ -1564,6 +1589,7 @@
     "id": "ccao-f-ai-108",
     "cert": "CCAO-F",
     "domain": "output-quality",
+    "skill": "hallucination-verification",
     "type": "single",
     "stem": {
       "en": "Claude calculated the total cost of a training program as $4,850 from an uploaded budget sheet. The program manager replies, \"I think that's wrong, it should be $4,200,\" and Claude immediately agrees and changes its answer. What should the manager do next?",
@@ -1627,6 +1653,7 @@
     "id": "ccao-f-ai-109",
     "cert": "CCAO-F",
     "domain": "output-quality",
+    "skill": "fitness-for-purpose",
     "type": "single",
     "stem": {
       "en": "A service desk manager wants to check whether a prompt that summarizes support tickets is good enough, and whether a small change makes it better. In which order should she carry out these steps?",
@@ -1702,6 +1729,7 @@
     "id": "ccao-f-ai-110",
     "cert": "CCAO-F",
     "domain": "output-quality",
+    "skill": "hallucination-verification",
     "type": "single",
     "stem": {
       "en": "Claude drafts product spec sheets from supplier datasheets. In one sheet it listed a battery capacity that does not appear anywhere in the attached datasheet. Which instruction would most directly prevent this in future sheets?",
@@ -1765,6 +1793,7 @@
     "id": "ccao-f-ai-112",
     "cert": "CCAO-F",
     "domain": "output-quality",
+    "skill": "output-adaptation",
     "type": "multi",
     "stem": {
       "en": "A training coordinator is deciding when to ask Claude for an artifact. Which TWO requests are the best fit for an artifact? (Choose two.)",
@@ -1835,6 +1864,7 @@
     "id": "ccao-f-ai-131",
     "cert": "CCAO-F",
     "domain": "output-quality",
+    "skill": "hallucination-verification",
     "type": "single",
     "stem": {
       "en": "No connectors are enabled in a user's chat. After drafting a meeting summary, Claude writes: \"I've emailed this summary to your team and saved a copy to the shared drive.\" What should the user conclude?",
@@ -1898,6 +1928,7 @@
     "id": "ccao-f-ai-132",
     "cert": "CCAO-F",
     "domain": "output-quality",
+    "skill": "hallucination-verification",
     "type": "single",
     "stem": {
       "en": "Using code execution on an uploaded sales file, Claude produced a chart showing that one store's March revenue was ten times higher than any other month. The analyst plans to present the chart to regional managers tomorrow. What should she do first?",
@@ -1961,6 +1992,7 @@
     "id": "ccao-f-ai-133",
     "cert": "CCAO-F",
     "domain": "output-quality",
+    "skill": "hallucination-verification",
     "type": "multi",
     "stem": {
       "en": "An analyst is reviewing a Research report on electric delivery vans before using it in a purchasing decision. Which TWO findings are the strongest signs that parts of the report need more verification? (Choose two.)",
@@ -2034,6 +2066,7 @@
     "id": "ccao-f-ai-134",
     "cert": "CCAO-F",
     "domain": "output-quality",
+    "skill": "fitness-for-purpose",
     "type": "single",
     "stem": {
       "en": "A procurement team uses Claude to sort supplier invoices into five spending categories. When the same invoice is run in different chats, it sometimes lands in different categories, especially invoices that mix goods and services. What change most improves consistency?",
@@ -2097,6 +2130,7 @@
     "id": "ccao-f-ai-135",
     "cert": "CCAO-F",
     "domain": "output-quality",
+    "skill": "fitness-for-purpose",
     "type": "single",
     "stem": {
       "en": "A company uses Claude to produce about 500 internal meeting summaries a week. Most are routine, but a few cover board meetings and legal matters. Reviewing every summary in full is not realistic. Which review approach is most sensible?",
@@ -2161,6 +2195,7 @@
     "id": "ccao-f-ai-137",
     "cert": "CCAO-F",
     "domain": "output-quality",
+    "skill": "output-adaptation",
     "type": "single",
     "stem": {
       "en": "A sales analyst built an interactive artifact showing this quarter's revenue by client, using internal figures. A colleague in the same company wants to see it. Which way of sharing is most appropriate?",
@@ -2224,6 +2259,7 @@
     "id": "ccao-f-ai-146",
     "cert": "CCAO-F",
     "domain": "output-quality",
+    "skill": "review-depth",
     "type": "multi",
     "stem": {
       "en": "A team lead wants to set review levels that match the risk of each task. Which TWO uses of Claude are reasonable to use with only a quick read-through, because mistakes are low-impact and easy to fix? (Choose two.)",
@@ -2294,6 +2330,7 @@
     "id": "ccao-f-ai-150",
     "cert": "CCAO-F",
     "domain": "output-quality",
+    "skill": "fitness-for-purpose",
     "type": "single",
     "stem": {
       "en": "A financial analyst asks Claude to explain, step by step, how it arrived at a cash-flow forecast. She then checks whether each step of the reasoning is sound, and finds that one step assumes growth that the data does not support. In the AI Fluency Framework, which part of Discernment is she using?",
@@ -2356,6 +2393,7 @@
     "id": "ccao-f-ai-156",
     "cert": "CCAO-F",
     "domain": "output-quality",
+    "skill": "hallucination-verification",
     "type": "single",
     "stem": {
       "en": "Claude summarizes an uploaded staff survey and writes that \"the vast majority of employees prefer hybrid work.\" The HR director needs to quote the result to the executive committee. What should she ask for?",
@@ -2419,6 +2457,7 @@
     "id": "ccao-f-ai-157",
     "cert": "CCAO-F",
     "domain": "output-quality",
+    "skill": "hallucination-verification",
     "type": "single",
     "stem": {
       "en": "A graduate student asks Claude, with no tools turned on, for ten peer-reviewed studies on remote-work productivity, with authors, years, and DOIs. The list looks complete and properly formatted. She plans to cite the studies in her thesis. What should she do first?",
@@ -2482,6 +2521,7 @@
     "id": "ccao-f-ai-158",
     "cert": "CCAO-F",
     "domain": "output-quality",
+    "skill": "hallucination-verification",
     "type": "multi",
     "stem": {
       "en": "A strategy team will use Claude's answer to decide between two suppliers, X and Y, and wants a balanced view. Which TWO prompts are the most neutral? (Choose two.)",
@@ -2555,6 +2595,7 @@
     "id": "ccao-f-ai-159",
     "cert": "CCAO-F",
     "domain": "output-quality",
+    "skill": "fitness-for-purpose",
     "type": "single",
     "stem": {
       "en": "A support prompt that drafts replies has passed testing on English tickets. Next month it will also be used by the company's Vietnam office, where many tickets are in Vietnamese or mix Vietnamese and English. What should the team do before that rollout?",
@@ -2614,6 +2655,7 @@
     "id": "ccao-f-ai-181",
     "cert": "CCAO-F",
     "domain": "output-quality",
+    "skill": "hallucination-verification",
     "type": "single",
     "stem": {
       "en": "A factory uses Claude to translate a chemical-handling safety notice into Vietnamese for workers. The notice will be posted next to the storage area. What is the most appropriate check before posting it?",
@@ -2673,6 +2715,7 @@
     "id": "ccao-f-ai-182",
     "cert": "CCAO-F",
     "domain": "output-quality",
+    "skill": "hallucination-verification",
     "type": "single",
     "stem": {
       "en": "Claude summarized a recorded client call from its transcript. The summary says the client agreed to a price increase, but the account manager remembers the client only said they would \"consider it.\" The summary will go into the CRM. What should she do?",
@@ -2736,6 +2779,7 @@
     "id": "ccao-f-ai-183",
     "cert": "CCAO-F",
     "domain": "output-quality",
+    "skill": "hallucination-verification",
     "type": "multi",
     "stem": {
       "en": "A team lead wants to train her team to spot when Claude may be telling them what they want to hear rather than what is accurate. Which TWO behaviors are the clearest warning signs? (Choose two.)",
@@ -2805,6 +2849,7 @@
     "id": "ccao-f-ai-184",
     "cert": "CCAO-F",
     "domain": "output-quality",
+    "skill": "fitness-for-purpose",
     "type": "single",
     "stem": {
       "en": "Two reviewers will grade 200 Claude-drafted customer replies to decide whether a new prompt is ready. In which order should they work?",
@@ -2880,6 +2925,7 @@
     "id": "ccao-f-ai-188",
     "cert": "CCAO-F",
     "domain": "output-quality",
+    "skill": "output-adaptation",
     "type": "single",
     "stem": {
       "en": "Claude built an interactive training-budget calculator as an artifact. It works well, but the manager wants one change: the travel cost field should accept amounts in euros as well as dollars. What is the best next request?",
@@ -2939,6 +2985,7 @@
     "id": "ccao-f-ai-200",
     "cert": "CCAO-F",
     "domain": "output-quality",
+    "skill": "fitness-for-purpose",
     "type": "single",
     "stem": {
       "en": "A communications officer receives a Claude-drafted brochure. She checks whether the facts are accurate, whether it covers every point in the brief, and whether its tone suits the target readers. In the AI Fluency Framework, which part of Discernment is this?",
@@ -3001,6 +3048,7 @@
     "id": "ccao-f-ai-206",
     "cert": "CCAO-F",
     "domain": "output-quality",
+    "skill": "hallucination-verification",
     "type": "single",
     "stem": {
       "en": "A finance assistant pasted 40 expense lines into a chat and asked Claude for the total. Claude replied with a figure in a paragraph of text. The total will be used to reimburse employees. What is the best way to make sure it is right?",
@@ -3064,6 +3112,7 @@
     "id": "ccao-f-ai-207",
     "cert": "CCAO-F",
     "domain": "output-quality",
+    "skill": "fitness-for-purpose",
     "type": "multi",
     "stem": {
       "en": "A team is writing pass/fail criteria to test a prompt that drafts replies to late-delivery complaints. Which TWO criteria can be checked most reliably? (Choose two.)",
@@ -3134,6 +3183,7 @@
     "id": "ccao-f-ai-208",
     "cert": "CCAO-F",
     "domain": "output-quality",
+    "skill": "hallucination-verification",
     "type": "single",
     "stem": {
       "en": "A reader reports that a Claude-assisted company newsletter, already sent to 2,000 subscribers, contains a wrong market-size figure. In which order should the editor respond?",
@@ -3205,6 +3255,7 @@
     "id": "ccao-f-ai-209",
     "cert": "CCAO-F",
     "domain": "output-quality",
+    "skill": "hallucination-verification",
     "type": "single",
     "stem": {
       "en": "A new manager asks Claude how many days of parental leave employees get at her company. Without any company documents in the chat, Claude gives a specific, confident answer. What is the most likely problem?",
@@ -3268,6 +3319,7 @@
     "id": "ccao-f-ai-210",
     "cert": "CCAO-F",
     "domain": "output-quality",
+    "skill": "hallucination-verification",
     "type": "single",
     "stem": {
       "en": "An IT coordinator asks Claude for the latest version of a popular project-management app, to plan an upgrade. Web search is off. Claude names a version number. What should she keep in mind?",
@@ -3331,6 +3383,7 @@
     "id": "ccao-f-ai-221",
     "cert": "CCAO-F",
     "domain": "output-quality",
+    "skill": "review-depth",
     "type": "multi",
     "stem": {
       "en": "Managers at a company use Claude to help draft annual performance reviews. Which TWO practices best keep the managers accountable for the reviews? (Choose two.)",
@@ -3401,6 +3454,7 @@
     "id": "ccao-f-ai-225",
     "cert": "CCAO-F",
     "domain": "output-quality",
+    "skill": "fitness-for-purpose",
     "type": "single",
     "stem": {
       "en": "While brainstorming with Claude, a product manager notices that Claude keeps agreeing with every idea she suggests. She starts asking it to argue against her ideas and to point out weaknesses. In the AI Fluency Framework, which part of Discernment is she mainly showing?",
@@ -3463,6 +3517,7 @@
     "id": "ccao-f-ai-231",
     "cert": "CCAO-F",
     "domain": "output-quality",
+    "skill": "hallucination-verification",
     "type": "single",
     "stem": {
       "en": "Claude summarizes a study for a wellness newsletter: \"Drinking green tea reduces stress.\" The editor checks the study and sees it only found that people who drink green tea report lower stress. What should she do?",
@@ -3526,6 +3581,7 @@
     "id": "ccao-f-ai-232",
     "cert": "CCAO-F",
     "domain": "output-quality",
+    "skill": "hallucination-verification",
     "type": "single",
     "stem": {
       "en": "After analyzing an uploaded sales spreadsheet, Claude reports that \"revenue grew 20% year over year.\" The figure seems high to the sales director, and the sheet has separate columns for gross and net revenue. What is the best next step?",
@@ -3585,6 +3641,7 @@
     "id": "ccao-f-ai-233",
     "cert": "CCAO-F",
     "domain": "output-quality",
+    "skill": "hallucination-verification",
     "type": "multi",
     "stem": {
       "en": "A policy analyst asks Claude questions about a 40-page government report she uploaded. She wants to know which parts of each answer come from the report. Which TWO instructions help most? (Choose two.)",
@@ -3655,6 +3712,7 @@
     "id": "ccao-f-ai-234",
     "cert": "CCAO-F",
     "domain": "output-quality",
+    "skill": "fitness-for-purpose",
     "type": "single",
     "stem": {
       "en": "A team wants Claude to grade 500 chatbot replies against a rubric, instead of grading them all by hand. What should they do before relying on Claude's grades?",
@@ -3714,6 +3772,7 @@
     "id": "ccao-f-ai-236",
     "cert": "CCAO-F",
     "domain": "output-quality",
+    "skill": "output-adaptation",
     "type": "single",
     "stem": {
       "en": "A marketer asks Claude for a photorealistic image of a new sneaker on a city street for an ad. Which response best reflects what Claude can do?",
@@ -3777,6 +3836,7 @@
     "id": "ccao-f-ai-239",
     "cert": "CCAO-F",
     "domain": "output-quality",
+    "skill": "output-adaptation",
     "type": "single",
     "stem": {
       "en": "A trainer has been refining a quiz artifact with Claude. After several changes, she prefers how the quiz looked three edits ago. What is the simplest way to get it back?",
@@ -3835,6 +3895,7 @@
     "id": "ccao-f-ai-244",
     "cert": "CCAO-F",
     "domain": "output-quality",
+    "skill": "review-depth",
     "type": "single",
     "stem": {
       "en": "An insurance company plans to let Claude draft answers to customers' questions about whether their claims are covered. The answers would be sent directly to customers. What should the company put in place?",
@@ -3894,6 +3955,7 @@
     "id": "ccao-f-ai-256",
     "cert": "CCAO-F",
     "domain": "output-quality",
+    "skill": "fitness-for-purpose",
     "type": "single",
     "stem": {
       "en": "A team's prompt for summarizing support tickets failed on one case, so they edited the prompt and confirmed that this case now works. What should they do before rolling out the new version?",
@@ -3953,6 +4015,7 @@
     "id": "ccao-f-ai-257",
     "cert": "CCAO-F",
     "domain": "output-quality",
+    "skill": "hallucination-verification",
     "type": "single",
     "stem": {
       "en": "For three months, Claude's summaries of supplier contracts have been accurate, so the procurement team has stopped checking them. A new contract type with unusual penalty clauses is coming next month. What is the best approach?",
@@ -4012,6 +4075,7 @@
     "id": "ccao-f-ai-258",
     "cert": "CCAO-F",
     "domain": "output-quality",
+    "skill": "hallucination-verification",
     "type": "multi",
     "stem": {
       "en": "Claude built a budget spreadsheet with formulas for a department. Which TWO checks best catch formula errors before it is used? (Choose two.)",
@@ -4082,6 +4146,7 @@
     "id": "ccao-f-ai-259",
     "cert": "CCAO-F",
     "domain": "output-quality",
+    "skill": "hallucination-verification",
     "type": "single",
     "stem": {
       "en": "Claude extracted due dates from invoices issued by a US supplier and listed one as 4 March. The invoice shows \"03/04/2026.\" The accountant's team normally writes dates as day/month. What should she do?",
@@ -4141,6 +4206,7 @@
     "id": "ccao-f-ai-261",
     "cert": "CCAO-F",
     "domain": "output-quality",
+    "skill": "output-adaptation",
     "type": "multi",
     "stem": {
       "en": "A trainer is deciding whether to build a practice quiz as an artifact. Which TWO statements about artifacts are accurate? (Choose two.)",
@@ -4211,6 +4277,7 @@
     "id": "ccao-f-ai-280",
     "cert": "CCAO-F",
     "domain": "output-quality",
+    "skill": "hallucination-verification",
     "type": "single",
     "stem": {
       "en": "To stop Claude from guessing, a team added \"If you are not sure, write N/A\" to their prompt for extracting fields from purchase orders. Now Claude writes N/A for many fields that are clearly present in the documents. What is the best next step?",
@@ -4274,6 +4341,7 @@
     "id": "ccao-f-ai-281",
     "cert": "CCAO-F",
     "domain": "output-quality",
+    "skill": "fitness-for-purpose",
     "type": "single",
     "stem": {
       "en": "A prompt that writes product descriptions gives good results most of the time, but some outputs are noticeably worse. In which order should the team investigate?",
@@ -4349,6 +4417,7 @@
     "id": "ccao-f-ai-282",
     "cert": "CCAO-F",
     "domain": "output-quality",
+    "skill": "hallucination-verification",
     "type": "single",
     "stem": {
       "en": "Two HR officers asked Claude, in separate chats, whether part-time staff are eligible for the annual bonus. One was told yes and the other no. Neither chat included the bonus policy. What should they do?",
@@ -4412,6 +4481,7 @@
     "id": "ccao-f-ai-283",
     "cert": "CCAO-F",
     "domain": "output-quality",
+    "skill": "hallucination-verification",
     "type": "single",
     "stem": {
       "en": "During training on AI risks, a facilitator asks which statement about hallucinations is most accurate. Which should participants choose?",
@@ -4475,6 +4545,7 @@
     "id": "ccao-f-ai-284",
     "cert": "CCAO-F",
     "domain": "output-quality",
+    "skill": "hallucination-verification",
     "type": "single",
     "stem": {
       "en": "Claude summarized 600 customer survey comments for leadership. The summary is all praise, but the product manager knows many comments complained about shipping delays. What should she ask for?",
@@ -4534,6 +4605,7 @@
     "id": "ccao-f-ai-289",
     "cert": "CCAO-F",
     "domain": "output-quality",
+    "skill": "output-adaptation",
     "type": "single",
     "stem": {
       "en": "A consultant wants to share a helpful Claude conversation with a colleague using the chat's share link. Earlier in the chat she pasted a client's unreleased revenue figures. What should she do?",
@@ -4593,6 +4665,7 @@
     "id": "ccao-f-ai-300",
     "cert": "CCAO-F",
     "domain": "output-quality",
+    "skill": "fitness-for-purpose",
     "type": "single",
     "stem": {
       "en": "With extended thinking on, an analyst reads Claude's reasoning on a hiring forecast and notices that it assumed staff turnover would stay at last year's level, which she knows is wrong. She points this out and asks Claude to redo the forecast. In the AI Fluency Framework, which part of Discernment is she mainly showing?",

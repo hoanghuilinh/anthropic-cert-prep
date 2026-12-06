@@ -3,6 +3,7 @@
     "id": "ccao-f-ai-011",
     "cert": "CCAO-F",
     "domain": "capability-selection",
+    "skill": "context-memory",
     "type": "single",
     "stem": {
       "en": "A consultant often switches between client engagements and is tired of re-explaining her role, writing style, and preferred report format at the start of each new chat. Which feature most directly reduces this repeated setup across her general chats?",
@@ -65,6 +66,7 @@
     "id": "ccao-f-ai-012",
     "cert": "CCAO-F",
     "domain": "capability-selection",
+    "skill": "capability-selection",
     "type": "single",
     "stem": {
       "en": "A policy advisor must brief her director tomorrow on how six countries changed their e-waste recycling rules this year. She needs a cited overview drawn from many current sources. Which Claude feature fits best?",
@@ -128,6 +130,7 @@
     "id": "ccao-f-ai-013",
     "cert": "CCAO-F",
     "domain": "capability-selection",
+    "skill": "capability-selection",
     "type": "single",
     "stem": {
       "en": "An office manager wants to know today's opening hours of a single government service office before calling. Which approach is the most proportionate?",
@@ -187,6 +190,7 @@
     "id": "ccao-f-ai-014",
     "cert": "CCAO-F",
     "domain": "capability-selection",
+    "skill": "capability-selection",
     "type": "single",
     "stem": {
       "en": "A sales operations analyst uploads a 6,000-row CSV of orders and needs exact revenue totals by region for a board slide. Which request is most appropriate?",
@@ -246,6 +250,7 @@
     "id": "ccao-f-ai-016",
     "cert": "CCAO-F",
     "domain": "capability-selection",
+    "skill": "capability-selection",
     "type": "single",
     "stem": {
       "en": "A journalist uses Research for a story on regional housing costs. The report links a source to each statistic. She opens five of them: four match, but one figure is attributed to the wrong year. Her editor will publish the story tomorrow. What should she do?",
@@ -305,6 +310,7 @@
     "id": "ccao-f-ai-030",
     "cert": "CCAO-F",
     "domain": "capability-selection",
+    "skill": "model-effort",
     "type": "single",
     "stem": {
       "en": "A public library must assign 12,000 catalog records to one of ten genre codes. The coding rules are straightforward, and a rare mistake can be fixed when spotted. The library wants the job done quickly and cheaply. Which model tier fits best?",
@@ -368,6 +374,7 @@
     "id": "ccao-f-ai-031",
     "cert": "CCAO-F",
     "domain": "capability-selection",
+    "skill": "model-effort",
     "type": "single",
     "stem": {
       "en": "An auditor is using a lightweight model to compare two versions of a long grant agreement. She has already refined her prompt twice with specific clauses to check, but the comparison still misses subtle wording changes. What should she try next?",
@@ -431,6 +438,7 @@
     "id": "ccao-f-ai-032",
     "cert": "CCAO-F",
     "domain": "capability-selection",
+    "skill": "context-memory",
     "type": "multi",
     "stem": {
       "en": "An event planner has organized a three-day conference with Claude in a single chat for a month. Responses are slowing down, and Claude occasionally contradicts venue decisions made in the first week. Which TWO practices handle this best? (Choose two.)",
@@ -505,6 +513,7 @@
     "id": "ccao-f-ai-039",
     "cert": "CCAO-F",
     "domain": "capability-selection",
+    "skill": "context-memory",
     "type": "single",
     "stem": {
       "en": "With Memory turned on, Claude keeps writing in a formal tone for an analyst who now prefers a casual tone for internal notes. The old preference seems to have been remembered. What should she do?",
@@ -564,6 +573,7 @@
     "id": "ccao-f-ai-043",
     "cert": "CCAO-F",
     "domain": "capability-selection",
+    "skill": "capability-selection",
     "type": "single",
     "stem": {
       "en": "A finance assistant needs an editable budget spreadsheet with working formulas that colleagues can open and adjust. Which request fits best?",
@@ -623,6 +633,7 @@
     "id": "ccao-f-ai-044",
     "cert": "CCAO-F",
     "domain": "capability-selection",
+    "skill": "capability-selection",
     "type": "multi",
     "stem": {
       "en": "Which TWO requests most clearly need web search turned on? (Choose two.)",
@@ -692,6 +703,7 @@
     "id": "ccao-f-ai-053",
     "cert": "CCAO-F",
     "domain": "capability-selection",
+    "skill": "model-effort",
     "type": "single",
     "stem": {
       "en": "A sales assistant keeps the highest effort setting on for everything, including quick tasks like fixing typos and shortening subject lines. Replies feel slow and she reaches her usage limit early in the week. What should she change?",
@@ -755,6 +767,7 @@
     "id": "ccao-f-ai-054",
     "cert": "CCAO-F",
     "domain": "capability-selection",
+    "skill": "model-effort",
     "type": "single",
     "stem": {
       "en": "A new team is writing model guidance for everyday drafting, summarizing, and analysis. Some tasks are very simple and a few are high-stakes and complex. Which guidance is most sensible?",
@@ -818,6 +831,7 @@
     "id": "ccao-f-ai-057",
     "cert": "CCAO-F",
     "domain": "capability-selection",
+    "skill": "context-memory",
     "type": "single",
     "stem": {
       "en": "Last Tuesday a planner agreed on catering numbers with Claude in a chat she can no longer find. Today she wants to continue from those numbers instead of starting over. Which feature helps most directly?",
@@ -876,6 +890,7 @@
     "id": "ccao-f-ai-062",
     "cert": "CCAO-F",
     "domain": "capability-selection",
+    "skill": "context-memory",
     "type": "single",
     "stem": {
       "en": "During team training, someone asks what actually happens with an incognito chat. Which statement is accurate?",
@@ -935,6 +950,7 @@
     "id": "ccao-f-ai-068",
     "cert": "CCAO-F",
     "domain": "capability-selection",
+    "skill": "capability-selection",
     "type": "multi",
     "stem": {
       "en": "Which TWO pairings of task and feature are most appropriate? (Choose two.)",
@@ -1005,6 +1021,7 @@
     "id": "ccao-f-ai-071",
     "cert": "CCAO-F",
     "domain": "capability-selection",
+    "skill": "capability-selection",
     "type": "single",
     "stem": {
       "en": "With web search on, Claude answers a question about a new tax filing deadline by citing a personal blog post. The deadline will go into a client notice. What should the accountant ask for next?",
@@ -1064,6 +1081,7 @@
     "id": "ccao-f-ai-072",
     "cert": "CCAO-F",
     "domain": "capability-selection",
+    "skill": "capability-selection",
     "type": "multi",
     "stem": {
       "en": "Which TWO requests benefit most from Claude's code execution? (Choose two.)",
@@ -1133,6 +1151,7 @@
     "id": "ccao-f-ai-073",
     "cert": "CCAO-F",
     "domain": "capability-selection",
+    "skill": "context-memory",
     "type": "single",
     "stem": {
       "en": "An analyst uploads 40 long reports to one chat to answer a question that only concerns two of them. Claude soon warns that the conversation is too long. Long documents use many tokens. What is the best approach?",
@@ -1192,6 +1211,7 @@
     "id": "ccao-f-ai-074",
     "cert": "CCAO-F",
     "domain": "capability-selection",
+    "skill": "model-effort",
     "type": "single",
     "stem": {
       "en": "A shift supervisor gives Claude a full list of staff, skills, and availability and asks for a two-week rota that meets twelve scheduling rules. No outside information is needed. Which setting fits best?",
@@ -1250,6 +1270,7 @@
     "id": "ccao-f-ai-082",
     "cert": "CCAO-F",
     "domain": "capability-selection",
+    "skill": "capability-selection",
     "type": "single",
     "stem": {
       "en": "In a Claude-written survey summary, the percentages for five answer options add up to 112%. The raw survey export is available. What is the best next step?",
@@ -1309,6 +1330,7 @@
     "id": "ccao-f-ai-094",
     "cert": "CCAO-F",
     "domain": "capability-selection",
+    "skill": "model-effort",
     "type": "single",
     "stem": {
       "en": "A strategy director needs a one-time, in-depth analysis of three acquisition options, weighing financial, legal, and staffing evidence for a board vote. Speed matters less than depth. Which model choice fits best?",
@@ -1368,6 +1390,7 @@
     "id": "ccao-f-ai-095",
     "cert": "CCAO-F",
     "domain": "capability-selection",
+    "skill": "context-memory",
     "type": "single",
     "stem": {
       "en": "A trainee notices that chats where she attaches a 200-page manual use up her usage limit much faster than chats about short emails. What is the best explanation?",
@@ -1430,6 +1453,7 @@
     "id": "ccao-f-ai-096",
     "cert": "CCAO-F",
     "domain": "capability-selection",
+    "skill": "context-memory",
     "type": "multi",
     "stem": {
       "en": "A grant writer's single chat now holds dozens of drafts and attachments, and Claude warns that the conversation is approaching the context window. Which TWO actions handle this best? (Choose two.)",
@@ -1499,6 +1523,7 @@
     "id": "ccao-f-ai-097",
     "cert": "CCAO-F",
     "domain": "capability-selection",
+    "skill": "model-effort",
     "type": "single",
     "stem": {
       "en": "Which request is most likely to benefit from turning on extended thinking?",
@@ -1558,6 +1583,7 @@
     "id": "ccao-f-ai-103",
     "cert": "CCAO-F",
     "domain": "capability-selection",
+    "skill": "context-memory",
     "type": "multi",
     "stem": {
       "en": "A consultant turns on Memory and works on two clients, each in its own Project. Which TWO statements about how memory works are accurate? (Choose two.)",
@@ -1632,6 +1658,7 @@
     "id": "ccao-f-ai-111",
     "cert": "CCAO-F",
     "domain": "capability-selection",
+    "skill": "capability-selection",
     "type": "single",
     "stem": {
       "en": "A regional manager uploads a 15-page Word report and needs an editable PowerPoint deck of about ten slides that she will adjust herself before a meeting. Which approach fits best?",
@@ -1690,6 +1717,7 @@
     "id": "ccao-f-ai-114",
     "cert": "CCAO-F",
     "domain": "capability-selection",
+    "skill": "capability-selection",
     "type": "single",
     "stem": {
       "en": "A strategy analyst needs a cited briefing that combines the company's internal market studies stored in Google Drive with recent public reports on three competitors. The work will draw on many sources. Which setup fits best?",
@@ -1753,6 +1781,7 @@
     "id": "ccao-f-ai-122",
     "cert": "CCAO-F",
     "domain": "capability-selection",
+    "skill": "model-effort",
     "type": "single",
     "stem": {
       "en": "A support team wants Claude to suggest short reply drafts to agents in real time while they chat with customers. The suggestions are simple, and agents notice any delay. Which setup fits best?",
@@ -1816,6 +1845,7 @@
     "id": "ccao-f-ai-123",
     "cert": "CCAO-F",
     "domain": "capability-selection",
+    "skill": "context-memory",
     "type": "single",
     "stem": {
       "en": "A compliance analyst starts each new chat by uploading the same three long policy manuals before asking her question, and she often reaches her usage limit early in the week. What change would help most?",
@@ -1879,6 +1909,7 @@
     "id": "ccao-f-ai-127",
     "cert": "CCAO-F",
     "domain": "capability-selection",
+    "skill": "context-memory",
     "type": "single",
     "stem": {
       "en": "A marketing specialist is moving to Claude from another AI assistant, where she spent months building up remembered context about her role, clients, and writing style. She wants Claude to start with that context instead of learning it all again. What should she do?",
@@ -1942,6 +1973,7 @@
     "id": "ccao-f-ai-136",
     "cert": "CCAO-F",
     "domain": "capability-selection",
+    "skill": "capability-selection",
     "type": "single",
     "stem": {
       "en": "After a planning workshop, a facilitator has photos of three whiteboards covered in handwritten notes and sticky notes. She wants a typed, organized summary of the ideas. What is the most effective approach?",
@@ -2001,6 +2033,7 @@
     "id": "ccao-f-ai-138",
     "cert": "CCAO-F",
     "domain": "capability-selection",
+    "skill": "capability-selection",
     "type": "multi",
     "stem": {
       "en": "Web search is turned off in a chat. Which TWO requests can Claude still handle well without any tools? (Choose two.)",
@@ -2074,6 +2107,7 @@
     "id": "ccao-f-ai-139",
     "cert": "CCAO-F",
     "domain": "capability-selection",
+    "skill": "capability-selection",
     "type": "single",
     "stem": {
       "en": "An operations assistant wants to use Claude Cowork to rename and sort several hundred invoice PDFs stored on her computer. Some other folders on the same computer contain personal and HR files. How should she set up the task most safely?",
@@ -2133,6 +2167,7 @@
     "id": "ccao-f-ai-147",
     "cert": "CCAO-F",
     "domain": "capability-selection",
+    "skill": "context-memory",
     "type": "single",
     "stem": {
       "en": "A coordinator sends Claude a dozen separate short messages each morning: one to fix a heading, one to shorten a paragraph, one to check a date, and so on, all about the same document. She often reaches her usage limit early. Which habit would help most?",
@@ -2192,6 +2227,7 @@
     "id": "ccao-f-ai-148",
     "cert": "CCAO-F",
     "domain": "capability-selection",
+    "skill": "context-memory",
     "type": "multi",
     "stem": {
       "en": "A researcher has worked with Claude in one chat for several weeks. Which TWO signs most clearly suggest it is time to summarize the work and continue in a new chat? (Choose two.)",
@@ -2265,6 +2301,7 @@
     "id": "ccao-f-ai-161",
     "cert": "CCAO-F",
     "domain": "capability-selection",
+    "skill": "capability-selection",
     "type": "single",
     "stem": {
       "en": "A product manager asks Research for \"everything about electric scooters.\" The report is long but too general to help her decide whether to launch scooter rentals in two cities next year. What should she do?",
@@ -2324,6 +2361,7 @@
     "id": "ccao-f-ai-162",
     "cert": "CCAO-F",
     "domain": "capability-selection",
+    "skill": "capability-selection",
     "type": "single",
     "stem": {
       "en": "A finance assistant uploads the team's existing expense spreadsheet and needs a new column that calculates each claim's tax portion, keeping the original layout. She wants the updated file back. Which request fits best?",
@@ -2383,6 +2421,7 @@
     "id": "ccao-f-ai-164",
     "cert": "CCAO-F",
     "domain": "capability-selection",
+    "skill": "capability-selection",
     "type": "single",
     "stem": {
       "en": "A compliance officer uses web search to check current rules on cross-border data transfers. Earlier answers cited law-firm blogs and news articles. For this task she wants answers based on official sources. What should she add to her prompt?",
@@ -2442,6 +2481,7 @@
     "id": "ccao-f-ai-172",
     "cert": "CCAO-F",
     "domain": "capability-selection",
+    "skill": "model-effort",
     "type": "single",
     "stem": {
       "en": "A team's weekly project summaries come back in a different structure each time. The manager proposes moving everyone to the most capable model to fix this. The current prompt says only, \"Summarize this week's project updates.\" What should the team try first?",
@@ -2505,6 +2545,7 @@
     "id": "ccao-f-ai-173",
     "cert": "CCAO-F",
     "domain": "capability-selection",
+    "skill": "context-memory",
     "type": "single",
     "stem": {
       "en": "A writer's single chat about a book manuscript has grown very long, and Claude has started losing track of earlier character decisions. In which order should she move the work to a new chat?",
@@ -2584,6 +2625,7 @@
     "id": "ccao-f-ai-176",
     "cert": "CCAO-F",
     "domain": "capability-selection",
+    "skill": "context-memory",
     "type": "single",
     "stem": {
       "en": "Working inside her \"Q3 Launch\" Project, a marketer asks Claude to find a pricing decision she made weeks ago in an ordinary chat outside any Project. Claude says it cannot find it. What is the most likely explanation?",
@@ -2643,6 +2685,7 @@
     "id": "ccao-f-ai-185",
     "cert": "CCAO-F",
     "domain": "capability-selection",
+    "skill": "capability-selection",
     "type": "single",
     "stem": {
       "en": "A marketing coordinator uploads a CSV of 3,000 event contacts. Many people appear more than once with small differences, such as extra spaces or different capitalization in their email addresses. She needs a clean list without duplicates. Which approach fits best?",
@@ -2702,6 +2745,7 @@
     "id": "ccao-f-ai-186",
     "cert": "CCAO-F",
     "domain": "capability-selection",
+    "skill": "capability-selection",
     "type": "single",
     "stem": {
       "en": "An executive assistant must turn about 50 meeting-note files on her computer into one organized folder: rename each file, group them by project, and write a short index document. Which option fits this task best?",
@@ -2764,6 +2808,7 @@
     "id": "ccao-f-ai-187",
     "cert": "CCAO-F",
     "domain": "capability-selection",
+    "skill": "capability-selection",
     "type": "multi",
     "stem": {
       "en": "A new employee asks what web search in Claude does. Which TWO statements are accurate? (Choose two.)",
@@ -2833,6 +2878,7 @@
     "id": "ccao-f-ai-196",
     "cert": "CCAO-F",
     "domain": "capability-selection",
+    "skill": "model-effort",
     "type": "single",
     "stem": {
       "en": "A pricing analyst asks Claude to recommend one of three discount structures, using sales data, margin targets, and competitor prices she provides. Before presenting the recommendation, she wants to examine how Claude weighed the trade-offs. Which setting helps most?",
@@ -2892,6 +2938,7 @@
     "id": "ccao-f-ai-197",
     "cert": "CCAO-F",
     "domain": "capability-selection",
+    "skill": "context-memory",
     "type": "single",
     "stem": {
       "en": "During a training session, an employee asks what takes up space in a conversation's context window. Which answer is most accurate?",
@@ -2954,6 +3001,7 @@
     "id": "ccao-f-ai-198",
     "cert": "CCAO-F",
     "domain": "capability-selection",
+    "skill": "model-effort",
     "type": "single",
     "stem": {
       "en": "This week, a small team must write short tags for 300 product photos and draft five detailed strategy memos for leadership. Their usage is limited. How should they choose models?",
@@ -3016,6 +3064,7 @@
     "id": "ccao-f-ai-211",
     "cert": "CCAO-F",
     "domain": "capability-selection",
+    "skill": "capability-selection",
     "type": "single",
     "stem": {
       "en": "A project manager needs a status report that her director will open in Word, edit with tracked changes, and send to a client. What should she ask Claude for?",
@@ -3074,6 +3123,7 @@
     "id": "ccao-f-ai-212",
     "cert": "CCAO-F",
     "domain": "capability-selection",
+    "skill": "capability-selection",
     "type": "multi",
     "stem": {
       "en": "A strategy analyst is about to run Research on whether her company should enter the Thai e-bike market. Which TWO additions to her request will most improve the report? (Choose two.)",
@@ -3144,6 +3194,7 @@
     "id": "ccao-f-ai-213",
     "cert": "CCAO-F",
     "domain": "capability-selection",
+    "skill": "capability-selection",
     "type": "single",
     "stem": {
       "en": "Using Claude Cowork, an office manager asks Claude to clean up a shared drive folder. Claude proposes a plan that includes permanently deleting about 400 files it judges to be duplicates. What should she do before letting it continue?",
@@ -3203,6 +3254,7 @@
     "id": "ccao-f-ai-214",
     "cert": "CCAO-F",
     "domain": "capability-selection",
+    "skill": "capability-selection",
     "type": "single",
     "stem": {
       "en": "A marketer uploads a CSV of monthly website visits for two years and needs a line chart she can drop into a slide. What is the best request?",
@@ -3261,6 +3313,7 @@
     "id": "ccao-f-ai-222",
     "cert": "CCAO-F",
     "domain": "capability-selection",
+    "skill": "model-effort",
     "type": "single",
     "stem": {
       "en": "A treasury analyst switches to the newest Claude model, expecting it to know today's exchange rates for a payment run. What is the most accurate thing to tell her?",
@@ -3324,6 +3377,7 @@
     "id": "ccao-f-ai-223",
     "cert": "CCAO-F",
     "domain": "capability-selection",
+    "skill": "model-effort",
     "type": "single",
     "stem": {
       "en": "An employee turned on extended thinking for all her chats. Now quick tasks like fixing a typo or rewording a sentence feel slow, and she reaches her usage limit sooner. What is the best advice?",
@@ -3387,6 +3441,7 @@
     "id": "ccao-f-ai-230",
     "cert": "CCAO-F",
     "domain": "capability-selection",
+    "skill": "context-memory",
     "type": "multi",
     "stem": {
       "en": "A nurse educator uses Claude both for personal study and in her hospital team's shared Project. Which TWO items belong in her personal preferences rather than in the team Project? (Choose two.)",
@@ -3460,6 +3515,7 @@
     "id": "ccao-f-ai-237",
     "cert": "CCAO-F",
     "domain": "capability-selection",
+    "skill": "capability-selection",
     "type": "single",
     "stem": {
       "en": "An analyst wants Claude to explain the trends in a 30-page market report. Most of the key findings are in charts, not in the text. How should she give Claude the report?",
@@ -3519,6 +3575,7 @@
     "id": "ccao-f-ai-238",
     "cert": "CCAO-F",
     "domain": "capability-selection",
+    "skill": "capability-selection",
     "type": "multi",
     "stem": {
       "en": "A small business owner wants to know when to rely on Claude's code execution. Which TWO tasks benefit most from it? (Choose two.)",
@@ -3588,6 +3645,7 @@
     "id": "ccao-f-ai-247",
     "cert": "CCAO-F",
     "domain": "capability-selection",
+    "skill": "context-memory",
     "type": "single",
     "stem": {
       "en": "Claude is writing a long training manual, and its reply stops in the middle of a section. Nothing else seems wrong. What is the best next step?",
@@ -3651,6 +3709,7 @@
     "id": "ccao-f-ai-248",
     "cert": "CCAO-F",
     "domain": "capability-selection",
+    "skill": "model-effort",
     "type": "single",
     "stem": {
       "en": "A support team will run the same ticket-tagging prompt thousands of times a month. They are unsure whether a lighter model is good enough. What is the best way to decide?",
@@ -3714,6 +3773,7 @@
     "id": "ccao-f-ai-260",
     "cert": "CCAO-F",
     "domain": "capability-selection",
+    "skill": "capability-selection",
     "type": "single",
     "stem": {
       "en": "Every Monday, a marketing lead wants a one-page brief on competitors' announcements from the past week, always in the same layout. Which setup fits best?",
@@ -3777,6 +3837,7 @@
     "id": "ccao-f-ai-262",
     "cert": "CCAO-F",
     "domain": "capability-selection",
+    "skill": "capability-selection",
     "type": "single",
     "stem": {
       "en": "An office worker gets a long error message in an accounting app, full of codes. She wants Claude to help her understand what went wrong. What is the easiest way to share it?",
@@ -3836,6 +3897,7 @@
     "id": "ccao-f-ai-263",
     "cert": "CCAO-F",
     "domain": "capability-selection",
+    "skill": "capability-selection",
     "type": "single",
     "stem": {
       "en": "Research produced a detailed 12-page report with citations on supply-chain risks. The COO only wants one page with the key points. What is the best next step?",
@@ -3895,6 +3957,7 @@
     "id": "ccao-f-ai-272",
     "cert": "CCAO-F",
     "domain": "capability-selection",
+    "skill": "model-effort",
     "type": "single",
     "stem": {
       "en": "A warehouse supervisor wants Claude to read photos of delivery labels. She assumes she must switch to a special model to work with images. What is most accurate?",
@@ -3954,6 +4017,7 @@
     "id": "ccao-f-ai-273",
     "cert": "CCAO-F",
     "domain": "capability-selection",
+    "skill": "context-memory",
     "type": "single",
     "stem": {
       "en": "A Project holds hundreds of policy documents, so Claude searches the knowledge for relevant parts instead of reading everything at once. A question about the travel allowance for interns gets a vague answer. What should the user try first?",
@@ -4013,6 +4077,7 @@
     "id": "ccao-f-ai-285",
     "cert": "CCAO-F",
     "domain": "capability-selection",
+    "skill": "capability-selection",
     "type": "single",
     "stem": {
       "en": "An accountant uploads a password-protected PDF bank statement and asks Claude to list the large transactions. Claude cannot read the content. What is the most appropriate next step?",
@@ -4076,6 +4141,7 @@
     "id": "ccao-f-ai-286",
     "cert": "CCAO-F",
     "domain": "capability-selection",
+    "skill": "capability-selection",
     "type": "multi",
     "stem": {
       "en": "A team is learning when to use Research instead of web search or a plain chat. Which TWO requests are the best fits for Research? (Choose two.)",
@@ -4150,6 +4216,7 @@
     "id": "ccao-f-ai-287",
     "cert": "CCAO-F",
     "domain": "capability-selection",
+    "skill": "capability-selection",
     "type": "single",
     "stem": {
       "en": "A user asks Claude for a downloadable Excel file. Claude replies with a link labeled \"budget.xlsx,\" but the link does not work. Her admin says file creation has not been turned on for her account. What is the best next step?",
@@ -4213,6 +4280,7 @@
     "id": "ccao-f-ai-288",
     "cert": "CCAO-F",
     "domain": "capability-selection",
+    "skill": "capability-selection",
     "type": "single",
     "stem": {
       "en": "An assistant is about to use Claude Cowork for the first time to rename and sort a large set of scanned receipts on her computer. In which order should she set it up?",
@@ -4288,6 +4356,7 @@
     "id": "ccao-f-ai-297",
     "cert": "CCAO-F",
     "domain": "capability-selection",
+    "skill": "model-effort",
     "type": "single",
     "stem": {
       "en": "The Claude model a team has used for months is being replaced by a newer model. Their main prompts are used daily for customer replies. What should they do?",
@@ -4351,6 +4420,7 @@
     "id": "ccao-f-ai-298",
     "cert": "CCAO-F",
     "domain": "capability-selection",
+    "skill": "model-effort",
     "type": "multi",
     "stem": {
       "en": "A manager is setting a guideline for which Claude model the team should use for different tasks. Which TWO factors matter most? (Choose two.)",

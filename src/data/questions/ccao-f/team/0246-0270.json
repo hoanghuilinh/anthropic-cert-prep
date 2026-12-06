@@ -9,6 +9,7 @@
     },
     "cert": "CCAO-F",
     "domain": "capability-selection",
+    "skill": "model-effort",
     "type": "single",
     "stem": {
       "en": "A project manager needs a quick preliminary risk scan of a large document set today, and a defensible board recommendation from the same material next week. The board decision carries significant financial and reputational consequences.\n\nWhich approach is BEST?",
@@ -81,6 +82,7 @@
     },
     "cert": "CCAO-F",
     "domain": "config-knowledge",
+    "skill": "persistent-instructions",
     "type": "single",
     "stem": {
       "en": "A ferry-service team uses a Project to draft apologies for cancelled bookings. Current instructions say to be casual, stay very brief, and offer a voucher. The approved guide requires formal empathy without contractions, adequate explanation, and vouchers only for eligible cases.\n\nWhich change best aligns the configuration?",
@@ -155,6 +157,7 @@
     },
     "cert": "CCAO-F",
     "domain": "workflow-design",
+    "skill": "repeatable-workflows",
     "type": "single",
     "stem": {
       "en": "An operations team believes its approval process is slow, but each department blames a different handoff, and the written policy misses several common exceptions. Leaders want improvements based on evidence, and the team has timing data for six months of completed cases.\n\nWhich is the correct order for using Claude to find credible improvements?",
@@ -243,6 +246,7 @@
     },
     "cert": "CCAO-F",
     "domain": "responsible-governance",
+    "skill": "use-case-appropriateness",
     "type": "single",
     "stem": {
       "en": "An operations lead at a community credit union proposes a Project in which Claude reads each personal loan application, compares it with the written lending guidelines, and recommends approval or decline with reasons. Loan officers currently make these decisions and sign each one. A declined applicant must wait 90 days to reapply. The compliance team asks for a classification of the use case with a rationale. Which classification is the best fit?",
@@ -312,6 +316,7 @@
     },
     "cert": "CCAO-F",
     "domain": "task-prompting",
+    "skill": "task-decomposition",
     "type": "single",
     "stem": {
       "en": "A volunteer coordinator at a regional food bank asked Claude for a plan and then worked step by step on the annual impact report, which went well. She now uses the same approach for a 100-word text notice telling Saturday volunteers that their shift starts at 8:30 instead of 9:00. Claude's five steps took 35 minutes, and she approved the output of every step without changes. Which approach should the coordinator take for the next notice of this kind?",
@@ -385,6 +390,7 @@
     },
     "cert": "CCAO-F",
     "domain": "output-quality",
+    "skill": "hallucination-verification",
     "type": "single",
     "stem": {
       "en": "Claude drafts a monthly status report for a museum renovation. The project charter defines the scope and milestones, and the director specifies mandatory report fields and the decisions the audience needs to make.\n\nWhich evaluation best determines whether the draft is ready?",
@@ -457,6 +463,7 @@
     },
     "cert": "CCAO-F",
     "domain": "capability-selection",
+    "skill": "context-memory",
     "type": "multi",
     "stem": {
       "en": "A team reviewing its Project finds that some saved memory entries are out of date, while the uploaded knowledge files are current. The team plans a large cleanup of the memory. Which TWO steps should happen next? (Select TWO.)",
@@ -530,6 +537,7 @@
     },
     "cert": "CCAO-F",
     "domain": "responsible-governance",
+    "skill": "use-case-appropriateness",
     "type": "single",
     "stem": {
       "en": "A recruiting coordinator at a hotel group proposes that Claude read every application for front-desk roles, compare each one with the job requirements, and mark it \"qualified\" or \"not qualified\". Hiring managers would interview from the qualified list and make all offers. Applicants marked not qualified would receive a standard decline email the same week without further review. The careers page already states that AI tools assist screening. The HR director asks for a classification. Which classification is the best fit?",
@@ -599,6 +607,7 @@
     },
     "cert": "CCAO-F",
     "domain": "workflow-design",
+    "skill": "capability-communication",
     "type": "multi",
     "stem": {
       "en": "A science-center coordinator is preparing messages explaining Claude's role to instructors, finance staff, and managers.\n\nWhich two preparation steps should precede drafting those messages? (Select two)",
@@ -682,6 +691,7 @@
     },
     "cert": "CCAO-F",
     "domain": "capability-selection",
+    "skill": "capability-selection",
     "type": "multi",
     "stem": {
       "en": "A consultant is preparing a market-entry plan that must combine current public developments with the client's approved internal constraints and decision criteria. The client wants a traceable recommendation that the owner can review and the team can update as conditions change.\n\nWhich two workflow choices BEST support a reliable plan? (Select two)",
@@ -767,6 +777,7 @@
     },
     "cert": "CCAO-F",
     "domain": "task-prompting",
+    "skill": "prompt-construction",
     "type": "single",
     "stem": {
       "en": "A team asks Claude to redesign a returns process covering intake, eligibility checks, warehouse routing, refunds, and exception handling. The first draft mixed responsibilities across stages and left out the approval points.\n\nWhich is the correct order of steps to produce a usable redesign?",
@@ -857,6 +868,7 @@
     },
     "cert": "CCAO-F",
     "domain": "output-quality",
+    "skill": "fitness-for-purpose",
     "type": "single",
     "stem": {
       "en": "You are running a weekly feedback cycle for Claude-assisted maintenance briefings at a housing cooperative.\n\nWhich is the correct order of feedback-and-adjustment steps?",
@@ -947,6 +959,7 @@
     },
     "cert": "CCAO-F",
     "domain": "task-prompting",
+    "skill": "prompt-diagnosis",
     "type": "single",
     "stem": {
       "en": "You are a project officer troubleshooting a Claude prompt that keeps producing an off-target weekly status report.\n\nWhich is the correct order of steps?",
@@ -1022,6 +1035,7 @@
     },
     "cert": "CCAO-F",
     "domain": "config-knowledge",
+    "skill": "project-configuration",
     "type": "multi",
     "stem": {
       "en": "Which TWO practices keep a Project's instructions and knowledge accurate after the team's working process changes? (Select TWO.)",
@@ -1095,6 +1109,7 @@
     },
     "cert": "CCAO-F",
     "domain": "capability-selection",
+    "skill": "model-effort",
     "type": "single",
     "stem": {
       "en": "A team runs a weekly report workflow that summarizes sales and inventory data. Haiku and Sonnet both produce plausible sample reports, but their usage costs differ significantly over a year, and leaders want the choice to be defensible.\n\nWhat should the team do?",
@@ -1167,6 +1182,7 @@
     },
     "cert": "CCAO-F",
     "domain": "workflow-design",
+    "skill": "repeatable-workflows",
     "type": "single",
     "stem": {
       "en": "A localization specialist built a Claude workflow that drafts product translations. When she is away, colleagues who try to run it get inconsistent results. What should she do first so the team can run it?",
@@ -1235,6 +1251,7 @@
     },
     "cert": "CCAO-F",
     "domain": "responsible-governance",
+    "skill": "policy-diligence",
     "type": "multi",
     "stem": {
       "en": "A manager used Claude to draft performance-review summaries from the manager's own notes, and each summary goes into the named employee's HR file. Which TWO checks should the manager run before submitting them? (Select TWO.)",
@@ -1308,6 +1325,7 @@
     },
     "cert": "CCAO-F",
     "domain": "config-knowledge",
+    "skill": "persistent-instructions",
     "type": "single",
     "stem": {
       "en": "A shared Project instructs Claude to write concise updates, preserve every detail, use plain language, and include extensive technical explanations. Team members get inconsistent results, and several now add their own conflicting instructions in each chat.\n\nWhat should the Project owner do?",
@@ -1380,6 +1398,7 @@
     },
     "cert": "CCAO-F",
     "domain": "task-prompting",
+    "skill": "prompt-diagnosis",
     "type": "multi",
     "stem": {
       "en": "A nonprofit team is refining Claude prompts for monthly volunteer updates. After a training session, you are reviewing proposed iteration practices.\n\nWhich two practices are sound? (Select two)",
@@ -1463,6 +1482,7 @@
     },
     "cert": "CCAO-F",
     "domain": "task-prompting",
+    "skill": "prompt-diagnosis",
     "type": "single",
     "stem": {
       "en": "An office manager asks Claude for a one-time proposal to renovate a shared workspace. The first draft is strong, except the timeline section does not reflect the phased schedule she described. What should she do next?",
@@ -1531,6 +1551,7 @@
     },
     "cert": "CCAO-F",
     "domain": "task-prompting",
+    "skill": "prompt-construction",
     "type": "single",
     "stem": {
       "en": "A team asks Claude to \"write onboarding guidance from these policy files.\" Each of five drafts emphasized different rules, two left out mandatory safety sections, and one quoted a policy that was superseded last year.\n\nWhich prompt change is MOST appropriate?",
@@ -1603,6 +1624,7 @@
     },
     "cert": "CCAO-F",
     "domain": "config-knowledge",
+    "skill": "connector-knowledge",
     "type": "single",
     "stem": {
       "en": "A compliance officer at a regional freight carrier must brief leadership in two days on packaging rules that three states changed during the past two months. The company's own packaging standards are Google Docs that the operations team edits every week. She works in Claude on the web, where research and the Google Drive connector are available, and she will check the main claims before sending. Which approach best fits this task?",
@@ -1672,6 +1694,7 @@
     },
     "cert": "CCAO-F",
     "domain": "task-prompting",
+    "skill": "prompt-construction",
     "type": "single",
     "stem": {
       "en": "A coordinator got good fundraiser event ideas from an open prompt that stated only the goal. When she uses the same kind of open prompt to draft a sponsor invitation letter, the drafts have the wrong tone and structure. What should the coordinator change?",
@@ -1740,6 +1763,7 @@
     },
     "cert": "CCAO-F",
     "domain": "task-prompting",
+    "skill": "prompt-construction",
     "type": "single",
     "stem": {
       "en": "A communications specialist needs Claude to rewrite technical service notices as plain-language customer updates. Earlier outputs varied widely in tone, and several left out the required safety wording that every notice must carry.\n\nWhich instruction is MOST effective?",
@@ -1812,6 +1836,7 @@
     },
     "cert": "CCAO-F",
     "domain": "output-quality",
+    "skill": "fitness-for-purpose",
     "type": "single",
     "stem": {
       "en": "A visitor-services team completes a successful Claude pilot for weekly briefings. Review identifies three specific improvements before expansion to other sites.\n\nWhich adjustment best supports a reliable broader rollout?",

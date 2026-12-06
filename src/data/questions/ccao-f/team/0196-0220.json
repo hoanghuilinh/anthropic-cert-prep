@@ -11,6 +11,7 @@
     },
     "cert": "CCAO-F",
     "domain": "responsible-governance",
+    "skill": "policy-diligence",
     "type": "single",
     "stem": {
       "en": "You are assessing a proposal to use Claude for a residents-association correspondence workflow. The association requires a documented assessment before approving the use case.\n\nWhich is the correct order of use-case assessment steps?",
@@ -99,6 +100,7 @@
     },
     "cert": "CCAO-F",
     "domain": "config-knowledge",
+    "skill": "config-lifecycle",
     "type": "single",
     "stem": {
       "en": "A team is building an internal metrics dashboard as a Claude artifact over several weeks of separate chats. In each new chat, Claude no longer knows the metric definitions and layout rules the team agreed earlier, so each version has to be corrected again. What should the team do?",
@@ -170,6 +172,7 @@
     },
     "cert": "CCAO-F",
     "domain": "output-quality",
+    "skill": "hallucination-verification",
     "type": "single",
     "stem": {
       "en": "You are reviewing a Claude-generated comparison of neighborhood delivery services. A colleague has questioned several statistics and references in the draft.\n\nWhich is the correct order of claim-review steps?",
@@ -258,6 +261,7 @@
     },
     "cert": "CCAO-F",
     "domain": "output-quality",
+    "skill": "review-depth",
     "type": "single",
     "stem": {
       "en": "Claude recommends closing two of a retailer's twelve service locations because of lower footfall. One of the two is among the most profitable, and the analysis never links footfall to closure economics. The recommendation goes to the board next week.\n\nWhat level of review is MOST appropriate before the board sees it?",
@@ -330,6 +334,7 @@
     },
     "cert": "CCAO-F",
     "domain": "output-quality",
+    "skill": "hallucination-verification",
     "type": "single",
     "stem": {
       "en": "An account manager at an equipment rental company uses Claude to draft customer quotes from the current rate card and each customer's discount terms. She reads each draft for tone and sends it the same day. The sales director compares the week's sent quotes with the rate card every Friday and has found no errors in four months. Under the company's terms, a quote is binding once the customer accepts it. Which change best matches the review to the risk?",
@@ -395,6 +400,7 @@
     },
     "cert": "CCAO-F",
     "domain": "output-quality",
+    "skill": "output-adaptation",
     "type": "single",
     "stem": {
       "en": "A training coordinator uses Claude to develop a lengthy onboarding guide through several rounds of feedback. Each revision arrives as another long chat message, and she loses track of the current wording. What should she do?",
@@ -459,6 +465,7 @@
     },
     "cert": "CCAO-F",
     "domain": "responsible-governance",
+    "skill": "policy-diligence",
     "type": "single",
     "stem": {
       "en": "An associate notices that a teammate's Claude Project, shared with the whole team, contains confidential contract files from a client. The organization's AI policy forbids uploading third-party confidential material. What should the associate do first?",
@@ -527,6 +534,7 @@
     },
     "cert": "CCAO-F",
     "domain": "task-prompting",
+    "skill": "prompt-construction",
     "type": "single",
     "stem": {
       "en": "A customer support lead at a payroll software company attaches engineering release notes and asks Claude, \"Write a help article explaining the new two-step sign-in.\" The steps match the notes, but the article explains token validation and session expiry in detail. Her readers are small-business owners with no IT staff. She asks Claude to simplify the first section, which works, but the troubleshooting section she requests next is technical again. Which next step is most likely to produce a usable article?",
@@ -596,6 +604,7 @@
     },
     "cert": "CCAO-F",
     "domain": "task-prompting",
+    "skill": "prompt-construction",
     "type": "single",
     "stem": {
       "en": "A membership adviser is improving a prompt that produces generic renewal messages.\n\nWhich revision best applies the AI Fluency competency of Description?",
@@ -668,6 +677,7 @@
     },
     "cert": "CCAO-F",
     "domain": "task-prompting",
+    "skill": "task-decomposition",
     "type": "single",
     "stem": {
       "en": "An executive assistant connects her calendar and email to Claude. In one message, she asks Claude to check availability, review a client thread, and draft a reply. The meeting time Claude suggests in the draft conflicts with an existing meeting. What should she change?",
@@ -740,6 +750,7 @@
     },
     "cert": "CCAO-F",
     "domain": "output-quality",
+    "skill": "hallucination-verification",
     "type": "multi",
     "stem": {
       "en": "Before drafting a briefing from an attached report, which TWO instructions to Claude reduce fabricated claims and make the result easier to verify? (Select TWO.)",
@@ -809,6 +820,7 @@
     },
     "cert": "CCAO-F",
     "domain": "task-prompting",
+    "skill": "task-decomposition",
     "type": "single",
     "stem": {
       "en": "A program officer at a community foundation is preparing a trustee report on 180 grant applications. In one chat, she had Claude work in four steps: group the applications into six themes with counts, rank the themes, draft funding recommendations for the top three, and write a one-page summary. After polishing the summary, she checks the application log and finds 22 youth employment applications counted under education. With correct counts, youth employment ranks second, not fifth. Which action should the program officer take?",
@@ -874,6 +886,7 @@
     },
     "cert": "CCAO-F",
     "domain": "output-quality",
+    "skill": "fitness-for-purpose",
     "type": "single",
     "stem": {
       "en": "A prototype uses Claude to turn field reports into maintenance priorities. Overall accuracy is acceptable, but reviewers spend almost as long fixing inconsistent categories as the old manual process took. The team must improve efficiency without hiding review effort.\n\nWhat should it do NEXT before considering wider deployment?",
@@ -946,6 +959,7 @@
     },
     "cert": "CCAO-F",
     "domain": "capability-selection",
+    "skill": "capability-selection",
     "type": "single",
     "stem": {
       "en": "A budget coordinator at a public library system must send six branch managers a staffing budget template by Friday for a one-time grant application. Each manager will open the template in Excel, type in staff hours and pay rates, and email the completed file back. The totals must update as the managers type. She has the column layout in her notes, and file creation is enabled in her account. Which approach best fits this task?",
@@ -1014,6 +1028,7 @@
     },
     "cert": "CCAO-F",
     "domain": "responsible-governance",
+    "skill": "policy-diligence",
     "type": "single",
     "stem": {
       "en": "A community-services supervisor is explaining why the organization maintains an AI governance framework.\n\nWhich description most accurately states its practical purpose?",
@@ -1086,6 +1101,7 @@
     },
     "cert": "CCAO-F",
     "domain": "config-knowledge",
+    "skill": "connector-knowledge",
     "type": "multi",
     "stem": {
       "en": "A sales operations lead at a medical device distributor shares a Project with eight account managers who draft customer quotes. The product catalog is a Google Doc that changes about once a month. Adding files from Google Drive is not available in a shared Project, so the Project's knowledge holds a copy uploaded in March. Last week one manager pasted finance's new discount schedule into a chat, but quotes from other chats do not apply it. Which two actions best keep every manager's quotes based on current information? (Select TWO.)",
@@ -1166,6 +1182,7 @@
     },
     "cert": "CCAO-F",
     "domain": "workflow-design",
+    "skill": "delegation-redesign",
     "type": "single",
     "stem": {
       "en": "Claude extracts three conflicting scheduling requirements for a mobile-library service. One group wants fixed visiting times, another requires on-demand rescheduling, and a third assumes staff can guarantee both.\n\nWhat should the associate do next?",
@@ -1238,6 +1255,7 @@
     },
     "cert": "CCAO-F",
     "domain": "workflow-design",
+    "skill": "delegation-redesign",
     "type": "single",
     "stem": {
       "en": "An education team wants Claude to review lesson plans for accessibility and consistency across a department. Subject experts must keep responsibility for curriculum decisions, and the team has about forty plans to review before the new term begins.\n\nWhich workflow BEST augments the team?",
@@ -1310,6 +1328,7 @@
     },
     "cert": "CCAO-F",
     "domain": "capability-selection",
+    "skill": "model-effort",
     "type": "single",
     "stem": {
       "en": "A coordinator uses Opus for all work, including tagging hundreds of event feedback comments with one of six fixed categories. As a result, the coordinator now reaches the plan's usage limit much sooner. Which change best fits the work?",
@@ -1387,6 +1406,7 @@
     },
     "cert": "CCAO-F",
     "domain": "responsible-governance",
+    "skill": "policy-diligence",
     "type": "single",
     "stem": {
       "en": "Several departments share a Claude workflow for recurring analysis. No one owns source updates, permission reviews, configuration changes, or incident follow-up, and last month an outdated source went unnoticed for three weeks.\n\nWhich governance change is MOST important?",
@@ -1459,6 +1479,7 @@
     },
     "cert": "CCAO-F",
     "domain": "task-prompting",
+    "skill": "prompt-construction",
     "type": "single",
     "stem": {
       "en": "An operations associate asks Claude to present 144 weekly observations across six districts. Reviewers need to compare the same metrics and locate individual records by district.\n\nWhich output approach is clearest?",
@@ -1531,6 +1552,7 @@
     },
     "cert": "CCAO-F",
     "domain": "config-knowledge",
+    "skill": "persistent-instructions",
     "type": "single",
     "stem": {
       "en": "Several writers use a Claude Project for a conservation organization's public updates. Every update must follow the same audience, voice, tone restrictions, and approved terminology.\n\nWhich instruction design most reliably communicates that shared baseline?",
@@ -1603,6 +1625,7 @@
     },
     "cert": "CCAO-F",
     "domain": "config-knowledge",
+    "skill": "persistent-instructions",
     "type": "single",
     "stem": {
       "en": "A paralegal put formal legal tone rules into her account-wide Instructions for Claude. Now every conversation uses that style, even casual brainstorming. She wants the rules to apply only in her contracts Project. What should she do?",
@@ -1671,6 +1694,7 @@
     },
     "cert": "CCAO-F",
     "domain": "workflow-design",
+    "skill": "repeatable-workflows",
     "type": "single",
     "stem": {
       "en": "A department manager asks an associate whether Claude could help with the monthly vendor performance reviews. The associate wants to turn this request into a written requirement the team can use to design the solution. What should the associate do first?",
@@ -1735,6 +1759,7 @@
     },
     "cert": "CCAO-F",
     "domain": "output-quality",
+    "skill": "hallucination-verification",
     "type": "single",
     "stem": {
       "en": "A Claude-generated facilities brief claims that a particular inspection interval is an established sector standard but provides no source.\n\nWhat should the reviewer do?",

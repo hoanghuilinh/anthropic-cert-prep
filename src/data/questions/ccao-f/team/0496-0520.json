@@ -9,6 +9,7 @@
     },
     "cert": "CCAO-F",
     "domain": "task-prompting",
+    "skill": "prompt-construction",
     "type": "single",
     "stem": {
       "en": "An instructor wants new ideas to raise attendance at an optional evening seminar, then plans to judge the strongest against a fixed room budget and a two-hour slot. Earlier requests to Claude produced only safe, familiar suggestions.\n\nWhich prompting strategy is MOST appropriate?",
@@ -81,6 +82,7 @@
     },
     "cert": "CCAO-F",
     "domain": "responsible-governance",
+    "skill": "use-case-appropriateness",
     "type": "multi",
     "stem": {
       "en": "An operations team sets up a Cowork workflow that edits shared files and sends draft updates through connected organizational tools each month. Some of those files contain records that partner organizations rely on.\n\nWhich two controls BEST support responsible use? (Select two)",
@@ -164,6 +166,7 @@
     },
     "cert": "CCAO-F",
     "domain": "task-prompting",
+    "skill": "prompt-construction",
     "type": "multi",
     "stem": {
       "en": "An analyst asks Claude each week to turn raw survey results into a short summary report. Which TWO prompt elements most improve consistency across weeks? (Select TWO.)",
@@ -240,6 +243,7 @@
     },
     "cert": "CCAO-F",
     "domain": "config-knowledge",
+    "skill": "persistent-instructions",
     "type": "single",
     "stem": {
       "en": "A communications officer at a public library system drafts the monthly branch newsletter in a shared Project she created. For eight months she has worked in one long chat, giving Claude many corrections about section order and word limits. The Project instructions contain only a two-line description. A colleague taking over next quarter started a new chat with the same event list, and his draft ignored those rules. Which change will best keep the drafts consistent?",
@@ -308,6 +312,7 @@
     },
     "cert": "CCAO-F",
     "domain": "capability-selection",
+    "skill": "capability-selection",
     "type": "single",
     "stem": {
       "en": "An operations analyst uploads registration data from a regional conference and needs summary statistics plus a chart for the weekly planning report.\n\nWhich approach best fits the task?",
@@ -380,6 +385,7 @@
     },
     "cert": "CCAO-F",
     "domain": "task-prompting",
+    "skill": "prompt-construction",
     "type": "single",
     "stem": {
       "en": "A supply planner at a bakery chain has a four-page Claude analysis of ingredient waste. She has checked it against the stock records: waste rose 14 percent last quarter, mostly because two stores over-ordered dairy. The regional directors will use the analysis on Monday to decide whether to change ordering limits. The store managers' working group must also use it to change their weekly ordering steps. Which approach best fits both groups of readers?",
@@ -444,6 +450,7 @@
     },
     "cert": "CCAO-F",
     "domain": "task-prompting",
+    "skill": "prompt-construction",
     "type": "single",
     "stem": {
       "en": "A knowledge worker asked Claude to \"summarize the attached policy changes for executives.\" The draft is accurate but technical, twice the length executives can read, and gives no indication of which policy passages support each point.\n\nWhich revised prompt is BEST?",
@@ -528,6 +535,7 @@
     },
     "cert": "CCAO-F",
     "domain": "capability-selection",
+    "skill": "model-effort",
     "type": "single",
     "stem": {
       "en": "A visitor-services supervisor is choosing a Claude model for a live helpdesk workflow. Most turns classify a short request or draft a brief reply from approved guidance. Staff need quick responses during busy periods, and these routine turns require little reasoning.\n\nWhich model-selection approach best matches the workload?",
@@ -600,6 +608,7 @@
     },
     "cert": "CCAO-F",
     "domain": "config-knowledge",
+    "skill": "persistent-instructions",
     "type": "single",
     "stem": {
       "en": "A communications manager at a science museum shares a Project with two colleagues for drafting donor thank-you letters. She typed the letter rules (formal tone, under 200 words, signed by the membership director) into the instructions in her own account settings. The Project's knowledge holds three approved sample letters. Her letters follow the rules, but her colleagues' letters do not, and her event posts in other chats now end with the director's signature. Which change would fix both problems?",
@@ -668,6 +677,7 @@
     },
     "cert": "CCAO-F",
     "domain": "workflow-design",
+    "skill": "delegation-redesign",
     "type": "single",
     "stem": {
       "en": "An employer proposes using Claude to issue final applicant-selection decisions with no human review. You are assessing the design using the AI Fluency Framework Delegation competency.\n\nWhich assessment is most appropriate?",
@@ -742,6 +752,7 @@
     },
     "cert": "CCAO-F",
     "domain": "capability-selection",
+    "skill": "capability-selection",
     "type": "single",
     "stem": {
       "en": "A policy officer needs an up-to-date overview of how five Australian states regulate short-term rental accommodation, with sources she can cite.\n\nWhich feature is the best fit?",
@@ -801,6 +812,7 @@
     },
     "cert": "CCAO-F",
     "domain": "responsible-governance",
+    "skill": "policy-diligence",
     "type": "single",
     "stem": {
       "en": "A finance operations lead at a group of veterinary clinics oversees the team's compliance with the company AI policy. Each team member signed a policy acknowledgment when they joined, and the lead checks only the quarterly board report, which has passed every time. By chance, the lead finds that weekly supplier emails were sent without their required review and that a Skill was enabled without the required check of where it came from. Which change to the team's practice should the lead make?",
@@ -867,6 +879,7 @@
     },
     "cert": "CCAO-F",
     "domain": "output-quality",
+    "skill": "fitness-for-purpose",
     "type": "single",
     "stem": {
       "en": "An education team wants to know whether Claude can help create weekly lesson recaps before changing its publishing process. Recaps must be accurate, age-appropriate, and easy for teachers to review, and the team wants evidence before committing resources.\n\nWhich is the correct order of steps for the prototype?",
@@ -955,6 +968,7 @@
     },
     "cert": "CCAO-F",
     "domain": "task-prompting",
+    "skill": "prompt-construction",
     "type": "single",
     "stem": {
       "en": "A marketing associate's prompt gives the audience, objective, channels, and constraints for a product launch, plus one past campaign as an example. Every idea Claude returns copies that example's structure and theme with small changes, even across several attempts.\n\nWhat is the MOST likely cause?",
@@ -1031,6 +1045,7 @@
     },
     "cert": "CCAO-F",
     "domain": "workflow-design",
+    "skill": "delegation-redesign",
     "type": "single",
     "stem": {
       "en": "A practice manager at an accounting firm has Claude draft client meeting summaries from call transcripts, and a staff accountant reviews each one before it is sent. In three months, reviewers corrected 4 drafts, out of 120, that assigned an action item to the wrong person, and no error reached a client. A partner with little AI experience hears this and says Claude is too unreliable for client work. Which response should the practice manager give?",
@@ -1095,6 +1110,7 @@
     },
     "cert": "CCAO-F",
     "domain": "config-knowledge",
+    "skill": "persistent-instructions",
     "type": "single",
     "stem": {
       "en": "A volunteer coordinator at a regional food bank creates a Project for her monthly volunteer update. In the Project description she writes that readers are mostly retired volunteers, the tone should be warm and plain, and each update must stay under 250 words. She has not written Project instructions yet. She uploads this month's shift notes and plans to send, \"Draft this month's volunteer update from the shift notes.\" Which action is most likely to produce a usable first draft?",
@@ -1163,6 +1179,7 @@
     },
     "cert": "CCAO-F",
     "domain": "config-knowledge",
+    "skill": "connector-knowledge",
     "type": "single",
     "stem": {
       "en": "A grants coordinator connects Google Drive to Claude and asks it to summarize a planning document in a teammate's folder that was never shared with her. Claude reports it cannot find the file. What should she do?",
@@ -1231,6 +1248,7 @@
     },
     "cert": "CCAO-F",
     "domain": "workflow-design",
+    "skill": "repeatable-workflows",
     "type": "single",
     "stem": {
       "en": "A business analyst is asked to improve a weekly exception-reporting process that serves several managers and pulls from four data sources. Managers complain that the report arrives late and flags exceptions they cannot act on.\n\nBefore selecting Claude features, what should the analyst define FIRST?",
@@ -1303,6 +1321,7 @@
     },
     "cert": "CCAO-F",
     "domain": "output-quality",
+    "skill": "hallucination-verification",
     "type": "single",
     "stem": {
       "en": "An account manager drafts a client email with Claude. The chat has no access to internal pricing data through files, Project knowledge, or connectors. Claude confidently states the company's unpublished discount tiers. What should the manager do before sending?",
@@ -1371,6 +1390,7 @@
     },
     "cert": "CCAO-F",
     "domain": "workflow-design",
+    "skill": "repeatable-workflows",
     "type": "multi",
     "stem": {
       "en": "Which TWO practices turn a Claude-assisted process into a repeatable team workflow rather than a personal habit? (Select TWO.)",
@@ -1443,6 +1463,7 @@
     },
     "cert": "CCAO-F",
     "domain": "workflow-design",
+    "skill": "delegation-redesign",
     "type": "single",
     "stem": {
       "en": "A business analyst is assessing whether Claude suits a weekly inventory-exception workflow. Its output may influence replenishment orders, it draws on three operational systems, and an accountable planner must stay in control. The organization wants to avoid automating a decision that should stay with people.\n\nWhat should the analyst define FIRST?",
@@ -1515,6 +1536,7 @@
     },
     "cert": "CCAO-F",
     "domain": "task-prompting",
+    "skill": "prompt-construction",
     "type": "single",
     "stem": {
       "en": "A fleet supervisor at a city transit agency has a 30-page vendor report on a six-month electric bus pilot. It covers charging downtime, maintenance costs, driver feedback, rider surveys, and local press coverage. Next week the operations director must decide whether to extend the pilot to a second route. The supervisor's draft prompt attaches the report and says, \"Summarize this report in one page for our operations director.\" Which addition to the prompt is most likely to produce a usable first draft?",
@@ -1583,6 +1605,7 @@
     },
     "cert": "CCAO-F",
     "domain": "config-knowledge",
+    "skill": "project-configuration",
     "type": "single",
     "stem": {
       "en": "A grants manager keeps dozens of long funder reports in a Claude Project; together they hold far more text than one conversation can fit. Claude's summary of common themes says nothing about one key report. What should she do next?",
@@ -1651,6 +1674,7 @@
     },
     "cert": "CCAO-F",
     "domain": "task-prompting",
+    "skill": "prompt-construction",
     "type": "single",
     "stem": {
       "en": "A Project's instructions tell Claude to be concise, to include full evidence for every claim, never to exceed one page, and to explain every uncertainty in detail. Outputs swing between short summaries and long evidence dumps depending on the request.\n\nWhat should the Project owner do?",
@@ -1725,6 +1749,7 @@
     },
     "cert": "CCAO-F",
     "domain": "capability-selection",
+    "skill": "capability-selection",
     "type": "single",
     "stem": {
       "en": "A competitor-profile workflow that ran well for a year now produces outdated profiles. The prompts are unchanged, but the Project's reports are a year old, and the workflow never searches for current information.\n\nWhich is the correct order for diagnosing and fixing the problem?",

@@ -9,6 +9,7 @@
     },
     "cert": "CCAO-F",
     "domain": "capability-selection",
+    "skill": "capability-selection",
     "type": "single",
     "stem": {
       "en": "An events coordinator asks Claude, with web search on, how many people attended a rival conference last year. Claude replies with a figure and a link to a news article. What should the coordinator do before using the figure?",
@@ -77,6 +78,7 @@
     },
     "cert": "CCAO-F",
     "domain": "task-prompting",
+    "skill": "task-decomposition",
     "type": "single",
     "stem": {
       "en": "A regional archive asks a Claude associate to redesign visitor orientation. The request may include a welcome guide, a staff briefing, and a feedback plan.\n\nWhich feature most strongly indicates that task decomposition would help?",
@@ -149,6 +151,7 @@
     },
     "cert": "CCAO-F",
     "domain": "config-knowledge",
+    "skill": "persistent-instructions",
     "type": "single",
     "stem": {
       "en": "A regional public library is configuring a Claude Project to create digital-literacy workshops. Facilitators must follow the library's approved teaching guidelines and use a consistent four-part session outline. Several facilitators will create workshops in separate chats within the Project.\n\nWhich set of Project instructions best supports this requirement?",
@@ -223,6 +226,7 @@
     },
     "cert": "CCAO-F",
     "domain": "task-prompting",
+    "skill": "prompt-diagnosis",
     "type": "multi",
     "stem": {
       "en": "A team's Claude-drafted customer replies have improved after several prompt changes, but the team leader wants to know which change actually helped.\n\nWhich two practices make that clear? (Choose two.) Each correct answer presents part of the solution.",
@@ -293,6 +297,7 @@
     },
     "cert": "CCAO-F",
     "domain": "responsible-governance",
+    "skill": "data-protection",
     "type": "single",
     "stem": {
       "en": "A coordinator on a Team plan built a Project whose knowledge includes an unreleased merger timeline that leadership shared with only a six-person working group. The whole group needs access. How should the coordinator share it?",
@@ -361,6 +366,7 @@
     },
     "cert": "CCAO-F",
     "domain": "capability-selection",
+    "skill": "capability-selection",
     "type": "single",
     "stem": {
       "en": "A manager asks Claude to summarize a quarterly facilities report uploaded as a Word document. The key figures appear only in charts inserted as images, and Claude's summary includes none of them. What should the manager do?",
@@ -431,6 +437,7 @@
     },
     "cert": "CCAO-F",
     "domain": "responsible-governance",
+    "skill": "use-case-appropriateness",
     "type": "single",
     "stem": {
       "en": "A team leader in a government agency is considering tasks to hand to Claude.\n\nWhich task is an appropriate use?",
@@ -489,6 +496,7 @@
     },
     "cert": "CCAO-F",
     "domain": "output-quality",
+    "skill": "hallucination-verification",
     "type": "single",
     "stem": {
       "en": "A manager asks Claude, \"Our in-house training plan is clearly stronger, right? Compare it with the vendor course.\" Claude agrees firmly and gives several reasons. The manager owes leadership a fair comparison. What should the manager do first?",
@@ -553,6 +561,7 @@
     },
     "cert": "CCAO-F",
     "domain": "output-quality",
+    "skill": "hallucination-verification",
     "type": "multi",
     "stem": {
       "en": "A team uses Claude Research to judge whether customers are shifting toward subscription pricing. The sources include a vendor survey, two analyst reports with different customer populations, and the company's own sales notes from the last two quarters.\n\nWhich two validation actions are MOST appropriate? (Select two)",
@@ -636,6 +645,7 @@
     },
     "cert": "CCAO-F",
     "domain": "task-prompting",
+    "skill": "prompt-construction",
     "type": "multi",
     "stem": {
       "en": "A procurement specialist asks Claude to compare three supplier bids. Claude ranks them by price alone and gives no reasons. Which TWO prompt changes best fix this? (Select TWO.)",
@@ -709,6 +719,7 @@
     },
     "cert": "CCAO-F",
     "domain": "output-quality",
+    "skill": "hallucination-verification",
     "type": "single",
     "stem": {
       "en": "A practice manager at a veterinary hospital pastes her own notes into Claude and asks for an agenda for Thursday's internal staff meeting: five topics, each with a time slot and a named lead. She compares the agenda with her notes. Every topic, time slot, and lead matches, and the slots total the planned 45 minutes. Claude shortened two topic titles without changing their meaning. How should she treat the agenda?",
@@ -773,6 +784,7 @@
     },
     "cert": "CCAO-F",
     "domain": "output-quality",
+    "skill": "hallucination-verification",
     "type": "single",
     "stem": {
       "en": "Claude recommends consolidating regional support teams into one hub. The cited evidence is accurate, but the reasoning ignores required language coverage, transition capacity, and service continuity during the move. Leadership needs a recommendation it can defend, not just persuasive wording.\n\nWhich action is BEST?",
@@ -845,6 +857,7 @@
     },
     "cert": "CCAO-F",
     "domain": "config-knowledge",
+    "skill": "project-configuration",
     "type": "single",
     "stem": {
       "en": "A training cooperative has a Skill that packages its workshop-design procedure. Its approved teaching manual and output standards are separate references.\n\nWhich configuration best combines that Skill with a recurring Claude Project?",
@@ -917,6 +930,7 @@
     },
     "cert": "CCAO-F",
     "domain": "responsible-governance",
+    "skill": "data-protection",
     "type": "single",
     "stem": {
       "en": "A bid coordinator on a Claude Team plan builds a Project holding confidential bid pricing documents. Company policy says bid pricing must be visible only to the named bid team. How should the coordinator share the Project?",
@@ -989,6 +1003,7 @@
     },
     "cert": "CCAO-F",
     "domain": "task-prompting",
+    "skill": "prompt-construction",
     "type": "single",
     "stem": {
       "en": "Claude produced a detailed network-outage analysis for engineers, including internal system names and a security weakness that is still being fixed. A communications specialist needs a customer update covering impact, restoration status, and next steps.\n\nWhat should the specialist request?",
@@ -1061,6 +1076,7 @@
     },
     "cert": "CCAO-F",
     "domain": "output-quality",
+    "skill": "hallucination-verification",
     "type": "single",
     "stem": {
       "en": "A Claude-drafted event brief may contain a hallucination, but the reviewer has not yet identified the exact unsupported statement. The draft has not been shared.\n\nWhat should the reviewer do first?",
@@ -1133,6 +1149,7 @@
     },
     "cert": "CCAO-F",
     "domain": "output-quality",
+    "skill": "fitness-for-purpose",
     "type": "single",
     "stem": {
       "en": "A library team wants a sustainable feedback process for its recurring Claude-assisted community updates.\n\nWhich practice best supports improvement over time?",
@@ -1205,6 +1222,7 @@
     },
     "cert": "CCAO-F",
     "domain": "workflow-design",
+    "skill": "repeatable-workflows",
     "type": "single",
     "stem": {
       "en": "A volunteer manager at a city museum uploads the weekly roster to Claude, which drafts a shift reminder for each of 60 volunteers. No connectors are enabled on the museum's account, so she copies the drafts into the museum's email system herself. In one trial, Claude's reply ended with \"I have sent the reminders to all volunteers.\" The director, who has little AI experience, asks whether reminders now go out automatically. Which explanation should the manager give?",
@@ -1274,6 +1292,7 @@
     },
     "cert": "CCAO-F",
     "domain": "output-quality",
+    "skill": "hallucination-verification",
     "type": "single",
     "stem": {
       "en": "A benefits coordinator at a school district uploads the 140-page health plan document and asks Claude to answer twenty common employee questions for an enrollment FAQ. She checks the first five answers. Four match the document, but one states a 60-day waiting period for new hires, and the document does not mention a waiting period. The FAQ goes to 900 employees next week. Which approach should the coordinator use for the fifteen answers she has not checked?",
@@ -1338,6 +1357,7 @@
     },
     "cert": "CCAO-F",
     "domain": "output-quality",
+    "skill": "output-adaptation",
     "type": "multi",
     "stem": {
       "en": "A people operations lead at a commercial landscaping company asks Claude to turn the approved parental-leave policy into an employee guide. Claude answers with one long chat reply. She has checked every rule in it against the policy, but the wording is formal and legal in style. The guide will go to all 240 employees as a standalone document, and HR will revise it each year. Which two actions best prepare the guide for that use? (Select TWO.)",
@@ -1414,6 +1434,7 @@
     },
     "cert": "CCAO-F",
     "domain": "capability-selection",
+    "skill": "context-memory",
     "type": "single",
     "stem": {
       "en": "A communications lead at a credit union spent the morning in one long chat, using Sonnet, to finish the annual member report. The report is now approved and saved on the shared drive. In the same chat, she asks Claude to plan a staff picnic. The picnic plan comes back in the report's formal tone and repeats two loan figures from the report. Which action should she take next?",
@@ -1482,6 +1503,7 @@
     },
     "cert": "CCAO-F",
     "domain": "task-prompting",
+    "skill": "prompt-construction",
     "type": "single",
     "stem": {
       "en": "A marketing associate needs fresh campaign concepts during a team ideation session this morning, and evidence-backed market claims for the final brief due next week. The first attempt at both produced cautious concepts and unsourced statistics.\n\nWhich prompting strategy BEST matches the two task types?",
@@ -1554,6 +1576,7 @@
     },
     "cert": "CCAO-F",
     "domain": "responsible-governance",
+    "skill": "data-protection",
     "type": "multi",
     "stem": {
       "en": "An operations team wants Claude to analyze two years of incident reports that include employee names, medical details, precise locations, and equipment failures. The analysis needs only failure patterns and corrective actions, and some site teams have fewer than five people.\n\nWhich two actions are MOST appropriate? (Select two)",
@@ -1638,6 +1661,7 @@
     },
     "cert": "CCAO-F",
     "domain": "output-quality",
+    "skill": "fitness-for-purpose",
     "type": "single",
     "stem": {
       "en": "An analyst is reviewing a Claude-generated tourism brief before sharing it with a planning committee.\n\nWhich action best applies the AI Fluency Framework Discernment competency?",
@@ -1710,6 +1734,7 @@
     },
     "cert": "CCAO-F",
     "domain": "task-prompting",
+    "skill": "task-decomposition",
     "type": "multi",
     "stem": {
       "en": "An associate uses Claude for quick email rewrites and for a complex vendor analysis. The analysis needs a comparison table, which the associate wants to check before Claude drafts the recommendation memo from it. Which TWO statements about splitting this work into steps are accurate? (Select TWO.)",

@@ -20,12 +20,15 @@ const lessonSlugs = new Set(LESSONS.map((l) => l.slug));
 if (lessonSlugs.size !== LESSONS.length) errors.push("bài học: có slug bị trùng");
 const termIds = new Set(GLOSSARY.map((t) => t.id));
 const ccaoDomains = new Set(CERTS[0].domains.map((d) => d.id));
+const ccaoSkills = new Set(CERTS[0].domains.flatMap((d) => (d.skills ?? []).map((s) => s.id)));
 for (const p of CONFUSABLE_PAIRS) {
   for (const id of [p.a, p.b]) if (!termIds.has(id)) errors.push(`thuật ngữ dễ nhầm: "${id}" không có trong bảng thuật ngữ`);
   if (p.a === p.b) errors.push(`thuật ngữ dễ nhầm: cặp "${p.a}" trùng chính nó`);
 }
 for (const l of LESSONS) {
   if (!ccaoDomains.has(l.domain)) errors.push(`bài ${l.slug}: domain "${l.domain}" không có trong CCAO-F`);
+  if (!l.skills?.length) errors.push(`bài ${l.slug}: thiếu skills (kỹ năng chính thức)`);
+  for (const s of l.skills ?? []) if (!ccaoSkills.has(s)) errors.push(`bài ${l.slug}: kỹ năng "${s}" không có trong CCAO-F`);
   for (const t of l.terms) if (!termIds.has(t)) errors.push(`bài ${l.slug}: thuật ngữ "${t}" không có trong bảng thuật ngữ`);
   if (!l.sources.length) errors.push(`bài ${l.slug}: thiếu tài liệu chính thức`);
   const d = l.depth;
@@ -166,6 +169,11 @@ for (const { file, certSlug, kind, domain: fileDomain, range } of files) {
     else ids.add(q.id);
     if (q.cert !== expectedCert) err(`cert là ${q.cert}, nhưng file thuộc ${expectedCert}`);
     if (cert && !cert.domains.some((d) => d.id === q.domain)) err(`domain "${q.domain}" chưa khai báo cho ${expectedCert}`);
+    const domainSkills = cert?.domains.find((d) => d.id === q.domain)?.skills;
+    if (domainSkills?.length) {
+      if (!q.skill) err("thiếu skill (kỹ năng chính thức của domain)");
+      else if (!domainSkills.some((s) => s.id === q.skill)) err(`skill "${q.skill}" không thuộc domain ${q.domain}`);
+    } else if (q.skill) err(`skill "${q.skill}": domain ${q.domain} chưa khai báo kỹ năng`);
     if (fileDomain && q.domain !== fileDomain) err(`domain là "${q.domain}" nhưng nằm trong file ${fileDomain}.json`);
     for (const s of q.sources ?? []) if (!s.title || !/^https:\/\//.test(s.url)) err(`source không hợp lệ: ${s.url}`);
     if (!q.stem?.en || !q.stem?.vi) err("stem thiếu en hoặc vi");

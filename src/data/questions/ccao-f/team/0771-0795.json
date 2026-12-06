@@ -11,6 +11,7 @@
     },
     "cert": "CCAO-F",
     "domain": "task-prompting",
+    "skill": "prompt-diagnosis",
     "type": "single",
     "stem": {
       "en": "A grants officer asked Claude to rewrite a funding application summary. The draft is accurate, but the tone is too informal and it omits the project's $240,000 budget.\n\nWhich follow-up prompt best reflects effective iteration?",
@@ -70,6 +71,7 @@
     },
     "cert": "CCAO-F",
     "domain": "config-knowledge",
+    "skill": "persistent-instructions",
     "type": "single",
     "stem": {
       "en": "A managing editor at a trade magazine shares a Project that four freelance writers use to draft product review summaries. The Project instructions say \"Follow the house style guide for headings, product names, and ratings.\" The guide is a 12-page PDF that the editor emailed to the writers last year, and the Project's knowledge holds only the editorial calendar. Since launch, headings vary and ratings appear on different scales. Which change should the editor make?",
@@ -138,6 +140,7 @@
     },
     "cert": "CCAO-F",
     "domain": "task-prompting",
+    "skill": "prompt-construction",
     "type": "single",
     "stem": {
       "en": "A business analyst must explain a drop in customer renewals. The work involves listing possible causes, checking them against eighteen months of account data and twelve interview transcripts, and drafting a short recommendation for the sales director.\n\nWhich prompting approach BEST fits the task?",
@@ -210,6 +213,7 @@
     },
     "cert": "CCAO-F",
     "domain": "capability-selection",
+    "skill": "capability-selection",
     "type": "single",
     "stem": {
       "en": "A marketing coordinator at a regional credit union is completing a sponsorship request that is due in 20 minutes. She needs two current details about a state small-business expo: the exhibitor registration deadline and the booth fee, both posted on the organizer's event page. The request is a one-time task. Web search and research are both available to her, and she will open any cited page before submitting. Which approach best fits this task?",
@@ -282,6 +286,7 @@
     },
     "cert": "CCAO-F",
     "domain": "output-quality",
+    "skill": "fitness-for-purpose",
     "type": "single",
     "stem": {
       "en": "A volunteer coordinator at a public library system uploads the 25-page volunteer handbook and asks Claude for a one-page welcome sheet for first-day volunteers, in plain words, ordered by what they do first. She checks the draft against the handbook: every detail matches, and every topic she wanted is included. The draft runs two pages, follows the handbook's chapter order, and uses several staff-only abbreviations. What should the coordinator do next?",
@@ -346,6 +351,7 @@
     },
     "cert": "CCAO-F",
     "domain": "task-prompting",
+    "skill": "prompt-diagnosis",
     "type": "single",
     "stem": {
       "en": "A grant writer supplied source material and requirements in a chat and refined a proposal draft with Claude until it was approved. The manager now also wants to see a completely different structure. What is the most effective next step?",
@@ -418,6 +424,7 @@
     },
     "cert": "CCAO-F",
     "domain": "config-knowledge",
+    "skill": "project-configuration",
     "type": "single",
     "stem": {
       "en": "A consultant supports two unrelated community organizations through separate Claude Projects. Each engagement has confidential reference material.\n\nWhich setup best supports separation of their work contexts?",
@@ -490,6 +497,7 @@
     },
     "cert": "CCAO-F",
     "domain": "capability-selection",
+    "skill": "capability-selection",
     "type": "multi",
     "stem": {
       "en": "A consultant must investigate recent regulatory changes affecting a client, cite the sources behind each finding, and prepare a structured impact matrix that the consultant can refine and share before a client workshop next week.\n\nWhich two Claude capabilities should the consultant use? (Select two)",
@@ -573,6 +581,7 @@
     },
     "cert": "CCAO-F",
     "domain": "config-knowledge",
+    "skill": "connector-knowledge",
     "type": "single",
     "stem": {
       "en": "A shared Project for weekly steering updates holds uploaded copies of status documents that owners keep editing in Google Drive. Updates often quote figures that were later corrected in Drive, because the uploaded copies are refreshed only occasionally.\n\nWhich change BEST addresses the problem?",
@@ -647,6 +656,7 @@
     },
     "cert": "CCAO-F",
     "domain": "responsible-governance",
+    "skill": "data-protection",
     "type": "single",
     "stem": {
       "en": "A team will use Claude with Google Drive and a support mailbox to prepare weekly customer-issue summaries. The same drive also holds executive folders and HR files that the workflow must never reach.\n\nWhich is the correct order of steps for setting up the connectors?",
@@ -738,6 +748,7 @@
     },
     "cert": "CCAO-F",
     "domain": "task-prompting",
+    "skill": "prompt-construction",
     "type": "single",
     "stem": {
       "en": "You are a marketing coordinator adapting a Claude-drafted internal product briefing into a customer-facing article.\n\nWhich is the correct order of steps?",
@@ -814,6 +825,7 @@
     },
     "cert": "CCAO-F",
     "domain": "capability-selection",
+    "skill": "capability-selection",
     "type": "single",
     "stem": {
       "en": "A transit planner must report on how other cities ran fare-free bus pilot programs over the past two years. The report needs findings drawn from many current sources, with each source listed for reviewers. Which feature fits this task?",
@@ -881,6 +893,7 @@
     },
     "cert": "CCAO-F",
     "domain": "responsible-governance",
+    "skill": "use-case-appropriateness",
     "type": "single",
     "stem": {
       "en": "An operations team uses Claude Cowork to update shared files and draft outbound messages. Some tasks can delete records or send communications to customers, and the team wants to keep its efficiency gains without losing control.\n\nWhich control is MOST appropriate?",
@@ -953,6 +966,7 @@
     },
     "cert": "CCAO-F",
     "domain": "output-quality",
+    "skill": "hallucination-verification",
     "type": "single",
     "stem": {
       "en": "Claude produces a detailed technical report on a network outage. A communications specialist must prepare a short update for the board, which wants business impact, current response status, and the decisions it needs to make.\n\nWhat should the specialist request?",
@@ -1025,6 +1039,7 @@
     },
     "cert": "CCAO-F",
     "domain": "task-prompting",
+    "skill": "prompt-diagnosis",
     "type": "single",
     "stem": {
       "en": "A librarian asks Claude to draft a monthly newsletter from her notes. The structure, tone, and length are right, but the events section comes back as dense paragraphs that are hard to scan. What should she do next?",
@@ -1093,6 +1108,7 @@
     },
     "cert": "CCAO-F",
     "domain": "capability-selection",
+    "skill": "model-effort",
     "type": "single",
     "stem": {
       "en": "A content team generates 500 product descriptions each week from structured specifications. In testing, both Sonnet and Haiku met the approved quality threshold, and Haiku was faster and cheaper. The workflow will run continuously at high volume.\n\nWhich production choice is BEST?",
@@ -1165,6 +1181,7 @@
     },
     "cert": "CCAO-F",
     "domain": "output-quality",
+    "skill": "fitness-for-purpose",
     "type": "multi",
     "stem": {
       "en": "A grants officer must choose between two Claude-drafted donor updates written from different angles. Donors called last year's updates impersonal, and leadership wants a warmer voice. Which TWO practices support a sound choice? (Select TWO.)",
@@ -1238,6 +1255,7 @@
     },
     "cert": "CCAO-F",
     "domain": "task-prompting",
+    "skill": "prompt-diagnosis",
     "type": "multi",
     "stem": {
       "en": "A museum coordinator asks Claude to draft a one-time donor update about a finished renovation. The draft is well written but answers a different question than she needed. Which TWO responses best fix this? (Select TWO.)",
@@ -1311,6 +1329,7 @@
     },
     "cert": "CCAO-F",
     "domain": "capability-selection",
+    "skill": "capability-selection",
     "type": "single",
     "stem": {
       "en": "A policy analyst has two tasks today: confirming the effective date of one regulation announced last week, and preparing a cited overview of how twelve countries regulate the same activity. The analyst wants each task done with the most suitable Claude feature.\n\nWhich approach is BEST?",
@@ -1383,6 +1402,7 @@
     },
     "cert": "CCAO-F",
     "domain": "capability-selection",
+    "skill": "capability-selection",
     "type": "single",
     "stem": {
       "en": "An operations analyst has a 12,000-row CSV export of support tickets and needs average resolution times by region, a chart of monthly trends, and an Excel workbook that colleagues can open and filter. The analyst wants exact calculations rather than estimates.\n\nWhich Claude capability is the BEST fit?",
@@ -1454,6 +1474,7 @@
     },
     "cert": "CCAO-F",
     "domain": "workflow-design",
+    "skill": "delegation-redesign",
     "type": "multi",
     "stem": {
       "en": "An operations team wants Claude to evaluate a delayed vendor-onboarding process and recommend improvements. Records come from four departments, and each team blames a different stage for the delays. Leaders want recommendations grounded in a current-state view that every team accepts.\n\nWhich two steps should be completed first? (Select two)",
@@ -1537,6 +1558,7 @@
     },
     "cert": "CCAO-F",
     "domain": "responsible-governance",
+    "skill": "use-case-appropriateness",
     "type": "single",
     "stem": {
       "en": "A logistics planner at a freight forwarding company finds a custom Skill on a public forum that turns daily shipment status notes into a weekly customer summary. The publisher is known only by a forum username, and the post has dozens of positive replies. The planner's Claude account uses a Google Drive connector that can open customer contracts and rate sheets. The company's IT security team reviews new software on request. Which action should the planner take?",
@@ -1601,6 +1623,7 @@
     },
     "cert": "CCAO-F",
     "domain": "output-quality",
+    "skill": "hallucination-verification",
     "type": "single",
     "stem": {
       "en": "An HR generalist at a furniture manufacturer is writing a records handout that will set the shredding schedule for old payroll files. With web search off, she asks Claude how long her state requires employers to keep payroll records. Claude answers four years. She asks how confident it is, and Claude says very confident. A new chat gives the same answer. Which action should the generalist take before the handout sets the schedule?",
@@ -1669,6 +1692,7 @@
     },
     "cert": "CCAO-F",
     "domain": "workflow-design",
+    "skill": "delegation-redesign",
     "type": "single",
     "stem": {
       "en": "A credit union is using Claude to redesign how it handles member fee-waiver requests. Company policy makes a named employee accountable for every waiver outcome. Which step of the redesigned workflow should remain human-retained?",
@@ -1733,6 +1757,7 @@
     },
     "cert": "CCAO-F",
     "domain": "capability-selection",
+    "skill": "model-effort",
     "type": "single",
     "stem": {
       "en": "A claims team at an insurer must summarize 300 routine claims and also analyze 20 disputed claims, where several policy terms conflict and a subtle misreading is costly. Which assignment of the Haiku, Sonnet, and Opus tiers fits?",

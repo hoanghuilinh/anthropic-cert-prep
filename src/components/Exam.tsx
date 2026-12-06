@@ -112,8 +112,8 @@ export function Exam({ cert, questions }: { cert: Cert; questions: QuestionMeta[
 
   const start = async () => {
     const p = EXAM_PRESETS.find((x) => x.id === preset)!;
-    // Như thi thật: đề thật chỉ có trắc nghiệm theo tình huống, bỏ câu sắp xếp thứ tự.
-    const base = strict ? pool.filter((q) => !q.ordering) : pool;
+    // Đề thật chỉ có trắc nghiệm theo tình huống: Đề đầy đủ và chế độ Như thi thật bỏ câu sắp xếp thứ tự.
+    const base = strict || p.id === "full" ? pool.filter((q) => !q.ordering) : pool;
     let picked: QuestionMeta[];
     if (p.id === "weak") {
       const plan = weakPlan(cert.domains, base, last);
@@ -266,7 +266,8 @@ export function Exam({ cert, questions }: { cert: Cert; questions: QuestionMeta[
         <ul className="m-0 flex list-disc flex-col gap-1 pl-5 text-sm text-muted-foreground">
           <li>
             Đề đầy đủ giống đề thật CCAO-F (từ 7/12/2026): 70 câu trong 120 phút, trong đó 10 câu thử nghiệm không
-            tính điểm. Bạn không biết câu nào không tính cho tới khi nộp bài, nên hãy làm hết mọi câu.
+            tính điểm. Bạn không biết câu nào không tính cho tới khi nộp bài, nên hãy làm hết mọi câu. Đề đầy đủ không
+            có câu sắp xếp thứ tự (đề thật chỉ có trắc nghiệm theo tình huống).
           </li>
           <li>Câu hỏi chọn ngẫu nhiên, chia theo tỷ lệ 6 domain trong exam guide chính thức; thứ tự đáp án cũng được xáo.</li>
           <li>

@@ -9,6 +9,7 @@
     },
     "cert": "CCAO-F",
     "domain": "responsible-governance",
+    "skill": "data-protection",
     "type": "single",
     "stem": {
       "en": "A customer support analyst at a regional water utility wants to use code-executed analysis to count how many customers contacted support three or more times last quarter. The 9,400-row export has one row per contact, with the customer's name, account number, contact date, issue category, and resolution time. Company policy allows AI analysis of customer data only after direct identifiers are removed. Which approach meets the policy and still answers the analyst's question?",
@@ -78,6 +79,7 @@
     },
     "cert": "CCAO-F",
     "domain": "capability-selection",
+    "skill": "capability-selection",
     "type": "single",
     "stem": {
       "en": "A team must share a decision log with dates, owners, alternatives considered, final choices, and links to supporting evidence. Stakeholders across three departments need to filter entries by owner and update each decision's status over the coming months.\n\nWhich output is MOST appropriate?",
@@ -150,6 +152,7 @@
     },
     "cert": "CCAO-F",
     "domain": "task-prompting",
+    "skill": "prompt-construction",
     "type": "multi",
     "stem": {
       "en": "A membership coordinator at a natural history museum is writing a spring renewal letter in a Project that holds the museum's style guide. In one chat, she asks for eight campaign themes and requires each to use only approved phrases and the style guide's wording rules; the themes come back nearly identical. Her director approves one. In a new Project chat, she types only \"Write the 150-word renewal letter\", and the draft is built on a theme the director did not approve. Which two changes should the coordinator make on the next attempt? (Select TWO.)",
@@ -230,6 +233,7 @@
     },
     "cert": "CCAO-F",
     "domain": "output-quality",
+    "skill": "fitness-for-purpose",
     "type": "single",
     "stem": {
       "en": "Claude found recurring complaint patterns about a service partner and recommended suspension. Leaders must decide within a week, the evidence is incomplete, and the contract sets specific obligations. They want the findings in a form they can check quickly before deciding.\n\nHow should the operations lead present the findings?",
@@ -302,6 +306,7 @@
     },
     "cert": "CCAO-F",
     "domain": "capability-selection",
+    "skill": "model-effort",
     "type": "multi",
     "stem": {
       "en": "A planning analyst has access to Claude's long-context capabilities and an approved calculation tool.\n\nWhich two assignments genuinely call for the named capability, rather than invoking it unnecessarily for a simple language task? (Select two)",
@@ -385,6 +390,7 @@
     },
     "cert": "CCAO-F",
     "domain": "output-quality",
+    "skill": "output-adaptation",
     "type": "single",
     "stem": {
       "en": "A facilities coordinator is using Claude to design an internal room-booking form for her office. She has a rough idea of what staff need but cannot predict which fields they will actually fill in. How should she develop the form with Claude?",
@@ -451,6 +457,7 @@
     },
     "cert": "CCAO-F",
     "domain": "task-prompting",
+    "skill": "prompt-construction",
     "type": "multi",
     "stem": {
       "en": "An education coordinator wants Claude's help turning 80 free-text survey comments into something useful for a staff meeting.\n\nWhich two outputs are appropriate for the purpose? (Choose two.) Each correct answer presents a complete solution.",
@@ -521,6 +528,7 @@
     },
     "cert": "CCAO-F",
     "domain": "output-quality",
+    "skill": "hallucination-verification",
     "type": "single",
     "stem": {
       "en": "A parks coordinator is planning a new equipment-reservation service. Staff have collected user interviews and documented the existing process.\n\nWhich use of Claude best supports requirements analysis?",
@@ -593,6 +601,7 @@
     },
     "cert": "CCAO-F",
     "domain": "task-prompting",
+    "skill": "prompt-construction",
     "type": "multi",
     "stem": {
       "en": "An administrator at a community arts trust is reviewing how staff prompt Claude for different tasks. The team develops festival names, explores new audiences, summarizes informal volunteer feedback, compares supplier contracts with an approved clause library, and prepares grant reports with mandatory fields.\n\nWhich two approaches appropriately match the prompting strategy to the task? (Select two)",
@@ -676,6 +685,7 @@
     },
     "cert": "CCAO-F",
     "domain": "workflow-design",
+    "skill": "delegation-redesign",
     "type": "single",
     "stem": {
       "en": "A facilities manager is planning a hybrid-office schedule recommendation. She has already collected 300 staff survey comments and the current attendance policy document. Leadership will choose the final option based on its own risk tolerance. Where does Claude add the most value in this planning work?",
@@ -744,6 +754,7 @@
     },
     "cert": "CCAO-F",
     "domain": "output-quality",
+    "skill": "fitness-for-purpose",
     "type": "single",
     "stem": {
       "en": "A project manager wants to know whether Claude can turn meeting notes into action registers organization-wide. Notes range from typed minutes to rough bullets with no owners named, and leadership decides on rollout in one month.\n\nWhich approach gives the most reliable evidence?",
@@ -816,6 +827,7 @@
     },
     "cert": "CCAO-F",
     "domain": "workflow-design",
+    "skill": "repeatable-workflows",
     "type": "multi",
     "stem": {
       "en": "A consulting team wants to shorten a recurring research workflow. Today it checks sources, records uncertainties, obtains expert approval, and then writes a client brief, and each analyst sets up the research questions from scratch every cycle.\n\nWhich two changes improve efficiency without weakening quality? (Select two)",
@@ -906,6 +918,7 @@
     },
     "cert": "CCAO-F",
     "domain": "workflow-design",
+    "skill": "delegation-redesign",
     "type": "single",
     "stem": {
       "en": "You are an operations analyst using Claude to improve a slow purchase-order approval process. Which is the correct order of steps?",
@@ -981,6 +994,7 @@
     },
     "cert": "CCAO-F",
     "domain": "responsible-governance",
+    "skill": "data-protection",
     "type": "multi",
     "stem": {
       "en": "A team wants Claude to prepare weekly recruitment summaries from a hiring mailbox and a shared candidate folder. The workflow must not reach executive mail, unrelated employee files, or compensation planning, and folder ownership changes often.\n\nWhich two configuration actions are MOST appropriate? (Select two)",
@@ -1064,6 +1078,7 @@
     },
     "cert": "CCAO-F",
     "domain": "capability-selection",
+    "skill": "model-effort",
     "type": "single",
     "stem": {
       "en": "A training manager at a freight company has uploaded course budgets, attendance records, and legal training rules to one chat. With Sonnet at the Low effort level, Claude built a summary table that she has checked. Two tasks remain. First, she must recommend to the HR director which two courses to cut, where the budget, the legal rules, and the attendance records conflict. Second, she must reword twelve short course descriptions to fit a fixed template. She wants to use as little of her plan's usage as possible. Which approach to the settings best fits the remaining work?",
@@ -1135,6 +1150,7 @@
     },
     "cert": "CCAO-F",
     "domain": "task-prompting",
+    "skill": "prompt-construction",
     "type": "single",
     "stem": {
       "en": "A recruitment coordinator asked Claude to \"review this position description\" and received a general comment on readability. She wanted specific gaps against the selection criteria. What is the most likely root cause?",
@@ -1194,6 +1210,7 @@
     },
     "cert": "CCAO-F",
     "domain": "task-prompting",
+    "skill": "prompt-construction",
     "type": "single",
     "stem": {
       "en": "A researcher has notes from twelve customer interviews with repeated themes, supporting quotations, unresolved questions, and individual follow-up requests. The product team needs to act on the findings at next week's planning review.\n\nWhich instruction will BEST organize the notes for follow-up?",
@@ -1266,6 +1283,7 @@
     },
     "cert": "CCAO-F",
     "domain": "config-knowledge",
+    "skill": "connector-knowledge",
     "type": "single",
     "stem": {
       "en": "An associate uses the Gmail connector to find a vendor's email and asks Claude to summarize the proposal attached to that email. Claude names the attached PDF but says the file's contents cannot be read. What should the associate do next?",
@@ -1338,6 +1356,7 @@
     },
     "cert": "CCAO-F",
     "domain": "config-knowledge",
+    "skill": "config-lifecycle",
     "type": "single",
     "stem": {
       "en": "A senior account manager at a public relations agency keeps one Project per client, each holding that client's brand guide and tone rules. Every recap of media coverage must follow the same eight-step agency procedure and layout. She pasted the procedure into each Project's instructions, and after several edits the copies no longer match. She also writes recaps for prospective clients in standalone chats. Which change should she make?",
@@ -1406,6 +1425,7 @@
     },
     "cert": "CCAO-F",
     "domain": "task-prompting",
+    "skill": "prompt-construction",
     "type": "multi",
     "stem": {
       "en": "Claude drafts a welcome message for first-time library volunteers. The draft contains the necessary facts but sounds too promotional and gives much more detail than the coordinators want.\n\nWhich two refinements directly address these problems? (Select two)",
@@ -1489,6 +1509,7 @@
     },
     "cert": "CCAO-F",
     "domain": "capability-selection",
+    "skill": "capability-selection",
     "type": "single",
     "stem": {
       "en": "A membership analyst at a public radio station needs exact pledge totals for five giving levels for tomorrow's board finance report. She pasted 640 rows of pledge amounts (no donor names) into a chat with Sonnet at its default effort level. Claude listed the totals in its written reply and did not run an analysis on a file. Two of the five totals differ slightly from the totals in the station's accounting system. Which change should the analyst make next?",
@@ -1557,6 +1578,7 @@
     },
     "cert": "CCAO-F",
     "domain": "workflow-design",
+    "skill": "repeatable-workflows",
     "type": "single",
     "stem": {
       "en": "An operations team spends two days each week producing a fulfillment report. Staff export the same data twice, reconcile inconsistent labels, copy results into three templates, and rewrite similar commentary each time.\n\nWhat should the team analyze FIRST?",
@@ -1629,6 +1651,7 @@
     },
     "cert": "CCAO-F",
     "domain": "responsible-governance",
+    "skill": "policy-diligence",
     "type": "single",
     "stem": {
       "en": "A consultant wants to analyze client interview transcripts with Claude. A new clause in the client contract and a local privacy rule may restrict this processing, and the client's own guidance on the question contradicts itself.\n\nWhat should the consultant do?",
@@ -1702,6 +1725,7 @@
     },
     "cert": "CCAO-F",
     "domain": "capability-selection",
+    "skill": "context-memory",
     "type": "single",
     "stem": {
       "en": "A sales operations manager at a furniture maker runs quarterly distributor reviews in a Project. Its knowledge holds the scoring template, and its memory holds each distributor's contacts and past ratings. She now wants to draft a what-if assessment of ending one distributor's contract. The draft needs the scoring template, must add nothing to memory, and must stay in her chat list so she can continue it next week. Which approach best fits these needs?",
@@ -1771,6 +1795,7 @@
     },
     "cert": "CCAO-F",
     "domain": "task-prompting",
+    "skill": "prompt-diagnosis",
     "type": "single",
     "stem": {
       "en": "A training coordinator at a credit union uses Claude to draft a 150-word intranet notice about a new expense-reporting course. Her prompt named the audience, the enrollment deadline, and the tone. After four rounds, the facts, length, and tone are correct. Rounds three and four both asked for a more direct closing sentence, but each changed only a few words, and the sentence still differs from the wording she wants. Which next step is most appropriate?",

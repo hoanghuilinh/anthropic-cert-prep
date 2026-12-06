@@ -29,7 +29,7 @@ Dành cho một phiên Claude Code mới (máy khác hoặc tài khoản khác),
 ## 1a. Phiên 2026-12-06 (cuối ngày): theo exam guide chính thức
 
 - **Nguyên tắc:** mọi thông tin về kỳ thi lấy từ exam guide chính thức; tóm tắt, link PDF và lịch sử ở `docs/exam-guide-ccao-f.md`. Trước đó app tự đặt đề 40 câu / 50 phút và 7 domain ước lượng: đã sửa.
-- **6 domain chính thức v1.1** (`src/data/certs.ts`, kèm 18 kỹ năng): 1228 câu, 29 bài học, 53 thuật ngữ đã gán lại; cách chuyển ghi trong `docs/exam-guide-ccao-f.md`. Câu AI nằm ở `ai/<domain mới>.json`; slug bài học giữ tiền tố cũ (validator không còn bắt slug trùng domain).
+- **6 domain chính thức v1.1** (`src/data/certs.ts`, kèm 21 kỹ năng): 1228 câu, 29 bài học, 53 thuật ngữ đã gán lại; cách chuyển ghi trong `docs/exam-guide-ccao-f.md`. Câu AI nằm ở `ai/<domain mới>.json`; slug bài học giữ tiền tố cũ (validator không còn bắt slug trùng domain).
 - **Trang Về kỳ thi** (`/exam-info/<cert>`, `src/data/examInfo.ts`): định dạng đề, chấm điểm, domain và kỹ năng, đăng ký, quy định, thay đổi so với v1.0.
 - **Thi thử:** đề đầy đủ 70 câu / 120 phút với 10 câu không tính điểm; Đề điểm yếu; chế độ Như thi thật; nhịp làm bài, nhắc giờ; rà soát trước khi nộp; điểm quy đổi ước tính; phân tích thời gian và đổi đáp án (`time`, `first` trong `ExamSession`).
 

@@ -3,6 +3,7 @@
     "id": "ccao-f-ai-010",
     "cert": "CCAO-F",
     "domain": "workflow-design",
+    "skill": "repeatable-workflows",
     "type": "single",
     "stem": {
       "en": "Five regional teams share one Project template for customer newsletters. Each team has quietly edited the instructions, and nobody can tell which version is the approved standard. Outputs now vary by region. What is the best fix?",
@@ -62,6 +63,7 @@
     "id": "ccao-f-ai-034",
     "cert": "CCAO-F",
     "domain": "workflow-design",
+    "skill": "delegation-redesign",
     "type": "single",
     "stem": {
       "en": "A facilities team has a supervisor approve every category Claude assigns to internal maintenance requests before they reach technicians. A wrong category only delays a request slightly and is easy to reassign. The approvals take six hours a week. What is the most sensible change?",
@@ -121,6 +123,7 @@
     "id": "ccao-f-ai-035",
     "cert": "CCAO-F",
     "domain": "workflow-design",
+    "skill": "delegation-redesign",
     "type": "single",
     "stem": {
       "en": "A city transit office uses Claude's code-executed analysis to calculate ridership and operating cost for 60 bus routes and to draft a list of routes whose service could be reduced. Which division of work best reflects Delegation?",
@@ -180,6 +183,7 @@
     "id": "ccao-f-ai-036",
     "cert": "CCAO-F",
     "domain": "workflow-design",
+    "skill": "repeatable-workflows",
     "type": "single",
     "stem": {
       "en": "Four account managers on a Team plan each uploaded their own copies of the client style guide and pricing sheet into separate Projects. The copies have drifted apart, and clients notice inconsistent proposals. What is the simplest way to keep everyone aligned?",
@@ -239,6 +243,7 @@
     "id": "ccao-f-ai-061",
     "cert": "CCAO-F",
     "domain": "workflow-design",
+    "skill": "repeatable-workflows",
     "type": "single",
     "stem": {
       "en": "An operations lead is setting up a new Project for weekly supplier updates that her whole team will use. In which order should she work?",
@@ -310,6 +315,7 @@
     "id": "ccao-f-ai-099",
     "cert": "CCAO-F",
     "domain": "workflow-design",
+    "skill": "delegation-redesign",
     "type": "single",
     "stem": {
       "en": "A customer success team handles 400 renewal emails a month; a few involve contract disputes. Applying Delegation, which split of work is most sensible?",
@@ -369,6 +375,7 @@
     "id": "ccao-f-ai-102",
     "cert": "CCAO-F",
     "domain": "workflow-design",
+    "skill": "repeatable-workflows",
     "type": "single",
     "stem": {
       "en": "On a Team plan, a team lead shares the department's onboarding Project. One new colleague should be able to chat in the Project and see its knowledge, but should not change its instructions or files. What is the best way to set this up?",
@@ -432,6 +439,7 @@
     "id": "ccao-f-ai-129",
     "cert": "CCAO-F",
     "domain": "workflow-design",
+    "skill": "repeatable-workflows",
     "type": "single",
     "stem": {
       "en": "A team lead owns the Project her whole department uses for client proposals, and she has been quietly maintaining its instructions and files. She is moving to another department next week. What should she do first?",
@@ -495,6 +503,7 @@
     "id": "ccao-f-ai-149",
     "cert": "CCAO-F",
     "domain": "workflow-design",
+    "skill": "delegation-redesign",
     "type": "single",
     "stem": {
       "en": "Before deciding how her team will use AI, an operations manager spends time learning what different AI tools can and cannot do, including their limits with live data and file types. In the AI Fluency Framework, which part of Delegation is this?",
@@ -557,6 +566,7 @@
     "id": "ccao-f-ai-153",
     "cert": "CCAO-F",
     "domain": "workflow-design",
+    "skill": "repeatable-workflows",
     "type": "multi",
     "stem": {
       "en": "A quality team maintains a shared Project that answers questions about manufacturing procedures. Which TWO practices best keep its knowledge reliable over time? (Choose two.)",
@@ -631,6 +641,7 @@
     "id": "ccao-f-ai-154",
     "cert": "CCAO-F",
     "domain": "workflow-design",
+    "skill": "repeatable-workflows",
     "type": "single",
     "stem": {
       "en": "On a Team plan, an HR specialist creates a Project containing salary bands and performance notes. She later discovers that it is visible to everyone in the organization. Only the three HR partners should have access. What should she do?",
@@ -694,6 +705,7 @@
     "id": "ccao-f-ai-175",
     "cert": "CCAO-F",
     "domain": "workflow-design",
+    "skill": "delegation-redesign",
     "type": "single",
     "stem": {
       "en": "A speechwriter and Claude work back and forth on a keynote: Claude suggests angles and drafts, she pushes back, and together they refine the ideas over many turns. In the AI Fluency Framework, which mode of human-AI interaction is this?",
@@ -756,6 +768,7 @@
     "id": "ccao-f-ai-224",
     "cert": "CCAO-F",
     "domain": "workflow-design",
+    "skill": "delegation-redesign",
     "type": "single",
     "stem": {
       "en": "Before starting a client analysis, a consultant checks which of her tasks Claude can handle with her current setup: it can read uploaded files, but it cannot reach the firm's billing system because no connector is set up. In the AI Fluency Framework, which competency is she mainly using?",
@@ -818,6 +831,7 @@
     "id": "ccao-f-ai-228",
     "cert": "CCAO-F",
     "domain": "workflow-design",
+    "skill": "repeatable-workflows",
     "type": "single",
     "stem": {
       "en": "An operations lead needs to update a Skill that 300 employees use for writing incident reports. In which order should she make the change?",
@@ -897,6 +911,7 @@
     "id": "ccao-f-ai-252",
     "cert": "CCAO-F",
     "domain": "workflow-design",
+    "skill": "repeatable-workflows",
     "type": "single",
     "stem": {
       "en": "Two departments each built their own \"report writing\" Skill, with different section orders and tone rules. Employees who have both turned on get inconsistent reports. What is the best fix?",
@@ -960,6 +975,7 @@
     "id": "ccao-f-ai-254",
     "cert": "CCAO-F",
     "domain": "workflow-design",
+    "skill": "repeatable-workflows",
     "type": "single",
     "stem": {
       "en": "A team's old Project has outdated files and messy instructions. The lead decides to replace it with a new Project. In which order should she do this?",
@@ -1035,6 +1051,7 @@
     "id": "ccao-f-ai-274",
     "cert": "CCAO-F",
     "domain": "workflow-design",
+    "skill": "delegation-redesign",
     "type": "single",
     "stem": {
       "en": "Before opening Claude, a city planner writes down which decision her analysis must support, what information she already has, and what a useful result would look like. In the AI Fluency Framework, which competency is she mainly showing?",
@@ -1097,6 +1114,7 @@
     "id": "ccao-f-ai-275",
     "cert": "CCAO-F",
     "domain": "workflow-design",
+    "skill": "delegation-redesign",
     "type": "single",
     "stem": {
       "en": "A researcher has Claude scan and summarize 40 articles for a first overview, while she conducts the expert interviews herself and makes the final judgments about what to recommend. In the AI Fluency Framework, which competency does this split mainly reflect?",
@@ -1159,6 +1177,7 @@
     "id": "ccao-f-ai-276",
     "cert": "CCAO-F",
     "domain": "workflow-design",
+    "skill": "repeatable-workflows",
     "type": "single",
     "stem": {
       "en": "A new analyst joins a team that keeps its reporting templates, data definitions, and instructions in a shared Project. The lead is about to email her all the files so she can upload them to her own chats. What is the better approach?",
@@ -1222,6 +1241,7 @@
     "id": "ccao-f-ai-279",
     "cert": "CCAO-F",
     "domain": "workflow-design",
+    "skill": "repeatable-workflows",
     "type": "single",
     "stem": {
       "en": "A team lead wants to delete an old Project to tidy up the workspace. Several colleagues may still use it, and some files in it exist nowhere else. What should she do first?",
@@ -1281,6 +1301,7 @@
     "id": "ccao-f-ai-299",
     "cert": "CCAO-F",
     "domain": "workflow-design",
+    "skill": "delegation-redesign",
     "type": "single",
     "stem": {
       "en": "An office manager sets Claude up to carry out a multi-step task on her computer: gather this month's invoices from a folder, check them against purchase orders, and prepare a summary, working through the steps itself while she reviews the result. In the AI Fluency Framework, which mode of human–AI interaction is this?",

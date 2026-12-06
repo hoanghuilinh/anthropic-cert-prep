@@ -5,6 +5,7 @@ export const FEATURES: Lesson[] = [
   {
     slug: "features/research-vs-web-search",
     domain: "capability-selection",
+    skills: ["capability-selection"],
     title: "Research, web search hay chat thường?",
     summary: "Chọn công cụ vừa đủ: một dữ kiện mới, một bản tổng hợp nhiều nguồn có trích dẫn, hay chỉ cần nội dung đã có.",
     keyPoints: [
@@ -41,6 +42,7 @@ export const FEATURES: Lesson[] = [
   {
     slug: "features/connectors",
     domain: "config-knowledge",
+    skills: ["connector-knowledge"],
     title: "Connector và MCP",
     summary: "Cho Claude dùng dữ liệu ở dịch vụ khác một cách có kiểm soát.",
     keyPoints: [
@@ -78,6 +80,7 @@ export const FEATURES: Lesson[] = [
   {
     slug: "features/code-execution-and-files",
     domain: "capability-selection",
+    skills: ["capability-selection"],
     title: "Code execution, tạo file và tải file lên",
     summary: "Khi cần con số chính xác hoặc một file thật để dùng tiếp, hãy để Claude chạy code hoặc tạo file.",
     keyPoints: [
@@ -115,6 +118,7 @@ export const FEATURES: Lesson[] = [
   {
     slug: "features/artifacts",
     domain: "output-quality",
+    skills: ["output-adaptation"],
     title: "Artifact",
     summary: "Khi nào kết quả nên là một artifact thay vì văn bản trong chat.",
     keyPoints: [

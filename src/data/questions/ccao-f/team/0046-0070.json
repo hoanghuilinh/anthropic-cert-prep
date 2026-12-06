@@ -9,6 +9,7 @@
     },
     "cert": "CCAO-F",
     "domain": "config-knowledge",
+    "skill": "config-lifecycle",
     "type": "single",
     "stem": {
       "en": "A long-running Claude Project for municipal event notices increasingly uses outdated terms and omits a recently required accessibility field.\n\nWhat is the most useful first corrective action?",
@@ -81,6 +82,7 @@
     },
     "cert": "CCAO-F",
     "domain": "workflow-design",
+    "skill": "delegation-redesign",
     "type": "multi",
     "stem": {
       "en": "A property management team is choosing tasks for Claude. A manager reads every tenant mailing before it goes out, except renewal letters, which the system sends automatically with no one reading them. Which TWO tasks are appropriate to give Claude? (Select TWO.)",
@@ -150,6 +152,7 @@
     },
     "cert": "CCAO-F",
     "domain": "responsible-governance",
+    "skill": "use-case-appropriateness",
     "type": "single",
     "stem": {
       "en": "An HR team wants Claude to help prepare promotion-review packets from approved performance evidence. Managers must keep responsibility for interpreting evidence, weighing context, and making promotion decisions, and the process must stay fair and reviewable.\n\nWhich design is MOST appropriate?",
@@ -222,6 +225,7 @@
     },
     "cert": "CCAO-F",
     "domain": "responsible-governance",
+    "skill": "policy-diligence",
     "type": "single",
     "stem": {
       "en": "A guest relations lead at a hotel group compares the quarter's Claude use with the company AI policy. The team's guide for its Guest Replies Project, written a year ago, tells agents to paste each complaint in full. A policy update eight weeks ago requires guest names and booking numbers to be removed before text is given to Claude. Agents still follow the guide, and no guest has complained. Which corrective action is most likely to close this gap?",
@@ -287,6 +291,7 @@
     },
     "cert": "CCAO-F",
     "domain": "config-knowledge",
+    "skill": "persistent-instructions",
     "type": "single",
     "stem": {
       "en": "Four admissions coordinators at a university share an Applicant Replies Project that has produced formal, three-paragraph drafts for five months. For two weeks, one coordinator's drafts have come back as short, casual bullet lists, while her colleagues still get the usual format. Two weeks ago she added a line to her account-wide \"Instructions for Claude\" asking for brief, casual bullets. Last month the team lead added a deadlines file to the Project knowledge. Which action should the coordinator take first?",
@@ -358,6 +363,7 @@
     },
     "cert": "CCAO-F",
     "domain": "task-prompting",
+    "skill": "task-decomposition",
     "type": "single",
     "stem": {
       "en": "You are using Claude to extract requirements for a university equipment-booking service from interview notes, a policy document, and a process diagram.\n\nWhich is the correct order of requirements-analysis steps?",
@@ -448,6 +454,7 @@
     },
     "cert": "CCAO-F",
     "domain": "config-knowledge",
+    "skill": "persistent-instructions",
     "type": "single",
     "stem": {
       "en": "A Project tells Claude to use only approved terminology, but a newer instruction says to preserve the wording of every uploaded file. Several older files contain retired terms that must not appear in customer materials, and recent drafts have been inconsistent.\n\nWhich is the correct order of steps to fix the Project?",
@@ -536,6 +543,7 @@
     },
     "cert": "CCAO-F",
     "domain": "capability-selection",
+    "skill": "model-effort",
     "type": "single",
     "stem": {
       "en": "A retailer generates 300 product descriptions each week. Most follow a fixed template from structured specifications, but about twenty premium items need nuanced positioning and careful comparison with detailed source specifications.\n\nWhich model strategy BEST balances cost and quality?",
@@ -608,6 +616,7 @@
     },
     "cert": "CCAO-F",
     "domain": "config-knowledge",
+    "skill": "project-configuration",
     "type": "single",
     "stem": {
       "en": "A community energy adviser maintains a Claude Project containing approved terminology, eligibility rules, and reference documents. The outputs still look useful, but the governing rules change periodically.\n\nHow should the adviser maintain the Project?",
@@ -680,6 +689,7 @@
     },
     "cert": "CCAO-F",
     "domain": "task-prompting",
+    "skill": "prompt-construction",
     "type": "single",
     "stem": {
       "en": "A Claude response answers four of five questions in a facilities-planning request. The prompt places all five questions in one paragraph.\n\nWhich refinement most directly improves coverage?",
@@ -754,6 +764,7 @@
     },
     "cert": "CCAO-F",
     "domain": "responsible-governance",
+    "skill": "data-protection",
     "type": "single",
     "stem": {
       "en": "A business analyst plans to use Claude to find recurring service themes in customer-support records. The records include names, account numbers, complaint details, and payment information, and the organization's data policy sets rules for each sensitivity level.\n\nWhich is the correct order of steps before the analysis begins?",
@@ -842,6 +853,7 @@
     },
     "cert": "CCAO-F",
     "domain": "output-quality",
+    "skill": "output-adaptation",
     "type": "single",
     "stem": {
       "en": "A marketing associate wants Claude to build an interactive campaign-budget calculator that colleagues can open and try separately from the conversation. The associate expects to revise it several times and wants it to stay available as a distinct deliverable.\n\nWhich Claude feature is the BEST fit?",
@@ -915,6 +927,7 @@
     },
     "cert": "CCAO-F",
     "domain": "responsible-governance",
+    "skill": "policy-diligence",
     "type": "multi",
     "stem": {
       "en": "A project lead is writing a one-page note to stakeholders about a new Claude-assisted reporting process.\n\nWhich two points belong in the note? (Choose two.) Each correct answer presents part of the solution.",
@@ -986,6 +999,7 @@
     },
     "cert": "CCAO-F",
     "domain": "capability-selection",
+    "skill": "model-effort",
     "type": "single",
     "stem": {
       "en": "A community media team can choose among Haiku, Sonnet, and Opus for its approved Claude tasks. A coordinator is explaining the general trade-off between lighter models and models used for demanding reasoning.\n\nWhich explanation is most accurate?",
@@ -1060,6 +1074,7 @@
     },
     "cert": "CCAO-F",
     "domain": "output-quality",
+    "skill": "fitness-for-purpose",
     "type": "single",
     "stem": {
       "en": "You are preparing a Claude-assisted evaluation of three translation vendors. The procurement team needs comparable evidence and a defensible ranking against its agreed requirements.\n\nWhich is the correct order of vendor-evaluation steps?",
@@ -1148,6 +1163,7 @@
     },
     "cert": "CCAO-F",
     "domain": "output-quality",
+    "skill": "hallucination-verification",
     "type": "single",
     "stem": {
       "en": "A leasing coordinator at a property management company must email tenants a one-page FAQ about a parking garage renovation. Her draft prompt attaches the contractor's schedule, names tenants as the readers, and lists eight questions tenants asked during the last renovation. The schedule gives closure dates and alternate parking, but she has not checked whether it covers permit refunds or overnight access. Which addition to the prompt is most likely to produce a usable first draft?",
@@ -1217,6 +1233,7 @@
     },
     "cert": "CCAO-F",
     "domain": "capability-selection",
+    "skill": "context-memory",
     "type": "multi",
     "stem": {
       "en": "A project coordinator is working through a long Claude conversation about a community market. The discussion moves into new planning subtopics.\n\nWhich two practices help maintain a productive working state? (Select two)",
@@ -1300,6 +1317,7 @@
     },
     "cert": "CCAO-F",
     "domain": "responsible-governance",
+    "skill": "use-case-appropriateness",
     "type": "single",
     "stem": {
       "en": "A community employer uses Claude to draft interview questions for one role. Every candidate will receive the same questions in the same order.\n\nWhich review best supports fairness?",
@@ -1372,6 +1390,7 @@
     },
     "cert": "CCAO-F",
     "domain": "capability-selection",
+    "skill": "capability-selection",
     "type": "multi",
     "stem": {
       "en": "A project team is building a supply recovery plan after a major disruption. It must draw on internal incident records and agreed recovery assumptions, plus current information about suppliers whose status changes daily.\n\nWhich two workflow choices BEST support a reliable plan? (Select two)",
@@ -1456,6 +1475,7 @@
     },
     "cert": "CCAO-F",
     "domain": "task-prompting",
+    "skill": "task-decomposition",
     "type": "multi",
     "stem": {
       "en": "When a request to Claude has several parts that depend on one another, which TWO practices reflect effective task decomposition? (Select TWO.)",
@@ -1533,6 +1553,7 @@
     },
     "cert": "CCAO-F",
     "domain": "task-prompting",
+    "skill": "prompt-diagnosis",
     "type": "single",
     "stem": {
       "en": "An office manager at a group of veterinary clinics asks Claude to draft a staff handbook section on weekend on-call pay, attaching the current handbook as a style model. The owners will set the pay rate and the eligible roles at their meeting next week, and the handbook goes to staff next month. The first draft states a flat fee for all staff. After four rewordings, each draft matches the handbook's style but gives a different rate and eligibility rule. Which action should the office manager take next?",
@@ -1601,6 +1622,7 @@
     },
     "cert": "CCAO-F",
     "domain": "output-quality",
+    "skill": "hallucination-verification",
     "type": "single",
     "stem": {
       "en": "A consulting team automated recurring research summaries with Claude. Reviewers now check every minor claim sentence by sentence, yet they still occasionally miss material errors that could change a client recommendation. The team wants to cut review effort without weakening assurance.\n\nWhich redesign BEST improves efficiency and quality?",
@@ -1676,6 +1698,7 @@
     },
     "cert": "CCAO-F",
     "domain": "workflow-design",
+    "skill": "repeatable-workflows",
     "type": "single",
     "stem": {
       "en": "A team produces a monthly executive brief by gathering updates from email, shared documents, and calendar records, then reconciling conflicts and building a presentation. The process is slow but consequential, and the team is redesigning it with Claude.\n\nWhich is the correct order of steps in the redesigned workflow?",
@@ -1766,6 +1789,7 @@
     },
     "cert": "CCAO-F",
     "domain": "task-prompting",
+    "skill": "prompt-construction",
     "type": "multi",
     "stem": {
       "en": "A prompt asked for \"a summary of the attached report, the three main risks, and a recommended next step\". Claude's response contains only the summary.\n\nWhich two changes are most likely to fix the problem? (Choose two.) Each correct answer presents a complete solution.",
@@ -1836,6 +1860,7 @@
     },
     "cert": "CCAO-F",
     "domain": "config-knowledge",
+    "skill": "project-configuration",
     "type": "single",
     "stem": {
       "en": "A communications team is refining a crisis-response template with Claude over several weeks of feedback cycles. In each new chat, they re-paste the brand rules and earlier decisions. How can they make each cycle build on the last?",

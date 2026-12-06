@@ -9,6 +9,7 @@
     },
     "cert": "CCAO-F",
     "domain": "config-knowledge",
+    "skill": "project-configuration",
     "type": "single",
     "stem": {
       "en": "An education Project holds several hundred curriculum files with vague names like \"final_v2\", duplicate versions, and guidance from previous school years. Teachers mostly use it for three recurring tasks, and Claude often retrieves the wrong material for them.\n\nWhat should the Project owner do?",
@@ -81,6 +82,7 @@
     },
     "cert": "CCAO-F",
     "domain": "output-quality",
+    "skill": "hallucination-verification",
     "type": "single",
     "stem": {
       "en": "Claude's market-size estimate for a consultant's client relies on one vendor report. A regulator dataset and a trade association release give figures about 40 percent lower, and the three sources use different market definitions and years.\n\nWhat should the consultant do?",
@@ -153,6 +155,7 @@
     },
     "cert": "CCAO-F",
     "domain": "output-quality",
+    "skill": "fitness-for-purpose",
     "type": "multi",
     "stem": {
       "en": "Leadership must choose between two Claude-generated operating-model proposals. They rest on different baseline assumptions, emphasize different benefits, and present evidence at different levels of detail. Stakeholders are likely to challenge the scoring, so the selection must be comparable and defensible.\n\nWhich two actions should the evaluation team take? (Select two)",
@@ -236,6 +239,7 @@
     },
     "cert": "CCAO-F",
     "domain": "task-prompting",
+    "skill": "prompt-construction",
     "type": "multi",
     "stem": {
       "en": "A membership organization wants a structured prompt for a volunteer recruitment email.\n\nWhich two elements most directly help Claude understand the work and produce an audience-appropriate draft? (Select two)",
@@ -321,6 +325,7 @@
     },
     "cert": "CCAO-F",
     "domain": "task-prompting",
+    "skill": "prompt-diagnosis",
     "type": "single",
     "stem": {
       "en": "An education team asked Claude for a workshop plan. The structure is useful, but the activities assume advanced knowledge and ninety-minute sessions, although the audience is beginners and each session is limited to forty-five minutes.\n\nWhich is the correct order of steps for the next iteration?",
@@ -409,6 +414,7 @@
     },
     "cert": "CCAO-F",
     "domain": "output-quality",
+    "skill": "output-adaptation",
     "type": "single",
     "stem": {
       "en": "A planner pasted session details into Claude and refined a conference agenda over several feedback rounds, and it is now approved. She now wants to try a very different style while keeping the approved version available in the same chat. What is the best next step?",
@@ -477,6 +483,7 @@
     },
     "cert": "CCAO-F",
     "domain": "output-quality",
+    "skill": "review-depth",
     "type": "single",
     "stem": {
       "en": "An operations lead at a property management company has a team of five who use Claude to draft internal meeting notes, monthly owner statements showing rent collected and fees charged, and lease renewal letters to tenants. Each person now decides how carefully to check a draft after reading it. Last month an owner statement went out with a wrong fee total, and nothing in the draft had looked wrong. Which rule should the lead set so that the depth of review fits each kind of output?",
@@ -541,6 +548,7 @@
     },
     "cert": "CCAO-F",
     "domain": "config-knowledge",
+    "skill": "project-configuration",
     "type": "single",
     "stem": {
       "en": "A training manager at a dental clinic network is handing the monthly compliance training report to a colleague, who will own it afterward. The colleague can edit the shared Project that holds the instructions and reference files. The report layout comes from a custom Skill that she uploaded and shared with him and the three clinic leads who also run the report. He can use the Skill but cannot edit it, and the board now wants a new section. Which change best completes the handoff?",
@@ -609,6 +617,7 @@
     },
     "cert": "CCAO-F",
     "domain": "workflow-design",
+    "skill": "delegation-redesign",
     "type": "multi",
     "stem": {
       "en": "A development manager at a regional museum is redesigning the quarterly donor-records workflow. In a pilot, Claude's code-executed analysis listed likely duplicate records, and staff agreed with almost every match. In the proposed design, a staff assistant merges every listed record without checking it, and the donor database cannot undo a merge. Claude also drafts thank-you emails from an approved template and renewal proposals for the twelve largest donors; the staff assistant reads both quickly before they are sent. Which two changes should the manager make? (Select TWO.)",
@@ -688,6 +697,7 @@
     },
     "cert": "CCAO-F",
     "domain": "output-quality",
+    "skill": "hallucination-verification",
     "type": "single",
     "stem": {
       "en": "A project office receives a concise portfolio update drafted by Claude. It lists completed milestones and current dates but leaves out cross-project dependencies, unresolved risks, and decisions waiting on sponsors. Sponsors will use the update to set next quarter's priorities.\n\nWhich evaluation is MOST appropriate?",
@@ -762,6 +772,7 @@
     },
     "cert": "CCAO-F",
     "domain": "workflow-design",
+    "skill": "delegation-redesign",
     "type": "multi",
     "stem": {
       "en": "An HR team wants to integrate Claude into its existing position-description workflow without disrupting it.\n\nWhich two actions reflect sound integration practice? (Choose two.) Each correct answer presents part of the solution.",
@@ -834,6 +845,7 @@
     },
     "cert": "CCAO-F",
     "domain": "config-knowledge",
+    "skill": "project-configuration",
     "type": "single",
     "stem": {
       "en": "Every week, three coordinators each rebuild the same planning pack by hand: a checklist, a calendar summary, and a status note, all formatted to the same house rules. Results vary between coordinators, and the procedure rarely changes.\n\nWhich is the correct order of steps for packaging the procedure as a Skill?",
@@ -922,6 +934,7 @@
     },
     "cert": "CCAO-F",
     "domain": "task-prompting",
+    "skill": "prompt-construction",
     "type": "single",
     "stem": {
       "en": "A conference coordinator uses one unchanged Claude template for naming sessions, analyzing survey results, and drafting policy summaries.\n\nWhat feedback best addresses this habit?",
@@ -994,6 +1007,7 @@
     },
     "cert": "CCAO-F",
     "domain": "task-prompting",
+    "skill": "prompt-construction",
     "type": "single",
     "stem": {
       "en": "A purchasing lead at a hotel group attaches two linen supplier proposals and writes, \"Review these proposals for our Thursday decision meeting.\" Claude returns an accurate, well-organized summary of each proposal in turn, with figures that match the documents. She needed to know which supplier is the better choice on price per room, delivery schedule, and contract length. Which revision is most likely to produce a usable response?",
@@ -1062,6 +1076,7 @@
     },
     "cert": "CCAO-F",
     "domain": "task-prompting",
+    "skill": "prompt-construction",
     "type": "single",
     "stem": {
       "en": "A product lead at an outdoor gear maker wants name ideas for a new backpack line, and her team will narrow down the ideas at a Friday workshop. She attaches the current brand voice guide and asks for names that are one word, under eight letters, free of twelve competitor terms, and fully in line with the guide. The first response offers five similar names built on \"ridge\" and \"crest\". Which revision is most likely to give the team a useful list?",
@@ -1130,6 +1145,7 @@
     },
     "cert": "CCAO-F",
     "domain": "config-knowledge",
+    "skill": "connector-knowledge",
     "type": "single",
     "stem": {
       "en": "A consultant wants Claude to draft weekly status emails for a client process review using the Gmail connector, which the organization has approved with sending set to require user confirmation. The mailbox also holds unrelated client threads and personal messages.\n\nWhich setup is MOST appropriate?",
@@ -1202,6 +1218,7 @@
     },
     "cert": "CCAO-F",
     "domain": "workflow-design",
+    "skill": "repeatable-workflows",
     "type": "single",
     "stem": {
       "en": "An operations team spends six hours each week preparing a service report. Staff copy the same data into three documents, reconcile inconsistent labels, and write similar summaries by hand, and the three versions often disagree.\n\nWhich improvement should be prioritized?",
@@ -1274,6 +1291,7 @@
     },
     "cert": "CCAO-F",
     "domain": "workflow-design",
+    "skill": "delegation-redesign",
     "type": "single",
     "stem": {
       "en": "A grants officer at a family foundation is mapping the application workflow. Claude compares about 180 applications with the published eligibility rules and sorts them into eligible and not eligible, naming the rule each rejected application failed. The committee reads every eligible application and chooses the awards. Rejected applicants receive an automatic decline email the same day. The map marks the sorting step as human-reviewed. Which change should the officer make?",
@@ -1346,6 +1364,7 @@
     },
     "cert": "CCAO-F",
     "domain": "capability-selection",
+    "skill": "context-memory",
     "type": "single",
     "stem": {
       "en": "A team has refined a policy brief over several rounds in one chat. Claude still follows an early instruction to write for executives, although the team later decided the audience is frontline managers. The evidence analysis is strong and should stay.\n\nWhich action is BEST?",
@@ -1418,6 +1437,7 @@
     },
     "cert": "CCAO-F",
     "domain": "config-knowledge",
+    "skill": "persistent-instructions",
     "type": "multi",
     "stem": {
       "en": "A heritage organization is writing durable Project instructions for recurring visitor communications. Approved writing samples already live in Project knowledge.\n\nWhich two items should the team express as reusable instruction rules? (Select two)",
@@ -1501,6 +1521,7 @@
     },
     "cert": "CCAO-F",
     "domain": "task-prompting",
+    "skill": "prompt-construction",
     "type": "single",
     "stem": {
       "en": "A program office has 80 meeting notes containing decisions, owners, deadlines, open questions, and a lot of repeated background discussion. Leads need a summary they can act on in Monday's planning session.\n\nWhich instruction will BEST produce an actionable summary?",
@@ -1573,6 +1594,7 @@
     },
     "cert": "CCAO-F",
     "domain": "capability-selection",
+    "skill": "capability-selection",
     "type": "single",
     "stem": {
       "en": "A program officer asks Claude to summarize recent regulatory changes affecting food assistance programs. The reply cites no sources, but her funding report needs current, checkable facts. Which change to the prompt addresses this?",
@@ -1643,6 +1665,7 @@
     },
     "cert": "CCAO-F",
     "domain": "responsible-governance",
+    "skill": "policy-diligence",
     "type": "single",
     "stem": {
       "en": "You are completing an ethics review of a Claude-assisted volunteer recruitment brochure before a regional arts festival publishes it.\n\nWhich is the correct order of ethics-review steps?",
@@ -1731,6 +1754,7 @@
     },
     "cert": "CCAO-F",
     "domain": "responsible-governance",
+    "skill": "use-case-appropriateness",
     "type": "single",
     "stem": {
       "en": "A school wants Claude to select which students enter an advanced course by scoring teacher comments, with no staff review of the final list. A pilot shortlist favored students described as confident speakers, although the course criteria focus on analytical work.\n\nHow should the school treat this use case?",
@@ -1803,6 +1827,7 @@
     },
     "cert": "CCAO-F",
     "domain": "config-knowledge",
+    "skill": "project-configuration",
     "type": "single",
     "stem": {
       "en": "A benefits specialist at a hotel group proposes a Project where HR coordinators ask Claude about the leave policy. She uploaded the employee handbook PDF to the Project's knowledge; the handbook is revised every January. In a trial, 38 of 40 answers were correct, and the two errors involved overlapping leave types. The HR vice president, who has little AI experience, asks whether answers will stay correct after each revision. Which explanation should the specialist give?",

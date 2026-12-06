@@ -9,6 +9,7 @@
     },
     "cert": "CCAO-F",
     "domain": "task-prompting",
+    "skill": "prompt-diagnosis",
     "type": "single",
     "stem": {
       "en": "A regional arts charity asks Claude to refine a trustees' briefing before circulation. The draft contains useful analysis but needs clearer headings, a tighter executive overview, and terminology the trustees recognize.\n\nWhich request best completes the refinement?",
@@ -81,6 +82,7 @@
     },
     "cert": "CCAO-F",
     "domain": "responsible-governance",
+    "skill": "use-case-appropriateness",
     "type": "multi",
     "stem": {
       "en": "A collections team proposes automatically sending Claude-generated debt-collection messages built from account notes that may be incomplete, outdated, or disputed. Some recipients are vulnerable customers, and the messages carry legal and reputational risk. The proposal is justified mainly by efficiency.\n\nWhich two concerns are MOST important? (Select two)",
@@ -166,6 +168,7 @@
     },
     "cert": "CCAO-F",
     "domain": "workflow-design",
+    "skill": "delegation-redesign",
     "type": "single",
     "stem": {
       "en": "A team produces a monthly compliance brief through source collection, claim verification, expert approval, formatting, and distribution. It wants to speed up the process with Claude without weakening evidence or accountability.\n\nWhich is the correct order of steps in the improved workflow?",
@@ -255,6 +258,7 @@
     },
     "cert": "CCAO-F",
     "domain": "task-prompting",
+    "skill": "prompt-construction",
     "type": "single",
     "stem": {
       "en": "An account manager at a commercial printing company types into a new chat, \"Write an email to our client about last week's late catalog shipment and how we will prevent a repeat.\" The draft has a suitable tone and length, but it blames \"supply chain disruptions\" and promises \"enhanced quality checks.\" The real cause was a press breakdown, and the fix is a backup press contract; both are in her incident note, which she has not shared with Claude. Which revision is most likely to produce a usable draft?",
@@ -323,6 +327,7 @@
     },
     "cert": "CCAO-F",
     "domain": "responsible-governance",
+    "skill": "policy-diligence",
     "type": "single",
     "stem": {
       "en": "A heritage-program manager used Claude to draft a partner briefing that will go outside the organization. The manager wants to apply the AI Fluency Framework Diligence competency before delivery.\n\nWhich action best reflects Diligence?",
@@ -395,6 +400,7 @@
     },
     "cert": "CCAO-F",
     "domain": "responsible-governance",
+    "skill": "policy-diligence",
     "type": "single",
     "stem": {
       "en": "A governance coordinator must assess a proposed Claude use case for a university outreach office.\n\nWhat should the coordinator do first when applying the organization's policy?",
@@ -467,6 +473,7 @@
     },
     "cert": "CCAO-F",
     "domain": "workflow-design",
+    "skill": "end-to-end-workflows",
     "type": "single",
     "stem": {
       "en": "A clinic operations manager at a dental group is preparing a hygienist staffing plan for the owners, who meet in three weeks. Claude has turned the owners' email thread into a table of eight requirements. One row says \"reduce patient wait times significantly\", with no target and no statement of whether it means the wait for a booking or the wait in the waiting room. She also has 12 months of appointment data and plans to use Research for benchmarks. Which action should the manager take first?",
@@ -535,6 +542,7 @@
     },
     "cert": "CCAO-F",
     "domain": "capability-selection",
+    "skill": "context-memory",
     "type": "multi",
     "stem": {
       "en": "A manager asks Claude to analyze last month's satisfaction-survey results, which exist only in an internal spreadsheet on her computer. Which TWO prompting practices fit this analysis task?",
@@ -608,6 +616,7 @@
     },
     "cert": "CCAO-F",
     "domain": "config-knowledge",
+    "skill": "persistent-instructions",
     "type": "single",
     "stem": {
       "en": "A member communications lead at a credit union sets up a Project for the monthly member newsletter, which two colleagues also draft in. She adds the style guide and three past issues to the Project's knowledge and types the audience and tone rules into the Project description. The Project instructions are empty. From the first chat, drafts follow the style guide's layout but use product jargon the rules forbid. Which change should she make?",
@@ -676,6 +685,7 @@
     },
     "cert": "CCAO-F",
     "domain": "workflow-design",
+    "skill": "repeatable-workflows",
     "type": "single",
     "stem": {
       "en": "An operations lead at an insurance brokerage became the owner of a claim-status letter workflow two months ago. Four assistants run it in a shared Project, and a custom Skill that she manages sets the letter layout. Each assistant corrects the drafts by hand before sending and keeps no notes. The lead hears only general complaints, such as that some dates are wrong. Which action should the lead take first to improve the workflow?",
@@ -744,6 +754,7 @@
     },
     "cert": "CCAO-F",
     "domain": "workflow-design",
+    "skill": "repeatable-workflows",
     "type": "single",
     "stem": {
       "en": "A membership manager at a professional association is handing her monthly renewals report to a colleague, who will own it. He has edit access to the shared Project, which holds the layout instructions, and Claude calculates the renewal rates with its code execution and file creation capability. In a trial run he uploaded the wrong database export and could not tell whether the report was ready to send. The manager had always known from experience which export to upload and when the report was ready. Which change best prepares the workflow for its new owner?",
@@ -812,6 +823,7 @@
     },
     "cert": "CCAO-F",
     "domain": "output-quality",
+    "skill": "review-depth",
     "type": "single",
     "stem": {
       "en": "Claude drafts two outputs from a manager's notes: a routine internal announcement about a schedule change, and a recommendation to discipline an employee. The notes about the employee's conduct are incomplete and partly secondhand.\n\nWhich output requires accountable human review before use?",
@@ -884,6 +896,7 @@
     },
     "cert": "CCAO-F",
     "domain": "capability-selection",
+    "skill": "model-effort",
     "type": "multi",
     "stem": {
       "en": "Which TWO task characteristics most clearly signal that a fast, efficient model tier such as Haiku is the right choice? (Select TWO.)",
@@ -956,6 +969,7 @@
     },
     "cert": "CCAO-F",
     "domain": "task-prompting",
+    "skill": "task-decomposition",
     "type": "single",
     "stem": {
       "en": "A training manager at a regional trucking company uploads 240 driver survey responses from three depots and asks Claude, in one request, for a ranked list of skill gaps, a curriculum outline, six session plans, and a one-page budget summary for the operations director. The ranking leaves out one depot, two session plans cover the lowest-ranked skill gaps, and the budget summary runs three pages. Which approach should the manager take for the next attempt?",
@@ -1024,6 +1038,7 @@
     },
     "cert": "CCAO-F",
     "domain": "output-quality",
+    "skill": "hallucination-verification",
     "type": "single",
     "stem": {
       "en": "An environmental compliance coordinator at a packaging manufacturer uploads audit reports for four plants and asks Claude for a one-page summary for an internal operations meeting: each plant's energy use, water use, and open corrective actions. She checks every energy and water figure against the reports, and all match. The summary lists corrective actions for three plants but says nothing about the fourth, whose report is the longest and lists several open corrective actions. How should she treat the summary?",
@@ -1092,6 +1107,7 @@
     },
     "cert": "CCAO-F",
     "domain": "output-quality",
+    "skill": "hallucination-verification",
     "type": "single",
     "stem": {
       "en": "A hiring manager asks Claude to write a job posting and includes \"we want digital natives for our young, energetic team\" in the prompt. The draft's wording clearly discourages older applicants. What should the hiring manager do?",
@@ -1160,6 +1176,7 @@
     },
     "cert": "CCAO-F",
     "domain": "output-quality",
+    "skill": "output-adaptation",
     "type": "single",
     "stem": {
       "en": "An office manager at an architecture firm pastes the firm's one-page travel policy into a chat and asks whether a colleague's $38 seat upgrade on a train can be reimbursed. Claude replies with five headed sections that explain the whole policy. The colleague, who is waiting at the station, wants a yes or no by instant message. It is a one-time question. Which request best fits how the answer will be used?",
@@ -1228,6 +1245,7 @@
     },
     "cert": "CCAO-F",
     "domain": "config-knowledge",
+    "skill": "config-lifecycle",
     "type": "single",
     "stem": {
       "en": "A team's Project for drafting applicant FAQ replies worked well for months. Recently every new chat gives last term's deadlines and fees, which have since changed, so each member corrects them by hand. What should the team check first?",
@@ -1304,6 +1322,7 @@
     },
     "cert": "CCAO-F",
     "domain": "capability-selection",
+    "skill": "capability-selection",
     "type": "single",
     "stem": {
       "en": "An analyst uploads a 300-page internal report to Claude as a single PDF. Claude says the report contains no regional revenue breakdown, but the analyst recalls those figures appearing in charts. What should the analyst do?",
@@ -1372,6 +1391,7 @@
     },
     "cert": "CCAO-F",
     "domain": "capability-selection",
+    "skill": "model-effort",
     "type": "single",
     "stem": {
       "en": "A grants officer drafts status memos several times a week. Each memo synthesizes two or three progress reports into a short recommendation. The task is well understood, and quick turnaround matters. Which model tier fits this work?",
@@ -1449,6 +1469,7 @@
     },
     "cert": "CCAO-F",
     "domain": "task-prompting",
+    "skill": "task-decomposition",
     "type": "single",
     "stem": {
       "en": "A project manager asks Claude to evaluate six vendor proposals for a logistics contract. In the first attempt, Claude mixed mandatory eligibility failures into its preference scores, so a vendor that failed a requirement still ranked second.\n\nWhich is the correct order of steps for the revised evaluation?",
@@ -1540,6 +1561,7 @@
     },
     "cert": "CCAO-F",
     "domain": "config-knowledge",
+    "skill": "project-configuration",
     "type": "single",
     "stem": {
       "en": "A sales enablement manager at Orlo Office Supplies built a Project in February with the product catalogue as knowledge. In August, Claude is still quoting prices that changed in June. What is the most appropriate action?",
@@ -1599,6 +1621,7 @@
     },
     "cert": "CCAO-F",
     "domain": "output-quality",
+    "skill": "hallucination-verification",
     "type": "single",
     "stem": {
       "en": "A communications specialist uses Claude to draft a public apology after a service outage. The draft accepts responsibility for causes that the ongoing investigation has not confirmed, and the legal team has asked to review any public statement before release.\n\nWhich action is MOST appropriate?",
@@ -1673,6 +1696,7 @@
     },
     "cert": "CCAO-F",
     "domain": "output-quality",
+    "skill": "fitness-for-purpose",
     "type": "single",
     "stem": {
       "en": "You are evaluating a Claude-generated funding proposal against acceptance criteria agreed by a community education board.\n\nWhich is the correct order of output-evaluation steps?",
@@ -1762,6 +1786,7 @@
     },
     "cert": "CCAO-F",
     "domain": "responsible-governance",
+    "skill": "policy-diligence",
     "type": "single",
     "stem": {
       "en": "An associate realizes that a Claude-drafted client update, sent an hour ago, included a paragraph from another client's confidential report that had been uploaded to the same Project. The organization's AI policy requires prompt reporting of any data incident.\n\nWhat should the associate do FIRST?",

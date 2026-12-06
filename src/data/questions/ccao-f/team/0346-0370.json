@@ -9,6 +9,7 @@
     },
     "cert": "CCAO-F",
     "domain": "capability-selection",
+    "skill": "capability-selection",
     "type": "single",
     "stem": {
       "en": "An operations lead at a regional food bank is finishing a delivery expansion plan for the board. Claude ran code-executed analysis on 12 months of delivery records and reported weekly demand growth and deliveries per van. The plan draft Claude wrote afterward says two more vans would clear the waiting list in nine weeks, a figure that does not appear in the analysis results. Which action should the operations lead take before the plan goes to the board?",
@@ -76,6 +77,7 @@
     },
     "cert": "CCAO-F",
     "domain": "output-quality",
+    "skill": "fitness-for-purpose",
     "type": "single",
     "stem": {
       "en": "A team uses Claude to draft the same approved figures for an email, a report, and a slide deck. After a month, reviewer logs show that most corrections involve figures that differ between the three versions, not wording or tone.\n\nWhich is the correct order of steps for adjusting the approach?",
@@ -164,6 +166,7 @@
     },
     "cert": "CCAO-F",
     "domain": "responsible-governance",
+    "skill": "policy-diligence",
     "type": "single",
     "stem": {
       "en": "A team lead at an architecture firm compares the quarter's Claude use with the firm's AI policy, which says client material may be used only in the firm's approved Claude workspace. Four of the six designers have been pasting draft client proposals into personal Claude accounts. All six completed policy training in January, and the four say the approved workspace signs them out several times a day. No client has complained. Which corrective action is most likely to close this gap?",
@@ -234,6 +237,7 @@
     },
     "cert": "CCAO-F",
     "domain": "task-prompting",
+    "skill": "prompt-construction",
     "type": "single",
     "stem": {
       "en": "You are a marketing coordinator preparing a prompt for a research-style task: a comparison of three competitors' loyalty programmes.\n\nWhich is the correct order of steps?",
@@ -309,6 +313,7 @@
     },
     "cert": "CCAO-F",
     "domain": "capability-selection",
+    "skill": "capability-selection",
     "type": "single",
     "stem": {
       "en": "A demand planner at a furniture manufacturer is preparing a warehouse-space plan for the operations director. She uploaded 24 months of order records, and Claude used code execution to analyze the file. It reports average shipments of 4,150 units a month, with a growth chart. The file also contains rows for canceled orders and customer returns, and Claude's summary does not say how those rows were treated. She will next ask Claude to build the plan from these figures. Which action should the planner take first?",
@@ -373,6 +378,7 @@
     },
     "cert": "CCAO-F",
     "domain": "config-knowledge",
+    "skill": "project-configuration",
     "type": "single",
     "stem": {
       "en": "An instructional designer uses a Claude Project for recurring induction modules. The workflow needs a trusted Skill for its reusable design procedure, approved course references, and persistent task guidance.\n\nWhich configuration best combines these elements?",
@@ -445,6 +451,7 @@
     },
     "cert": "CCAO-F",
     "domain": "output-quality",
+    "skill": "fitness-for-purpose",
     "type": "single",
     "stem": {
       "en": "A marketing team wants to test whether Claude can turn approved product briefs into channel-specific drafts for email, social, and web before the next campaign cycle. Brand and legal reviewers currently approve every channel draft.\n\nWhich first implementation step is MOST appropriate?",
@@ -517,6 +524,7 @@
     },
     "cert": "CCAO-F",
     "domain": "task-prompting",
+    "skill": "prompt-construction",
     "type": "multi",
     "stem": {
       "en": "An arts center wants Claude to brainstorm concepts for a membership campaign.\n\nBefore requesting the concepts, which two framing steps should the associate complete? (Select two)",
@@ -602,6 +610,7 @@
     },
     "cert": "CCAO-F",
     "domain": "task-prompting",
+    "skill": "prompt-construction",
     "type": "single",
     "stem": {
       "en": "A communications officer wants Claude to draft an all-staff email announcing a change to the office entry system. Her first prompt was \"Write an email about the new door access cards\" and the draft was generic.\n\nWhich revision is most likely to produce a usable first draft?",
@@ -661,6 +670,7 @@
     },
     "cert": "CCAO-F",
     "domain": "capability-selection",
+    "skill": "model-effort",
     "type": "single",
     "stem": {
       "en": "A contracts specialist at a regional transit agency uses Claude to check supplier change requests against a long master agreement. Several clauses affect one another, and a missed conflict is costly. A month ago she set Opus to the Max effort level. The reviews are accurate, but each takes several minutes, and she now reaches her plan's usage limit by mid-afternoon. Which change should she make first?",
@@ -733,6 +743,7 @@
     },
     "cert": "CCAO-F",
     "domain": "output-quality",
+    "skill": "hallucination-verification",
     "type": "single",
     "stem": {
       "en": "A studio manager at an architecture firm asked Claude to draft an agenda with discussion prompts for tomorrow's internal workshop on handoffs between designers and drafters. The eight attendees will edit it during the session. The draft matches her request, but one prompt says handoff errors caused 22 percent of rework hours, although she gave Claude no data and the firm does not track rework hours. Which action should the manager take before sending the agenda?",
@@ -798,6 +809,7 @@
     },
     "cert": "CCAO-F",
     "domain": "output-quality",
+    "skill": "hallucination-verification",
     "type": "single",
     "stem": {
       "en": "A grants coordinator is writing the needs statement for a funding application due Friday. In a chat with web search turned off, she asked Claude for statistics on adult literacy in her region. Claude returned three percentages, each with a report title, a publishing agency and a year. One percentage matches a figure she remembers hearing at a conference. Which action should the coordinator take before the statistics go into the application?",
@@ -867,6 +879,7 @@
     },
     "cert": "CCAO-F",
     "domain": "workflow-design",
+    "skill": "delegation-redesign",
     "type": "single",
     "stem": {
       "en": "An HR team manually turns each approved policy change into a manager FAQ, training notes, and an intranet article. Policy specialists must interpret every change and approve final wording, and drafting currently takes about three days per change.\n\nWhich redesign is MOST appropriate?",
@@ -939,6 +952,7 @@
     },
     "cert": "CCAO-F",
     "domain": "output-quality",
+    "skill": "output-adaptation",
     "type": "single",
     "stem": {
       "en": "A grants manager at a regional food bank network has a quarterly impact report that Claude drafted as a chat reply. She has checked its three outcome figures and its distribution table against program records. The funder accepts reports only as Word documents in the food bank's report template, and the organization has approved a custom Skill, turned on in her account, that produces Word files in that template. The report is due Thursday. Which action should the manager take next?",
@@ -1007,6 +1021,7 @@
     },
     "cert": "CCAO-F",
     "domain": "workflow-design",
+    "skill": "repeatable-workflows",
     "type": "single",
     "stem": {
       "en": "A consulting firm uses one Project template across client engagements. Teams have changed its instructions, knowledge sources, and review steps without recording why, so outputs vary and no one knows which version is the standard. The firm wants a reusable template that can still evolve.\n\nWhich control BEST restores maintainability?",
@@ -1079,6 +1094,7 @@
     },
     "cert": "CCAO-F",
     "domain": "config-knowledge",
+    "skill": "project-configuration",
     "type": "single",
     "stem": {
       "en": "A theatre HR team creates a Project for recurring questions about current staff policies. Its approved references are the current handbook, a role-leveling guide, and a policy FAQ, all used across many chats.\n\nWhat should it place in Project knowledge?",
@@ -1152,6 +1168,7 @@
     },
     "cert": "CCAO-F",
     "domain": "task-prompting",
+    "skill": "task-decomposition",
     "type": "single",
     "stem": {
       "en": "A proposal coordinator at an architecture firm has a 14-page bid response written by four colleagues, one section each. To keep requests small, she opened a separate chat per section and asked Claude to edit it for a consistent voice. Each edited section reads well alone, but in the combined document the client has three different names, one project example appears twice, and the fee is stated as two different amounts. Which approach should the coordinator take next?",
@@ -1221,6 +1238,7 @@
     },
     "cert": "CCAO-F",
     "domain": "task-prompting",
+    "skill": "prompt-construction",
     "type": "single",
     "stem": {
       "en": "A service manager at a regional internet provider has a two-page incident analysis that Claude drafted for the operations team. She has checked it against the incident log: service was down for nine hours for 4,200 customers, and each will receive a one-week credit. The analysis also names two on-call engineers and estimates the cost to the company. She must now email the affected customers. Which next step best fits this audience?",
@@ -1285,6 +1303,7 @@
     },
     "cert": "CCAO-F",
     "domain": "config-knowledge",
+    "skill": "persistent-instructions",
     "type": "single",
     "stem": {
       "en": "A grants officer at a community arts foundation typed her funder-report rules (formal tone, third person, cite the grant agreement section for each claim) into her account-wide Instructions for Claude in Settings. The Project she shares with a colleague for funder reports has knowledge files but no Project instructions. Now her volunteer newsletter Project and her standalone chats also produce formal, third-person text, and her colleague's funder-report drafts do not follow the rules. Which change best fits this setup?",
@@ -1355,6 +1374,7 @@
     },
     "cert": "CCAO-F",
     "domain": "responsible-governance",
+    "skill": "use-case-appropriateness",
     "type": "multi",
     "stem": {
       "en": "A customer-support team leader is deciding which Claude-drafted outputs may be sent without a second reviewer.\n\nWhich two outputs most clearly require human review before release? (Choose two.) Each correct answer presents a complete solution.",
@@ -1425,6 +1445,7 @@
     },
     "cert": "CCAO-F",
     "domain": "capability-selection",
+    "skill": "model-effort",
     "type": "single",
     "stem": {
       "en": "A grants administrator at a university must recommend how to divide a fixed award among four labs. The funder's terms, the university's overhead rules, and each lab's staffing commitments affect one another, and the recommendation goes to the dean on Friday. In a new chat, she sent a detailed prompt that asked for the combined effect of these rules. She then raised Sonnet to the highest effort level, and the answers got longer but still treated each rule separately. Which change should the administrator make next?",
@@ -1497,6 +1518,7 @@
     },
     "cert": "CCAO-F",
     "domain": "responsible-governance",
+    "skill": "use-case-appropriateness",
     "type": "multi",
     "stem": {
       "en": "A conservation charity is considering a third-party Skill that formats donor-engagement summaries. The charity maintains an approved-Skill register and prohibits unapproved transfers of donor information. The Skill comes from a publisher the team has not previously used.\n\nWhich two checks best support a sound trust decision before enabling the Skill? (Select two)",
@@ -1580,6 +1602,7 @@
     },
     "cert": "CCAO-F",
     "domain": "capability-selection",
+    "skill": "capability-selection",
     "type": "single",
     "stem": {
       "en": "A payroll specialist at a restaurant group turns on web search and asks Claude to summarize this year's changes to her state's overtime rules for a memo to twelve location managers. Claude lists four changes, each with a source link. Three links go to the state labor department and one goes to a payroll software vendor's blog. She has not opened any link. Which action should the specialist take before the memo goes to the managers?",
@@ -1652,6 +1675,7 @@
     },
     "cert": "CCAO-F",
     "domain": "output-quality",
+    "skill": "hallucination-verification",
     "type": "multi",
     "stem": {
       "en": "A team uploads a spreadsheet of raw responses from its own internal staff survey and asks Claude for percentage breakdowns. Which TWO actions check the percentages against the underlying survey data? (Select TWO.)",
@@ -1725,6 +1749,7 @@
     },
     "cert": "CCAO-F",
     "domain": "task-prompting",
+    "skill": "task-decomposition",
     "type": "single",
     "stem": {
       "en": "A practice operations manager at a dental group uploads three scheduling-software proposals and the partners' requirements memo, which ranks a connection to the insurance billing system as the top need. In one chat she asks which vendor to choose, then for a scoring table, then for the criteria behind it. Claude recommends the second vendor; the table favors it on every row, and the billing connection appears last among the criteria. The partners will ask how the choice was reached. Which approach should the manager take next?",

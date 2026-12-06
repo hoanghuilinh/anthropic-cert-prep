@@ -1,5 +1,11 @@
 import type { ExamRecord } from "./exam.ts";
-import { PASS_PERCENT } from "./exam.ts";
+import { EXAM_PRESETS, PASS_PERCENT } from "./exam.ts";
+
+/** Số câu tính điểm của Đề đầy đủ hiện tại (70 câu, 60 tính điểm). Bản ghi đề đầy đủ cũ (40 câu) không tính. */
+const FULL_SCORED = (() => {
+  const p = EXAM_PRESETS.find((x) => x.id === "full")!;
+  return p.count - p.unscored;
+})();
 import type { Cert } from "./types.ts";
 
 /**
@@ -191,8 +197,8 @@ export function buildPlan(input: PlanInput) {
     tasks: deepTasks,
   };
 
-  // Giai đoạn 3: hai đề đầy đủ liên tiếp đạt mốc.
-  const full = exams.filter((e) => e.cert === cert.code && e.preset === "full").sort((a, b) => a.at - b.at);
+  // Giai đoạn 3: hai đề đầy đủ liên tiếp đạt mốc. Chỉ tính đề theo định dạng v1.1 (đủ 60 câu tính điểm).
+  const full = exams.filter((e) => e.cert === cert.code && e.preset === "full" && e.total >= FULL_SCORED).sort((a, b) => a.at - b.at);
   const pct = (e: ExamRecord) => Math.round((e.correct / e.total) * 100);
   let streak = 0;
   for (let i = full.length - 1; i >= 0 && pct(full[i]) >= PASS_PERCENT; i--) streak++;

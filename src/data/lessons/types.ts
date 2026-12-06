@@ -6,6 +6,8 @@
 export interface Lesson {
   slug: string;
   domain: string;
+  /** Kỹ năng chính thức (DomainSkill.id) bài này dạy, kỹ năng chính đứng đầu. */
+  skills: string[];
   title: string;
   /** Một hai câu: bài này giúp trả lời loại câu hỏi nào. */
   summary: string;
