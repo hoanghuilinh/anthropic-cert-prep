@@ -331,8 +331,8 @@
       },
       {
         "key": "C",
-        "en": "Sonnet with extended thinking on, to reason carefully about each record.",
-        "vi": "Sonnet có bật extended thinking, để suy luận cẩn thận về từng bản ghi một.",
+        "en": "Sonnet at a high effort level, to reason carefully about each record.",
+        "vi": "Sonnet ở mức effort cao, để suy luận thật cẩn thận về từng bản ghi trong danh mục.",
         "why": "Sai. Quy tắc đơn giản, lỗi hiếm sửa được; suy luận thêm làm chậm và tốn mà không cần."
       },
       {
@@ -1232,9 +1232,9 @@
       },
       {
         "key": "C",
-        "en": "Extended thinking, so Claude reasons through the constraints more carefully.",
-        "vi": "Extended thinking, để Claude suy luận kỹ hơn qua các ràng buộc.",
-        "why": "Đúng. Bài toán nhiều ràng buộc, nhiều bước suy luận hợp với extended thinking."
+        "en": "A higher effort level, so Claude reasons through the constraints more carefully.",
+        "vi": "Mức effort cao hơn, để Claude suy luận kỹ hơn qua các ràng buộc.",
+        "why": "Đúng. Bài toán nhiều ràng buộc, nhiều bước suy luận hợp với mức effort cao hơn."
       },
       {
         "key": "D",
@@ -1249,10 +1249,10 @@
     "keywords": [
       {
         "stem": "meets twelve scheduling rules",
-        "option": "Extended thinking"
+        "option": "A higher effort level"
       }
     ],
-    "tip": "Đề có \"nhiều ràng buộc, nhiều bước suy luận, không cần thông tin mới\" thì chọn extended thinking.",
+    "tip": "Đề có \"nhiều ràng buộc, nhiều bước suy luận, không cần thông tin mới\" thì tăng effort (model cũ có nút thinking thì bật thinking).",
     "asks": "Thiết lập phù hợp cho bài toán nhiều ràng buộc.",
     "lessonRef": "models-context/effort-and-thinking",
     "trapTags": [
@@ -1262,6 +1262,10 @@
       {
         "title": "When should I use web search, extended thinking, and Research?",
         "url": "https://support.claude.com/en/articles/11095361-when-should-i-use-web-search-extended-thinking-and-research"
+      },
+      {
+        "title": "Change the model, effort and thinking settings",
+        "url": "https://support.claude.com/en/articles/8664678-change-the-model-effort-and-thinking-settings"
       }
     ],
     "source": "ai"
@@ -1526,8 +1530,8 @@
     "skill": "model-effort",
     "type": "single",
     "stem": {
-      "en": "An office manager can turn on extended thinking but wants to use it only where the extra reasoning time pays off. Which request is most likely to benefit from turning on extended thinking?",
-      "vi": "Một quản lý văn phòng có thể bật extended thinking nhưng chỉ muốn dùng khi thời gian suy luận thêm thực sự đáng. Yêu cầu nào nhiều khả năng được lợi nhất khi bật extended thinking?"
+      "en": "An office manager can raise Claude's effort level but wants to do so only where the extra reasoning time pays off. Which request is most likely to benefit from a higher effort level?",
+      "vi": "Một quản lý văn phòng có thể tăng mức effort của Claude nhưng chỉ muốn làm vậy khi thời gian suy luận thêm thực sự đáng. Yêu cầu nào nhiều khả năng được lợi nhất khi tăng effort?"
     },
     "options": [
       {
@@ -1546,7 +1550,7 @@
         "key": "C",
         "en": "Translate a short thank-you note from English into French for a client.",
         "vi": "Dịch một lời cảm ơn ngắn từ tiếng Anh sang tiếng Pháp gửi cho khách hàng.",
-        "why": "Sai. Dịch một lời cảm ơn ngắn sang tiếng Pháp là việc đơn giản, không có nhiều ràng buộc đan xen nên extended thinking không đem lại lợi ích đáng kể."
+        "why": "Sai. Dịch một lời cảm ơn ngắn sang tiếng Pháp là việc đơn giản, không có nhiều ràng buộc đan xen nên tăng effort không đem lại lợi ích đáng kể."
       },
       {
         "key": "D",
@@ -1560,12 +1564,12 @@
     ],
     "keywords": [
       {
-        "stem": "extended thinking",
+        "stem": "a higher effort level",
         "option": "shared equipment, lease dates, and staff leave constraints"
       }
     ],
-    "tip": "Extended thinking dành cho bài toán nhiều ràng buộc, nhiều bước. Việc đơn giản hay cần tin mới thì không.",
-    "asks": "Nhận diện yêu cầu nên bật extended thinking.",
+    "tip": "Effort cao dành cho bài toán nhiều ràng buộc, nhiều bước. Việc đơn giản hay cần tin mới thì không.",
+    "asks": "Nhận diện yêu cầu nên tăng effort.",
     "lessonRef": "models-context/effort-and-thinking",
     "trapTags": [
       "wrong-feature",
@@ -1575,6 +1579,10 @@
       {
         "title": "When should I use web search, extended thinking, and Research?",
         "url": "https://support.claude.com/en/articles/11095361-when-should-i-use-web-search-extended-thinking-and-research"
+      },
+      {
+        "title": "Change the model, effort and thinking settings",
+        "url": "https://support.claude.com/en/articles/8664678-change-the-model-effort-and-thinking-settings"
       }
     ],
     "source": "ai"
@@ -1790,8 +1798,8 @@
     "options": [
       {
         "key": "A",
-        "en": "The most capable model with extended thinking turned on, so every suggestion is as good as possible.",
-        "vi": "Model mạnh nhất với extended thinking được bật, để mọi gợi ý đều tốt nhất có thể.",
+        "en": "The most capable model, so every suggestion is as good as possible.",
+        "vi": "Model mạnh nhất, để mọi gợi ý đều tốt nhất có thể.",
         "why": "Sai. Chậm và tốn hơn mức cần cho gợi ý đơn giản."
       },
       {
@@ -1802,14 +1810,14 @@
       },
       {
         "key": "C",
-        "en": "A mid-tier model with extended thinking turned on for every reply.",
-        "vi": "Một model tầm trung với extended thinking được bật cho mọi câu trả lời.",
-        "why": "Sai. Extended thinking thêm thời gian suy luận không cần cho việc đơn giản."
+        "en": "A mid-tier model at a high effort level for every reply.",
+        "vi": "Một model tầm trung ở mức effort cao cho mọi câu trả lời.",
+        "why": "Sai. Effort cao thêm thời gian suy luận không cần cho việc đơn giản."
       },
       {
         "key": "D",
-        "en": "A fast, lightweight model such as Haiku, without extended thinking.",
-        "vi": "Một model nhanh, nhẹ như Haiku, không bật extended thinking.",
+        "en": "A fast, lightweight model such as Haiku, at a low effort level.",
+        "vi": "Một model nhanh, nhẹ như Haiku, ở mức effort thấp.",
         "why": "Đúng. Việc đơn giản cần độ trễ thấp thì hợp với model nhẹ, nhanh."
       }
     ],
@@ -1822,7 +1830,7 @@
         "option": "A fast, lightweight model"
       }
     ],
-    "tip": "Đề có \"đơn giản + cần nhanh, thời gian thực\" thì chọn model nhẹ (Haiku), không bật suy luận thêm.",
+    "tip": "Đề có \"đơn giản + cần nhanh, thời gian thực\" thì chọn model nhẹ (Haiku), effort thấp.",
     "asks": "Chọn model cho tác vụ đơn giản cần độ trễ thấp.",
     "lessonRef": "models-context/choosing-a-model",
     "trapTags": [
@@ -2194,8 +2202,8 @@
       },
       {
         "key": "D",
-        "en": "Turn on extended thinking so Claude catches more issues without being asked.",
-        "vi": "Bật extended thinking để Claude tự phát hiện thêm vấn đề mà không cần nhắc.",
+        "en": "Raise the effort level so Claude catches more issues without being asked.",
+        "vi": "Tăng mức effort để Claude tự phát hiện thêm vấn đề mà không cần nhắc.",
         "why": "Sai. Suy luận thêm tốn hạn mức hơn, không giảm."
       }
     ],
@@ -2496,8 +2504,8 @@
       },
       {
         "key": "B",
-        "en": "Turn on extended thinking so Claude plans the structure more carefully each week.",
-        "vi": "Bật extended thinking để Claude lên cấu trúc cẩn thận hơn mỗi tuần.",
+        "en": "Raise the effort level so Claude plans the structure more carefully each week.",
+        "vi": "Tăng mức effort để Claude lên cấu trúc cẩn thận hơn mỗi tuần.",
         "why": "Sai. Suy luận thêm không tạo ra cấu trúc thống nhất khi không có yêu cầu."
       },
       {
@@ -2652,8 +2660,8 @@
       },
       {
         "key": "D",
-        "en": "Claude needs extended thinking and a higher effort setting before it can search back through conversations that are several weeks old.",
-        "vi": "Claude cần bật extended thinking và mức effort cao hơn thì mới tìm lại được các cuộc trò chuyện từ vài tuần trước.",
+        "en": "Claude needs the highest effort level and a more capable model before it can search back through conversations that are several weeks old.",
+        "vi": "Claude cần mức effort cao nhất và model mạnh hơn thì mới tìm lại được các cuộc trò chuyện từ vài tuần trước.",
         "why": "Sai. Effort không thay đổi phạm vi tìm kiếm."
       }
     ],
@@ -2893,9 +2901,9 @@
       },
       {
         "key": "B",
-        "en": "Extended thinking, then review the thinking Claude shows before it gives its answer.",
-        "vi": "Extended thinking, rồi xem lại phần suy luận Claude hiển thị trước khi nó trả lời.",
-        "why": "Đúng. Extended thinking cho Claude suy luận kỹ hơn và hiển thị quá trình suy nghĩ để người dùng xem."
+        "en": "A higher effort level, then review the thinking section before using the answer.",
+        "vi": "Mức effort cao hơn, rồi xem phần Thinking trước khi dùng câu trả lời.",
+        "why": "Đúng. Effort cao cho Claude suy luận kỹ hơn; phần Thinking (luôn có ở các model mới) cho người dùng xem tóm tắt quá trình suy nghĩ."
       },
       {
         "key": "C",
@@ -2916,11 +2924,11 @@
     "keywords": [
       {
         "stem": "examine how Claude weighed the trade-offs",
-        "option": "review the thinking Claude shows"
+        "option": "review the thinking section"
       }
     ],
-    "tip": "Đề có \"muốn xem Claude suy luận thế nào với bài toán nhiều đánh đổi\" thì chọn extended thinking.",
-    "asks": "Dùng extended thinking để xem lập luận.",
+    "tip": "Đề có \"muốn xem Claude suy luận thế nào với bài toán nhiều đánh đổi\" thì tăng effort và mở phần Thinking.",
+    "asks": "Dùng effort và phần Thinking để xem lập luận.",
     "lessonRef": "models-context/effort-and-thinking",
     "trapTags": [
       "wrong-feature",
@@ -3328,9 +3336,9 @@
       },
       {
         "key": "B",
-        "en": "Any model can give today's rates if she turns on extended thinking first.",
-        "vi": "Model nào cũng đưa được tỷ giá hôm nay nếu bật extended thinking trước.",
-        "why": "Sai. Extended thinking không lấy thông tin mới."
+        "en": "Any model can give today's rates if she raises the effort level first.",
+        "vi": "Model nào cũng đưa được tỷ giá hôm nay nếu tăng mức effort trước.",
+        "why": "Sai. Effort cao không lấy được thông tin mới."
       },
       {
         "key": "C",
@@ -3380,33 +3388,33 @@
     "skill": "model-effort",
     "type": "single",
     "stem": {
-      "en": "An employee turned on extended thinking for all her chats. Now quick tasks like fixing a typo or rewording a sentence feel slow, and she reaches her usage limit sooner. What is the best advice?",
-      "vi": "Một nhân viên bật extended thinking cho mọi chat. Giờ các việc nhanh như sửa lỗi chính tả hay viết lại một câu đều thấy chậm, và cô chạm hạn mức sớm hơn. Lời khuyên tốt nhất là gì?"
+      "en": "An employee set Claude to the highest effort level for all her chats. Now quick tasks like fixing a typo or rewording a sentence feel slow, and she reaches her usage limit sooner. What is the best advice?",
+      "vi": "Một nhân viên đặt Claude ở mức effort cao nhất cho mọi chat. Giờ các việc nhanh như sửa lỗi chính tả hay viết lại một câu đều thấy chậm, và cô chạm hạn mức sớm hơn. Lời khuyên tốt nhất là gì?"
     },
     "options": [
       {
         "key": "A",
-        "en": "Keep it on for everything, since more thinking always gives better answers to any task.",
-        "vi": "Cứ bật cho mọi việc, vì nghĩ nhiều hơn luôn cho câu trả lời tốt hơn ở mọi việc.",
+        "en": "Keep it at the highest level for everything, since more thinking always gives better answers to any task.",
+        "vi": "Cứ để mức cao nhất cho mọi việc, vì nghĩ nhiều hơn luôn cho câu trả lời tốt hơn ở mọi việc.",
         "why": "Sai. Việc đơn giản không cần, lại tốn thời gian và hạn mức."
       },
       {
         "key": "B",
-        "en": "Use it for complex reasoning such as multi-step analysis, and turn it off for quick, simple tasks.",
-        "vi": "Dùng cho việc suy luận phức tạp như phân tích nhiều bước, và tắt khi làm việc nhanh, đơn giản.",
-        "why": "Đúng. Extended thinking hữu ích cho bài toán khó, nhưng tốn thời gian và hạn mức hơn."
+        "en": "Use high effort for complex reasoning such as multi-step analysis, and lower it for quick, simple tasks.",
+        "vi": "Dùng effort cao cho suy luận phức tạp như phân tích nhiều bước, và hạ xuống cho việc nhanh, đơn giản.",
+        "why": "Đúng. Effort cao hữu ích cho bài toán khó, nhưng tốn thời gian và hạn mức hơn."
       },
       {
         "key": "C",
-        "en": "Turn it off permanently, since extended thinking mainly makes answers slower without real benefit.",
-        "vi": "Tắt hẳn, vì extended thinking chủ yếu làm câu trả lời chậm hơn mà không có lợi ích thật.",
+        "en": "Switch to the lowest effort level permanently, since higher effort mainly makes answers slower without real benefit.",
+        "vi": "Chuyển hẳn sang mức effort thấp nhất, vì effort cao chủ yếu làm câu trả lời chậm hơn mà không có lợi ích thật.",
         "why": "Sai. Nó có lợi ích rõ cho việc phức tạp."
       },
       {
         "key": "D",
-        "en": "Switch to the most capable model, which removes the extra waiting time that extended thinking adds to replies.",
-        "vi": "Đổi sang model mạnh nhất, vốn loại bỏ thời gian chờ thêm mà extended thinking gây ra cho câu trả lời.",
-        "why": "Sai. Model mạnh hơn không làm extended thinking nhanh hơn hay rẻ hơn."
+        "en": "Switch to the most capable model, which removes the extra waiting time that a high effort level adds to replies.",
+        "vi": "Đổi sang model mạnh nhất, vốn loại bỏ thời gian chờ thêm mà mức effort cao gây ra cho câu trả lời.",
+        "why": "Sai. Model mạnh hơn không làm effort cao nhanh hơn hay rẻ hơn."
       }
     ],
     "answer": [
@@ -3415,11 +3423,11 @@
     "keywords": [
       {
         "stem": "quick tasks like fixing a typo",
-        "option": "turn it off for quick, simple tasks"
+        "option": "lower it for quick, simple tasks"
       }
     ],
-    "tip": "Extended thinking: bật cho việc khó, nhiều bước; tắt cho việc nhanh, đơn giản.",
-    "asks": "Khi nào bật, khi nào tắt extended thinking.",
+    "tip": "Effort: cao cho việc khó, nhiều bước; thấp cho việc nhanh, đơn giản.",
+    "asks": "Khi nào tăng, khi nào giảm effort.",
     "lessonRef": "models-context/effort-and-thinking",
     "trapTags": [
       "absolute-wording",
@@ -3672,8 +3680,8 @@
       },
       {
         "key": "D",
-        "en": "Turn on extended thinking, so Claude can plan the manual and fit it into one reply.",
-        "vi": "Bật extended thinking, để Claude có thể lên kế hoạch cho cuốn sổ tay và viết gọn nó trong một câu trả lời.",
+        "en": "Raise the effort level, so Claude can plan the manual and fit it into one reply.",
+        "vi": "Tăng mức effort, để Claude có thể lên kế hoạch cho cuốn sổ tay và viết gọn nó trong một câu trả lời.",
         "why": "Sai. Không giải quyết giới hạn độ dài output."
       }
     ],
@@ -4176,7 +4184,7 @@
         "key": "E",
         "en": "Solving a scheduling puzzle using only the constraints in the message.",
         "vi": "Giải một bài toán xếp lịch chỉ dựa trên các ràng buộc có trong tin nhắn.",
-        "why": "Sai. Không cần nguồn ngoài; extended thinking phù hợp hơn."
+        "why": "Sai. Không cần nguồn ngoài; chat thường, tăng effort nếu bài toán khó, là phù hợp hơn."
       }
     ],
     "answer": [
@@ -4193,7 +4201,7 @@
         "option": "combines the team's strategy documents"
       }
     ],
-    "tip": "Research: điều tra sâu nhiều nguồn, có trích dẫn, có thể kết hợp nguồn nội bộ. Tra nhanh → web search. Suy luận trên dữ liệu có sẵn → extended thinking.",
+    "tip": "Research: điều tra sâu nhiều nguồn, có trích dẫn, có thể kết hợp nguồn nội bộ. Tra nhanh một dữ kiện: web search. Suy luận trên dữ liệu có sẵn: chat thường, tăng effort nếu khó.",
     "asks": "Hai yêu cầu phù hợp với Research.",
     "lessonRef": "features/research-vs-web-search",
     "trapTags": [

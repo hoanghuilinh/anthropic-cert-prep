@@ -37,7 +37,7 @@ export const MODELS_CONTEXT: Record<string, LessonDepth> = {
   },
   "models-context/effort-and-thinking": {
     why: [
-      "Một số bài toán cần nhiều bước trung gian: xét từng ràng buộc, thử phương án, kiểm tra lại. Cho Claude suy nghĩ nhiều hơn trước khi trả lời (effort cao hơn, extended thinking) giúp đi qua các bước đó cẩn thận hơn, nên kết quả tốt hơn với bài toán phức tạp.",
+      "Một số bài toán cần nhiều bước trung gian: xét từng ràng buộc, thử phương án, kiểm tra lại. Cho Claude suy nghĩ nhiều hơn trước khi trả lời (effort cao hơn; ở model cũ có thể bật thêm thinking) giúp đi qua các bước đó cẩn thận hơn, nên kết quả tốt hơn với bài toán phức tạp.",
       "Suy nghĩ nhiều hơn tốn thời gian và hạn mức. Với việc đơn giản như sửa chính tả, mức suy nghĩ cao không cải thiện kết quả mà chỉ làm chậm. Đặt effort tương xứng với độ khó là cách dùng hiệu quả.",
       "Suy nghĩ lâu hơn không tạo ra thông tin mới. Nếu câu hỏi cần dữ kiện sau mốc dữ liệu huấn luyện, giải pháp là web search hoặc Research; nếu prompt thiếu bối cảnh, giải pháp là sửa prompt.",
     ],
@@ -45,7 +45,7 @@ export const MODELS_CONTEXT: Record<string, LessonDepth> = {
       {
         situation: "Một giám sát ca cần lịch trực hai tuần thoả mười hai quy tắc, dữ liệu nhân viên đã đưa đủ.",
         wrong: "Bật Research để tìm thêm thông tin về xếp lịch trên web.",
-        right: "Bật extended thinking (hoặc tăng effort) để Claude suy luận kỹ qua các ràng buộc.",
+        right: "Tăng effort để Claude suy luận kỹ qua các ràng buộc (model cũ: bật thinking).",
       },
       {
         situation: "Một trợ lý bán hàng để effort cao nhất cho mọi việc và hết hạn mức ngay đầu tuần.",

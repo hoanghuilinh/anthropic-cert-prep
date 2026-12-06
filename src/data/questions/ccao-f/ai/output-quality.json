@@ -1481,8 +1481,8 @@
       },
       {
         "key": "D",
-        "en": "Turn on extended thinking and ask Claude to rewrite the summary more carefully.",
-        "vi": "Bật extended thinking và yêu cầu Claude viết lại tóm tắt cẩn thận hơn.",
+        "en": "Raise the effort level and ask Claude to rewrite the summary more carefully.",
+        "vi": "Tăng mức effort và yêu cầu Claude viết lại tóm tắt cẩn thận hơn.",
         "why": "Sai. Suy luận lâu hơn không thay thế bước kiểm với tài liệu gốc."
       }
     ],
@@ -2081,8 +2081,8 @@
       },
       {
         "key": "B",
-        "en": "Switch to the most capable model and turn on extended thinking for every invoice it classifies.",
-        "vi": "Chuyển sang model mạnh nhất hiện có và bật extended thinking cho mọi hoá đơn mà nó phân loại.",
+        "en": "Switch to the most capable model at the highest effort level for every invoice it classifies.",
+        "vi": "Chuyển sang model mạnh nhất hiện có ở mức effort cao nhất cho mọi hoá đơn mà nó phân loại.",
         "why": "Sai. Không có định nghĩa rõ thì model nào cũng phải tự đoán ở ca lưng chừng."
       },
       {
@@ -3282,9 +3282,9 @@
       },
       {
         "key": "D",
-        "en": "The figure is probably outdated, so she should turn on extended thinking and ask again.",
-        "vi": "Con số có lẽ đã lỗi thời, nên cô ấy nên bật extended thinking và hỏi lại.",
-        "why": "Sai. Extended thinking không cho Claude biết chính sách nội bộ."
+        "en": "The figure is probably outdated, so she should raise the effort level and ask again.",
+        "vi": "Con số có lẽ đã lỗi thời, nên cô ấy nên tăng mức effort và hỏi lại.",
+        "why": "Sai. Effort cao hơn không cho Claude biết chính sách nội bộ."
       }
     ],
     "answer": [
@@ -4668,8 +4668,8 @@
     "skill": "fitness-for-purpose",
     "type": "single",
     "stem": {
-      "en": "With extended thinking on, an analyst reads Claude's reasoning on a hiring forecast and notices that it assumed staff turnover would stay at last year's level, which she knows is wrong. She points this out and asks Claude to redo the forecast. In the AI Fluency Framework, which part of Discernment is she mainly showing?",
-      "vi": "Bật extended thinking, một chuyên viên phân tích đọc phần suy luận của Claude về dự báo tuyển dụng và nhận ra nó giả định tỷ lệ nghỉ việc giữ nguyên như năm ngoái, điều cô biết là sai. Cô chỉ ra và nhờ Claude làm lại dự báo. Trong AI Fluency Framework, cô chủ yếu đang thể hiện phần nào của Discernment?"
+      "en": "In the thinking section, an analyst reads Claude's reasoning on a hiring forecast and notices that it assumed staff turnover would stay at last year's level, which she knows is wrong. She points this out and asks Claude to redo the forecast. In the AI Fluency Framework, which part of Discernment is she mainly showing?",
+      "vi": "Trong phần Thinking, một chuyên viên phân tích đọc suy luận của Claude về dự báo tuyển dụng và nhận ra nó giả định tỷ lệ nghỉ việc giữ nguyên như năm ngoái, điều cô biết là sai. Cô chỉ ra và nhờ Claude làm lại dự báo. Trong AI Fluency Framework, cô chủ yếu đang thể hiện phần nào của Discernment?"
     },
     "options": [
       {
