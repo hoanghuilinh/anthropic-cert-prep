@@ -7,8 +7,8 @@ export interface NavItem {
   section: string;
   label: string;
   icon: LucideIcon;
-  /** Huy hiệu số mục đến hạn: câu Ôn câu sai hoặc thẻ Flashcard. */
-  due?: "review" | "cards";
+  /** Huy hiệu số câu Ôn câu sai đến hạn. */
+  due?: "review";
 }
 
 export interface NavGroup {
@@ -41,7 +41,7 @@ export const NAV: NavGroup[] = [
     label: "Học",
     items: [
       { section: "lessons", label: "Bài học", icon: BookOpen },
-      { section: "flashcards", label: "Flashcard", icon: Layers, due: "cards" },
+      { section: "flashcards", label: "Flashcard", icon: Layers },
       { section: "glossary", label: "Thuật ngữ", icon: BookA },
     ],
   },

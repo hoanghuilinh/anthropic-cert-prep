@@ -4,6 +4,7 @@ import Link from "next/link";
 import { useMemo, useState } from "react";
 import { ExternalLink, Layers, Search } from "lucide-react";
 import { GLOSSARY } from "@/data/glossary.ts";
+import { SORTED_TERMS } from "@/lib/terms.ts";
 import type { Cert } from "@/lib/types.ts";
 import { Badge } from "@/components/ui/badge.tsx";
 import { Button } from "@/components/ui/button.tsx";
@@ -30,8 +31,8 @@ export function Glossary({ cert, usage }: { cert: Cert; usage: Record<string, st
 
   const terms = useMemo(() => {
     const q = fold(query.trim());
-    return GLOSSARY.filter((t) => (!domain || t.domain === domain) && (!q || fold([t.term, ...(t.aliases ?? []), t.vi, t.example.en, t.example.vi].join(" ")).includes(q))).sort((a, b) =>
-      a.term.localeCompare(b.term, "en", { sensitivity: "base" }),
+    return SORTED_TERMS.filter(
+      (t) => (!domain || t.domain === domain) && (!q || fold([t.term, ...(t.aliases ?? []), t.vi, t.example.en, t.example.vi].join(" ")).includes(q)),
     );
   }, [query, domain]);
 
@@ -53,7 +54,7 @@ export function Glossary({ cert, usage }: { cert: Cert; usage: Record<string, st
         description={`${GLOSSARY.length} thuật ngữ. Giữ nguyên tên tiếng Anh như trong đề; định nghĩa tiếng Việt ngắn gọn để nhớ nhanh.`}
         when="tra cứu khi gặp thuật ngữ lạ trong câu hỏi hoặc bài học."
       >
-        <Button asChild>
+        <Button variant="outline" asChild>
           <Link href={`/flashcards/${slug}`}>
             <Layers data-icon="inline-start" aria-hidden />
             Học bằng flashcard
@@ -104,6 +105,12 @@ export function Glossary({ cert, usage }: { cert: Cert; usage: Record<string, st
                       {t.term}
                     </strong>
                     <Badge variant="secondary">{domainName(t.domain)}</Badge>
+                    <Button variant="ghost" size="sm" className="ml-auto" asChild>
+                      <Link href={`/flashcards/${slug}?term=${t.id}`}>
+                        <Layers data-icon="inline-start" aria-hidden />
+                        Lật thẻ này
+                      </Link>
+                    </Button>
                   </div>
                   <p className="m-0 text-sm sm:text-base">{t.vi}</p>
                   <p className="m-0 flex flex-col gap-1 rounded-xl bg-muted/50 px-3 py-2">

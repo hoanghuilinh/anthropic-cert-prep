@@ -49,10 +49,10 @@ export function useHydrated(): boolean {
 
 const NO_ITEMS: Record<string, ReviewItem> = {};
 /**
- * Các mục lịch ôn (khoá "review" cho Ôn câu sai, "cards" cho Flashcard) có qid bắt đầu bằng `prefix`,
+ * Các mục lịch ôn (khoá "review" cho Ôn câu sai) có qid bắt đầu bằng `prefix`,
  * tự cập nhật khi lịch đổi. null khi chưa đọc được localStorage (server, lúc hydrate).
  */
-export function useSrsItems(key: "review" | "cards", prefix: string): ReviewItem[] | null {
+export function useSrsItems(key: "review", prefix: string): ReviewItem[] | null {
   const hydrated = useHydrated();
   const state = useStoredValue(key, NO_ITEMS);
   return useMemo(

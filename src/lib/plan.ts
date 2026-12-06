@@ -243,7 +243,7 @@ export function buildPlan(input: PlanInput) {
         done: false,
       },
       { key: "exam", label: "Thi thử cách ngày", detail: "Một đề đầy đủ, rồi xem lại câu sai", href: `/exam/${slug}`, done: false },
-      { key: "cards", label: "Lật thẻ thuật ngữ", detail: "Ôn nhanh các thuật ngữ đến hạn", href: `/flashcards/${slug}`, done: false },
+      { key: "cards", label: "Lật thẻ thuật ngữ", detail: "Lướt nhanh thẻ thuật ngữ, nhất là thẻ còn quên", href: `/flashcards/${slug}`, done: false },
     ],
   };
 

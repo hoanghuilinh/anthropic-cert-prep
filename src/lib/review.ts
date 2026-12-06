@@ -124,5 +124,4 @@ export function backfillFromAttempts(attempts: { qid: string; correct: boolean; 
   }
 }
 
-// ---- Flashcard thuật ngữ ----
-export const cardSrs = makeSrs("cards");
+
