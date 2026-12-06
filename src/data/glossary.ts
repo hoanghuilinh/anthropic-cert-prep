@@ -416,3 +416,37 @@ export function termsInText(text: string): Set<string> {
   }
   return ids;
 }
+
+/**
+ * Cặp thuật ngữ hay bị nhầm (đề hay đánh bẫy bằng cách đổi chỗ hai khái niệm).
+ * Mỗi cặp hiện ở cả hai thẻ trong trang Thuật ngữ; `vi` nói ngắn điểm khác nhau.
+ */
+export const CONFUSABLE_PAIRS: { a: string; b: string; vi: string }[] = [
+  { a: "project", b: "skill", vi: "Project gom bối cảnh cho một mảng việc; Skill là quy trình lặp lại, chỉ nạp khi cần và dùng được ở mọi cuộc chat." },
+  { a: "project-instructions", b: "preferences", vi: "Project instructions chỉ áp dụng trong Project đó; personal preferences áp dụng cho mọi cuộc chat." },
+  { a: "project-knowledge", b: "upload", vi: "Project knowledge dùng cho mọi chat trong Project; file tải lên một cuộc chat chỉ dùng trong chat đó." },
+  { a: "project-knowledge", b: "rag", vi: "Project knowledge là các file; RAG là cách Project lấy đúng đoạn liên quan khi tài liệu lớn." },
+  { a: "memory", b: "chat-search", vi: "Memory nhớ thông tin về bạn giữa các cuộc chat; chat search tìm lại nội dung cụ thể trong các chat trước." },
+  { a: "incognito", b: "memory", vi: "Chat incognito không dùng và không thêm vào Memory, cũng không lưu vào lịch sử." },
+  { a: "research", b: "web-search", vi: "Web search tra nhanh thông tin mới; Research tìm nhiều lượt, mất vài phút và trả về báo cáo có trích dẫn." },
+  { a: "connector", b: "mcp", vi: "MCP là chuẩn kết nối; connector là kết nối cụ thể tới một dịch vụ, connector tuỳ chỉnh thường dùng MCP." },
+  { a: "artifact", b: "file-creation", vi: "Artifact hiển thị và chỉnh ngay trong Claude; file creation tạo file thật (bảng tính, slide) để tải về." },
+  { a: "few-shot", b: "template", vi: "Few-shot đưa ví dụ hoàn chỉnh để bắt chước; template là khung trống để Claude điền vào." },
+  { a: "prompt-chaining", b: "iteration", vi: "Prompt chaining chia việc thành các bước nối tiếp; iterative refinement sửa cùng một kết quả qua nhiều vòng góp ý." },
+  { a: "citation", b: "verification", vi: "Citation chỉ ra nguồn; verification là tự mở nguồn đối chiếu. Có citation vẫn cần verification." },
+  { a: "effort", b: "extended-thinking", vi: "Hai thiết lập riêng: effort chỉnh mức suy nghĩ (Low tới Max); extended thinking cho Claude suy nghĩ trước khi trả lời." },
+  { a: "context-window", b: "usage-limit", vi: "Context window giới hạn nội dung trong một cuộc chat; usage limit là hạn mức dùng theo gói." },
+  { a: "haiku", b: "sonnet", vi: "Haiku nhanh, tiết kiệm cho việc đơn giản, khối lượng lớn; Sonnet cân bằng cho việc thường ngày." },
+  { a: "opus", b: "fable", vi: "Fable mạnh hơn và tốn hạn mức hơn Opus; chỉ dùng khi Opus với effort cao vẫn chưa đạt." },
+  { a: "delegation", b: "description", vi: "Delegation quyết định việc nào giao cho AI; Description là mô tả rõ việc đã giao." },
+  { a: "discernment", b: "diligence", vi: "Discernment đánh giá đầu ra và cách AI làm; Diligence là trách nhiệm khi tạo, công bố và triển khai kết quả." },
+  { a: "usage-policy", b: "governance", vi: "Usage Policy là chính sách của Anthropic; AI governance là quy trình duyệt nội bộ của tổ chức bạn." },
+  { a: "sensitive-data", b: "data-minimization", vi: "Sensitive data là loại dữ liệu cần cẩn trọng; data minimization là nguyên tắc chỉ đưa vào phần thật sự cần." },
+  { a: "hallucination", b: "bias", vi: "Hallucination là thông tin sai nghe hợp lý; bias là thiên lệch có hệ thống trong kết quả." },
+  { a: "prompt-injection", b: "leading-question", vi: "Leading question là câu hỏi của chính bạn gợi sẵn kết luận; prompt injection là lệnh ẩn trong nội dung bên ngoài." },
+];
+
+/** Các thuật ngữ dễ nhầm với một thuật ngữ, kèm điểm khác nhau. */
+export function confusablesOf(id: string): { id: string; vi: string }[] {
+  return CONFUSABLE_PAIRS.flatMap((p) => (p.a === id ? [{ id: p.b, vi: p.vi }] : p.b === id ? [{ id: p.a, vi: p.vi }] : []));
+}

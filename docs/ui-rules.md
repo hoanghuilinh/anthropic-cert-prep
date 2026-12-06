@@ -43,6 +43,7 @@ Chỉ dùng biến của shadcn qua class Tailwind: `bg-background`, `bg-card`, 
 
 **Amber (`primary`) chỉ dùng cho:**
 
+- Nền nhạt `bg-primary/20` đánh dấu chữ khớp khi tìm kiếm (trang Thuật ngữ).
 - Một nút hành động chính mỗi khu vực: "Kiểm tra", "Câu tiếp", "Nộp bài", "Bắt đầu".
 - Trạng thái active: vạch dưới mục nav đang mở, ô đáp án đang chọn (trước khi kiểm tra), câu hiện tại trong bảng câu thi thử.
 - Thanh `Progress`, huy hiệu số câu đến hạn ôn.
@@ -172,8 +173,14 @@ Khung do `src/components/AppShell.tsx` dựng (shadcn `Sidebar`, `collapsible="i
   - Hàng nút `size="lg"`: "Thẻ trước" (`outline`), "Lật thẻ" (`default`), "Thẻ tiếp" (`outline`, thẻ cuối là "Về thẻ 1"); dưới `sm` hai nút bên chỉ còn icon, có `aria-label`. Một dòng hướng dẫn caption dưới hàng nút: thiết bị có chuột "Bấm vào thẻ hoặc nhấn Space để lật thẻ, phím mũi tên trái / phải để chuyển thẻ", màn hình cảm ứng (`pointer-coarse:`) "Chạm vào thẻ để lật, vuốt trái / phải để chuyển thẻ".
   - Vị trí thẻ nhớ theo từng thứ tự và domain (`cards:pos`). Flashcard vẫn nhận `?term=<mã>` để mở đúng thẻ.
   - Không có huy hiệu đến hạn cho Flashcard ở thanh bên, Trang chủ hay thẻ Hôm nay.
-- Không có footer: dòng miễn trừ "không chính thức, không liên kết với Anthropic" nằm ở metadata (`src/app/layout.tsx`), không lặp ở mọi trang để tiết kiệm diện tích.
-- **Thuật ngữ** (`Glossary`): mỗi thẻ gồm tên tiếng Anh, Badge domain, định nghĩa, ví dụ song ngữ và các link tài liệu chính thức xếp trên một dòng (tự xuống dòng khi hẹp). Không có nút "Lật thẻ này" và không liệt kê câu hỏi có dùng thuật ngữ (đã có tooltip thuật ngữ ngay trong câu).
+- Không có footer: dòng miễn trừ ngắn "Không chính thức, không liên kết với Anthropic." nằm ở chân thanh bên (`text-xs text-muted-foreground`, ẩn khi thanh bên thu gọn) và trong metadata (`src/app/layout.tsx`).
+- **Thuật ngữ** (`Glossary`):
+  - Thanh công cụ `sm:grid-cols-3`: ô tìm (`Input`), `Select` lọc (Tất cả, Chưa nắm, từng domain), `ToggleGroup` cách hiển thị "Gọn / Chi tiết" (lưu `terms:view`, mặc định Gọn). Đang lọc thì có dòng đếm "N/53 thuật ngữ".
+  - Chỉ mục A–Z (`nav`, `sticky top-14 z-20 bg-background`) khi danh sách từ 10 thẻ: mỗi chữ cái một `Button ghost size="icon-sm"`, chữ không có thẻ thì `disabled`; bấm thì cuộn tới thẻ đầu tiên của chữ đó (thẻ có `scroll-mt-28` để không bị thanh trên và chỉ mục che).
+  - Thẻ: tên tiếng Anh, Badge domain, nút `ghost` `size="sm"` "Chưa nắm" (icon `Bookmark`, đã đánh dấu thì `BookmarkCheck` và `aria-pressed` nền `muted`) ở góc phải; định nghĩa; dòng "Đừng nhầm với <thuật ngữ>: <điểm khác>" (dữ liệu `CONFUSABLE_PAIRS` trong `src/data/glossary.ts`, hiện ở cả hai thẻ của cặp, tên thuật ngữ là link tới thẻ đó, thẻ vừa tới có `ring-2 ring-primary/40`).
+  - Ví dụ song ngữ và link tài liệu chính thức (trên một dòng, tự xuống dòng khi hẹp): chế độ Chi tiết hiện sẵn; chế độ Gọn thu trong `Collapsible` với nút `ghost` `size="xs"` "Ví dụ và nguồn" (icon `ChevronDown`, xoay khi mở); đang tìm mà chữ khớp nằm trong ví dụ thì mở sẵn.
+  - Tìm kiếm không phân biệt dấu (`fold` trong `src/lib/terms.ts`), phần chữ khớp tô bằng `<mark>` `rounded-sm bg-primary/20 text-foreground` (một ngoại lệ của amber: nền nhạt, chữ vẫn màu chữ thường).
+  - Đánh dấu "Chưa nắm" lưu ở khoá `terms:weak` (đồng bộ qua tài khoản), dùng chung với Flashcard: ô lọc domain của Flashcard có mục "Chưa nắm (N)", hàng "Thẻ N/M" có cùng nút "Chưa nắm". Không có nút "Lật thẻ này" và không liệt kê câu hỏi có dùng thuật ngữ.
 - **Trang chủ** là bảng điều khiển của chứng chỉ (`Dashboard`): người mới thấy thẻ giới thiệu, một nút chính "Bắt đầu luyện tập" và lộ trình 3 bước; người đã học thấy 4 stat card (mức sẵn sàng, câu đã làm, tỷ lệ đúng, thi thử gần nhất), "Việc nên làm hôm nay" (bài thi dở, câu sai đến hạn, domain yếu nhất dưới 70%, thi thử nếu quá 7 ngày, luyện câu mới; mục đầu có ô icon `bg-primary` và Badge "Nên làm trước") và tiến độ theo domain.
 
 ### Logo và huy hiệu chứng chỉ
@@ -244,6 +251,8 @@ Ký hiệu A/B/C/D: ô tròn `size-6 rounded-full border text-xs font-medium`, �
 | Chuỗi ngày học | `Flame` |
 | Ngày thi | `CalendarDays` |
 | Tìm kiếm | `Search` |
+| Đánh dấu thuật ngữ chưa nắm / đã đánh dấu | `Bookmark` / `BookmarkCheck` |
+| Mở phần thu gọn ("Ví dụ và nguồn") | `ChevronDown` |
 
 ## 9. Biểu đồ
 

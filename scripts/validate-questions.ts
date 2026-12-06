@@ -5,7 +5,7 @@ import { readdirSync, readFileSync } from "node:fs";
 import { join } from "node:path";
 import { CERTS } from "../src/data/certs.ts";
 import { TRAP_TAGS, type Question } from "../src/lib/types.ts";
-import { GLOSSARY } from "../src/data/glossary.ts";
+import { CONFUSABLE_PAIRS, GLOSSARY } from "../src/data/glossary.ts";
 import { LESSONS, readingMinutes } from "../src/data/lessons/index.ts";
 
 const dir = join(import.meta.dirname, "..", "src", "data", "questions");
@@ -20,6 +20,10 @@ const lessonSlugs = new Set(LESSONS.map((l) => l.slug));
 if (lessonSlugs.size !== LESSONS.length) errors.push("bài học: có slug bị trùng");
 const termIds = new Set(GLOSSARY.map((t) => t.id));
 const ccaoDomains = new Set(CERTS[0].domains.map((d) => d.id));
+for (const p of CONFUSABLE_PAIRS) {
+  for (const id of [p.a, p.b]) if (!termIds.has(id)) errors.push(`thuật ngữ dễ nhầm: "${id}" không có trong bảng thuật ngữ`);
+  if (p.a === p.b) errors.push(`thuật ngữ dễ nhầm: cặp "${p.a}" trùng chính nó`);
+}
 for (const l of LESSONS) {
   if (!l.slug.startsWith(l.domain + "/")) errors.push(`bài ${l.slug}: slug không bắt đầu bằng domain ${l.domain}`);
   if (!ccaoDomains.has(l.domain)) errors.push(`bài ${l.slug}: domain "${l.domain}" không có trong CCAO-F`);

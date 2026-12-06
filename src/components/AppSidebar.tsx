@@ -171,6 +171,10 @@ export function AppSidebar() {
           <ThemeToggle />
           <AccountMenu />
         </SidebarMenu>
+        {/* Miễn trừ: một dòng nhỏ, ẩn khi thanh bên thu gọn để không tốn diện tích. */}
+        <p className="m-0 px-2 text-xs leading-relaxed text-muted-foreground group-data-[collapsible=icon]:hidden">
+          Không chính thức, không liên kết với Anthropic.
+        </p>
       </SidebarFooter>
       <SidebarRail />
     </Sidebar>
