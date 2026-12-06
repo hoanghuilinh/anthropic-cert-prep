@@ -17,7 +17,9 @@ Linh làm ở **hai máy** (máy công ty, máy nhà): luôn `git pull` trước
 
 ## Stack
 
-Next.js 16 (App Router, Turbopack) + React 19 + TypeScript, CSS thuần (`src/app/globals.css`), tiến độ học lưu ở localStorage (`src/lib/kv.ts`); đăng nhập bằng Google thì đồng bộ giữa các máy qua Supabase (`src/lib/sync.ts`, gộp dữ liệu ở `src/lib/syncMerge.ts`, bảng ở `supabase/progress.sql`). Không có server riêng. Node 22.6+ (validator chạy file `.ts` bằng `--experimental-strip-types`).
+**Mọi thay đổi UI phải tuân theo `docs/ui-rules.md`.**
+
+Next.js 16 (App Router, Turbopack) + React 19 + TypeScript, Tailwind CSS v4 + shadcn/ui (preset `b1HXwyDE8`, component ở `src/components/ui/`, token ở `src/app/globals.css`; CSS cũ còn tạm ở `src/app/legacy.css`), tiến độ học lưu ở localStorage (`src/lib/kv.ts`); đăng nhập bằng Google thì đồng bộ giữa các máy qua Supabase (`src/lib/sync.ts`, gộp dữ liệu ở `src/lib/syncMerge.ts`, bảng ở `supabase/progress.sql`). Không có server riêng. Node 22.6+ (validator chạy file `.ts` bằng `--experimental-strip-types`).
 
 ```bash
 npm install

@@ -1,0 +1,210 @@
+# Quy tắc giao diện (UI rules)
+
+Mọi thay đổi giao diện phải theo file này. Phát sinh quy tắc mới thì cập nhật file này trước, rồi mới code.
+
+Nền tảng: **shadcn/ui + Tailwind CSS v4**, preset `b1HXwyDE8` ([xem preset](https://ui.shadcn.com/create?preset=b1HXwyDE8), [trang preview](https://ui.shadcn.com/create?preset=b1HXwyDE8&item=preview)).
+
+| Thông số | Giá trị |
+|---|---|
+| Style | Rhea (`radix-rhea` trong `components.json`) |
+| Base color | Neutral |
+| Theme, chart | Amber |
+| Font | Inter (heading và body), subset `latin` + `vietnamese` |
+| Icon | Lucide (`lucide-react`) |
+| Radius | Default (`--radius: 0.625rem`) |
+| Menu | Default / Solid, accent Subtle |
+
+## 1. File và nơi đặt code
+
+- Token: `src/app/globals.css` (do shadcn sinh ra, chỉ thêm token mới khi file này cho phép).
+- Component shadcn: `src/components/ui/`. Thêm bằng `npx shadcn@latest add <tên>`, không chép tay. Được sửa trong `ui/` để thêm variant dùng chung (ví dụ `success` của Badge); ghi lại trong mục 4.
+- Component của app: `src/components/`. Ghép class bằng `cn()` từ `@/lib/utils`.
+- `src/app/legacy.css`: CSS cũ, chỉ giữ tạm. Mỗi khi chuyển xong một component, xoá các rule cũ của nó. Không thêm rule mới vào file này.
+- Dark mode: class `.dark` trên `<html>`, quản lý bằng `next-themes` (`src/components/theme-provider.tsx`), mặc định theo hệ điều hành, có nút chuyển ở header.
+
+## 2. Màu
+
+Chỉ dùng biến của shadcn qua class Tailwind: `bg-background`, `bg-card`, `bg-muted`, `bg-primary`, `text-foreground`, `text-muted-foreground`, `text-primary-foreground`, `border-border`, `ring-ring`, `bg-destructive`, `text-destructive`, `bg-success`, `text-success`, `fill-chart-1` … `chart-5`, hoặc `var(--chart-1)` trong cấu hình biểu đồ.
+
+**Cấm** trong component: mã hex, `rgb()`/`oklch()` viết tay, class màu Tailwind có sẵn (`text-orange-600`, `bg-green-50`, `border-amber-400`...), inline `style={{ color }}`. Inline style chỉ được dùng cho giá trị động không phải màu (ví dụ `left` của tooltip tự định vị). Thanh tiến độ dùng `Progress`, không dùng `style={{ width }}`.
+
+| Vai trò | Token | Ghi chú |
+|---|---|---|
+| Nền trang | `background` | |
+| Khối nội dung | `card` | Card, ô đáp án |
+| Nền phụ, hover, chip | `muted`, `accent` | `accent` là xám nhạt (menu accent Subtle), không phải amber |
+| Chữ chính / chữ phụ | `foreground` / `muted-foreground` | |
+| **Nhấn amber** | `primary`, `primary-foreground` | Chỉ cho hành động chính và trạng thái active (xem dưới) |
+| Đúng | `success`, `success-foreground` | Token thêm ngoài preset (xem dưới) |
+| Sai, xoá, lỗi | `destructive` | |
+| Viền, ô nhập | `border`, `input` | |
+| Focus | `ring` | |
+| Biểu đồ | `chart-1` … `chart-5` | Thang amber từ sáng (1) tới đậm (5) |
+
+**Amber (`primary`) chỉ dùng cho:**
+
+- Một nút hành động chính mỗi khu vực: "Kiểm tra", "Câu tiếp", "Nộp bài", "Bắt đầu".
+- Trạng thái active: vạch dưới mục nav đang mở, ô đáp án đang chọn (trước khi kiểm tra), câu hiện tại trong bảng câu thi thử.
+- Thanh `Progress`, huy hiệu số câu đến hạn ôn.
+- Biểu đồ (qua `chart-*`).
+
+**Không dùng amber làm màu chữ.** Ở dark mode, `primary` là amber đậm nên chữ amber trên nền tối không đạt WCAG AA. Link dùng `text-foreground underline underline-offset-4`; nút phụ dạng chữ dùng `Button variant="ghost"`, không dùng `variant="link"`.
+
+**Token `success`** (đúng): thêm vào `globals.css` vì bảng Amber không có màu xanh lá. Sáng `oklch(0.527 0.154 150.069)` (green-700), tối `oklch(0.723 0.219 149.579)`. Đã khai báo trong `@theme inline` nên dùng được `bg-success`, `text-success`, `border-success`, `bg-success/10`.
+
+## 3. Typography
+
+Inter cho toàn site (`font-sans`). Thang chữ cố định, không tự đặt cỡ khác:
+
+| Vai trò | Class |
+|---|---|
+| Tiêu đề trang (h1) | `text-2xl font-semibold tracking-tight` (mobile `text-xl`) |
+| Tiêu đề mục (h2) | `text-lg font-semibold` |
+| Tiêu đề card | `CardTitle` (mặc định của preset) |
+| Câu hỏi (đề tiếng Anh) | `text-base font-medium leading-relaxed sm:text-lg` |
+| Bản dịch đề | `text-sm leading-relaxed text-muted-foreground sm:text-base` (nhỏ hơn đề một bậc) |
+| Đáp án | `text-sm sm:text-base` |
+| Bản dịch đáp án | `text-xs text-muted-foreground sm:text-sm` |
+| Thân bài (bài học, giải thích) | `text-sm leading-7 sm:text-base` |
+| Caption, chú thích, đếm | `text-xs text-muted-foreground` |
+| Số liệu stat card | `text-2xl font-semibold tabular-nums` |
+
+Số đếm và phần trăm luôn có `tabular-nums`. Nguyên tắc chung: bản dịch tiếng Việt luôn nhỏ hơn câu gốc một bậc và dùng `text-muted-foreground`. Khi ở chế độ "Luyện đọc tiếng Anh", bản dịch ẩn hẳn.
+
+## 4. Component dùng cho việc gì
+
+Không tự viết lại thứ shadcn đã có. Chưa có thì `shadcn add` trước.
+
+| Việc | Component | Quy tắc |
+|---|---|---|
+| Nút | `Button` | `default` (amber) cho hành động chính, `outline` cho hành động phụ, `ghost` cho nút chữ hay nút icon, `destructive` cho xoá. Không quá một nút `default` trong một nhóm. |
+| Ô chọn (bộ đề, domain, chứng chỉ) | `Select` | Không dùng `<select>` native. Trigger đặt `w-full` (hoặc độ rộng cố định); chevron do `SelectTrigger` tự đặt ở padding phải. Cần tìm kiếm thì dùng Combobox (`Popover` + `Command`). |
+| Song ngữ / Luyện đọc tiếng Anh | `ToggleGroup type="single" variant="outline"` | Luôn có một mục được chọn (bỏ qua giá trị rỗng). |
+| Chuyển tab nội dung (ví dụ trong Thống kê) | `Tabs` | |
+| Đáp án một lựa chọn | `RadioGroup` dạng card | Xem mục 7 |
+| Đáp án nhiều lựa chọn | `Checkbox` dạng card | Cùng trạng thái như mục 7 |
+| Khối nội dung | `Card` (`CardHeader`, `CardTitle`, `CardDescription`, `CardContent`, `CardFooter`) | `size="sm"` cho stat card, ô nhỏ |
+| Nhãn | `Badge` | Xem bảng Badge bên dưới |
+| Tiến độ | `Progress` | |
+| Xác nhận (nộp bài, bỏ lượt ôn) | `AlertDialog` | |
+| Hộp thoại thông tin | `Dialog` | |
+| Gợi ý khi rê chuột (nút icon) | `Tooltip` | Nút chỉ có icon bắt buộc có `aria-label` + Tooltip |
+| Định nghĩa thuật ngữ trong câu | `Popover` | Bấm được trên mobile (Tooltip không mở bằng chạm) |
+| Menu tài khoản | `DropdownMenu` | |
+| Nav trên mobile | `Sheet` (`side="right"`) | |
+| Ô tìm kiếm | `Input` | |
+| Phần thu gọn ("Cách tính", "Giải thích gốc") | `Collapsible` | Không dùng `<details>` |
+| Đường kẻ | `Separator` | |
+| Đang tải | `Skeleton` | |
+
+**Badge**, variant thống nhất:
+
+| Nhãn | Variant |
+|---|---|
+| Domain | `secondary` |
+| "Chọn 1 đáp án", "Chọn 2 đáp án" | `outline` |
+| "Câu #1", "Sưu tầm #3", "AI #012" | `outline`, chữ `tabular-nums` |
+| Bộ đề, "Sắp có" | `outline` |
+| Đúng / Đạt | `success` (variant thêm trong `badge.tsx`: `bg-success/10 text-success`) |
+| Sai / Chưa đạt | `destructive` |
+| Số câu đến hạn (nav) | `default` |
+
+## 5. Spacing và layout
+
+- Chỉ dùng thang spacing Tailwind (bội số 4px): `1` (4), `2` (8), `3` (12), `4` (16), `6` (24), `8` (32). Không dùng giá trị lẻ kiểu `mt-[13px]`.
+- Container: `mx-auto w-full max-w-3xl px-4 sm:px-6` cho trang học (Luyện tập, Thi thử, Ôn câu sai, Flashcard, Bài học, Thuật ngữ); `max-w-5xl` cho Trang chủ và Thống kê. Đệm trên dưới `py-6 sm:py-8`.
+- Khoảng cách giữa các khối lớn trong trang: `gap-6` (dùng `flex flex-col gap-6`, không dùng margin lẻ từng khối).
+- Trong một nhóm: `gap-3` hoặc `gap-4`. Giữa các control cùng hàng: `gap-2`.
+- **Control cùng hàng phải cao bằng nhau:** dùng size mặc định của preset (`h-8`) cho mọi Button, Select, ToggleGroup, Input trên thanh công cụ. Riêng thanh hành động cuối câu hỏi (Câu trước, Kiểm tra, Câu tiếp) dùng `size="lg"` (`h-9`) cho cả hàng. Không trộn hai size trong một hàng.
+- Thanh công cụ: `flex flex-wrap items-center gap-2`; trên mobile các Select chiếm `w-full`, từ `sm` trở lên chia cột bằng grid.
+- Breakpoint: chỉ dùng `sm` (640), `md` (768), `lg` (1024) của Tailwind. Kiểm tra ở 375px, 768px, 1280px.
+
+## 6. Header, footer
+
+- Header: `sticky top-0 z-40 border-b bg-background/80 backdrop-blur`, cao `h-14`, nội dung trong container `max-w-5xl`.
+- Trái: logo "CertPrep" (`font-semibold`, chữ thường màu `foreground`). Phải: nav, nút đổi theme, menu tài khoản.
+- Mục nav: `Button variant="ghost" size="sm"` bọc `Link`. Trang đang mở có `aria-current="page"`, chữ `text-foreground font-medium` và vạch dưới 2px `bg-primary`. Mục khác `text-muted-foreground`.
+- Dưới `md`: ẩn nav, hiện nút icon `Menu` mở `Sheet` liệt kê cùng các mục; mục active có nền `bg-muted` và vạch trái `bg-primary`.
+- Footer: `border-t`, chữ `text-xs text-muted-foreground`, cùng container.
+
+## 7. Trạng thái ô đáp án
+
+Toàn bộ card là vùng bấm (`<label>` bọc `RadioGroupItem` / `Checkbox`), dùng được bằng bàn phím (mũi tên trong RadioGroup, Space cho Checkbox). Không dựa vào màu đơn thuần: trạng thái đúng/sai luôn kèm icon và chữ cho trình đọc màn hình.
+
+| Trạng thái | Class chính |
+|---|---|
+| Mặc định | `rounded-2xl border bg-card p-4`, `cursor-pointer` |
+| Hover | `hover:bg-muted/50` |
+| Focus bàn phím | `has-[:focus-visible]:border-ring has-[:focus-visible]:ring-3 has-[:focus-visible]:ring-ring/30` |
+| Đang chọn (chưa kiểm tra) | `border-primary bg-primary/5` |
+| Đúng (sau kiểm tra) | `border-success bg-success/10`, icon `Check` `text-success`, chữ ẩn "Đáp án đúng" |
+| Chọn sai | `border-destructive bg-destructive/10`, icon `X` `text-destructive`, chữ ẩn "Bạn chọn, sai" |
+| Đáp án đúng bị bỏ sót | `border-success border-dashed` |
+| Khoá (đã kiểm tra, thi đã nộp) | không hover, `cursor-default`; đáp án không liên quan `opacity-70` |
+| Disabled | `opacity-50 cursor-not-allowed` |
+
+Ký hiệu A/B/C/D: ô tròn `size-6 rounded-full border text-xs font-medium`, đổi màu theo trạng thái của card.
+
+## 8. Icon
+
+- Chỉ dùng `lucide-react`. Không emoji, không ký tự (`← → ↗ ✓ ✗ ▾`), không SVG tự vẽ, không thư viện khác.
+- Trong câu chữ cũng không dùng ký tự mũi tên: viết bằng lời ("mốc 1, 3 rồi 7 ngày", "Từ thuật ngữ sang nghĩa"). Link dạng "Luyện domain này" đặt icon `ChevronRight` (`data-icon="inline-end"`) thay cho `→`.
+- Kích thước: `size-4` (16px) trong nút, control, badge, dòng chữ; `size-5` (20px) cạnh tiêu đề. Button của preset đã tự đặt `size-4` cho svg.
+- Màu theo `currentColor`; icon trang trí có `aria-hidden`. Icon đứng trước chữ trong nút thêm `data-icon="inline-start"`, sau chữ thêm `data-icon="inline-end"`.
+- Bảng dùng chung:
+
+| Việc | Icon |
+|---|---|
+| Câu trước / Câu tiếp | `ChevronLeft` / `ChevronRight` |
+| Từ khoá đề dẫn tới đáp án | `ArrowRight` |
+| Đúng / Sai | `Check` / `X` |
+| Đánh dấu câu (thi thử) | `Flag` |
+| Mẹo nhớ | `Lightbulb` |
+| Gợi ý từ khoá | `Highlighter` |
+| Bản dịch | `Languages` |
+| Tài liệu chính thức | `ExternalLink` |
+| Bài học | `BookOpen` |
+| Báo lỗi | `Bug` |
+| Menu mobile | `Menu` |
+| Sáng / tối | `Sun` / `Moon` |
+| Thời gian thi | `Timer` |
+| Tìm kiếm | `Search` |
+
+## 9. Biểu đồ
+
+- Dùng shadcn Charts (Recharts): `ChartContainer`, `ChartTooltip` + `ChartTooltipContent`, `ChartLegend` + `ChartLegendContent`. Màu khai báo trong `ChartConfig` bằng `var(--chart-N)`, không đặt màu khác. Dark mode tự theo biến.
+- Thang Amber đi từ sáng (`chart-1`) tới đậm (`chart-5`). `chart-1` và `chart-2` sáng, tương phản thấp trên nền trắng, nên:
+  - Biểu đồ một chuỗi số liệu dùng `chart-4`.
+  - Nhiều chuỗi theo thứ tự (ví dụ các mức ôn 1/3/7 ngày): `chart-2` → `chart-5` theo thứ tự tăng dần.
+  - Luôn hiện giá trị bằng chữ (nhãn trên cột hoặc tooltip) để không phụ thuộc vào màu.
+- Mốc đạt 70%: `ReferenceLine` nét đứt, `stroke="var(--muted-foreground)"`.
+- Bố trí trong Thống kê:
+
+| Nội dung | Dạng |
+|---|---|
+| Số câu đã làm, tỉ lệ đúng, chuỗi ngày học, mức sẵn sàng | Stat card: `Card size="sm"`, nhãn `CardDescription`, số `text-2xl font-semibold tabular-nums`, chú thích caption. Lưới `grid-cols-2 lg:grid-cols-4 gap-4` |
+| Tỉ lệ đúng theo domain | Bar ngang, `chart-4`, mốc 70% |
+| Số câu làm theo ngày | Bar dọc, `chart-4` |
+| Điểm thi thử qua các lần | Line + điểm, `chart-4`, mốc 70% |
+| Tiến độ ôn câu sai theo mức | Bar chồng, `chart-2` … `chart-5` |
+| Kiểu bẫy hay mắc | Bar ngang, `chart-3` |
+
+## 10. Accessibility
+
+- Tương phản đạt WCAG AA ở cả sáng và tối (xem lưu ý amber ở mục 2).
+- Mọi phần tử tương tác dùng được bằng bàn phím, có focus ring của preset (`ring-3 ring-ring/30`); không xoá `outline` mà không thay bằng ring.
+- Nút chỉ có icon phải có `aria-label`. Trạng thái bật/tắt dùng thuộc tính của Radix (`data-state`, `aria-pressed`), không tự đặt.
+- Ngôn ngữ: đoạn tiếng Anh có `lang="en"`.
+
+## 11. Kiểm tra trước khi commit
+
+```bash
+npm run lint
+npm run build
+grep -rnE '#[0-9a-fA-F]{3,8}\b' src --include=*.tsx
+grep -rnE '\b(text|bg|border|ring|fill|stroke|from|to)-(red|orange|amber|yellow|lime|green|emerald|teal|cyan|sky|blue|indigo|violet|purple|fuchsia|pink|rose|slate|gray|zinc|stone)-[0-9]{2,3}' src --include=*.tsx
+grep -rn '<select' src --include=*.tsx
+LC_ALL=C.UTF-8 grep -rnP '[\x{2190}-\x{21FF}\x{2713}-\x{2718}\x{25B2}-\x{25BE}]' src/components src/app --include=*.tsx
+```
+
+Mọi lệnh grep phải không ra kết quả (trừ dữ liệu câu hỏi trong `src/data/`). Chụp màn hình trước/sau ở 375px và 1280px, cả sáng và tối, với trang có thay đổi.
