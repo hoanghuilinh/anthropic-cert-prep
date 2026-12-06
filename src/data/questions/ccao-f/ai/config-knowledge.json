@@ -4457,5 +4457,509 @@
       }
     ],
     "source": "ai"
+  },
+  {
+    "id": "ccao-f-ai-440",
+    "cert": "CCAO-F",
+    "domain": "config-knowledge",
+    "skill": "config-lifecycle",
+    "type": "single",
+    "stem": {
+      "en": "A sales enablement Project has instructions written for last year's product names. Reps say outputs now mix old and new names. What is the most effective fix?",
+      "vi": "Một Project hỗ trợ bán hàng có instructions viết theo tên sản phẩm năm ngoái. Nhân viên bán hàng nói output giờ trộn tên cũ và mới. Cách sửa hiệu quả nhất là gì?"
+    },
+    "options": [
+      {
+        "key": "A",
+        "en": "Tell reps to correct the names manually in each output.",
+        "vi": "Bảo nhân viên tự sửa tên trong từng output.",
+        "why": "Sai. Chữa triệu chứng, lỗi vẫn lặp lại."
+      },
+      {
+        "key": "B",
+        "en": "Update the instructions and replace outdated knowledge files, then test with a sample request.",
+        "vi": "Cập nhật instructions và thay tệp knowledge cũ, rồi chạy thử một yêu cầu mẫu.",
+        "why": "Đúng. Sửa ở nguồn và xác nhận bằng chạy thử."
+      },
+      {
+        "key": "C",
+        "en": "Add a new knowledge file listing the new names, keeping the old files for reference. until the new names are confirmed",
+        "vi": "Thêm một tệp knowledge liệt kê tên mới, giữ tệp cũ để tham khảo. tới khi tên mới được xác nhận",
+        "why": "Sai. Hai bản mâu thuẫn cùng tồn tại."
+      },
+      {
+        "key": "D",
+        "en": "Create a new Project and keep the old one running for reps who prefer it.",
+        "vi": "Tạo Project mới và giữ Project cũ cho người thích dùng.",
+        "why": "Sai. Hai bản song song gây lệch kết quả."
+      }
+    ],
+    "answer": [
+      "B"
+    ],
+    "keywords": [
+      {
+        "stem": "last year's product names",
+        "option": "replace outdated knowledge files"
+      }
+    ],
+    "tip": "Cấu hình lỗi thời: sửa instructions, gỡ tệp cũ, chạy thử.",
+    "asks": "Sửa cấu hình bị lỗi thời.",
+    "lessonRef": "projects-skills/config-lifecycle",
+    "trapTags": [
+      "partial-fix",
+      "outdated-practice"
+    ],
+    "sources": [
+      {
+        "title": "CCAO-F Exam Guide v1.1",
+        "url": "https://cc.sj-cdn.net/instructor/6nizmqk8tpzpfjvt6qmmav7rh/public/1794946609/Claude_Certified_Associate_-_Foundations_Exam_Guide_Updated_Dec_7.pdf"
+      },
+      {
+        "title": "How can I create and manage projects?",
+        "url": "https://support.claude.com/en/articles/9519177-how-can-i-create-and-manage-projects"
+      }
+    ],
+    "source": "ai"
+  },
+  {
+    "id": "ccao-f-ai-441",
+    "cert": "CCAO-F",
+    "domain": "config-knowledge",
+    "skill": "config-lifecycle",
+    "type": "single",
+    "stem": {
+      "en": "A team's shared Skill for formatting client reports was built two years ago. The brand guidelines changed last month. Who should update it, and how?",
+      "vi": "Skill dùng chung để định dạng báo cáo khách hàng của một nhóm được tạo từ hai năm trước. Hướng dẫn thương hiệu vừa đổi tháng trước. Ai nên cập nhật Skill, và cập nhật thế nào?"
+    },
+    "options": [
+      {
+        "key": "A",
+        "en": "Anyone who notices the issue should edit it immediately without telling others., since speed matters more than coordination",
+        "vi": "Ai thấy vấn đề thì sửa ngay mà không báo ai., vì sửa nhanh quan trọng hơn việc phối hợp với cả nhóm",
+        "why": "Sai. Không có người phụ trách, dễ xung đột."
+      },
+      {
+        "key": "B",
+        "en": "Leave it unchanged, since users can correct formatting after each report.",
+        "vi": "Giữ nguyên, vì người dùng có thể sửa định dạng sau mỗi báo cáo.",
+        "why": "Sai. Lỗi lặp lại ở mọi báo cáo."
+      },
+      {
+        "key": "C",
+        "en": "The Skill's owner updates it to the new guidelines, tests it on a sample report, and tells the team what changed.",
+        "vi": "Người phụ trách Skill cập nhật theo hướng dẫn mới, thử trên báo cáo mẫu, rồi báo nhóm điểm đã đổi.",
+        "why": "Đúng. Có người phụ trách, có kiểm thử và thông báo thay đổi."
+      },
+      {
+        "key": "D",
+        "en": "Delete the Skill and ask everyone to format reports manually from now on.",
+        "vi": "Xoá Skill và bảo mọi người tự định dạng báo cáo từ nay.",
+        "why": "Sai. Bỏ công cụ hữu ích thay vì cập nhật."
+      }
+    ],
+    "answer": [
+      "C"
+    ],
+    "keywords": [
+      {
+        "stem": "guidelines changed",
+        "option": "The Skill's owner updates it"
+      }
+    ],
+    "tip": "Vòng đời cấu hình: có người phụ trách, cập nhật, chạy thử, thông báo.",
+    "asks": "Quản lý cập nhật Skill dùng chung.",
+    "lessonRef": "projects-skills/config-lifecycle",
+    "trapTags": [
+      "skip-governance",
+      "change-everything"
+    ],
+    "sources": [
+      {
+        "title": "CCAO-F Exam Guide v1.1",
+        "url": "https://cc.sj-cdn.net/instructor/6nizmqk8tpzpfjvt6qmmav7rh/public/1794946609/Claude_Certified_Associate_-_Foundations_Exam_Guide_Updated_Dec_7.pdf"
+      },
+      {
+        "title": "Use Skills in Claude",
+        "url": "https://support.claude.com/en/articles/12512180-use-skills-in-claude"
+      }
+    ],
+    "source": "ai"
+  },
+  {
+    "id": "ccao-f-ai-442",
+    "cert": "CCAO-F",
+    "domain": "config-knowledge",
+    "skill": "config-lifecycle",
+    "type": "multi",
+    "stem": {
+      "en": "Which TWO signs most clearly indicate that a team's Project configuration has degraded and needs review? (Choose two.)",
+      "vi": "HAI dấu hiệu nào cho thấy rõ nhất cấu hình Project của nhóm đã giảm chất lượng và cần rà lại? (Chọn hai.)"
+    },
+    "options": [
+      {
+        "key": "A",
+        "en": "Outputs cite a policy that was replaced three months ago.",
+        "vi": "Output dẫn một chính sách đã được thay ba tháng trước.",
+        "why": "Đúng. Knowledge lỗi thời."
+      },
+      {
+        "key": "B",
+        "en": "One user prefers a different font for personal notes.",
+        "vi": "Một người dùng thích phông chữ khác cho ghi chú cá nhân.",
+        "why": "Sai. Sở thích riêng, không phải suy giảm cấu hình."
+      },
+      {
+        "key": "C",
+        "en": "Team members keep making the same manual correction to every output.",
+        "vi": "Thành viên cứ phải sửa tay cùng một chỗ ở mọi output.",
+        "why": "Đúng. Lỗi lặp lại cho thấy instructions cần sửa."
+      },
+      {
+        "key": "D",
+        "en": "Claude takes a few seconds longer to respond on busy afternoons.",
+        "vi": "Claude trả lời chậm hơn vài giây vào buổi chiều đông người.",
+        "why": "Sai. Không liên quan tới cấu hình."
+      }
+    ],
+    "answer": [
+      "A",
+      "C"
+    ],
+    "keywords": [
+      {
+        "stem": "degraded",
+        "option": "replaced three months ago"
+      },
+      {
+        "stem": "needs review",
+        "option": "same manual correction"
+      }
+    ],
+    "tip": "Dấu hiệu suy giảm: dẫn thông tin cũ, phải sửa tay lặp lại cùng một chỗ.",
+    "asks": "Nhận diện cấu hình suy giảm.",
+    "lessonRef": "projects-skills/config-lifecycle",
+    "trapTags": [
+      "plausible-but-unrelated"
+    ],
+    "sources": [
+      {
+        "title": "CCAO-F Exam Guide v1.1",
+        "url": "https://cc.sj-cdn.net/instructor/6nizmqk8tpzpfjvt6qmmav7rh/public/1794946609/Claude_Certified_Associate_-_Foundations_Exam_Guide_Updated_Dec_7.pdf"
+      }
+    ],
+    "source": "ai"
+  },
+  {
+    "id": "ccao-f-ai-443",
+    "cert": "CCAO-F",
+    "domain": "config-knowledge",
+    "skill": "config-lifecycle",
+    "type": "single",
+    "stem": {
+      "en": "A compliance team's Project knowledge contains both the 2025 and 2026 versions of its procedures manual. Outputs sometimes follow the wrong version. What should the team do?",
+      "vi": "Project knowledge của nhóm tuân thủ có cả bản 2025 và 2026 của sổ tay quy trình. Output đôi khi theo nhầm bản. Nhóm nên làm gì?"
+    },
+    "options": [
+      {
+        "key": "A",
+        "en": "Add an instruction saying \"always use the newest manual,\" and keep both files. in case the old one is needed",
+        "vi": "Thêm instruction \"luôn dùng sổ tay mới nhất\", và giữ cả hai tệp. phòng khi cần tới bản cũ",
+        "why": "Sai. Vẫn để mâu thuẫn trong knowledge."
+      },
+      {
+        "key": "B",
+        "en": "Ask users to specify the year in every request.",
+        "vi": "Bảo người dùng ghi rõ năm trong mỗi yêu cầu.",
+        "why": "Sai. Đẩy gánh nặng cho người dùng, dễ quên."
+      },
+      {
+        "key": "C",
+        "en": "Upload the 2026 manual a second time so Claude weighs it more heavily.",
+        "vi": "Tải bản 2026 lên lần nữa để Claude coi trọng nó hơn.",
+        "why": "Sai. Không loại bỏ nguồn gây nhầm."
+      },
+      {
+        "key": "D",
+        "en": "Remove the 2025 manual from knowledge, and archive it outside the Project if it must be kept.",
+        "vi": "Gỡ sổ tay 2025 khỏi knowledge, và lưu trữ ngoài Project nếu cần giữ.",
+        "why": "Đúng. Knowledge chỉ chứa bản hiện hành."
+      }
+    ],
+    "answer": [
+      "D"
+    ],
+    "keywords": [
+      {
+        "stem": "both the 2025 and 2026 versions",
+        "option": "Remove the 2025 manual"
+      }
+    ],
+    "tip": "Knowledge chỉ giữ bản hiện hành; bản cũ lưu ở chỗ khác.",
+    "asks": "Xử lý tài liệu trùng phiên bản trong knowledge.",
+    "lessonRef": "projects-skills/config-lifecycle",
+    "trapTags": [
+      "partial-fix",
+      "outdated-practice"
+    ],
+    "sources": [
+      {
+        "title": "CCAO-F Exam Guide v1.1",
+        "url": "https://cc.sj-cdn.net/instructor/6nizmqk8tpzpfjvt6qmmav7rh/public/1794946609/Claude_Certified_Associate_-_Foundations_Exam_Guide_Updated_Dec_7.pdf"
+      },
+      {
+        "title": "How can I create and manage projects?",
+        "url": "https://support.claude.com/en/articles/9519177-how-can-i-create-and-manage-projects"
+      }
+    ],
+    "source": "ai"
+  },
+  {
+    "id": "ccao-f-ai-444",
+    "cert": "CCAO-F",
+    "domain": "config-knowledge",
+    "skill": "config-lifecycle",
+    "type": "single",
+    "stem": {
+      "en": "An operations manager wants to prevent the team's Projects and Skills from quietly going out of date. Which practice is most effective?",
+      "vi": "Một quản lý vận hành muốn ngăn các Project và Skill của nhóm âm thầm trở nên lỗi thời. Cách làm nào hiệu quả nhất?"
+    },
+    "options": [
+      {
+        "key": "A",
+        "en": "Assign an owner to each configuration and schedule periodic reviews tied to policy and product changes.",
+        "vi": "Giao người phụ trách cho từng cấu hình và lên lịch rà soát định kỳ gắn với thay đổi chính sách và sản phẩm.",
+        "why": "Đúng. Người phụ trách và lịch rà soát giữ cấu hình luôn mới."
+      },
+      {
+        "key": "B",
+        "en": "Rebuild every Project from scratch every month to be safe.",
+        "vi": "Dựng lại mọi Project từ đầu mỗi tháng cho chắc.",
+        "why": "Sai. Tốn công, dễ mất cấu hình tốt."
+      },
+      {
+        "key": "C",
+        "en": "Wait until someone complains about an output, then fix it.",
+        "vi": "Chờ tới khi có người phàn nàn về output rồi mới sửa.",
+        "why": "Sai. Phản ứng muộn, lỗi đã lan."
+      },
+      {
+        "key": "D",
+        "en": "Ask Claude in each chat whether its instructions are still current.",
+        "vi": "Hỏi Claude trong mỗi chat xem instructions còn hiện hành không.",
+        "why": "Sai. Claude không biết chính sách nội bộ đã đổi."
+      }
+    ],
+    "answer": [
+      "A"
+    ],
+    "keywords": [
+      {
+        "stem": "going out of date",
+        "option": "schedule periodic reviews"
+      }
+    ],
+    "tip": "Phòng suy giảm cấu hình: người phụ trách và lịch rà soát gắn với thay đổi.",
+    "asks": "Duy trì cấu hình theo thời gian.",
+    "lessonRef": "projects-skills/config-lifecycle",
+    "trapTags": [
+      "change-everything",
+      "ai-self-check"
+    ],
+    "sources": [
+      {
+        "title": "CCAO-F Exam Guide v1.1",
+        "url": "https://cc.sj-cdn.net/instructor/6nizmqk8tpzpfjvt6qmmav7rh/public/1794946609/Claude_Certified_Associate_-_Foundations_Exam_Guide_Updated_Dec_7.pdf"
+      }
+    ],
+    "source": "ai"
+  },
+  {
+    "id": "ccao-f-ai-445",
+    "cert": "CCAO-F",
+    "domain": "config-knowledge",
+    "skill": "config-lifecycle",
+    "type": "single",
+    "stem": {
+      "en": "A Skill an analyst shared with colleagues has a bug in its calculation script. She fixes the Skill. What happens for colleagues who received it?",
+      "vi": "Một Skill chuyên viên chia sẻ cho đồng nghiệp có lỗi trong script tính toán. Cô sửa Skill. Điều gì xảy ra với các đồng nghiệp đã nhận Skill?"
+    },
+    "options": [
+      {
+        "key": "A",
+        "en": "Each colleague must delete and re-add the Skill to get the fix.",
+        "vi": "Mỗi đồng nghiệp phải xoá rồi thêm lại Skill mới có bản sửa.",
+        "why": "Sai. Skill được chia sẻ tự cập nhật."
+      },
+      {
+        "key": "B",
+        "en": "Colleagues get the updated Skill the next time they use it.",
+        "vi": "Đồng nghiệp nhận bản Skill đã sửa ở lần dùng tiếp theo.",
+        "why": "Đúng. Theo trang trợ giúp, Skill được chia sẻ tự cập nhật cho người nhận."
+      },
+      {
+        "key": "C",
+        "en": "Nothing changes until an organization owner approves the fix.",
+        "vi": "Không gì thay đổi cho tới khi Owner của tổ chức duyệt bản sửa.",
+        "why": "Sai. Việc duyệt áp dụng cho Skill công bố cho cả tổ chức, không phải Skill chia sẻ trực tiếp."
+      },
+      {
+        "key": "D",
+        "en": "Colleagues keep the buggy version permanently and must rebuild their own copies.",
+        "vi": "Đồng nghiệp giữ bản lỗi vĩnh viễn và phải tự dựng bản riêng.",
+        "why": "Sai. Skill chia sẻ không bị đóng băng."
+      }
+    ],
+    "answer": [
+      "B"
+    ],
+    "keywords": [
+      {
+        "stem": "fixes the Skill",
+        "option": "updated Skill"
+      }
+    ],
+    "tip": "Skill chia sẻ trực tiếp tự cập nhật; Skill công bố cho tổ chức cần duyệt bản cập nhật.",
+    "asks": "Hiểu cách cập nhật Skill lan tới người dùng.",
+    "lessonRef": "projects-skills/config-lifecycle",
+    "trapTags": [
+      "wrong-layer",
+      "outdated-practice"
+    ],
+    "sources": [
+      {
+        "title": "CCAO-F Exam Guide v1.1",
+        "url": "https://cc.sj-cdn.net/instructor/6nizmqk8tpzpfjvt6qmmav7rh/public/1794946609/Claude_Certified_Associate_-_Foundations_Exam_Guide_Updated_Dec_7.pdf"
+      },
+      {
+        "title": "Use Skills in Claude",
+        "url": "https://support.claude.com/en/articles/12512180-use-skills-in-claude"
+      }
+    ],
+    "source": "ai"
+  },
+  {
+    "id": "ccao-f-ai-446",
+    "cert": "CCAO-F",
+    "domain": "config-knowledge",
+    "skill": "config-lifecycle",
+    "type": "single",
+    "stem": {
+      "en": "A customer-support Project's instructions grew to five pages as people added rules over time. Some rules now contradict each other. What is the best approach?",
+      "vi": "Instructions của một Project hỗ trợ khách hàng dài tới năm trang vì mọi người thêm quy tắc dần. Một số quy tắc giờ mâu thuẫn nhau. Cách tốt nhất là gì?"
+    },
+    "options": [
+      {
+        "key": "A",
+        "en": "Add a new rule at the top saying \"follow the most recent rule when rules conflict.\"",
+        "vi": "Thêm quy tắc ở đầu: \"khi mâu thuẫn thì theo quy tắc mới nhất\".",
+        "why": "Sai. Claude không biết quy tắc nào mới nhất; mâu thuẫn vẫn còn."
+      },
+      {
+        "key": "B",
+        "en": "Leave it, since more rules give Claude more guidance.",
+        "vi": "Để nguyên, vì nhiều quy tắc thì Claude có nhiều hướng dẫn hơn.",
+        "why": "Sai. Quy tắc mâu thuẫn làm output khó đoán."
+      },
+      {
+        "key": "C",
+        "en": "Split the rules across several new Projects so each has fewer instructions. and fewer chances to conflict",
+        "vi": "Chia quy tắc sang nhiều Project mới để mỗi Project ít instructions hơn. và ít khả năng mâu thuẫn hơn",
+        "why": "Sai. Tách nhỏ nhưng không giải quyết mâu thuẫn."
+      },
+      {
+        "key": "D",
+        "en": "Review and consolidate the instructions with the owner, remove conflicts, and test on typical requests.",
+        "vi": "Cùng người phụ trách rà và gộp instructions, bỏ mâu thuẫn, và chạy thử với các yêu cầu điển hình.",
+        "why": "Đúng. Dọn cấu hình ở nguồn và xác nhận bằng thử."
+      }
+    ],
+    "answer": [
+      "D"
+    ],
+    "keywords": [
+      {
+        "stem": "contradict each other",
+        "option": "remove conflicts"
+      }
+    ],
+    "tip": "Instructions phình to và mâu thuẫn: rà, gộp, bỏ mâu thuẫn, chạy thử.",
+    "asks": "Dọn instructions bị phình.",
+    "lessonRef": "projects-skills/config-lifecycle",
+    "trapTags": [
+      "partial-fix",
+      "overengineering"
+    ],
+    "sources": [
+      {
+        "title": "CCAO-F Exam Guide v1.1",
+        "url": "https://cc.sj-cdn.net/instructor/6nizmqk8tpzpfjvt6qmmav7rh/public/1794946609/Claude_Certified_Associate_-_Foundations_Exam_Guide_Updated_Dec_7.pdf"
+      },
+      {
+        "title": "How can I create and manage projects?",
+        "url": "https://support.claude.com/en/articles/9519177-how-can-i-create-and-manage-projects"
+      }
+    ],
+    "source": "ai"
+  },
+  {
+    "id": "ccao-f-ai-447",
+    "cert": "CCAO-F",
+    "domain": "config-knowledge",
+    "skill": "config-lifecycle",
+    "type": "single",
+    "stem": {
+      "en": "A team lead is handing over ownership of the team's Projects and Skills before going on leave. What should the handover include?",
+      "vi": "Một trưởng nhóm bàn giao quyền phụ trách các Project và Skill của nhóm trước khi nghỉ phép. Bàn giao nên gồm những gì?"
+    },
+    "options": [
+      {
+        "key": "A",
+        "en": "Only the login credentials, since the new owner can figure out the rest.",
+        "vi": "Chỉ thông tin đăng nhập, người mới tự tìm hiểu phần còn lại.",
+        "why": "Sai. Chia sẻ thông tin đăng nhập là rủi ro, và thiếu bối cảnh."
+      },
+      {
+        "key": "B",
+        "en": "A message telling the team to stop using the Projects until she returns.",
+        "vi": "Tin nhắn bảo nhóm ngừng dùng các Project tới khi cô quay lại.",
+        "why": "Sai. Làm gián đoạn công việc."
+      },
+      {
+        "key": "C",
+        "en": "Each configuration's purpose, its sources, review schedule, and the signals that it needs updating.",
+        "vi": "Mục đích của từng cấu hình, nguồn của nó, lịch rà soát, và dấu hiệu cần cập nhật.",
+        "why": "Đúng. Người mới có đủ thông tin để duy trì cấu hình."
+      },
+      {
+        "key": "D",
+        "en": "A copy of every chat the team has had in the Projects., so the new owner can read how each one was used",
+        "vi": "Bản sao mọi cuộc chat nhóm đã có trong các Project., để người mới đọc cách từng cấu hình đã được dùng",
+        "why": "Sai. Nhiều nhưng không giúp duy trì cấu hình."
+      }
+    ],
+    "answer": [
+      "C"
+    ],
+    "keywords": [
+      {
+        "stem": "handing over ownership",
+        "option": "review schedule"
+      }
+    ],
+    "tip": "Bàn giao cấu hình: mục đích, nguồn, lịch rà, dấu hiệu cần cập nhật.",
+    "asks": "Bàn giao quyền phụ trách cấu hình.",
+    "lessonRef": "projects-skills/config-lifecycle",
+    "trapTags": [
+      "skip-governance",
+      "plausible-but-unrelated"
+    ],
+    "sources": [
+      {
+        "title": "CCAO-F Exam Guide v1.1",
+        "url": "https://cc.sj-cdn.net/instructor/6nizmqk8tpzpfjvt6qmmav7rh/public/1794946609/Claude_Certified_Associate_-_Foundations_Exam_Guide_Updated_Dec_7.pdf"
+      }
+    ],
+    "source": "ai"
   }
 ]
