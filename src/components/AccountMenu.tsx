@@ -25,6 +25,9 @@ import {
 } from "@/lib/sync.ts";
 
 const SERVER_STATE: SyncState = { phase: "loading" };
+/** Khối tài khoản: thẻ trắng có viền mảnh (sáng), nền accent (tối), dễ đọc hơn nền xám của thanh bên; rê chuột hoặc mở menu thì bóng đậm hơn như mục nav đang mở. Thu gọn thì bỏ viền. */
+const accountCard =
+  "bg-background shadow-xs ring-1 ring-sidebar-border transition-[width,height,padding,box-shadow] hover:bg-background hover:shadow-md data-open:bg-background data-open:shadow-md data-open:hover:bg-background group-data-[collapsible=icon]:bg-transparent group-data-[collapsible=icon]:shadow-none group-data-[collapsible=icon]:ring-0 dark:bg-sidebar-accent dark:hover:bg-sidebar-accent dark:hover:shadow-none dark:data-open:bg-sidebar-accent dark:data-open:hover:bg-sidebar-accent dark:data-open:shadow-none";
 const fmtTime = (t: number) => new Date(t).toLocaleTimeString("vi-VN", { hour: "2-digit", minute: "2-digit" });
 
 /**
@@ -50,11 +53,11 @@ export function AccountMenu() {
         <TooltipTrigger asChild>
         <DropdownMenuTrigger asChild>
           {signedIn ? (
-            <SidebarMenuButton size="lg" aria-label={`Tài khoản ${s.email}`} className="data-open:bg-sidebar-accent">
+            <SidebarMenuButton size="lg" aria-label={`Tài khoản ${s.email}`} className={accountCard}>
               <span
                 aria-hidden
                 className={cn(
-                  "flex size-8 shrink-0 items-center justify-center rounded-xl bg-muted text-sm font-semibold text-foreground",
+                  "flex size-8 shrink-0 items-center justify-center rounded-xl bg-muted text-sm font-semibold text-foreground dark:bg-background",
                   s.phase === "error" && "bg-destructive/10 text-destructive",
                 )}
               >

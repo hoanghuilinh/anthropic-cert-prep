@@ -101,9 +101,12 @@ function CertSwitcher({ section, cert }: { section: string; cert: string }) {
   );
 }
 
-/** Mục đang mở: nổi lên như một thẻ (nền background, viền mảnh), đủ rõ ở cả sáng và tối mà không dùng chữ amber. */
+/**
+ * Mục đang mở: nổi lên như một thẻ (nền background, viền mảnh), đủ rõ ở cả sáng và tối mà không dùng chữ amber.
+ * Rê chuột lên mục đang mở: vẫn nền trắng, bóng đậm hơn (mục chưa mở thì hover nền xám như cũ). Tối: giữ nền accent.
+ */
 const activeItem =
-  "data-active:bg-background data-active:shadow-xs data-active:ring-1 data-active:ring-sidebar-border dark:data-active:bg-sidebar-accent";
+  "transition-[width,height,padding,box-shadow] data-active:bg-background data-active:shadow-xs data-active:ring-1 data-active:ring-sidebar-border data-active:hover:bg-background data-active:hover:shadow-md dark:data-active:bg-sidebar-accent dark:data-active:hover:bg-sidebar-accent dark:data-active:hover:shadow-none";
 
 function NavLink({ item, cert, active, due }: { item: NavItem; cert: string; active: boolean; due: number | null }) {
   const { setOpenMobile } = useSidebar();
@@ -171,10 +174,6 @@ export function AppSidebar() {
           <ThemeToggle />
           <AccountMenu />
         </SidebarMenu>
-        {/* Miễn trừ: một dòng nhỏ, ẩn khi thanh bên thu gọn để không tốn diện tích. */}
-        <p className="m-0 px-2 text-xs leading-relaxed text-muted-foreground group-data-[collapsible=icon]:hidden">
-          Không chính thức, không liên kết với Anthropic.
-        </p>
       </SidebarFooter>
       <SidebarRail />
     </Sidebar>

@@ -9,7 +9,7 @@ import "./globals.css";
 const inter = Inter({ subsets: ["latin", "vietnamese"], variable: "--font-sans" });
 
 const DESCRIPTION =
-  "Trang ôn luyện không chính thức cho các chứng chỉ Claude: câu hỏi tự soạn song ngữ Anh – Việt, giải thích từng đáp án, thi thử, ôn câu sai, bài học và thuật ngữ.";
+  "Trang ôn luyện các chứng chỉ Claude: câu hỏi tự soạn song ngữ Anh – Việt, giải thích từng đáp án, thi thử, ôn câu sai, bài học và thuật ngữ.";
 
 export const metadata: Metadata = {
   title: { default: "CertPrep · Luyện thi chứng chỉ Claude", template: "%s · CertPrep" },
@@ -27,11 +27,8 @@ export const metadata: Metadata = {
 export const viewport: Viewport = {
   width: "device-width",
   initialScale: 1,
-  themeColor: [
-    // Trùng --background của preset (sáng / tối).
-    { media: "(prefers-color-scheme: light)", color: "oklch(1 0 0)" },
-    { media: "(prefers-color-scheme: dark)", color: "oklch(0.145 0 0)" },
-  ],
+  // Mặc định sáng (trùng --background); sau khi tải, ThemeSync đổi theo giao diện người dùng chọn.
+  themeColor: "oklch(1 0 0)",
 };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
