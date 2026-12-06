@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
-import Link from "next/link";
 import { Suspense } from "react";
+import { ComingSoon } from "@/components/ComingSoon.tsx";
 import { notFound } from "next/navigation";
 import { Practice } from "@/components/Practice.tsx";
 import { CERTS, certSlug, getCert } from "@/data/certs.ts";
@@ -20,18 +20,7 @@ export default async function PracticePage({ params }: { params: Promise<{ cert:
   const cert = getCert((await params).cert);
   if (!cert) notFound();
   if (cert.status === "soon") {
-    return (
-      <div className="flex flex-col gap-2">
-        <h1 className="m-0 text-xl font-semibold tracking-tight sm:text-2xl">{cert.code}: Sắp có</h1>
-        <p className="m-0 text-sm text-muted-foreground">
-          {cert.name} đang được soạn. Hiện bạn có thể luyện{" "}
-          <Link href="/practice/ccao-f" className="text-foreground underline underline-offset-4">
-            CCAO-F
-          </Link>
-          .
-        </p>
-      </div>
-    );
+    return <ComingSoon code={cert.code} text={`${cert.name} đang được soạn. Hiện bạn có thể luyện CCAO-F.`} href="/practice/ccao-f" />;
   }
 
   const counts = Object.fromEntries(CERTS.map((c) => [c.code, QUESTION_META[c.code].length])) as Record<CertCode, number>;

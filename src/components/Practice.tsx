@@ -18,7 +18,8 @@ import { filterBySet } from "@/data/questionSets.ts";
 import { Button } from "@/components/ui/button.tsx";
 import { Progress } from "@/components/ui/progress.tsx";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select.tsx";
-import { ToggleGroup, ToggleGroupItem } from "@/components/ui/toggle-group.tsx";
+import { LangToggle } from "./LangToggle.tsx";
+import { PageHeader } from "./PageHeader.tsx";
 
 export function Practice({
   cert,
@@ -90,13 +91,11 @@ export function Practice({
   };
 
   return (
-    <div data-ui className="flex flex-col gap-6">
-      <div className="flex flex-col gap-1">
-        <h1 className="m-0 text-xl font-semibold tracking-tight sm:text-2xl">Luyện tập {cert.code}</h1>
-        <p className="m-0 text-sm text-muted-foreground">
-          Làm từng câu, xem giải thích ngay sau khi chọn. Tiến độ lưu trên máy này.
-        </p>
-      </div>
+    <div className="flex flex-col gap-6">
+      <PageHeader
+        title={`Luyện tập ${cert.code}`}
+        description="Làm từng câu, xem giải thích ngay sau khi chọn. Tiến độ lưu trên máy này."
+      />
 
       <div className="flex flex-col gap-3">
         <div className="grid gap-2 *:min-w-0 sm:grid-cols-2">
@@ -127,22 +126,7 @@ export function Practice({
               ))}
             </SelectContent>
           </Select>
-          <ToggleGroup
-            type="single"
-            variant="outline"
-            spacing={0}
-            value={lang}
-            onValueChange={(v) => v && setLang(v as LangMode)}
-            aria-label="Ngôn ngữ hiển thị"
-            className="w-full"
-          >
-            <ToggleGroupItem value="bilingual" className="flex-1">
-              Song ngữ
-            </ToggleGroupItem>
-            <ToggleGroupItem value="english" className="flex-1">
-              Luyện đọc tiếng Anh
-            </ToggleGroupItem>
-          </ToggleGroup>
+          <LangToggle value={lang} onChange={setLang} className="sm:w-full" />
         </div>
         <SetNote value={qset} />
       </div>

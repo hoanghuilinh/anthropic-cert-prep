@@ -2,6 +2,8 @@
 
 import Link from "next/link";
 import { useEffect, useMemo, useState } from "react";
+import { Bar, BarChart, CartesianGrid, LabelList, Line, LineChart, ReferenceLine, XAxis, YAxis } from "recharts";
+import { ChevronRight } from "lucide-react";
 import type { ExamRecord } from "@/lib/exam.ts";
 import { EXAM_PRESETS } from "@/lib/exam.ts";
 import { readJSON } from "@/lib/kv.ts";
@@ -10,11 +12,54 @@ import { STAGES, backfillFromAttempts, getItems, onReviewChange, type ReviewItem
 import { MIN_DOMAIN_ANSWERS, RECENT_EXAMS, computeStats, type AttemptLike, type Stats as StatsData } from "@/lib/stats.ts";
 import { TRAP_TAGS, type Cert, type QuestionMeta } from "@/lib/types.ts";
 import { filterBySet } from "@/data/questionSets.ts";
+import { cn } from "@/lib/utils.ts";
+import { Badge } from "@/components/ui/badge.tsx";
+import { Button } from "@/components/ui/button.tsx";
+import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card.tsx";
+import { ChartContainer, ChartTooltip, ChartTooltipContent, type ChartConfig } from "@/components/ui/chart.tsx";
+import { HowItWorks } from "./HowItWorks.tsx";
 import { LoginNudge } from "./LoginNudge.tsx";
+import { PageHeader, SectionTitle } from "./PageHeader.tsx";
 import { SetNote, SetPicker, setName, useQuestionSet } from "./SetPicker.tsx";
+import { StatCard } from "./StatCard.tsx";
 
 const pct = (x: number) => `${Math.round(x * 100)}%`;
 const fmtDate = (t: number) => new Date(t).toLocaleDateString("vi-VN", { day: "2-digit", month: "2-digit" });
+const DAY = 86_400_000;
+/** Số ngày hiện trên biểu đồ hoạt động. */
+const ACTIVITY_DAYS = 14;
+const link = "text-foreground underline underline-offset-4";
+
+/** Đầu ngày (giờ máy) của một thời điểm. */
+const dayStart = (t: number) => {
+  const d = new Date(t);
+  d.setHours(0, 0, 0, 0);
+  return d.getTime();
+};
+
+/** Số câu trả lời mỗi ngày (14 ngày gần nhất) và chuỗi ngày học liên tiếp tính tới hôm nay (hoặc hôm qua). */
+function activity(attempts: AttemptLike[], now: number) {
+  const today = dayStart(now);
+  const days = new Set(attempts.map((a) => dayStart(a.at)));
+  const perDay = Array.from({ length: ACTIVITY_DAYS }, (_, i) => {
+    const start = today - (ACTIVITY_DAYS - 1 - i) * DAY;
+    // Đổi giờ mùa hè không có ở Việt Nam; vẫn dùng dayStart để chắc chắn khớp ngày.
+    const key = dayStart(start + DAY / 2);
+    return { day: fmtDate(key), count: attempts.filter((a) => dayStart(a.at) === key).length };
+  });
+  let streak = 0;
+  let d = days.has(today) ? today : today - DAY;
+  while (days.has(dayStart(d + DAY / 2))) {
+    streak++;
+    d -= DAY;
+  }
+  return { perDay, streak };
+}
+
+const CHART: ChartConfig = {
+  percent: { label: "Tỷ lệ đúng", color: "var(--chart-4)" },
+  count: { label: "Số câu", color: "var(--chart-4)" },
+};
 
 export function Stats({ cert, questions }: { cert: Cert; questions: QuestionMeta[] }) {
   const slug = cert.code.toLowerCase();
@@ -39,168 +84,284 @@ export function Stats({ cert, questions }: { cert: Cert; questions: QuestionMeta
     const exams = qset === "all" ? data.exams : data.exams.filter((e) => e.set === qset);
     return computeStats(cert, pool, data.attempts, exams, data.review.filter((r) => ids.has(r.qid)));
   }, [data, cert, pool, qset]);
-  if (!s) return <p className="empty">Đang tải…</p>;
+  const now = useNow();
+  const act = useMemo(() => {
+    if (!data) return null;
+    const ids = new Set(pool.map((q) => q.id));
+    return activity(data.attempts.filter((a) => ids.has(a.qid)), now);
+  }, [data, pool, now]);
+  if (!s || !act) return <p className="m-0 py-12 text-center text-sm text-muted-foreground">Đang tải…</p>;
 
   const setBar = (
-    <>
-      <div className="toolbar">
-        <SetPicker questions={questions} value={qset} onChange={setQset} />
-      </div>
+    <div className="flex flex-col gap-2">
+      <SetPicker questions={questions} value={qset} onChange={setQset} />
       <SetNote value={qset} />
-      <LoginNudge />
-    </>
+    </div>
   );
 
   if (!s.hasData) {
     return (
-      <div className="stats">
-        <h1>Thống kê {cert.code}</h1>
+      <div className="flex flex-col gap-6">
+        <PageHeader title={`Thống kê ${cert.code}`} />
         {setBar}
-        <section className="empty-state">
-          <strong>Chưa có dữ liệu để thống kê</strong>
-          <p>
-            Thống kê được tính từ các câu bạn đã trả lời ở Luyện tập, Thi thử và Ôn câu sai trên máy này. Làm vài câu
-            hoặc một đề thi thử, rồi quay lại đây để xem tỷ lệ đúng theo domain, kiểu bẫy hay mắc và mức sẵn sàng đi
-            thi.
-          </p>
-          <div className="row">
-            <Link href={`/practice/${slug}`} className="btn">
-              Bắt đầu luyện tập
-            </Link>
-            <Link href={`/exam/${slug}`} className="btn btn-ghost">
-              Làm đề thi thử
-            </Link>
-          </div>
-        </section>
+        <LoginNudge />
+        <Card>
+          <CardHeader>
+            <CardTitle>Chưa có dữ liệu để thống kê</CardTitle>
+            <CardDescription>
+              Thống kê được tính từ các câu bạn đã trả lời ở Luyện tập, Thi thử và Ôn câu sai trên máy này. Làm vài câu
+              hoặc một đề thi thử, rồi quay lại đây để xem tỷ lệ đúng theo domain, kiểu bẫy hay mắc và mức sẵn sàng đi thi.
+            </CardDescription>
+          </CardHeader>
+          <CardContent className="flex flex-wrap gap-2">
+            <Button asChild>
+              <Link href={`/practice/${slug}`}>Bắt đầu luyện tập</Link>
+            </Button>
+            <Button variant="outline" asChild>
+              <Link href={`/exam/${slug}`}>Làm đề thi thử</Link>
+            </Button>
+          </CardContent>
+        </Card>
       </div>
     );
   }
 
+  const accuracy = s.answered ? s.domains.reduce((n, d) => n + d.correct, 0) / s.answered : 0;
+  const domainData = s.domains.map((d) => ({ name: d.name, percent: d.percent ?? 0, answered: d.answered }));
+  const trapData = s.traps.slice(0, 5).map((t) => ({ name: TRAP_TAGS[t.tag], count: t.count }));
+  const examData = s.exams.map((e, i) => ({ n: `Lần ${i + 1}`, percent: e.percent, detail: `${e.correct}/${e.total} câu, ${fmtDate(e.at)}` }));
+
   return (
-    <div className="stats">
-      <h1>Thống kê {cert.code}</h1>
-      {setBar}
-      <p className="muted small">
-        {s.totalAttempts} lượt trả lời · {s.answered}/{s.totalQuestions} câu đã làm · {s.exams.length} lần thi thử
-      </p>
+    <div className="flex flex-col gap-8">
+      <div className="flex flex-col gap-4">
+        <PageHeader
+          title={`Thống kê ${cert.code}`}
+          description={`${s.totalAttempts} lượt trả lời · ${s.answered}/${s.totalQuestions} câu đã làm · ${s.exams.length} lần thi thử`}
+        />
+        {setBar}
+        <LoginNudge />
+      </div>
+
+      <div className="grid grid-cols-2 gap-4 lg:grid-cols-4">
+        <StatCard label="Câu đã làm" value={`${s.answered}`} caption={`trên ${s.totalQuestions} câu trong bộ đề`} />
+        <StatCard label="Tỷ lệ đúng" value={pct(accuracy)} caption="lần trả lời gần nhất mỗi câu" />
+        <StatCard label="Chuỗi ngày học" value={`${act.streak} ngày`} caption="liên tiếp tới hôm nay" />
+        <StatCard label="Mức sẵn sàng" value={`${s.readiness.score}/100`} caption={s.readiness.level.label} />
+      </div>
 
       <Readiness s={s} />
       <Suggestions s={s} slug={slug} />
 
-      <h2>Tỷ lệ đúng theo domain</h2>
-      <ul className="domain-stats">
-        {s.domains.map((d) => {
-          const weak = s.weakest?.id === d.id;
-          return (
-            <li key={d.id} className={weak ? "is-weak" : ""}>
-              <div className="domain-line">
-                <span className="domain-name">
-                  {d.name} {weak && <span className="chip chip-warn">Yếu nhất</span>}
+      <section className="flex flex-col gap-3">
+        <SectionTitle>Tỷ lệ đúng theo domain</SectionTitle>
+        <Card size="sm">
+          <CardContent>
+            <ChartContainer config={CHART} className="aspect-auto w-full" style={{ height: domainData.length * 44 + 32 }}>
+              <BarChart data={domainData} layout="vertical" margin={{ left: 0, right: 40 }}>
+                <CartesianGrid horizontal={false} />
+                <XAxis type="number" domain={[0, 100]} ticks={[0, 50, 100]} tickFormatter={(v) => `${v}%`} tickLine={false} axisLine={false} />
+                <YAxis type="category" dataKey="name" width={150} tickLine={false} axisLine={false} tick={{ fontSize: 12 }} />
+                <ReferenceLine x={70} stroke="var(--muted-foreground)" strokeDasharray="4 4" />
+                <ChartTooltip
+                  cursor={false}
+                  content={<ChartTooltipContent hideIndicator formatter={(v, _n, item) => `${v}% đúng (${item.payload.answered} câu đã làm)`} />}
+                />
+                <Bar dataKey="percent" fill="var(--color-percent)" radius={4} barSize={20}>
+                  <LabelList dataKey="percent" position="right" className="fill-foreground" fontSize={12} formatter={(v) => `${v}%`} />
+                </Bar>
+              </BarChart>
+            </ChartContainer>
+            <p className="m-0 mt-2 text-xs text-muted-foreground">Đường đứt nét: mốc đạt tham khảo 70%.</p>
+          </CardContent>
+        </Card>
+        <ul className="m-0 flex list-none flex-col gap-2 p-0">
+          {s.domains.map((d) => {
+            const weak = s.weakest?.id === d.id;
+            return (
+              <li
+                key={d.id}
+                className={cn("flex flex-wrap items-center gap-x-3 gap-y-1 rounded-2xl border bg-card px-4 py-3 text-sm", weak && "border-primary")}
+              >
+                <span className="flex min-w-0 flex-1 flex-col gap-0.5">
+                  <span className="flex flex-wrap items-center gap-2 font-medium">
+                    {d.name}
+                    {weak && <Badge>Yếu nhất</Badge>}
+                  </span>
+                  <span className="text-xs text-muted-foreground tabular-nums">
+                    {d.answered}/{d.total} câu đã làm{d.answered ? `, ${d.correct} câu đúng ở lần gần nhất` : ""}
+                  </span>
                 </span>
-                <span className="domain-num">{d.percent === null ? "chưa làm" : `${d.percent}%`}</span>
-              </div>
-              <span className="bar" aria-hidden>
-                {d.percent !== null && <span style={{ width: `${Math.max(d.percent, 2)}%` }} className={d.percent >= 70 ? "ok" : "bad"} />}
-              </span>
-              <div className="domain-line small muted">
-                <span>
-                  {d.answered}/{d.total} câu đã làm{d.answered ? `, ${d.correct} câu đúng ở lần gần nhất` : ""}
-                </span>
-                <Link href={`/practice/${slug}?domain=${d.id}`}>Luyện domain này →</Link>
-              </div>
-            </li>
-          );
-        })}
-      </ul>
-      {s.weakest && s.weakest.answered < MIN_DOMAIN_ANSWERS && (
-        <p className="muted small">Chưa domain nào có từ {MIN_DOMAIN_ANSWERS} câu trở lên nên &quot;yếu nhất&quot; mới là tạm tính.</p>
-      )}
-
-      <h2>Kiểu bẫy hay mắc</h2>
-      {s.traps.length === 0 ? (
-        <p className="muted">Hiện không có câu nào còn sai ở lần trả lời gần nhất.</p>
-      ) : (
-        <ul className="trap-stats">
-          {s.traps.slice(0, 5).map((t) => (
-            <li key={t.tag}>
-              <span>{TRAP_TAGS[t.tag]}</span>
-              <strong>{t.count} câu</strong>
-            </li>
-          ))}
+                {d.percent === null ? (
+                  <Badge variant="outline">chưa làm</Badge>
+                ) : (
+                  <Badge variant={d.percent >= 70 ? "success" : "destructive"} className="tabular-nums">
+                    {d.percent}%
+                  </Badge>
+                )}
+                <Button variant="ghost" size="sm" asChild>
+                  <Link href={`/practice/${slug}?domain=${d.id}`}>
+                    Luyện domain này
+                    <ChevronRight data-icon="inline-end" aria-hidden />
+                  </Link>
+                </Button>
+              </li>
+            );
+          })}
         </ul>
-      )}
-
-      <h2>Điểm thi thử qua các lần</h2>
-      {s.exams.length === 0 ? (
-        <p className="muted">
-          Chưa có lần thi thử nào. <Link href={`/exam/${slug}`}>Làm một đề</Link> để xem xu hướng điểm.
-        </p>
-      ) : (
-        <>
-          <ExamTrend exams={s.exams} passMark={s.readiness.passMark} />
-          <table className="exam-table">
-            <caption className="sr-only">Bảng điểm các lần thi thử</caption>
-            <thead>
-              <tr>
-                <th>Lần</th>
-                <th>Ngày</th>
-                <th>Đề</th>
-                <th>Đúng</th>
-                <th>Điểm</th>
-              </tr>
-            </thead>
-            <tbody>
-              {[...s.exams].reverse().map((e, i) => (
-                <tr key={e.at}>
-                  <td>{s.exams.length - i}</td>
-                  <td>{new Date(e.at).toLocaleString("vi-VN", { dateStyle: "short", timeStyle: "short" })}</td>
-                  <td>
-                    {EXAM_PRESETS.find((p) => p.id === e.preset)?.label ?? e.preset}
-                    {qset === "all" && <span className="muted small"> · {setName(e.set)}</span>}
-                  </td>
-                  <td>
-                    {e.correct}/{e.total}
-                  </td>
-                  <td className={e.percent >= s.readiness.passMark ? "ok" : "bad"}>{e.percent}%</td>
-                </tr>
-              ))}
-            </tbody>
-          </table>
-        </>
-      )}
-
-      <h2>Tiến độ ôn câu sai</h2>
-      <ul className="stage-stats">
-        {STAGES.map((d, i) => (
-          <li key={d}>
-            <strong>{s.review.byStage[i]}</strong>
-            <span>Mốc {d} ngày</span>
-          </li>
-        ))}
-        <li>
-          <strong>{s.review.mastered}</strong>
-          <span>Đã thuộc</span>
-        </li>
-      </ul>
-      <p className="small">
-        {s.review.due.length > 0 ? (
-          <Link href={`/review/${slug}`}>{s.review.due.length} câu đến hạn hôm nay → Ôn ngay</Link>
-        ) : (
-          <span className="muted">
-            Không có câu đến hạn hôm nay{s.review.nextDue ? `; lần ôn tiếp theo ${fmtDate(s.review.nextDue)}` : ""}.
-          </span>
+        {s.weakest && s.weakest.answered < MIN_DOMAIN_ANSWERS && (
+          <p className="m-0 text-xs text-muted-foreground">
+            Chưa domain nào có từ {MIN_DOMAIN_ANSWERS} câu trở lên nên &quot;yếu nhất&quot; mới là tạm tính.
+          </p>
         )}
-      </p>
+      </section>
 
-      <details className="how">
-        <summary>Cách tính các số liệu</summary>
+      <section className="flex flex-col gap-3">
+        <SectionTitle>Số câu làm mỗi ngày</SectionTitle>
+        <Card size="sm">
+          <CardContent>
+            <ChartContainer config={CHART} className="aspect-auto h-48 w-full">
+              <BarChart data={act.perDay} margin={{ top: 16 }}>
+                <CartesianGrid vertical={false} />
+                <XAxis dataKey="day" tickLine={false} axisLine={false} interval="preserveStartEnd" tick={{ fontSize: 12 }} />
+                <YAxis allowDecimals={false} tickLine={false} axisLine={false} width={32} />
+                <ChartTooltip cursor={false} content={<ChartTooltipContent hideIndicator formatter={(v) => `${v} câu`} />} />
+                <Bar dataKey="count" fill="var(--color-count)" radius={4} />
+              </BarChart>
+            </ChartContainer>
+            <p className="m-0 mt-2 text-xs text-muted-foreground">{ACTIVITY_DAYS} ngày gần nhất, tính cả Luyện tập, Thi thử và Ôn câu sai.</p>
+          </CardContent>
+        </Card>
+      </section>
+
+      <section className="flex flex-col gap-3">
+        <SectionTitle>Kiểu bẫy hay mắc</SectionTitle>
+        {trapData.length === 0 ? (
+          <p className="m-0 text-sm text-muted-foreground">Hiện không có câu nào còn sai ở lần trả lời gần nhất.</p>
+        ) : (
+          <Card size="sm">
+            <CardContent>
+              <ChartContainer config={CHART} className="aspect-auto w-full" style={{ height: trapData.length * 44 + 8 }}>
+                <BarChart data={trapData} layout="vertical" margin={{ left: 0, right: 40 }}>
+                  <XAxis type="number" hide allowDecimals={false} />
+                  <YAxis type="category" dataKey="name" width={200} tickLine={false} axisLine={false} tick={{ fontSize: 12 }} />
+                  <ChartTooltip cursor={false} content={<ChartTooltipContent hideIndicator formatter={(v) => `${v} câu còn sai`} />} />
+                  <Bar dataKey="count" fill="var(--color-count)" radius={4} barSize={20}>
+                    <LabelList dataKey="count" position="right" className="fill-foreground" fontSize={12} />
+                  </Bar>
+                </BarChart>
+              </ChartContainer>
+            </CardContent>
+          </Card>
+        )}
+      </section>
+
+      <section className="flex flex-col gap-3">
+        <SectionTitle>Điểm thi thử qua các lần</SectionTitle>
+        {s.exams.length === 0 ? (
+          <p className="m-0 text-sm text-muted-foreground">
+            Chưa có lần thi thử nào.{" "}
+            <Link href={`/exam/${slug}`} className={link}>
+              Làm một đề
+            </Link>{" "}
+            để xem xu hướng điểm.
+          </p>
+        ) : (
+          <>
+            <Card size="sm">
+              <CardContent>
+                <ChartContainer config={CHART} className="aspect-auto h-56 w-full">
+                  <LineChart data={examData} margin={{ top: 16, right: 16 }}>
+                    <CartesianGrid vertical={false} />
+                    <XAxis dataKey="n" tickLine={false} axisLine={false} tick={{ fontSize: 12 }} />
+                    <YAxis domain={[0, 100]} ticks={[0, 50, 100]} tickFormatter={(v) => `${v}%`} tickLine={false} axisLine={false} width={40} />
+                    <ReferenceLine y={s.readiness.passMark} stroke="var(--muted-foreground)" strokeDasharray="4 4" />
+                    <ChartTooltip
+                      content={<ChartTooltipContent hideIndicator formatter={(v, _n, item) => `${v}% (${item.payload.detail})`} />}
+                    />
+                    <Line
+                      dataKey="percent"
+                      type="linear"
+                      stroke="var(--color-percent)"
+                      strokeWidth={2}
+                      dot={{ r: 4, fill: "var(--color-percent)", strokeWidth: 2, stroke: "var(--card)" }}
+                      activeDot={{ r: 6 }}
+                    />
+                  </LineChart>
+                </ChartContainer>
+                <p className="m-0 mt-2 text-xs text-muted-foreground">
+                  Đường đứt nét: mốc đạt tham khảo {s.readiness.passMark}%.
+                </p>
+              </CardContent>
+            </Card>
+            <div className="overflow-x-auto rounded-2xl border">
+              <table className="w-full border-collapse text-sm">
+                <caption className="sr-only">Bảng điểm các lần thi thử</caption>
+                <thead className="bg-muted/50 text-left text-xs text-muted-foreground">
+                  <tr>
+                    <th className="px-4 py-2 font-medium">Lần</th>
+                    <th className="px-4 py-2 font-medium">Ngày</th>
+                    <th className="px-4 py-2 font-medium">Đề</th>
+                    <th className="px-4 py-2 text-right font-medium">Đúng</th>
+                    <th className="px-4 py-2 text-right font-medium">Điểm</th>
+                  </tr>
+                </thead>
+                <tbody className="tabular-nums">
+                  {[...s.exams].reverse().map((e, i) => (
+                    <tr key={e.at} className="border-t">
+                      <td className="px-4 py-2">{s.exams.length - i}</td>
+                      <td className="px-4 py-2 whitespace-nowrap">
+                        {new Date(e.at).toLocaleString("vi-VN", { dateStyle: "short", timeStyle: "short" })}
+                      </td>
+                      <td className="px-4 py-2">
+                        {EXAM_PRESETS.find((p) => p.id === e.preset)?.label ?? e.preset}
+                        {qset === "all" && <span className="text-xs text-muted-foreground"> · {setName(e.set)}</span>}
+                      </td>
+                      <td className="px-4 py-2 text-right">
+                        {e.correct}/{e.total}
+                      </td>
+                      <td className="px-4 py-2 text-right">
+                        <Badge variant={e.percent >= s.readiness.passMark ? "success" : "destructive"}>{e.percent}%</Badge>
+                      </td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+          </>
+        )}
+      </section>
+
+      <section className="flex flex-col gap-3">
+        <SectionTitle>Tiến độ ôn câu sai</SectionTitle>
+        <div className="grid grid-cols-2 gap-4 lg:grid-cols-4">
+          {STAGES.map((d, i) => (
+            <StatCard key={d} label={`Mốc ${d} ngày`} value={s.review.byStage[i]} />
+          ))}
+          <StatCard label="Đã thuộc" value={s.review.mastered} />
+        </div>
+        {s.review.due.length > 0 ? (
+          <Button className="self-start" asChild>
+            <Link href={`/review/${slug}`}>
+              Ôn ngay {s.review.due.length} câu đến hạn
+              <ChevronRight data-icon="inline-end" aria-hidden />
+            </Link>
+          </Button>
+        ) : (
+          <p className="m-0 text-sm text-muted-foreground">
+            Không có câu đến hạn hôm nay{s.review.nextDue ? `; lần ôn tiếp theo ${fmtDate(s.review.nextDue)}` : ""}.
+          </p>
+        )}
+      </section>
+
+      <HowItWorks title="Cách tính các số liệu">
         <ul>
           <li>Mỗi câu chỉ tính lần trả lời gần nhất (ở bất kỳ chế độ nào), để phản ánh mức nắm bài hiện tại.</li>
           <li>Domain yếu nhất: tỷ lệ đúng thấp nhất trong các domain đã làm từ {MIN_DOMAIN_ANSWERS} câu trở lên.</li>
           <li>Kiểu bẫy: đếm theo các câu mà lần gần nhất vẫn sai.</li>
-          <li>Dữ liệu lấy từ trình duyệt trên máy này; máy khác sẽ có thống kê riêng cho đến khi có đăng nhập.</li>
+          <li>Chuỗi ngày học: số ngày liên tiếp có trả lời ít nhất một câu, tính tới hôm nay (hoặc hôm qua nếu hôm nay chưa học).</li>
+          <li>Dữ liệu lấy từ trình duyệt trên máy này; đăng nhập để gộp tiến độ giữa các máy.</li>
         </ul>
-      </details>
+      </HowItWorks>
     </div>
   );
 }
@@ -213,42 +374,46 @@ function Readiness({ s }: { s: StatsData }) {
     { label: `Độ phủ ngân hàng câu hỏi (${s.answered}/${s.totalQuestions} câu)`, value: r.parts.coverage, w: r.weights.coverage },
   ].filter((x) => x.w > 0);
   return (
-    <section className={`readiness tone-${r.level.tone}`}>
-      <div className="readiness-head">
-        <div className="score-big">
-          {r.score}
-          <small>/100</small>
-        </div>
-        <div>
-          <strong>{r.level.label}</strong>
-          <p className="muted small">
-            Mức sẵn sàng là chỉ số tham khảo để tự theo dõi, không phải dự đoán điểm thi thật.
-            {r.parts.exam === null && " Chưa có bài thi thử nên đây là tạm tính."}
-          </p>
-        </div>
-      </div>
-      <table className="formula">
-        <caption className="sr-only">Cách tính mức sẵn sàng</caption>
-        <tbody>
-          {rows.map((x) => (
-            <tr key={x.label}>
-              <td>{x.label}</td>
-              <td className="num">{x.value === null ? "–" : pct(x.value)}</td>
-              <td className="num muted">× {pct(x.w)}</td>
-              <td className="num">= {x.value === null ? 0 : Math.round(x.value * x.w * 100)}</td>
+    <Card>
+      <CardHeader>
+        <CardTitle className="flex flex-wrap items-baseline gap-x-3 gap-y-1">
+          <span className="text-4xl font-semibold tracking-tight tabular-nums">
+            {r.score}
+            <span className="text-base font-normal text-muted-foreground">/100</span>
+          </span>
+          <Badge variant={r.level.tone === "ok" ? "success" : r.level.tone === "bad" ? "destructive" : "secondary"}>{r.level.label}</Badge>
+        </CardTitle>
+        <CardDescription>
+          Mức sẵn sàng là chỉ số tham khảo để tự theo dõi, không phải dự đoán điểm thi thật.
+          {r.parts.exam === null && " Chưa có bài thi thử nên đây là tạm tính."}
+        </CardDescription>
+      </CardHeader>
+      <CardContent className="flex flex-col gap-3">
+        <table className="w-full border-collapse text-sm">
+          <caption className="sr-only">Cách tính mức sẵn sàng</caption>
+          <tbody className="tabular-nums">
+            {rows.map((x) => (
+              <tr key={x.label} className="border-b">
+                <td className="py-2 pr-3">{x.label}</td>
+                <td className="py-2 text-right whitespace-nowrap">{x.value === null ? "chưa có" : pct(x.value)}</td>
+                <td className="py-2 pl-3 text-right whitespace-nowrap text-muted-foreground">× {pct(x.w)}</td>
+                <td className="py-2 pl-3 text-right whitespace-nowrap">= {x.value === null ? 0 : Math.round(x.value * x.w * 100)}</td>
+              </tr>
+            ))}
+            <tr className="font-medium">
+              <td colSpan={3} className="py-2">
+                Tổng (làm tròn)
+              </td>
+              <td className="py-2 text-right">{r.score}</td>
             </tr>
-          ))}
-          <tr className="total">
-            <td colSpan={3}>Tổng (làm tròn)</td>
-            <td className="num">{r.score}</td>
-          </tr>
-        </tbody>
-      </table>
-      <p className="muted small">
-        Thang: dưới 50 chưa sẵn sàng · 50–69 đang tiến bộ · 70–84 gần sẵn sàng · từ 85 sẵn sàng. Mốc đạt tham khảo của
-        thi thử là {r.passMark}%.
-      </p>
-    </section>
+          </tbody>
+        </table>
+        <p className="m-0 text-xs text-muted-foreground">
+          Thang: dưới 50 chưa sẵn sàng · 50 đến 69 đang tiến bộ · 70 đến 84 gần sẵn sàng · từ 85 sẵn sàng. Mốc đạt tham khảo
+          của thi thử là {r.passMark}%.
+        </p>
+      </CardContent>
+    </Card>
   );
 }
 
@@ -281,73 +446,21 @@ function Suggestions({ s, slug }: { s: StatsData; slug: string }) {
 
   if (!items.length) return null;
   return (
-    <section className="suggest">
-      <h2>Nên ôn gì tiếp</h2>
-      <ul>
+    <section className="flex flex-col gap-3">
+      <SectionTitle>Nên ôn gì tiếp</SectionTitle>
+      <ul className="m-0 flex list-none flex-col gap-2 p-0">
         {items.slice(0, 4).map((x) => (
-          <li key={x.text}>
+          <li key={x.text} className="flex flex-wrap items-center justify-between gap-2 rounded-2xl border bg-card px-4 py-3 text-sm">
             <span>{x.text}</span>
-            <Link href={x.href} className="btn btn-ghost">
-              {x.cta}
-            </Link>
+            <Button variant="outline" size="sm" asChild>
+              <Link href={x.href}>
+                {x.cta}
+                <ChevronRight data-icon="inline-end" aria-hidden />
+              </Link>
+            </Button>
           </li>
         ))}
       </ul>
     </section>
-  );
-}
-
-/** Đường điểm thi thử (một chuỗi, trục 0–100%, đường mốc đạt). Rê chuột / chạm vào điểm để xem chi tiết. */
-function ExamTrend({ exams, passMark }: { exams: (ExamRecord & { percent: number })[]; passMark: number }) {
-  const [hover, setHover] = useState<number | null>(null);
-  const W = 600;
-  const H = 200;
-  const pad = { l: 36, r: 16, t: 14, b: 26 };
-  const x = (i: number) => (exams.length === 1 ? (pad.l + W - pad.r) / 2 : pad.l + (i * (W - pad.l - pad.r)) / (exams.length - 1));
-  const y = (p: number) => pad.t + ((100 - p) * (H - pad.t - pad.b)) / 100;
-  const path = exams.map((e, i) => `${i ? "L" : "M"}${x(i)},${y(e.percent)}`).join(" ");
-  const last = exams.length - 1;
-  const h = hover ?? null;
-
-  return (
-    <figure className="trend">
-      <svg viewBox={`0 0 ${W} ${H}`} role="img" aria-label={`Điểm thi thử qua ${exams.length} lần, gần nhất ${exams[last].percent}%`}>
-        {[0, 50, 100].map((g) => (
-          <g key={g}>
-            <line x1={pad.l} x2={W - pad.r} y1={y(g)} y2={y(g)} className="grid" />
-            <text x={pad.l - 8} y={y(g)} className="axis" textAnchor="end" dominantBaseline="middle">
-              {g}%
-            </text>
-          </g>
-        ))}
-        <line x1={pad.l} x2={W - pad.r} y1={y(passMark)} y2={y(passMark)} className="ref" />
-        <text x={pad.l + 6} y={y(passMark) - 6} className="axis" textAnchor="start">
-          Mốc {passMark}%
-        </text>
-        {exams.length > 1 && <path d={path} className="line" />}
-        {exams.map((e, i) => (
-          <g key={e.at} onMouseEnter={() => setHover(i)} onMouseLeave={() => setHover(null)} onClick={() => setHover(i)}>
-            <circle cx={x(i)} cy={y(e.percent)} r={16} className="hit" />
-            <circle cx={x(i)} cy={y(e.percent)} r={5} className="dot-mark" />
-            <text x={x(i)} y={H - 8} className="axis" textAnchor="middle">
-              {i + 1}
-            </text>
-          </g>
-        ))}
-        {h === null && (
-          <text x={x(last)} y={y(exams[last].percent) - 12} className="label" textAnchor={exams.length > 1 ? "end" : "middle"}>
-            {exams[last].percent}%
-          </text>
-        )}
-      </svg>
-      {h !== null && (
-        <div className="trend-tip" style={{ left: `${Math.min(82, Math.max(18, (x(h) / W) * 100))}%` }}>
-          <strong>Lần {h + 1}</strong> · {fmtDate(exams[h].at)}
-          <br />
-          {exams[h].correct}/{exams[h].total} câu · {exams[h].percent}%
-        </div>
-      )}
-      <figcaption className="muted small">Trục ngang: thứ tự lần thi. Đường đứt nét: mốc đạt tham khảo.</figcaption>
-    </figure>
   );
 }

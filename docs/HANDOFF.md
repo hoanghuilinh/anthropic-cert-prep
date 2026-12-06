@@ -23,6 +23,7 @@ Dành cho một phiên Claude Code mới (máy khác hoặc tài khoản khác),
 
 - Dữ liệu thô: `data/source/ccao-f-810.json` (810 câu team) và `data/source/ccao-f-extra-118.json` (118 câu sưu tầm).
 - Bốn chứng chỉ còn lại (CCAR-F, CCAR-P, CCDV-F, CCDV-P) đang để "Sắp có".
+- **Giao diện (2026-12-06):** toàn bộ trang đã làm lại bằng shadcn/ui + Tailwind (preset `b1HXwyDE8`, icon Lucide, chế độ tối). Quy tắc bắt buộc ở `docs/ui-rules.md`; không còn `legacy.css`. Làm trên nhánh `claude/vibrant-mccarthy-3be3ue`, chờ Linh duyệt bản preview Vercel rồi mới gộp vào `main`.
 
 ## 2. Đã làm trong phiên 2026-12-05
 

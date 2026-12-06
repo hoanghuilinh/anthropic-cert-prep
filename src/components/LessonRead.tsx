@@ -2,9 +2,14 @@
 
 import Link from "next/link";
 import { useMemo } from "react";
+import { CircleCheck } from "lucide-react";
 import { readJSON, writeJSON } from "@/lib/kv.ts";
 import { useHydrated, useStoredValue } from "@/lib/storage.ts";
 import type { Lesson } from "@/data/lessons/types.ts";
+import { cn } from "@/lib/utils.ts";
+import { Button } from "@/components/ui/button.tsx";
+import { Progress } from "@/components/ui/progress.tsx";
+import { SectionTitle } from "./PageHeader.tsx";
 
 const KEY = "lessons:read";
 const NONE: string[] = [];
@@ -28,9 +33,10 @@ export function ReadToggle({ slug }: { slug: string }) {
   const { read, toggle } = useReadSet();
   const done = read?.has(slug) ?? false;
   return (
-    <button type="button" className={`btn ${done ? "btn-ghost" : ""}`} onClick={() => toggle(slug)} aria-pressed={done}>
-      {done ? "✓ Đã đọc (bấm để bỏ đánh dấu)" : "Đánh dấu đã đọc"}
-    </button>
+    <Button size="lg" variant="outline" onClick={() => toggle(slug)} aria-pressed={done}>
+      {done && <CircleCheck data-icon="inline-start" className="text-success" aria-hidden />}
+      {done ? "Đã đọc (bấm để bỏ đánh dấu)" : "Đánh dấu đã đọc"}
+    </Button>
   );
 }
 
@@ -47,27 +53,32 @@ export function LessonIndex({
   const done = read ? groups.flatMap((g) => g.lessons).filter((l) => read.has(l.slug)).length : 0;
   return (
     <>
-      <p className="muted small">
-        {total} bài · đã đọc {done}/{total} (lưu trên máy này)
-      </p>
-      <div className="progress-bar" aria-hidden>
-        <span style={{ width: `${total ? (done / total) * 100 : 0}%` }} />
+      <div className="flex flex-col gap-2">
+        <p className="m-0 text-xs text-muted-foreground tabular-nums">
+          {total} bài · đã đọc {done}/{total} (lưu trên máy này)
+        </p>
+        <Progress value={total ? (done / total) * 100 : 0} aria-label="Số bài đã đọc" />
       </div>
       {groups.map((g) => (
-        <section key={g.id} className="lesson-group">
-          <h2>{g.name}</h2>
-          <ul className="lesson-list">
+        <section key={g.id} className="flex flex-col gap-3">
+          <SectionTitle>{g.name}</SectionTitle>
+          <ul className="m-0 grid list-none gap-3 p-0">
             {g.lessons.map((l) => {
               const isRead = read?.has(l.slug);
               return (
                 <li key={l.slug}>
-                  <Link href={`/lessons/${cert}/${l.slug}`} className={`lesson-card${isRead ? " is-read" : ""}`}>
-                    <span className="lesson-title">
-                      {isRead && <span className="ok" aria-label="Đã đọc">✓ </span>}
+                  <Link
+                    href={`/lessons/${cert}/${l.slug}`}
+                    className={cn(
+                      "flex flex-col gap-1 rounded-2xl border bg-card p-4 text-sm no-underline outline-none transition-colors hover:bg-muted/50 focus-visible:border-ring focus-visible:ring-3 focus-visible:ring-ring/30",
+                    )}
+                  >
+                    <span className="flex items-center gap-2 text-base font-medium text-foreground">
+                      {isRead && <CircleCheck className="size-4 shrink-0 text-success" aria-label="Đã đọc" />}
                       {l.title}
                     </span>
-                    <span className="muted small">{l.summary}</span>
-                    <span className="muted small">
+                    <span className="text-muted-foreground">{l.summary}</span>
+                    <span className="text-xs text-muted-foreground tabular-nums">
                       {l.minutes} phút đọc · {l.questions} câu luyện tập
                     </span>
                   </Link>

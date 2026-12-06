@@ -45,7 +45,7 @@ const ID_TITLE: Record<Question["source"], string> = {
 const POSITION_LABELS = ["A", "B", "C", "D", "E", "F"] as const;
 const ARROW_KEYS = new Set(["ArrowUp", "ArrowDown", "ArrowLeft", "ArrowRight"]);
 
-type OptionState = "idle" | "picked" | "correct" | "missed" | "wrong" | "dim";
+export type OptionState = "idle" | "picked" | "correct" | "missed" | "wrong" | "dim";
 
 export function QuestionCard({
   q,
@@ -122,7 +122,7 @@ export function QuestionCard({
           isMulti ? (
             <Checkbox
               id={id}
-              className="sr-only"
+              className="absolute sr-only"
               checked={picked.includes(o.key)}
               disabled={checked}
               onCheckedChange={() => toggle(o.key)}
@@ -131,7 +131,7 @@ export function QuestionCard({
             <RadioGroupItem
               id={id}
               value={o.key}
-              className="sr-only"
+              className="absolute sr-only"
               onClick={() => {
                 if (checked) return;
                 setPicked([o.key]);
@@ -158,7 +158,7 @@ export function QuestionCard({
   });
 
   return (
-    <Card data-ui>
+    <Card>
       <CardHeader className="flex flex-wrap items-center gap-2">
         <Badge variant="secondary">{domain ? domain.name.vi : q.domain}</Badge>
         <Badge variant="outline">{isMulti ? `Chọn ${q.answer.length} đáp án` : "Chọn 1 đáp án"}</Badge>
@@ -173,22 +173,7 @@ export function QuestionCard({
 
       <CardContent className="flex flex-col gap-5">
         <div className="flex flex-col gap-2">
-          <p className="m-0 text-base leading-relaxed font-medium sm:text-lg" lang="en">
-            <RichText text={q.stem.en} marks={stemMarks} />
-          </p>
-          {showVi && <p className="m-0 text-sm leading-relaxed text-muted-foreground sm:text-base">{q.stem.vi}</p>}
-          {q.steps && (
-            <ol className="m-0 flex list-decimal flex-col gap-1 pl-6 text-sm sm:text-base">
-              {q.steps.map((s, i) => (
-                <li key={i}>
-                  <span className="block" lang="en">
-                    <RichText text={s.en} />
-                  </span>
-                  {showVi && <span className="block text-xs text-muted-foreground sm:text-sm">{s.vi}</span>}
-                </li>
-              ))}
-            </ol>
-          )}
+          <QuestionStem q={q} showVi={showVi} marks={stemMarks} />
           {!checked && q.keywords.length > 0 && (
             <Button variant="ghost" size="sm" className="self-start" aria-pressed={hint} onClick={() => setHint((h) => !h)}>
               <Highlighter data-icon="inline-start" aria-hidden />
@@ -383,8 +368,32 @@ const STATE_TEXT: Partial<Record<OptionState, string>> = {
   wrong: "Bạn chọn, sai",
 };
 
+/** Đề (tiếng Anh, bản dịch, các bước nếu là câu sắp xếp). */
+export function QuestionStem({ q, showVi, marks = [] }: { q: Question; showVi: boolean; marks?: Mark[] }) {
+  return (
+    <>
+      <p className="m-0 text-base leading-relaxed font-medium sm:text-lg" lang="en">
+        <RichText text={q.stem.en} marks={marks} />
+      </p>
+      {showVi && <p className="m-0 text-sm leading-relaxed text-muted-foreground sm:text-base">{q.stem.vi}</p>}
+      {q.steps && (
+        <ol className="m-0 flex list-decimal flex-col gap-1 pl-6 text-sm sm:text-base">
+          {q.steps.map((s, i) => (
+            <li key={i}>
+              <span className="block" lang="en">
+                <RichText text={s.en} />
+              </span>
+              {showVi && <span className="block text-xs text-muted-foreground sm:text-sm">{s.vi}</span>}
+            </li>
+          ))}
+        </ol>
+      )}
+    </>
+  );
+}
+
 /** Một ô đáp án: cả ô là label của control (ẩn), chữ cái A/B/C/D thể hiện trạng thái. */
-function OptionCard({
+export function OptionCard({
   htmlFor,
   state,
   letter,

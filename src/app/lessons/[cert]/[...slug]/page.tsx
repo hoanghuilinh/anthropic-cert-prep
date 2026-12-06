@@ -1,7 +1,12 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
+import { Check, ChevronLeft, ChevronRight, ExternalLink, Lightbulb, X } from "lucide-react";
 import { ReadToggle } from "@/components/LessonRead.tsx";
+import { SectionTitle } from "@/components/PageHeader.tsx";
+import { Badge } from "@/components/ui/badge.tsx";
+import { Button } from "@/components/ui/button.tsx";
+import { Card, CardContent } from "@/components/ui/card.tsx";
 import { CERTS, certSlug, getCert } from "@/data/certs.ts";
 import { GLOSSARY } from "@/data/glossary.ts";
 import { LESSONS, getLesson, readingMinutes } from "@/data/lessons/index.ts";
@@ -34,20 +39,29 @@ export default async function LessonPage({ params }: { params: Params }) {
   const prev = LESSONS[i - 1];
   const next = LESSONS[i + 1];
 
-  return (
-    <article className="lesson">
-      <nav className="crumbs small">
-        <Link href={`/lessons/${slug}`}>Bài học {cert.code}</Link> › <span>{domain?.name.vi}</span>
-      </nav>
-      <h1>{lesson.title}</h1>
-      <p className="muted small">
-        {readingMinutes(lesson)} phút đọc · {questions.length} câu luyện tập
-      </p>
-      <p className="lesson-summary">{lesson.summary}</p>
+  const list = "m-0 flex list-disc flex-col gap-2 pl-5";
+  const link = "text-foreground underline underline-offset-4";
 
-      <section>
-        <h2>Ý chính</h2>
-        <ul>
+  return (
+    <article className="flex flex-col gap-8 text-sm leading-7 sm:text-base">
+      <header className="flex flex-col gap-2">
+        <nav aria-label="Vị trí" className="flex flex-wrap items-center gap-1 text-xs text-muted-foreground">
+          <Link href={`/lessons/${slug}`} className={link}>
+            Bài học {cert.code}
+          </Link>
+          <ChevronRight className="size-3" aria-hidden />
+          <span>{domain?.name.vi}</span>
+        </nav>
+        <h1 className="m-0 text-xl leading-tight font-semibold tracking-tight sm:text-2xl">{lesson.title}</h1>
+        <p className="m-0 text-xs text-muted-foreground tabular-nums">
+          {readingMinutes(lesson)} phút đọc · {questions.length} câu luyện tập
+        </p>
+        <p className="m-0 text-base text-muted-foreground sm:text-lg">{lesson.summary}</p>
+      </header>
+
+      <section className="flex flex-col gap-3">
+        <SectionTitle>Ý chính</SectionTitle>
+        <ul className={list}>
           {lesson.keyPoints.map((x) => (
             <li key={x}>{x}</li>
           ))}
@@ -55,60 +69,76 @@ export default async function LessonPage({ params }: { params: Params }) {
       </section>
 
       {d && (
-        <section>
-          <h2>Vì sao lại như vậy</h2>
+        <section className="flex flex-col gap-3">
+          <SectionTitle>Vì sao lại như vậy</SectionTitle>
           {d.why.map((x) => (
-            <p key={x}>{x}</p>
+            <p key={x} className="m-0">
+              {x}
+            </p>
           ))}
         </section>
       )}
 
-      <div className="use-grid">
-        <section>
-          <h2>Khi nào dùng</h2>
-          <ul>
-            {lesson.whenToUse.map((x) => (
-              <li key={x}>{x}</li>
-            ))}
-          </ul>
-        </section>
-        <section>
-          <h2>Khi nào không</h2>
-          <ul>
-            {lesson.whenNot.map((x) => (
-              <li key={x}>{x}</li>
-            ))}
-          </ul>
-        </section>
+      <div className="grid gap-4 sm:grid-cols-2">
+        <Card size="sm">
+          <CardContent className="flex flex-col gap-3">
+            <SectionTitle className="text-base">Khi nào dùng</SectionTitle>
+            <ul className={list}>
+              {lesson.whenToUse.map((x) => (
+                <li key={x}>{x}</li>
+              ))}
+            </ul>
+          </CardContent>
+        </Card>
+        <Card size="sm">
+          <CardContent className="flex flex-col gap-3">
+            <SectionTitle className="text-base">Khi nào không</SectionTitle>
+            <ul className={list}>
+              {lesson.whenNot.map((x) => (
+                <li key={x}>{x}</li>
+              ))}
+            </ul>
+          </CardContent>
+        </Card>
       </div>
 
-      <section className="lesson-example">
-        <h2>Ví dụ tình huống</h2>
-        <p>
-          <strong>Tình huống: </strong>
-          {lesson.example.situation}
-        </p>
-        <p>
-          <strong>Cách làm: </strong>
-          {lesson.example.approach}
-        </p>
+      <section className="flex flex-col gap-3">
+        <SectionTitle>Ví dụ tình huống</SectionTitle>
+        <Card size="sm">
+          <CardContent className="flex flex-col gap-3">
+            <p className="m-0">
+              <strong className="font-medium">Tình huống: </strong>
+              {lesson.example.situation}
+            </p>
+            <p className="m-0">
+              <strong className="font-medium">Cách làm: </strong>
+              {lesson.example.approach}
+            </p>
+          </CardContent>
+        </Card>
       </section>
 
       {d && d.contrasts.length > 0 && (
-        <section>
-          <h2>So sánh cách làm sai và đúng</h2>
-          <div className="contrast-list">
+        <section className="flex flex-col gap-3">
+          <SectionTitle>So sánh cách làm sai và đúng</SectionTitle>
+          <div className="flex flex-col gap-4">
             {d.contrasts.map((c) => (
-              <div key={c.situation} className="contrast">
-                <p className="contrast-situation">{c.situation}</p>
-                <div className="contrast-pair">
-                  <p className="contrast-wrong">
-                    <strong>Sai: </strong>
-                    {c.wrong}
+              <div key={c.situation} className="flex flex-col gap-2">
+                <p className="m-0 font-medium">{c.situation}</p>
+                <div className="grid gap-2 sm:grid-cols-2">
+                  <p className="m-0 flex gap-2 rounded-2xl bg-destructive/10 p-3">
+                    <X className="mt-1.5 size-4 shrink-0 text-destructive" aria-hidden />
+                    <span>
+                      <strong className="font-medium text-destructive">Sai: </strong>
+                      {c.wrong}
+                    </span>
                   </p>
-                  <p className="contrast-right">
-                    <strong>Đúng: </strong>
-                    {c.right}
+                  <p className="m-0 flex gap-2 rounded-2xl bg-success/10 p-3">
+                    <Check className="mt-1.5 size-4 shrink-0 text-success" aria-hidden />
+                    <span>
+                      <strong className="font-medium text-success">Đúng: </strong>
+                      {c.right}
+                    </span>
                   </p>
                 </div>
               </div>
@@ -117,19 +147,19 @@ export default async function LessonPage({ params }: { params: Params }) {
         </section>
       )}
 
-      <section className="lesson-traps">
-        <h2>Bẫy hay gặp khi thi</h2>
+      <section className="flex flex-col gap-3">
+        <SectionTitle>Bẫy hay gặp khi thi</SectionTitle>
         {d ? (
-          <ul className="trap-notes">
+          <ul className="m-0 flex list-none flex-col gap-2 p-0">
             {d.trapNotes.map((t) => (
-              <li key={t.trap}>
-                <strong>{t.trap}</strong>
-                <span>Cách nhận ra: {t.spot}</span>
+              <li key={t.trap} className="flex flex-col gap-1 rounded-2xl border bg-card p-3">
+                <strong className="font-medium">{t.trap}</strong>
+                <span className="text-muted-foreground">Cách nhận ra: {t.spot}</span>
               </li>
             ))}
           </ul>
         ) : (
-          <ul>
+          <ul className={list}>
             {lesson.traps.map((x) => (
               <li key={x}>{x}</li>
             ))}
@@ -138,13 +168,13 @@ export default async function LessonPage({ params }: { params: Params }) {
       </section>
 
       {d && d.confusions.length > 0 && (
-        <section>
-          <h2>Dễ nhầm với</h2>
-          <dl className="confusions">
+        <section className="flex flex-col gap-3">
+          <SectionTitle>Dễ nhầm với</SectionTitle>
+          <dl className="m-0 flex flex-col gap-3">
             {d.confusions.map((c) => (
-              <div key={c.with}>
-                <dt>{c.with}</dt>
-                <dd>{c.diff}</dd>
+              <div key={c.with} className="flex flex-col gap-0.5">
+                <dt className="font-medium">{c.with}</dt>
+                <dd className="m-0 text-muted-foreground">{c.diff}</dd>
               </div>
             ))}
           </dl>
@@ -152,87 +182,106 @@ export default async function LessonPage({ params }: { params: Params }) {
       )}
 
       {d && (
-        <section className="checklist">
-          <h2>Checklist áp dụng</h2>
-          <ul>
+        <section className="flex flex-col gap-3">
+          <SectionTitle>Checklist áp dụng</SectionTitle>
+          <ul className="m-0 flex list-none flex-col gap-2 p-0">
             {d.checklist.map((x) => (
-              <li key={x}>
-                <span aria-hidden>☐</span> {x}
+              <li key={x} className="flex gap-2">
+                <Check className="mt-1.5 size-4 shrink-0 text-muted-foreground" aria-hidden />
+                <span>{x}</span>
               </li>
             ))}
           </ul>
         </section>
       )}
 
-      <section className="tip">
-        <strong>Nhớ nhanh</strong>
-        <ul>
-          {lesson.recap.map((x) => (
-            <li key={x}>{x}</li>
-          ))}
-        </ul>
+      <section className="flex gap-3 rounded-2xl bg-muted/50 p-4">
+        <Lightbulb className="mt-1.5 size-4 shrink-0 text-muted-foreground" aria-hidden />
+        <div className="flex flex-col gap-2">
+          <strong className="font-medium">Nhớ nhanh</strong>
+          <ul className={list}>
+            {lesson.recap.map((x) => (
+              <li key={x}>{x}</li>
+            ))}
+          </ul>
+        </div>
       </section>
 
       {terms.length > 0 && (
-        <section className="q-terms">
-          <strong>Thuật ngữ liên quan</strong>
-          <div>
+        <section className="flex flex-col gap-2">
+          <strong className="font-medium">Thuật ngữ liên quan</strong>
+          <div className="flex flex-wrap gap-2">
             {terms.map((t) => (
-              <Link key={t.id} href={`/glossary/${slug}#${t.id}`} className="chip chip-soft">
-                {t.term}
-              </Link>
+              <Badge key={t.id} variant="outline" asChild>
+                <Link href={`/glossary/${slug}#${t.id}`} className="no-underline">
+                  {t.term}
+                </Link>
+              </Badge>
             ))}
           </div>
         </section>
       )}
 
-      <section className="sources">
-        <strong>Tài liệu chính thức</strong>
-        <ul>
+      <section className="flex flex-col gap-2">
+        <strong className="font-medium">Tài liệu chính thức</strong>
+        <ul className="m-0 flex list-none flex-col gap-1 p-0">
           {lesson.sources.map((s) => (
             <li key={s.url}>
-              <a href={s.url} target="_blank" rel="noreferrer">
+              <a href={s.url} target="_blank" rel="noreferrer" className={`inline-flex items-center gap-1.5 ${link}`}>
                 {s.title}
+                <ExternalLink className="size-4 shrink-0 text-muted-foreground" aria-hidden />
               </a>
             </li>
           ))}
         </ul>
       </section>
 
-      <div className="row lesson-actions">
+      <div className="flex flex-wrap gap-2">
         {questions.length > 0 && (
-          <Link href={`/practice/${slug}?lesson=${encodeURIComponent(lesson.slug)}`} className="btn">
-            Luyện {questions.length} câu của bài này
-          </Link>
+          <Button size="lg" asChild>
+            <Link href={`/practice/${slug}?lesson=${encodeURIComponent(lesson.slug)}`}>
+              Luyện {questions.length} câu của bài này
+            </Link>
+          </Button>
         )}
         <ReadToggle slug={lesson.slug} />
       </div>
 
       {inDomain.length > 1 && (
-        <p className="small muted">
-          Cùng domain:{" "}
-          {inDomain
-            .filter((l) => l.slug !== lesson.slug)
-            .map((l, k) => (
-              <span key={l.slug}>
-                {k > 0 && " · "}
-                <Link href={`/lessons/${slug}/${l.slug}`}>{l.title}</Link>
-              </span>
-            ))}
-        </p>
+        <section className="flex flex-col gap-2">
+          <strong className="font-medium">Cùng domain</strong>
+          <ul className="m-0 flex list-none flex-col gap-1 p-0">
+            {inDomain
+              .filter((l) => l.slug !== lesson.slug)
+              .map((l) => (
+                <li key={l.slug}>
+                  <Link href={`/lessons/${slug}/${l.slug}`} className={link}>
+                    {l.title}
+                  </Link>
+                </li>
+              ))}
+          </ul>
+        </section>
       )}
-      <nav className="pager">
+
+      <nav aria-label="Bài trước và bài sau" className="grid gap-2 sm:grid-cols-2">
         {prev ? (
-          <Link href={`/lessons/${slug}/${prev.slug}`} className="btn btn-ghost">
-            ← {prev.title}
-          </Link>
+          <Button variant="outline" size="lg" className="min-w-0 justify-start" asChild>
+            <Link href={`/lessons/${slug}/${prev.slug}`}>
+              <ChevronLeft data-icon="inline-start" aria-hidden />
+              <span className="truncate">{prev.title}</span>
+            </Link>
+          </Button>
         ) : (
           <span />
         )}
         {next && (
-          <Link href={`/lessons/${slug}/${next.slug}`} className="btn btn-ghost">
-            {next.title} →
-          </Link>
+          <Button variant="outline" size="lg" className="min-w-0 justify-end" asChild>
+            <Link href={`/lessons/${slug}/${next.slug}`}>
+              <span className="truncate">{next.title}</span>
+              <ChevronRight data-icon="inline-end" aria-hidden />
+            </Link>
+          </Button>
         )}
       </nav>
     </article>

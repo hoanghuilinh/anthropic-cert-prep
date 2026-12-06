@@ -127,21 +127,15 @@ export function SiteHeader() {
   );
 }
 
-/** Các trang đã làm lại theo docs/ui-rules.md. */
-const MIGRATED = ["/practice"];
-
 /** Vùng nội dung chính: trang học hẹp để dễ đọc, Trang chủ và Thống kê rộng hơn. */
 export function SiteMain({ children }: { children: React.ReactNode }) {
   const pathname = usePathname();
   const wide = pathname === "/" || pathname.startsWith("/stats");
-  // Trang chưa chuyển sang shadcn còn dùng CSS cũ (legacy.css), xoá dần khi chuyển xong.
-  const legacy = !MIGRATED.some((base) => pathname.startsWith(base));
   return (
     <main
       className={cn(
         "mx-auto w-full flex-1 px-4 py-6 sm:px-6 sm:py-8",
         wide ? "max-w-5xl" : "max-w-3xl",
-        legacy && "legacy-ui",
       )}
     >
       {children}

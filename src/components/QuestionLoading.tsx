@@ -7,7 +7,7 @@ import { Skeleton } from "@/components/ui/skeleton.tsx";
 export function QuestionLoading({ failed, onRetry }: { failed?: boolean; onRetry?: () => void }) {
   if (failed) {
     return (
-      <Card data-ui role="alert">
+      <Card role="alert">
         <CardContent className="flex flex-col items-start gap-3 text-sm">
           <p className="m-0">Không tải được câu hỏi. Hãy kiểm tra kết nối mạng.</p>
           {onRetry && (
@@ -21,7 +21,7 @@ export function QuestionLoading({ failed, onRetry }: { failed?: boolean; onRetry
     );
   }
   return (
-    <Card data-ui aria-busy="true">
+    <Card aria-busy="true">
       <CardContent className="flex flex-col gap-4">
         <span className="sr-only" aria-live="polite">
           Đang tải câu hỏi…

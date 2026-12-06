@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
-import Link from "next/link";
+import { ComingSoon } from "@/components/ComingSoon.tsx";
+import { PageHeader } from "@/components/PageHeader.tsx";
 import { notFound } from "next/navigation";
 import { LessonIndex } from "@/components/LessonRead.tsx";
 import { CERTS, certSlug, getCert } from "@/data/certs.ts";
@@ -19,14 +20,7 @@ export default async function LessonsIndexPage({ params }: { params: Promise<{ c
   const cert = getCert((await params).cert);
   if (!cert) notFound();
   if (cert.status === "soon") {
-    return (
-      <div className="placeholder">
-        <h1>{cert.code}: Sắp có</h1>
-        <p>
-          Hiện có bài học của <Link href="/lessons/ccao-f">CCAO-F</Link>.
-        </p>
-      </div>
-    );
+    return <ComingSoon code={cert.code} text="Hiện có bài học của CCAO-F." href="/lessons/ccao-f" />;
   }
   const qs = QUESTIONS[cert.code];
   const groups = cert.domains
@@ -44,11 +38,11 @@ export default async function LessonsIndexPage({ params }: { params: Promise<{ c
     .filter((g) => g.lessons.length);
 
   return (
-    <div className="lessons">
-      <h1>Bài học {cert.code}</h1>
-      <p className="muted">
-        Mỗi bài tóm ý chính, khi nào dùng, ví dụ tình huống, bẫy hay gặp khi thi và phần nhớ nhanh, kèm câu luyện tập của bài.
-      </p>
+    <div className="flex flex-col gap-6">
+      <PageHeader
+        title={`Bài học ${cert.code}`}
+        description="Mỗi bài tóm ý chính, khi nào dùng, ví dụ tình huống, bẫy hay gặp khi thi và phần nhớ nhanh, kèm câu luyện tập của bài."
+      />
       <LessonIndex cert={certSlug(cert.code)} groups={groups} />
     </div>
   );

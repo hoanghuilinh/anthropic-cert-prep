@@ -26,7 +26,6 @@ export function LoginNudge() {
   return (
     <div
       role="note"
-      data-ui
       className="flex flex-col gap-3 rounded-2xl border bg-card p-4 text-sm sm:flex-row sm:items-center sm:justify-between"
     >
       <p className="m-0 text-muted-foreground">

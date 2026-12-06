@@ -19,7 +19,7 @@ Nền tảng: **shadcn/ui + Tailwind CSS v4**, preset `b1HXwyDE8` ([xem preset](
 - Token: `src/app/globals.css` (do shadcn sinh ra, chỉ thêm token mới khi file này cho phép).
 - Component shadcn: `src/components/ui/`. Thêm bằng `npx shadcn@latest add <tên>`, không chép tay. Được sửa trong `ui/` để thêm variant dùng chung (ví dụ `success` của Badge); ghi lại trong mục 4.
 - Component của app: `src/components/`. Ghép class bằng `cn()` từ `@/lib/utils`.
-- `src/app/legacy.css`: CSS cũ, chỉ giữ tạm. Mỗi khi chuyển xong một component, xoá các rule cũ của nó. Không thêm rule mới vào file này. Trang chưa chuyển được `SiteMain` gắn class `legacy-ui` (khôi phục kiểu mặc định của trình duyệt cho markup cũ); chuyển xong trang nào thì thêm đường dẫn vào `MIGRATED` trong `src/components/SiteHeader.tsx`. Component mới nằm trong trang cũ (ví dụ `QuestionCard` trong Thi thử) đặt `data-ui` ở phần tử gốc để không bị CSS cũ ảnh hưởng.
+- Không còn CSS cũ: mọi kiểu dáng viết bằng class Tailwind dùng token trong `globals.css` hoặc component trong `src/components/ui/`. Không tạo lại file CSS riêng cho trang.
 - Dark mode: class `.dark` trên `<html>`, quản lý bằng `next-themes` (`src/components/theme-provider.tsx`), mặc định theo hệ điều hành, có nút chuyển ở header.
 
 ## 2. Màu
@@ -109,7 +109,8 @@ Không tự viết lại thứ shadcn đã có. Chưa có thì `shadcn add` trư
 | Thuật ngữ trong câu (link) | `outline` |
 | Đúng / Đạt | `success` (variant thêm trong `badge.tsx`: `bg-success/10 text-success`) |
 | Sai / Chưa đạt | `destructive` |
-| Số câu đến hạn (nav) | `default` |
+| Số câu đến hạn (nav), "Yếu nhất" (Thống kê), "Đến hạn" (hàng ôn) | `default` |
+| Mức sẵn sàng | `success` (gần sẵn sàng trở lên), `secondary` (đang tiến bộ), `destructive` (chưa sẵn sàng) |
 
 ## 5. Spacing và layout
 
@@ -159,7 +160,7 @@ Ký hiệu A/B/C/D: ô tròn `size-6 rounded-full border text-xs font-medium`, �
 
 - Chỉ dùng `lucide-react`. Không emoji, không ký tự (`← → ↗ ✓ ✗ ▾`), không SVG tự vẽ, không thư viện khác.
 - Trong câu chữ cũng không dùng ký tự mũi tên: viết bằng lời ("mốc 1, 3 rồi 7 ngày", "Từ thuật ngữ sang nghĩa"). Link dạng "Luyện domain này" đặt icon `ChevronRight` (`data-icon="inline-end"`) thay cho `→`.
-- Kích thước: `size-4` (16px) trong nút, control, badge, dòng chữ; `size-5` (20px) cạnh tiêu đề. Button của preset đã tự đặt `size-4` cho svg.
+- Kích thước: `size-4` (16px) trong nút, control, dòng chữ thường; `size-5` (20px) cạnh tiêu đề và số lớn. Riêng trong `Badge` và dòng caption `text-xs` dùng `size-3` (preset Badge tự ép `size-3`). Button của preset đã tự đặt `size-4` cho svg.
 - Màu theo `currentColor`; icon trang trí có `aria-hidden`. Icon đứng trước chữ trong nút thêm `data-icon="inline-start"`, sau chữ thêm `data-icon="inline-end"`.
 - Bảng dùng chung:
 
@@ -169,6 +170,12 @@ Ký hiệu A/B/C/D: ô tròn `size-6 rounded-full border text-xs font-medium`, �
 | Từ khoá đề dẫn tới đáp án | `ArrowRight` |
 | Đúng / Sai | `Check` / `X` |
 | Đánh dấu câu (thi thử) | `Flag` |
+| Dừng lượt ôn / lượt học | `SquareStop` |
+| Chưa nhớ (flashcard) | `RotateCcw` |
+| Học bằng flashcard | `Layers` |
+| Thử lại khi lỗi tải | `RotateCw` |
+| Đăng nhập / đăng xuất | `LogIn` / `LogOut` |
+| Kết quả đúng / sai (tiêu đề) | `CircleCheck` / `CircleX` |
 | Mẹo nhớ | `Lightbulb` |
 | Gợi ý từ khoá | `Highlighter` |
 | Bản dịch | `Languages` |
@@ -177,27 +184,32 @@ Ký hiệu A/B/C/D: ô tròn `size-6 rounded-full border text-xs font-medium`, �
 | Báo lỗi | `Bug` |
 | Menu mobile | `Menu` |
 | Sáng / tối | `Sun` / `Moon` |
-| Thời gian thi | `Timer` |
+| Thời gian thi, chế độ Thi thử | `Timer` |
+| Chế độ Luyện tập / Theo domain | `ListChecks` / `LayoutGrid` |
+| Chế độ Ôn câu sai | `RotateCcw` |
+| Thuật ngữ / Thống kê | `BookA` / `ChartColumn` |
 | Tìm kiếm | `Search` |
 
 ## 9. Biểu đồ
 
 - Dùng shadcn Charts (Recharts): `ChartContainer`, `ChartTooltip` + `ChartTooltipContent`, `ChartLegend` + `ChartLegendContent`. Màu khai báo trong `ChartConfig` bằng `var(--chart-N)`, không đặt màu khác. Dark mode tự theo biến.
-- Thang Amber đi từ sáng (`chart-1`) tới đậm (`chart-5`). `chart-1` và `chart-2` sáng, tương phản thấp trên nền trắng, nên:
-  - Biểu đồ một chuỗi số liệu dùng `chart-4`.
-  - Nhiều chuỗi theo thứ tự (ví dụ các mức ôn 1/3/7 ngày): `chart-2` → `chart-5` theo thứ tự tăng dần.
-  - Luôn hiện giá trị bằng chữ (nhãn trên cột hoặc tooltip) để không phụ thuộc vào màu.
+- Thang Amber đi từ sáng (`chart-1`) tới đậm (`chart-5`). Đã chạy validator bảng màu (skill dataviz): các bậc liền nhau quá giống nhau (ΔE 8.5 giữa `chart-4` và `chart-5`, dưới ngưỡng 15 ngay cả với mắt thường), và `chart-1`, `chart-2` dưới 3:1 trên nền trắng. Vì vậy:
+  - **Mọi biểu đồ chỉ một chuỗi số liệu, màu `chart-4`** (đạt 3:1 trên nền card sáng và tối). Không dùng cột chồng hay nhiều đường phân biệt bằng các bậc amber.
+  - Cần so nhiều nhóm thì đặt nhóm trên trục (mỗi cột một nhóm) hoặc tách thành nhiều biểu đồ nhỏ.
+  - Không tô màu theo đạt/chưa đạt trên biểu đồ (màu trạng thái để dành cho Badge kèm chữ); mốc 70% thể hiện bằng đường tham chiếu.
+  - Biểu đồ một chuỗi không cần chú giải: tiêu đề mục nói nó là gì. Luôn có tooltip khi rê chuột/chạm và bảng hoặc danh sách số liệu đi kèm.
+  - Cột bo 4px ở đầu (`radius={4}`), lưới và trục nhạt (`stroke` theo `border`, chữ trục `muted-foreground`), chữ số liệu dùng màu chữ, không dùng màu chuỗi.
 - Mốc đạt 70%: `ReferenceLine` nét đứt, `stroke="var(--muted-foreground)"`.
 - Bố trí trong Thống kê:
 
 | Nội dung | Dạng |
 |---|---|
 | Số câu đã làm, tỉ lệ đúng, chuỗi ngày học, mức sẵn sàng | Stat card: `Card size="sm"`, nhãn `CardDescription`, số `text-2xl font-semibold tabular-nums`, chú thích caption. Lưới `grid-cols-2 lg:grid-cols-4 gap-4` |
-| Tỉ lệ đúng theo domain | Bar ngang, `chart-4`, mốc 70% |
-| Số câu làm theo ngày | Bar dọc, `chart-4` |
-| Điểm thi thử qua các lần | Line + điểm, `chart-4`, mốc 70% |
-| Tiến độ ôn câu sai theo mức | Bar chồng, `chart-2` … `chart-5` |
-| Kiểu bẫy hay mắc | Bar ngang, `chart-3` |
+| Tỉ lệ đúng theo domain | Bar ngang, `chart-4`, mốc 70%, kèm danh sách domain có Badge % và link luyện |
+| Số câu làm theo ngày (14 ngày gần nhất) | Bar dọc, `chart-4` |
+| Điểm thi thử qua các lần | Line + điểm, `chart-4`, mốc 70%, kèm bảng điểm |
+| Tiến độ ôn câu sai theo mốc | Stat card cho từng mốc (không vẽ cột chồng) |
+| Kiểu bẫy hay mắc | Bar ngang, `chart-4` |
 
 ## 10. Accessibility
 
@@ -218,3 +230,8 @@ LC_ALL=C.UTF-8 grep -rnP '[\x{2190}-\x{21FF}\x{2713}-\x{2718}\x{25B2}-\x{25BE}]'
 ```
 
 Mọi lệnh grep phải không ra kết quả (trừ dữ liệu câu hỏi trong `src/data/`). Lệnh tìm hex bỏ qua `src/components/ui/` vì `chart.tsx` của shadcn có selector khớp thuộc tính mặc định của Recharts (`[stroke='#ccc']`) để đè bằng token, không phải màu được dùng. Chụp màn hình trước/sau ở 375px và 1280px, cả sáng và tối, với trang có thay đổi.
+
+
+## Ghi chú khi ẩn control
+
+RadioGroupItem và Checkbox của preset có sẵn class `relative`, đè lên `sr-only`. Khi ẩn control để cả thẻ đáp án làm vùng bấm, dùng `className="absolute sr-only"` để `cn` gộp đúng và control không chiếm chỗ.
