@@ -178,7 +178,7 @@ export function Flashcards({ cert }: { cert: Cert }) {
         </Button>
       </PageHeader>
 
-      <div className="flex flex-wrap items-center gap-2">
+      <div className="grid gap-2 *:min-w-0 sm:grid-cols-3">
         <Select
           value={validDomain || "all"}
           onValueChange={(v) => {
@@ -186,7 +186,7 @@ export function Flashcards({ cert }: { cert: Cert }) {
             setFlipped(false);
           }}
         >
-          <SelectTrigger className="w-full min-w-0 *:data-[slot=select-value]:min-w-0 sm:w-auto sm:min-w-48 sm:flex-1" aria-label="Lọc theo domain">
+          <SelectTrigger className="w-full min-w-0 *:data-[slot=select-value]:min-w-0" aria-label="Lọc theo domain">
             <SelectValue />
           </SelectTrigger>
           <SelectContent>
@@ -211,12 +211,12 @@ export function Flashcards({ cert }: { cert: Cert }) {
             setFlipped(false);
           }}
           aria-label="Mặt trước của thẻ"
-          className="w-full sm:w-fit"
+          className="w-full"
         >
           {FRONTS.map((f) => (
             <Tooltip key={f.value}>
               <TooltipTrigger asChild>
-                <ToggleGroupItem value={f.value} className="grow">
+                <ToggleGroupItem value={f.value} className="grow basis-0">
                   {f.label}
                 </ToggleGroupItem>
               </TooltipTrigger>
@@ -224,44 +224,40 @@ export function Flashcards({ cert }: { cert: Cert }) {
             </Tooltip>
           ))}
         </ToggleGroup>
-        <div className="flex w-full gap-2 sm:w-fit">
-          <ToggleGroup
-            type="single"
-            variant="outline"
-            spacing={0}
-            value={order}
-            onValueChange={(v) => v && changeOrder(v as Order)}
-            aria-label="Thứ tự thẻ"
-            className="min-w-0 grow sm:w-fit"
-          >
-            {ORDERS.map((o) => (
-              <Tooltip key={o.value}>
-                <TooltipTrigger asChild>
-                  <ToggleGroupItem value={o.value} className="grow">
-                    {o.label}
-                  </ToggleGroupItem>
-                </TooltipTrigger>
-                <TooltipContent side="bottom">{o.hint}</TooltipContent>
-              </Tooltip>
-            ))}
-          </ToggleGroup>
-          {order === "shuffle" && (
-            <Tooltip>
+        <ToggleGroup
+          type="single"
+          variant="outline"
+          spacing={0}
+          value={order}
+          onValueChange={(v) => v && changeOrder(v as Order)}
+          aria-label="Thứ tự thẻ"
+          className="w-full"
+        >
+          {ORDERS.map((o) => (
+            <Tooltip key={o.value}>
               <TooltipTrigger asChild>
-                <Button variant="outline" size="icon" onClick={reshuffle} aria-label="Xáo lại">
-                  <Shuffle aria-hidden />
-                </Button>
+                <ToggleGroupItem value={o.value} className="grow basis-0">
+                  {o.label}
+                </ToggleGroupItem>
               </TooltipTrigger>
-              <TooltipContent side="bottom">Xáo lại</TooltipContent>
+              <TooltipContent side="bottom">{o.hint}</TooltipContent>
             </Tooltip>
-          )}
-        </div>
+          ))}
+        </ToggleGroup>
       </div>
 
       {t && (
         <>
           <div className="flex flex-col gap-2">
-            <CardList deck={deck} index={index} onPick={goTo} focusAfterPick={() => cardRef.current?.focus()} />
+            <div className="flex items-center justify-between gap-2">
+              <CardList deck={deck} index={index} onPick={goTo} focusAfterPick={() => cardRef.current?.focus()} />
+              {order === "shuffle" && (
+                <Button variant="ghost" size="sm" onClick={reshuffle}>
+                  <Shuffle data-icon="inline-start" aria-hidden />
+                  Xáo lại
+                </Button>
+              )}
+            </div>
             <Progress value={((index + 1) / total) * 100} aria-label="Vị trí thẻ" />
           </div>
 
@@ -352,7 +348,7 @@ function CardList({
         <Button
           variant="outline"
           size="sm"
-          className="self-start tabular-nums"
+          className="tabular-nums"
           aria-label={`Thẻ ${index + 1} trên ${deck.length}, mở danh sách thẻ`}
         >
           <Grid3x3 data-icon="inline-start" aria-hidden />
