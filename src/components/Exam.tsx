@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { useCallback, useEffect, useId, useMemo, useState } from "react";
-import { Check, ChevronDown, ChevronLeft, ChevronRight, Flag, Timer, X } from "lucide-react";
+import { Check, ChevronDown, ChevronLeft, ChevronRight, FileText, Flag, Timer, X } from "lucide-react";
 import {
   DEFAULT_PRESET,
   EXAM_PRESETS,
@@ -21,6 +21,7 @@ import { readJSON, recordAttempt, useHydrated, useNow, useStoredState, useStored
 import { loadQuestions, useQuestions } from "@/lib/questionLoader.ts";
 import { TRAP_TAGS, type Cert, type OptionKey, type Question, type QuestionMeta } from "@/lib/types.ts";
 import { cn } from "@/lib/utils.ts";
+import { certSlug } from "@/data/certs.ts";
 import { filterBySet } from "@/data/questionSets.ts";
 import {
   AlertDialog,
@@ -191,7 +192,18 @@ export function Exam({ cert, questions }: { cert: Cert; questions: QuestionMeta[
   const inProgress = session && !session.submittedAt;
   return (
     <div className="flex flex-col gap-6">
-      <PageHeader title={`Thi thử ${cert.code}`} description={cert.name} when="sau giai đoạn Nền tảng, mỗi tuần một đề để đo mức sẵn sàng; tuần cuối thì cách ngày một đề." />
+      <PageHeader
+        title={`Thi thử ${cert.code}`}
+        description={cert.name}
+        when="sau giai đoạn Nền tảng, mỗi tuần một đề để đo mức sẵn sàng; tuần cuối thì cách ngày một đề."
+      >
+        <Button variant="outline" asChild>
+          <Link href={`/exam-info/${certSlug(cert.code)}`}>
+            <FileText data-icon="inline-start" aria-hidden />
+            Về kỳ thi
+          </Link>
+        </Button>
+      </PageHeader>
 
       {inProgress && (
         <Card size="sm">
