@@ -4,7 +4,8 @@
       "Bash(git push origin HEAD:main)",
       "Bash(git push origin main)",
       "Bash(git push -u origin main)",
-      "Bash(gh api -X PUT repos/hoanghuilinh/anthropic-cert-prep/pulls/*/merge *)"
+      "Bash(gh api -X PUT repos/hoanghuilinh/anthropic-cert-prep/pulls/*/merge *)",
+      "Bash(gh api -X POST repos/hoanghuilinh/anthropic-cert-prep/pulls/*/ccr/ready_for_review *)"
     ]
   }
 }
