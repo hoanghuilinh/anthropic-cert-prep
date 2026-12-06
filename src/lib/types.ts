@@ -90,6 +90,8 @@ export interface Question {
 export type QuestionMeta = Pick<Question, "id" | "source" | "set" | "domain" | "type" | "answer" | "lessonRef" | "trapTags"> & {
   /** Đầu đề bài tiếng Anh, rút gọn, để hiện trong danh sách. */
   preview: string;
+  /** Câu sắp xếp thứ tự (có steps); chỉ ghi khi đúng, để Thi thử "Như thi thật" loại ra. */
+  ordering?: true;
 };
 
 export const TRAP_TAGS = {

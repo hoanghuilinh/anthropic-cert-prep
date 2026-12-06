@@ -400,16 +400,19 @@ export function QuestionStem({
   lang,
   revealEn = false,
   marks = [],
+  glossary = true,
 }: {
   q: Question;
   lang: LangMode;
   revealEn?: boolean;
   marks?: Mark[];
+  /** Tắt popup thuật ngữ (Thi thử "Như thi thật"). */
+  glossary?: boolean;
 }) {
   const { viFirst, showEn, showVi } = langLayout(lang, revealEn);
   const en = (
     <p className={viFirst ? STEM_TEXT.secondary : STEM_TEXT.primary} lang="en">
-      <RichText text={q.stem.en} marks={marks} />
+      <RichText text={q.stem.en} marks={marks} glossary={glossary} />
     </p>
   );
   const vi = (
@@ -429,7 +432,7 @@ export function QuestionStem({
                 l === "en"
                   ? showEn && (
                       <span key={l} className={cn("block", j > 0 && LINE_TEXT.secondary)} lang="en">
-                        <RichText text={s.en} />
+                        <RichText text={s.en} glossary={glossary} />
                       </span>
                     )
                   : showVi && (
@@ -452,17 +455,19 @@ export function OptionText({
   lang,
   revealEn = false,
   marks = [],
+  glossary = true,
 }: {
   option: { en: string; vi: string };
   lang: LangMode;
   revealEn?: boolean;
   marks?: Mark[];
+  glossary?: boolean;
 }) {
   const { viFirst, showEn, showVi } = langLayout(lang, revealEn);
   const same = option.vi === option.en;
   const en = (
     <span className={viFirst ? LINE_TEXT.secondary : LINE_TEXT.primary} lang="en">
-      <RichText text={option.en} marks={marks} />
+      <RichText text={option.en} marks={marks} glossary={glossary} />
     </span>
   );
   if (same) return en;
