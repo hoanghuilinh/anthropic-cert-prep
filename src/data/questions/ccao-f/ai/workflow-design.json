@@ -3512,5 +3512,1300 @@
       }
     ],
     "source": "ai"
+  },
+  {
+    "id": "ccao-f-ai-335",
+    "cert": "CCAO-F",
+    "domain": "workflow-design",
+    "skill": "delegation-redesign",
+    "type": "single",
+    "stem": {
+      "en": "A property manager is redesigning the tenant-complaint workflow. One step is deciding whether to start eviction proceedings after repeated lease violations. How should this step be assigned?",
+      "vi": "Một quản lý bất động sản đang thiết kế lại quy trình xử lý khiếu nại của người thuê. Một bước là quyết định có khởi động thủ tục trục xuất sau nhiều lần vi phạm hợp đồng thuê không. Nên giao bước này thế nào?"
+    },
+    "options": [
+      {
+        "key": "A",
+        "en": "AI-executed, since the lease terms are written down and Claude can apply them consistently to every case.",
+        "vi": "AI làm, vì điều khoản hợp đồng đã ghi rõ và Claude có thể áp dụng nhất quán cho mọi trường hợp.",
+        "why": "Sai. Quyết định hệ trọng, khó đảo ngược và ảnh hưởng lớn tới một người không thể giao trọn cho AI."
+      },
+      {
+        "key": "B",
+        "en": "Human-retained: a person decides, though Claude may help organize the violation history.",
+        "vi": "Người giữ: một người quyết định, dù Claude có thể giúp sắp xếp lịch sử vi phạm.",
+        "why": "Đúng. Mức hệ trọng, khó đảo ngược và cần phán đoán, trách nhiệm của con người nên quyết định phải do người giữ."
+      },
+      {
+        "key": "C",
+        "en": "Human-reviewed, with a manager spot-checking a sample of Claude's eviction decisions each month.",
+        "vi": "Người duyệt, với một quản lý kiểm ngẫu nhiên một số quyết định trục xuất của Claude mỗi tháng.",
+        "why": "Sai. Kiểm ngẫu nhiên nghĩa là phần lớn quyết định hệ trọng không có người xem."
+      },
+      {
+        "key": "D",
+        "en": "AI-executed for clear cases and human-reviewed only when the tenant files an appeal.",
+        "vi": "AI làm với các trường hợp rõ ràng và chỉ để người duyệt khi người thuê khiếu nại.",
+        "why": "Sai. Dựa vào khiếu nại để bắt lỗi đặt gánh nặng lên người bị ảnh hưởng."
+      }
+    ],
+    "answer": [
+      "B"
+    ],
+    "keywords": [
+      {
+        "stem": "eviction proceedings",
+        "option": "a person decides"
+      }
+    ],
+    "tip": "Quyết định hệ trọng, khó đảo ngược về một người thì chọn người giữ (human-retained).",
+    "asks": "Gắn nhãn đúng cho bước có hệ quả lớn.",
+    "lessonRef": "ai-fluency/delegation",
+    "trapTags": [
+      "remove-human-review"
+    ],
+    "sources": [
+      {
+        "title": "CCAO-F Exam Guide v1.1",
+        "url": "https://cc.sj-cdn.net/instructor/6nizmqk8tpzpfjvt6qmmav7rh/public/1794946609/Claude_Certified_Associate_-_Foundations_Exam_Guide_Updated_Dec_7.pdf"
+      },
+      {
+        "title": "A closer look at Delegation",
+        "url": "https://academy.claude.com/courses/ai-fluency-framework-foundations/a-closer-look-at-delegation"
+      }
+    ],
+    "source": "ai"
+  },
+  {
+    "id": "ccao-f-ai-336",
+    "cert": "CCAO-F",
+    "domain": "workflow-design",
+    "skill": "delegation-redesign",
+    "type": "single",
+    "stem": {
+      "en": "A marketing team uses Claude to generate first drafts of internal brainstorm notes. Mistakes are easy to spot and fix, and nothing leaves the team. Which assignment fits this step?",
+      "vi": "Một nhóm marketing dùng Claude viết bản nháp đầu cho ghi chú brainstorm nội bộ. Lỗi dễ thấy, dễ sửa và không gì ra khỏi nhóm. Cách giao nào hợp với bước này?"
+    },
+    "options": [
+      {
+        "key": "A",
+        "en": "Human-retained, because any AI output should be written by a person first.",
+        "vi": "Người giữ, vì mọi output AI nên do người viết trước.",
+        "why": "Sai. Quá thận trọng với việc rủi ro thấp, dễ sửa."
+      },
+      {
+        "key": "B",
+        "en": "Human-reviewed by a senior manager before the notes can be shared within the team.",
+        "vi": "Người duyệt: một quản lý cấp cao xem trước khi ghi chú được chia sẻ trong nhóm.",
+        "why": "Sai. Kiểm tra quá mức so với rủi ro của ghi chú nội bộ."
+      },
+      {
+        "key": "C",
+        "en": "AI-executed, with team members correcting anything wrong as they use the notes.",
+        "vi": "AI làm, các thành viên sửa chỗ sai khi dùng ghi chú.",
+        "why": "Đúng. Việc dễ đảo ngược, rủi ro thấp, nội bộ nên để AI làm là phù hợp."
+      },
+      {
+        "key": "D",
+        "en": "Not suitable for AI, since brainstorming requires human creativity at every step. Claude should be kept for factual tasks only.",
+        "vi": "Không hợp với AI, vì brainstorm cần sự sáng tạo của con người ở mọi bước. Nên để Claude cho các việc dữ kiện thôi.",
+        "why": "Sai. Nói giảm; Claude giúp brainstorm tốt, con người vẫn chọn lọc."
+      }
+    ],
+    "answer": [
+      "C"
+    ],
+    "keywords": [
+      {
+        "stem": "easy to spot and fix",
+        "option": "AI-executed"
+      }
+    ],
+    "tip": "Việc nội bộ, dễ sửa, rủi ro thấp thì AI làm được; đừng thêm bước duyệt nặng.",
+    "asks": "Không kiểm tra quá mức với việc rủi ro thấp.",
+    "lessonRef": "ai-fluency/delegation",
+    "trapTags": [
+      "excessive-review",
+      "absolute-wording"
+    ],
+    "sources": [
+      {
+        "title": "CCAO-F Exam Guide v1.1",
+        "url": "https://cc.sj-cdn.net/instructor/6nizmqk8tpzpfjvt6qmmav7rh/public/1794946609/Claude_Certified_Associate_-_Foundations_Exam_Guide_Updated_Dec_7.pdf"
+      },
+      {
+        "title": "A closer look at Delegation",
+        "url": "https://academy.claude.com/courses/ai-fluency-framework-foundations/a-closer-look-at-delegation"
+      }
+    ],
+    "source": "ai"
+  },
+  {
+    "id": "ccao-f-ai-337",
+    "cert": "CCAO-F",
+    "domain": "workflow-design",
+    "skill": "delegation-redesign",
+    "type": "single",
+    "stem": {
+      "en": "A hospital's patient-relations team plans to let Claude send condolence letters to families directly, without staff review, to save time. Which Delegation criterion most clearly argues against this?",
+      "vi": "Nhóm quan hệ bệnh nhân của một bệnh viện định để Claude gửi thẳng thư chia buồn cho gia đình người bệnh, không qua nhân viên xem, để tiết kiệm thời gian. Tiêu chí Delegation nào phản đối rõ nhất?"
+    },
+    "options": [
+      {
+        "key": "A",
+        "en": "Need for human empathy and judgment in a sensitive communication.",
+        "vi": "Cần sự đồng cảm và phán đoán của con người trong một liên lạc nhạy cảm.",
+        "why": "Đúng. Thư chia buồn đòi hỏi sự đồng cảm và cân nhắc mà con người phải giữ."
+      },
+      {
+        "key": "B",
+        "en": "The cost of using a higher-tier model for each letter, which adds up across many families every month.",
+        "vi": "Chi phí dùng model tầng cao cho mỗi thư, cộng dồn qua nhiều gia đình mỗi tháng.",
+        "why": "Sai. Chi phí không phải tiêu chí Delegation chính ở đây."
+      },
+      {
+        "key": "C",
+        "en": "The volume of letters, which is too low to justify automation.",
+        "vi": "Số lượng thư quá ít nên không đáng tự động hoá.",
+        "why": "Sai. Kể cả số lượng lớn, việc này vẫn cần con người."
+      },
+      {
+        "key": "D",
+        "en": "The formatting of the letters, which Claude may not match to the hospital template.",
+        "vi": "Định dạng thư, có thể Claude không khớp mẫu của bệnh viện.",
+        "why": "Sai. Định dạng sửa được; vấn đề chính là sự đồng cảm."
+      }
+    ],
+    "answer": [
+      "A"
+    ],
+    "keywords": [
+      {
+        "stem": "condolence letters",
+        "option": "human empathy"
+      }
+    ],
+    "tip": "Liên lạc nhạy cảm, cần đồng cảm thì người phải giữ hoặc duyệt.",
+    "asks": "Nhận ra tiêu chí đồng cảm trong Delegation.",
+    "lessonRef": "ai-fluency/delegation",
+    "trapTags": [
+      "plausible-but-unrelated",
+      "remove-human-review"
+    ],
+    "sources": [
+      {
+        "title": "CCAO-F Exam Guide v1.1",
+        "url": "https://cc.sj-cdn.net/instructor/6nizmqk8tpzpfjvt6qmmav7rh/public/1794946609/Claude_Certified_Associate_-_Foundations_Exam_Guide_Updated_Dec_7.pdf"
+      },
+      {
+        "title": "A closer look at Delegation",
+        "url": "https://academy.claude.com/courses/ai-fluency-framework-foundations/a-closer-look-at-delegation"
+      }
+    ],
+    "source": "ai"
+  },
+  {
+    "id": "ccao-f-ai-338",
+    "cert": "CCAO-F",
+    "domain": "workflow-design",
+    "skill": "delegation-redesign",
+    "type": "single",
+    "stem": {
+      "en": "Which situation is the clearest example of over-delegation?",
+      "vi": "Tình huống nào là ví dụ rõ nhất của giao quá tay (over-delegation)?"
+    },
+    "options": [
+      {
+        "key": "A",
+        "en": "Claude drafts a project status update that the project manager edits before sending.",
+        "vi": "Claude soạn nháp cập nhật tiến độ dự án, quản lý dự án sửa rồi mới gửi.",
+        "why": "Sai. Có người xem và chịu trách nhiệm trước khi gửi."
+      },
+      {
+        "key": "B",
+        "en": "Claude sorts incoming support tickets by topic so agents can pick them up faster. Agents still read each ticket before replying to the customer.",
+        "vi": "Claude phân loại ticket hỗ trợ theo chủ đề để nhân viên nhận nhanh hơn. Nhân viên vẫn đọc từng ticket trước khi trả lời khách.",
+        "why": "Sai. Phân loại rủi ro thấp, sai dễ sửa."
+      },
+      {
+        "key": "C",
+        "en": "Claude summarizes meeting notes that attendees can correct in a shared document.",
+        "vi": "Claude tóm tắt ghi chú cuộc họp, người dự họp có thể sửa trong tài liệu chung.",
+        "why": "Sai. Việc nội bộ, dễ sửa."
+      },
+      {
+        "key": "D",
+        "en": "Claude approves employee expense claims and pays them without any person reviewing the decisions.",
+        "vi": "Claude duyệt đề nghị thanh toán chi phí của nhân viên và chi tiền mà không ai xem các quyết định.",
+        "why": "Đúng. Quyết định tài chính có trách nhiệm được giao trọn cho AI, bỏ bước người duyệt."
+      }
+    ],
+    "answer": [
+      "D"
+    ],
+    "keywords": [
+      {
+        "stem": "over-delegation",
+        "option": "without any person reviewing"
+      }
+    ],
+    "tip": "Over-delegation: AI tự quyết việc có trách nhiệm, hệ quả mà không ai duyệt.",
+    "asks": "Nhận diện giao quá tay.",
+    "lessonRef": "ai-fluency/delegation",
+    "trapTags": [
+      "remove-human-review"
+    ],
+    "sources": [
+      {
+        "title": "CCAO-F Exam Guide v1.1",
+        "url": "https://cc.sj-cdn.net/instructor/6nizmqk8tpzpfjvt6qmmav7rh/public/1794946609/Claude_Certified_Associate_-_Foundations_Exam_Guide_Updated_Dec_7.pdf"
+      },
+      {
+        "title": "A closer look at Delegation",
+        "url": "https://academy.claude.com/courses/ai-fluency-framework-foundations/a-closer-look-at-delegation"
+      }
+    ],
+    "source": "ai"
+  },
+  {
+    "id": "ccao-f-ai-339",
+    "cert": "CCAO-F",
+    "domain": "workflow-design",
+    "skill": "delegation-redesign",
+    "type": "multi",
+    "stem": {
+      "en": "An accounts-receivable team maps its collection workflow before adding Claude. Which TWO steps are best labeled human-reviewed rather than AI-executed or human-retained? (Choose two.)",
+      "vi": "Một nhóm công nợ phải thu lập sơ đồ quy trình thu nợ trước khi thêm Claude. HAI bước nào hợp nhất với nhãn người duyệt (human-reviewed), thay vì AI làm hay người giữ? (Chọn hai.)"
+    },
+    "options": [
+      {
+        "key": "A",
+        "en": "Drafting reminder emails to customers with overdue invoices, which staff check before sending.",
+        "vi": "Soạn email nhắc khách có hoá đơn quá hạn, nhân viên kiểm trước khi gửi.",
+        "why": "Đúng. Gửi ra ngoài, có số tiền, sai thì ảnh hưởng quan hệ khách hàng: AI soạn, người duyệt."
+      },
+      {
+        "key": "B",
+        "en": "Deciding whether to write off a long-standing customer's debt.",
+        "vi": "Quyết định có xoá khoản nợ đã tồn đọng lâu của một khách hàng lâu năm hay không.",
+        "why": "Sai. Quyết định tài chính cần thẩm quyền, nên người giữ."
+      },
+      {
+        "key": "C",
+        "en": "Summarizing a customer's payment history for the account manager's call.",
+        "vi": "Tóm tắt lịch sử thanh toán của khách cho cuộc gọi của quản lý tài khoản.",
+        "why": "Đúng. Tóm tắt dùng cho cuộc gọi cần người đối chiếu số liệu trước khi dựa vào."
+      },
+      {
+        "key": "D",
+        "en": "Renaming exported spreadsheet columns to the team's naming convention.",
+        "vi": "Đổi tên các cột trong bảng tính xuất ra cho đúng quy ước đặt tên của nhóm.",
+        "why": "Sai. Việc máy móc, rủi ro thấp, AI làm được."
+      }
+    ],
+    "answer": [
+      "A",
+      "C"
+    ],
+    "keywords": [
+      {
+        "stem": "collection workflow",
+        "option": "reminder emails"
+      },
+      {
+        "stem": "human-reviewed",
+        "option": "Summarizing a customer's payment history"
+      }
+    ],
+    "tip": "Human-reviewed: AI làm phần lớn nhưng output có hệ quả nên người kiểm trước khi dùng.",
+    "asks": "Phân biệt ba nhãn Delegation.",
+    "lessonRef": "ai-fluency/delegation",
+    "trapTags": [
+      "remove-human-review",
+      "excessive-review"
+    ],
+    "sources": [
+      {
+        "title": "CCAO-F Exam Guide v1.1",
+        "url": "https://cc.sj-cdn.net/instructor/6nizmqk8tpzpfjvt6qmmav7rh/public/1794946609/Claude_Certified_Associate_-_Foundations_Exam_Guide_Updated_Dec_7.pdf"
+      },
+      {
+        "title": "A closer look at Delegation",
+        "url": "https://academy.claude.com/courses/ai-fluency-framework-foundations/a-closer-look-at-delegation"
+      }
+    ],
+    "source": "ai"
+  },
+  {
+    "id": "ccao-f-ai-340",
+    "cert": "CCAO-F",
+    "domain": "workflow-design",
+    "skill": "delegation-redesign",
+    "type": "single",
+    "stem": {
+      "en": "A recruiting coordinator wants Claude to reject applicants automatically when their resumes lack a required certification. The rejection emails would go out without review. What is the main issue?",
+      "vi": "Một điều phối viên tuyển dụng muốn Claude tự động từ chối ứng viên khi hồ sơ thiếu một chứng chỉ bắt buộc. Thư từ chối sẽ gửi đi không qua ai xem. Vấn đề chính là gì?"
+    },
+    "options": [
+      {
+        "key": "A",
+        "en": "Claude may phrase rejections too formally, so the tone should be adjusted in the prompt.",
+        "vi": "Claude có thể viết thư từ chối quá trang trọng, nên cần chỉnh giọng văn trong prompt.",
+        "why": "Sai. Giọng văn là chuyện nhỏ so với việc ra quyết định không có người."
+      },
+      {
+        "key": "B",
+        "en": "It removes human review from a decision about people; a misread resume would wrongly reject a candidate.",
+        "vi": "Bỏ người duyệt khỏi một quyết định về con người; hồ sơ bị đọc sai sẽ khiến ứng viên bị từ chối oan.",
+        "why": "Đúng. Quyết định tuyển dụng ảnh hưởng tới người, sai khó sửa, nên cần người duyệt."
+      },
+      {
+        "key": "C",
+        "en": "The workflow is too slow, because Claude has to read every resume in full before deciding.",
+        "vi": "Quy trình quá chậm, vì Claude phải đọc hết từng hồ sơ trước khi quyết định.",
+        "why": "Sai. Tốc độ không phải vấn đề; vấn đề là thiếu giám sát."
+      },
+      {
+        "key": "D",
+        "en": "Certification checks should be done by a connector rather than by reading resumes. A connector would read the certification database directly and avoid parsing errors in resumes.",
+        "vi": "Việc kiểm chứng chỉ nên làm bằng connector thay vì đọc hồ sơ. Connector sẽ đọc thẳng cơ sở dữ liệu chứng chỉ và tránh lỗi khi đọc hồ sơ.",
+        "why": "Sai. Đổi cách lấy dữ liệu không giải quyết việc thiếu người duyệt."
+      }
+    ],
+    "answer": [
+      "B"
+    ],
+    "keywords": [
+      {
+        "stem": "without review",
+        "option": "removes human review"
+      }
+    ],
+    "tip": "Tự động từ chối người mà không ai xem là giao quá tay.",
+    "asks": "Nhận ra giao quá tay trong quyết định về con người.",
+    "lessonRef": "ai-fluency/delegation",
+    "trapTags": [
+      "wrong-layer",
+      "remove-human-review"
+    ],
+    "sources": [
+      {
+        "title": "CCAO-F Exam Guide v1.1",
+        "url": "https://cc.sj-cdn.net/instructor/6nizmqk8tpzpfjvt6qmmav7rh/public/1794946609/Claude_Certified_Associate_-_Foundations_Exam_Guide_Updated_Dec_7.pdf"
+      },
+      {
+        "title": "A closer look at Delegation",
+        "url": "https://academy.claude.com/courses/ai-fluency-framework-foundations/a-closer-look-at-delegation"
+      }
+    ],
+    "source": "ai"
+  },
+  {
+    "id": "ccao-f-ai-341",
+    "cert": "CCAO-F",
+    "domain": "workflow-design",
+    "skill": "delegation-redesign",
+    "type": "single",
+    "stem": {
+      "en": "A logistics team evaluates each step of its shipment-exception workflow against the Delegation criteria. Which factor should weigh MOST in deciding whether a step can be AI-executed?",
+      "vi": "Một nhóm logistics đánh giá từng bước của quy trình xử lý lô hàng ngoại lệ theo các tiêu chí Delegation. Yếu tố nào nên được cân nặng NHẤT khi quyết định một bước có thể để AI làm hay không?"
+    },
+    "options": [
+      {
+        "key": "A",
+        "en": "Whether a mistake in that step could be noticed and reversed before it causes harm.",
+        "vi": "Lỗi ở bước đó có được phát hiện và đảo ngược trước khi gây hại không.",
+        "why": "Đúng. Khả năng đảo ngược và mức hệ trọng quyết định mức giám sát cần có."
+      },
+      {
+        "key": "B",
+        "en": "Whether Claude can complete that step faster than the person who currently does it.",
+        "vi": "Claude có làm bước đó nhanh hơn người hiện đang làm không.",
+        "why": "Sai. Nhanh hơn không nói gì về rủi ro khi sai."
+      },
+      {
+        "key": "C",
+        "en": "Whether the step involves text, since AI is better at text than numbers.",
+        "vi": "Bước đó có liên quan tới chữ không, vì AI giỏi chữ hơn số.",
+        "why": "Sai. Đây không phải tiêu chí Delegation."
+      },
+      {
+        "key": "D",
+        "en": "Whether the step is the most time-consuming in the workflow and the team most wants it automated first.",
+        "vi": "Bước đó có tốn thời gian nhất trong quy trình và nhóm muốn tự động hoá nó trước nhất không.",
+        "why": "Sai. Mong muốn tiết kiệm thời gian không thay cho đánh giá rủi ro."
+      }
+    ],
+    "answer": [
+      "A"
+    ],
+    "keywords": [
+      {
+        "stem": "Delegation criteria",
+        "option": "reversed"
+      }
+    ],
+    "tip": "Tiêu chí Delegation: đảo ngược được không, hệ trọng tới đâu, cần đồng cảm không, ai chịu trách nhiệm.",
+    "asks": "Chọn yếu tố quyết định trong tiêu chí Delegation.",
+    "lessonRef": "ai-fluency/delegation",
+    "trapTags": [
+      "plausible-but-unrelated"
+    ],
+    "sources": [
+      {
+        "title": "CCAO-F Exam Guide v1.1",
+        "url": "https://cc.sj-cdn.net/instructor/6nizmqk8tpzpfjvt6qmmav7rh/public/1794946609/Claude_Certified_Associate_-_Foundations_Exam_Guide_Updated_Dec_7.pdf"
+      },
+      {
+        "title": "A closer look at Delegation",
+        "url": "https://academy.claude.com/courses/ai-fluency-framework-foundations/a-closer-look-at-delegation"
+      }
+    ],
+    "source": "ai"
+  },
+  {
+    "id": "ccao-f-ai-342",
+    "cert": "CCAO-F",
+    "domain": "workflow-design",
+    "skill": "delegation-redesign",
+    "type": "single",
+    "stem": {
+      "en": "A finance manager asks Claude to prepare the quarterly variance commentary for the board. Claude produces accurate numbers but also writes conclusions about which managers performed poorly. What should change in the workflow?",
+      "vi": "Một quản lý tài chính nhờ Claude chuẩn bị phần giải trình chênh lệch hằng quý cho hội đồng. Claude đưa ra con số chính xác nhưng còn viết kết luận về quản lý nào làm việc kém. Quy trình nên thay đổi gì?"
+    },
+    "options": [
+      {
+        "key": "A",
+        "en": "Nothing, because the numbers are accurate and the conclusions follow from them logically.",
+        "vi": "Không cần, vì con số chính xác và kết luận suy ra hợp lý từ đó.",
+        "why": "Sai. Đánh giá con người là phán đoán cần trách nhiệm, không chỉ là suy luận từ số."
+      },
+      {
+        "key": "B",
+        "en": "Switch to a stronger model so the performance conclusions are more reliable and better worded for the board.",
+        "vi": "Đổi sang model mạnh hơn để kết luận về hiệu quả làm việc đáng tin hơn và được diễn đạt tốt hơn cho hội đồng.",
+        "why": "Sai. Vấn đề là phân vai, không phải năng lực model."
+      },
+      {
+        "key": "C",
+        "en": "Keep Claude on the variance analysis; judgments about individual performance stay with the finance manager.",
+        "vi": "Giữ Claude ở phần phân tích chênh lệch; nhận định về hiệu quả của từng người do quản lý tài chính giữ.",
+        "why": "Đúng. Tách phần AI làm tốt khỏi phán đoán có trách nhiệm về con người."
+      },
+      {
+        "key": "D",
+        "en": "Delete the commentary and present only the numbers to the board.",
+        "vi": "Bỏ phần giải trình và chỉ trình con số cho hội đồng.",
+        "why": "Sai. Hội đồng vẫn cần giải trình; chỉ cần đúng người viết phần phán đoán."
+      }
+    ],
+    "answer": [
+      "C"
+    ],
+    "keywords": [
+      {
+        "stem": "performed poorly",
+        "option": "stay with the finance manager"
+      }
+    ],
+    "tip": "AI phân tích số, con người giữ phán đoán về hiệu quả của từng người.",
+    "asks": "Tách phần phân tích khỏi phần phán đoán có trách nhiệm.",
+    "lessonRef": "ai-fluency/delegation",
+    "trapTags": [
+      "model-mismatch",
+      "partial-fix"
+    ],
+    "sources": [
+      {
+        "title": "CCAO-F Exam Guide v1.1",
+        "url": "https://cc.sj-cdn.net/instructor/6nizmqk8tpzpfjvt6qmmav7rh/public/1794946609/Claude_Certified_Associate_-_Foundations_Exam_Guide_Updated_Dec_7.pdf"
+      },
+      {
+        "title": "A closer look at Delegation",
+        "url": "https://academy.claude.com/courses/ai-fluency-framework-foundations/a-closer-look-at-delegation"
+      }
+    ],
+    "source": "ai"
+  },
+  {
+    "id": "ccao-f-ai-343",
+    "cert": "CCAO-F",
+    "domain": "workflow-design",
+    "skill": "delegation-redesign",
+    "type": "single",
+    "stem": {
+      "en": "A school district office proposes letting Claude decide which families qualify for a free-meal program based on submitted income forms. What is the most appropriate redesign?",
+      "vi": "Văn phòng một học khu đề xuất để Claude quyết định gia đình nào đủ điều kiện nhận chương trình bữa ăn miễn phí dựa trên tờ khai thu nhập đã nộp. Thiết kế lại phù hợp nhất là gì?"
+    },
+    "options": [
+      {
+        "key": "A",
+        "en": "Claude decides eligibility, and families can appeal by email if they disagree.",
+        "vi": "Claude quyết định điều kiện, gia đình có thể khiếu nại qua email nếu không đồng ý.",
+        "why": "Sai. Đường khiếu nại không thay cho người duyệt trước khi quyết định."
+      },
+      {
+        "key": "B",
+        "en": "Claude checks forms for completeness and flags likely outcomes; staff make and record each eligibility decision.",
+        "vi": "Claude kiểm tờ khai đủ chưa và đánh dấu kết quả dự kiến; nhân viên ra và ghi lại từng quyết định.",
+        "why": "Đúng. AI hỗ trợ khâu xử lý, quyết định về quyền lợi của gia đình do người chịu trách nhiệm."
+      },
+      {
+        "key": "C",
+        "en": "Claude decides eligibility only for forms with clear income figures that meet the threshold.",
+        "vi": "Claude chỉ quyết định với tờ khai có số thu nhập rõ ràng và đạt ngưỡng.",
+        "why": "Sai. Vẫn giao trọn quyết định về quyền lợi cho AI ở phần lớn trường hợp."
+      },
+      {
+        "key": "D",
+        "en": "Staff decide eligibility without any AI involvement, since benefits programs are too risky for AI. That way the program avoids any risk of an incorrect decision being made by an AI system.",
+        "vi": "Nhân viên quyết định mà không có AI tham gia, vì chương trình phúc lợi quá rủi ro với AI. Như vậy chương trình tránh được mọi rủi ro một hệ thống AI ra quyết định sai.",
+        "why": "Sai. Quá thận trọng: AI vẫn giúp được ở khâu kiểm tờ khai."
+      }
+    ],
+    "answer": [
+      "B"
+    ],
+    "keywords": [
+      {
+        "stem": "decide which families qualify",
+        "option": "staff make and record each eligibility decision"
+      }
+    ],
+    "tip": "Quyết định về quyền lợi của người thì AI chuẩn bị, người quyết.",
+    "asks": "Thiết kế lại quy trình có quyết định về quyền lợi.",
+    "lessonRef": "ai-fluency/delegation",
+    "trapTags": [
+      "remove-human-review",
+      "excessive-review"
+    ],
+    "sources": [
+      {
+        "title": "CCAO-F Exam Guide v1.1",
+        "url": "https://cc.sj-cdn.net/instructor/6nizmqk8tpzpfjvt6qmmav7rh/public/1794946609/Claude_Certified_Associate_-_Foundations_Exam_Guide_Updated_Dec_7.pdf"
+      },
+      {
+        "title": "A closer look at Delegation",
+        "url": "https://academy.claude.com/courses/ai-fluency-framework-foundations/a-closer-look-at-delegation"
+      }
+    ],
+    "source": "ai"
+  },
+  {
+    "id": "ccao-f-ai-344",
+    "cert": "CCAO-F",
+    "domain": "workflow-design",
+    "skill": "delegation-redesign",
+    "type": "single",
+    "stem": {
+      "en": "A team lead labels every step of a weekly reporting workflow as human-retained \"to be safe,\" including copying figures between spreadsheets and formatting tables. What is the problem with this design?",
+      "vi": "Một trưởng nhóm gắn nhãn người giữ cho mọi bước của quy trình báo cáo tuần \"cho chắc ăn\", kể cả việc chép số giữa các bảng tính và định dạng bảng. Thiết kế này có vấn đề gì?"
+    },
+    "options": [
+      {
+        "key": "A",
+        "en": "It keeps people on low-risk, easily reversible steps where AI could work, wasting the benefit of delegation.",
+        "vi": "Giữ người ở các bước rủi ro thấp, dễ đảo ngược mà AI làm được, bỏ phí lợi ích của Delegation.",
+        "why": "Đúng. Delegation tốt là tương xứng với rủi ro; giữ người ở mọi bước là kiểm soát quá mức."
+      },
+      {
+        "key": "B",
+        "en": "It violates the requirement that every workflow must include at least one AI-executed step.",
+        "vi": "Vi phạm yêu cầu mọi quy trình phải có ít nhất một bước AI làm.",
+        "why": "Sai. Không có yêu cầu như vậy."
+      },
+      {
+        "key": "C",
+        "en": "It means Claude cannot see the data, which makes its other outputs less accurate.",
+        "vi": "Nghĩa là Claude không thấy dữ liệu, làm các output khác kém chính xác hơn.",
+        "why": "Sai. Không liên quan tới cách gắn nhãn."
+      },
+      {
+        "key": "D",
+        "en": "There is no problem, because keeping humans on every step is always the safest and most responsible design.",
+        "vi": "Không có vấn đề gì, vì giữ người ở mọi bước luôn là thiết kế an toàn và có trách nhiệm nhất.",
+        "why": "Sai. \"Luôn\" an toàn bỏ qua chi phí và không tương xứng với rủi ro."
+      }
+    ],
+    "answer": [
+      "A"
+    ],
+    "keywords": [
+      {
+        "stem": "to be safe",
+        "option": "low-risk, easily reversible steps"
+      }
+    ],
+    "tip": "Gắn người giữ cho cả bước máy móc, rủi ro thấp là kiểm soát quá mức.",
+    "asks": "Nhận ra thiết kế Delegation quá thận trọng.",
+    "lessonRef": "ai-fluency/delegation",
+    "trapTags": [
+      "excessive-review",
+      "absolute-wording"
+    ],
+    "sources": [
+      {
+        "title": "CCAO-F Exam Guide v1.1",
+        "url": "https://cc.sj-cdn.net/instructor/6nizmqk8tpzpfjvt6qmmav7rh/public/1794946609/Claude_Certified_Associate_-_Foundations_Exam_Guide_Updated_Dec_7.pdf"
+      },
+      {
+        "title": "A closer look at Delegation",
+        "url": "https://academy.claude.com/courses/ai-fluency-framework-foundations/a-closer-look-at-delegation"
+      }
+    ],
+    "source": "ai"
+  },
+  {
+    "id": "ccao-f-ai-345",
+    "cert": "CCAO-F",
+    "domain": "workflow-design",
+    "skill": "delegation-redesign",
+    "type": "multi",
+    "stem": {
+      "en": "An insurance claims team wants Claude to help with claims. Which TWO uses keep accountability where it belongs? (Choose two.)",
+      "vi": "Một nhóm giải quyết bồi thường bảo hiểm muốn Claude hỗ trợ. HAI cách dùng nào giữ trách nhiệm ở đúng chỗ? (Chọn hai.)"
+    },
+    "options": [
+      {
+        "key": "A",
+        "en": "Claude extracts key facts from claim documents into a standard summary for adjusters.",
+        "vi": "Claude rút các dữ kiện chính từ hồ sơ bồi thường thành bản tóm tắt chuẩn cho người thẩm định.",
+        "why": "Đúng. AI xử lý tài liệu, người thẩm định vẫn đánh giá."
+      },
+      {
+        "key": "B",
+        "en": "Claude determines the payout amount and notifies the policyholder directly.",
+        "vi": "Claude xác định số tiền bồi thường và báo thẳng cho chủ hợp đồng.",
+        "why": "Sai. Quyết định bồi thường thuộc nhóm rủi ro cao, cần người có chuyên môn."
+      },
+      {
+        "key": "C",
+        "en": "Claude drafts a decision letter that the adjuster edits and signs after making the decision.",
+        "vi": "Claude soạn nháp thư thông báo quyết định, người thẩm định sửa và ký sau khi đã quyết.",
+        "why": "Đúng. Người thẩm định ra quyết định và chịu trách nhiệm; AI chỉ soạn nháp."
+      },
+      {
+        "key": "D",
+        "en": "Claude denies claims that match known fraud patterns so adjusters only see clean claims. This keeps adjusters focused on the claims that most need their attention and expertise.",
+        "vi": "Claude từ chối các hồ sơ khớp mẫu gian lận để người thẩm định chỉ thấy hồ sơ sạch. Như vậy người thẩm định tập trung vào những hồ sơ cần sự chú ý và chuyên môn của họ nhất.",
+        "why": "Sai. Từ chối tự động là bỏ người khỏi quyết định có hệ quả."
+      }
+    ],
+    "answer": [
+      "A",
+      "C"
+    ],
+    "keywords": [
+      {
+        "stem": "Claude to help with claims",
+        "option": "extracts key facts"
+      },
+      {
+        "stem": "accountability",
+        "option": "edits and signs"
+      }
+    ],
+    "tip": "Bồi thường: AI chuẩn bị và soạn nháp, người thẩm định quyết và ký.",
+    "asks": "Phân vai trong quy trình có quyết định tài chính về người.",
+    "lessonRef": "ai-fluency/delegation",
+    "trapTags": [
+      "remove-human-review"
+    ],
+    "sources": [
+      {
+        "title": "CCAO-F Exam Guide v1.1",
+        "url": "https://cc.sj-cdn.net/instructor/6nizmqk8tpzpfjvt6qmmav7rh/public/1794946609/Claude_Certified_Associate_-_Foundations_Exam_Guide_Updated_Dec_7.pdf"
+      },
+      {
+        "title": "A closer look at Delegation",
+        "url": "https://academy.claude.com/courses/ai-fluency-framework-foundations/a-closer-look-at-delegation"
+      }
+    ],
+    "source": "ai"
+  },
+  {
+    "id": "ccao-f-ai-346",
+    "cert": "CCAO-F",
+    "domain": "workflow-design",
+    "skill": "delegation-redesign",
+    "type": "single",
+    "stem": {
+      "en": "Claude drafts customer refund approvals, and a supervisor reviews each one. Over time, the supervisor starts approving drafts without reading them because \"Claude is always right.\" What has happened?",
+      "vi": "Claude soạn nháp quyết định hoàn tiền cho khách, và một giám sát xem từng bản. Dần dần, giám sát duyệt mà không đọc vì \"Claude lúc nào cũng đúng\". Điều gì đã xảy ra?"
+    },
+    "options": [
+      {
+        "key": "A",
+        "en": "The workflow has become more efficient, which is the goal of delegation.",
+        "vi": "Quy trình đã hiệu quả hơn, đó là mục tiêu của Delegation.",
+        "why": "Sai. Hiệu quả có được bằng cách bỏ kiểm tra mà không ai quyết định là chấp nhận rủi ro."
+      },
+      {
+        "key": "B",
+        "en": "Claude's accuracy has improved through memory of past approvals.",
+        "vi": "Độ chính xác của Claude đã tăng nhờ memory về các lần duyệt trước.",
+        "why": "Sai. Không có căn cứ; và giám sát không còn kiểm nên không biết."
+      },
+      {
+        "key": "C",
+        "en": "The review step should be replaced by a connector to the payment system, so approved refunds post automatically.",
+        "vi": "Nên thay bước duyệt bằng connector tới hệ thống thanh toán, để khoản hoàn tiền đã duyệt tự ghi nhận.",
+        "why": "Sai. Đẩy nhanh thanh toán càng làm mất kiểm soát."
+      },
+      {
+        "key": "D",
+        "en": "The human-reviewed step has quietly become AI-executed, which is over-delegation by drift.",
+        "vi": "Bước người duyệt đã âm thầm thành AI làm; đó là giao quá tay do trôi dần.",
+        "why": "Đúng. Duyệt hình thức nghĩa là quyết định thực chất đã giao cho AI mà không ai chủ động quyết."
+      }
+    ],
+    "answer": [
+      "D"
+    ],
+    "keywords": [
+      {
+        "stem": "without reading them",
+        "option": "quietly become AI-executed"
+      }
+    ],
+    "tip": "Duyệt mà không đọc là bước người duyệt đã thành AI làm.",
+    "asks": "Nhận ra giao quá tay do duyệt hình thức.",
+    "lessonRef": "ai-fluency/delegation",
+    "trapTags": [
+      "remove-human-review",
+      "plausible-but-unrelated"
+    ],
+    "sources": [
+      {
+        "title": "CCAO-F Exam Guide v1.1",
+        "url": "https://cc.sj-cdn.net/instructor/6nizmqk8tpzpfjvt6qmmav7rh/public/1794946609/Claude_Certified_Associate_-_Foundations_Exam_Guide_Updated_Dec_7.pdf"
+      },
+      {
+        "title": "A closer look at Delegation",
+        "url": "https://academy.claude.com/courses/ai-fluency-framework-foundations/a-closer-look-at-delegation"
+      }
+    ],
+    "source": "ai"
+  },
+  {
+    "id": "ccao-f-ai-347",
+    "cert": "CCAO-F",
+    "domain": "workflow-design",
+    "skill": "delegation-redesign",
+    "type": "single",
+    "stem": {
+      "en": "A city communications team uses Claude to draft emergency public alerts, such as boil-water notices. What is the most appropriate delegation design?",
+      "vi": "Nhóm truyền thông của một thành phố dùng Claude soạn nháp cảnh báo khẩn cấp gửi người dân, ví dụ thông báo phải đun sôi nước. Thiết kế Delegation phù hợp nhất là gì?"
+    },
+    "options": [
+      {
+        "key": "A",
+        "en": "Claude drafts from an approved template; an authorized officer verifies details and approves before release.",
+        "vi": "Claude soạn nháp từ mẫu đã duyệt; một cán bộ có thẩm quyền kiểm chi tiết và phê duyệt trước khi phát.",
+        "why": "Đúng. Thông báo công khai, sai thì hậu quả lớn: AI soạn nhanh, người có thẩm quyền duyệt."
+      },
+      {
+        "key": "B",
+        "en": "Claude drafts and sends alerts automatically when a utility sensor reports a problem, so residents are warned without delay.",
+        "vi": "Claude tự soạn và gửi cảnh báo khi cảm biến của công ty cấp nước báo sự cố, để người dân được cảnh báo không chậm trễ.",
+        "why": "Sai. Bỏ người duyệt ở thông báo công khai có hệ quả lớn."
+      },
+      {
+        "key": "C",
+        "en": "Claude is not used, because emergency communications are too sensitive for AI.",
+        "vi": "Không dùng Claude, vì liên lạc khẩn cấp quá nhạy cảm với AI.",
+        "why": "Sai. Quá thận trọng; soạn nháp từ mẫu có người duyệt là an toàn."
+      },
+      {
+        "key": "D",
+        "en": "Claude drafts alerts, and any staff member can send them without approval during emergencies.",
+        "vi": "Claude soạn cảnh báo, và bất kỳ nhân viên nào cũng gửi được mà không cần duyệt khi khẩn cấp.",
+        "why": "Sai. Người gửi không nhất thiết có thẩm quyền và chuyên môn để kiểm."
+      }
+    ],
+    "answer": [
+      "A"
+    ],
+    "keywords": [
+      {
+        "stem": "emergency public alerts",
+        "option": "an authorized officer verifies"
+      }
+    ],
+    "tip": "Thông báo công khai hệ trọng thì AI soạn, người có thẩm quyền duyệt rồi mới phát.",
+    "asks": "Thiết kế Delegation cho liên lạc công khai rủi ro cao.",
+    "lessonRef": "ai-fluency/delegation",
+    "trapTags": [
+      "remove-human-review",
+      "excessive-review"
+    ],
+    "sources": [
+      {
+        "title": "CCAO-F Exam Guide v1.1",
+        "url": "https://cc.sj-cdn.net/instructor/6nizmqk8tpzpfjvt6qmmav7rh/public/1794946609/Claude_Certified_Associate_-_Foundations_Exam_Guide_Updated_Dec_7.pdf"
+      },
+      {
+        "title": "The 4 Ds of AI Fluency",
+        "url": "https://academy.claude.com/tutorials/the-4-ds-of-ai-fluency-behavioral-indicators"
+      }
+    ],
+    "source": "ai"
+  },
+  {
+    "id": "ccao-f-ai-348",
+    "cert": "CCAO-F",
+    "domain": "workflow-design",
+    "skill": "delegation-redesign",
+    "type": "single",
+    "stem": {
+      "en": "An operations analyst wants to redesign a vendor-onboarding workflow with Claude. What should she do before deciding which steps Claude will handle?",
+      "vi": "Một chuyên viên vận hành muốn thiết kế lại quy trình tiếp nhận nhà cung cấp với Claude. Cô nên làm gì trước khi quyết định Claude sẽ đảm nhận bước nào?"
+    },
+    "options": [
+      {
+        "key": "A",
+        "en": "Ask Claude which steps it would be best at and assign those to it.",
+        "vi": "Hỏi Claude bước nào nó làm tốt nhất rồi giao các bước đó cho nó.",
+        "why": "Sai. Claude không biết rủi ro, trách nhiệm và bối cảnh riêng của tổ chức."
+      },
+      {
+        "key": "B",
+        "en": "Map the current steps and assess each for reversibility, stakes, need for judgment, and accountability.",
+        "vi": "Lập sơ đồ các bước hiện tại và đánh giá từng bước theo khả năng đảo ngược, mức hệ trọng, nhu cầu phán đoán và trách nhiệm.",
+        "why": "Đúng. Xét từng bước theo tiêu chí Delegation trước khi gắn nhãn."
+      },
+      {
+        "key": "C",
+        "en": "Automate the slowest step first and measure the time saved before looking at the rest.",
+        "vi": "Tự động hoá bước chậm nhất trước và đo thời gian tiết kiệm trước khi xem các bước còn lại.",
+        "why": "Sai. Chọn theo tốc độ bỏ qua đánh giá rủi ro."
+      },
+      {
+        "key": "D",
+        "en": "Buy a third-party Skill for vendor onboarding and adopt its workflow as-is.",
+        "vi": "Mua một Skill bên thứ ba về tiếp nhận nhà cung cấp và dùng nguyên quy trình của nó.",
+        "why": "Sai. Không đánh giá quy trình hiện tại và bỏ qua quy trình duyệt Skill bên thứ ba."
+      }
+    ],
+    "answer": [
+      "B"
+    ],
+    "keywords": [
+      {
+        "stem": "before deciding which steps",
+        "option": "assess each for reversibility"
+      }
+    ],
+    "tip": "Thiết kế lại quy trình: lập sơ đồ bước rồi xét từng bước theo tiêu chí Delegation.",
+    "asks": "Bước đầu của việc thiết kế lại quy trình với AI.",
+    "lessonRef": "ai-fluency/delegation",
+    "trapTags": [
+      "ai-self-check",
+      "skip-governance"
+    ],
+    "sources": [
+      {
+        "title": "CCAO-F Exam Guide v1.1",
+        "url": "https://cc.sj-cdn.net/instructor/6nizmqk8tpzpfjvt6qmmav7rh/public/1794946609/Claude_Certified_Associate_-_Foundations_Exam_Guide_Updated_Dec_7.pdf"
+      },
+      {
+        "title": "A closer look at Delegation",
+        "url": "https://academy.claude.com/courses/ai-fluency-framework-foundations/a-closer-look-at-delegation"
+      }
+    ],
+    "source": "ai"
+  },
+  {
+    "id": "ccao-f-ai-349",
+    "cert": "CCAO-F",
+    "domain": "workflow-design",
+    "skill": "repeatable-workflows",
+    "type": "single",
+    "stem": {
+      "en": "An analyst built a monthly sales-report workflow with a Project, a Skill, and a Drive connection. She is moving to another team, and a colleague will own the workflow afterward. What is the most important handoff step?",
+      "vi": "Một chuyên viên đã dựng quy trình báo cáo bán hàng hằng tháng gồm một Project, một Skill và một kết nối Drive. Cô sắp chuyển sang nhóm khác, một đồng nghiệp sẽ phụ trách quy trình từ đó. Bước bàn giao quan trọng nhất là gì?"
+    },
+    "options": [
+      {
+        "key": "A",
+        "en": "Send the colleague her last three reports so he can copy their style by hand. He can then rebuild the Project, Skill, and connection in whatever way he prefers.",
+        "vi": "Gửi đồng nghiệp ba báo cáo gần nhất để anh tự chép theo phong cách. Sau đó anh có thể tự dựng lại Project, Skill và kết nối theo cách mình muốn.",
+        "why": "Sai. Bỏ qua cấu hình đã dựng và cách vận hành nó."
+      },
+      {
+        "key": "B",
+        "en": "Write down the purpose, how to run it, data sources, review checks, and when to update the Skill and knowledge; then run it once together.",
+        "vi": "Ghi lại mục đích, cách chạy, nguồn dữ liệu, bước kiểm tra, khi nào cập nhật Skill và knowledge; rồi cùng chạy thử một lần.",
+        "why": "Đúng. Bàn giao để người nhận tự vận hành và bảo trì quy trình khi người tạo không còn tham gia."
+      },
+      {
+        "key": "C",
+        "en": "Keep ownership herself so nothing breaks, and answer questions when they come up.",
+        "vi": "Tự giữ quyền sở hữu để không hỏng gì, và trả lời khi có câu hỏi.",
+        "why": "Sai. Quy trình phụ thuộc vào một người đã rời nhóm."
+      },
+      {
+        "key": "D",
+        "en": "Ask Claude to write a summary of the Project so the colleague understands it.",
+        "vi": "Nhờ Claude viết tóm tắt Project để đồng nghiệp hiểu.",
+        "why": "Sai. Có thể hữu ích nhưng thiếu cách chạy, kiểm tra và bảo trì đã được xác nhận."
+      }
+    ],
+    "answer": [
+      "B"
+    ],
+    "keywords": [
+      {
+        "stem": "own the workflow afterward",
+        "option": "when to update the Skill"
+      }
+    ],
+    "tip": "Bàn giao quy trình: ghi mục đích, cách chạy, nguồn, kiểm tra, bảo trì, rồi chạy thử cùng.",
+    "asks": "Bàn giao quy trình lặp lại cho người phụ trách mới.",
+    "lessonRef": "projects-skills/shared-templates",
+    "trapTags": [
+      "partial-fix",
+      "ai-self-check"
+    ],
+    "sources": [
+      {
+        "title": "CCAO-F Exam Guide v1.1",
+        "url": "https://cc.sj-cdn.net/instructor/6nizmqk8tpzpfjvt6qmmav7rh/public/1794946609/Claude_Certified_Associate_-_Foundations_Exam_Guide_Updated_Dec_7.pdf"
+      },
+      {
+        "title": "How can I create and manage projects?",
+        "url": "https://support.claude.com/en/articles/9519177-how-can-i-create-and-manage-projects"
+      },
+      {
+        "title": "Use Skills in Claude",
+        "url": "https://support.claude.com/en/articles/12512180-use-skills-in-claude"
+      }
+    ],
+    "source": "ai"
+  },
+  {
+    "id": "ccao-f-ai-350",
+    "cert": "CCAO-F",
+    "domain": "workflow-design",
+    "skill": "repeatable-workflows",
+    "type": "single",
+    "stem": {
+      "en": "Five recruiters each write job postings with their own prompts, so postings vary in structure and tone. The team wants every posting to be consistent regardless of who writes it. What is the best design?",
+      "vi": "Năm chuyên viên tuyển dụng mỗi người viết tin tuyển dụng bằng prompt riêng, nên các tin khác nhau về cấu trúc và giọng văn. Nhóm muốn mọi tin đều nhất quán bất kể ai viết. Thiết kế tốt nhất là gì?"
+    },
+    "options": [
+      {
+        "key": "A",
+        "en": "One shared Project with posting instructions and approved examples, used by all recruiters.",
+        "vi": "Một Project dùng chung có instructions và tin mẫu đã duyệt, mọi người cùng dùng.",
+        "why": "Đúng. Một nguồn cấu hình chung cho kết quả nhất quán giữa người dùng và giữa các lần."
+      },
+      {
+        "key": "B",
+        "en": "Each recruiter saves a copy of the best prompt in a personal note and pastes it each time.",
+        "vi": "Mỗi người lưu một bản sao của prompt tốt nhất trong ghi chú cá nhân và dán lại vào mỗi lần viết.",
+        "why": "Sai. Các bản sao sẽ lệch dần và không ai quản lý thay đổi."
+      },
+      {
+        "key": "C",
+        "en": "A manager rewrites every posting after it is drafted, so that the final versions match each other.",
+        "vi": "Một quản lý viết lại mọi tin sau khi soạn, để các bản cuối khớp với nhau.",
+        "why": "Sai. Dồn việc thủ công thay vì làm quy trình nhất quán từ đầu."
+      },
+      {
+        "key": "D",
+        "en": "Recruiters use the highest effort setting so Claude's outputs are more similar to one another.",
+        "vi": "Các chuyên viên dùng mức effort cao nhất để output của Claude giống nhau hơn.",
+        "why": "Sai. Effort không tạo sự nhất quán về cấu trúc và giọng văn."
+      }
+    ],
+    "answer": [
+      "A"
+    ],
+    "keywords": [
+      {
+        "stem": "regardless of who writes it",
+        "option": "used by all recruiters"
+      }
+    ],
+    "tip": "Nhất quán giữa nhiều người dùng thì một Project dùng chung, không phải bản sao prompt.",
+    "asks": "Thiết kế quy trình nhất quán giữa người dùng.",
+    "lessonRef": "projects-skills/shared-templates",
+    "trapTags": [
+      "partial-fix",
+      "wrong-feature"
+    ],
+    "sources": [
+      {
+        "title": "CCAO-F Exam Guide v1.1",
+        "url": "https://cc.sj-cdn.net/instructor/6nizmqk8tpzpfjvt6qmmav7rh/public/1794946609/Claude_Certified_Associate_-_Foundations_Exam_Guide_Updated_Dec_7.pdf"
+      },
+      {
+        "title": "How can I create and manage projects?",
+        "url": "https://support.claude.com/en/articles/9519177-how-can-i-create-and-manage-projects"
+      }
+    ],
+    "source": "ai"
+  },
+  {
+    "id": "ccao-f-ai-351",
+    "cert": "CCAO-F",
+    "domain": "workflow-design",
+    "skill": "repeatable-workflows",
+    "type": "single",
+    "stem": {
+      "en": "A team turned its expense-report checklist into a Skill shared with ten colleagues. The finance policy changes next month. What should the team do to keep the workflow reliable for everyone?",
+      "vi": "Một nhóm đã biến checklist báo cáo chi phí thành một Skill chia sẻ cho mười đồng nghiệp. Tháng sau chính sách tài chính thay đổi. Nhóm nên làm gì để quy trình vẫn đáng tin cho mọi người?"
+    },
+    "options": [
+      {
+        "key": "A",
+        "en": "Ask each colleague to remember the new rules and tell Claude about them in their prompts. Each person keeps a short list of the changes, so that nobody forgets them.",
+        "vi": "Nhờ từng đồng nghiệp nhớ quy định mới và nói với Claude trong prompt của họ. Mỗi người giữ một danh sách ngắn các thay đổi để không ai quên.",
+        "why": "Sai. Dựa vào trí nhớ từng người làm mất sự nhất quán."
+      },
+      {
+        "key": "B",
+        "en": "Create a second Skill for the new policy and leave the old one active for colleagues who prefer it.",
+        "vi": "Tạo Skill thứ hai cho chính sách mới và để Skill cũ bật cho ai thích dùng.",
+        "why": "Sai. Hai phiên bản song song dẫn tới kết quả mâu thuẫn."
+      },
+      {
+        "key": "C",
+        "en": "Have the Skill's owner update and test it; colleagues it was shared with get the updated version at next use.",
+        "vi": "Người phụ trách Skill cập nhật và chạy thử; đồng nghiệp được chia sẻ sẽ nhận bản mới ở lần dùng tiếp theo.",
+        "why": "Đúng. Một người phụ trách cập nhật một bản chuẩn; Skill được chia sẻ tự cập nhật cho người nhận."
+      },
+      {
+        "key": "D",
+        "en": "Stop using the Skill until the policy is stable for at least a year.",
+        "vi": "Ngừng dùng Skill cho tới khi chính sách ổn định ít nhất một năm.",
+        "why": "Sai. Bỏ lợi ích của quy trình chỉ vì có thay đổi."
+      }
+    ],
+    "answer": [
+      "C"
+    ],
+    "keywords": [
+      {
+        "stem": "policy changes next month",
+        "option": "update and test it"
+      }
+    ],
+    "tip": "Quy trình dùng chung đổi quy tắc thì người phụ trách cập nhật một bản chuẩn và chạy thử.",
+    "asks": "Bảo trì quy trình lặp lại khi quy tắc thay đổi.",
+    "lessonRef": "projects-skills/shared-templates",
+    "trapTags": [
+      "partial-fix",
+      "excessive-review"
+    ],
+    "sources": [
+      {
+        "title": "CCAO-F Exam Guide v1.1",
+        "url": "https://cc.sj-cdn.net/instructor/6nizmqk8tpzpfjvt6qmmav7rh/public/1794946609/Claude_Certified_Associate_-_Foundations_Exam_Guide_Updated_Dec_7.pdf"
+      },
+      {
+        "title": "Use Skills in Claude",
+        "url": "https://support.claude.com/en/articles/12512180-use-skills-in-claude"
+      }
+    ],
+    "source": "ai"
+  },
+  {
+    "id": "ccao-f-ai-352",
+    "cert": "CCAO-F",
+    "domain": "workflow-design",
+    "skill": "repeatable-workflows",
+    "type": "single",
+    "stem": {
+      "en": "A team's weekly inventory report requires Claude to total stock by warehouse from an uploaded export. Results sometimes differ between team members using the same data. What change makes the workflow most consistent across runs and users?",
+      "vi": "Báo cáo tồn kho hằng tuần của một nhóm cần Claude cộng tồn kho theo từng kho từ tệp xuất đã tải lên. Kết quả đôi khi khác nhau giữa các thành viên dùng cùng dữ liệu. Thay đổi nào giúp quy trình nhất quán nhất giữa các lần chạy và người dùng?"
+    },
+    "options": [
+      {
+        "key": "A",
+        "en": "Ask everyone to use the same chat so Claude remembers how it calculated last time.",
+        "vi": "Yêu cầu mọi người dùng chung một cuộc chat để Claude nhớ lần trước đã tính thế nào.",
+        "why": "Sai. Chat dùng chung không bảo đảm cách tính giống nhau và dễ rối."
+      },
+      {
+        "key": "B",
+        "en": "Have each person double-check the totals by hand after Claude calculates them.",
+        "vi": "Mỗi người tự kiểm lại tổng bằng tay sau khi Claude tính.",
+        "why": "Sai. Thêm việc thủ công mà không sửa nguyên nhân khác nhau."
+      },
+      {
+        "key": "C",
+        "en": "Tell Claude in each prompt to be careful and accurate with the totals.",
+        "vi": "Dặn Claude trong mỗi prompt phải cẩn thận và chính xác với các tổng.",
+        "why": "Sai. Lời dặn không làm phép tính được thực hiện cùng một cách."
+      },
+      {
+        "key": "D",
+        "en": "Define the calculation as a code-executed step in a shared Skill or Project instructions, with the same input format each week.",
+        "vi": "Định nghĩa phép tính là một bước code execution trong Skill hoặc Project instructions dùng chung, với cùng định dạng đầu vào mỗi tuần.",
+        "why": "Đúng. Bước tính bằng code với đầu vào cố định cho kết quả giống nhau giữa các lần và giữa người dùng."
+      }
+    ],
+    "answer": [
+      "D"
+    ],
+    "keywords": [
+      {
+        "stem": "differ between team members",
+        "option": "code-executed step"
+      }
+    ],
+    "tip": "Phép tính lặp lại phải ra cùng kết quả thì đặt thành bước code execution trong cấu hình dùng chung.",
+    "asks": "Làm quy trình lặp lại nhất quán bằng bước code execution.",
+    "lessonRef": "projects-skills/shared-templates",
+    "trapTags": [
+      "partial-fix",
+      "wrong-feature"
+    ],
+    "sources": [
+      {
+        "title": "CCAO-F Exam Guide v1.1",
+        "url": "https://cc.sj-cdn.net/instructor/6nizmqk8tpzpfjvt6qmmav7rh/public/1794946609/Claude_Certified_Associate_-_Foundations_Exam_Guide_Updated_Dec_7.pdf"
+      },
+      {
+        "title": "Create and edit files with Claude",
+        "url": "https://support.claude.com/en/articles/12111783-create-and-edit-files-with-claude"
+      }
+    ],
+    "source": "ai"
+  },
+  {
+    "id": "ccao-f-ai-353",
+    "cert": "CCAO-F",
+    "domain": "workflow-design",
+    "skill": "repeatable-workflows",
+    "type": "multi",
+    "stem": {
+      "en": "A coordinator writes the same client onboarding email from scratch every week, using unstructured prompts that she retypes from memory. Which TWO changes turn this into a repeatable workflow? (Choose two.)",
+      "vi": "Một điều phối viên mỗi tuần viết lại từ đầu cùng một email chào đón khách mới, dùng prompt tự do gõ lại theo trí nhớ. HAI thay đổi nào biến việc này thành quy trình lặp lại? (Chọn hai.)"
+    },
+    "options": [
+      {
+        "key": "A",
+        "en": "Put the stable rules (tone, sections, required links) in Project instructions.",
+        "vi": "Đặt các quy tắc ổn định (giọng văn, các phần, link bắt buộc) vào Project instructions.",
+        "why": "Đúng. Phần không đổi được lưu một lần và áp dụng mỗi lần."
+      },
+      {
+        "key": "B",
+        "en": "Write a longer prompt each time so Claude has more detail to work with.",
+        "vi": "Mỗi lần viết prompt dài hơn để Claude có nhiều chi tiết hơn.",
+        "why": "Sai. Vẫn gõ lại từ đầu, không lặp lại được."
+      },
+      {
+        "key": "C",
+        "en": "Add an approved example email to the Project knowledge for Claude to follow.",
+        "vi": "Thêm một email mẫu đã duyệt vào knowledge của Project để Claude bám theo.",
+        "why": "Đúng. Ví dụ chuẩn giúp output nhất quán giữa các lần."
+      },
+      {
+        "key": "D",
+        "en": "Turn on memory so Claude learns her style over time without any setup.",
+        "vi": "Bật memory để Claude dần học phong cách của cô mà không cần thiết lập.",
+        "why": "Sai. Memory không thay cho quy tắc và mẫu rõ ràng, và không chia sẻ được cho người khác."
+      }
+    ],
+    "answer": [
+      "A",
+      "C"
+    ],
+    "keywords": [
+      {
+        "stem": "retypes from memory",
+        "option": "Project instructions"
+      },
+      {
+        "stem": "same client onboarding email",
+        "option": "approved example email"
+      }
+    ],
+    "tip": "Biến việc lặp lại thành quy trình: quy tắc ổn định vào instructions, mẫu chuẩn vào knowledge.",
+    "asks": "Biến prompt tự do thành quy trình lặp lại.",
+    "lessonRef": "projects-skills/shared-templates",
+    "trapTags": [
+      "partial-fix",
+      "wrong-feature"
+    ],
+    "sources": [
+      {
+        "title": "CCAO-F Exam Guide v1.1",
+        "url": "https://cc.sj-cdn.net/instructor/6nizmqk8tpzpfjvt6qmmav7rh/public/1794946609/Claude_Certified_Associate_-_Foundations_Exam_Guide_Updated_Dec_7.pdf"
+      },
+      {
+        "title": "How can I create and manage projects?",
+        "url": "https://support.claude.com/en/articles/9519177-how-can-i-create-and-manage-projects"
+      }
+    ],
+    "source": "ai"
+  },
+  {
+    "id": "ccao-f-ai-354",
+    "cert": "CCAO-F",
+    "domain": "workflow-design",
+    "skill": "repeatable-workflows",
+    "type": "single",
+    "stem": {
+      "en": "A department wants every team to use a Claude workflow for drafting policy summaries. Teams currently copy the original Project and modify their copies. After six months, summaries differ across teams. What would have prevented this?",
+      "vi": "Một phòng muốn mọi nhóm dùng một quy trình Claude để soạn tóm tắt chính sách. Hiện các nhóm sao chép Project gốc và tự sửa bản sao. Sau sáu tháng, các bản tóm tắt khác nhau giữa các nhóm. Điều gì lẽ ra đã ngăn được việc này?"
+    },
+    "options": [
+      {
+        "key": "A",
+        "en": "Asking each team to review the original Project monthly and copy any improvements back into their own version.",
+        "vi": "Yêu cầu mỗi nhóm xem Project gốc hằng tháng và tự chép các cải tiến vào bản của mình.",
+        "why": "Sai. Vẫn nhiều bản sao, việc đồng bộ thủ công sẽ bị bỏ sót."
+      },
+      {
+        "key": "B",
+        "en": "Using a higher-tier model in every team's copy so outputs converge.",
+        "vi": "Dùng model tầng cao trong bản sao của mọi nhóm để output giống nhau.",
+        "why": "Sai. Model không sửa được việc cấu hình đã lệch nhau."
+      },
+      {
+        "key": "C",
+        "en": "One shared Project with a named owner, a change log, and testing before updates are published to all teams.",
+        "vi": "Một Project chung có người phụ trách, nhật ký thay đổi, chạy thử trước khi cập nhật.",
+        "why": "Đúng. Một nguồn chuẩn có người quản lý thay đổi giữ sự nhất quán lâu dài."
+      },
+      {
+        "key": "D",
+        "en": "Letting each team keep its own copy but requiring the same title for every summary.",
+        "vi": "Cho mỗi nhóm giữ bản riêng nhưng bắt cùng một tiêu đề cho mọi bản tóm tắt.",
+        "why": "Sai. Tiêu đề giống nhau không làm nội dung nhất quán."
+      }
+    ],
+    "answer": [
+      "C"
+    ],
+    "keywords": [
+      {
+        "stem": "copy the original Project",
+        "option": "One shared Project"
+      }
+    ],
+    "tip": "Nhiều nhóm dùng chung quy trình thì một nguồn chuẩn có người phụ trách, không phải bản sao.",
+    "asks": "Giữ nhất quán quy trình dùng chung theo thời gian.",
+    "lessonRef": "projects-skills/shared-templates",
+    "trapTags": [
+      "partial-fix",
+      "model-mismatch"
+    ],
+    "sources": [
+      {
+        "title": "CCAO-F Exam Guide v1.1",
+        "url": "https://cc.sj-cdn.net/instructor/6nizmqk8tpzpfjvt6qmmav7rh/public/1794946609/Claude_Certified_Associate_-_Foundations_Exam_Guide_Updated_Dec_7.pdf"
+      },
+      {
+        "title": "How can I create and manage projects?",
+        "url": "https://support.claude.com/en/articles/9519177-how-can-i-create-and-manage-projects"
+      }
+    ],
+    "source": "ai"
   }
 ]
