@@ -91,7 +91,9 @@ Không tự viết lại thứ shadcn đã có. Chưa có thì `shadcn add` trư
 | Gợi ý khi rê chuột (nút icon) | `Tooltip` | Nút chỉ có icon bắt buộc có `aria-label` + Tooltip |
 | Định nghĩa thuật ngữ trong câu | `Popover` | Bấm được trên mobile (Tooltip không mở bằng chạm) |
 | Menu tài khoản | `DropdownMenu` | |
-| Nav trên mobile | `Sheet` (`side="right"`) | |
+| Điều hướng chính | `Sidebar` (`collapsible="icon"`) | Xem mục 6. Dưới `lg` tự thành `Sheet` bên trái. |
+| Vị trí trang | `Breadcrumb` | Chỉ ở thanh trên của `AppShell` |
+| Chọn chứng chỉ (thanh bên) | `DropdownMenu` | Ngoại lệ của quy tắc `Select`: cần chạy được ở thanh bên thu gọn và có mô tả hai dòng |
 | Ô tìm kiếm | `Input` | |
 | Phần thu gọn ("Cách tính", "Giải thích gốc") | `Collapsible` | Không dùng `<details>` |
 | Đường kẻ | `Separator` | |
@@ -115,23 +117,29 @@ Không tự viết lại thứ shadcn đã có. Chưa có thì `shadcn add` trư
 ## 5. Spacing và layout
 
 - Chỉ dùng thang spacing Tailwind (bội số 4px): `1` (4), `2` (8), `3` (12), `4` (16), `6` (24), `8` (32). Không dùng giá trị lẻ kiểu `mt-[13px]`.
-- Container: `mx-auto w-full max-w-3xl px-4 sm:px-6` cho trang học (Luyện tập, Thi thử, Ôn câu sai, Flashcard, Bài học, Thuật ngữ); `max-w-5xl` cho Trang chủ và Thống kê. Đệm trên dưới `py-6 sm:py-8`.
+- Container: **mọi trang cùng một độ rộng** `mx-auto w-full max-w-4xl px-4 sm:px-6`, căn giữa vùng nội dung cạnh thanh bên (do `AppShell` đặt, trang không tự đặt `max-w` cho khung ngoài). Không chọn độ rộng theo trang: trước đây trang học `max-w-3xl` còn Trang chủ, Thống kê `max-w-5xl` làm mép trái nhảy khi chuyển trang. Đệm trên dưới `py-6 sm:py-8`.
 - Khoảng cách giữa các khối lớn trong trang: `gap-6` (dùng `flex flex-col gap-6`, không dùng margin lẻ từng khối).
 - Trong một nhóm: `gap-3` hoặc `gap-4`. Giữa các control cùng hàng: `gap-2`.
 - **Control cùng hàng phải cao bằng nhau:** dùng size mặc định của preset (`h-8`) cho mọi Button, Select, ToggleGroup, Input trên thanh công cụ. Riêng thanh hành động cuối câu hỏi (Câu trước, Kiểm tra, Câu tiếp) dùng `size="lg"` (`h-9`) cho cả hàng. Không trộn hai size trong một hàng.
 - Thanh công cụ: `flex flex-wrap items-center gap-2`; trên mobile các Select chiếm `w-full`, từ `sm` trở lên chia cột bằng grid.
 - Breakpoint: chỉ dùng `sm` (640), `md` (768), `lg` (1024), `xl` (1280) của Tailwind. Kiểm tra ở 375px, 768px, 1280px.
 
-## 6. Header, footer
+## 6. Khung trang: thanh bên, thanh trên, footer
 
-- Header: `sticky top-0 z-40 border-b bg-background/80 backdrop-blur`, cao `h-14`, nội dung trong container `max-w-5xl` (`SiteHeader`).
-- Trái: logo "CertPrep" (`font-semibold`, màu `foreground`), dòng phụ "Luyện thi chứng chỉ Claude" chỉ hiện từ `xl`. Phải: nav, nút đổi theme (`Sun`/`Moon`), menu tài khoản.
-- Mục nav (từ `lg` trở lên): `Link` cao bằng header (`h-14`), `px-3 text-sm`. Mục khác `text-muted-foreground hover:text-foreground`. Trang đang mở có `aria-current="page"`, chữ `text-foreground font-medium` và vạch dưới 2px `bg-primary` sát đáy header. Huy hiệu số đến hạn là `Badge` `default`.
-- Dưới `lg` (7 mục nav không vừa ở 768px): ẩn nav, hiện nút icon `Menu` mở `Sheet` (`side="right"`) liệt kê cùng các mục; mục active có nền `bg-muted`, chữ `font-medium` và vạch trái 2px `bg-primary`. Bấm một mục thì Sheet tự đóng.
-- Các nút trên header (đổi theme, đăng nhập, mở menu) cùng size mặc định `h-8`.
-- Main: trang học `max-w-3xl`, Trang chủ và Thống kê `max-w-5xl` (chọn theo đường dẫn trong `SiteMain`).
+Khung do `src/components/AppShell.tsx` dựng (shadcn `Sidebar`, `collapsible="icon"`); điều hướng khai báo ở `src/lib/nav.ts`.
+
+- **Thanh bên** (`AppSidebar`), rộng 16rem, thu gọn còn 3rem (chỉ icon, rê chuột hiện Tooltip). Thu / mở bằng nút ở thanh trên, thanh mảnh ở mép (`SidebarRail`) hoặc Ctrl/Cmd + B; lựa chọn được nhớ qua cookie `sidebar_state`.
+  - Đầu: logo CertPrep (ô `bg-primary` có icon `Check`, dẫn về Trang chủ), dưới là **ô chọn chứng chỉ** (`DropdownMenu`, ô vuông chữ viết tắt `AOF`, mã, cấp bậc). Đổi chứng chỉ thì ở lại cùng mục. Chứng chỉ chưa có nội dung: mờ, Badge `outline` "Sắp có", không chọn được.
+  - Giữa: nav chia nhóm có `SidebarGroupLabel`: **Tổng quan** (Trang chủ, Thống kê), **Luyện thi** (Luyện tập, Thi thử, Ôn câu sai), **Học** (Bài học, Flashcard, Thuật ngữ). Thêm tính năng: thêm một mục vào `NAV` đúng nhóm, kèm icon trong bảng mục 8.
+  - Mục đang mở: `aria-current="page"`, nổi lên như thẻ (sáng: `bg-background` + `ring-1 ring-sidebar-border` + `shadow-xs`; tối: `bg-sidebar-accent`), chữ `font-medium`. Không dùng chữ amber.
+  - Số câu, thẻ đến hạn: `SidebarMenuBadge` nền `primary`; khi thu gọn thay bằng chấm `size-2 bg-primary` trên icon, số vẫn có trong Tooltip.
+  - Chân: nút Giao diện sáng / tối, rồi tài khoản (avatar chữ cái đầu, tên, email; menu mở sang phải, trên mobile mở lên trên).
+- **Dưới `lg` (1024px)** thanh bên thành `Sheet` trượt từ trái (`useIsMobile` trong `src/hooks/use-mobile.ts`), mở bằng nút ở thanh trên; bấm một mục thì Sheet tự đóng.
+- **Thanh trên** của vùng nội dung: `sticky top-0 z-30 h-14 border-b bg-background/80 backdrop-blur`; nút thu / mở (icon `PanelLeft`, Tooltip "Thanh bên (Ctrl + B)"), `Separator` dọc, rồi `Breadcrumb` "CCAO-F > Luyện tập" (mã chứng chỉ ẩn dưới `sm`; trang con như một bài học thì tên mục là link). Thanh dính riêng của trang (đồng hồ thi thử) đặt `top-14 z-20`.
+- **Chế độ tập trung:** trang gọi `useFocusMode(true)` (`src/components/FocusMode.tsx`) thì thanh bên thu về icon, người dùng vẫn mở lại được; rời trang thì trở lại lựa chọn cũ. Đang dùng cho lúc làm bài Thi thử (bài làm tự lưu nên không cần hỏi khi rời trang).
 - Mỗi trang mở đầu bằng khối tiêu đề: h1 theo thang chữ, dưới là caption mô tả ngắn (`text-sm text-muted-foreground`).
-- Footer: `border-t`, chữ `text-xs text-muted-foreground`, cùng container.
+- Footer: trong cùng container với nội dung, `Separator` ở trên, chữ `text-xs text-muted-foreground`.
+- **Trang chủ** là bảng điều khiển của chứng chỉ (`Dashboard`): người mới thấy thẻ giới thiệu, một nút chính "Bắt đầu luyện tập" và lộ trình 3 bước; người đã học thấy 4 stat card (mức sẵn sàng, câu đã làm, tỷ lệ đúng, thi thử gần nhất), "Việc nên làm hôm nay" (bài thi dở, câu và thẻ đến hạn, domain yếu nhất dưới 70%, thi thử nếu quá 7 ngày, luyện câu mới; mục đầu có ô icon `bg-primary` và Badge "Nên làm trước") và tiến độ theo domain.
 
 ## 7. Trạng thái ô đáp án
 
@@ -182,7 +190,9 @@ Ký hiệu A/B/C/D: ô tròn `size-6 rounded-full border text-xs font-medium`, �
 | Tài liệu chính thức | `ExternalLink` |
 | Bài học | `BookOpen` |
 | Báo lỗi | `Bug` |
-| Menu mobile | `Menu` |
+| Thu / mở thanh bên | `PanelLeft` |
+| Trang chủ | `House` |
+| Mở menu chọn (chứng chỉ, tài khoản) | `ChevronsUpDown` |
 | Sáng / tối | `Sun` / `Moon` |
 | Thời gian thi, chế độ Thi thử | `Timer` |
 | Chế độ Luyện tập / Theo domain | `ListChecks` / `LayoutGrid` |
