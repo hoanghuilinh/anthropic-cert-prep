@@ -1,9 +1,10 @@
 "use client";
 
 import { useEffect, useState, useSyncExternalStore } from "react";
-import { LogIn, LogOut, RefreshCw } from "lucide-react";
+import { ChevronsUpDown, LogIn, LogOut, RefreshCw } from "lucide-react";
 import { cn } from "@/lib/utils.ts";
-import { Button } from "@/components/ui/button.tsx";
+import { Tooltip, TooltipContent, TooltipTrigger } from "@/components/ui/tooltip.tsx";
+import { SidebarMenuButton, SidebarMenuItem, useSidebar } from "@/components/ui/sidebar.tsx";
 import {
   DropdownMenu,
   DropdownMenuContent,
@@ -27,11 +28,12 @@ const SERVER_STATE: SyncState = { phase: "loading" };
 const fmtTime = (t: number) => new Date(t).toLocaleTimeString("vi-VN", { hour: "2-digit", minute: "2-digit" });
 
 /**
- * Nút tài khoản trên header. Chưa đăng nhập: "Đăng nhập" bằng Google.
- * Đã đăng nhập: chữ cái đầu và tên; tiến độ tự lưu vào tài khoản, không cần thao tác.
+ * Tài khoản ở chân thanh bên. Chưa đăng nhập: "Đăng nhập" bằng Google.
+ * Đã đăng nhập: chữ cái đầu, tên và email; tiến độ tự lưu vào tài khoản, không cần thao tác.
  */
 export function AccountMenu() {
   const s = useSyncExternalStore(subscribeSync, getSyncState, () => SERVER_STATE);
+  const { isMobile, state } = useSidebar();
 
   useEffect(() => {
     startSync();
@@ -39,34 +41,50 @@ export function AccountMenu() {
 
   if (!SYNC_ENABLED) return null;
   const signedIn = !!s.email && s.phase !== "signed-out" && s.phase !== "loading";
-  const label = s.name?.split(" ").at(-1) || s.email?.split("@")[0] || "";
+  const label = s.name || s.email?.split("@")[0] || "";
 
   return (
-    <DropdownMenu>
-      <DropdownMenuTrigger asChild>
-        {signedIn ? (
-          <Button variant="ghost" aria-label={`Tài khoản ${s.email}`}>
-            <span
-              aria-hidden
-              className={cn(
-                "flex size-6 items-center justify-center rounded-full bg-muted text-xs font-semibold",
-                s.phase === "error" && "bg-destructive/10 text-destructive",
-              )}
-            >
-              {(label[0] ?? "?").toUpperCase()}
-            </span>
-            <span className="hidden sm:inline">{label}</span>
-          </Button>
-        ) : (
-          <Button variant="outline" disabled={s.phase === "loading"}>
-            Đăng nhập
-          </Button>
-        )}
-      </DropdownMenuTrigger>
-      <DropdownMenuContent align="end" className="w-72">
-        {signedIn ? <SignedIn s={s} /> : <SignIn />}
-      </DropdownMenuContent>
-    </DropdownMenu>
+    <SidebarMenuItem>
+      <DropdownMenu>
+        <Tooltip>
+        <TooltipTrigger asChild>
+        <DropdownMenuTrigger asChild>
+          {signedIn ? (
+            <SidebarMenuButton size="lg" aria-label={`Tài khoản ${s.email}`} className="data-open:bg-sidebar-accent">
+              <span
+                aria-hidden
+                className={cn(
+                  "flex size-8 shrink-0 items-center justify-center rounded-xl bg-muted text-sm font-semibold text-foreground",
+                  s.phase === "error" && "bg-destructive/10 text-destructive",
+                )}
+              >
+                {(label[0] ?? "?").toUpperCase()}
+              </span>
+              <span className="flex min-w-0 flex-1 flex-col leading-tight">
+                <span className="truncate font-medium">{label}</span>
+                <span className="truncate text-xs text-muted-foreground">
+                  {s.phase === "error" ? "Chưa lưu được tiến độ" : s.phase === "syncing" ? "Đang lưu tiến độ…" : s.email}
+                </span>
+              </span>
+              <ChevronsUpDown className="ml-auto text-muted-foreground" aria-hidden />
+            </SidebarMenuButton>
+          ) : (
+            <SidebarMenuButton disabled={s.phase === "loading"}>
+              <LogIn aria-hidden />
+              <span>Đăng nhập</span>
+            </SidebarMenuButton>
+          )}
+        </DropdownMenuTrigger>
+        </TooltipTrigger>
+        <TooltipContent side="right" hidden={state !== "collapsed" || isMobile}>
+          {signedIn ? s.email : "Đăng nhập"}
+        </TooltipContent>
+        </Tooltip>
+        <DropdownMenuContent side={isMobile ? "top" : "right"} align="end" className="w-72">
+          {signedIn ? <SignedIn s={s} /> : <SignIn />}
+        </DropdownMenuContent>
+      </DropdownMenu>
+    </SidebarMenuItem>
   );
 }
 

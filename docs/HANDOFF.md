@@ -25,6 +25,14 @@ Dành cho một phiên Claude Code mới (máy khác hoặc tài khoản khác),
 - Bốn chứng chỉ còn lại (CCAR-F, CCAR-P, CCDV-F, CCDV-P) đang để "Sắp có".
 - **Giao diện (2026-12-06):** toàn bộ trang đã làm lại bằng shadcn/ui + Tailwind (preset `b1HXwyDE8`, icon Lucide, chế độ tối). Quy tắc bắt buộc ở `docs/ui-rules.md`; không còn `legacy.css`. Làm trên nhánh `claude/vibrant-mccarthy-3be3ue`, chờ Linh duyệt bản preview Vercel rồi mới gộp vào `main`.
 
+## 1b. Phiên 2026-12-06: chuyển sang thanh bên (nhánh `claude/stoic-franklin-wbwtuu`, chờ duyệt PR)
+
+- Bỏ top nav, thay bằng **thanh bên** shadcn (`AppShell`, `AppSidebar`, `src/lib/nav.ts`): nav chia nhóm Tổng quan, Luyện thi, Học; chọn chứng chỉ ở đầu; giao diện sáng / tối và tài khoản ở chân; thu gọn còn icon (Ctrl/Cmd + B); dưới 1024px thành Sheet.
+- **Mọi trang cùng độ rộng** `max-w-4xl` (trước đây 3xl và 5xl xen kẽ làm nội dung co dãn khi chuyển trang).
+- **Chế độ tập trung** khi đang làm bài Thi thử: thanh bên tự thu về icon.
+- **Trang chủ thành bảng điều khiển** (`Dashboard`): việc nên làm hôm nay, mức sẵn sàng, tiến độ theo domain; người mới thấy lộ trình 3 bước.
+- Quy tắc mới ở mục 5, 6 của `docs/ui-rules.md`.
+
 ## 2. Đã làm trong phiên 2026-12-05
 
 | Commit | Nội dung |

@@ -1,5 +1,5 @@
 import type { Metadata, Viewport } from "next";
-import { SiteHeader, SiteMain } from "@/components/SiteHeader.tsx";
+import { AppShell } from "@/components/AppShell.tsx";
 import { Inter } from "next/font/google";
 import { ThemeProvider } from "@/components/theme-provider.tsx";
 import { TooltipProvider } from "@/components/ui/tooltip.tsx";
@@ -37,17 +37,10 @@ export const viewport: Viewport = {
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
     <html lang="vi" className={cn("font-sans", inter.variable)} suppressHydrationWarning>
-      <body className="flex min-h-dvh flex-col">
+      <body className="min-h-dvh">
         <ThemeProvider>
           <TooltipProvider>
-            <SiteHeader />
-            <SiteMain>{children}</SiteMain>
-            <footer className="border-t">
-              <p className="mx-auto w-full max-w-5xl px-4 py-6 text-xs leading-relaxed text-muted-foreground sm:px-6">
-                Trang ôn luyện không chính thức, không liên kết với Anthropic. Câu hỏi và bài học do nhóm tự soạn; tiến độ học
-                lưu trên trình duyệt của bạn, đăng nhập để lưu vào tài khoản và học tiếp trên máy khác.
-              </p>
-            </footer>
+            <AppShell>{children}</AppShell>
           </TooltipProvider>
         </ThemeProvider>
       </body>

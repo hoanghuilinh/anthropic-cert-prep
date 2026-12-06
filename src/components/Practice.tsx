@@ -4,12 +4,11 @@ import Link from "next/link";
 import { useRouter, useSearchParams } from "next/navigation";
 import { useEffect, useMemo, useState } from "react";
 import { ChevronLeft, ChevronRight } from "lucide-react";
-import { CERTS, certSlug } from "@/data/certs.ts";
+import { certSlug } from "@/data/certs.ts";
 import { getLesson } from "@/data/lessons/index.ts";
 import { recordAttempt, useHydrated, useStoredState, type LangMode } from "@/lib/storage.ts";
 import { prefetchQuestions, useQuestions } from "@/lib/questionLoader.ts";
-import type { Cert, CertCode, QuestionMeta } from "@/lib/types.ts";
-import { CertPicker } from "./CertPicker.tsx";
+import type { Cert, QuestionMeta } from "@/lib/types.ts";
 import { QuestionCard } from "./QuestionCard.tsx";
 import { QuestionLoading } from "./QuestionLoading.tsx";
 import { LoginNudge } from "./LoginNudge.tsx";
@@ -24,11 +23,9 @@ import { PageHeader } from "./PageHeader.tsx";
 export function Practice({
   cert,
   questions: certQuestions,
-  counts,
 }: {
   cert: Cert;
   questions: QuestionMeta[];
-  counts: Record<CertCode, number>;
 }) {
   const router = useRouter();
   const [lang, setLang] = useStoredState<LangMode>("lang", "bilingual");
@@ -98,13 +95,7 @@ export function Practice({
       />
 
       <div className="flex flex-col gap-3">
-        <div className="grid gap-2 *:min-w-0 sm:grid-cols-2">
-          <CertPicker
-            certs={CERTS}
-            value={cert.code}
-            counts={counts}
-            onChange={(code) => router.push(`/practice/${certSlug(code)}`)}
-          />
+        <div className="grid gap-2 *:min-w-0 sm:grid-cols-3">
           <SetPicker
             questions={certQuestions}
             value={qset}
