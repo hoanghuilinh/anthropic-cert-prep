@@ -2,11 +2,11 @@
 
 import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
-import { BookA, ChevronLeft, ChevronRight, Grid3x3, Shuffle } from "lucide-react";
+import { BookA, Bookmark, BookmarkCheck, ChevronLeft, ChevronRight, Grid3x3, Shuffle } from "lucide-react";
 import type { GlossaryTerm } from "@/data/glossary.ts";
 import { readJSON, writeJSON } from "@/lib/kv.ts";
 import { useStoredState } from "@/lib/storage.ts";
-import { SORTED_TERMS } from "@/lib/terms.ts";
+import { SORTED_TERMS, WEAK_FILTER, WEAK_KEY, asTermIds, toggleId } from "@/lib/terms.ts";
 import type { Cert } from "@/lib/types.ts";
 import { cn } from "@/lib/utils.ts";
 import { useIsMobile } from "@/hooks/use-mobile.ts";
@@ -71,10 +71,13 @@ export function Flashcards({ cert }: { cert: Cert }) {
   const [flipped, setFlipped] = useState(false);
   const cardRef = useRef<HTMLButtonElement>(null);
   const positions = asPositions(rawPos);
+  const [rawWeak, setWeak] = useStoredState<unknown>(WEAK_KEY, NO_IDS);
+  const weak = asTermIds(rawWeak);
 
   const byId = new Map(SORTED_TERMS.map((t) => [t.id, t]));
-  const validDomain = cert.domains.some((d) => d.id === domain) ? domain : "";
-  const inDomain = (t: GlossaryTerm) => !validDomain || t.domain === validDomain;
+  const validDomain = domain === WEAK_FILTER || cert.domains.some((d) => d.id === domain) ? domain : "";
+  const inDomain = (t: GlossaryTerm) =>
+    !validDomain || (validDomain === WEAK_FILTER ? weak.includes(t.id) : t.domain === validDomain);
   const shuffleOk = Array.isArray(shuffleIds) && shuffleIds.length === SORTED_TERMS.length && shuffleIds.every((id) => byId.has(id));
   const deck =
     order === "shuffle" && shuffleOk ? shuffleIds.map((id) => byId.get(id)!).filter(inDomain) : SORTED_TERMS.filter(inDomain);
@@ -192,6 +195,7 @@ export function Flashcards({ cert }: { cert: Cert }) {
           <SelectContent>
             <SelectGroup>
               <SelectItem value="all">Tất cả domain ({SORTED_TERMS.length} thẻ)</SelectItem>
+              <SelectItem value={WEAK_FILTER}>Chưa nắm ({weak.length})</SelectItem>
               {cert.domains.map((d) => (
                 <SelectItem key={d.id} value={d.id}>
                   {d.name.vi} ({SORTED_TERMS.filter((x) => x.domain === d.id).length})
@@ -246,17 +250,46 @@ export function Flashcards({ cert }: { cert: Cert }) {
         </ToggleGroup>
       </div>
 
+      {!t && validDomain === WEAK_FILTER && (
+        <p className="m-0 text-sm text-muted-foreground">
+          Chưa có thẻ nào được đánh dấu chưa nắm. Bấm &quot;Chưa nắm&quot; trên thẻ bạn hay quên (ở đây hoặc trang Thuật ngữ) để
+          ôn riêng các thẻ đó.
+        </p>
+      )}
       {t && (
         <>
           <div className="flex flex-col gap-2">
             <div className="flex items-center justify-between gap-2">
               <CardList deck={deck} index={index} onPick={goTo} focusAfterPick={() => cardRef.current?.focus()} />
-              {order === "shuffle" && (
-                <Button variant="ghost" size="sm" onClick={reshuffle}>
-                  <Shuffle data-icon="inline-start" aria-hidden />
-                  Xáo lại
-                </Button>
-              )}
+              <div className="flex items-center gap-1">
+                <Tooltip>
+                  <TooltipTrigger asChild>
+                    <Button
+                      variant="ghost"
+                      size="sm"
+                      className="text-muted-foreground aria-pressed:bg-muted aria-pressed:text-foreground"
+                      aria-pressed={weak.includes(t.id)}
+                      onClick={() => setWeak(toggleId(weak, t.id))}
+                    >
+                      {weak.includes(t.id) ? (
+                        <BookmarkCheck data-icon="inline-start" aria-hidden />
+                      ) : (
+                        <Bookmark data-icon="inline-start" aria-hidden />
+                      )}
+                      Chưa nắm
+                    </Button>
+                  </TooltipTrigger>
+                  <TooltipContent side="bottom">
+                    {weak.includes(t.id) ? "Bỏ đánh dấu khi đã nhớ" : "Đánh dấu để ôn riêng (lọc Chưa nắm)"}
+                  </TooltipContent>
+                </Tooltip>
+                {order === "shuffle" && (
+                  <Button variant="ghost" size="sm" onClick={reshuffle}>
+                    <Shuffle data-icon="inline-start" aria-hidden />
+                    Xáo lại
+                  </Button>
+                )}
+              </div>
             </div>
             <Progress value={((index + 1) / total) * 100} aria-label="Vị trí thẻ" />
           </div>
@@ -277,7 +310,7 @@ export function Flashcards({ cert }: { cert: Cert }) {
             aria-label={flipped ? "Mặt sau của thẻ, bấm để lật lại" : "Mặt trước của thẻ, bấm để lật"}
             className="relative flex min-h-64 w-full touch-pan-y flex-col items-center justify-center gap-4 rounded-3xl bg-card px-6 pt-10 pb-6 text-center shadow-sm ring-1 ring-foreground/5 outline-none transition-colors hover:bg-muted/30 focus-visible:ring-3 focus-visible:ring-ring/30 dark:ring-foreground/10"
           >
-            {!validDomain && (
+            {(!validDomain || validDomain === WEAK_FILTER) && (
               <span className="absolute top-4 right-5 left-5 truncate text-left text-xs text-muted-foreground">
                 {domainName(t.domain)}
               </span>
@@ -306,7 +339,12 @@ export function Flashcards({ cert }: { cert: Cert }) {
               <Button size="lg" onClick={() => setFlipped((f) => !f)}>
                 Lật thẻ
               </Button>
-              <Button size="lg" variant="outline" onClick={() => go(1)} aria-label={index === total - 1 ? "Về thẻ 1" : "Thẻ tiếp"}>
+              <Button
+                size="lg"
+                variant="outline"
+                onClick={() => go(1)}
+                aria-label={index === total - 1 ? "Về thẻ 1" : "Thẻ tiếp"}
+              >
                 <span className="hidden sm:inline">{index === total - 1 ? "Về thẻ 1" : "Thẻ tiếp"}</span>
                 <ChevronRight data-icon="inline-end" aria-hidden />
               </Button>
