@@ -3,7 +3,7 @@
 import Link from "next/link";
 import { useMemo } from "react";
 import type { LucideIcon } from "lucide-react";
-import { BookOpen, ChartColumn, ChevronRight, LayoutGrid, Layers, ListChecks, RotateCcw, Timer } from "lucide-react";
+import { BookOpen, ChartColumn, ChevronRight, LayoutGrid, ListChecks, RotateCcw, Timer } from "lucide-react";
 import type { ExamRecord, ExamSession } from "@/lib/exam.ts";
 import { PASS_PERCENT } from "@/lib/exam.ts";
 import { useHydrated, useNow, useSrsItems, useStoredValue } from "@/lib/storage.ts";
@@ -17,7 +17,7 @@ import { Button } from "@/components/ui/button.tsx";
 import { Card, CardContent, CardDescription, CardFooter, CardHeader, CardTitle } from "@/components/ui/card.tsx";
 import { Progress } from "@/components/ui/progress.tsx";
 import { Skeleton } from "@/components/ui/skeleton.tsx";
-import { useCardDueCount, useDueCount } from "./DueCount.tsx";
+import { useDueCount } from "./DueCount.tsx";
 import { CertLogo } from "./BrandLogo.tsx";
 import { LoginNudge } from "./LoginNudge.tsx";
 import { PageHeader, SectionTitle } from "./PageHeader.tsx";
@@ -67,7 +67,6 @@ export function Dashboard({
   const running = useStoredValue<ExamSession | null>(`exam:session:${cert.code}`, null);
   const review = useSrsItems("review", slug + "-");
   const reviewDue = useDueCount(slug);
-  const cardDue = useCardDueCount(slug);
   const now = useNow();
   const { state: planState, settings, plan, activity } = usePlan(cert, questions);
   // Vị trí Luyện tập của bộ đề đang chọn (không lọc domain): gợi ý "Luyện tiếp từ câu N".
@@ -102,7 +101,7 @@ export function Dashboard({
         plan={plan}
         settings={settings}
         activity={activity}
-        side={sideTasks(slug, { examRunning, reviewDue: reviewDue ?? 0, cardDue: cardDue ?? 0 })}
+        side={sideTasks(slug, { examRunning, reviewDue: reviewDue ?? 0 })}
       />
     ) : null;
 
@@ -143,15 +142,6 @@ export function Dashboard({
       title: `Ôn ${reviewDue} câu sai đến hạn`,
       caption: "Ôn đúng hạn giúp nhớ lâu hơn học câu mới.",
       href: `/review/${slug}`,
-    });
-  }
-  if (cardDue) {
-    actions.push({
-      key: "cards",
-      icon: Layers,
-      title: `Ôn ${cardDue} thẻ thuật ngữ đến hạn`,
-      caption: "Vài phút lật thẻ, tự chấm Nhớ hoặc Chưa nhớ.",
-      href: `/flashcards/${slug}`,
     });
   }
   if (s.weakest && s.weakest.percent !== null && s.weakest.percent < PASS_PERCENT) {

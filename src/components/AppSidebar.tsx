@@ -32,7 +32,7 @@ import { Tooltip, TooltipContent, TooltipTrigger } from "@/components/ui/tooltip
 import { CertLogo } from "./BrandLogo.tsx";
 import { AccountMenu } from "./AccountMenu.tsx";
 import { ThemeToggle } from "./ThemeToggle.tsx";
-import { useCardDueCount, useDueCount } from "./DueCount.tsx";
+import { useDueCount } from "./DueCount.tsx";
 
 /**
  * Chọn chứng chỉ. Đổi chứng chỉ thì ở lại cùng mục (Luyện tập của CCAO-F sang Luyện tập của chứng chỉ mới).
@@ -107,7 +107,7 @@ const activeItem =
 
 function NavLink({ item, cert, active, due }: { item: NavItem; cert: string; active: boolean; due: number | null }) {
   const { setOpenMobile } = useSidebar();
-  const unit = item.due === "cards" ? "thẻ" : "câu";
+  const unit = "câu";
   return (
     <SidebarMenuItem>
       <SidebarMenuButton asChild isActive={active} tooltip={due ? `${item.label} (${due} ${unit} đến hạn)` : item.label} className={activeItem}>
@@ -138,7 +138,6 @@ export function AppSidebar() {
   const pathname = usePathname();
   const { section, cert } = parsePath(pathname);
   const reviewDue = useDueCount(cert);
-  const cardDue = useCardDueCount(cert);
 
   return (
     <Sidebar collapsible="icon">
@@ -159,7 +158,7 @@ export function AppSidebar() {
                     item={item}
                     cert={cert}
                     active={item.section === section}
-                    due={item.due === "review" ? reviewDue : item.due === "cards" ? cardDue : null}
+                    due={item.due === "review" ? reviewDue : null}
                   />
                 ))}
               </SidebarMenu>

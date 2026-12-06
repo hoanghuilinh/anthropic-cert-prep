@@ -141,7 +141,7 @@ Khung do `src/components/AppShell.tsx` dựng (shadcn `Sidebar`, `collapsible="i
   - Đầu: **ô chọn chứng chỉ** (`DropdownMenu`, huy hiệu chứng chỉ, mã, cấp bậc). Không đặt logo CertPrep ở thanh bên: trùng vị trí và vai trò với ô chọn chứng chỉ; Trang chủ đã có mục riêng trong nav. Đổi chứng chỉ thì ở lại cùng mục. Chứng chỉ chưa có nội dung: mờ, Badge `outline` "Sắp có", không chọn được.
   - Giữa: nav chia nhóm có `SidebarGroupLabel`: **Tổng quan** (Trang chủ, Lộ trình, Thống kê), **Luyện thi** (Luyện tập, Thi thử, Ôn câu sai), **Học** (Bài học, Flashcard, Thuật ngữ). Thêm tính năng: thêm một mục vào `NAV` đúng nhóm, kèm icon trong bảng mục 8.
   - Mục đang mở: `aria-current="page"`, nổi lên như thẻ (sáng: `bg-background` + `ring-1 ring-sidebar-border` + `shadow-xs`; tối: `bg-sidebar-accent`), chữ `font-medium`. Không dùng chữ amber.
-  - Số câu, thẻ đến hạn: `SidebarMenuBadge` nền `primary`; khi thu gọn thay bằng chấm `size-2 bg-primary` trên icon, số vẫn có trong Tooltip.
+  - Số câu đến hạn (Ôn câu sai): `SidebarMenuBadge` nền `primary`; khi thu gọn thay bằng chấm `size-2 bg-primary` trên icon, số vẫn có trong Tooltip.
   - Chân: nút Giao diện sáng / tối, rồi tài khoản (avatar chữ cái đầu, tên, email; menu mở sang phải, trên mobile mở lên trên).
 - **Dưới `lg` (1024px)** thanh bên thành `Sheet` trượt từ trái (`useIsMobile` trong `src/hooks/use-mobile.ts`), mở bằng nút ở thanh trên; bấm một mục thì Sheet tự đóng.
 - **Thanh trên** của vùng nội dung: `sticky top-0 z-30 h-14 border-b bg-background/80 backdrop-blur`; nút thu / mở (icon `PanelLeft`, Tooltip "Thanh bên (Ctrl + B)"), dưới `lg` thêm logo CertPrep (`size-6`, chữ "CertPrep" từ `sm`, dẫn về Trang chủ) vì thanh bên đang ẩn, `Separator` dọc, rồi `Breadcrumb` "CCAO-F > Luyện tập" (mã chứng chỉ ẩn dưới `sm`; trang con như một bài học thì tên mục là link). Thanh dính riêng của trang (đồng hồ thi thử) đặt `top-14 z-20`.
@@ -161,9 +161,10 @@ Khung do `src/components/AppShell.tsx` dựng (shadcn `Sidebar`, `collapsible="i
   - Giai đoạn: 1 Nền tảng (mỗi domain một chặng: đọc bài học của domain, 20 câu gần nhất của domain đúng từ 70%; người đã dùng Claude thường xuyên thì đọc bài là tuỳ chọn), 2 Luyện sâu (đã làm 40% ngân hàng câu, không còn domain dưới 70%), 3 Thi thử (2 đề đầy đủ liên tiếp từ 70%), 4 Nước rút (7 ngày cuối trước ngày thi).
   - Mỗi giai đoạn là một `Card`, các chặng xếp dọc như stepper: xong `CircleCheck` `text-success`; đang làm ô tròn số `bg-primary text-primary-foreground` (trạng thái active); chưa tới ô tròn số `border text-muted-foreground`. Chặng đang làm mở sẵn các việc, việc kế tiếp là nút chính duy nhất; chặng khác thu gọn (`Collapsible`).
   - Có ngày thi: chia ngày cho từng chặng, hiện ngày dự kiến xong và Badge "Đúng tiến độ" (`success`) hoặc "Chậm N chặng" (`secondary`, kèm gợi ý thêm phút học). Không có ngày thi: ước tính số ngày còn lại theo số phút mỗi ngày.
-- **Thẻ "Hôm nay"** (`TodayCard`, đầu Trang chủ khi đã có lộ trình, thay danh sách "Việc nên làm hôm nay"): chặng đang làm, một việc chính với nút `default` "Tiếp tục", mục tiêu ngày (số câu theo số phút: 15 phút 10 câu, 30 phút 20 câu, 60 phút 40 câu) bằng `Progress`, chuỗi ngày học (icon `Flame`), tối đa 2 việc phụ (bài thi dở, câu sai đến hạn, thẻ đến hạn), link `ghost` "Xem lộ trình". Chưa có lộ trình thì Trang chủ hiện thẻ thiết lập; đã chọn "Bỏ qua" thì giữ giao diện cũ.
+- **Thẻ "Hôm nay"** (`TodayCard`, đầu Trang chủ khi đã có lộ trình, thay danh sách "Việc nên làm hôm nay"): chặng đang làm, một việc chính với nút `default` "Tiếp tục", mục tiêu ngày (số câu theo số phút: 15 phút 10 câu, 30 phút 20 câu, 60 phút 40 câu) bằng `Progress`, chuỗi ngày học (icon `Flame`), tối đa 2 việc phụ (bài thi dở, câu sai đến hạn), link `ghost` "Xem lộ trình". Chưa có lộ trình thì Trang chủ hiện thẻ thiết lập; đã chọn "Bỏ qua" thì giữ giao diện cũ.
+- **Flashcard** (`Flashcards`): vào là học ngay, không có lượt, lịch ôn hay tự chấm Nhớ / Chưa nhớ. Trên cùng chỉ có `ToggleGroup` "Trước: thuật ngữ / Trước: nghĩa" và nút `outline` "Bảng thuật ngữ". Dưới là dòng "Thẻ N/53" kèm `Progress`, thẻ lật (bấm hoặc Space), hàng nút `size="lg"`: "Thẻ trước" (`outline`), "Lật thẻ" (`default`), "Thẻ tiếp" (`outline`); phím mũi tên trái / phải chuyển thẻ. Thẻ cuối thì "Thẻ tiếp" quay về thẻ 1. Vị trí thẻ được nhớ ở khoá `cards:pos`. Không có huy hiệu đến hạn cho Flashcard ở thanh bên, Trang chủ hay thẻ Hôm nay.
 - Footer: trong cùng container với nội dung, `Separator` ở trên, chữ `text-xs text-muted-foreground`.
-- **Trang chủ** là bảng điều khiển của chứng chỉ (`Dashboard`): người mới thấy thẻ giới thiệu, một nút chính "Bắt đầu luyện tập" và lộ trình 3 bước; người đã học thấy 4 stat card (mức sẵn sàng, câu đã làm, tỷ lệ đúng, thi thử gần nhất), "Việc nên làm hôm nay" (bài thi dở, câu và thẻ đến hạn, domain yếu nhất dưới 70%, thi thử nếu quá 7 ngày, luyện câu mới; mục đầu có ô icon `bg-primary` và Badge "Nên làm trước") và tiến độ theo domain.
+- **Trang chủ** là bảng điều khiển của chứng chỉ (`Dashboard`): người mới thấy thẻ giới thiệu, một nút chính "Bắt đầu luyện tập" và lộ trình 3 bước; người đã học thấy 4 stat card (mức sẵn sàng, câu đã làm, tỷ lệ đúng, thi thử gần nhất), "Việc nên làm hôm nay" (bài thi dở, câu sai đến hạn, domain yếu nhất dưới 70%, thi thử nếu quá 7 ngày, luyện câu mới; mục đầu có ô icon `bg-primary` và Badge "Nên làm trước") và tiến độ theo domain.
 
 ### Logo và huy hiệu chứng chỉ
 
@@ -204,12 +205,11 @@ Ký hiệu A/B/C/D: ô tròn `size-6 rounded-full border text-xs font-medium`, �
 
 | Việc | Icon |
 |---|---|
-| Câu trước / Câu tiếp | `ChevronLeft` / `ChevronRight` |
+| Câu trước / Câu tiếp, Thẻ trước / Thẻ tiếp | `ChevronLeft` / `ChevronRight` |
 | Từ khoá đề dẫn tới đáp án | `ArrowRight` |
 | Đúng / Sai | `Check` / `X` |
 | Đánh dấu câu (thi thử) | `Flag` |
 | Dừng lượt ôn / lượt học | `SquareStop` |
-| Chưa nhớ (flashcard) | `RotateCcw` |
 | Học bằng flashcard | `Layers` |
 | Thử lại khi lỗi tải | `RotateCw` |
 | Đăng nhập / đăng xuất | `LogIn` / `LogOut` |

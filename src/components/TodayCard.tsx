@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import type { LucideIcon } from "lucide-react";
-import { ChevronRight, Flame, Layers, RotateCcw, Timer } from "lucide-react";
+import { ChevronRight, Flame, RotateCcw, Timer } from "lucide-react";
 import { DAILY_QUESTIONS, type Plan, type PlanSettings } from "@/lib/plan.ts";
 import { setPlanTrail } from "@/lib/planTrail.ts";
 import { Badge } from "@/components/ui/badge.tsx";
@@ -20,11 +20,10 @@ export interface SideTask {
 }
 
 /** Việc phụ của hôm nay theo thứ tự ưu tiên; thẻ chỉ hiện 2 việc đầu. */
-export function sideTasks(slug: string, opts: { examRunning?: string; reviewDue: number; cardDue: number }): SideTask[] {
+export function sideTasks(slug: string, opts: { examRunning?: string; reviewDue: number }): SideTask[] {
   const out: SideTask[] = [];
   if (opts.examRunning) out.push({ key: "exam", icon: Timer, label: opts.examRunning, href: `/exam/${slug}` });
   if (opts.reviewDue) out.push({ key: "review", icon: RotateCcw, label: `Ôn ${opts.reviewDue} câu sai đến hạn`, href: `/review/${slug}` });
-  if (opts.cardDue) out.push({ key: "cards", icon: Layers, label: `Lật ${opts.cardDue} thẻ thuật ngữ đến hạn`, href: `/flashcards/${slug}` });
   return out.slice(0, 2);
 }
 
