@@ -50,7 +50,7 @@ export function RichText({ text, marks = [], glossary = true }: { text: string; 
     if (!t || seen.has(t.id)) continue;
     seen.add(t.id);
     if (i > last) out.push(text.slice(last, i));
-    out.push(<TermPopover key={i} word={word} vi={t.vi} />);
+    out.push(<TermPopover key={i} word={word} term={t} />);
     last = i + word.length;
   }
   if (last < text.length) out.push(text.slice(last));

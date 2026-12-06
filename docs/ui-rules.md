@@ -98,7 +98,7 @@ Không tự viết lại thứ shadcn đã có. Chưa có thì `shadcn add` trư
 | Xác nhận (nộp bài, bỏ lượt ôn) | `AlertDialog` | |
 | Hộp thoại thông tin | `Dialog` | |
 | Gợi ý khi rê chuột (nút icon) | `Tooltip` | Nút chỉ có icon bắt buộc có `aria-label` + Tooltip |
-| Định nghĩa thuật ngữ trong câu | `Popover` | Bấm được trên mobile (Tooltip không mở bằng chạm) |
+| Định nghĩa thuật ngữ trong câu | `Popover` (`TermPopover`, `w-80`) | Bấm được trên mobile (Tooltip không mở bằng chạm). Gồm tên, nút "Chưa nắm", định nghĩa, "Đừng nhầm với"; nội dung popup chặn sự kiện bấm để không chọn đáp án |
 | Menu tài khoản | `DropdownMenu` | |
 | Điều hướng chính | `Sidebar` (`collapsible="icon"`) | Xem mục 6. Dưới `lg` tự thành `Sheet` bên trái. |
 | Vị trí trang | `Breadcrumb` | Chỉ ở thanh trên của `AppShell` |

@@ -444,6 +444,18 @@ export const CONFUSABLE_PAIRS: { a: string; b: string; vi: string }[] = [
   { a: "sensitive-data", b: "data-minimization", vi: "Sensitive data là loại dữ liệu cần cẩn trọng; data minimization là nguyên tắc chỉ đưa vào phần thật sự cần." },
   { a: "hallucination", b: "bias", vi: "Hallucination là thông tin sai nghe hợp lý; bias là thiên lệch có hệ thống trong kết quả." },
   { a: "prompt-injection", b: "leading-question", vi: "Leading question là câu hỏi của chính bạn gợi sẵn kết luận; prompt injection là lệnh ẩn trong nội dung bên ngoài." },
+  { a: "skill", b: "project-instructions", vi: "Project instructions áp dụng cho mọi chat trong một Project; Skill là quy trình chỉ nạp khi cần và dùng được ở nhiều cuộc chat." },
+  { a: "memory", b: "project-knowledge", vi: "Memory nhớ thông tin về bạn và công việc giữa các cuộc chat; Project knowledge là các file bạn tải lên Project." },
+  { a: "connector", b: "upload", vi: "Upload đưa file vào cuộc chat hoặc Project; connector cho Claude đọc dữ liệu ngay ở dịch vụ khác theo quyền của bạn." },
+  { a: "code-execution", b: "file-creation", vi: "Code execution chạy code để tính toán, phân tích; file creation tạo ra file thật (bảng tính, tài liệu, slide) để tải về." },
+  { a: "xml-tags", b: "template", vi: "XML tags tách nội dung dán vào khỏi chỉ dẫn; output template là khung cho đầu ra." },
+  { a: "prompt", b: "context", vi: "Prompt là chỉ dẫn và dữ liệu bạn gửi; context là mọi thông tin Claude thấy, gồm cả tài liệu và lịch sử hội thoại." },
+  { a: "context", b: "context-window", vi: "Context là thông tin Claude thấy khi trả lời; context window là giới hạn lượng nội dung đó trong một cuộc chat." },
+  { a: "token", b: "context-window", vi: "Token là đơn vị đo độ dài văn bản; context window là giới hạn, tính bằng token." },
+  { a: "training-data", b: "web-search", vi: "Training data có mốc thời gian; thông tin mới hơn mốc đó cần web search hoặc Research." },
+  { a: "evaluation", b: "human-review", vi: "Evaluation set kiểm tra prompt trên bộ ví dụ trước khi dùng rộng; human review là người xem lại đầu ra trước khi dùng." },
+  { a: "guardrails", b: "verification", vi: "Guardrails giữ đầu ra trong giới hạn ngay từ prompt; verification là đối chiếu đầu ra với nguồn sau khi có kết quả." },
+  { a: "disclosure", b: "diligence", vi: "Disclosure là cho người nhận biết có dùng AI; Diligence rộng hơn: trách nhiệm khi tạo, công bố và triển khai kết quả." },
 ];
 
 /** Các thuật ngữ dễ nhầm với một thuật ngữ, kèm điểm khác nhau. */
