@@ -59,7 +59,6 @@ export function SiteHeader() {
         >
           CertPrep
         </Link>
-        <span className="hidden text-xs text-muted-foreground xl:inline">Luyện thi chứng chỉ Claude</span>
 
         <nav aria-label="Chế độ học" className="ml-auto hidden h-14 items-stretch lg:flex">
           {NAV.map((item) => {
@@ -70,7 +69,7 @@ export function SiteHeader() {
                 href={item.href}
                 aria-current={active ? "page" : undefined}
                 className={cn(
-                  "relative inline-flex items-center gap-1.5 px-3 text-sm no-underline outline-none transition-colors focus-visible:ring-3 focus-visible:ring-ring/30 focus-visible:ring-inset",
+                  "relative inline-flex items-center gap-1.5 whitespace-nowrap px-3 text-sm no-underline outline-none transition-colors focus-visible:ring-3 focus-visible:ring-ring/30 focus-visible:ring-inset",
                   active
                     ? "font-medium text-foreground after:absolute after:inset-x-3 after:bottom-0 after:h-0.5 after:rounded-full after:bg-primary"
                     : "text-muted-foreground hover:text-foreground",
