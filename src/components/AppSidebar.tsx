@@ -48,7 +48,7 @@ function CertSwitcher({ section, cert }: { section: string; cert: string }) {
         <Tooltip>
           <TooltipTrigger asChild>
             <DropdownMenuTrigger asChild>
-              <SidebarMenuButton size="lg" aria-label={`Chứng chỉ: ${current.code}. Đổi chứng chỉ`} className="data-open:bg-sidebar-accent">
+              <SidebarMenuButton size="lg" aria-label={`Chứng chỉ: ${current.code}. Đổi chứng chỉ`} className="data-open:bg-background data-open:shadow-sm dark:data-open:bg-sidebar-accent dark:data-open:shadow-none">
                 <CertLogo code={current.code} />
                 <span className="flex min-w-0 flex-1 flex-col leading-tight">
                   <span className="truncate font-medium">{current.code}</span>
@@ -171,10 +171,6 @@ export function AppSidebar() {
           <ThemeToggle />
           <AccountMenu />
         </SidebarMenu>
-        {/* Miễn trừ: một dòng nhỏ, ẩn khi thanh bên thu gọn để không tốn diện tích. */}
-        <p className="m-0 px-2 text-xs leading-relaxed text-muted-foreground group-data-[collapsible=icon]:hidden">
-          Không chính thức, không liên kết với Anthropic.
-        </p>
       </SidebarFooter>
       <SidebarRail />
     </Sidebar>
