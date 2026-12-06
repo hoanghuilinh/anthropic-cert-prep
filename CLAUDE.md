@@ -39,7 +39,7 @@ npm run audit:vi                  # đo bản tiếng Việt có làm lộ đáp
 ## Cấu trúc
 
 - `src/app/`: các trang. `/practice`, `/exam`, `/review` (ôn câu sai), `/flashcards`, `/lessons`, `/glossary`, `/stats`, mỗi trang theo `[cert]`.
-- `src/components/`: `QuestionCard` (một câu, giải thích, từ khoá), `Practice`, `Exam`, `Review`, `Flashcards`, `Glossary`, `Stats`, `LessonRead`, `RichText` (tooltip thuật ngữ, gạch chân từ khoá), `DueCount` (huy hiệu).
+- `src/components/`: khung trang `AppShell` (thanh trên, chế độ tập trung) và `AppSidebar` (điều hướng khai báo ở `src/lib/nav.ts`), `Dashboard` (Trang chủ), `QuestionCard` (một câu, giải thích, từ khoá), `Practice`, `Exam`, `Review`, `Flashcards`, `Glossary`, `Stats`, `LessonRead`, `RichText` (tooltip thuật ngữ, gạch chân từ khoá), `DueCount` (huy hiệu).
 - `src/lib/`: `types.ts` (schema `Question`, `TRAP_TAGS`), `kv.ts` (localStorage + chuyển đổi dữ liệu cũ), `storage.ts`, `review.ts` (lặp lại ngắt quãng 1/3/7 ngày dùng chung cho Ôn câu sai và Flashcard), `exam.ts`, `stats.ts`, `questionLoader.ts` (tải nội dung câu khi cần từ `/data/q/<id>`; các trang chỉ nhận danh mục nhẹ `QUESTION_META`, xem mục "Lưu ý kích thước" trong `docs/ENRICHMENT.md`).
 - `src/data/certs.ts`: chứng chỉ và 7 domain CCAO-F.
 - `src/data/questionSets.ts`: các bộ đề (Bộ đề chính, Claude biên soạn, Bộ đề sưu tầm...), bộ lọc ở Luyện tập, Thi thử, Ôn câu sai và Thống kê (`SetPicker`, lựa chọn dùng chung; lịch sử thi ghi lại bộ đề). Thêm bộ mới: khai báo ở đây, thêm id vào `QuestionSetId`, gắn `set` cho từng câu.

@@ -1,0 +1,74 @@
+import type { LucideIcon } from "lucide-react";
+import { BookA, BookOpen, ChartColumn, House, Layers, ListChecks, RotateCcw, Timer } from "lucide-react";
+import { CERTS, certSlug } from "@/data/certs.ts";
+
+/** Một mục điều hướng. `section` là phần đầu đường dẫn (`/practice/<cert>`); trang chủ để rỗng. */
+export interface NavItem {
+  section: string;
+  label: string;
+  icon: LucideIcon;
+  /** Huy hiệu số mục đến hạn: câu Ôn câu sai hoặc thẻ Flashcard. */
+  due?: "review" | "cards";
+}
+
+export interface NavGroup {
+  label: string;
+  items: NavItem[];
+}
+
+/**
+ * Điều hướng chính, chia nhóm theo việc người học đang làm. Thêm tính năng mới: thêm một mục vào nhóm hợp lý
+ * (và một dòng trong bảng icon của docs/ui-rules.md).
+ */
+export const NAV: NavGroup[] = [
+  {
+    label: "Tổng quan",
+    items: [
+      { section: "", label: "Trang chủ", icon: House },
+      { section: "stats", label: "Thống kê", icon: ChartColumn },
+    ],
+  },
+  {
+    label: "Luyện thi",
+    items: [
+      { section: "practice", label: "Luyện tập", icon: ListChecks },
+      { section: "exam", label: "Thi thử", icon: Timer },
+      { section: "review", label: "Ôn câu sai", icon: RotateCcw, due: "review" },
+    ],
+  },
+  {
+    label: "Học",
+    items: [
+      { section: "lessons", label: "Bài học", icon: BookOpen },
+      { section: "flashcards", label: "Flashcard", icon: Layers, due: "cards" },
+      { section: "glossary", label: "Thuật ngữ", icon: BookA },
+    ],
+  },
+];
+
+const SECTIONS = new Set(NAV.flatMap((g) => g.items.map((i) => i.section)).filter(Boolean));
+export const DEFAULT_CERT = certSlug(CERTS.find((c) => c.status === "active")!.code);
+
+/** Mục và chứng chỉ (slug, chữ thường) của một đường dẫn. Trang không thuộc chứng chỉ nào dùng chứng chỉ mặc định. */
+export function parsePath(pathname: string): { section: string; cert: string } {
+  const [first = "", second] = pathname.split("/").filter(Boolean);
+  if (SECTIONS.has(first)) {
+    const cert = CERTS.find((c) => certSlug(c.code) === second);
+    return { section: first, cert: cert ? certSlug(cert.code) : DEFAULT_CERT };
+  }
+  return { section: "", cert: DEFAULT_CERT };
+}
+
+export function navHref(item: Pick<NavItem, "section">, cert: string): string {
+  return item.section ? `/${item.section}/${cert}` : "/";
+}
+
+export function navLabel(section: string): string {
+  return NAV.flatMap((g) => g.items).find((i) => i.section === section)?.label ?? "Trang chủ";
+}
+
+/** Chữ viết tắt của chứng chỉ trên ô vuông: CCAO-F thành AOF. */
+export function certMonogram(code: string): string {
+  const [head, tier = ""] = code.split("-");
+  return head.slice(2) + tier;
+}

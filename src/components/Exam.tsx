@@ -40,6 +40,7 @@ import { Progress } from "@/components/ui/progress.tsx";
 import { RadioGroup, RadioGroupItem } from "@/components/ui/radio-group.tsx";
 import { Toggle } from "@/components/ui/toggle.tsx";
 import { ToggleGroup, ToggleGroupItem } from "@/components/ui/toggle-group.tsx";
+import { useFocusMode } from "./FocusMode.tsx";
 import { LangToggle } from "./LangToggle.tsx";
 import { PageHeader, SectionTitle } from "./PageHeader.tsx";
 import { OptionCard, QuestionCard, QuestionStem } from "./QuestionCard.tsx";
@@ -333,6 +334,8 @@ function Running({
   onChange: (s: ExamSession) => void;
   onSubmit: (s: ExamSession) => void;
 }) {
+  // Đang làm bài: thu thanh bên để tập trung (bài làm vẫn tự lưu nếu rời trang).
+  useFocusMode(true);
   // Làm tiếp bài dở: mở ở câu đầu tiên chưa trả lời (hoặc câu cuối nếu đã trả lời hết).
   const [index, setIndex] = useState(() => {
     const i = session.ids.findIndex((x) => (session.answers[x] ?? []).length === 0);
@@ -413,7 +416,7 @@ function Running({
 
   return (
     <div className="flex flex-col gap-6">
-      <div className="sticky top-14 z-30 -mx-4 flex items-center gap-3 border-b bg-background/90 px-4 py-2 backdrop-blur sm:-mx-6 sm:px-6">
+      <div className="sticky top-14 z-20 -mx-4 flex items-center gap-3 border-b bg-background/90 px-4 py-2 backdrop-blur sm:-mx-6 sm:px-6">
         <span
           className={cn(
             "inline-flex items-center gap-1.5 font-mono text-lg font-semibold tabular-nums",
