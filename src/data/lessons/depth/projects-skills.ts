@@ -167,7 +167,7 @@ export const PROJECTS_SKILLS: Record<string, LessonDepth> = {
     checklist: [
       "Thông tin này áp dụng cho mọi chat (preferences / Memory) hay chỉ một mảng việc (Project)?",
       "Có cần tìm lại chi tiết từ chat cũ không (chat search)?",
-      "Có nên để cuộc chat này không được lưu không (incognito)?",
+      "Có nên để cuộc chat này không vào lịch sử và memory không (incognito)?",
       "Định kỳ xem lại Memory có thông tin cũ hoặc nhạy cảm không.",
     ],
   },

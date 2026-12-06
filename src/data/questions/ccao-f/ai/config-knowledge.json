@@ -302,7 +302,7 @@
         "key": "D",
         "en": "Long-term writing preferences that should apply in all of her chats: an incognito chat.",
         "vi": "Sở thích viết lâu dài cần áp dụng trong mọi chat của cô: một incognito chat.",
-        "why": "Sai. Incognito không lưu gì; sở thích lâu dài thuộc về personal preferences hoặc memory."
+        "why": "Sai. Incognito không vào lịch sử chat và memory; sở thích lâu dài thuộc về personal preferences hoặc memory."
       },
       {
         "key": "E",
@@ -325,7 +325,7 @@
         "option": "repeatable checklist"
       }
     ],
-    "tip": "Project = một mảng việc có tài liệu riêng; Skill = quy trình lặp lại; Memory = thông tin về bạn; incognito = không lưu gì.",
+    "tip": "Project = một mảng việc có tài liệu riêng; Skill = quy trình lặp lại; Memory = thông tin về bạn; incognito = không vào lịch sử chat và memory.",
     "asks": "Ghép đúng nhu cầu với tính năng Project, Skill, Memory, incognito.",
     "lessonRef": "projects-skills/what-are-projects",
     "trapTags": [
@@ -1476,7 +1476,7 @@
         "key": "D",
         "en": "An incognito chat each time, so the client's confidential files are never kept.",
         "vi": "Mỗi lần dùng một incognito chat, để các file mật của khách hàng không bao giờ bị giữ lại.",
-        "why": "Sai. Phải tải lại tài liệu mỗi lần và mất ngữ cảnh liên tục cần cho tài khoản."
+        "why": "Sai. Phải tải lại tài liệu mỗi lần và mất ngữ cảnh liên tục cần cho tài khoản. Incognito cũng không xoá ngay: chat vẫn được lưu tạm (mặc định 30 ngày), chỉ không vào lịch sử và memory."
       }
     ],
     "answer": [
