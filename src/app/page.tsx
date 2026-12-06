@@ -72,7 +72,7 @@ export default function Home() {
                 <Link href={m.href} className="mode-card is-link">
                   <strong>{m.name}</strong>
                   <span>{m.desc}</span>
-                  {m.href.startsWith("/review") ? <DueLine /> : m.href.startsWith("/flashcards") ? <CardDueLine /> : <em>CCAO-F →</em>}
+                  {m.href.startsWith("/review") ? <em><DueLine /></em> : m.href.startsWith("/flashcards") ? <em><CardDueLine /></em> : <em>CCAO-F →</em>}
                 </Link>
               ) : (
                 <div className="mode-card is-soon">

@@ -2,6 +2,7 @@
 
 import { useState, useSyncExternalStore } from "react";
 import { writeJSON } from "@/lib/kv.ts";
+import { Button } from "@/components/ui/button.tsx";
 import { useStoredValue } from "@/lib/storage.ts";
 import { SYNC_ENABLED, getSyncState, signInWithGoogle, subscribeSync, type SyncState } from "@/lib/sync.ts";
 
@@ -23,15 +24,17 @@ export function LoginNudge() {
 
   if (!SYNC_ENABLED || s.phase !== "signed-out" || dismissed || attempts.length < AFTER_ANSWERS) return null;
   return (
-    <div className="notice small login-nudge" role="note">
-      <p>
+    <div
+      role="note"
+      data-ui
+      className="flex flex-col gap-3 rounded-2xl border bg-card p-4 text-sm sm:flex-row sm:items-center sm:justify-between"
+    >
+      <p className="m-0 text-muted-foreground">
         Bạn đã làm {attempts.length} câu trên máy này. Đăng nhập bằng Google để lưu tiến độ vào tài khoản, đổi máy hay xoá dữ
         liệu trình duyệt cũng không mất.
       </p>
-      <div className="row">
-        <button
-          type="button"
-          className="btn"
+      <div className="flex shrink-0 gap-2">
+        <Button
           disabled={busy}
           onClick={async () => {
             setBusy(true);
@@ -39,10 +42,10 @@ export function LoginNudge() {
           }}
         >
           {busy ? "Đang chuyển sang Google…" : "Tiếp tục với Google"}
-        </button>
-        <button type="button" className="link-btn" onClick={() => writeJSON(DISMISS_KEY, true)}>
+        </Button>
+        <Button variant="ghost" onClick={() => writeJSON(DISMISS_KEY, true)}>
           Để sau
-        </button>
+        </Button>
       </div>
     </div>
   );

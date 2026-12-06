@@ -19,7 +19,7 @@ Nền tảng: **shadcn/ui + Tailwind CSS v4**, preset `b1HXwyDE8` ([xem preset](
 - Token: `src/app/globals.css` (do shadcn sinh ra, chỉ thêm token mới khi file này cho phép).
 - Component shadcn: `src/components/ui/`. Thêm bằng `npx shadcn@latest add <tên>`, không chép tay. Được sửa trong `ui/` để thêm variant dùng chung (ví dụ `success` của Badge); ghi lại trong mục 4.
 - Component của app: `src/components/`. Ghép class bằng `cn()` từ `@/lib/utils`.
-- `src/app/legacy.css`: CSS cũ, chỉ giữ tạm. Mỗi khi chuyển xong một component, xoá các rule cũ của nó. Không thêm rule mới vào file này.
+- `src/app/legacy.css`: CSS cũ, chỉ giữ tạm. Mỗi khi chuyển xong một component, xoá các rule cũ của nó. Không thêm rule mới vào file này. Trang chưa chuyển được `SiteMain` gắn class `legacy-ui` (khôi phục kiểu mặc định của trình duyệt cho markup cũ); chuyển xong trang nào thì thêm đường dẫn vào `MIGRATED` trong `src/components/SiteHeader.tsx`. Component mới nằm trong trang cũ (ví dụ `QuestionCard` trong Thi thử) đặt `data-ui` ở phần tử gốc để không bị CSS cũ ảnh hưởng.
 - Dark mode: class `.dark` trên `<html>`, quản lý bằng `next-themes` (`src/components/theme-provider.tsx`), mặc định theo hệ điều hành, có nút chuyển ở header.
 
 ## 2. Màu
@@ -105,6 +105,8 @@ Không tự viết lại thứ shadcn đã có. Chưa có thì `shadcn add` trư
 | "Chọn 1 đáp án", "Chọn 2 đáp án" | `outline` |
 | "Câu #1", "Sưu tầm #3", "AI #012" | `outline`, chữ `tabular-nums` |
 | Bộ đề, "Sắp có" | `outline` |
+| Kiểu bẫy (sau khi kiểm tra) | `outline` |
+| Thuật ngữ trong câu (link) | `outline` |
 | Đúng / Đạt | `success` (variant thêm trong `badge.tsx`: `bg-success/10 text-success`) |
 | Sai / Chưa đạt | `destructive` |
 | Số câu đến hạn (nav) | `default` |
@@ -117,19 +119,27 @@ Không tự viết lại thứ shadcn đã có. Chưa có thì `shadcn add` trư
 - Trong một nhóm: `gap-3` hoặc `gap-4`. Giữa các control cùng hàng: `gap-2`.
 - **Control cùng hàng phải cao bằng nhau:** dùng size mặc định của preset (`h-8`) cho mọi Button, Select, ToggleGroup, Input trên thanh công cụ. Riêng thanh hành động cuối câu hỏi (Câu trước, Kiểm tra, Câu tiếp) dùng `size="lg"` (`h-9`) cho cả hàng. Không trộn hai size trong một hàng.
 - Thanh công cụ: `flex flex-wrap items-center gap-2`; trên mobile các Select chiếm `w-full`, từ `sm` trở lên chia cột bằng grid.
-- Breakpoint: chỉ dùng `sm` (640), `md` (768), `lg` (1024) của Tailwind. Kiểm tra ở 375px, 768px, 1280px.
+- Breakpoint: chỉ dùng `sm` (640), `md` (768), `lg` (1024), `xl` (1280) của Tailwind. Kiểm tra ở 375px, 768px, 1280px.
 
 ## 6. Header, footer
 
-- Header: `sticky top-0 z-40 border-b bg-background/80 backdrop-blur`, cao `h-14`, nội dung trong container `max-w-5xl`.
-- Trái: logo "CertPrep" (`font-semibold`, chữ thường màu `foreground`). Phải: nav, nút đổi theme, menu tài khoản.
-- Mục nav: `Button variant="ghost" size="sm"` bọc `Link`. Trang đang mở có `aria-current="page"`, chữ `text-foreground font-medium` và vạch dưới 2px `bg-primary`. Mục khác `text-muted-foreground`.
-- Dưới `md`: ẩn nav, hiện nút icon `Menu` mở `Sheet` liệt kê cùng các mục; mục active có nền `bg-muted` và vạch trái `bg-primary`.
+- Header: `sticky top-0 z-40 border-b bg-background/80 backdrop-blur`, cao `h-14`, nội dung trong container `max-w-5xl` (`SiteHeader`).
+- Trái: logo "CertPrep" (`font-semibold`, màu `foreground`), dòng phụ "Luyện thi chứng chỉ Claude" chỉ hiện từ `xl`. Phải: nav, nút đổi theme (`Sun`/`Moon`), menu tài khoản.
+- Mục nav (từ `lg` trở lên): `Link` cao bằng header (`h-14`), `px-3 text-sm`. Mục khác `text-muted-foreground hover:text-foreground`. Trang đang mở có `aria-current="page"`, chữ `text-foreground font-medium` và vạch dưới 2px `bg-primary` sát đáy header. Huy hiệu số đến hạn là `Badge` `default`.
+- Dưới `lg` (7 mục nav không vừa ở 768px): ẩn nav, hiện nút icon `Menu` mở `Sheet` (`side="right"`) liệt kê cùng các mục; mục active có nền `bg-muted`, chữ `font-medium` và vạch trái 2px `bg-primary`. Bấm một mục thì Sheet tự đóng.
+- Các nút trên header (đổi theme, đăng nhập, mở menu) cùng size mặc định `h-8`.
+- Main: trang học `max-w-3xl`, Trang chủ và Thống kê `max-w-5xl` (chọn theo đường dẫn trong `SiteMain`).
+- Mỗi trang mở đầu bằng khối tiêu đề: h1 theo thang chữ, dưới là caption mô tả ngắn (`text-sm text-muted-foreground`).
 - Footer: `border-t`, chữ `text-xs text-muted-foreground`, cùng container.
 
 ## 7. Trạng thái ô đáp án
 
-Toàn bộ card là vùng bấm (`<label>` bọc `RadioGroupItem` / `Checkbox`), dùng được bằng bàn phím (mũi tên trong RadioGroup, Space cho Checkbox). Không dựa vào màu đơn thuần: trạng thái đúng/sai luôn kèm icon và chữ cho trình đọc màn hình.
+Toàn bộ card là vùng bấm (`<label>` gắn với `RadioGroupItem` / `Checkbox`). Control thật được ẩn bằng `sr-only` nhưng vẫn nhận focus; vòng tròn chữ cái A/B/C/D thay cho nút radio.
+
+Bàn phím:
+
+- Câu một đáp án: bấm chuột hoặc Space là chọn và kiểm tra ngay (giữ cách học cũ). Phím mũi tên chỉ di chuyển lựa chọn (chưa kiểm tra); khi đó hiện nút "Kiểm tra", hoặc nhấn Enter để kiểm tra.
+- Câu nhiều đáp án: Tab tới từng ô, Space để chọn/bỏ, rồi bấm "Kiểm tra". Không dựa vào màu đơn thuần: trạng thái đúng/sai luôn kèm icon và chữ cho trình đọc màn hình.
 
 | Trạng thái | Class chính |
 |---|---|
@@ -201,10 +211,10 @@ Ký hiệu A/B/C/D: ô tròn `size-6 rounded-full border text-xs font-medium`, �
 ```bash
 npm run lint
 npm run build
-grep -rnE '#[0-9a-fA-F]{3,8}\b' src --include=*.tsx
+grep -rnE '#[0-9a-fA-F]{3,8}\b' src --include=*.tsx --exclude-dir=ui
 grep -rnE '\b(text|bg|border|ring|fill|stroke|from|to)-(red|orange|amber|yellow|lime|green|emerald|teal|cyan|sky|blue|indigo|violet|purple|fuchsia|pink|rose|slate|gray|zinc|stone)-[0-9]{2,3}' src --include=*.tsx
 grep -rn '<select' src --include=*.tsx
 LC_ALL=C.UTF-8 grep -rnP '[\x{2190}-\x{21FF}\x{2713}-\x{2718}\x{25B2}-\x{25BE}]' src/components src/app --include=*.tsx
 ```
 
-Mọi lệnh grep phải không ra kết quả (trừ dữ liệu câu hỏi trong `src/data/`). Chụp màn hình trước/sau ở 375px và 1280px, cả sáng và tối, với trang có thay đổi.
+Mọi lệnh grep phải không ra kết quả (trừ dữ liệu câu hỏi trong `src/data/`). Lệnh tìm hex bỏ qua `src/components/ui/` vì `chart.tsx` của shadcn có selector khớp thuộc tính mặc định của Recharts (`[stroke='#ccc']`) để đè bằng token, không phải màu được dùng. Chụp màn hình trước/sau ở 375px và 1280px, cả sáng và tối, với trang có thay đổi.
