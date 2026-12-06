@@ -2892,5 +2892,1570 @@
       }
     ],
     "source": "ai"
+  },
+  {
+    "id": "ccao-f-ai-355",
+    "cert": "CCAO-F",
+    "domain": "config-knowledge",
+    "skill": "config-lifecycle",
+    "type": "single",
+    "stem": {
+      "en": "A support team's Project drafted accurate warranty replies for months. Recently, replies cite a two-year warranty, although the company changed it to three years. Both the old and new warranty policies are in the Project knowledge. What is the most effective fix?",
+      "vi": "Project của một nhóm hỗ trợ soạn thư trả lời bảo hành chính xác trong nhiều tháng. Gần đây, thư trả lời ghi bảo hành hai năm, dù công ty đã đổi thành ba năm. Cả chính sách bảo hành cũ và mới đều nằm trong knowledge của Project. Cách sửa hiệu quả nhất là gì?"
+    },
+    "options": [
+      {
+        "key": "A",
+        "en": "Add a line to the instructions telling Claude to always prefer the newest document.",
+        "vi": "Thêm một dòng vào instructions bảo Claude luôn ưu tiên tài liệu mới nhất.",
+        "why": "Sai. Tệp cũ vẫn còn nên vẫn có thể được dùng; sửa ở instructions là sai tầng."
+      },
+      {
+        "key": "B",
+        "en": "Remove the outdated policy from the knowledge and test the Project with sample warranty questions.",
+        "vi": "Gỡ chính sách cũ khỏi knowledge và thử Project với các câu hỏi bảo hành mẫu.",
+        "why": "Đúng. Lớp gây lỗi là knowledge; gỡ tệp cũ là sửa tận gốc, rồi thử lại để xác nhận."
+      },
+      {
+        "key": "C",
+        "en": "Create a new Project from scratch with only the new policy and the old instructions. The new Project can then be shared with the whole support team.",
+        "vi": "Tạo Project mới từ đầu chỉ với chính sách mới và instructions cũ. Sau đó có thể chia sẻ Project mới cho cả nhóm hỗ trợ.",
+        "why": "Sai. Bỏ cấu hình đang tốt trong khi chỉ một tệp gây lỗi."
+      },
+      {
+        "key": "D",
+        "en": "Switch to a more capable model so Claude can tell which policy is current.",
+        "vi": "Đổi sang model mạnh hơn để Claude phân biệt được chính sách nào đang hiệu lực.",
+        "why": "Sai. Thông tin mâu thuẫn trong knowledge không phải vấn đề năng lực model."
+      }
+    ],
+    "answer": [
+      "B"
+    ],
+    "keywords": [
+      {
+        "stem": "Both the old and new warranty policies",
+        "option": "Remove the outdated policy"
+      }
+    ],
+    "tip": "Knowledge có cả bản cũ và mới thì gỡ bản cũ, đừng thêm chỉ dẫn để đè.",
+    "asks": "Tìm và sửa lớp knowledge gây lỗi.",
+    "lessonRef": "projects-skills/config-lifecycle",
+    "trapTags": [
+      "wrong-layer",
+      "model-mismatch"
+    ],
+    "sources": [
+      {
+        "title": "CCAO-F Exam Guide v1.1",
+        "url": "https://cc.sj-cdn.net/instructor/6nizmqk8tpzpfjvt6qmmav7rh/public/1794946609/Claude_Certified_Associate_-_Foundations_Exam_Guide_Updated_Dec_7.pdf"
+      },
+      {
+        "title": "How can I create and manage projects?",
+        "url": "https://support.claude.com/en/articles/9519177-how-can-i-create-and-manage-projects"
+      }
+    ],
+    "source": "ai"
+  },
+  {
+    "id": "ccao-f-ai-356",
+    "cert": "CCAO-F",
+    "domain": "config-knowledge",
+    "skill": "config-lifecycle",
+    "type": "single",
+    "stem": {
+      "en": "A team's weekly status reports, produced with a shared Skill, suddenly changed their section order. Nothing else in the Project changed. The Skill's creator updated it the same day. What should the team check first?",
+      "vi": "Báo cáo tình hình hằng tuần của một nhóm, làm bằng một Skill được chia sẻ, bỗng đổi thứ tự các mục. Không có gì khác trong Project thay đổi. Người tạo Skill đã cập nhật nó cùng ngày. Nhóm nên kiểm gì trước?"
+    },
+    "options": [
+      {
+        "key": "A",
+        "en": "The Project instructions, in case someone edited them without telling the team. That would explain why the change appeared without warning.",
+        "vi": "Project instructions, phòng khi ai đó sửa mà không báo nhóm. Điều đó giải thích vì sao thay đổi xuất hiện không báo trước.",
+        "why": "Sai. Đề nói không có gì khác thay đổi; dấu hiệu trùng thời điểm chỉ vào Skill."
+      },
+      {
+        "key": "B",
+        "en": "Claude's memory, which may have learned a new preference from recent chats.",
+        "vi": "Memory của Claude, có thể đã học sở thích mới từ các chat gần đây.",
+        "why": "Sai. Thay đổi đột ngột trùng ngày cập nhật Skill khiến Skill là nghi vấn đầu tiên."
+      },
+      {
+        "key": "C",
+        "en": "The model setting, since a different model may order sections differently.",
+        "vi": "Thiết lập model, vì model khác có thể sắp mục khác.",
+        "why": "Sai. Không có dấu hiệu model thay đổi."
+      },
+      {
+        "key": "D",
+        "en": "The Skill's latest version, since shared Skills update for recipients when the creator edits them.",
+        "vi": "Phiên bản mới nhất của Skill, vì Skill được chia sẻ tự cập nhật cho người nhận khi người tạo sửa.",
+        "why": "Đúng. Output đổi cùng lúc với lần cập nhật Skill chỉ ra đúng lớp cần xem."
+      }
+    ],
+    "answer": [
+      "D"
+    ],
+    "keywords": [
+      {
+        "stem": "updated it the same day",
+        "option": "shared Skills update"
+      }
+    ],
+    "tip": "Output đổi trùng lúc Skill được cập nhật thì kiểm phiên bản Skill trước.",
+    "asks": "Quy lỗi cho đúng lớp Skill.",
+    "lessonRef": "projects-skills/config-lifecycle",
+    "trapTags": [
+      "wrong-layer",
+      "plausible-but-unrelated"
+    ],
+    "sources": [
+      {
+        "title": "CCAO-F Exam Guide v1.1",
+        "url": "https://cc.sj-cdn.net/instructor/6nizmqk8tpzpfjvt6qmmav7rh/public/1794946609/Claude_Certified_Associate_-_Foundations_Exam_Guide_Updated_Dec_7.pdf"
+      },
+      {
+        "title": "Use Skills in Claude",
+        "url": "https://support.claude.com/en/articles/12512180-use-skills-in-claude"
+      }
+    ],
+    "source": "ai"
+  },
+  {
+    "id": "ccao-f-ai-357",
+    "cert": "CCAO-F",
+    "domain": "config-knowledge",
+    "skill": "config-lifecycle",
+    "type": "single",
+    "stem": {
+      "en": "A consultant's Project for one client keeps referring to the client's former CEO, who left three months ago. The knowledge files were updated with the new leadership team. What layer should the consultant check next?",
+      "vi": "Project của một tư vấn viên cho một khách hàng cứ nhắc tới CEO cũ của khách, người đã rời đi ba tháng trước. Các tệp knowledge đã được cập nhật đội ngũ lãnh đạo mới. Tư vấn viên nên kiểm lớp nào tiếp theo?"
+    },
+    "options": [
+      {
+        "key": "A",
+        "en": "The Project's memory, then edit or delete the outdated entry about the CEO.",
+        "vi": "Memory của Project, rồi sửa hoặc xoá mục đã lỗi thời về CEO.",
+        "why": "Đúng. Knowledge đã mới thì memory tích luỹ là lớp còn lại có thể giữ thông tin cũ; xem, sửa hoặc xoá được."
+      },
+      {
+        "key": "B",
+        "en": "The client's website, since Claude may be reading old pages through web search.",
+        "vi": "Trang web của khách, vì Claude có thể đang đọc trang cũ qua web search.",
+        "why": "Sai. Có thể xảy ra nhưng không phải lớp cấu hình của Project cần kiểm trước."
+      },
+      {
+        "key": "C",
+        "en": "The model choice, because a newer model would know about the leadership change.",
+        "vi": "Lựa chọn model, vì model mới hơn sẽ biết về thay đổi lãnh đạo.",
+        "why": "Sai. Model không biết thông tin riêng của khách; lỗi nằm ở lớp cấu hình."
+      },
+      {
+        "key": "D",
+        "en": "Nothing; she should mention the new CEO in every prompt from now on.",
+        "vi": "Không cần; từ giờ cô nên nhắc CEO mới trong mọi prompt.",
+        "why": "Sai. Lách lỗi mà không sửa lớp đang giữ thông tin sai."
+      }
+    ],
+    "answer": [
+      "A"
+    ],
+    "keywords": [
+      {
+        "stem": "knowledge files were updated",
+        "option": "The Project's memory"
+      }
+    ],
+    "tip": "Knowledge đã mới mà vẫn ra thông tin cũ thì xem memory của Project.",
+    "asks": "Tìm lớp memory gây lỗi.",
+    "lessonRef": "projects-skills/config-lifecycle",
+    "trapTags": [
+      "wrong-layer",
+      "partial-fix"
+    ],
+    "sources": [
+      {
+        "title": "CCAO-F Exam Guide v1.1",
+        "url": "https://cc.sj-cdn.net/instructor/6nizmqk8tpzpfjvt6qmmav7rh/public/1794946609/Claude_Certified_Associate_-_Foundations_Exam_Guide_Updated_Dec_7.pdf"
+      },
+      {
+        "title": "Use chat search and memory",
+        "url": "https://support.claude.com/en/articles/11817273-use-claude-s-chat-search-and-memory-to-build-on-previous-context"
+      }
+    ],
+    "source": "ai"
+  },
+  {
+    "id": "ccao-f-ai-358",
+    "cert": "CCAO-F",
+    "domain": "config-knowledge",
+    "skill": "config-lifecycle",
+    "type": "single",
+    "stem": {
+      "en": "A finance team's Project instructions say to report \"gross margin\" in every monthly summary. The team renamed the metric to \"contribution margin\" last quarter. Summaries still use the old term and calculation. What is the right fix?",
+      "vi": "Project instructions của một nhóm tài chính yêu cầu báo cáo \"gross margin\" trong mọi bản tóm tắt hằng tháng. Quý trước nhóm đổi chỉ số thành \"contribution margin\". Các bản tóm tắt vẫn dùng tên và cách tính cũ. Cách sửa đúng là gì?"
+    },
+    "options": [
+      {
+        "key": "A",
+        "en": "Upload a memo about the renamed metric to the knowledge so Claude can find it.",
+        "vi": "Tải một bản ghi nhớ về chỉ số đổi tên vào knowledge để Claude tìm thấy.",
+        "why": "Sai. Instructions vẫn yêu cầu chỉ số cũ; thêm tài liệu tạo mâu thuẫn chứ không sửa gốc."
+      },
+      {
+        "key": "B",
+        "en": "Tell Claude about the new metric at the start of each chat in the Project. This avoids changing a setup that has worked for months.",
+        "vi": "Nói với Claude về chỉ số mới ở đầu mỗi chat trong Project. Cách này tránh sửa một cấu hình đã chạy tốt nhiều tháng.",
+        "why": "Sai. Phải nhắc lại mãi và vẫn mâu thuẫn với instructions."
+      },
+      {
+        "key": "C",
+        "en": "Update the Project instructions to the new metric name and definition, then test a sample summary.",
+        "vi": "Cập nhật Project instructions theo tên và định nghĩa chỉ số mới, rồi thử một bản tóm tắt mẫu.",
+        "why": "Đúng. Lớp gây lỗi là instructions lỗi thời; sửa đúng lớp và thử lại."
+      },
+      {
+        "key": "D",
+        "en": "Rebuild the Project with new knowledge files and keep the instructions as they are.",
+        "vi": "Dựng lại Project với tệp knowledge mới và giữ nguyên instructions.",
+        "why": "Sai. Đổi sai lớp và bỏ đúng lớp cần sửa."
+      }
+    ],
+    "answer": [
+      "C"
+    ],
+    "keywords": [
+      {
+        "stem": "Project instructions say",
+        "option": "Update the Project instructions"
+      }
+    ],
+    "tip": "Quy tắc cũ nằm trong instructions thì sửa instructions, không thêm tài liệu để đè.",
+    "asks": "Sửa lớp instructions lỗi thời.",
+    "lessonRef": "projects-skills/config-lifecycle",
+    "trapTags": [
+      "wrong-layer",
+      "partial-fix"
+    ],
+    "sources": [
+      {
+        "title": "CCAO-F Exam Guide v1.1",
+        "url": "https://cc.sj-cdn.net/instructor/6nizmqk8tpzpfjvt6qmmav7rh/public/1794946609/Claude_Certified_Associate_-_Foundations_Exam_Guide_Updated_Dec_7.pdf"
+      },
+      {
+        "title": "How can I create and manage projects?",
+        "url": "https://support.claude.com/en/articles/9519177-how-can-i-create-and-manage-projects"
+      }
+    ],
+    "source": "ai"
+  },
+  {
+    "id": "ccao-f-ai-359",
+    "cert": "CCAO-F",
+    "domain": "config-knowledge",
+    "skill": "config-lifecycle",
+    "type": "single",
+    "stem": {
+      "en": "A Project for drafting grant reports has degraded: outputs are less accurate, and the owner suspects several causes. Which approach best identifies the responsible layer?",
+      "vi": "Một Project soạn báo cáo tài trợ đã kém đi: output kém chính xác hơn, và người phụ trách nghi có vài nguyên nhân. Cách nào giúp xác định đúng lớp gây lỗi nhất?"
+    },
+    "options": [
+      {
+        "key": "A",
+        "en": "Rewrite the instructions, replace the knowledge, and clear memory at once, then compare.",
+        "vi": "Viết lại instructions, thay knowledge và xoá memory cùng lúc, rồi so sánh.",
+        "why": "Sai. Đổi mọi thứ cùng lúc thì không biết thay đổi nào có tác dụng."
+      },
+      {
+        "key": "B",
+        "en": "Change one layer at a time and rerun the same sample request after each change.",
+        "vi": "Đổi từng lớp một và chạy lại cùng một yêu cầu mẫu sau mỗi lần đổi.",
+        "why": "Đúng. Đổi từng lớp với cùng yêu cầu mẫu cho biết chính xác lớp nào gây lỗi."
+      },
+      {
+        "key": "C",
+        "en": "Ask Claude in the Project which of its settings is causing the problem.",
+        "vi": "Hỏi Claude trong Project xem thiết lập nào của nó gây ra vấn đề.",
+        "why": "Sai. Claude không đánh giá được cấu hình của chính nó một cách đáng tin."
+      },
+      {
+        "key": "D",
+        "en": "Wait a few weeks to see whether the quality recovers on its own. Many configuration issues settle once the knowledge is re-indexed.",
+        "vi": "Chờ vài tuần xem chất lượng có tự hồi phục không. Nhiều lỗi cấu hình tự ổn sau khi knowledge được lập chỉ mục lại.",
+        "why": "Sai. Lỗi cấu hình không tự hết."
+      }
+    ],
+    "answer": [
+      "B"
+    ],
+    "keywords": [
+      {
+        "stem": "several causes",
+        "option": "one layer at a time"
+      }
+    ],
+    "tip": "Nhiều nghi vấn thì sửa từng lớp, thử lại cùng yêu cầu mẫu.",
+    "asks": "Cách tìm lớp gây lỗi có hệ thống.",
+    "lessonRef": "projects-skills/config-lifecycle",
+    "trapTags": [
+      "change-everything",
+      "ai-self-check"
+    ],
+    "sources": [
+      {
+        "title": "CCAO-F Exam Guide v1.1",
+        "url": "https://cc.sj-cdn.net/instructor/6nizmqk8tpzpfjvt6qmmav7rh/public/1794946609/Claude_Certified_Associate_-_Foundations_Exam_Guide_Updated_Dec_7.pdf"
+      },
+      {
+        "title": "How can I create and manage projects?",
+        "url": "https://support.claude.com/en/articles/9519177-how-can-i-create-and-manage-projects"
+      }
+    ],
+    "source": "ai"
+  },
+  {
+    "id": "ccao-f-ai-360",
+    "cert": "CCAO-F",
+    "domain": "config-knowledge",
+    "skill": "config-lifecycle",
+    "type": "multi",
+    "stem": {
+      "en": "An analyst uploaded the team's pricing sheet as a PDF to her private Project four months ago. The live sheet is a Google Doc that colleagues update weekly. Claude now quotes outdated prices. Which TWO actions address the cause? (Choose two.)",
+      "vi": "Bốn tháng trước, một chuyên viên tải bảng giá của nhóm dạng PDF vào Project riêng tư của mình. Bảng giá thật là một Google Doc đồng nghiệp cập nhật hằng tuần. Giờ Claude báo giá lỗi thời. HAI hành động nào giải quyết đúng nguyên nhân? (Chọn hai.)"
+    },
+    "options": [
+      {
+        "key": "A",
+        "en": "Remove the old PDF upload from the Project knowledge.",
+        "vi": "Gỡ tệp PDF cũ đã tải lên khỏi knowledge của Project.",
+        "why": "Đúng. Bản chụp cũ là nguồn gây báo giá sai."
+      },
+      {
+        "key": "B",
+        "en": "Add the live Google Doc to the Project through Drive so it syncs with the latest version.",
+        "vi": "Thêm Google Doc đang dùng vào Project qua Drive để nó đồng bộ bản mới nhất.",
+        "why": "Đúng. Với Project riêng tư, Google Doc thêm qua Drive tự đồng bộ bản mới nhất."
+      },
+      {
+        "key": "C",
+        "en": "Ask Claude to double-check prices against its general knowledge.",
+        "vi": "Nhờ Claude kiểm lại giá dựa trên hiểu biết chung của nó.",
+        "why": "Sai. Claude không biết giá nội bộ; kiến thức chung không phải nguồn đúng."
+      },
+      {
+        "key": "D",
+        "en": "Increase the effort level so Claude reads the PDF more carefully.",
+        "vi": "Tăng mức effort để Claude đọc PDF kỹ hơn.",
+        "why": "Sai. Đọc kỹ một bản cũ vẫn cho giá cũ."
+      }
+    ],
+    "answer": [
+      "A",
+      "B"
+    ],
+    "keywords": [
+      {
+        "stem": "uploaded the team's pricing sheet as a PDF",
+        "option": "Remove the old PDF upload"
+      },
+      {
+        "stem": "colleagues update weekly",
+        "option": "syncs with the latest version"
+      }
+    ],
+    "tip": "Tệp tải lên là bản chụp; nguồn thay đổi thường xuyên thì dùng bản đồng bộ.",
+    "asks": "Sửa knowledge lỗi thời do tệp tải lên.",
+    "lessonRef": "projects-skills/config-lifecycle",
+    "trapTags": [
+      "wrong-layer",
+      "ai-self-check"
+    ],
+    "sources": [
+      {
+        "title": "CCAO-F Exam Guide v1.1",
+        "url": "https://cc.sj-cdn.net/instructor/6nizmqk8tpzpfjvt6qmmav7rh/public/1794946609/Claude_Certified_Associate_-_Foundations_Exam_Guide_Updated_Dec_7.pdf"
+      },
+      {
+        "title": "Use Google Workspace connectors",
+        "url": "https://support.claude.com/en/articles/10166901-use-google-workspace-connectors"
+      }
+    ],
+    "source": "ai"
+  },
+  {
+    "id": "ccao-f-ai-361",
+    "cert": "CCAO-F",
+    "domain": "config-knowledge",
+    "skill": "config-lifecycle",
+    "type": "single",
+    "stem": {
+      "en": "A shared HR Project answered leave questions well for a year. After a policy change, an HR coordinator replaced the leave policy file but answers are still sometimes wrong. She finds the Project instructions quote the old number of leave days. What does this show?",
+      "vi": "Một Project nhân sự dùng chung trả lời tốt câu hỏi về nghỉ phép suốt một năm. Sau khi đổi chính sách, điều phối viên nhân sự đã thay tệp chính sách nghỉ phép nhưng câu trả lời đôi khi vẫn sai. Cô phát hiện Project instructions trích số ngày nghỉ cũ. Điều này cho thấy gì?"
+    },
+    "options": [
+      {
+        "key": "A",
+        "en": "The model is unreliable for HR questions and should not be used for them.",
+        "vi": "Model không đáng tin cho câu hỏi nhân sự và không nên dùng cho việc đó.",
+        "why": "Sai. Lỗi đến từ cấu hình, không phải từ việc dùng Claude cho nhân sự."
+      },
+      {
+        "key": "B",
+        "en": "Replacing the knowledge file was the wrong step and should be undone.",
+        "vi": "Thay tệp knowledge là bước sai và nên hoàn tác.",
+        "why": "Sai. Thay tệp là đúng; chỉ là chưa đủ."
+      },
+      {
+        "key": "C",
+        "en": "Degradation can sit in more than one layer; both the knowledge and the instructions needed updating.",
+        "vi": "Lỗi có thể nằm ở nhiều lớp; cả knowledge lẫn instructions đều cần cập nhật.",
+        "why": "Đúng. Khi quy tắc đổi, mọi lớp có chứa quy tắc đó đều phải được cập nhật."
+      },
+      {
+        "key": "D",
+        "en": "Claude's memory overrides both instructions and knowledge, so memory must be reset. Claude may be ignoring the newer rules because there are too many of them.",
+        "vi": "Memory của Claude đè lên cả instructions và knowledge, nên phải đặt lại memory. Có thể Claude đang bỏ qua quy tắc mới vì có quá nhiều quy tắc.",
+        "why": "Sai. Đề đã chỉ ra lớp gây lỗi là instructions; đặt lại toàn bộ memory là quá tay."
+      }
+    ],
+    "answer": [
+      "C"
+    ],
+    "keywords": [
+      {
+        "stem": "instructions quote the old number",
+        "option": "both the knowledge and the instructions"
+      }
+    ],
+    "tip": "Quy tắc đổi thì rà mọi lớp có chứa nó: knowledge, instructions, Skill, memory.",
+    "asks": "Nhận ra lỗi nằm ở nhiều lớp.",
+    "lessonRef": "projects-skills/config-lifecycle",
+    "trapTags": [
+      "partial-fix",
+      "change-everything"
+    ],
+    "sources": [
+      {
+        "title": "CCAO-F Exam Guide v1.1",
+        "url": "https://cc.sj-cdn.net/instructor/6nizmqk8tpzpfjvt6qmmav7rh/public/1794946609/Claude_Certified_Associate_-_Foundations_Exam_Guide_Updated_Dec_7.pdf"
+      },
+      {
+        "title": "How can I create and manage projects?",
+        "url": "https://support.claude.com/en/articles/9519177-how-can-i-create-and-manage-projects"
+      }
+    ],
+    "source": "ai"
+  },
+  {
+    "id": "ccao-f-ai-362",
+    "cert": "CCAO-F",
+    "domain": "config-knowledge",
+    "skill": "config-lifecycle",
+    "type": "single",
+    "stem": {
+      "en": "An organization published a report-formatting Skill to its library after review. The creator submits an updated version. While the update waits for approval, what version do colleagues who installed the Skill use?",
+      "vi": "Một tổ chức đã công bố Skill định dạng báo cáo vào thư viện sau khi duyệt. Người tạo gửi một phiên bản cập nhật. Trong lúc bản cập nhật chờ duyệt, các đồng nghiệp đã cài Skill dùng phiên bản nào?"
+    },
+    "options": [
+      {
+        "key": "A",
+        "en": "The new version, because published Skills update automatically for everyone.",
+        "vi": "Phiên bản mới, vì Skill đã công bố tự cập nhật cho mọi người.",
+        "why": "Sai. Skill công bố cho tổ chức giữ bản đã duyệt cho tới khi bản mới được duyệt."
+      },
+      {
+        "key": "B",
+        "en": "The approved version, until the update is approved.",
+        "vi": "Phiên bản đã duyệt, cho tới khi bản cập nhật được duyệt.",
+        "why": "Đúng. Mọi người dùng Skill công bố được giữ ở bản đã duyệt cho tới khi bản cập nhật qua duyệt."
+      },
+      {
+        "key": "C",
+        "en": "Neither; the Skill is disabled for everyone until the review finishes.",
+        "vi": "Không bản nào; Skill bị tắt với mọi người tới khi duyệt xong.",
+        "why": "Sai. Skill không bị tắt trong lúc chờ duyệt bản mới."
+      },
+      {
+        "key": "D",
+        "en": "Whichever version each colleague chooses in their own settings.",
+        "vi": "Phiên bản mỗi đồng nghiệp tự chọn trong thiết lập của mình.",
+        "why": "Sai. Người dùng không tự chọn giữa bản đã duyệt và bản đang chờ."
+      }
+    ],
+    "answer": [
+      "B"
+    ],
+    "keywords": [
+      {
+        "stem": "waits for approval",
+        "option": "until the update is approved"
+      }
+    ],
+    "tip": "Skill công bố cho tổ chức: mọi người ở bản đã duyệt tới khi bản mới được duyệt.",
+    "asks": "Hiểu cách phiên bản Skill công bố hoạt động.",
+    "lessonRef": "projects-skills/config-lifecycle",
+    "trapTags": [
+      "plausible-but-unrelated"
+    ],
+    "sources": [
+      {
+        "title": "CCAO-F Exam Guide v1.1",
+        "url": "https://cc.sj-cdn.net/instructor/6nizmqk8tpzpfjvt6qmmav7rh/public/1794946609/Claude_Certified_Associate_-_Foundations_Exam_Guide_Updated_Dec_7.pdf"
+      },
+      {
+        "title": "Use Skills in Claude",
+        "url": "https://support.claude.com/en/articles/12512180-use-skills-in-claude"
+      }
+    ],
+    "source": "ai"
+  },
+  {
+    "id": "ccao-f-ai-363",
+    "cert": "CCAO-F",
+    "domain": "config-knowledge",
+    "skill": "config-lifecycle",
+    "type": "single",
+    "stem": {
+      "en": "A team lead wants to prevent their long-running Projects from quietly degrading. Which practice is most effective?",
+      "vi": "Một trưởng nhóm muốn tránh việc các Project dùng lâu dài âm thầm kém đi. Thực hành nào hiệu quả nhất?"
+    },
+    "options": [
+      {
+        "key": "A",
+        "en": "Schedule regular reviews of instructions, knowledge freshness, Skill versions, and memory, with a set of sample requests to rerun.",
+        "vi": "Lên lịch rà soát định kỳ instructions, độ mới của knowledge, phiên bản Skill và memory, kèm bộ yêu cầu mẫu để chạy lại.",
+        "why": "Đúng. Rà soát định kỳ theo từng lớp với yêu cầu mẫu bắt được sự kém đi trước khi người dùng gặp."
+      },
+      {
+        "key": "B",
+        "en": "Recreate every Project from scratch every quarter.",
+        "vi": "Tạo lại mọi Project từ đầu mỗi quý.",
+        "why": "Sai. Tốn công và bỏ cấu hình đang tốt mà không tìm nguyên nhân."
+      },
+      {
+        "key": "C",
+        "en": "Turn off memory in all Projects so nothing accumulates. This avoids having to manage memory entries one by one.",
+        "vi": "Tắt memory ở mọi Project để không có gì tích luỹ. Cách này tránh phải quản lý từng mục memory.",
+        "why": "Sai. Chỉ xử lý một lớp và bỏ lợi ích của memory."
+      },
+      {
+        "key": "D",
+        "en": "Wait for users to complain before investigating, since most Projects never degrade.",
+        "vi": "Đợi người dùng phàn nàn rồi mới điều tra, vì phần lớn Project không bao giờ kém đi.",
+        "why": "Sai. Kém đi thường không báo lỗi; chờ phàn nàn là để output sai lọt ra."
+      }
+    ],
+    "answer": [
+      "A"
+    ],
+    "keywords": [
+      {
+        "stem": "quietly degrading",
+        "option": "Schedule regular reviews"
+      }
+    ],
+    "tip": "Phòng kém đi: rà định kỳ cả bốn lớp với bộ yêu cầu mẫu.",
+    "asks": "Ngăn cấu hình kém đi theo thời gian.",
+    "lessonRef": "projects-skills/config-lifecycle",
+    "trapTags": [
+      "overengineering",
+      "partial-fix"
+    ],
+    "sources": [
+      {
+        "title": "CCAO-F Exam Guide v1.1",
+        "url": "https://cc.sj-cdn.net/instructor/6nizmqk8tpzpfjvt6qmmav7rh/public/1794946609/Claude_Certified_Associate_-_Foundations_Exam_Guide_Updated_Dec_7.pdf"
+      },
+      {
+        "title": "How can I create and manage projects?",
+        "url": "https://support.claude.com/en/articles/9519177-how-can-i-create-and-manage-projects"
+      }
+    ],
+    "source": "ai"
+  },
+  {
+    "id": "ccao-f-ai-364",
+    "cert": "CCAO-F",
+    "domain": "config-knowledge",
+    "skill": "config-lifecycle",
+    "type": "single",
+    "stem": {
+      "en": "A Project's knowledge has grown to include drafts, duplicates, and outdated reference files over two years. Answers have become inconsistent. What is the most appropriate action?",
+      "vi": "Qua hai năm, knowledge của một Project đã có thêm bản nháp, tệp trùng và tài liệu tham khảo lỗi thời. Câu trả lời trở nên không nhất quán. Hành động phù hợp nhất là gì?"
+    },
+    "options": [
+      {
+        "key": "A",
+        "en": "Add more recent files so the current information outweighs the old.",
+        "vi": "Thêm tệp mới hơn để thông tin hiện hành áp đảo thông tin cũ.",
+        "why": "Sai. Thêm tệp làm knowledge càng nhiễu."
+      },
+      {
+        "key": "B",
+        "en": "Instruct Claude to ignore any file that looks like a draft or duplicate. Claude can usually work out which files are current if it is told what to look for.",
+        "vi": "Dặn Claude bỏ qua tệp nào trông giống bản nháp hay bản trùng. Claude thường tự xác định được tệp nào hiện hành nếu được dặn cần tìm gì.",
+        "why": "Sai. Claude phải đoán tệp nào là nháp; gỡ tận gốc chắc chắn hơn."
+      },
+      {
+        "key": "C",
+        "en": "Curate the knowledge: remove drafts, duplicates, and superseded files, keeping one current version of each.",
+        "vi": "Chọn lọc lại knowledge: gỡ bản nháp, tệp trùng và tệp đã bị thay thế, giữ một bản hiện hành cho mỗi tài liệu.",
+        "why": "Đúng. Knowledge gọn, mới, đúng việc là cách giữ câu trả lời nhất quán."
+      },
+      {
+        "key": "D",
+        "en": "Move the Project to a higher plan so it can hold more files.",
+        "vi": "Chuyển Project lên gói cao hơn để chứa được nhiều tệp hơn.",
+        "why": "Sai. Vấn đề là chất lượng knowledge, không phải dung lượng."
+      }
+    ],
+    "answer": [
+      "C"
+    ],
+    "keywords": [
+      {
+        "stem": "drafts, duplicates",
+        "option": "remove drafts, duplicates"
+      }
+    ],
+    "tip": "Knowledge nhiễu thì chọn lọc lại, giữ một bản hiện hành cho mỗi tài liệu.",
+    "asks": "Khôi phục chất lượng bằng chọn lọc knowledge.",
+    "lessonRef": "projects-skills/config-lifecycle",
+    "trapTags": [
+      "wrong-layer",
+      "partial-fix"
+    ],
+    "sources": [
+      {
+        "title": "CCAO-F Exam Guide v1.1",
+        "url": "https://cc.sj-cdn.net/instructor/6nizmqk8tpzpfjvt6qmmav7rh/public/1794946609/Claude_Certified_Associate_-_Foundations_Exam_Guide_Updated_Dec_7.pdf"
+      },
+      {
+        "title": "How can I create and manage projects?",
+        "url": "https://support.claude.com/en/articles/9519177-how-can-i-create-and-manage-projects"
+      }
+    ],
+    "source": "ai"
+  },
+  {
+    "id": "ccao-f-ai-365",
+    "cert": "CCAO-F",
+    "domain": "config-knowledge",
+    "skill": "config-lifecycle",
+    "type": "single",
+    "stem": {
+      "en": "A sales manager notices that, in one Project, Claude keeps assuming she manages the western region, which was true last year. In her other Projects this does not happen. Where is the outdated detail most likely stored?",
+      "vi": "Một quản lý kinh doanh thấy trong một Project, Claude cứ cho rằng cô phụ trách khu vực phía tây, điều chỉ đúng năm ngoái. Ở các Project khác thì không. Chi tiết lỗi thời nhiều khả năng được lưu ở đâu?"
+    },
+    "options": [
+      {
+        "key": "A",
+        "en": "In Claude's training data, which includes her past role. The detail was likely learned when the model was last updated.",
+        "vi": "Trong dữ liệu huấn luyện của Claude, có chứa vai trò cũ của cô. Chi tiết đó có lẽ được học khi model được cập nhật lần gần nhất.",
+        "why": "Sai. Dữ liệu huấn luyện không chứa thông tin riêng về công việc của cô."
+      },
+      {
+        "key": "B",
+        "en": "In her personal preferences, which apply to all chats.",
+        "vi": "Trong personal preferences, áp dụng cho mọi chat.",
+        "why": "Sai. Nếu ở đó thì lỗi xuất hiện ở mọi Project."
+      },
+      {
+        "key": "C",
+        "en": "In a connector, which pulls her role from the company directory.",
+        "vi": "Trong một connector lấy vai trò của cô từ danh bạ công ty.",
+        "why": "Sai. Không có dấu hiệu connector; và lỗi chỉ ở một Project."
+      },
+      {
+        "key": "D",
+        "en": "In that Project's memory, since each Project keeps its own memory.",
+        "vi": "Trong memory của Project đó, vì mỗi Project có memory riêng.",
+        "why": "Đúng. Lỗi chỉ xuất hiện trong một Project chỉ ra memory riêng của Project đó."
+      }
+    ],
+    "answer": [
+      "D"
+    ],
+    "keywords": [
+      {
+        "stem": "In her other Projects this does not happen",
+        "option": "each Project keeps its own memory"
+      }
+    ],
+    "tip": "Lỗi chỉ ở một Project thì nghĩ tới memory riêng của Project đó.",
+    "asks": "Xác định nơi lưu thông tin cũ theo phạm vi memory.",
+    "lessonRef": "projects-skills/config-lifecycle",
+    "trapTags": [
+      "wrong-layer",
+      "plausible-but-unrelated"
+    ],
+    "sources": [
+      {
+        "title": "CCAO-F Exam Guide v1.1",
+        "url": "https://cc.sj-cdn.net/instructor/6nizmqk8tpzpfjvt6qmmav7rh/public/1794946609/Claude_Certified_Associate_-_Foundations_Exam_Guide_Updated_Dec_7.pdf"
+      },
+      {
+        "title": "Use chat search and memory",
+        "url": "https://support.claude.com/en/articles/11817273-use-claude-s-chat-search-and-memory-to-build-on-previous-context"
+      }
+    ],
+    "source": "ai"
+  },
+  {
+    "id": "ccao-f-ai-366",
+    "cert": "CCAO-F",
+    "domain": "config-knowledge",
+    "skill": "config-lifecycle",
+    "type": "single",
+    "stem": {
+      "en": "A Project's output quality dropped right after a teammate added a 200-page industry report to the knowledge. Answers now mix general industry figures with the company's own figures. What is the best response?",
+      "vi": "Chất lượng output của một Project giảm ngay sau khi một đồng nghiệp thêm báo cáo ngành 200 trang vào knowledge. Câu trả lời giờ trộn số liệu chung của ngành với số liệu riêng của công ty. Cách xử lý tốt nhất là gì?"
+    },
+    "options": [
+      {
+        "key": "A",
+        "en": "Remove the report or move it to a separate Project, then rerun sample questions.",
+        "vi": "Gỡ báo cáo hoặc chuyển sang Project riêng, rồi chạy lại câu hỏi mẫu.",
+        "why": "Đúng. Thay đổi gần nhất trùng lúc chất lượng giảm; gỡ nguồn nhiễu và kiểm lại."
+      },
+      {
+        "key": "B",
+        "en": "Tell Claude in every prompt to use only company figures.",
+        "vi": "Dặn Claude trong mọi prompt chỉ dùng số liệu công ty.",
+        "why": "Sai. Lách lỗi thay vì sửa nguồn nhiễu."
+      },
+      {
+        "key": "C",
+        "en": "Upgrade to a more capable model that can separate the two kinds of figures more reliably on its own.",
+        "vi": "Nâng cấp lên model mạnh hơn có thể tự tách hai loại số liệu đáng tin hơn.",
+        "why": "Sai. Sửa sai tầng; knowledge mới là nguyên nhân."
+      },
+      {
+        "key": "D",
+        "en": "Delete all knowledge and start over with only the instructions.",
+        "vi": "Xoá hết knowledge và làm lại chỉ với instructions.",
+        "why": "Sai. Quá tay; chỉ một tệp gây lỗi."
+      }
+    ],
+    "answer": [
+      "A"
+    ],
+    "keywords": [
+      {
+        "stem": "right after a teammate added",
+        "option": "Remove the report"
+      }
+    ],
+    "tip": "Chất lượng giảm ngay sau một thay đổi thì xem lại đúng thay đổi đó trước.",
+    "asks": "Quy lỗi cho thay đổi gần nhất ở lớp knowledge.",
+    "lessonRef": "projects-skills/config-lifecycle",
+    "trapTags": [
+      "model-mismatch",
+      "change-everything"
+    ],
+    "sources": [
+      {
+        "title": "CCAO-F Exam Guide v1.1",
+        "url": "https://cc.sj-cdn.net/instructor/6nizmqk8tpzpfjvt6qmmav7rh/public/1794946609/Claude_Certified_Associate_-_Foundations_Exam_Guide_Updated_Dec_7.pdf"
+      },
+      {
+        "title": "How can I create and manage projects?",
+        "url": "https://support.claude.com/en/articles/9519177-how-can-i-create-and-manage-projects"
+      }
+    ],
+    "source": "ai"
+  },
+  {
+    "id": "ccao-f-ai-367",
+    "cert": "CCAO-F",
+    "domain": "config-knowledge",
+    "skill": "connector-knowledge",
+    "type": "single",
+    "stem": {
+      "en": "A project coordinator needs Claude to reference the team's delivery schedule, a Google Doc that changes daily, in her private Project. What is the best way to add it?",
+      "vi": "Một điều phối viên dự án cần Claude tham chiếu lịch giao hàng của nhóm, một Google Doc thay đổi hằng ngày, trong Project riêng tư của cô. Cách thêm tốt nhất là gì?"
+    },
+    "options": [
+      {
+        "key": "A",
+        "en": "Download the Doc as a PDF each morning and upload it to the Project.",
+        "vi": "Mỗi sáng tải Doc về dạng PDF và tải lên Project.",
+        "why": "Sai. Tốn công và dễ quên; vẫn là bản chụp."
+      },
+      {
+        "key": "B",
+        "en": "Add the Google Doc to the Project's files through Drive so it syncs with the latest version.",
+        "vi": "Thêm Google Doc vào tệp của Project qua Drive để nó đồng bộ bản mới nhất.",
+        "why": "Đúng. Google Doc thêm qua Drive vào Project riêng tư luôn dùng bản mới nhất."
+      },
+      {
+        "key": "C",
+        "en": "Copy the schedule into the Project instructions and edit the instructions daily.",
+        "vi": "Chép lịch vào Project instructions và sửa instructions hằng ngày.",
+        "why": "Sai. Instructions dành cho quy tắc ổn định, không phải dữ liệu thay đổi hằng ngày."
+      },
+      {
+        "key": "D",
+        "en": "Ask Claude to remember the schedule using memory.",
+        "vi": "Nhờ Claude nhớ lịch bằng memory.",
+        "why": "Sai. Memory không đồng bộ với tài liệu đang thay đổi."
+      }
+    ],
+    "answer": [
+      "B"
+    ],
+    "keywords": [
+      {
+        "stem": "changes daily",
+        "option": "syncs with the latest version"
+      }
+    ],
+    "tip": "Nguồn thay đổi thường xuyên thì dùng bản đồng bộ, không tải lên bản chụp.",
+    "asks": "Chọn giữa tải lên và connector cho nguồn hay thay đổi.",
+    "lessonRef": "features/connectors",
+    "trapTags": [
+      "wrong-feature",
+      "partial-fix"
+    ],
+    "sources": [
+      {
+        "title": "CCAO-F Exam Guide v1.1",
+        "url": "https://cc.sj-cdn.net/instructor/6nizmqk8tpzpfjvt6qmmav7rh/public/1794946609/Claude_Certified_Associate_-_Foundations_Exam_Guide_Updated_Dec_7.pdf"
+      },
+      {
+        "title": "Use Google Workspace connectors",
+        "url": "https://support.claude.com/en/articles/10166901-use-google-workspace-connectors"
+      },
+      {
+        "title": "Upload files to Claude",
+        "url": "https://support.claude.com/en/articles/8241126-upload-files-to-claude"
+      }
+    ],
+    "source": "ai"
+  },
+  {
+    "id": "ccao-f-ai-368",
+    "cert": "CCAO-F",
+    "domain": "config-knowledge",
+    "skill": "connector-knowledge",
+    "type": "single",
+    "stem": {
+      "en": "A team wants its shared Project to use a Google Doc of style rules that the communications department updates. The Drive option is not available when adding files to their shared Project. What should they do?",
+      "vi": "Một nhóm muốn Project dùng chung của họ dùng một Google Doc quy tắc văn phong do phòng truyền thông cập nhật. Khi thêm tệp vào Project dùng chung, tuỳ chọn Drive không có. Họ nên làm gì?"
+    },
+    "options": [
+      {
+        "key": "A",
+        "en": "Conclude that shared Projects cannot use the style rules at all. A dated file each day also gives a history of past schedules.",
+        "vi": "Kết luận rằng Project dùng chung hoàn toàn không dùng được quy tắc văn phong. Mỗi ngày một tệp có ngày còn cho lịch sử các lịch cũ.",
+        "why": "Sai. Vẫn dùng được bằng tệp tải lên; chỉ là không tự đồng bộ."
+      },
+      {
+        "key": "B",
+        "en": "Make the Project private so the Drive option appears, even though teammates need it.",
+        "vi": "Chuyển Project thành riêng tư để có tuỳ chọn Drive, dù đồng đội cần dùng nó.",
+        "why": "Sai. Làm mất mục đích dùng chung của Project."
+      },
+      {
+        "key": "C",
+        "en": "Upload the current version of the style rules and assign an owner to replace the file whenever the Doc changes.",
+        "vi": "Tải bản hiện hành của quy tắc văn phong lên và giao một người phụ trách thay tệp mỗi khi Doc thay đổi.",
+        "why": "Đúng. Drive chỉ dùng cho Project riêng tư; với Project chung, tệp tải lên cần người chịu trách nhiệm cập nhật."
+      },
+      {
+        "key": "D",
+        "en": "Ask each teammate to paste the style rules into their prompts every time.",
+        "vi": "Nhờ mỗi đồng đội dán quy tắc văn phong vào prompt mỗi lần.",
+        "why": "Sai. Không nhất quán và dễ dùng bản cũ."
+      }
+    ],
+    "answer": [
+      "C"
+    ],
+    "keywords": [
+      {
+        "stem": "shared Project",
+        "option": "assign an owner to replace the file"
+      }
+    ],
+    "tip": "Project dùng chung không thêm Drive được thì tải lên và giao người cập nhật tệp.",
+    "asks": "Giữ knowledge mới trong Project dùng chung.",
+    "lessonRef": "features/connectors",
+    "trapTags": [
+      "absolute-wording",
+      "partial-fix"
+    ],
+    "sources": [
+      {
+        "title": "CCAO-F Exam Guide v1.1",
+        "url": "https://cc.sj-cdn.net/instructor/6nizmqk8tpzpfjvt6qmmav7rh/public/1794946609/Claude_Certified_Associate_-_Foundations_Exam_Guide_Updated_Dec_7.pdf"
+      },
+      {
+        "title": "Use Google Workspace connectors",
+        "url": "https://support.claude.com/en/articles/10166901-use-google-workspace-connectors"
+      }
+    ],
+    "source": "ai"
+  },
+  {
+    "id": "ccao-f-ai-369",
+    "cert": "CCAO-F",
+    "domain": "config-knowledge",
+    "skill": "connector-knowledge",
+    "type": "single",
+    "stem": {
+      "en": "An analyst is setting up a Project for market research reports. The team's Drive folder holds 60 documents: current reports, old drafts, meeting recordings' transcripts on unrelated topics, and personal notes. Which approach to the Project's knowledge is best?",
+      "vi": "Một chuyên viên đang lập Project cho báo cáo nghiên cứu thị trường. Thư mục Drive của nhóm có 60 tài liệu: báo cáo hiện hành, bản nháp cũ, bản ghi cuộc họp về chủ đề không liên quan, và ghi chú cá nhân. Cách nào tốt nhất cho knowledge của Project?"
+    },
+    "options": [
+      {
+        "key": "A",
+        "en": "Add all 60 documents so Claude has as much context as possible.",
+        "vi": "Thêm cả 60 tài liệu để Claude có nhiều bối cảnh nhất có thể.",
+        "why": "Sai. Tài liệu cũ và không liên quan làm nhiễu câu trả lời."
+      },
+      {
+        "key": "B",
+        "en": "Add only the current reports and the reference files the research work needs.",
+        "vi": "Chỉ thêm báo cáo hiện hành và tài liệu tham khảo mà công việc nghiên cứu cần.",
+        "why": "Đúng. Chọn lọc knowledge giữ nó đúng việc, mới và ít nhiễu."
+      },
+      {
+        "key": "C",
+        "en": "Add the transcripts only, since they contain the most recent discussions.",
+        "vi": "Chỉ thêm các bản ghi họp, vì chúng có thảo luận gần nhất.",
+        "why": "Sai. Bản ghi không liên quan tới nghiên cứu thị trường."
+      },
+      {
+        "key": "D",
+        "en": "Add nothing and rely on Research for every question. More files means Claude can cross-check facts between them and give more complete answers.",
+        "vi": "Không thêm gì và dựa vào Research cho mọi câu hỏi. Nhiều tệp hơn nghĩa là Claude có thể đối chiếu dữ kiện giữa chúng và trả lời đầy đủ hơn.",
+        "why": "Sai. Research không thay được tài liệu nội bộ của nhóm."
+      }
+    ],
+    "answer": [
+      "B"
+    ],
+    "keywords": [
+      {
+        "stem": "60 documents",
+        "option": "Add only the current reports"
+      }
+    ],
+    "tip": "Knowledge: chọn đúng tài liệu việc cần, không đổ cả thư mục.",
+    "asks": "Chọn lọc tệp đưa vào knowledge.",
+    "lessonRef": "features/connectors",
+    "trapTags": [
+      "overengineering",
+      "wrong-feature"
+    ],
+    "sources": [
+      {
+        "title": "CCAO-F Exam Guide v1.1",
+        "url": "https://cc.sj-cdn.net/instructor/6nizmqk8tpzpfjvt6qmmav7rh/public/1794946609/Claude_Certified_Associate_-_Foundations_Exam_Guide_Updated_Dec_7.pdf"
+      },
+      {
+        "title": "Use connectors to extend Claude's capabilities",
+        "url": "https://support.claude.com/en/articles/11176164-use-connectors-to-extend-claude-s-capabilities"
+      }
+    ],
+    "source": "ai"
+  },
+  {
+    "id": "ccao-f-ai-370",
+    "cert": "CCAO-F",
+    "domain": "config-knowledge",
+    "skill": "connector-knowledge",
+    "type": "single",
+    "stem": {
+      "en": "Which situation is best suited to uploading a file rather than connecting to the source through a connector?",
+      "vi": "Tình huống nào hợp với việc tải tệp lên hơn là kết nối tới nguồn qua connector?"
+    },
+    "options": [
+      {
+        "key": "A",
+        "en": "A signed contract that will not change, used to answer questions in one project.",
+        "vi": "Một hợp đồng đã ký sẽ không thay đổi, dùng để trả lời câu hỏi trong một dự án.",
+        "why": "Đúng. Tài liệu ổn định không cần đồng bộ; tải lên là đủ và đơn giản."
+      },
+      {
+        "key": "B",
+        "en": "A team calendar that changes several times a day and must be current.",
+        "vi": "Lịch nhóm thay đổi nhiều lần mỗi ngày và phải luôn mới.",
+        "why": "Sai. Nguồn thay đổi liên tục hợp với connector."
+      },
+      {
+        "key": "C",
+        "en": "An inbox where new customer requests arrive every hour.",
+        "vi": "Một hộp thư có yêu cầu khách mới đến mỗi giờ.",
+        "why": "Sai. Dữ liệu mới liên tục cần connector."
+      },
+      {
+        "key": "D",
+        "en": "A shared tracker that several colleagues update throughout the week, and that the whole team relies on for status.",
+        "vi": "Một bảng theo dõi chung nhiều đồng nghiệp cập nhật suốt tuần, cả nhóm dựa vào để biết tình hình.",
+        "why": "Sai. Tệp tải lên sẽ nhanh lỗi thời."
+      }
+    ],
+    "answer": [
+      "A"
+    ],
+    "keywords": [
+      {
+        "stem": "uploading a file",
+        "option": "will not change"
+      }
+    ],
+    "tip": "Tài liệu không đổi thì tải lên; nguồn hay thay đổi thì connector.",
+    "asks": "Cân nhắc tải lên hay dùng connector.",
+    "lessonRef": "features/connectors",
+    "trapTags": [
+      "wrong-feature"
+    ],
+    "sources": [
+      {
+        "title": "CCAO-F Exam Guide v1.1",
+        "url": "https://cc.sj-cdn.net/instructor/6nizmqk8tpzpfjvt6qmmav7rh/public/1794946609/Claude_Certified_Associate_-_Foundations_Exam_Guide_Updated_Dec_7.pdf"
+      },
+      {
+        "title": "Upload files to Claude",
+        "url": "https://support.claude.com/en/articles/8241126-upload-files-to-claude"
+      },
+      {
+        "title": "Use Google Workspace connectors",
+        "url": "https://support.claude.com/en/articles/10166901-use-google-workspace-connectors"
+      }
+    ],
+    "source": "ai"
+  },
+  {
+    "id": "ccao-f-ai-371",
+    "cert": "CCAO-F",
+    "domain": "config-knowledge",
+    "skill": "connector-knowledge",
+    "type": "multi",
+    "stem": {
+      "en": "A sales team connects Claude to Gmail to prepare weekly client summaries. Claude's summaries keep including newsletters and automated notifications. Which TWO changes improve the relevance of what Claude uses? (Choose two.)",
+      "vi": "Một nhóm bán hàng kết nối Claude với Gmail để chuẩn bị tóm tắt khách hàng hằng tuần. Bản tóm tắt cứ có bản tin và thông báo tự động. HAI thay đổi nào giúp Claude dùng đúng nội dung liên quan hơn? (Chọn hai.)"
+    },
+    "options": [
+      {
+        "key": "A",
+        "en": "Ask Claude to focus on threads with specific client domains or labels.",
+        "vi": "Nhờ Claude chỉ xét thư của tên miền hoặc nhãn khách hàng cụ thể.",
+        "why": "Đúng. Giới hạn phạm vi đúng nguồn giảm nhiễu."
+      },
+      {
+        "key": "B",
+        "en": "Disconnect Gmail and paste emails into the chat by hand each week.",
+        "vi": "Ngắt kết nối Gmail và mỗi tuần tự dán các email cần dùng vào chat bằng tay.",
+        "why": "Sai. Bỏ lợi ích của connector thay vì giới hạn phạm vi."
+      },
+      {
+        "key": "C",
+        "en": "Define in the Project instructions which emails count as client communication and which to ignore.",
+        "vi": "Ghi trong Project instructions loại thư nào tính là thư khách, loại nào bỏ qua.",
+        "why": "Đúng. Quy tắc ổn định giúp lần nào cũng lọc đúng."
+      },
+      {
+        "key": "D",
+        "en": "Increase the effort level so Claude reads every email in full.",
+        "vi": "Tăng mức effort để Claude đọc thật kỹ toàn bộ nội dung của mọi email.",
+        "why": "Sai. Đọc kỹ hơn không giúp loại nội dung không liên quan."
+      }
+    ],
+    "answer": [
+      "A",
+      "C"
+    ],
+    "keywords": [
+      {
+        "stem": "newsletters and automated notifications",
+        "option": "specific client domains"
+      },
+      {
+        "stem": "weekly client summaries",
+        "option": "which emails count as client communication"
+      }
+    ],
+    "tip": "Connector lấy nhiều nhiễu thì giới hạn phạm vi và ghi quy tắc lọc vào instructions.",
+    "asks": "Giữ nội dung từ connector đúng việc, ít nhiễu.",
+    "lessonRef": "features/connectors",
+    "trapTags": [
+      "wrong-feature",
+      "partial-fix"
+    ],
+    "sources": [
+      {
+        "title": "CCAO-F Exam Guide v1.1",
+        "url": "https://cc.sj-cdn.net/instructor/6nizmqk8tpzpfjvt6qmmav7rh/public/1794946609/Claude_Certified_Associate_-_Foundations_Exam_Guide_Updated_Dec_7.pdf"
+      },
+      {
+        "title": "Use connectors to extend Claude's capabilities",
+        "url": "https://support.claude.com/en/articles/11176164-use-connectors-to-extend-claude-s-capabilities"
+      }
+    ],
+    "source": "ai"
+  },
+  {
+    "id": "ccao-f-ai-372",
+    "cert": "CCAO-F",
+    "domain": "config-knowledge",
+    "skill": "connector-knowledge",
+    "type": "single",
+    "stem": {
+      "en": "A team member connects Claude to the shared Drive and asks it to find the latest approved budget. Claude cannot find a file that the team lead says exists. What is the most likely reason?",
+      "vi": "Một thành viên kết nối Claude với Drive dùng chung và nhờ nó tìm ngân sách được duyệt mới nhất. Claude không tìm thấy tệp mà trưởng nhóm nói là có. Lý do nhiều khả năng nhất là gì?"
+    },
+    "options": [
+      {
+        "key": "A",
+        "en": "Claude's connector reads only files created in the last 30 days.",
+        "vi": "Connector của Claude chỉ đọc tệp tạo trong 30 ngày gần nhất.",
+        "why": "Sai. Không có giới hạn như vậy."
+      },
+      {
+        "key": "B",
+        "en": "The file is too large for Claude to process.",
+        "vi": "Tệp quá lớn để Claude xử lý.",
+        "why": "Sai. Kích thước không làm tệp không tìm thấy."
+      },
+      {
+        "key": "C",
+        "en": "Connectors only work with files that were uploaded to Claude first. This way Claude can read them as a single, complete history of the product's requirements.",
+        "vi": "Connector chỉ hoạt động với tệp đã được tải lên Claude trước. Như vậy Claude đọc được chúng như một lịch sử yêu cầu đầy đủ của sản phẩm.",
+        "why": "Sai. Connector truy cập dữ liệu ở nguồn, không cần tải lên trước."
+      },
+      {
+        "key": "D",
+        "en": "The team member does not have access to that file in Drive, and the connector uses their permissions.",
+        "vi": "Thành viên đó không có quyền truy cập tệp trong Drive, và connector dùng quyền của họ.",
+        "why": "Đúng. Claude kế thừa quyền của người dùng ở dịch vụ gốc."
+      }
+    ],
+    "answer": [
+      "D"
+    ],
+    "keywords": [
+      {
+        "stem": "cannot find a file",
+        "option": "uses their permissions"
+      }
+    ],
+    "tip": "Connector không thấy tệp thì nghĩ tới quyền của người dùng ở nguồn.",
+    "asks": "Hiểu connector kế thừa quyền truy cập.",
+    "lessonRef": "features/connectors",
+    "trapTags": [
+      "plausible-but-unrelated"
+    ],
+    "sources": [
+      {
+        "title": "CCAO-F Exam Guide v1.1",
+        "url": "https://cc.sj-cdn.net/instructor/6nizmqk8tpzpfjvt6qmmav7rh/public/1794946609/Claude_Certified_Associate_-_Foundations_Exam_Guide_Updated_Dec_7.pdf"
+      },
+      {
+        "title": "Use connectors to extend Claude's capabilities",
+        "url": "https://support.claude.com/en/articles/11176164-use-connectors-to-extend-claude-s-capabilities"
+      }
+    ],
+    "source": "ai"
+  },
+  {
+    "id": "ccao-f-ai-373",
+    "cert": "CCAO-F",
+    "domain": "config-knowledge",
+    "skill": "connector-knowledge",
+    "type": "single",
+    "stem": {
+      "en": "A product manager uploaded five versions of the same requirements document to a Project as the product evolved. Claude's answers mix requirements from different versions. What is the best knowledge-management fix?",
+      "vi": "Một quản lý sản phẩm đã tải năm phiên bản của cùng tài liệu yêu cầu vào Project khi sản phẩm phát triển. Câu trả lời của Claude trộn yêu cầu từ các phiên bản khác nhau. Cách quản lý knowledge tốt nhất là gì?"
+    },
+    "options": [
+      {
+        "key": "A",
+        "en": "Keep only the current version in the Project and archive older versions elsewhere.",
+        "vi": "Chỉ giữ phiên bản hiện hành trong Project và lưu các bản cũ ở nơi khác.",
+        "why": "Đúng. Một bản hiện hành cho mỗi tài liệu tránh trộn yêu cầu cũ và mới."
+      },
+      {
+        "key": "B",
+        "en": "Rename the files with version numbers so Claude knows which is newest.",
+        "vi": "Đổi tên tệp kèm số phiên bản để Claude biết bản nào mới nhất.",
+        "why": "Sai. Tên tệp giúp chút ít nhưng các bản cũ vẫn có thể được dùng."
+      },
+      {
+        "key": "C",
+        "en": "Ask Claude to summarize the differences between versions in every answer.",
+        "vi": "Nhờ Claude tóm tắt khác biệt giữa các phiên bản trong mọi câu trả lời.",
+        "why": "Sai. Làm câu trả lời rối hơn thay vì sửa nguồn."
+      },
+      {
+        "key": "D",
+        "en": "Combine all five versions into one file so there is only a single document.",
+        "vi": "Gộp cả năm phiên bản vào một tệp để chỉ còn một tài liệu.",
+        "why": "Sai. Vẫn chứa yêu cầu mâu thuẫn trong cùng một tệp."
+      }
+    ],
+    "answer": [
+      "A"
+    ],
+    "keywords": [
+      {
+        "stem": "five versions",
+        "option": "Keep only the current version"
+      }
+    ],
+    "tip": "Nhiều phiên bản cùng tài liệu thì chỉ giữ bản hiện hành trong knowledge.",
+    "asks": "Loại bỏ phiên bản cũ khỏi knowledge.",
+    "lessonRef": "features/connectors",
+    "trapTags": [
+      "partial-fix"
+    ],
+    "sources": [
+      {
+        "title": "CCAO-F Exam Guide v1.1",
+        "url": "https://cc.sj-cdn.net/instructor/6nizmqk8tpzpfjvt6qmmav7rh/public/1794946609/Claude_Certified_Associate_-_Foundations_Exam_Guide_Updated_Dec_7.pdf"
+      },
+      {
+        "title": "Upload files to Claude",
+        "url": "https://support.claude.com/en/articles/8241126-upload-files-to-claude"
+      }
+    ],
+    "source": "ai"
+  },
+  {
+    "id": "ccao-f-ai-374",
+    "cert": "CCAO-F",
+    "domain": "config-knowledge",
+    "skill": "project-configuration",
+    "type": "single",
+    "stem": {
+      "en": "A legal team sets up a Project for contract reviews. Requirements: always respond in a formal tone; refer to the firm's clause library; follow a seven-step review procedure that other teams also want to use outside this Project. Where should the review procedure go?",
+      "vi": "Một nhóm pháp chế lập Project để rà soát hợp đồng. Yêu cầu: luôn trả lời giọng trang trọng; tham chiếu thư viện điều khoản của công ty; làm theo quy trình rà soát bảy bước mà các nhóm khác cũng muốn dùng ngoài Project này. Quy trình rà soát nên đặt ở đâu?"
+    },
+    "options": [
+      {
+        "key": "A",
+        "en": "In the Project instructions, together with the tone requirement.",
+        "vi": "Trong Project instructions, cùng với yêu cầu giọng văn.",
+        "why": "Sai. Instructions chỉ áp dụng trong Project này; các nhóm khác không dùng được."
+      },
+      {
+        "key": "B",
+        "en": "In the Project knowledge, as a document next to the clause library.",
+        "vi": "Trong knowledge của Project, như một tài liệu cạnh thư viện điều khoản.",
+        "why": "Sai. Knowledge là tài liệu tham khảo, và vẫn chỉ trong Project này."
+      },
+      {
+        "key": "C",
+        "en": "In a Skill, which packages the procedure and can be used across chats and shared with other teams.",
+        "vi": "Trong một Skill, nơi đóng gói quy trình và dùng được ở nhiều chat, chia sẻ được cho nhóm khác.",
+        "why": "Đúng. Quy trình nhiều bước dùng lại ở nhiều nơi hợp với Skill."
+      },
+      {
+        "key": "D",
+        "en": "In each user's personal preferences, so the procedure applies to every chat. Each teammate can then keep the version of the rules they prefer for their own work.",
+        "vi": "Trong personal preferences của từng người, để quy trình áp dụng cho mọi chat. Như vậy mỗi người giữ được phiên bản quy tắc mình thích cho việc của mình.",
+        "why": "Sai. Áp dụng cho mọi chat của một người, kể cả việc không liên quan, và không quản lý chung được."
+      }
+    ],
+    "answer": [
+      "C"
+    ],
+    "keywords": [
+      {
+        "stem": "outside this Project",
+        "option": "packages the procedure"
+      }
+    ],
+    "tip": "Quy trình nhiều bước dùng lại ở nhiều nơi thì Skill; quy tắc riêng Project thì instructions; tài liệu tham khảo thì knowledge.",
+    "asks": "Chọn giữa instructions, knowledge và Skill.",
+    "lessonRef": "projects-skills/skills",
+    "trapTags": [
+      "wrong-feature"
+    ],
+    "sources": [
+      {
+        "title": "CCAO-F Exam Guide v1.1",
+        "url": "https://cc.sj-cdn.net/instructor/6nizmqk8tpzpfjvt6qmmav7rh/public/1794946609/Claude_Certified_Associate_-_Foundations_Exam_Guide_Updated_Dec_7.pdf"
+      },
+      {
+        "title": "What are Skills?",
+        "url": "https://support.claude.com/en/articles/12512176-what-are-skills"
+      },
+      {
+        "title": "How can I create and manage projects?",
+        "url": "https://support.claude.com/en/articles/9519177-how-can-i-create-and-manage-projects"
+      }
+    ],
+    "source": "ai"
+  },
+  {
+    "id": "ccao-f-ai-375",
+    "cert": "CCAO-F",
+    "domain": "config-knowledge",
+    "skill": "project-configuration",
+    "type": "single",
+    "stem": {
+      "en": "A freelance designer works with three clients and wants details from one client never to appear in work for another. How should she configure Claude?",
+      "vi": "Một nhà thiết kế tự do làm cho ba khách hàng và muốn chi tiết của khách này không bao giờ xuất hiện trong việc của khách khác. Cô nên cấu hình Claude thế nào?"
+    },
+    "options": [
+      {
+        "key": "A",
+        "en": "One Project per client, each with its own knowledge and its own Project memory.",
+        "vi": "Mỗi khách một Project, mỗi Project có knowledge và memory riêng.",
+        "why": "Đúng. Mỗi Project có memory riêng và không dùng memory của Project khác, nên các mảng việc tách biệt."
+      },
+      {
+        "key": "B",
+        "en": "One shared Project for all clients, with instructions telling Claude to keep them separate.",
+        "vi": "Một Project chung cho mọi khách, kèm instructions dặn Claude tách riêng họ.",
+        "why": "Sai. Dựa vào lời dặn trong khi tài liệu và memory vẫn trộn lẫn."
+      },
+      {
+        "key": "C",
+        "en": "Turn off memory entirely and work only in incognito chats for every client.",
+        "vi": "Tắt hẳn memory và chỉ làm trong incognito chat cho mọi khách.",
+        "why": "Sai. Mất lợi ích của Project và memory; tách bằng Project là đủ."
+      },
+      {
+        "key": "D",
+        "en": "Use personal preferences to list each client's rules in one place.",
+        "vi": "Dùng personal preferences để liệt kê quy tắc của từng khách ở một chỗ.",
+        "why": "Sai. Preferences áp dụng cho mọi chat, càng trộn thông tin."
+      }
+    ],
+    "answer": [
+      "A"
+    ],
+    "keywords": [
+      {
+        "stem": "never to appear in work for another",
+        "option": "One Project per client"
+      }
+    ],
+    "tip": "Muốn tách mảng việc thì mỗi mảng một Project; memory của Project không lẫn sang nhau.",
+    "asks": "Tách các mảng việc không liên quan bằng Project.",
+    "lessonRef": "projects-skills/skills",
+    "trapTags": [
+      "wrong-feature",
+      "overengineering"
+    ],
+    "sources": [
+      {
+        "title": "CCAO-F Exam Guide v1.1",
+        "url": "https://cc.sj-cdn.net/instructor/6nizmqk8tpzpfjvt6qmmav7rh/public/1794946609/Claude_Certified_Associate_-_Foundations_Exam_Guide_Updated_Dec_7.pdf"
+      },
+      {
+        "title": "Use chat search and memory",
+        "url": "https://support.claude.com/en/articles/11817273-use-claude-s-chat-search-and-memory-to-build-on-previous-context"
+      },
+      {
+        "title": "How can I create and manage projects?",
+        "url": "https://support.claude.com/en/articles/9519177-how-can-i-create-and-manage-projects"
+      }
+    ],
+    "source": "ai"
+  },
+  {
+    "id": "ccao-f-ai-376",
+    "cert": "CCAO-F",
+    "domain": "config-knowledge",
+    "skill": "project-configuration",
+    "type": "multi",
+    "stem": {
+      "en": "A customer-success team configures a Project for renewal emails. Which TWO items belong in the Project instructions rather than the knowledge? (Choose two.)",
+      "vi": "Một nhóm customer success cấu hình Project cho email gia hạn. HAI mục nào nên đặt trong Project instructions thay vì knowledge? (Chọn hai.)"
+    },
+    "options": [
+      {
+        "key": "A",
+        "en": "Always address the customer by first name and keep emails under 150 words.",
+        "vi": "Luôn gọi khách bằng tên và giữ email dưới 150 từ.",
+        "why": "Đúng. Quy tắc hành vi áp dụng mỗi lần nên đặt ở instructions."
+      },
+      {
+        "key": "B",
+        "en": "The current pricing sheet for all subscription tiers.",
+        "vi": "Bảng giá hiện hành cho mọi gói thuê bao.",
+        "why": "Sai. Tài liệu tham khảo thuộc knowledge."
+      },
+      {
+        "key": "C",
+        "en": "Never offer a discount above 10% without manager approval.",
+        "vi": "Không bao giờ đề xuất giảm giá trên 10% khi chưa có quản lý duyệt.",
+        "why": "Đúng. Ràng buộc luôn áp dụng nên đặt ở instructions."
+      },
+      {
+        "key": "D",
+        "en": "Last year's renewal case studies from three customers.",
+        "vi": "Các case study gia hạn năm ngoái của ba khách hàng.",
+        "why": "Sai. Tài liệu tham khảo thuộc knowledge."
+      }
+    ],
+    "answer": [
+      "A",
+      "C"
+    ],
+    "keywords": [
+      {
+        "stem": "renewal emails",
+        "option": "keep emails under 150 words"
+      },
+      {
+        "stem": "Project instructions",
+        "option": "without manager approval"
+      }
+    ],
+    "tip": "Quy tắc và ràng buộc luôn áp dụng thì instructions; tài liệu tham khảo thì knowledge.",
+    "asks": "Phân biệt instructions và knowledge.",
+    "lessonRef": "projects-skills/skills",
+    "trapTags": [
+      "wrong-feature"
+    ],
+    "sources": [
+      {
+        "title": "CCAO-F Exam Guide v1.1",
+        "url": "https://cc.sj-cdn.net/instructor/6nizmqk8tpzpfjvt6qmmav7rh/public/1794946609/Claude_Certified_Associate_-_Foundations_Exam_Guide_Updated_Dec_7.pdf"
+      },
+      {
+        "title": "How can I create and manage projects?",
+        "url": "https://support.claude.com/en/articles/9519177-how-can-i-create-and-manage-projects"
+      }
+    ],
+    "source": "ai"
+  },
+  {
+    "id": "ccao-f-ai-377",
+    "cert": "CCAO-F",
+    "domain": "config-knowledge",
+    "skill": "project-configuration",
+    "type": "single",
+    "stem": {
+      "en": "An office manager handles both vendor contracts and the company newsletter in a single Project. Claude sometimes uses contract terminology in newsletter drafts. What configuration change fits best?",
+      "vi": "Một quản lý văn phòng xử lý cả hợp đồng nhà cung cấp và bản tin công ty trong một Project. Claude đôi khi dùng thuật ngữ hợp đồng trong bản nháp bản tin. Thay đổi cấu hình nào phù hợp nhất?"
+    },
+    "options": [
+      {
+        "key": "A",
+        "en": "Add a rule to the instructions telling Claude not to use legal terms in newsletters.",
+        "vi": "Thêm quy tắc vào instructions dặn Claude không dùng thuật ngữ pháp lý trong bản tin.",
+        "why": "Sai. Hai mảng việc vẫn trộn tài liệu và memory."
+      },
+      {
+        "key": "B",
+        "en": "Split the work into two Projects, each with its own instructions and knowledge.",
+        "vi": "Tách thành hai Project, mỗi Project có instructions và knowledge riêng.",
+        "why": "Đúng. Mảng việc không liên quan nên tách riêng để cấu hình không lẫn nhau."
+      },
+      {
+        "key": "C",
+        "en": "Delete the contract documents from the Project after each contract is signed.",
+        "vi": "Xoá tài liệu hợp đồng khỏi Project sau khi mỗi hợp đồng được ký.",
+        "why": "Sai. Mất tài liệu cần cho mảng hợp đồng."
+      },
+      {
+        "key": "D",
+        "en": "Use a more capable model that is better at keeping the two topics apart.",
+        "vi": "Dùng model mạnh hơn, giỏi tách hai chủ đề hơn.",
+        "why": "Sai. Đây là vấn đề cấu hình, không phải năng lực model."
+      }
+    ],
+    "answer": [
+      "B"
+    ],
+    "keywords": [
+      {
+        "stem": "both vendor contracts and the company newsletter",
+        "option": "Split the work into two Projects"
+      }
+    ],
+    "tip": "Hai mảng việc không liên quan trong một Project thì tách thành hai Project.",
+    "asks": "Giữ các mảng việc tách biệt bằng cấu hình.",
+    "lessonRef": "projects-skills/skills",
+    "trapTags": [
+      "partial-fix",
+      "model-mismatch"
+    ],
+    "sources": [
+      {
+        "title": "CCAO-F Exam Guide v1.1",
+        "url": "https://cc.sj-cdn.net/instructor/6nizmqk8tpzpfjvt6qmmav7rh/public/1794946609/Claude_Certified_Associate_-_Foundations_Exam_Guide_Updated_Dec_7.pdf"
+      },
+      {
+        "title": "How can I create and manage projects?",
+        "url": "https://support.claude.com/en/articles/9519177-how-can-i-create-and-manage-projects"
+      },
+      {
+        "title": "What are Skills?",
+        "url": "https://support.claude.com/en/articles/12512176-what-are-skills"
+      }
+    ],
+    "source": "ai"
+  },
+  {
+    "id": "ccao-f-ai-378",
+    "cert": "CCAO-F",
+    "domain": "config-knowledge",
+    "skill": "project-configuration",
+    "type": "single",
+    "stem": {
+      "en": "A training team keeps typing the same instruction at the start of every chat in their Project: \"Use the company course template and keep modules under 20 minutes.\" What should they do?",
+      "vi": "Một nhóm đào tạo cứ gõ cùng một chỉ dẫn ở đầu mỗi chat trong Project: \"Dùng mẫu khoá học của công ty và giữ mỗi học phần dưới 20 phút.\" Họ nên làm gì?"
+    },
+    "options": [
+      {
+        "key": "A",
+        "en": "Keep typing it, since instructions at the start of the chat are followed most closely.",
+        "vi": "Cứ gõ tiếp, vì chỉ dẫn ở đầu chat được làm theo sát nhất.",
+        "why": "Sai. Lặp lại thủ công dễ quên và không nhất quán."
+      },
+      {
+        "key": "B",
+        "en": "Put it in memory by asking Claude to remember it. Memory will then apply it in every chat automatically, including new ones.",
+        "vi": "Đưa vào memory bằng cách nhờ Claude nhớ. Khi đó memory sẽ tự áp dụng nó trong mọi chat, kể cả chat mới.",
+        "why": "Sai. Memory không phải nơi dành cho quy tắc cố định của Project."
+      },
+      {
+        "key": "C",
+        "en": "Upload the instruction as a text file to the Project knowledge.",
+        "vi": "Tải chỉ dẫn dạng tệp văn bản vào knowledge của Project.",
+        "why": "Sai. Knowledge là tài liệu tham khảo; quy tắc hành vi nên ở instructions."
+      },
+      {
+        "key": "D",
+        "en": "Move the rule into the Project instructions and add the course template to the knowledge.",
+        "vi": "Đưa quy tắc vào Project instructions, mẫu khoá học vào knowledge.",
+        "why": "Đúng. Quy tắc lặp lại vào instructions, mẫu tham khảo vào knowledge."
+      }
+    ],
+    "answer": [
+      "D"
+    ],
+    "keywords": [
+      {
+        "stem": "same instruction at the start of every chat",
+        "option": "Move the rule into the Project instructions"
+      }
+    ],
+    "tip": "Gõ lại cùng chỉ dẫn mỗi chat thì đó là việc của Project instructions.",
+    "asks": "Chuyển chỉ dẫn lặp lại thành cấu hình.",
+    "lessonRef": "projects-skills/skills",
+    "trapTags": [
+      "wrong-feature",
+      "partial-fix"
+    ],
+    "sources": [
+      {
+        "title": "CCAO-F Exam Guide v1.1",
+        "url": "https://cc.sj-cdn.net/instructor/6nizmqk8tpzpfjvt6qmmav7rh/public/1794946609/Claude_Certified_Associate_-_Foundations_Exam_Guide_Updated_Dec_7.pdf"
+      },
+      {
+        "title": "How can I create and manage projects?",
+        "url": "https://support.claude.com/en/articles/9519177-how-can-i-create-and-manage-projects"
+      }
+    ],
+    "source": "ai"
   }
 ]
