@@ -60,7 +60,7 @@ npm run audit:vi                  # đo bản tiếng Việt có làm lộ đáp
 ## Đánh số (chi tiết: `docs/NUMBERING.md`)
 
 - Câu team: `ccao-f-001` … `ccao-f-810` đúng số gốc; câu team thêm sau từ `ccao-f-811`.
-- Câu tự viết: `ccao-f-ai-001` … `ccao-f-ai-457` (300 câu ban đầu, 157 câu viết thêm theo exam guide v1.1); câu mới tiếp từ `ccao-f-ai-458`.
+- Câu tự viết: `ccao-f-ai-001` … `ccao-f-ai-482` (300 câu ban đầu, 182 câu viết thêm theo exam guide v1.1); câu mới tiếp từ `ccao-f-ai-483`.
 - Câu sưu tầm: `ccao-f-x-001` … `ccao-f-x-118`, giữ số gốc trong bộ.
 - Không đánh số lại, không dùng lại số.
 
