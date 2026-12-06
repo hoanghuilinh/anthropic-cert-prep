@@ -211,8 +211,11 @@ export function Exam({ cert, questions }: { cert: Cert; questions: QuestionMeta[
       )}
 
       <section className="flex flex-col gap-3">
-        <SectionTitle>Bộ đề</SectionTitle>
-        <SetPicker questions={questions} value={qset} onChange={setQset} />
+        <SectionTitle>Bộ đề và ngôn ngữ</SectionTitle>
+        <div className="grid gap-2 *:min-w-0 sm:grid-cols-2">
+          <SetPicker questions={questions} value={qset} onChange={setQset} />
+          <LangToggle value={lang} onChange={setLang} className="sm:w-full" />
+        </div>
         <SetNote value={qset} />
       </section>
 
@@ -237,7 +240,6 @@ export function Exam({ cert, questions }: { cert: Cert; questions: QuestionMeta[
         <Button size="lg" onClick={start} disabled={!!inProgress || pool.length === 0 || preparing}>
           {preparing ? "Đang chuẩn bị đề…" : "Bắt đầu"}
         </Button>
-        {langToggle}
       </div>
 
       {history.length > 0 && (
