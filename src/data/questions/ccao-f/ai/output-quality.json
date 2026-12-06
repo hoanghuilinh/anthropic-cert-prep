@@ -6310,5 +6310,249 @@
       }
     ],
     "source": "ai"
+  },
+  {
+    "id": "ccao-f-ai-479",
+    "cert": "CCAO-F",
+    "domain": "output-quality",
+    "skill": "review-depth",
+    "type": "single",
+    "stem": {
+      "en": "Claude generates 30 possible names for an internal team event. How much review is appropriate?",
+      "vi": "Claude tạo 30 tên gợi ý cho một sự kiện nội bộ của nhóm. Mức xem lại nào phù hợp?"
+    },
+    "options": [
+      {
+        "key": "A",
+        "en": "A quick read to pick favorites and drop anything inappropriate.",
+        "vi": "Đọc nhanh để chọn tên thích và bỏ tên không phù hợp.",
+        "why": "Đúng. Rủi ro thấp, nội bộ: xem nhẹ là đủ."
+      },
+      {
+        "key": "B",
+        "en": "Send the list to legal and HR for formal approval before anyone sees it, just to be safe with the names.",
+        "vi": "Gửi danh sách cho pháp chế và nhân sự duyệt chính thức trước khi ai xem, cho chắc chắn về tên.",
+        "why": "Sai. Quá mức so với rủi ro."
+      },
+      {
+        "key": "C",
+        "en": "Search the web to verify each name is not trademarked anywhere.",
+        "vi": "Tìm trên web xem từng tên có bị đăng ký nhãn hiệu không.",
+        "why": "Sai. Không cần cho sự kiện nội bộ."
+      },
+      {
+        "key": "D",
+        "en": "Use the first name on the list without reading the rest.",
+        "vi": "Dùng tên đầu tiên mà không đọc các tên khác.",
+        "why": "Sai. Vẫn cần lướt qua để bỏ tên không phù hợp."
+      }
+    ],
+    "answer": [
+      "A"
+    ],
+    "keywords": [
+      {
+        "stem": "internal team event",
+        "option": "A quick read"
+      }
+    ],
+    "tip": "Rủi ro thấp, nội bộ, dễ sửa: xem lại nhẹ là đủ.",
+    "asks": "Chọn mức xem lại cho việc rủi ro thấp.",
+    "lessonRef": "responsible-use/human-oversight",
+    "trapTags": [
+      "excessive-review",
+      "remove-human-review"
+    ],
+    "sources": [
+      {
+        "title": "CCAO-F Exam Guide v1.1",
+        "url": "https://cc.sj-cdn.net/instructor/6nizmqk8tpzpfjvt6qmmav7rh/public/1794946609/Claude_Certified_Associate_-_Foundations_Exam_Guide_Updated_Dec_7.pdf"
+      }
+    ],
+    "source": "ai"
+  },
+  {
+    "id": "ccao-f-ai-480",
+    "cert": "CCAO-F",
+    "domain": "output-quality",
+    "skill": "review-depth",
+    "type": "single",
+    "stem": {
+      "en": "A manager uses Claude to draft written performance feedback for an employee. How should the manager review it?",
+      "vi": "Một quản lý dùng Claude soạn nhận xét hiệu suất bằng văn bản cho một nhân viên. Quản lý nên xem lại thế nào?"
+    },
+    "options": [
+      {
+        "key": "A",
+        "en": "Skim it for tone, since Claude writes professional feedback.",
+        "vi": "Đọc lướt giọng điệu, vì Claude viết nhận xét chuyên nghiệp.",
+        "why": "Sai. Nội dung ảnh hưởng tới người thật cần kiểm kỹ."
+      },
+      {
+        "key": "B",
+        "en": "Ask the employee to review it first and point out anything they think is unfair before it is finalized.",
+        "vi": "Nhờ nhân viên đọc trước và chỉ ra điều họ thấy không công bằng trước khi chốt.",
+        "why": "Sai. Đẩy trách nhiệm cho người được đánh giá."
+      },
+      {
+        "key": "C",
+        "en": "Check every claim against real examples and fairness, and rewrite it in their own words.",
+        "vi": "Kiểm từng nhận định với ví dụ thật và độ công bằng, rồi tự viết lại.",
+        "why": "Đúng. Quản lý chịu trách nhiệm; nội dung phải đúng sự việc và công bằng."
+      },
+      {
+        "key": "D",
+        "en": "Have Claude rate how fair the feedback is.",
+        "vi": "Nhờ Claude chấm mức công bằng của nhận xét.",
+        "why": "Sai. AI tự đánh giá không thay cho người chịu trách nhiệm."
+      }
+    ],
+    "answer": [
+      "C"
+    ],
+    "keywords": [
+      {
+        "stem": "performance feedback",
+        "option": "Check every claim against real examples"
+      }
+    ],
+    "tip": "Nội dung ảnh hưởng tới người thật: kiểm từng nhận định, quản lý tự chịu trách nhiệm bản cuối.",
+    "asks": "Xem lại nội dung nhạy cảm về con người.",
+    "lessonRef": "responsible-use/human-oversight",
+    "trapTags": [
+      "ai-self-check",
+      "remove-human-review"
+    ],
+    "sources": [
+      {
+        "title": "CCAO-F Exam Guide v1.1",
+        "url": "https://cc.sj-cdn.net/instructor/6nizmqk8tpzpfjvt6qmmav7rh/public/1794946609/Claude_Certified_Associate_-_Foundations_Exam_Guide_Updated_Dec_7.pdf"
+      }
+    ],
+    "source": "ai"
+  },
+  {
+    "id": "ccao-f-ai-481",
+    "cert": "CCAO-F",
+    "domain": "output-quality",
+    "skill": "review-depth",
+    "type": "single",
+    "stem": {
+      "en": "While reviewing a 20-citation Claude-assisted report, a reviewer finds one citation to a study that does not exist. What should the reviewer do?",
+      "vi": "Khi xem lại một báo cáo có Claude hỗ trợ với 20 trích dẫn, người duyệt phát hiện một trích dẫn tới nghiên cứu không tồn tại. Người duyệt nên làm gì?"
+    },
+    "options": [
+      {
+        "key": "A",
+        "en": "Remove that one citation and approve the report.",
+        "vi": "Bỏ trích dẫn đó và duyệt báo cáo.",
+        "why": "Sai. Một lỗi bịa cho thấy cần kiểm các trích dẫn còn lại."
+      },
+      {
+        "key": "B",
+        "en": "Check every remaining citation and the claims they support before approving.",
+        "vi": "Kiểm mọi trích dẫn còn lại và nhận định chúng hỗ trợ trước khi duyệt.",
+        "why": "Đúng. Phát hiện lỗi nghiêm trọng thì tăng mức kiểm."
+      },
+      {
+        "key": "C",
+        "en": "Reject the whole report and ban Claude from future research tasks on the team, effective immediately.",
+        "vi": "Bác cả báo cáo và cấm dùng Claude cho việc nghiên cứu của nhóm, áp dụng ngay.",
+        "why": "Sai. Phản ứng quá mức."
+      },
+      {
+        "key": "D",
+        "en": "Ask Claude to confirm the other 19 citations are real.",
+        "vi": "Nhờ Claude xác nhận 19 trích dẫn kia là thật.",
+        "why": "Sai. AI tự xác nhận không phải kiểm chứng."
+      }
+    ],
+    "answer": [
+      "B"
+    ],
+    "keywords": [
+      {
+        "stem": "does not exist",
+        "option": "Check every remaining citation"
+      }
+    ],
+    "tip": "Thấy một lỗi bịa: nâng mức kiểm cho cả phần còn lại.",
+    "asks": "Điều chỉnh mức xem lại khi phát hiện lỗi.",
+    "lessonRef": "responsible-use/human-oversight",
+    "trapTags": [
+      "partial-fix",
+      "ai-self-check"
+    ],
+    "sources": [
+      {
+        "title": "CCAO-F Exam Guide v1.1",
+        "url": "https://cc.sj-cdn.net/instructor/6nizmqk8tpzpfjvt6qmmav7rh/public/1794946609/Claude_Certified_Associate_-_Foundations_Exam_Guide_Updated_Dec_7.pdf"
+      },
+      {
+        "title": "Use Research on Claude",
+        "url": "https://support.claude.com/en/articles/11088861-use-research-on-claude"
+      }
+    ],
+    "source": "ai"
+  },
+  {
+    "id": "ccao-f-ai-482",
+    "cert": "CCAO-F",
+    "domain": "output-quality",
+    "skill": "review-depth",
+    "type": "single",
+    "stem": {
+      "en": "A clinic coordinator uses Claude to translate a medication dosage table into Vietnamese for a patient leaflet. What review is needed?",
+      "vi": "Một điều phối viên phòng khám dùng Claude dịch bảng liều dùng thuốc sang tiếng Việt cho tờ hướng dẫn bệnh nhân. Cần xem lại thế nào?"
+    },
+    "options": [
+      {
+        "key": "A",
+        "en": "A bilingual colleague's quick read for grammar and spelling is enough before printing the leaflets.",
+        "vi": "Một đồng nghiệp biết hai thứ tiếng đọc nhanh ngữ pháp và chính tả là đủ trước khi in tờ hướng dẫn.",
+        "why": "Sai. Lỗi liều dùng có thể gây hại; cần người đủ chuyên môn."
+      },
+      {
+        "key": "B",
+        "en": "Translate it back into English with Claude and compare.",
+        "vi": "Dùng Claude dịch ngược sang tiếng Anh rồi so.",
+        "why": "Sai. AI tự kiểm không bắt được lỗi chuyên môn."
+      },
+      {
+        "key": "C",
+        "en": "No review, since numbers do not change in translation.",
+        "vi": "Không cần xem lại, vì số không đổi khi dịch.",
+        "why": "Sai. Đơn vị và cách dùng có thể bị dịch sai."
+      },
+      {
+        "key": "D",
+        "en": "Escalate to a pharmacist to verify every dose, unit, and instruction before printing.",
+        "vi": "Chuyển dược sĩ kiểm từng liều, đơn vị và hướng dẫn trước khi in.",
+        "why": "Đúng. Rủi ro an toàn: kiểm kỹ và chuyển người có chuyên môn."
+      }
+    ],
+    "answer": [
+      "D"
+    ],
+    "keywords": [
+      {
+        "stem": "medication dosage",
+        "option": "Escalate to a pharmacist"
+      }
+    ],
+    "tip": "Nội dung có thể gây hại sức khoẻ: chuyển người có chuyên môn kiểm từng chi tiết.",
+    "asks": "Xác định lúc cần chuyển cấp chuyên môn.",
+    "lessonRef": "responsible-use/human-oversight",
+    "trapTags": [
+      "ai-self-check",
+      "remove-human-review"
+    ],
+    "sources": [
+      {
+        "title": "CCAO-F Exam Guide v1.1",
+        "url": "https://cc.sj-cdn.net/instructor/6nizmqk8tpzpfjvt6qmmav7rh/public/1794946609/Claude_Certified_Associate_-_Foundations_Exam_Guide_Updated_Dec_7.pdf"
+      }
+    ],
+    "source": "ai"
   }
 ]
