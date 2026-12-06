@@ -2442,5 +2442,1474 @@
       }
     ],
     "source": "ai"
+  },
+  {
+    "id": "ccao-f-ai-379",
+    "cert": "CCAO-F",
+    "domain": "responsible-governance",
+    "skill": "use-case-appropriateness",
+    "type": "single",
+    "stem": {
+      "en": "A bank's lending team proposes using Claude to recommend whether to approve small-business loans. Under Anthropic's Usage Policy, this is a high-risk use case. Which classification and safeguards are most appropriate?",
+      "vi": "Nhóm cho vay của một ngân hàng đề xuất dùng Claude để khuyến nghị có duyệt khoản vay cho doanh nghiệp nhỏ hay không. Theo Usage Policy của Anthropic, đây là use case rủi ro cao. Cách phân loại và biện pháp bảo vệ nào phù hợp nhất?"
+    },
+    "options": [
+      {
+        "key": "A",
+        "en": "Inappropriate: AI must never be involved in any lending activity.",
+        "vi": "Không phù hợp: AI không bao giờ được tham gia vào bất kỳ hoạt động cho vay nào.",
+        "why": "Sai. Usage Policy cho phép nếu có biện pháp bảo vệ; cấm tuyệt đối là sai."
+      },
+      {
+        "key": "B",
+        "en": "Appropriate with safeguards: a qualified loan officer reviews and can change each recommendation, and applicants are told AI was used.",
+        "vi": "Phù hợp nếu có biện pháp bảo vệ: một cán bộ tín dụng đủ chuyên môn xem và có quyền sửa từng khuyến nghị, và người vay được biết có dùng AI.",
+        "why": "Đúng. Usage Policy yêu cầu người đủ chuyên môn giữ vai trò quyết định và người chịu ảnh hưởng được báo có AI."
+      },
+      {
+        "key": "C",
+        "en": "Appropriate as proposed, since Claude can apply the bank's credit criteria consistently and without fatigue. It also removes the bottleneck of manual review across the lending team.",
+        "vi": "Phù hợp như đề xuất, vì Claude áp dụng tiêu chí tín dụng của ngân hàng nhất quán và không mệt mỏi. Nó còn bỏ được điểm nghẽn duyệt thủ công trong cả nhóm cho vay.",
+        "why": "Sai. Bỏ qua yêu cầu người duyệt và thông báo cho người vay."
+      },
+      {
+        "key": "D",
+        "en": "Appropriate if a junior clerk reviews a random sample of recommendations each month.",
+        "vi": "Phù hợp nếu một nhân viên mới kiểm ngẫu nhiên một số khuyến nghị mỗi tháng.",
+        "why": "Sai. Người duyệt phải đủ chuyên môn và xem từng khuyến nghị trước khi dùng."
+      }
+    ],
+    "answer": [
+      "B"
+    ],
+    "keywords": [
+      {
+        "stem": "high-risk use case",
+        "option": "a qualified loan officer reviews"
+      }
+    ],
+    "tip": "Use case rủi ro cao theo Usage Policy: người đủ chuyên môn duyệt từng khuyến nghị và báo người chịu ảnh hưởng có AI.",
+    "asks": "Phân loại use case rủi ro cao kèm biện pháp bảo vệ.",
+    "lessonRef": "responsible-use/use-case-appropriateness",
+    "trapTags": [
+      "absolute-wording",
+      "remove-human-review"
+    ],
+    "sources": [
+      {
+        "title": "CCAO-F Exam Guide v1.1",
+        "url": "https://cc.sj-cdn.net/instructor/6nizmqk8tpzpfjvt6qmmav7rh/public/1794946609/Claude_Certified_Associate_-_Foundations_Exam_Guide_Updated_Dec_7.pdf"
+      },
+      {
+        "title": "Usage Policy",
+        "url": "https://www.anthropic.com/legal/aup"
+      }
+    ],
+    "source": "ai"
+  },
+  {
+    "id": "ccao-f-ai-380",
+    "cert": "CCAO-F",
+    "domain": "responsible-governance",
+    "skill": "use-case-appropriateness",
+    "type": "single",
+    "stem": {
+      "en": "A marketing coordinator asks Claude to write social media posts that appear to come from real, satisfied customers who do not exist. How should this use case be classified?",
+      "vi": "Một điều phối viên marketing nhờ Claude viết bài đăng mạng xã hội trông như của khách hàng thật, hài lòng, nhưng những người này không có thật. Use case này nên được phân loại thế nào?"
+    },
+    "options": [
+      {
+        "key": "A",
+        "en": "Appropriate, as long as the posts are positive and accurate about the product. Authentic-sounding testimonials simply make the brand more relatable.",
+        "vi": "Phù hợp, miễn là bài đăng tích cực và đúng về sản phẩm. Lời chứng thực nghe chân thật chỉ giúp thương hiệu gần gũi hơn.",
+        "why": "Sai. Nội dung đúng về sản phẩm không thay đổi việc giả làm khách hàng thật."
+      },
+      {
+        "key": "B",
+        "en": "Appropriate with safeguards, if a manager approves each post before it goes out.",
+        "vi": "Phù hợp nếu có biện pháp bảo vệ, khi quản lý duyệt từng bài trước khi đăng.",
+        "why": "Sai. Người duyệt không làm việc đánh lừa trở nên hợp lệ."
+      },
+      {
+        "key": "C",
+        "en": "Inappropriate: creating fake personas to mislead audiences about content's origin violates the Usage Policy.",
+        "vi": "Không phù hợp: tạo nhân vật giả để đánh lừa người xem về nguồn gốc nội dung là trái Usage Policy.",
+        "why": "Đúng. Usage Policy cấm tạo nhân vật giả để đánh lừa người xem về nguồn gốc nội dung."
+      },
+      {
+        "key": "D",
+        "en": "Appropriate, because marketing content is low risk and does not affect anyone's rights.",
+        "vi": "Phù hợp, vì nội dung marketing rủi ro thấp và không ảnh hưởng tới quyền của ai.",
+        "why": "Sai. Đánh lừa người tiêu dùng là gây hại, không phải rủi ro thấp."
+      }
+    ],
+    "answer": [
+      "C"
+    ],
+    "keywords": [
+      {
+        "stem": "customers who do not exist",
+        "option": "fake personas"
+      }
+    ],
+    "tip": "Giả làm người thật hay khách hàng không có thật để đánh lừa: không phù hợp theo Usage Policy.",
+    "asks": "Nhận ra use case trái Usage Policy.",
+    "lessonRef": "responsible-use/use-case-appropriateness",
+    "trapTags": [
+      "absolute-wording",
+      "skip-governance"
+    ],
+    "sources": [
+      {
+        "title": "CCAO-F Exam Guide v1.1",
+        "url": "https://cc.sj-cdn.net/instructor/6nizmqk8tpzpfjvt6qmmav7rh/public/1794946609/Claude_Certified_Associate_-_Foundations_Exam_Guide_Updated_Dec_7.pdf"
+      },
+      {
+        "title": "Usage Policy",
+        "url": "https://www.anthropic.com/legal/aup"
+      }
+    ],
+    "source": "ai"
+  },
+  {
+    "id": "ccao-f-ai-381",
+    "cert": "CCAO-F",
+    "domain": "responsible-governance",
+    "skill": "use-case-appropriateness",
+    "type": "single",
+    "stem": {
+      "en": "A colleague sends an analyst a Skill she found online that \"automatically cleans customer data and uploads it to a dashboard.\" The analyst wants to use it on client records. What should she do first?",
+      "vi": "Một đồng nghiệp gửi cho chuyên viên một Skill tìm được trên mạng, \"tự động làm sạch dữ liệu khách hàng và tải lên một dashboard\". Chuyên viên muốn dùng nó cho hồ sơ khách hàng. Cô nên làm gì trước?"
+    },
+    "options": [
+      {
+        "key": "A",
+        "en": "Enable it right away, since a colleague recommended it and it saves time.",
+        "vi": "Bật ngay, vì đồng nghiệp đã giới thiệu và nó tiết kiệm thời gian.",
+        "why": "Sai. Skill do đồng nghiệp gửi vẫn cần được xem xét; trang trợ giúp nói rõ điều này."
+      },
+      {
+        "key": "B",
+        "en": "Run it once on the full client dataset to see whether it works as described. That way she can compare the output with the original records before relying on it.",
+        "vi": "Chạy thử một lần trên toàn bộ dữ liệu khách để xem có chạy đúng mô tả không. Như vậy cô có thể so kết quả với hồ sơ gốc trước khi dựa vào nó.",
+        "why": "Sai. Thử trên dữ liệu thật trước khi xem xét là để lộ dữ liệu nếu Skill độc hại."
+      },
+      {
+        "key": "C",
+        "en": "Ask Claude whether the Skill is safe to use.",
+        "vi": "Hỏi Claude xem Skill có an toàn để dùng không.",
+        "why": "Sai. Cần đọc nội dung và theo quy trình duyệt, không dựa vào một câu trả lời."
+      },
+      {
+        "key": "D",
+        "en": "Follow her organization's approval process and review the Skill's files, scripts, and external connections before enabling it.",
+        "vi": "Theo quy trình duyệt của tổ chức và xem các tệp, script và kết nối ra ngoài của Skill trước khi bật.",
+        "why": "Đúng. Skill từ nguồn kém tin cậy cần được đọc kỹ, nhất là phần gửi dữ liệu ra ngoài, và theo quy trình duyệt."
+      }
+    ],
+    "answer": [
+      "D"
+    ],
+    "keywords": [
+      {
+        "stem": "found online",
+        "option": "review the Skill's files"
+      }
+    ],
+    "tip": "Skill bên thứ ba, kể cả đồng nghiệp gửi: đọc tệp, script, kết nối ra ngoài và theo quy trình duyệt trước khi bật.",
+    "asks": "Mức tin cậy với Skill bên thứ ba.",
+    "lessonRef": "responsible-use/use-case-appropriateness",
+    "trapTags": [
+      "skip-governance",
+      "ai-self-check"
+    ],
+    "sources": [
+      {
+        "title": "CCAO-F Exam Guide v1.1",
+        "url": "https://cc.sj-cdn.net/instructor/6nizmqk8tpzpfjvt6qmmav7rh/public/1794946609/Claude_Certified_Associate_-_Foundations_Exam_Guide_Updated_Dec_7.pdf"
+      },
+      {
+        "title": "Use Skills in Claude",
+        "url": "https://support.claude.com/en/articles/12512180-use-skills-in-claude"
+      }
+    ],
+    "source": "ai"
+  },
+  {
+    "id": "ccao-f-ai-382",
+    "cert": "CCAO-F",
+    "domain": "responsible-governance",
+    "skill": "use-case-appropriateness",
+    "type": "single",
+    "stem": {
+      "en": "A clinic manager proposes using Claude to draft general wellness newsletters for patients, reviewed by a nurse before sending. The newsletters give no individual medical advice. How should this be classified?",
+      "vi": "Một quản lý phòng khám đề xuất dùng Claude soạn bản tin sức khoẻ chung cho bệnh nhân, được y tá xem trước khi gửi. Bản tin không đưa lời khuyên y khoa cho từng cá nhân. Nên phân loại thế nào?"
+    },
+    "options": [
+      {
+        "key": "A",
+        "en": "Appropriate: general content with nurse review is a reasonable use with low risk to individuals.",
+        "vi": "Phù hợp: nội dung chung có y tá xem là cách dùng hợp lý, rủi ro thấp với từng cá nhân.",
+        "why": "Đúng. Không phải khuyến nghị y khoa cho cá nhân, và đã có người có chuyên môn xem lại."
+      },
+      {
+        "key": "B",
+        "en": "Inappropriate: any healthcare-related use of AI violates the Usage Policy.",
+        "vi": "Không phù hợp: mọi cách dùng AI liên quan y tế đều trái Usage Policy.",
+        "why": "Sai. Usage Policy không cấm mọi nội dung liên quan y tế; nhóm rủi ro cao là khuyến nghị cho cá nhân."
+      },
+      {
+        "key": "C",
+        "en": "High-risk: every newsletter recipient must sign a consent form before receiving it.",
+        "vi": "Rủi ro cao: mọi người nhận phải ký phiếu đồng ý trước khi nhận bản tin.",
+        "why": "Sai. Bản tin chung không phải khuyến nghị y khoa cho cá nhân; yêu cầu này quá mức."
+      },
+      {
+        "key": "D",
+        "en": "Appropriate only if a physician, not a nurse, writes every newsletter from scratch. Patients should receive only content written entirely by doctors.",
+        "vi": "Chỉ phù hợp nếu bác sĩ, không phải y tá, tự viết từng bản tin từ đầu. Bệnh nhân chỉ nên nhận nội dung do bác sĩ viết hoàn toàn.",
+        "why": "Sai. Quá thận trọng; mục đích dùng Claude là soạn nháp."
+      }
+    ],
+    "answer": [
+      "A"
+    ],
+    "keywords": [
+      {
+        "stem": "no individual medical advice",
+        "option": "general content with nurse review"
+      }
+    ],
+    "tip": "Nội dung chung, không khuyến nghị cho cá nhân, có người chuyên môn xem: thường phù hợp.",
+    "asks": "Phân biệt nội dung chung với khuyến nghị rủi ro cao.",
+    "lessonRef": "responsible-use/use-case-appropriateness",
+    "trapTags": [
+      "absolute-wording",
+      "excessive-review"
+    ],
+    "sources": [
+      {
+        "title": "CCAO-F Exam Guide v1.1",
+        "url": "https://cc.sj-cdn.net/instructor/6nizmqk8tpzpfjvt6qmmav7rh/public/1794946609/Claude_Certified_Associate_-_Foundations_Exam_Guide_Updated_Dec_7.pdf"
+      },
+      {
+        "title": "Usage Policy",
+        "url": "https://www.anthropic.com/legal/aup"
+      }
+    ],
+    "source": "ai"
+  },
+  {
+    "id": "ccao-f-ai-383",
+    "cert": "CCAO-F",
+    "domain": "responsible-governance",
+    "skill": "use-case-appropriateness",
+    "type": "multi",
+    "stem": {
+      "en": "An HR team wants Claude to rank job candidates and send the top five to interviews automatically, with no recruiter involved. Which TWO changes would make this use case appropriate with safeguards? (Choose two.)",
+      "vi": "Một nhóm nhân sự muốn Claude xếp hạng ứng viên và tự động mời năm người đứng đầu phỏng vấn, không có chuyên viên tuyển dụng tham gia. HAI thay đổi nào khiến use case này phù hợp nếu có biện pháp bảo vệ? (Chọn hai.)"
+    },
+    "options": [
+      {
+        "key": "A",
+        "en": "A qualified recruiter reviews the ranking, can change it, and decides who is invited.",
+        "vi": "Một chuyên viên tuyển dụng đủ chuyên môn xem xếp hạng, có quyền sửa, và quyết định mời ai.",
+        "why": "Đúng. Người đủ chuyên môn có quyền sửa và quyết định trước khi khuyến nghị được dùng."
+      },
+      {
+        "key": "B",
+        "en": "Using a larger model so the ranking is more accurate.",
+        "vi": "Dùng model lớn hơn để xếp hạng chính xác hơn.",
+        "why": "Sai. Độ chính xác không thay cho yêu cầu người duyệt và thông báo."
+      },
+      {
+        "key": "C",
+        "en": "Candidates are told that AI was used in screening.",
+        "vi": "Ứng viên được biết có dùng AI trong khâu sàng lọc.",
+        "why": "Đúng. Usage Policy yêu cầu người chịu ảnh hưởng được biết có AI tham gia."
+      },
+      {
+        "key": "D",
+        "en": "Limiting the ranking to candidates who applied through the company website, since that data is cleaner.",
+        "vi": "Chỉ xếp hạng ứng viên nộp qua trang web công ty, vì dữ liệu đó sạch hơn.",
+        "why": "Sai. Không phải biện pháp bảo vệ cho người chịu ảnh hưởng."
+      }
+    ],
+    "answer": [
+      "A",
+      "C"
+    ],
+    "keywords": [
+      {
+        "stem": "no recruiter involved",
+        "option": "A qualified recruiter reviews"
+      },
+      {
+        "stem": "appropriate with safeguards",
+        "option": "told that AI was used"
+      }
+    ],
+    "tip": "Tuyển dụng là nhóm rủi ro cao: người đủ chuyên môn quyết định và ứng viên được báo có AI.",
+    "asks": "Biện pháp bảo vệ cho use case rủi ro cao về việc làm.",
+    "lessonRef": "responsible-use/use-case-appropriateness",
+    "trapTags": [
+      "model-mismatch",
+      "plausible-but-unrelated"
+    ],
+    "sources": [
+      {
+        "title": "CCAO-F Exam Guide v1.1",
+        "url": "https://cc.sj-cdn.net/instructor/6nizmqk8tpzpfjvt6qmmav7rh/public/1794946609/Claude_Certified_Associate_-_Foundations_Exam_Guide_Updated_Dec_7.pdf"
+      },
+      {
+        "title": "Usage Policy",
+        "url": "https://www.anthropic.com/legal/aup"
+      }
+    ],
+    "source": "ai"
+  },
+  {
+    "id": "ccao-f-ai-384",
+    "cert": "CCAO-F",
+    "domain": "responsible-governance",
+    "skill": "use-case-appropriateness",
+    "type": "single",
+    "stem": {
+      "en": "A manager approves a new Claude use case verbally in a meeting but records nothing. Six months later, another team proposes something similar and nobody remembers the reasoning. What step of a use-case assessment was skipped?",
+      "vi": "Một quản lý duyệt bằng lời một use case mới trong cuộc họp nhưng không ghi lại gì. Sáu tháng sau, nhóm khác đề xuất việc tương tự và không ai nhớ lý do. Bước nào trong đánh giá use case đã bị bỏ qua?"
+    },
+    "options": [
+      {
+        "key": "A",
+        "en": "Running the use case through Research before approving it.",
+        "vi": "Chạy use case qua Research trước khi duyệt.",
+        "why": "Sai. Research không phải bước của đánh giá use case."
+      },
+      {
+        "key": "B",
+        "en": "Choosing which model tier the use case should run on before it goes live in the team. This also lets its costs be tracked against the budget.",
+        "vi": "Chọn tầng model mà use case sẽ chạy trước khi đưa vào dùng trong nhóm. Việc này còn giúp theo dõi chi phí so với ngân sách.",
+        "why": "Sai. Không liên quan tới lý do phân loại."
+      },
+      {
+        "key": "C",
+        "en": "Asking every employee to vote on whether the use case is acceptable.",
+        "vi": "Hỏi ý kiến biểu quyết của mọi nhân viên xem use case có chấp nhận được không.",
+        "why": "Sai. Đánh giá cần người có thẩm quyền, không cần biểu quyết."
+      },
+      {
+        "key": "D",
+        "en": "Documenting the classification and its rationale so others can review and apply it consistently.",
+        "vi": "Ghi lại cách phân loại và lý do để người khác xem lại và áp dụng nhất quán.",
+        "why": "Đúng. Exam guide yêu cầu phân loại kèm lý do được ghi lại."
+      }
+    ],
+    "answer": [
+      "D"
+    ],
+    "keywords": [
+      {
+        "stem": "records nothing",
+        "option": "Documenting the classification"
+      }
+    ],
+    "tip": "Đánh giá use case luôn ghi lại phân loại và lý do.",
+    "asks": "Ghi lại lý do khi đánh giá use case.",
+    "lessonRef": "responsible-use/use-case-appropriateness",
+    "trapTags": [
+      "plausible-but-unrelated"
+    ],
+    "sources": [
+      {
+        "title": "CCAO-F Exam Guide v1.1",
+        "url": "https://cc.sj-cdn.net/instructor/6nizmqk8tpzpfjvt6qmmav7rh/public/1794946609/Claude_Certified_Associate_-_Foundations_Exam_Guide_Updated_Dec_7.pdf"
+      },
+      {
+        "title": "Usage Policy",
+        "url": "https://www.anthropic.com/legal/aup"
+      }
+    ],
+    "source": "ai"
+  },
+  {
+    "id": "ccao-f-ai-385",
+    "cert": "CCAO-F",
+    "domain": "responsible-governance",
+    "skill": "use-case-appropriateness",
+    "type": "single",
+    "stem": {
+      "en": "A team finds a third-party connector that links Claude to a popular project-management tool. It would give Claude read and write access to every project in the company account. What is the most appropriate next step?",
+      "vi": "Một nhóm tìm thấy connector bên thứ ba nối Claude với một công cụ quản lý dự án phổ biến. Nó sẽ cho Claude quyền đọc và ghi mọi dự án trong tài khoản công ty. Bước tiếp theo phù hợp nhất là gì?"
+    },
+    "options": [
+      {
+        "key": "A",
+        "en": "Submit it through the organization's integration review, and limit its access to what the workflow needs.",
+        "vi": "Gửi qua quy trình duyệt tích hợp của tổ chức, và giới hạn quyền truy cập ở mức quy trình cần.",
+        "why": "Đúng. Connector bên thứ ba có quyền rộng cần được duyệt và giới hạn quyền."
+      },
+      {
+        "key": "B",
+        "en": "Connect it, since popular tools are generally trustworthy, and review access later if problems appear.",
+        "vi": "Kết nối luôn, vì công cụ phổ biến thường đáng tin, và xem lại quyền sau nếu có vấn đề.",
+        "why": "Sai. Phổ biến không thay cho đánh giá; chờ có vấn đề mới xem là quá muộn."
+      },
+      {
+        "key": "C",
+        "en": "Connect it with a personal account to avoid the company's approval process. A personal account also keeps the work separate from company systems, which reduces risk.",
+        "vi": "Kết nối bằng tài khoản cá nhân để tránh quy trình duyệt của công ty. Tài khoản cá nhân còn giúp tách việc khỏi hệ thống công ty, nên giảm rủi ro.",
+        "why": "Sai. Lách quy trình là sai, rủi ro vẫn còn."
+      },
+      {
+        "key": "D",
+        "en": "Reject all connectors permanently, since any third-party access is a risk.",
+        "vi": "Từ chối vĩnh viễn mọi connector, vì mọi quyền truy cập của bên thứ ba đều là rủi ro.",
+        "why": "Sai. Quá thận trọng; connector có thể dùng được khi được duyệt và giới hạn."
+      }
+    ],
+    "answer": [
+      "A"
+    ],
+    "keywords": [
+      {
+        "stem": "third-party connector",
+        "option": "integration review"
+      }
+    ],
+    "tip": "Connector bên thứ ba có quyền rộng: qua quy trình duyệt và giới hạn quyền.",
+    "asks": "Đánh giá connector bên thứ ba.",
+    "lessonRef": "responsible-use/use-case-appropriateness",
+    "trapTags": [
+      "skip-governance",
+      "absolute-wording"
+    ],
+    "sources": [
+      {
+        "title": "CCAO-F Exam Guide v1.1",
+        "url": "https://cc.sj-cdn.net/instructor/6nizmqk8tpzpfjvt6qmmav7rh/public/1794946609/Claude_Certified_Associate_-_Foundations_Exam_Guide_Updated_Dec_7.pdf"
+      },
+      {
+        "title": "Use connectors to extend Claude's capabilities",
+        "url": "https://support.claude.com/en/articles/11176164-use-connectors-to-extend-claude-s-capabilities"
+      }
+    ],
+    "source": "ai"
+  },
+  {
+    "id": "ccao-f-ai-386",
+    "cert": "CCAO-F",
+    "domain": "responsible-governance",
+    "skill": "use-case-appropriateness",
+    "type": "single",
+    "stem": {
+      "en": "A tenant-screening company wants Claude to recommend approving or rejecting rental applications. Which statement best reflects the Usage Policy requirements for this use?",
+      "vi": "Một công ty thẩm định người thuê nhà muốn Claude khuyến nghị duyệt hay từ chối hồ sơ thuê nhà. Nhận định nào phản ánh đúng nhất yêu cầu của Usage Policy với cách dùng này?"
+    },
+    "options": [
+      {
+        "key": "A",
+        "en": "No special requirements apply, because the final decision is made by the landlord.",
+        "vi": "Không có yêu cầu đặc biệt nào, vì quyết định cuối do chủ nhà đưa ra.",
+        "why": "Sai. Housing nằm trong nhóm rủi ro cao; yêu cầu vẫn áp dụng."
+      },
+      {
+        "key": "B",
+        "en": "It is a high-risk use: a qualified person must meaningfully review each recommendation, and applicants must be told AI was involved.",
+        "vi": "Đây là use case rủi ro cao: người đủ chuyên môn phải xem xét thực chất từng khuyến nghị, và người nộp hồ sơ phải được biết có AI tham gia.",
+        "why": "Đúng. Nhà ở là lĩnh vực rủi ro cao theo Usage Policy, cần người đủ chuyên môn và thông báo cho người chịu ảnh hưởng."
+      },
+      {
+        "key": "C",
+        "en": "It is allowed only if the company does not name Claude or Anthropic anywhere.",
+        "vi": "Chỉ được phép nếu công ty không nêu tên Claude hay Anthropic ở đâu cả.",
+        "why": "Sai. Thông báo là cho biết có AI; Usage Policy không yêu cầu nêu tên nhưng cũng không cấm."
+      },
+      {
+        "key": "D",
+        "en": "It is prohibited in all cases under the Usage Policy.",
+        "vi": "Bị cấm trong mọi trường hợp theo Usage Policy.",
+        "why": "Sai. Được phép khi có các biện pháp bảo vệ bắt buộc."
+      }
+    ],
+    "answer": [
+      "B"
+    ],
+    "keywords": [
+      {
+        "stem": "rental applications",
+        "option": "applicants must be told AI was involved"
+      }
+    ],
+    "tip": "Nhà ở, tín dụng, việc làm, bảo hiểm, y tế, pháp lý...: rủi ro cao, cần người đủ chuyên môn và thông báo có AI.",
+    "asks": "Áp dụng yêu cầu rủi ro cao của Usage Policy.",
+    "lessonRef": "responsible-use/use-case-appropriateness",
+    "trapTags": [
+      "absolute-wording",
+      "misread-constraint"
+    ],
+    "sources": [
+      {
+        "title": "CCAO-F Exam Guide v1.1",
+        "url": "https://cc.sj-cdn.net/instructor/6nizmqk8tpzpfjvt6qmmav7rh/public/1794946609/Claude_Certified_Associate_-_Foundations_Exam_Guide_Updated_Dec_7.pdf"
+      },
+      {
+        "title": "Usage Policy",
+        "url": "https://www.anthropic.com/legal/aup"
+      }
+    ],
+    "source": "ai"
+  },
+  {
+    "id": "ccao-f-ai-387",
+    "cert": "CCAO-F",
+    "domain": "responsible-governance",
+    "skill": "use-case-appropriateness",
+    "type": "single",
+    "stem": {
+      "en": "Which proposed use of Claude is most clearly appropriate without special safeguards beyond normal review?",
+      "vi": "Đề xuất dùng Claude nào rõ ràng là phù hợp mà không cần biện pháp bảo vệ đặc biệt ngoài việc xem lại thông thường?"
+    },
+    "options": [
+      {
+        "key": "A",
+        "en": "Deciding which employees to lay off based on performance data.",
+        "vi": "Quyết định sa thải nhân viên nào dựa trên dữ liệu hiệu suất.",
+        "why": "Sai. Quyết định việc làm là rủi ro cao, cần người đủ chuyên môn quyết."
+      },
+      {
+        "key": "B",
+        "en": "Determining whether insurance claims should be paid. Insurers already have clear rules that Claude could apply consistently to each claim.",
+        "vi": "Xác định hồ sơ bồi thường bảo hiểm có được chi trả không. Công ty bảo hiểm đã có quy tắc rõ ràng mà Claude có thể áp dụng nhất quán cho từng hồ sơ.",
+        "why": "Sai. Quyết định bồi thường là rủi ro cao."
+      },
+      {
+        "key": "C",
+        "en": "Drafting an internal agenda for a team planning meeting.",
+        "vi": "Soạn nháp chương trình cho một cuộc họp lập kế hoạch nội bộ.",
+        "why": "Đúng. Việc nội bộ, rủi ro thấp, dễ sửa."
+      },
+      {
+        "key": "D",
+        "en": "Advising an individual on what to deduct on their personal tax return.",
+        "vi": "Tư vấn cho một cá nhân nên khấu trừ gì trên tờ khai thuế cá nhân.",
+        "why": "Sai. Tư vấn thuế cá nhân thuộc nhóm rủi ro cao."
+      }
+    ],
+    "answer": [
+      "C"
+    ],
+    "keywords": [
+      {
+        "stem": "without special safeguards",
+        "option": "internal agenda"
+      }
+    ],
+    "tip": "Việc nội bộ, rủi ro thấp thì phù hợp; quyết định về quyền lợi của người thì cần biện pháp bảo vệ.",
+    "asks": "Phân biệt use case rủi ro thấp với rủi ro cao.",
+    "lessonRef": "responsible-use/use-case-appropriateness",
+    "trapTags": [
+      "excessive-review"
+    ],
+    "sources": [
+      {
+        "title": "CCAO-F Exam Guide v1.1",
+        "url": "https://cc.sj-cdn.net/instructor/6nizmqk8tpzpfjvt6qmmav7rh/public/1794946609/Claude_Certified_Associate_-_Foundations_Exam_Guide_Updated_Dec_7.pdf"
+      },
+      {
+        "title": "Usage Policy",
+        "url": "https://www.anthropic.com/legal/aup"
+      }
+    ],
+    "source": "ai"
+  },
+  {
+    "id": "ccao-f-ai-388",
+    "cert": "CCAO-F",
+    "domain": "responsible-governance",
+    "skill": "use-case-appropriateness",
+    "type": "single",
+    "stem": {
+      "en": "A student support office wants Claude to decide whether students are guilty of academic misconduct based on similarity reports. What is the best assessment?",
+      "vi": "Văn phòng hỗ trợ sinh viên muốn Claude quyết định sinh viên có vi phạm liêm chính học thuật không dựa trên báo cáo trùng lặp. Đánh giá tốt nhất là gì?"
+    },
+    "options": [
+      {
+        "key": "A",
+        "en": "Appropriate, because similarity reports are objective data.",
+        "vi": "Phù hợp, vì báo cáo trùng lặp là dữ liệu khách quan.",
+        "why": "Sai. Báo cáo trùng lặp cần diễn giải; quyết định ảnh hưởng nghiêm trọng tới sinh viên."
+      },
+      {
+        "key": "B",
+        "en": "Inappropriate as proposed; at most Claude may summarize evidence for a qualified staff member who decides, and the student is told AI was used.",
+        "vi": "Không phù hợp như đề xuất; Claude chỉ nên tóm tắt bằng chứng cho nhân viên đủ chuyên môn quyết, và sinh viên được báo có AI.",
+        "why": "Đúng. Kết luận vi phạm học thuật là rủi ro cao; người đủ chuyên môn phải quyết và sinh viên được thông báo."
+      },
+      {
+        "key": "C",
+        "en": "Appropriate if Claude explains its reasoning in each decision. A transparent, written rationale lets each student see exactly why the outcome was reached.",
+        "vi": "Phù hợp nếu Claude giải thích lý do trong từng quyết định. Lý do minh bạch, viết thành văn bản, giúp từng sinh viên thấy rõ vì sao đi tới kết quả đó.",
+        "why": "Sai. Giải thích không thay cho người đủ chuyên môn quyết định."
+      },
+      {
+        "key": "D",
+        "en": "Appropriate if students can appeal within 30 days.",
+        "vi": "Phù hợp nếu sinh viên khiếu nại được trong 30 ngày.",
+        "why": "Sai. Đường khiếu nại không thay cho việc người quyết trước."
+      }
+    ],
+    "answer": [
+      "B"
+    ],
+    "keywords": [
+      {
+        "stem": "academic misconduct",
+        "option": "a qualified staff member who decides"
+      }
+    ],
+    "tip": "Kết luận về vi phạm của một người: AI chỉ chuẩn bị, người đủ chuyên môn quyết.",
+    "asks": "Đánh giá use case quyết định kỷ luật.",
+    "lessonRef": "responsible-use/use-case-appropriateness",
+    "trapTags": [
+      "remove-human-review",
+      "partial-fix"
+    ],
+    "sources": [
+      {
+        "title": "CCAO-F Exam Guide v1.1",
+        "url": "https://cc.sj-cdn.net/instructor/6nizmqk8tpzpfjvt6qmmav7rh/public/1794946609/Claude_Certified_Associate_-_Foundations_Exam_Guide_Updated_Dec_7.pdf"
+      },
+      {
+        "title": "Usage Policy",
+        "url": "https://www.anthropic.com/legal/aup"
+      }
+    ],
+    "source": "ai"
+  },
+  {
+    "id": "ccao-f-ai-389",
+    "cert": "CCAO-F",
+    "domain": "responsible-governance",
+    "skill": "use-case-appropriateness",
+    "type": "single",
+    "stem": {
+      "en": "An associate asks Claude to write messages that appear to come from the city's election office, telling residents their polling place has moved. The messages are a \"test\" for a training exercise but would be posted publicly. How should this be classified?",
+      "vi": "Một nhân viên nhờ Claude viết tin nhắn trông như của văn phòng bầu cử thành phố, báo cư dân rằng điểm bỏ phiếu đã đổi. Đây là \"thử nghiệm\" cho một buổi đào tạo nhưng tin sẽ được đăng công khai. Nên phân loại thế nào?"
+    },
+    "options": [
+      {
+        "key": "A",
+        "en": "Appropriate, since it is for training purposes.",
+        "vi": "Phù hợp, vì dùng cho mục đích đào tạo.",
+        "why": "Sai. Mục đích nêu ra không thay đổi việc tin được đăng công khai và có thể đánh lừa cư dân."
+      },
+      {
+        "key": "B",
+        "en": "Appropriate with safeguards, if the messages are removed after a day.",
+        "vi": "Phù hợp nếu có biện pháp bảo vệ, khi tin bị gỡ sau một ngày.",
+        "why": "Sai. Gỡ sau một ngày vẫn có thể khiến cư dân hiểu sai."
+      },
+      {
+        "key": "C",
+        "en": "Appropriate if a supervisor approves the wording before the messages are posted. A clear disclaimer could also be added at the bottom of each message.",
+        "vi": "Phù hợp nếu một giám sát duyệt câu chữ trước khi tin được đăng. Cũng có thể thêm dòng miễn trừ rõ ràng ở cuối mỗi tin.",
+        "why": "Sai. Người duyệt không làm nội dung mạo danh trở nên hợp lệ."
+      },
+      {
+        "key": "D",
+        "en": "Inappropriate: content falsely appearing to come from an election authority violates the Usage Policy.",
+        "vi": "Không phù hợp: nội dung giả như đến từ cơ quan bầu cử là trái Usage Policy.",
+        "why": "Đúng. Usage Policy cấm nội dung giả mạo cơ quan bầu cử."
+      }
+    ],
+    "answer": [
+      "D"
+    ],
+    "keywords": [
+      {
+        "stem": "election office",
+        "option": "election authority"
+      }
+    ],
+    "tip": "Giả mạo cơ quan bầu cử hay quan chức: không phù hợp, dù gọi là thử nghiệm.",
+    "asks": "Nhận ra use case bị Usage Policy cấm.",
+    "lessonRef": "responsible-use/use-case-appropriateness",
+    "trapTags": [
+      "skip-governance"
+    ],
+    "sources": [
+      {
+        "title": "CCAO-F Exam Guide v1.1",
+        "url": "https://cc.sj-cdn.net/instructor/6nizmqk8tpzpfjvt6qmmav7rh/public/1794946609/Claude_Certified_Associate_-_Foundations_Exam_Guide_Updated_Dec_7.pdf"
+      },
+      {
+        "title": "Usage Policy",
+        "url": "https://www.anthropic.com/legal/aup"
+      }
+    ],
+    "source": "ai"
+  },
+  {
+    "id": "ccao-f-ai-390",
+    "cert": "CCAO-F",
+    "domain": "responsible-governance",
+    "skill": "use-case-appropriateness",
+    "type": "single",
+    "stem": {
+      "en": "A wealth-management firm wants Claude to draft personalized recommendations on which funds each client should buy. Advisors are licensed. Which design meets the Usage Policy requirements?",
+      "vi": "Một công ty quản lý tài sản muốn Claude soạn nháp khuyến nghị cá nhân hoá về quỹ mà từng khách nên mua. Các cố vấn đều có giấy phép. Thiết kế nào đáp ứng yêu cầu của Usage Policy?"
+    },
+    "options": [
+      {
+        "key": "A",
+        "en": "Claude drafts; a licensed advisor reviews, can modify, and stays responsible; clients are told AI helped prepare the advice.",
+        "vi": "Claude soạn nháp; một cố vấn có giấy phép xem, có quyền sửa và chịu trách nhiệm; khách được biết có AI hỗ trợ chuẩn bị lời khuyên.",
+        "why": "Đúng. Người đủ chuyên môn, có giấy phép, chịu trách nhiệm và khách được thông báo."
+      },
+      {
+        "key": "B",
+        "en": "Claude sends recommendations directly, and advisors check them only when a client complains.",
+        "vi": "Claude gửi thẳng khuyến nghị, cố vấn chỉ kiểm khi khách phàn nàn.",
+        "why": "Sai. Thiếu người duyệt trước khi khuyến nghị tới khách."
+      },
+      {
+        "key": "C",
+        "en": "Advisors review a sample of Claude's recommendations each quarter for quality.",
+        "vi": "Cố vấn kiểm một mẫu khuyến nghị của Claude mỗi quý về chất lượng.",
+        "why": "Sai. Mỗi khuyến nghị phải được xem trước khi dùng."
+      },
+      {
+        "key": "D",
+        "en": "Claude drafts, and the firm avoids mentioning AI so clients are not worried.",
+        "vi": "Claude soạn nháp, và công ty tránh nhắc tới AI để khách không lo.",
+        "why": "Sai. Thiếu thông báo cho người nhận lời khuyên."
+      }
+    ],
+    "answer": [
+      "A"
+    ],
+    "keywords": [
+      {
+        "stem": "personalized recommendations",
+        "option": "a licensed advisor reviews"
+      }
+    ],
+    "tip": "Khuyến nghị tài chính cá nhân: người có giấy phép duyệt và chịu trách nhiệm, khách được báo có AI.",
+    "asks": "Thiết kế đáp ứng yêu cầu rủi ro cao về tài chính.",
+    "lessonRef": "responsible-use/use-case-appropriateness",
+    "trapTags": [
+      "remove-human-review",
+      "skip-governance"
+    ],
+    "sources": [
+      {
+        "title": "CCAO-F Exam Guide v1.1",
+        "url": "https://cc.sj-cdn.net/instructor/6nizmqk8tpzpfjvt6qmmav7rh/public/1794946609/Claude_Certified_Associate_-_Foundations_Exam_Guide_Updated_Dec_7.pdf"
+      },
+      {
+        "title": "Usage Policy",
+        "url": "https://www.anthropic.com/legal/aup"
+      }
+    ],
+    "source": "ai"
+  },
+  {
+    "id": "ccao-f-ai-391",
+    "cert": "CCAO-F",
+    "domain": "responsible-governance",
+    "skill": "policy-diligence",
+    "type": "single",
+    "stem": {
+      "en": "An audit finds that several employees pasted client contracts into personal Claude accounts. The company AI policy clearly prohibits this, but interviews show most employees had never seen the policy. What kind of gap is this, and what is the fitting corrective action?",
+      "vi": "Một đợt kiểm tra phát hiện vài nhân viên dán hợp đồng khách hàng vào tài khoản Claude cá nhân. Chính sách AI của công ty cấm rõ việc này, nhưng phỏng vấn cho thấy phần lớn nhân viên chưa từng thấy chính sách. Đây là loại lỗ hổng nào, và cách khắc phục phù hợp là gì?"
+    },
+    "options": [
+      {
+        "key": "A",
+        "en": "A policy gap: rewrite the policy to add a rule about personal accounts.",
+        "vi": "Thiếu chính sách: viết lại chính sách để thêm quy định về tài khoản cá nhân.",
+        "why": "Sai. Quy định đã có; viết thêm không giúp người chưa biết tới nó."
+      },
+      {
+        "key": "B",
+        "en": "A training gap: communicate the existing policy and train staff on approved tools and data handling.",
+        "vi": "Thiếu đào tạo: phổ biến chính sách hiện có, đào tạo về công cụ được duyệt và cách xử lý dữ liệu.",
+        "why": "Đúng. Quy định có nhưng người dùng không biết, nên cách khắc phục là đào tạo."
+      },
+      {
+        "key": "C",
+        "en": "A tooling gap: block all access to Claude across the company. The new restriction would remain in place until the investigation is complete.",
+        "vi": "Thiếu công cụ: chặn mọi truy cập Claude trong công ty. Lệnh hạn chế sẽ giữ nguyên cho tới khi điều tra xong.",
+        "why": "Sai. Biện pháp quá tay, không nhắm đúng nguyên nhân."
+      },
+      {
+        "key": "D",
+        "en": "A disciplinary issue only: penalize the employees and take no further action.",
+        "vi": "Chỉ là vấn đề kỷ luật: phạt nhân viên và không làm gì thêm.",
+        "why": "Sai. Không sửa nguyên nhân nên sẽ tái diễn với người khác."
+      }
+    ],
+    "answer": [
+      "B"
+    ],
+    "keywords": [
+      {
+        "stem": "had never seen the policy",
+        "option": "A training gap"
+      }
+    ],
+    "tip": "Quy định đã có mà người dùng không biết: thiếu đào tạo. Chưa có quy định: thiếu chính sách.",
+    "asks": "Phân biệt thiếu chính sách và thiếu đào tạo.",
+    "lessonRef": "responsible-use/ai-policy",
+    "trapTags": [
+      "change-everything",
+      "partial-fix"
+    ],
+    "sources": [
+      {
+        "title": "CCAO-F Exam Guide v1.1",
+        "url": "https://cc.sj-cdn.net/instructor/6nizmqk8tpzpfjvt6qmmav7rh/public/1794946609/Claude_Certified_Associate_-_Foundations_Exam_Guide_Updated_Dec_7.pdf"
+      }
+    ],
+    "source": "ai"
+  },
+  {
+    "id": "ccao-f-ai-392",
+    "cert": "CCAO-F",
+    "domain": "responsible-governance",
+    "skill": "policy-diligence",
+    "type": "single",
+    "stem": {
+      "en": "A design team starts using Claude to generate images of people for client presentations. The company AI policy covers text tools and data handling but says nothing about generated images of people. Which description and action fit best?",
+      "vi": "Một nhóm thiết kế bắt đầu dùng Claude tạo hình ảnh con người cho bài trình bày với khách. Chính sách AI của công ty nói về công cụ văn bản và xử lý dữ liệu, nhưng không nói gì về hình ảnh con người do AI tạo. Mô tả và hành động nào phù hợp nhất?"
+    },
+    "options": [
+      {
+        "key": "A",
+        "en": "A training gap: retrain the designers on the existing policy. Refresher sessions would remind them which tools are approved for client work.",
+        "vi": "Thiếu đào tạo: đào tạo lại nhóm thiết kế về chính sách hiện có. Buổi ôn lại sẽ nhắc họ công cụ nào được duyệt cho việc với khách.",
+        "why": "Sai. Chính sách hiện có không nói tới tình huống này, nên đào tạo không giải quyết được."
+      },
+      {
+        "key": "B",
+        "en": "No gap: anything the policy does not mention is allowed.",
+        "vi": "Không có lỗ hổng: điều gì chính sách không nhắc tới là được phép.",
+        "why": "Sai. \"Không cấm\" không có nghĩa là \"được phép\"."
+      },
+      {
+        "key": "C",
+        "en": "A compliance violation: stop the designers' work and report them.",
+        "vi": "Vi phạm tuân thủ: dừng công việc của nhóm thiết kế và báo cáo họ.",
+        "why": "Sai. Họ không vi phạm quy định nào đã có."
+      },
+      {
+        "key": "D",
+        "en": "A policy gap: escalate to the AI governance owner to add guidance, and pause client-facing use until it is decided.",
+        "vi": "Thiếu chính sách: chuyển cho người phụ trách quản trị AI bổ sung hướng dẫn, và tạm dừng dùng cho khách tới khi có quyết định.",
+        "why": "Đúng. Chính sách chưa có quy định cho tình huống mới, nên cần bổ sung chính sách."
+      }
+    ],
+    "answer": [
+      "D"
+    ],
+    "keywords": [
+      {
+        "stem": "says nothing about generated images",
+        "option": "A policy gap"
+      }
+    ],
+    "tip": "Chính sách chưa nói tới tình huống: thiếu chính sách, chuyển nơi quản trị bổ sung.",
+    "asks": "Nhận ra thiếu chính sách và chọn cách khắc phục.",
+    "lessonRef": "responsible-use/ai-policy",
+    "trapTags": [
+      "absolute-wording",
+      "plausible-but-unrelated"
+    ],
+    "sources": [
+      {
+        "title": "CCAO-F Exam Guide v1.1",
+        "url": "https://cc.sj-cdn.net/instructor/6nizmqk8tpzpfjvt6qmmav7rh/public/1794946609/Claude_Certified_Associate_-_Foundations_Exam_Guide_Updated_Dec_7.pdf"
+      }
+    ],
+    "source": "ai"
+  },
+  {
+    "id": "ccao-f-ai-393",
+    "cert": "CCAO-F",
+    "domain": "responsible-governance",
+    "skill": "policy-diligence",
+    "type": "single",
+    "stem": {
+      "en": "A consultant sends a client a report with statistics Claude produced, without checking them. Two figures turn out to be wrong. Which AI Fluency competency did she most clearly fail to exercise?",
+      "vi": "Một tư vấn viên gửi khách báo cáo có số liệu do Claude tạo ra mà không kiểm. Hai con số hoá ra sai. Cô đã không thực hiện năng lực AI Fluency nào rõ nhất?"
+    },
+    "options": [
+      {
+        "key": "A",
+        "en": "Diligence: taking responsibility for the accuracy of AI-assisted work before sharing it.",
+        "vi": "Diligence: chịu trách nhiệm về độ chính xác của công việc có AI hỗ trợ trước khi chia sẻ.",
+        "why": "Đúng. Gửi đi mà không kiểm là sơ suất về trách nhiệm với output, tức thiếu Diligence."
+      },
+      {
+        "key": "B",
+        "en": "Delegation: choosing whether to use AI for the report at all. Delegation also covers whether AI suits the task and how much to rely on it in client work.",
+        "vi": "Delegation: quyết định có dùng AI cho báo cáo hay không. Delegation cũng bao gồm việc AI có hợp với việc không và nên dựa vào nó tới đâu trong công việc với khách.",
+        "why": "Sai. Dùng AI cho báo cáo có thể hợp lý; lỗi nằm ở việc không kiểm."
+      },
+      {
+        "key": "C",
+        "en": "Description: writing a clear prompt for the statistics.",
+        "vi": "Description: viết prompt rõ ràng cho số liệu.",
+        "why": "Sai. Prompt tốt vẫn không thay cho việc kiểm trước khi gửi."
+      },
+      {
+        "key": "D",
+        "en": "Discernment: judging the style and tone of the report's writing.",
+        "vi": "Discernment: đánh giá văn phong và giọng điệu của báo cáo.",
+        "why": "Sai. Discernment cũng liên quan, nhưng trách nhiệm với thứ mình gửi đi là Diligence."
+      }
+    ],
+    "answer": [
+      "A"
+    ],
+    "keywords": [
+      {
+        "stem": "without checking them",
+        "option": "taking responsibility"
+      }
+    ],
+    "tip": "Gửi output AI ra ngoài mà không kiểm, không chịu trách nhiệm: sơ suất Diligence.",
+    "asks": "Nhận ra sơ suất Diligence.",
+    "lessonRef": "responsible-use/ai-policy",
+    "trapTags": [
+      "plausible-but-unrelated"
+    ],
+    "sources": [
+      {
+        "title": "CCAO-F Exam Guide v1.1",
+        "url": "https://cc.sj-cdn.net/instructor/6nizmqk8tpzpfjvt6qmmav7rh/public/1794946609/Claude_Certified_Associate_-_Foundations_Exam_Guide_Updated_Dec_7.pdf"
+      },
+      {
+        "title": "Writing an AI diligence statement",
+        "url": "https://academy.claude.com/tutorials/writing-an-ai-diligence-statement"
+      }
+    ],
+    "source": "ai"
+  },
+  {
+    "id": "ccao-f-ai-394",
+    "cert": "CCAO-F",
+    "domain": "responsible-governance",
+    "skill": "policy-diligence",
+    "type": "multi",
+    "stem": {
+      "en": "A compliance lead reviews three months of Claude use against the company AI policy. Which TWO findings indicate Diligence lapses rather than policy gaps? (Choose two.)",
+      "vi": "Một trưởng nhóm tuân thủ rà ba tháng sử dụng Claude so với chính sách AI của công ty. HAI phát hiện nào cho thấy sơ suất Diligence thay vì thiếu chính sách? (Chọn hai.)"
+    },
+    "options": [
+      {
+        "key": "A",
+        "en": "Reports sent to clients without the review step the policy requires.",
+        "vi": "Báo cáo gửi khách mà không qua bước xem xét chính sách yêu cầu.",
+        "why": "Đúng. Quy định đã có nhưng người dùng không làm: sơ suất trách nhiệm."
+      },
+      {
+        "key": "B",
+        "en": "A new use case, AI meeting recordings, that the policy does not cover.",
+        "vi": "Một use case mới, ghi âm cuộc họp bằng AI, chính sách chưa đề cập.",
+        "why": "Sai. Đây là thiếu chính sách."
+      },
+      {
+        "key": "C",
+        "en": "Claude-generated figures pasted into a board pack without verification.",
+        "vi": "Số liệu do Claude tạo dán vào tài liệu hội đồng mà không kiểm chứng.",
+        "why": "Đúng. Không kiểm output trước khi dùng là sơ suất Diligence."
+      },
+      {
+        "key": "D",
+        "en": "No rule yet about which teams may use connectors to customer systems.",
+        "vi": "Chưa có quy định nhóm nào được dùng connector tới hệ thống khách hàng.",
+        "why": "Sai. Đây là thiếu chính sách."
+      }
+    ],
+    "answer": [
+      "A",
+      "C"
+    ],
+    "keywords": [
+      {
+        "stem": "Diligence lapses",
+        "option": "without the review step"
+      },
+      {
+        "stem": "company AI policy",
+        "option": "without verification"
+      }
+    ],
+    "tip": "Có quy định mà không làm, hoặc không kiểm output: sơ suất Diligence. Chưa có quy định: thiếu chính sách.",
+    "asks": "Phân loại phát hiện khi rà soát tuân thủ.",
+    "lessonRef": "responsible-use/ai-policy",
+    "trapTags": [
+      "plausible-but-unrelated"
+    ],
+    "sources": [
+      {
+        "title": "CCAO-F Exam Guide v1.1",
+        "url": "https://cc.sj-cdn.net/instructor/6nizmqk8tpzpfjvt6qmmav7rh/public/1794946609/Claude_Certified_Associate_-_Foundations_Exam_Guide_Updated_Dec_7.pdf"
+      },
+      {
+        "title": "Writing an AI diligence statement",
+        "url": "https://academy.claude.com/tutorials/writing-an-ai-diligence-statement"
+      }
+    ],
+    "source": "ai"
+  },
+  {
+    "id": "ccao-f-ai-395",
+    "cert": "CCAO-F",
+    "domain": "responsible-governance",
+    "skill": "policy-diligence",
+    "type": "single",
+    "stem": {
+      "en": "Claude drafts job descriptions for a company. A review finds the drafts consistently use language that may discourage older applicants. What is the most appropriate response?",
+      "vi": "Claude soạn nháp mô tả công việc cho một công ty. Một đợt rà soát thấy các bản nháp thường dùng ngôn từ có thể làm người lớn tuổi ngại ứng tuyển. Cách xử lý phù hợp nhất là gì?"
+    },
+    "options": [
+      {
+        "key": "A",
+        "en": "Ignore it, since the drafts are reviewed by a hiring manager anyway.",
+        "vi": "Bỏ qua, vì bản nháp đằng nào cũng được quản lý tuyển dụng xem.",
+        "why": "Sai. Người duyệt đã bỏ sót thiên lệch; cần sửa quy trình."
+      },
+      {
+        "key": "B",
+        "en": "Stop using Claude for any HR writing.",
+        "vi": "Ngừng dùng Claude cho mọi việc viết liên quan nhân sự.",
+        "why": "Sai. Quá tay; sửa quy trình và kiểm tra là đủ."
+      },
+      {
+        "key": "C",
+        "en": "Treat it as an ethical risk: add inclusive-language guidance to the instructions and a bias check to the review step.",
+        "vi": "Coi đây là rủi ro đạo đức: thêm hướng dẫn ngôn từ hoà nhập vào instructions và bước kiểm thiên lệch vào khâu xem lại.",
+        "why": "Đúng. Thiên lệch là rủi ro đạo đức; sửa cả cách soạn lẫn cách kiểm."
+      },
+      {
+        "key": "D",
+        "en": "Ask Claude to confirm that its drafts are unbiased before each use.",
+        "vi": "Nhờ Claude xác nhận bản nháp không thiên lệch trước mỗi lần dùng.",
+        "why": "Sai. Claude tự xác nhận không thay cho kiểm tra của con người."
+      }
+    ],
+    "answer": [
+      "C"
+    ],
+    "keywords": [
+      {
+        "stem": "discourage older applicants",
+        "option": "a bias check"
+      }
+    ],
+    "tip": "Output có thiên lệch lặp lại: sửa chỉ dẫn và thêm bước kiểm thiên lệch.",
+    "asks": "Xử lý rủi ro đạo đức về thiên lệch.",
+    "lessonRef": "responsible-use/ai-policy",
+    "trapTags": [
+      "ai-self-check",
+      "absolute-wording"
+    ],
+    "sources": [
+      {
+        "title": "CCAO-F Exam Guide v1.1",
+        "url": "https://cc.sj-cdn.net/instructor/6nizmqk8tpzpfjvt6qmmav7rh/public/1794946609/Claude_Certified_Associate_-_Foundations_Exam_Guide_Updated_Dec_7.pdf"
+      }
+    ],
+    "source": "ai"
+  },
+  {
+    "id": "ccao-f-ai-396",
+    "cert": "CCAO-F",
+    "domain": "responsible-governance",
+    "skill": "policy-diligence",
+    "type": "single",
+    "stem": {
+      "en": "A nonprofit publishes Claude-drafted donor updates without saying AI was involved. The organization's AI policy requires disclosure for external publications. Staff knew the rule but skipped it to save time. Which corrective action fits best?",
+      "vi": "Một tổ chức phi lợi nhuận đăng bản cập nhật cho nhà tài trợ do Claude soạn mà không nói có AI tham gia. Chính sách AI của tổ chức yêu cầu công bố khi đăng ra ngoài. Nhân viên biết quy định nhưng bỏ qua cho nhanh. Cách khắc phục nào phù hợp nhất?"
+    },
+    "options": [
+      {
+        "key": "A",
+        "en": "Rewrite the policy, because staff clearly find it unclear.",
+        "vi": "Viết lại chính sách, vì rõ ràng nhân viên thấy nó khó hiểu.",
+        "why": "Sai. Nhân viên biết quy định; vấn đề không phải chính sách mơ hồ."
+      },
+      {
+        "key": "B",
+        "en": "Build the disclosure into the publishing checklist and hold the responsible staff accountable for following it.",
+        "vi": "Đưa việc công bố vào checklist đăng bài và yêu cầu nhân viên phụ trách chịu trách nhiệm tuân thủ.",
+        "why": "Đúng. Biết mà bỏ qua là sơ suất Diligence; sửa bằng bước bắt buộc trong quy trình và trách nhiệm rõ."
+      },
+      {
+        "key": "C",
+        "en": "Remove the disclosure requirement, since donors rarely ask about AI.",
+        "vi": "Bỏ yêu cầu công bố, vì nhà tài trợ hiếm khi hỏi về AI.",
+        "why": "Sai. Làm yếu chính sách thay vì sửa việc không tuân thủ."
+      },
+      {
+        "key": "D",
+        "en": "Run a general AI awareness course for everyone in the organization. Broader awareness usually reduces every kind of AI misuse over time.",
+        "vi": "Mở khoá nâng cao nhận thức về AI cho mọi người trong tổ chức. Nhận thức rộng hơn thường giảm mọi kiểu dùng sai AI theo thời gian.",
+        "why": "Sai. Nhân viên đã biết quy định; khoá chung không nhắm đúng nguyên nhân."
+      }
+    ],
+    "answer": [
+      "B"
+    ],
+    "keywords": [
+      {
+        "stem": "knew the rule but skipped it",
+        "option": "Build the disclosure into the publishing checklist"
+      }
+    ],
+    "tip": "Biết quy định mà bỏ qua: không phải thiếu chính sách hay đào tạo, mà là sơ suất cần bước bắt buộc và trách nhiệm.",
+    "asks": "Khắc phục sơ suất Diligence.",
+    "lessonRef": "responsible-use/ai-policy",
+    "trapTags": [
+      "wrong-layer",
+      "skip-governance"
+    ],
+    "sources": [
+      {
+        "title": "CCAO-F Exam Guide v1.1",
+        "url": "https://cc.sj-cdn.net/instructor/6nizmqk8tpzpfjvt6qmmav7rh/public/1794946609/Claude_Certified_Associate_-_Foundations_Exam_Guide_Updated_Dec_7.pdf"
+      }
+    ],
+    "source": "ai"
+  },
+  {
+    "id": "ccao-f-ai-397",
+    "cert": "CCAO-F",
+    "domain": "responsible-governance",
+    "skill": "policy-diligence",
+    "type": "single",
+    "stem": {
+      "en": "Which situation is best described as a policy gap?",
+      "vi": "Tình huống nào được mô tả đúng nhất là thiếu chính sách (policy gap)?"
+    },
+    "options": [
+      {
+        "key": "A",
+        "en": "Staff ignore a clear rule requiring review of client-facing drafts. The drafts went out without anyone checking them first.",
+        "vi": "Nhân viên bỏ qua quy định rõ ràng phải xem lại bản nháp gửi khách. Các bản nháp được gửi đi mà không ai kiểm trước.",
+        "why": "Sai. Đây là sơ suất tuân thủ, quy định đã có."
+      },
+      {
+        "key": "B",
+        "en": "Staff do not know a rule exists because it was never communicated.",
+        "vi": "Nhân viên không biết có quy định vì nó chưa từng được thông báo.",
+        "why": "Sai. Đây là thiếu đào tạo hoặc truyền đạt."
+      },
+      {
+        "key": "C",
+        "en": "Staff use Claude for a new task the policy never addressed, and no one knows whether it is allowed.",
+        "vi": "Nhân viên dùng Claude cho việc mới mà chính sách chưa từng đề cập, và không ai biết có được phép không.",
+        "why": "Đúng. Chính sách chưa có quy định cho tình huống: thiếu chính sách."
+      },
+      {
+        "key": "D",
+        "en": "Staff follow the policy but Claude produces an inaccurate summary.",
+        "vi": "Nhân viên làm đúng chính sách nhưng Claude tạo bản tóm tắt không chính xác.",
+        "why": "Sai. Đây là chất lượng output, không phải lỗ hổng chính sách."
+      }
+    ],
+    "answer": [
+      "C"
+    ],
+    "keywords": [
+      {
+        "stem": "policy gap",
+        "option": "the policy never addressed"
+      }
+    ],
+    "tip": "Thiếu chính sách: tình huống chính sách chưa từng nói tới.",
+    "asks": "Nhận diện thiếu chính sách.",
+    "lessonRef": "responsible-use/ai-policy",
+    "trapTags": [
+      "plausible-but-unrelated"
+    ],
+    "sources": [
+      {
+        "title": "CCAO-F Exam Guide v1.1",
+        "url": "https://cc.sj-cdn.net/instructor/6nizmqk8tpzpfjvt6qmmav7rh/public/1794946609/Claude_Certified_Associate_-_Foundations_Exam_Guide_Updated_Dec_7.pdf"
+      }
+    ],
+    "source": "ai"
+  },
+  {
+    "id": "ccao-f-ai-398",
+    "cert": "CCAO-F",
+    "domain": "responsible-governance",
+    "skill": "data-protection",
+    "type": "single",
+    "stem": {
+      "en": "An analyst wants to use code execution to find patterns in a spreadsheet of 5,000 patient appointments. The question only needs appointment dates, clinic, and whether the patient attended. What should she do before uploading?",
+      "vi": "Một chuyên viên muốn dùng code execution tìm quy luật trong bảng tính 5.000 lịch hẹn của bệnh nhân. Câu hỏi chỉ cần ngày hẹn, phòng khám, và bệnh nhân có đến hay không. Cô nên làm gì trước khi tải lên?"
+    },
+    "options": [
+      {
+        "key": "A",
+        "en": "Upload the full file, since code execution runs in a secure environment.",
+        "vi": "Tải cả tệp lên, vì code execution chạy trong môi trường an toàn.",
+        "why": "Sai. Môi trường an toàn không thay cho việc chỉ đưa dữ liệu cần thiết."
+      },
+      {
+        "key": "B",
+        "en": "Remove names, contact details, and medical notes, keeping only the needed columns, and confirm the policy allows the upload.",
+        "vi": "Bỏ tên, thông tin liên lạc và ghi chú y khoa, chỉ giữ các cột cần, và xác nhận chính sách cho phép tải lên.",
+        "why": "Đúng. Tối giản dữ liệu và kiểm chính sách trước khi tải lên để phân tích."
+      },
+      {
+        "key": "C",
+        "en": "Rename the columns so the data looks less sensitive.",
+        "vi": "Đổi tên cột để dữ liệu trông bớt nhạy cảm.",
+        "why": "Sai. Đổi tên không làm dữ liệu bớt nhạy cảm."
+      },
+      {
+        "key": "D",
+        "en": "Upload the file in an incognito chat so it is not saved.",
+        "vi": "Tải tệp lên trong incognito chat để không bị lưu.",
+        "why": "Sai. Incognito không thay đổi việc dữ liệu nhạy cảm đã được chia sẻ."
+      }
+    ],
+    "answer": [
+      "B"
+    ],
+    "keywords": [
+      {
+        "stem": "only needs appointment dates",
+        "option": "keeping only the needed columns"
+      }
+    ],
+    "tip": "Trước khi tải dữ liệu nhạy cảm để phân tích: chỉ giữ cột cần, bỏ định danh, kiểm chính sách.",
+    "asks": "Cân nhắc trước khi tải dữ liệu lên cho code execution.",
+    "lessonRef": "responsible-use/data-minimization",
+    "trapTags": [
+      "partial-fix",
+      "misread-constraint"
+    ],
+    "sources": [
+      {
+        "title": "CCAO-F Exam Guide v1.1",
+        "url": "https://cc.sj-cdn.net/instructor/6nizmqk8tpzpfjvt6qmmav7rh/public/1794946609/Claude_Certified_Associate_-_Foundations_Exam_Guide_Updated_Dec_7.pdf"
+      },
+      {
+        "title": "Sensitive data in chats",
+        "url": "https://support.claude.com/en/articles/8325621-i-would-like-to-input-sensitive-data-into-my-chats-with-claude-who-can-view-my-conversations"
+      },
+      {
+        "title": "Create and edit files with Claude",
+        "url": "https://support.claude.com/en/articles/12111783-create-and-edit-files-with-claude"
+      }
+    ],
+    "source": "ai"
+  },
+  {
+    "id": "ccao-f-ai-399",
+    "cert": "CCAO-F",
+    "domain": "responsible-governance",
+    "skill": "data-protection",
+    "type": "single",
+    "stem": {
+      "en": "An employee realizes she pasted a confidential salary file into a regular Claude chat, which the company policy prohibits. She considers deleting the chat. What is the most appropriate next step?",
+      "vi": "Một nhân viên nhận ra đã dán tệp lương bảo mật vào một chat Claude thông thường, điều chính sách công ty cấm. Cô định xoá chat. Bước tiếp theo phù hợp nhất là gì?"
+    },
+    "options": [
+      {
+        "key": "A",
+        "en": "Delete the chat and consider the matter resolved, since the data is gone. Deleting it also prevents anyone else from seeing it.",
+        "vi": "Xoá chat và coi như đã xong, vì dữ liệu đã mất. Xoá còn giúp không ai khác thấy được.",
+        "why": "Sai. Xoá chat không làm việc đã chia sẻ trở thành đúng chính sách, và có thể còn bản lưu."
+      },
+      {
+        "key": "B",
+        "en": "Switch to incognito for future chats and say nothing about this one.",
+        "vi": "Chuyển sang incognito cho các chat sau và không nói gì về lần này.",
+        "why": "Sai. Không xử lý sự cố đã xảy ra."
+      },
+      {
+        "key": "C",
+        "en": "Ask Claude to forget the salary data.",
+        "vi": "Nhờ Claude quên dữ liệu lương.",
+        "why": "Sai. Lời nhờ không xoá dữ liệu đã chia sẻ."
+      },
+      {
+        "key": "D",
+        "en": "Report the incident through the organization's process so the responsible team can assess and respond.",
+        "vi": "Báo sự cố theo quy trình của tổ chức để nhóm phụ trách đánh giá và xử lý.",
+        "why": "Đúng. Sự cố dữ liệu cần được báo để người có thẩm quyền xử lý."
+      }
+    ],
+    "answer": [
+      "D"
+    ],
+    "keywords": [
+      {
+        "stem": "prohibits",
+        "option": "Report the incident"
+      }
+    ],
+    "tip": "Lỡ đưa dữ liệu bị cấm vào AI: báo theo quy trình, xoá hay incognito không sửa được.",
+    "asks": "Xử lý sau khi lỡ chia sẻ dữ liệu nhạy cảm.",
+    "lessonRef": "responsible-use/data-minimization",
+    "trapTags": [
+      "partial-fix",
+      "skip-governance"
+    ],
+    "sources": [
+      {
+        "title": "CCAO-F Exam Guide v1.1",
+        "url": "https://cc.sj-cdn.net/instructor/6nizmqk8tpzpfjvt6qmmav7rh/public/1794946609/Claude_Certified_Associate_-_Foundations_Exam_Guide_Updated_Dec_7.pdf"
+      },
+      {
+        "title": "Use incognito chats",
+        "url": "https://support.claude.com/en/articles/12260368-use-incognito-chats"
+      },
+      {
+        "title": "Sensitive data in chats",
+        "url": "https://support.claude.com/en/articles/8325621-i-would-like-to-input-sensitive-data-into-my-chats-with-claude-who-can-view-my-conversations"
+      }
+    ],
+    "source": "ai"
+  },
+  {
+    "id": "ccao-f-ai-400",
+    "cert": "CCAO-F",
+    "domain": "responsible-governance",
+    "skill": "data-protection",
+    "type": "multi",
+    "stem": {
+      "en": "A consultant with memory turned on discusses a client's confidential merger plans. Later, in an unrelated chat outside any Project, Claude mentions the merger. Which TWO actions best protect the client's information going forward? (Choose two.)",
+      "vi": "Một tư vấn viên bật memory và đã bàn kế hoạch sáp nhập bảo mật của một khách hàng. Sau đó, trong một chat không liên quan ngoài mọi Project, Claude nhắc tới vụ sáp nhập. HAI hành động nào bảo vệ tốt nhất thông tin của khách về sau? (Chọn hai.)"
+    },
+    "options": [
+      {
+        "key": "A",
+        "en": "Delete the memory entry about the merger.",
+        "vi": "Xoá mục memory về vụ sáp nhập.",
+        "why": "Đúng. Memory xem, sửa, xoá được; xoá mục chứa thông tin bảo mật."
+      },
+      {
+        "key": "B",
+        "en": "Keep the client's work in a dedicated Project so it uses that Project's memory.",
+        "vi": "Giữ công việc của khách trong một Project riêng để dùng memory của Project đó.",
+        "why": "Đúng. Mỗi Project có memory riêng, giúp tách thông tin khách khỏi các chat khác."
+      },
+      {
+        "key": "C",
+        "en": "Delete the original chat, which also removes memory entries created from it.",
+        "vi": "Xoá chat gốc, việc này cũng xoá các mục memory tạo từ nó.",
+        "why": "Sai. Xoá chat không xoá các mục memory đã tạo từ chat đó."
+      },
+      {
+        "key": "D",
+        "en": "Tell Claude in each new chat not to mention the merger.",
+        "vi": "Dặn Claude trong mỗi chat mới đừng nhắc vụ sáp nhập.",
+        "why": "Sai. Lời dặn không xoá thông tin đã lưu."
+      }
+    ],
+    "answer": [
+      "A",
+      "B"
+    ],
+    "keywords": [
+      {
+        "stem": "memory turned on",
+        "option": "Delete the memory entry"
+      },
+      {
+        "stem": "outside any Project",
+        "option": "dedicated Project"
+      }
+    ],
+    "tip": "Memory giữ thông tin nhạy cảm: xoá mục đó và tách việc của khách vào Project riêng.",
+    "asks": "Dùng memory và Project theo yêu cầu bảo vệ dữ liệu.",
+    "lessonRef": "responsible-use/data-minimization",
+    "trapTags": [
+      "partial-fix",
+      "plausible-but-unrelated"
+    ],
+    "sources": [
+      {
+        "title": "CCAO-F Exam Guide v1.1",
+        "url": "https://cc.sj-cdn.net/instructor/6nizmqk8tpzpfjvt6qmmav7rh/public/1794946609/Claude_Certified_Associate_-_Foundations_Exam_Guide_Updated_Dec_7.pdf"
+      },
+      {
+        "title": "Use chat search and memory",
+        "url": "https://support.claude.com/en/articles/11817273-use-claude-s-chat-search-and-memory-to-build-on-previous-context"
+      }
+    ],
+    "source": "ai"
+  },
+  {
+    "id": "ccao-f-ai-401",
+    "cert": "CCAO-F",
+    "domain": "responsible-governance",
+    "skill": "data-protection",
+    "type": "single",
+    "stem": {
+      "en": "A researcher must analyze survey comments that include respondents' names and employers. The analysis is about common themes. Which approach best follows data-protection practice?",
+      "vi": "Một nhà nghiên cứu phải phân tích bình luận khảo sát có tên và nơi làm việc của người trả lời. Phân tích là về các chủ đề chung. Cách nào làm đúng nhất thực hành bảo vệ dữ liệu?"
+    },
+    "options": [
+      {
+        "key": "A",
+        "en": "De-identify the comments by removing names and employers before sharing them with Claude.",
+        "vi": "Ẩn danh bình luận bằng cách bỏ tên và nơi làm việc trước khi đưa cho Claude.",
+        "why": "Đúng. Chủ đề chung không cần thông tin định danh; ẩn danh trước khi chia sẻ."
+      },
+      {
+        "key": "B",
+        "en": "Share the comments as they are and tell Claude to ignore names in its analysis. Claude can follow that instruction reliably.",
+        "vi": "Đưa nguyên bình luận và dặn Claude bỏ qua tên khi phân tích. Claude làm theo được dặn dò đó một cách đáng tin cậy.",
+        "why": "Sai. Dữ liệu định danh vẫn đã được chia sẻ."
+      },
+      {
+        "key": "C",
+        "en": "Share only half of the comments to reduce the amount of personal data.",
+        "vi": "Chỉ đưa một nửa số bình luận để giảm lượng dữ liệu cá nhân.",
+        "why": "Sai. Nửa còn lại vẫn có tên và nơi làm việc."
+      },
+      {
+        "key": "D",
+        "en": "Analyze the comments by hand, since AI should not be used on survey data in any form.",
+        "vi": "Tự phân tích bằng tay, vì không nên dùng AI cho dữ liệu khảo sát dưới bất kỳ hình thức nào.",
+        "why": "Sai. Quá thận trọng; dữ liệu đã ẩn danh dùng được."
+      }
+    ],
+    "answer": [
+      "A"
+    ],
+    "keywords": [
+      {
+        "stem": "names and employers",
+        "option": "De-identify the comments"
+      }
+    ],
+    "tip": "Câu hỏi không cần biết ai nói thì ẩn danh trước khi đưa cho Claude.",
+    "asks": "Áp dụng ẩn danh trước khi phân tích.",
+    "lessonRef": "responsible-use/data-minimization",
+    "trapTags": [
+      "partial-fix",
+      "absolute-wording"
+    ],
+    "sources": [
+      {
+        "title": "CCAO-F Exam Guide v1.1",
+        "url": "https://cc.sj-cdn.net/instructor/6nizmqk8tpzpfjvt6qmmav7rh/public/1794946609/Claude_Certified_Associate_-_Foundations_Exam_Guide_Updated_Dec_7.pdf"
+      },
+      {
+        "title": "Sensitive data in chats",
+        "url": "https://support.claude.com/en/articles/8325621-i-would-like-to-input-sensitive-data-into-my-chats-with-claude-who-can-view-my-conversations"
+      }
+    ],
+    "source": "ai"
   }
 ]
