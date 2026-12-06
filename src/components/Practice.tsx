@@ -127,7 +127,7 @@ export function Practice({
             onChange={setQset}
           />
           <Select value={domain?.id ?? "all"} onValueChange={(v) => setDomain(v === "all" ? "" : v)}>
-            <SelectTrigger className="w-full min-w-0 *:data-[slot=select-value]:min-w-0" aria-label="Lọc theo domain">
+            <SelectTrigger className="w-full min-w-0" aria-label="Lọc theo domain">
               <SelectValue />
             </SelectTrigger>
             <SelectContent>

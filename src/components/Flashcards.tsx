@@ -186,7 +186,7 @@ export function Flashcards({ cert }: { cert: Cert }) {
             setFlipped(false);
           }}
         >
-          <SelectTrigger className="w-full min-w-0 *:data-[slot=select-value]:min-w-0" aria-label="Lọc theo domain">
+          <SelectTrigger className="w-full min-w-0" aria-label="Lọc theo domain">
             <SelectValue />
           </SelectTrigger>
           <SelectContent>

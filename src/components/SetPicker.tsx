@@ -35,7 +35,7 @@ export function SetPicker({
   const count = (id: string) => questions.filter((q) => setOf(q) === id).length;
   return (
     <Select value={value} onValueChange={(v) => onChange(v as QuestionSetFilter)}>
-      <SelectTrigger className={cn("w-full min-w-0 *:data-[slot=select-value]:min-w-0", className)} aria-label="Chọn bộ đề">
+      <SelectTrigger className={cn("w-full min-w-0", className)} aria-label="Chọn bộ đề">
         <SelectValue />
       </SelectTrigger>
       <SelectContent>
