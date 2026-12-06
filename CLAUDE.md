@@ -74,5 +74,9 @@ npm run audit:vi                  # đo bản tiếng Việt có làm lộ đáp
 ## Commit và push
 
 - Làm trên `main`, commit nhỏ theo từng phần (mỗi lô câu hỏi một commit), push ngay sau khi build sạch.
+- Phiên cloud làm trên nhánh `claude/...` rồi mở PR: **Linh đã cho phép tự merge PR, không cần hỏi.** Khi lint, validate, build sạch và kiểm tra trên PR qua thì tự merge (squash), rồi báo lại. Linh chỉ cần duyệt nội dung, không cần duyệt việc merge.
+  - Mỗi lệnh `gh api` chạy riêng một lần gọi, không ghép bằng `&&` với lệnh khác: quy tắc quyền chỉ khớp lệnh đơn, lệnh ghép bị hệ thống tự kiểm duyệt chặn.
+  - Chuyển PR nháp sang sẵn sàng: `gh api -X POST repos/hoanghuilinh/anthropic-cert-prep/pulls/<số>/ccr/ready_for_review --jq .draft`. Merge: `gh api -X PUT repos/hoanghuilinh/anthropic-cert-prep/pulls/<số>/merge -f merge_method=squash ...`. Cả hai đã được cho phép trong `.claude/settings.json`.
+  - Không push thẳng vào `main` khi có quy tắc nhánh của phiên; đi qua PR rồi merge như trên. Thiếu quyền cho một lệnh cần thiết thì thêm quy tắc hẹp vào `.claude/settings.json` (đúng repo, đúng lệnh) trong cùng PR.
 - Không commit file bí mật; repo là public.
 - Sau khi push, Vercel tự deploy; kiểm tra nhanh trên https://anthropic-cert-prep.vercel.app/ nếu thay đổi giao diện.
