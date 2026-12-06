@@ -22,6 +22,9 @@ import { CertLogo } from "./BrandLogo.tsx";
 import { LoginNudge } from "./LoginNudge.tsx";
 import { PageHeader, SectionTitle } from "./PageHeader.tsx";
 import { StatCard } from "./StatCard.tsx";
+import { PlanSetupCard } from "./PlanSetup.tsx";
+import { TodayCard, sideTasks } from "./TodayCard.tsx";
+import { usePlan } from "./usePlan.ts";
 import { setName, useQuestionSet } from "./SetPicker.tsx";
 
 const NO_ATTEMPTS: AttemptLike[] = [];
@@ -66,6 +69,7 @@ export function Dashboard({
   const reviewDue = useDueCount(slug);
   const cardDue = useCardDueCount(slug);
   const now = useNow();
+  const { state: planState, settings, plan, activity } = usePlan(cert, questions);
   // Vị trí Luyện tập của bộ đề đang chọn (không lọc domain): gợi ý "Luyện tiếp từ câu N".
   const [qset] = useQuestionSet();
   const positions = useStoredValue<PracticePositions>(POS_KEY, NO_POSITIONS);
@@ -87,7 +91,31 @@ export function Dashboard({
     </div>
   );
 
+  const examRunning =
+    running && !running.submittedAt && running.endsAt > now
+      ? `Làm tiếp bài thi thử đang dở (còn ${running.ids.filter((id) => !(running.answers[id] ?? []).length).length} câu chưa trả lời)`
+      : undefined;
+  const today =
+    plan && settings ? (
+      <TodayCard
+        slug={slug}
+        plan={plan}
+        settings={settings}
+        activity={activity}
+        side={sideTasks(slug, { examRunning, reviewDue: reviewDue ?? 0, cardDue: cardDue ?? 0 })}
+      />
+    ) : null;
+
   if (!s.hasData) {
+    // Người mới: tạo lộ trình trước; đã có lộ trình thì thẻ Hôm nay; đã bỏ qua thì lời chào như cũ.
+    if (!planState || today) {
+      return (
+        <div className="flex flex-col gap-6">
+          {header}
+          {today ?? <PlanSetupCard code={cert.code} />}
+        </div>
+      );
+    }
     return (
       <div className="flex flex-col gap-6">
         {header}
@@ -166,6 +194,8 @@ export function Dashboard({
   return (
     <div className="flex flex-col gap-6">
       {header}
+      {today}
+      {!planState && <PlanSetupCard code={cert.code} compact />}
       <LoginNudge />
 
       <section aria-label="Số liệu chính" className="grid grid-cols-2 gap-4 lg:grid-cols-4">
@@ -188,7 +218,9 @@ export function Dashboard({
         />
       </section>
 
-      <section className="flex flex-col gap-3">
+      {/* Đã có lộ trình: thẻ Hôm nay thay cho danh sách này. */}
+      {!today && (
+        <section className="flex flex-col gap-3">
         <SectionTitle>Việc nên làm hôm nay</SectionTitle>
         <ul className="m-0 flex list-none flex-col gap-3 p-0">
           {actions.map((a, i) => (
@@ -216,6 +248,7 @@ export function Dashboard({
           ))}
         </ul>
       </section>
+      )}
 
       <section className="flex flex-col gap-3">
         <div className="flex flex-wrap items-center justify-between gap-2">
