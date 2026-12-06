@@ -7,13 +7,14 @@ export function BrandLogo({ className }: { className?: string }) {
 }
 
 /**
- * Huy hiệu của một chứng chỉ (`public/certs/<mã thường>.png`, mỗi chứng chỉ một màu).
+ * Huy hiệu của một chứng chỉ (`public/certs/<mã thường>.svg`, vector nên luôn nét, mỗi chứng chỉ một màu).
  * Chứng chỉ "Sắp có" hiện mờ (vẫn giữ màu riêng). Luôn đi kèm mã chứng chỉ bằng chữ nên `alt` rỗng.
  */
 export function CertLogo({ code, muted, className }: { code: string; muted?: boolean; className?: string }) {
   return (
     <Image
-      src={`/certs/${code.toLowerCase()}.png`}
+      src={`/certs/${code.toLowerCase()}.svg`}
+      unoptimized
       alt=""
       width={64}
       height={64}

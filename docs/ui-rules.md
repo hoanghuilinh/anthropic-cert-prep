@@ -144,8 +144,8 @@ Khung do `src/components/AppShell.tsx` dựng (shadcn `Sidebar`, `collapsible="i
 ### Logo và huy hiệu chứng chỉ
 
 - Logo CertPrep: `public/brand/logo.png` (128px), favicon `src/app/icon.png` (256px) và `src/app/apple-icon.png` (180px), cùng một hình. Dùng qua `BrandLogo` (`src/components/BrandLogo.tsx`).
-- Mỗi chứng chỉ một huy hiệu tròn, màu riêng: `public/certs/<mã thường>.png` (128px), dùng qua `CertLogo`. Hiện có: CCAO-F hồng, CCDV-F xanh lá, CCDV-P tím, CCAR-F xanh dương, CCAR-P chàm. Chứng chỉ "Sắp có" hiện `opacity-60`.
-- Đây là ảnh, không phải icon: được ngoại lệ quy tắc màu ở mục 2 và quy tắc icon ở mục 8. Luôn đi kèm tên hoặc mã bằng chữ nên `alt=""`. Thêm chứng chỉ mới: thêm ảnh 128px vào `public/certs/`.
+- Mỗi chứng chỉ một huy hiệu tròn, màu riêng, dạng SVG (nét ở mọi kích thước): `public/certs/<mã thường>.svg`, dùng qua `CertLogo` (`unoptimized`, Next không tối ưu SVG). Hiện có: CCAO-F xanh lá, CCDV-F xanh dương, CCDV-P chàm, CCAR-F tím, CCAR-P đỏ hồng. Chứng chỉ "Sắp có" hiện `opacity-60`.
+- Đây là ảnh, không phải icon: được ngoại lệ quy tắc màu ở mục 2 và quy tắc icon ở mục 8. Luôn đi kèm tên hoặc mã bằng chữ nên `alt=""`. Thêm chứng chỉ mới: thêm file SVG vào `public/certs/`.
 
 ## 7. Trạng thái ô đáp án
 
