@@ -1,4 +1,4 @@
-import { RotateCw } from "lucide-react";
+import { RotateCw } from "kubai-icons-react";
 import { Button } from "@/components/ui/button.tsx";
 import { Card, CardContent } from "@/components/ui/card.tsx";
 import { Skeleton } from "@/components/ui/skeleton.tsx";
@@ -12,7 +12,7 @@ export function QuestionLoading({ failed, onRetry }: { failed?: boolean; onRetry
           <p className="m-0">Không tải được câu hỏi. Hãy kiểm tra kết nối mạng.</p>
           {onRetry && (
             <Button variant="outline" onClick={onRetry}>
-              <RotateCw data-icon="inline-start" aria-hidden />
+              <RotateCw trigger="parent" data-icon="inline-start" aria-hidden />
               Thử lại
             </Button>
           )}

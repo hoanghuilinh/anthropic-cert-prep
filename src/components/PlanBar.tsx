@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { Route, X } from "lucide-react";
+import { Route, CircleX } from "kubai-icons-react";
 import { setPlanTrail, usePlanTrail } from "@/lib/planTrail.ts";
 import { Button } from "@/components/ui/button.tsx";
 import { Tooltip, TooltipContent, TooltipTrigger } from "@/components/ui/tooltip.tsx";
@@ -30,7 +30,7 @@ export function PlanBar({ section, cert }: { section: string; cert: string }) {
       <Tooltip>
         <TooltipTrigger asChild>
           <Button variant="ghost" size="icon-sm" aria-label="Ẩn thanh lộ trình" onClick={() => setPlanTrail(null)}>
-            <X aria-hidden />
+            <CircleX trigger="parent" aria-hidden />
           </Button>
         </TooltipTrigger>
         <TooltipContent>Ẩn thanh lộ trình</TooltipContent>

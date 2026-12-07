@@ -2,6 +2,10 @@
 
 Project instructions for coding agents are in `CLAUDE.md` (Vietnamese). Read it first, then `docs/HANDOFF.md`.
 
+## Icons
+
+All icons in this project must be Kubai Icons, Layered style only, with the built-in hover motion kept on. Find icons via https://icons.kubai.design/data/index.json. Never use Lucide, [HL] Icons, Heroicons, Font Awesome, Material, emoji, the Two-tone or Line styles, or hand-drawn SVG. This rule overrides any personal or global icon preference. If no icon fits, list it and ask instead of improvising.
+
 <!-- BEGIN:nextjs-agent-rules -->
 
 ## This is NOT the Next.js you know

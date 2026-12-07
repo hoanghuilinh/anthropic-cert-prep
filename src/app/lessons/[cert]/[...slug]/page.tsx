@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { Check, ChevronLeft, ChevronRight, ExternalLink, Lightbulb, X } from "lucide-react";
+import { CircleCheck, ChevronLeft, ChevronRight, ExternalLink, Lightbulb, CircleX } from "kubai-icons-react";
 import { ReadToggle } from "@/components/LessonRead.tsx";
 import { LessonTerms } from "@/components/WeakTerm.tsx";
 import { SectionTitle } from "@/components/PageHeader.tsx";
@@ -49,7 +49,7 @@ export default async function LessonPage({ params }: { params: Params }) {
           <Link href={`/lessons/${slug}`} className={link}>
             Bài học {cert.code}
           </Link>
-          <ChevronRight className="size-3" aria-hidden />
+          <ChevronRight trigger="parent" className="size-3" aria-hidden />
           <span>{domain?.name.vi}</span>
         </nav>
         <h1 className="m-0 text-xl leading-tight font-semibold tracking-tight sm:text-2xl">{lesson.title}</h1>
@@ -127,14 +127,14 @@ export default async function LessonPage({ params }: { params: Params }) {
                 <p className="m-0 font-medium">{c.situation}</p>
                 <div className="grid gap-2 sm:grid-cols-2">
                   <p className="m-0 flex gap-2 rounded-2xl bg-destructive/10 p-3">
-                    <X className="mt-1.5 size-4 shrink-0 text-destructive" aria-hidden />
+                    <CircleX className="mt-1.5 size-4 shrink-0 text-destructive" aria-hidden />
                     <span>
                       <strong className="font-medium text-destructive">Sai: </strong>
                       {c.wrong}
                     </span>
                   </p>
                   <p className="m-0 flex gap-2 rounded-2xl bg-success/10 p-3">
-                    <Check className="mt-1.5 size-4 shrink-0 text-success" aria-hidden />
+                    <CircleCheck className="mt-1.5 size-4 shrink-0 text-success" aria-hidden />
                     <span>
                       <strong className="font-medium text-success">Đúng: </strong>
                       {c.right}
@@ -187,7 +187,7 @@ export default async function LessonPage({ params }: { params: Params }) {
           <ul className="m-0 flex list-none flex-col gap-2 p-0">
             {d.checklist.map((x) => (
               <li key={x} className="flex gap-2">
-                <Check className="mt-1.5 size-4 shrink-0 text-muted-foreground" aria-hidden />
+                <CircleCheck className="mt-1.5 size-4 shrink-0 text-muted-foreground" aria-hidden />
                 <span>{x}</span>
               </li>
             ))}
@@ -221,7 +221,7 @@ export default async function LessonPage({ params }: { params: Params }) {
             <li key={s.url}>
               <a href={s.url} target="_blank" rel="noreferrer" className={`inline-flex items-center gap-1.5 ${link}`}>
                 {s.title}
-                <ExternalLink className="size-4 shrink-0 text-muted-foreground" aria-hidden />
+                <ExternalLink trigger="parent" className="size-4 shrink-0 text-muted-foreground" aria-hidden />
               </a>
             </li>
           ))}
@@ -260,7 +260,7 @@ export default async function LessonPage({ params }: { params: Params }) {
         {prev ? (
           <Button variant="outline" size="lg" className="min-w-0 justify-start" asChild>
             <Link href={`/lessons/${slug}/${prev.slug}`}>
-              <ChevronLeft data-icon="inline-start" aria-hidden />
+              <ChevronLeft trigger="parent" data-icon="inline-start" aria-hidden />
               <span className="truncate">{prev.title}</span>
             </Link>
           </Button>
@@ -271,7 +271,7 @@ export default async function LessonPage({ params }: { params: Params }) {
           <Button variant="outline" size="lg" className="min-w-0 justify-end" asChild>
             <Link href={`/lessons/${slug}/${next.slug}`}>
               <span className="truncate">{next.title}</span>
-              <ChevronRight data-icon="inline-end" aria-hidden />
+              <ChevronRight trigger="parent" data-icon="inline-end" aria-hidden />
             </Link>
           </Button>
         )}

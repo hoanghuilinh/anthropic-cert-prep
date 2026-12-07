@@ -1,13 +1,13 @@
 "use client";
 
 import { useSyncExternalStore } from "react";
-import { Moon, Sun, type LucideIcon } from "lucide-react";
+import { Moon, Sun, type KubaiIconComponent } from "kubai-icons-react";
 import { useTheme } from "next-themes";
 import { writeJSON } from "@/lib/storage.ts";
 import { SidebarMenuButton, SidebarMenuItem } from "@/components/ui/sidebar.tsx";
 import { ToggleGroup, ToggleGroupItem } from "@/components/ui/toggle-group.tsx";
 
-const OPTIONS: { value: string; label: string; hint: string; icon: LucideIcon }[] = [
+const OPTIONS: { value: string; label: string; hint: string; icon: KubaiIconComponent }[] = [
   { value: "light", label: "Sáng", hint: "Giao diện sáng", icon: Sun },
   { value: "dark", label: "Tối", hint: "Giao diện tối", icon: Moon },
 ];
@@ -45,7 +45,7 @@ export function ThemeToggle() {
             title={hint}
             className="h-7 grow basis-0 gap-1.5 rounded-2xl px-2 text-xs font-medium hover:bg-transparent hover:text-foreground aria-checked:bg-background aria-checked:text-foreground aria-checked:shadow-sm data-[state=on]:bg-background aria-[checked=false]:hover:bg-transparent dark:aria-checked:bg-input/50 dark:data-[state=on]:bg-input/50"
           >
-            <Icon data-icon="inline-start" aria-hidden />
+            <Icon trigger="parent" data-icon="inline-start" aria-hidden />
             {label}
           </ToggleGroupItem>
         ))}
@@ -57,8 +57,8 @@ export function ThemeToggle() {
         onClick={() => choose(theme === "dark" ? "light" : "dark")}
         className="hidden group-data-[collapsible=icon]:flex"
       >
-        <Moon className="dark:hidden" aria-hidden />
-        <Sun className="hidden dark:block" aria-hidden />
+        <Moon trigger="parent" className="dark:hidden" aria-hidden />
+        <Sun trigger="parent" className="hidden dark:block" aria-hidden />
       </SidebarMenuButton>
     </SidebarMenuItem>
   );

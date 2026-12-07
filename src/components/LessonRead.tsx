@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { useMemo } from "react";
-import { CircleCheck } from "lucide-react";
+import { CircleCheck } from "kubai-icons-react";
 import { readJSON, writeJSON } from "@/lib/kv.ts";
 import { useHydrated, useStoredValue } from "@/lib/storage.ts";
 import type { Lesson } from "@/data/lessons/types.ts";
@@ -34,7 +34,7 @@ export function ReadToggle({ slug }: { slug: string }) {
   const done = read?.has(slug) ?? false;
   return (
     <Button size="lg" variant="outline" onClick={() => toggle(slug)} aria-pressed={done}>
-      {done && <CircleCheck data-icon="inline-start" className="text-success" aria-hidden />}
+      {done && <CircleCheck trigger="parent" data-icon="inline-start" className="text-success" aria-hidden />}
       {done ? "Đã đọc (bấm để bỏ đánh dấu)" : "Đánh dấu đã đọc"}
     </Button>
   );
@@ -69,12 +69,13 @@ export function LessonIndex({
                 <li key={l.slug}>
                   <Link
                     href={`/lessons/${cert}/${l.slug}`}
+                    data-kubai-trigger
                     className={cn(
                       "flex flex-col gap-1 rounded-2xl border bg-card p-4 text-sm no-underline outline-none transition-colors hover:bg-muted/50 focus-visible:border-ring focus-visible:ring-3 focus-visible:ring-ring/30",
                     )}
                   >
                     <span className="flex items-center gap-2 text-base font-medium text-foreground">
-                      {isRead && <CircleCheck className="size-4 shrink-0 text-success" aria-label="Đã đọc" />}
+                      {isRead && <CircleCheck trigger="parent" className="size-4 shrink-0 text-success" aria-label="Đã đọc" aria-hidden={false} />}
                       {l.title}
                     </span>
                     <span className="text-muted-foreground">{l.summary}</span>

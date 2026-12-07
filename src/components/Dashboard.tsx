@@ -2,8 +2,7 @@
 
 import Link from "next/link";
 import { useMemo } from "react";
-import type { LucideIcon } from "lucide-react";
-import { BookOpen, ChartColumn, ChevronRight, LayoutGrid, ListChecks, RotateCcw, Timer } from "lucide-react";
+import { type KubaiIconComponent, BookOpen, ChartBar, ChevronRight, LayoutDashboard, ListChecks, RotateCcw, Timer } from "kubai-icons-react";
 import type { ExamRecord, ExamSession } from "@/lib/exam.ts";
 import { PASS_PERCENT } from "@/lib/exam.ts";
 import { useHydrated, useNow, useSrsItems, useStoredValue } from "@/lib/storage.ts";
@@ -37,7 +36,7 @@ const EXAM_GAP_DAYS = 7;
 
 interface Action {
   key: string;
-  icon: LucideIcon;
+  icon: KubaiIconComponent;
   title: string;
   caption: string;
   href: string;
@@ -149,7 +148,7 @@ export function Dashboard({
   if (s.weakest && s.weakest.percent !== null && s.weakest.percent < PASS_PERCENT) {
     actions.push({
       key: "weakest",
-      icon: LayoutGrid,
+      icon: LayoutDashboard,
       title: `Luyện domain yếu nhất: ${s.weakest.name}`,
       caption: `Đang đúng ${s.weakest.percent}% (${s.weakest.correct} trên ${s.weakest.answered} câu), mốc tham khảo ${PASS_PERCENT}%.`,
       href: `/practice/${slug}?domain=${s.weakest.id}`,
@@ -217,7 +216,7 @@ export function Dashboard({
         <ul className="m-0 flex list-none flex-col gap-3 p-0">
           {actions.map((a, i) => (
             <li key={a.key}>
-              <Link href={a.href} className={row}>
+              <Link href={a.href} className={row} data-kubai-trigger>
                 <span
                   aria-hidden
                   className={cn(
@@ -225,7 +224,7 @@ export function Dashboard({
                     i === 0 ? "bg-primary text-primary-foreground" : "bg-muted text-muted-foreground",
                   )}
                 >
-                  <a.icon className="size-5" />
+                  <a.icon trigger="parent" className="size-5" />
                 </span>
                 <span className="flex min-w-0 flex-1 flex-col gap-0.5">
                   <span className="flex flex-wrap items-center gap-2 font-medium text-foreground">
@@ -234,7 +233,7 @@ export function Dashboard({
                   </span>
                   <span className="text-muted-foreground">{a.caption}</span>
                 </span>
-                <ChevronRight className="size-4 shrink-0 text-muted-foreground" aria-hidden />
+                <ChevronRight trigger="parent" className="size-4 shrink-0 text-muted-foreground" aria-hidden />
               </Link>
             </li>
           ))}
@@ -247,7 +246,7 @@ export function Dashboard({
           <SectionTitle>Tiến độ theo domain</SectionTitle>
           <Button variant="ghost" asChild>
             <Link href={`/stats/${slug}`}>
-              <ChartColumn data-icon="inline-start" aria-hidden />
+              <ChartBar trigger="parent" data-icon="inline-start" aria-hidden />
               Thống kê chi tiết
             </Link>
           </Button>
@@ -297,7 +296,7 @@ function Welcome({
   lessonCount: number;
   termCount: number;
 }) {
-  const steps: { icon: LucideIcon; title: string; desc: string; href: string; cta: string }[] = [
+  const steps: { icon: KubaiIconComponent; title: string; desc: string; href: string; cta: string }[] = [
     {
       icon: BookOpen,
       title: "Đọc bài học theo domain",
@@ -358,7 +357,7 @@ function Welcome({
         <ol className="m-0 grid list-none gap-4 p-0 sm:grid-cols-3">
           {steps.map((st, i) => (
             <li key={st.title}>
-              <Link href={st.href} className={cn(row, "h-full flex-col items-start gap-2")}>
+              <Link href={st.href} data-kubai-trigger className={cn(row, "h-full flex-col items-start gap-2")}>
                 <span className="flex items-center gap-2 text-base font-medium text-foreground">
                   <span
                     aria-hidden
@@ -371,7 +370,7 @@ function Welcome({
                 <span className="flex-1 text-muted-foreground">{st.desc}</span>
                 <span className="inline-flex items-center gap-1 text-xs font-medium text-foreground">
                   {st.cta}
-                  <ChevronRight className="size-3" aria-hidden />
+                  <ChevronRight trigger="parent" className="size-3" aria-hidden />
                 </span>
               </Link>
             </li>

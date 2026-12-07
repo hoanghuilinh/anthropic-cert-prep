@@ -1,7 +1,7 @@
 "use client";
 
 import { useMemo, useRef, useState } from "react";
-import { Grid3x3 } from "lucide-react";
+import { Grid } from "kubai-icons-react";
 import { useIsMobile } from "@/hooks/use-mobile.ts";
 import { statusOf, type LastResult, type QuestionStatus } from "@/lib/practice.ts";
 import { cn } from "@/lib/utils.ts";
@@ -89,7 +89,7 @@ export function QuestionList({
     <Sheet open={open} onOpenChange={setOpen}>
       <SheetTrigger asChild>
         <Button variant="outline" size="sm" className="tabular-nums" aria-label={`Câu ${index + 1} trên ${ids.length}, mở danh sách câu`}>
-          <Grid3x3 data-icon="inline-start" aria-hidden />
+          <Grid trigger="parent" data-icon="inline-start" aria-hidden />
           Câu {index + 1}/{ids.length}
         </Button>
       </SheetTrigger>

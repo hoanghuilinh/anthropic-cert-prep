@@ -3,7 +3,7 @@
 import Link from "next/link";
 import { useEffect, useMemo, useState } from "react";
 import { Bar, BarChart, CartesianGrid, LabelList, Line, LineChart, ReferenceLine, XAxis, YAxis } from "recharts";
-import { ChevronRight } from "lucide-react";
+import { ChevronRight } from "kubai-icons-react";
 import type { ExamRecord } from "@/lib/exam.ts";
 import { EXAM_PRESETS } from "@/lib/exam.ts";
 import { readJSON } from "@/lib/kv.ts";
@@ -208,7 +208,7 @@ export function Stats({ cert, questions }: { cert: Cert; questions: QuestionMeta
                 <Button variant="ghost" size="sm" asChild>
                   <Link href={`/practice/${slug}?domain=${d.id}`}>
                     Luyện domain này
-                    <ChevronRight data-icon="inline-end" aria-hidden />
+                    <ChevronRight trigger="parent" data-icon="inline-end" aria-hidden />
                   </Link>
                 </Button>
               </li>
@@ -352,7 +352,7 @@ export function Stats({ cert, questions }: { cert: Cert; questions: QuestionMeta
           <Button className="self-start" asChild>
             <Link href={`/review/${slug}`}>
               Ôn ngay {s.review.due.length} câu đến hạn
-              <ChevronRight data-icon="inline-end" aria-hidden />
+              <ChevronRight trigger="parent" data-icon="inline-end" aria-hidden />
             </Link>
           </Button>
         ) : (
@@ -464,7 +464,7 @@ function Suggestions({ s, slug }: { s: StatsData; slug: string }) {
             <Button variant="outline" size="sm" asChild>
               <Link href={x.href}>
                 {x.cta}
-                <ChevronRight data-icon="inline-end" aria-hidden />
+                <ChevronRight trigger="parent" data-icon="inline-end" aria-hidden />
               </Link>
             </Button>
           </li>
@@ -511,7 +511,7 @@ function SkillSection({ s, cert, slug }: { s: StatsData; cert: Cert; slug: strin
                   <Button variant="ghost" size="sm" asChild>
                     <Link href={`/practice/${slug}?skill=${k.id}`}>
                       Luyện
-                      <ChevronRight data-icon="inline-end" aria-hidden />
+                      <ChevronRight trigger="parent" data-icon="inline-end" aria-hidden />
                     </Link>
                   </Button>
                 </li>
