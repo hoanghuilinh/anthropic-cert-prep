@@ -165,7 +165,9 @@
     "original": {
       "n": 423,
       "explanationEn": "A delegation map is only useful when each step on it is small enough to have one level of risk. Delegation means deciding which work a person does, which work Claude does, and which work they share. Anthropic's guidance on delegation planning starts by breaking the work into parts. It then asks which parts need human expertise, creativity, or judgment. The goal is an effective partnership between people and AI, not the largest possible amount of automation. See AI Fluency: Delegation and the AI Fluency Key Terminology Cheat Sheet.\n\nThe \"Resolve complaint\" step contains several different tasks. Reading the guest's message and the booking record is mechanical, and a wrong summary can be corrected before anything happens. Writing a reply produces a draft that a person can edit. Deciding a refund spends the hotel's money, and a staff member must answer for that decision. Sending the reply cannot be undone after the guest has read it. The manager can judge each task by reversibility (whether it can be undone), stakes, the need for human judgment or empathy, and accountability. When she does, the tasks receive different labels. A likely result is that Claude reads and drafts, a person decides the refund, and a person approves the reply before it is sent. The team cannot agree because each side is describing a different task inside the same step. One side is thinking of the routine reading and drafting, and the other side is thinking of the refunds.\n\nKeeping the whole step with the staff protects the refunds. However, it also keeps the low-risk reading and first drafts away from Claude, and those tasks are where most of the time could be saved. Giving the whole step to Claude with a weekly sample check is over-delegation. The check happens after the replies and refunds have gone out, so it can find a pattern but cannot stop an error from reaching a guest. Choosing Opus and a higher effort level may improve the quality of a draft, but Claude can still produce a confident answer that is wrong, as the Help Center article Claude is providing incorrect or misleading responses explains. No model setting changes who is accountable for a refund.",
-      "notes": []
+      "notes": [
+        "2026-12-07: thay link PDF AI Fluency trên www-cdn.anthropic.com (không kiểm được, trang khoá học không còn liên kết) bằng trang khoá học AI Fluency: Framework & Foundations; không đổi đề, đáp án."
+      ]
     },
     "cert": "CCAO-F",
     "domain": "workflow-design",
@@ -223,8 +225,8 @@
         "url": "https://academy.claude.com/courses/ai-fluency-framework-foundations/a-closer-look-at-delegation"
       },
       {
-        "title": "AI Fluency Key Terminology Cheat Sheet",
-        "url": "https://www-cdn.anthropic.com/4286688a2f9d88c74d98f740778a9fc81fb18ba7.pdf"
+        "title": "AI Fluency: Framework & Foundations",
+        "url": "https://academy.claude.com/courses/ai-fluency-framework-foundations"
       },
       {
         "title": "Claude is providing incorrect or misleading responses",

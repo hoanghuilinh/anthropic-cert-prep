@@ -323,7 +323,9 @@
     "original": {
       "n": 750,
       "explanationEn": "Correct option:\n\nIdentify the briefing's claims that need independent checking, verify them against authoritative source records before delivery, and take professional responsibility for the version the manager sends\n\nDiligence includes responsibility for how AI-assisted work affects others and for the final work product. Identifying the necessary verification makes that responsibility concrete before the partner receives the briefing.\n\nThe manager should check consequential facts and commitments against authoritative records, correct discrepancies, and ensure any required disclosure or approval is complete. The depth of review should reflect the intended use.\n\nClaude can assist with drafting or locating potential issues, but the manager remains accountable for using the result. Taking ownership of the checks is more responsible than treating AI assistance as a transfer of obligation.\n\nIncorrect options:\n\nAdd a statement that the briefing was prepared with Claude's help, describe which sections it drafted and how it was used, and offer the partner the underlying source list on request before the meeting - Disclosure tells the partner how the work was prepared, and transparency is part of responsible use. It does not establish that the briefing is accurate.\n\nThe manager still needs to check consequential claims before delivery. The partner should not have to find avoidable errors because the source list was available on request.\n\nAsk a separate Claude chat to review the briefing for errors, unsupported claims, and inconsistent figures, apply the corrections it suggests, and send the revised version to the partner with a short cover note explaining the changes - A second model review can surface possible issues, but it works from the same draft and may repeat the same unsupported information. It does not check the claims against the authoritative records.\n\nUse model assistance to support the review. The manager must still verify the evidence, resolve discrepancies, and own the decision to deliver the work.\n\nHave an experienced colleague proofread the briefing for tone, clarity, and formatting, and confirm that it reflects the organization's house style before it goes to the partner - Proofreading improves presentation, but it does not verify a date, quotation, or partner commitment. Clear, professional language can still contain a factual or contextual error.\n\nDiligence calls for checks matched to the material and its audience. A tone and formatting review leaves the substantive responsibility for the external briefing unfulfilled.\n\nReferences:\n\nClaude Academy: The 4 Ds of AI Fluency, Behavioral Indicators\n\nAnthropic: The AI Fluency Framework\n\nClaude Academy: AI Fluency, Framework and foundations",
-      "notes": []
+      "notes": [
+        "2026-12-07: thay link PDF AI Fluency trên www-cdn.anthropic.com (không kiểm được, trang khoá học không còn liên kết) bằng trang khoá học AI Fluency: Framework & Foundations; không đổi đề, đáp án."
+      ]
     },
     "cert": "CCAO-F",
     "domain": "responsible-governance",
@@ -381,11 +383,7 @@
         "url": "https://academy.claude.com/tutorials/the-4-ds-of-ai-fluency-behavioral-indicators"
       },
       {
-        "title": "Anthropic: The AI Fluency Framework",
-        "url": "https://www-cdn.anthropic.com/b383cf6baddbfc72fdf8b0ed533a518e2872d531.pdf"
-      },
-      {
-        "title": "Claude Academy: AI Fluency, Framework and foundations",
+        "title": "AI Fluency: Framework & Foundations",
         "url": "https://academy.claude.com/courses/ai-fluency-framework-foundations"
       }
     ]
