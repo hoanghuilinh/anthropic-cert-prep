@@ -112,10 +112,10 @@ function NavLink({ item, cert, active, due }: { item: NavItem; cert: string; act
   const unit = "câu";
   return (
     <SidebarMenuItem>
-      <SidebarMenuButton asChild isActive={active} tooltip={due ? `${item.label} (${due} ${unit} đến hạn)` : item.label} className={`${activeItem} group-data-[collapsible=icon]:p-1.5!`}>
+      <SidebarMenuButton asChild isActive={active} tooltip={due ? `${item.label} (${due} ${unit} đến hạn)` : item.label} className={`${activeItem} group-data-[collapsible=icon]:p-1!`}>
         <Link href={navHref(item, cert)} aria-current={active ? "page" : undefined} onClick={() => setOpenMobile(false)} className="no-underline" data-kubai-trigger>
           <span className="relative flex">
-            <item.icon trigger="parent" className={active ? "size-5! text-cert" : "size-5!"} aria-hidden />
+            <item.icon trigger="parent" className={active ? "size-6! text-cert" : "size-6!"} aria-hidden />
             {/* Thanh bên thu gọn: huy hiệu số bị ẩn, thay bằng chấm nhỏ trên icon. */}
             {!!due && (
               <span aria-hidden className="absolute -top-1 -right-1 hidden size-2 rounded-full bg-primary group-data-[collapsible=icon]:block" />
