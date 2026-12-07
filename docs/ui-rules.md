@@ -40,6 +40,7 @@ Chỉ dùng biến của shadcn qua class Tailwind: `bg-background`, `bg-card`, 
 | Viền, ô nhập | `border`, `input` | |
 | Focus | `ring` | |
 | Biểu đồ | `chart-1` … `chart-5` | Thang amber từ sáng (1) tới đậm (5) |
+| Màu chứng chỉ | `cert` | Chỉ cho icon của mục nav đang mở (xem mục 6). Lấy từ màu huy hiệu, đặt theo `data-cert` |
 
 **Amber (`primary`) chỉ dùng cho:**
 
@@ -142,7 +143,7 @@ Khung do `src/components/AppShell.tsx` dựng (shadcn `Sidebar`, `collapsible="i
 - **Thanh bên** (`AppSidebar`), rộng 16rem, thu gọn còn 3rem (chỉ icon, rê chuột hiện Tooltip). Thu / mở bằng nút ở thanh trên hoặc Ctrl/Cmd + B; không có `SidebarRail` (mép phải không bấm, không kéo, không đổi con trỏ chuột); lựa chọn được nhớ qua cookie `sidebar_state`.
   - Đầu: **ô chọn chứng chỉ** (`DropdownMenu`, huy hiệu chứng chỉ, mã, cấp bậc). Không đặt logo CertPrep ở thanh bên: trùng vị trí và vai trò với ô chọn chứng chỉ; Trang chủ đã có mục riêng trong nav. Đổi chứng chỉ thì ở lại cùng mục. Chứng chỉ chưa có nội dung: mờ, Badge `outline` "Sắp có", không chọn được.
   - Giữa: nav chia nhóm có `SidebarGroupLabel`: **Tổng quan** (Trang chủ, Về kỳ thi, Lộ trình, Thống kê), **Luyện thi** (Luyện tập, Thi thử, Ôn câu sai), **Học** (Bài học, Flashcard, Thuật ngữ). Thêm tính năng: thêm một mục vào `NAV` đúng nhóm, kèm icon trong bảng mục 8.
-  - Mục đang mở: `aria-current="page"`, nổi lên như thẻ (sáng: `bg-background` + `ring-1 ring-sidebar-border` + `shadow-xs`; tối: `bg-sidebar-accent`), chữ `font-medium`. Không dùng chữ amber.
+  - Mục đang mở: `aria-current="page"`, nổi lên như thẻ (sáng: `bg-background` + `ring-1 ring-sidebar-border` + `shadow-xs`; tối: `bg-sidebar-accent`), chữ `font-medium`. Không dùng chữ amber. Icon của mục đang mở tô **màu chứng chỉ** (`text-cert`): token `--cert` trong `globals.css` lấy từ màu huy hiệu (`public/certs/<mã>.svg`), đặt theo `data-cert` trên `nav` của thanh bên; chế độ tối pha 25% trắng để đạt 3:1. Chữ vẫn màu thường. Thêm chứng chỉ mới thì thêm một dòng `[data-cert="<mã>"]`.
   - Số câu đến hạn (Ôn câu sai): `SidebarMenuBadge` nền `primary`; khi thu gọn thay bằng chấm `size-2 bg-primary` trên icon, số vẫn có trong Tooltip.
   - Hover: mục chưa mở nền `sidebar-accent` (xám, mặc định của preset). Mục đang mở giữ nền trắng, bóng đậm lên `shadow-md` (sáng); tối giữ nền `sidebar-accent`, không bóng.
   - Chân: dải chọn **Giao diện** (`ThemeToggle`): `ToggleGroup` kiểu tab, nền `bg-muted`, mục đang chọn là viên `bg-background shadow-sm`; hai mục Sáng (`Sun`, mặc định) và Tối (`Moon`), nhớ lựa chọn gần nhất. Thanh bên thu gọn thì thay bằng một nút icon đổi sáng / tối. Dưới là tài khoản: thẻ `bg-background ring-1 ring-sidebar-border shadow-xs`, rê chuột hoặc mở menu thì `shadow-md` như mục đang mở (tối: `bg-sidebar-accent`), avatar chữ cái đầu, tên, email; menu mở sang phải, trên mobile mở lên trên.

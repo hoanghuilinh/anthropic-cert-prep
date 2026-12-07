@@ -25,6 +25,7 @@
     --color-border: var(--border);
     --color-destructive: var(--destructive);
     --color-success: var(--success);
+    --color-cert: var(--cert);
     --color-success-foreground: var(--success-foreground);
     --color-accent-foreground: var(--accent-foreground);
     --color-accent: var(--accent);
@@ -134,3 +135,12 @@
     @apply font-sans;
     }
 }
+/* Màu chứng chỉ (lấy từ huy hiệu public/certs/<mã>.svg), chỉ dùng cho icon của mục nav đang mở.
+   Đặt theo data-cert trên nav của thanh bên. Tối: pha 25% trắng để đạt 3:1 trên nền sidebar-accent. */
+[data-cert="ccao-f"] { --cert-base: #009966; }
+[data-cert="ccdv-f"] { --cert-base: #0084d1; }
+[data-cert="ccdv-p"] { --cert-base: #4f39f6; }
+[data-cert="ccar-f"] { --cert-base: #9810fa; }
+[data-cert="ccar-p"] { --cert-base: #ec003f; }
+[data-cert] { --cert: var(--cert-base, var(--foreground)); }
+.dark [data-cert] { --cert: color-mix(in oklab, var(--cert-base, var(--foreground)) 75%, white); }

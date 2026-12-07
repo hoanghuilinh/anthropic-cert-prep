@@ -34,7 +34,7 @@ Dành cho một phiên Claude Code mới (máy khác hoặc tài khoản khác),
   - Icon Layered quá chi tiết, ở 16 đến 24px khó nhận ra tính năng; phải tới khoảng 48px mới nhìn rõ, chỉ hợp với thẻ hoặc khối UI lớn.
   - Tương phản kém: các lớp con pha trắng, có độ trong suốt, kể cả khi tô màu đậm hơn.
   - Icon nào cũng có animation khi rê chuột là lạm dụng, gây khó chịu và nặng hiệu suất.
-- Ý còn có thể dùng lại với Lucide (chưa làm, chờ Linh quyết): tô icon của mục nav đang mở bằng màu huy hiệu chứng chỉ (CCAO-F xanh lá), kiểm tra tương phản 3:1 ở cả sáng và tối.
+- Giữ lại một ý từ đợt thử, áp cho Lucide: icon của mục nav đang mở tô màu huy hiệu chứng chỉ (`text-cert`, token `--cert` theo `data-cert`, CCAO-F xanh lá), xem `docs/ui-rules.md` mục 2 và 6.
 
 ## 1a. Phiên 2026-12-06 (cuối ngày): theo exam guide chính thức
 
