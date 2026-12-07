@@ -6554,5 +6554,609 @@
       }
     ],
     "source": "ai"
+  },
+  {
+    "id": "ccao-f-ai-597",
+    "cert": "CCAO-F",
+    "domain": "output-quality",
+    "skill": "review-depth",
+    "type": "single",
+    "stem": {
+      "en": "Claude drafts two items for an office manager: a reminder to clean out the shared fridge, and a notice to tenants about a rent increase with new amounts and dates. How should she split her review time?",
+      "vi": "Claude soạn hai thứ cho một quản lý văn phòng: lời nhắc dọn tủ lạnh chung, và thông báo cho người thuê về việc tăng tiền thuê có số tiền và ngày mới. Cô nên chia thời gian xem lại thế nào?"
+    },
+    "options": [
+      {
+        "key": "A",
+        "en": "Review both the same way, to be fair to each document.",
+        "vi": "Xem cả hai như nhau, cho công bằng.",
+        "why": "Sai. Không theo mức rủi ro."
+      },
+      {
+        "key": "B",
+        "en": "Skim the fridge reminder; check every amount and date in the rent notice.",
+        "vi": "Xem lướt lời nhắc; kiểm từng số tiền, từng ngày trong thông báo tiền thuê.",
+        "why": "Đúng. Mức kiểm theo hậu quả nếu sai."
+      },
+      {
+        "key": "C",
+        "en": "Check the fridge reminder carefully, since it goes to everyone in the office.",
+        "vi": "Kiểm thật kỹ lời nhắc tủ lạnh, vì nó được gửi cho cả văn phòng.",
+        "why": "Sai. Nhiều người đọc nhưng rủi ro thấp."
+      },
+      {
+        "key": "D",
+        "en": "Send both without review, since Claude drafted them from clear instructions that included all of the correct amounts.",
+        "vi": "Gửi cả hai không cần xem, vì Claude soạn từ chỉ dẫn rõ đã có đủ số tiền đúng.",
+        "why": "Sai. Văn bản có số liệu, hậu quả pháp lý cần kiểm."
+      }
+    ],
+    "answer": [
+      "B"
+    ],
+    "keywords": [
+      {
+        "stem": "rent increase with new amounts and dates",
+        "option": "check every amount and date"
+      }
+    ],
+    "tip": "Mức xem lại theo hậu quả nếu sai, không chia đều.",
+    "asks": "Phân bổ mức kiểm theo rủi ro.",
+    "lessonRef": "responsible-use/human-oversight",
+    "trapTags": [
+      "excessive-review",
+      "remove-human-review"
+    ],
+    "sources": [
+      {
+        "title": "CCAO-F Exam Guide v1.1",
+        "url": "https://cc.sj-cdn.net/instructor/6nizmqk8tpzpfjvt6qmmav7rh/public/1794946609/Claude_Certified_Associate_-_Foundations_Exam_Guide_Updated_Dec_7.pdf"
+      }
+    ],
+    "source": "ai"
+  },
+  {
+    "id": "ccao-f-ai-598",
+    "cert": "CCAO-F",
+    "domain": "output-quality",
+    "skill": "review-depth",
+    "type": "single",
+    "stem": {
+      "en": "A support agent reviews a Claude-drafted reply saying a customer's device is covered for water damage. She isn't sure the warranty includes water damage. What should she do?",
+      "vi": "Một nhân viên hỗ trợ xem bản trả lời Claude soạn, nói thiết bị của khách được bảo hành hư hỏng do nước. Cô không chắc bảo hành có gồm hư hỏng do nước. Cô nên làm gì?"
+    },
+    "options": [
+      {
+        "key": "A",
+        "en": "Send it, since Claude probably checked the policy.",
+        "vi": "Gửi đi, vì chắc Claude đã kiểm chính sách.",
+        "why": "Sai. Giả định AI đã kiểm."
+      },
+      {
+        "key": "B",
+        "en": "Delete the warranty sentence and send the rest.",
+        "vi": "Xoá câu về bảo hành, gửi phần còn lại.",
+        "why": "Sai. Khách hỏi đúng chuyện đó."
+      },
+      {
+        "key": "C",
+        "en": "Ask Claude if it is sure, and send it if it says yes.",
+        "vi": "Hỏi Claude có chắc không, nói có thì gửi.",
+        "why": "Sai. AI tự xác nhận không đủ."
+      },
+      {
+        "key": "D",
+        "en": "Check the warranty terms or ask the warranty team before sending.",
+        "vi": "Kiểm điều khoản bảo hành hoặc hỏi nhóm bảo hành trước khi gửi.",
+        "why": "Đúng. Không chắc về cam kết với khách: kiểm nguồn hoặc chuyển người có thẩm quyền."
+      }
+    ],
+    "answer": [
+      "D"
+    ],
+    "keywords": [
+      {
+        "stem": "isn't sure the warranty includes",
+        "option": "ask the warranty team before sending"
+      }
+    ],
+    "tip": "Không chắc một cam kết với khách: kiểm nguồn hoặc chuyển lên người có thẩm quyền trước khi gửi.",
+    "asks": "Khi nào chuyển lên.",
+    "lessonRef": "responsible-use/human-oversight",
+    "trapTags": [
+      "ai-self-check",
+      "partial-fix"
+    ],
+    "sources": [
+      {
+        "title": "CCAO-F Exam Guide v1.1",
+        "url": "https://cc.sj-cdn.net/instructor/6nizmqk8tpzpfjvt6qmmav7rh/public/1794946609/Claude_Certified_Associate_-_Foundations_Exam_Guide_Updated_Dec_7.pdf"
+      }
+    ],
+    "source": "ai"
+  },
+  {
+    "id": "ccao-f-ai-599",
+    "cert": "CCAO-F",
+    "domain": "output-quality",
+    "skill": "review-depth",
+    "type": "single",
+    "stem": {
+      "en": "A data team has Claude categorize 5,000 product reviews for an internal dashboard. Errors are rare and have little effect on decisions. Which review approach fits best?",
+      "vi": "Một nhóm dữ liệu để Claude phân loại 5.000 đánh giá sản phẩm cho dashboard nội bộ. Lỗi hiếm và ít ảnh hưởng tới quyết định. Cách xem lại nào phù hợp nhất?"
+    },
+    "options": [
+      {
+        "key": "A",
+        "en": "Spot-check a sample regularly and look into any surprising shifts.",
+        "vi": "Kiểm mẫu định kỳ và tìm hiểu các biến động bất thường.",
+        "why": "Đúng. Rủi ro thấp, khối lượng lớn: kiểm mẫu."
+      },
+      {
+        "key": "B",
+        "en": "Review all 5,000 by hand before the dashboard updates.",
+        "vi": "Xem tay cả 5.000 trước khi cập nhật dashboard.",
+        "why": "Sai. Quá mức so với rủi ro."
+      },
+      {
+        "key": "C",
+        "en": "Never check, since the errors are rare.",
+        "vi": "Không bao giờ kiểm, vì lỗi hiếm.",
+        "why": "Sai. Vẫn cần kiểm mẫu."
+      },
+      {
+        "key": "D",
+        "en": "Ask Claude to categorize everything twice and keep only the reviews where both of its answers match each other.",
+        "vi": "Nhờ Claude phân loại hai lần và chỉ giữ các đánh giá mà hai lần trả lời của nó khớp nhau.",
+        "why": "Sai. AI tự kiểm không thay kiểm mẫu của người."
+      }
+    ],
+    "answer": [
+      "A"
+    ],
+    "keywords": [
+      {
+        "stem": "Errors are rare and have little effect",
+        "option": "Spot-check a sample regularly"
+      }
+    ],
+    "tip": "Rủi ro thấp, khối lượng lớn: kiểm mẫu định kỳ, không xem từng mục.",
+    "asks": "Chọn mức kiểm cho việc rủi ro thấp.",
+    "lessonRef": "responsible-use/human-oversight",
+    "trapTags": [
+      "excessive-review",
+      "ai-self-check"
+    ],
+    "sources": [
+      {
+        "title": "CCAO-F Exam Guide v1.1",
+        "url": "https://cc.sj-cdn.net/instructor/6nizmqk8tpzpfjvt6qmmav7rh/public/1794946609/Claude_Certified_Associate_-_Foundations_Exam_Guide_Updated_Dec_7.pdf"
+      }
+    ],
+    "source": "ai"
+  },
+  {
+    "id": "ccao-f-ai-600",
+    "cert": "CCAO-F",
+    "domain": "output-quality",
+    "skill": "review-depth",
+    "type": "single",
+    "stem": {
+      "en": "A junior analyst reviewing a Claude-drafted investor update finds a revenue figure that differs from the finance system, and the update goes out in an hour. Who should decide what happens?",
+      "vi": "Một chuyên viên mới khi xem bản cập nhật cho nhà đầu tư do Claude soạn thấy một số doanh thu khác với hệ thống tài chính, và bản cập nhật gửi đi trong một giờ nữa. Ai nên quyết định xử lý?"
+    },
+    "options": [
+      {
+        "key": "A",
+        "en": "The analyst, by quietly replacing the figure with the one from the finance system and sending the update on time.",
+        "vi": "Chuyên viên, tự lặng lẽ thay bằng số trong hệ thống tài chính rồi gửi đúng giờ.",
+        "why": "Sai. Việc nhạy cảm với nhà đầu tư cần báo người chịu trách nhiệm."
+      },
+      {
+        "key": "B",
+        "en": "Claude, by being asked which number is right.",
+        "vi": "Claude, bằng cách hỏi nó số nào đúng.",
+        "why": "Sai. AI không có thẩm quyền."
+      },
+      {
+        "key": "C",
+        "en": "The update's owner, alerted right away with both figures and their sources.",
+        "vi": "Người chịu trách nhiệm bản cập nhật, được báo ngay kèm cả hai số và nguồn.",
+        "why": "Đúng. Chuyển lên người có thẩm quyền, kèm bằng chứng."
+      },
+      {
+        "key": "D",
+        "en": "No one; send it as drafted to meet the deadline.",
+        "vi": "Không ai cả; gửi như bản nháp cho kịp hạn.",
+        "why": "Sai. Gửi số sai cho nhà đầu tư."
+      }
+    ],
+    "answer": [
+      "C"
+    ],
+    "keywords": [
+      {
+        "stem": "differs from the finance system",
+        "option": "The update's owner, alerted right away"
+      }
+    ],
+    "tip": "Phát hiện sai lệch ở văn bản quan trọng: báo người chịu trách nhiệm, kèm bằng chứng.",
+    "asks": "Chuyển lên đúng người.",
+    "lessonRef": "responsible-use/human-oversight",
+    "trapTags": [
+      "remove-human-review",
+      "ai-self-check"
+    ],
+    "sources": [
+      {
+        "title": "CCAO-F Exam Guide v1.1",
+        "url": "https://cc.sj-cdn.net/instructor/6nizmqk8tpzpfjvt6qmmav7rh/public/1794946609/Claude_Certified_Associate_-_Foundations_Exam_Guide_Updated_Dec_7.pdf"
+      }
+    ],
+    "source": "ai"
+  },
+  {
+    "id": "ccao-f-ai-601",
+    "cert": "CCAO-F",
+    "domain": "output-quality",
+    "skill": "review-depth",
+    "type": "multi",
+    "stem": {
+      "en": "Which TWO features of a Claude output most justify a closer review before use? (Choose two.)",
+      "vi": "HAI đặc điểm nào của output Claude là lý do chính đáng nhất để xem kỹ hơn trước khi dùng? (Chọn hai.)"
+    },
+    "options": [
+      {
+        "key": "A",
+        "en": "It will be read only by you as a rough personal note.",
+        "vi": "Chỉ bạn đọc, như ghi chú nháp cá nhân.",
+        "why": "Sai. Rủi ro thấp."
+      },
+      {
+        "key": "B",
+        "en": "It makes commitments on behalf of the company.",
+        "vi": "Nó đưa ra cam kết thay mặt công ty.",
+        "why": "Đúng. Hậu quả với bên ngoài."
+      },
+      {
+        "key": "C",
+        "en": "It contains figures that others will act on.",
+        "vi": "Có số liệu người khác sẽ dựa vào để hành động.",
+        "why": "Đúng. Sai số lan tới quyết định."
+      },
+      {
+        "key": "D",
+        "en": "It is shorter than one page.",
+        "vi": "Nó ngắn hơn một trang.",
+        "why": "Sai. Độ dài không phải rủi ro."
+      }
+    ],
+    "answer": [
+      "B",
+      "C"
+    ],
+    "keywords": [
+      {
+        "stem": "closer review",
+        "option": "commitments on behalf of the company"
+      },
+      {
+        "stem": "before use",
+        "option": "figures that others will act on"
+      }
+    ],
+    "tip": "Xem kỹ khi: có cam kết với bên ngoài, có số liệu người khác dựa vào.",
+    "asks": "Nhận diện yếu tố tăng mức kiểm.",
+    "lessonRef": "responsible-use/human-oversight",
+    "trapTags": [
+      "plausible-but-unrelated"
+    ],
+    "sources": [
+      {
+        "title": "CCAO-F Exam Guide v1.1",
+        "url": "https://cc.sj-cdn.net/instructor/6nizmqk8tpzpfjvt6qmmav7rh/public/1794946609/Claude_Certified_Associate_-_Foundations_Exam_Guide_Updated_Dec_7.pdf"
+      }
+    ],
+    "source": "ai"
+  },
+  {
+    "id": "ccao-f-ai-602",
+    "cert": "CCAO-F",
+    "domain": "output-quality",
+    "skill": "review-depth",
+    "type": "single",
+    "stem": {
+      "en": "A team has reviewed every Claude-drafted internal FAQ answer line by line for six months and found almost no errors. The review takes ten hours a week. What is the most sensible change?",
+      "vi": "Một nhóm đã xem từng dòng mọi câu trả lời FAQ nội bộ do Claude soạn suốt sáu tháng và gần như không thấy lỗi. Việc xem lại tốn mười giờ mỗi tuần. Thay đổi hợp lý nhất là gì?"
+    },
+    "options": [
+      {
+        "key": "A",
+        "en": "Stop reviewing entirely, since six months without errors proves the drafts are always correct.",
+        "vi": "Ngừng xem hẳn, vì sáu tháng liền không có lỗi chứng tỏ bản nháp của Claude luôn đúng.",
+        "why": "Sai. Bỏ hẳn kiểm, tuyệt đối hoá."
+      },
+      {
+        "key": "B",
+        "en": "Keep reviewing every line, since review can never be too thorough.",
+        "vi": "Tiếp tục xem từng dòng như cũ, vì kiểm kỹ thì không bao giờ là thừa.",
+        "why": "Sai. Tốn công không tương xứng."
+      },
+      {
+        "key": "C",
+        "en": "Ask Claude to review its own answers instead.",
+        "vi": "Để Claude tự xem lại các câu trả lời của chính nó.",
+        "why": "Sai. AI tự kiểm."
+      },
+      {
+        "key": "D",
+        "en": "Move to spot-checks, keeping full review for answers on policies or sensitive topics.",
+        "vi": "Chuyển sang kiểm mẫu, giữ xem đủ cho câu về chính sách, chủ đề nhạy cảm.",
+        "why": "Đúng. Giảm mức kiểm theo bằng chứng, giữ kiểm kỹ chỗ rủi ro."
+      }
+    ],
+    "answer": [
+      "D"
+    ],
+    "keywords": [
+      {
+        "stem": "found almost no errors",
+        "option": "Move to spot-checks"
+      }
+    ],
+    "tip": "Mức kiểm điều chỉnh theo bằng chứng: giảm ở chỗ rủi ro thấp, giữ ở chỗ nhạy cảm.",
+    "asks": "Điều chỉnh mức kiểm theo thời gian.",
+    "lessonRef": "responsible-use/human-oversight",
+    "trapTags": [
+      "excessive-review",
+      "remove-human-review"
+    ],
+    "sources": [
+      {
+        "title": "CCAO-F Exam Guide v1.1",
+        "url": "https://cc.sj-cdn.net/instructor/6nizmqk8tpzpfjvt6qmmav7rh/public/1794946609/Claude_Certified_Associate_-_Foundations_Exam_Guide_Updated_Dec_7.pdf"
+      }
+    ],
+    "source": "ai"
+  },
+  {
+    "id": "ccao-f-ai-603",
+    "cert": "CCAO-F",
+    "domain": "output-quality",
+    "skill": "review-depth",
+    "type": "single",
+    "stem": {
+      "en": "An office administrator uses Claude to draft a letter telling a tenant they will be evicted. What review is appropriate?",
+      "vi": "Một quản trị viên văn phòng dùng Claude soạn thư báo một người thuê sẽ bị buộc rời đi. Mức xem lại nào phù hợp?"
+    },
+    "options": [
+      {
+        "key": "A",
+        "en": "A quick read for tone, since the decision has already been made.",
+        "vi": "Chỉ đọc nhanh để xem giọng văn, vì quyết định đã được đưa ra rồi.",
+        "why": "Sai. Văn bản pháp lý, hậu quả lớn."
+      },
+      {
+        "key": "B",
+        "en": "Have Claude double-check the letter against tenancy law.",
+        "vi": "Nhờ Claude tự kiểm tra lá thư theo luật thuê nhà hiện hành.",
+        "why": "Sai. AI tự kiểm không thay chuyên môn."
+      },
+      {
+        "key": "C",
+        "en": "Full review by the person responsible, with legal or HR input before sending.",
+        "vi": "Người phụ trách xem kỹ, có ý kiến pháp lý hay nhân sự trước khi gửi.",
+        "why": "Đúng. Hậu quả lớn, khó đảo ngược: kiểm kỹ và có chuyên môn."
+      },
+      {
+        "key": "D",
+        "en": "No review, since eviction letters follow a standard template that the office has used many times before.",
+        "vi": "Không cần xem lại, vì thư này theo mẫu chuẩn mà văn phòng đã dùng rất nhiều lần trước đây.",
+        "why": "Sai. Mẫu không đảm bảo nội dung đúng từng trường hợp."
+      }
+    ],
+    "answer": [
+      "C"
+    ],
+    "keywords": [
+      {
+        "stem": "evicted",
+        "option": "legal or HR input before sending"
+      }
+    ],
+    "tip": "Văn bản hậu quả lớn, khó đảo ngược: người chịu trách nhiệm xem đầy đủ, có ý kiến chuyên môn.",
+    "asks": "Mức kiểm cho văn bản hậu quả lớn.",
+    "lessonRef": "responsible-use/human-oversight",
+    "trapTags": [
+      "remove-human-review",
+      "ai-self-check"
+    ],
+    "sources": [
+      {
+        "title": "CCAO-F Exam Guide v1.1",
+        "url": "https://cc.sj-cdn.net/instructor/6nizmqk8tpzpfjvt6qmmav7rh/public/1794946609/Claude_Certified_Associate_-_Foundations_Exam_Guide_Updated_Dec_7.pdf"
+      }
+    ],
+    "source": "ai"
+  },
+  {
+    "id": "ccao-f-ai-604",
+    "cert": "CCAO-F",
+    "domain": "output-quality",
+    "skill": "review-depth",
+    "type": "single",
+    "stem": {
+      "en": "Claude summarizes a 30-page vendor contract for a procurement lead. Which parts of the summary deserve the closest check against the contract?",
+      "vi": "Claude tóm tắt hợp đồng nhà cung cấp 30 trang cho trưởng phòng mua hàng. Phần nào trong bản tóm tắt cần đối chiếu kỹ nhất với hợp đồng?"
+    },
+    "options": [
+      {
+        "key": "A",
+        "en": "Payment terms, termination clauses, and liability limits.",
+        "vi": "Điều khoản thanh toán, chấm dứt hợp đồng và giới hạn trách nhiệm.",
+        "why": "Đúng. Những phần có hậu quả tài chính, pháp lý."
+      },
+      {
+        "key": "B",
+        "en": "The company's description of its own history.",
+        "vi": "Phần công ty tự giới thiệu lịch sử.",
+        "why": "Sai. Rủi ro thấp."
+      },
+      {
+        "key": "C",
+        "en": "The formatting and section headings of the summary, which should match the contract's own structure exactly.",
+        "vi": "Định dạng và tiêu đề mục của bản tóm tắt, cần khớp chính xác cấu trúc của hợp đồng.",
+        "why": "Sai. Hình thức, không phải rủi ro."
+      },
+      {
+        "key": "D",
+        "en": "Every sentence equally, since any part might matter.",
+        "vi": "Mọi câu như nhau, vì phần nào cũng có thể quan trọng.",
+        "why": "Sai. Không tập trung vào chỗ rủi ro."
+      }
+    ],
+    "answer": [
+      "A"
+    ],
+    "keywords": [
+      {
+        "stem": "closest check",
+        "option": "Payment terms, termination clauses"
+      }
+    ],
+    "tip": "Kiểm kỹ nhất phần có hậu quả: tiền, chấm dứt, trách nhiệm.",
+    "asks": "Tập trung kiểm đúng chỗ.",
+    "lessonRef": "responsible-use/human-oversight",
+    "trapTags": [
+      "excessive-review",
+      "plausible-but-unrelated"
+    ],
+    "sources": [
+      {
+        "title": "CCAO-F Exam Guide v1.1",
+        "url": "https://cc.sj-cdn.net/instructor/6nizmqk8tpzpfjvt6qmmav7rh/public/1794946609/Claude_Certified_Associate_-_Foundations_Exam_Guide_Updated_Dec_7.pdf"
+      }
+    ],
+    "source": "ai"
+  },
+  {
+    "id": "ccao-f-ai-605",
+    "cert": "CCAO-F",
+    "domain": "output-quality",
+    "skill": "review-depth",
+    "type": "single",
+    "stem": {
+      "en": "A team member is unsure whether a Claude-drafted customer apology offers more compensation than she is allowed to approve. What is the best action?",
+      "vi": "Một thành viên không chắc lời xin lỗi khách do Claude soạn có đưa mức bồi thường vượt quyền duyệt của cô không. Hành động tốt nhất là gì?"
+    },
+    "options": [
+      {
+        "key": "A",
+        "en": "Send it and mention it to the manager later if the customer accepts.",
+        "vi": "Gửi đi, nếu khách chấp nhận thì báo quản lý sau.",
+        "why": "Sai. Cam kết đã đưa ra."
+      },
+      {
+        "key": "B",
+        "en": "Hold it and check with the person who can approve that amount.",
+        "vi": "Giữ lại và hỏi người có quyền duyệt mức đó.",
+        "why": "Đúng. Vượt thẩm quyền thì chuyển lên trước khi gửi."
+      },
+      {
+        "key": "C",
+        "en": "Lower the amount on her own without telling anyone.",
+        "vi": "Tự hạ mức bồi thường, không báo ai.",
+        "why": "Sai. Cũng là quyết định ngoài vai trò."
+      },
+      {
+        "key": "D",
+        "en": "Ask Claude what her approval limit is, since it drafted the apology and should know the company's compensation rules.",
+        "vi": "Hỏi Claude hạn mức duyệt của cô, vì nó soạn lời xin lỗi nên chắc biết quy định bồi thường.",
+        "why": "Sai. Claude không biết quyền hạn nội bộ."
+      }
+    ],
+    "answer": [
+      "B"
+    ],
+    "keywords": [
+      {
+        "stem": "more compensation than she is allowed to approve",
+        "option": "check with the person who can approve"
+      }
+    ],
+    "tip": "Nội dung vượt thẩm quyền của mình: giữ lại, hỏi người có quyền trước khi gửi.",
+    "asks": "Chuyển lên khi vượt thẩm quyền.",
+    "lessonRef": "responsible-use/human-oversight",
+    "trapTags": [
+      "remove-human-review",
+      "ai-self-check"
+    ],
+    "sources": [
+      {
+        "title": "CCAO-F Exam Guide v1.1",
+        "url": "https://cc.sj-cdn.net/instructor/6nizmqk8tpzpfjvt6qmmav7rh/public/1794946609/Claude_Certified_Associate_-_Foundations_Exam_Guide_Updated_Dec_7.pdf"
+      }
+    ],
+    "source": "ai"
+  },
+  {
+    "id": "ccao-f-ai-606",
+    "cert": "CCAO-F",
+    "domain": "output-quality",
+    "skill": "review-depth",
+    "type": "single",
+    "stem": {
+      "en": "A clinic uses Claude to draft appointment reminders and, separately, summaries of patients' test results for doctors. Which review setup fits best?",
+      "vi": "Một phòng khám dùng Claude soạn lời nhắc lịch hẹn và, riêng biệt, tóm tắt kết quả xét nghiệm của bệnh nhân cho bác sĩ. Cách sắp xếp xem lại nào phù hợp nhất?"
+    },
+    "options": [
+      {
+        "key": "A",
+        "en": "The same light spot-check for both, to keep the process simple for staff.",
+        "vi": "Cùng một mức kiểm mẫu nhẹ cho cả hai, để quy trình đơn giản cho nhân viên.",
+        "why": "Sai. Không theo mức rủi ro."
+      },
+      {
+        "key": "B",
+        "en": "Full review of every reminder, and spot-checks of the result summaries.",
+        "vi": "Xem đầy đủ mọi lời nhắc, kiểm mẫu bản tóm tắt kết quả.",
+        "why": "Sai. Ngược mức rủi ro."
+      },
+      {
+        "key": "C",
+        "en": "No review for either, since doctors will read the results anyway.",
+        "vi": "Không xem cả hai, vì bác sĩ đằng nào cũng đọc kết quả.",
+        "why": "Sai. Giả định người sau sẽ bắt lỗi."
+      },
+      {
+        "key": "D",
+        "en": "Spot-check reminders; have a qualified person check each result summary against the source.",
+        "vi": "Kiểm mẫu lời nhắc; người có chuyên môn đối chiếu từng bản tóm tắt kết quả với nguồn.",
+        "why": "Đúng. Mức kiểm theo hậu quả: thông tin y tế cần người có chuyên môn kiểm."
+      }
+    ],
+    "answer": [
+      "D"
+    ],
+    "keywords": [
+      {
+        "stem": "summaries of patients' test results",
+        "option": "a qualified person check each result summary"
+      }
+    ],
+    "tip": "Cùng một nơi, khác mức kiểm: theo hậu quả và cần chuyên môn.",
+    "asks": "Thiết kế mức kiểm theo từng loại output.",
+    "lessonRef": "responsible-use/human-oversight",
+    "trapTags": [
+      "excessive-review",
+      "remove-human-review"
+    ],
+    "sources": [
+      {
+        "title": "CCAO-F Exam Guide v1.1",
+        "url": "https://cc.sj-cdn.net/instructor/6nizmqk8tpzpfjvt6qmmav7rh/public/1794946609/Claude_Certified_Associate_-_Foundations_Exam_Guide_Updated_Dec_7.pdf"
+      }
+    ],
+    "source": "ai"
   }
 ]

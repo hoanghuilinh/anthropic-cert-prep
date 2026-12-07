@@ -5281,5 +5281,1298 @@
       }
     ],
     "source": "ai"
+  },
+  {
+    "id": "ccao-f-ai-607",
+    "cert": "CCAO-F",
+    "domain": "config-knowledge",
+    "skill": "connector-knowledge",
+    "type": "single",
+    "stem": {
+      "en": "A team's price list is a Google Doc that sales operations updates every few days. An account manager wants Claude to quote from the current version. What is the best way to give Claude the document?",
+      "vi": "Bảng giá của một nhóm là một Google Doc mà bộ phận vận hành bán hàng cập nhật vài ngày một lần. Một quản lý khách hàng muốn Claude báo giá theo bản hiện tại. Cách tốt nhất để đưa tài liệu cho Claude là gì?"
+    },
+    "options": [
+      {
+        "key": "A",
+        "en": "Download it as a PDF each month and upload it to the chat.",
+        "vi": "Mỗi tháng tải về dạng PDF rồi tải lên chat.",
+        "why": "Sai. Bản tải lên là ảnh chụp, giữa tháng đã cũ."
+      },
+      {
+        "key": "B",
+        "en": "Paste the prices into her personal memory.",
+        "vi": "Dán bảng giá vào memory cá nhân.",
+        "why": "Sai. Memory không phải nơi giữ dữ liệu cập nhật."
+      },
+      {
+        "key": "C",
+        "en": "Ask Claude to remember the prices from an earlier chat, since it already saw them when she asked about the last quote.",
+        "vi": "Nhờ Claude nhớ giá từ một chat trước, vì nó đã thấy giá khi cô hỏi về lần báo giá trước.",
+        "why": "Sai. Giá có thể đã đổi."
+      },
+      {
+        "key": "D",
+        "en": "Use the Google Drive connector so Claude reads the current Doc.",
+        "vi": "Dùng connector Google Drive để Claude đọc bản Doc hiện tại.",
+        "why": "Đúng. Nguồn thay đổi thường xuyên: kết nối, không tải bản sao."
+      }
+    ],
+    "answer": [
+      "D"
+    ],
+    "keywords": [
+      {
+        "stem": "updates every few days",
+        "option": "Use the Google Drive connector"
+      }
+    ],
+    "tip": "Tài liệu đổi thường xuyên: dùng connector đọc bản hiện tại, không tải bản sao.",
+    "asks": "Chọn connector hay tải tệp.",
+    "lessonRef": "features/connectors",
+    "trapTags": [
+      "outdated-practice",
+      "wrong-feature"
+    ],
+    "sources": [
+      {
+        "title": "CCAO-F Exam Guide v1.1",
+        "url": "https://cc.sj-cdn.net/instructor/6nizmqk8tpzpfjvt6qmmav7rh/public/1794946609/Claude_Certified_Associate_-_Foundations_Exam_Guide_Updated_Dec_7.pdf"
+      },
+      {
+        "title": "Use Google Workspace connectors",
+        "url": "https://support.claude.com/en/articles/10166901-use-google-workspace-connectors"
+      },
+      {
+        "title": "Upload files to Claude",
+        "url": "https://support.claude.com/en/articles/8241126-upload-files-to-claude"
+      }
+    ],
+    "source": "ai"
+  },
+  {
+    "id": "ccao-f-ai-608",
+    "cert": "CCAO-F",
+    "domain": "config-knowledge",
+    "skill": "connector-knowledge",
+    "type": "single",
+    "stem": {
+      "en": "A legal assistant needs Claude to review one signed contract that will never change. The contract is a PDF on her laptop. What is the simplest suitable approach?",
+      "vi": "Một trợ lý pháp lý cần Claude xem một hợp đồng đã ký sẽ không bao giờ thay đổi. Hợp đồng là tệp PDF trên laptop. Cách phù hợp đơn giản nhất là gì?"
+    },
+    "options": [
+      {
+        "key": "A",
+        "en": "Upload the PDF to the chat.",
+        "vi": "Tải tệp PDF lên chat.",
+        "why": "Đúng. Tài liệu cố định, dùng một lần: tải lên là đủ."
+      },
+      {
+        "key": "B",
+        "en": "Ask the admin to set up a new connector to her laptop.",
+        "vi": "Nhờ quản trị dựng connector mới tới laptop của cô.",
+        "why": "Sai. Quá mức cho một tệp cố định."
+      },
+      {
+        "key": "C",
+        "en": "Retype the contract into the chat so Claude can read it more accurately than it could from the original PDF.",
+        "vi": "Gõ lại hợp đồng vào chat để Claude đọc chính xác hơn so với từ tệp PDF gốc.",
+        "why": "Sai. Tốn công, dễ sai."
+      },
+      {
+        "key": "D",
+        "en": "Move the file to a shared drive and connect the whole drive.",
+        "vi": "Chuyển tệp lên ổ chung rồi kết nối cả ổ.",
+        "why": "Sai. Mở rộng truy cập không cần thiết."
+      }
+    ],
+    "answer": [
+      "A"
+    ],
+    "keywords": [
+      {
+        "stem": "will never change",
+        "option": "Upload the PDF to the chat"
+      }
+    ],
+    "tip": "Tài liệu cố định, dùng một lần: tải lên. Nguồn đổi thường xuyên: connector.",
+    "asks": "Chọn cách đưa tài liệu tĩnh.",
+    "lessonRef": "features/connectors",
+    "trapTags": [
+      "overengineering"
+    ],
+    "sources": [
+      {
+        "title": "CCAO-F Exam Guide v1.1",
+        "url": "https://cc.sj-cdn.net/instructor/6nizmqk8tpzpfjvt6qmmav7rh/public/1794946609/Claude_Certified_Associate_-_Foundations_Exam_Guide_Updated_Dec_7.pdf"
+      },
+      {
+        "title": "Upload files to Claude",
+        "url": "https://support.claude.com/en/articles/8241126-upload-files-to-claude"
+      }
+    ],
+    "source": "ai"
+  },
+  {
+    "id": "ccao-f-ai-609",
+    "cert": "CCAO-F",
+    "domain": "config-knowledge",
+    "skill": "connector-knowledge",
+    "type": "single",
+    "stem": {
+      "en": "An employee on a Team plan wants to use a connector for the company's project-management tool, but it isn't available in her settings. What is the most likely reason and next step?",
+      "vi": "Một nhân viên dùng gói Team muốn dùng connector cho công cụ quản lý dự án của công ty, nhưng không thấy trong phần thiết lập. Lý do có khả năng nhất và bước tiếp theo là gì?"
+    },
+    "options": [
+      {
+        "key": "A",
+        "en": "Connectors only work on personal plans, so she should switch to a personal account.",
+        "vi": "Connector chỉ chạy ở gói cá nhân, nên cô nên chuyển sang tài khoản cá nhân.",
+        "why": "Sai. Lách quy định tổ chức."
+      },
+      {
+        "key": "B",
+        "en": "Her organization's admin controls which connectors are available, so she should request it from them.",
+        "vi": "Quản trị viên của tổ chức kiểm soát connector nào được dùng, nên cô nên đề nghị họ.",
+        "why": "Đúng. Ở gói Team, admin quyết định connector."
+      },
+      {
+        "key": "C",
+        "en": "The tool is too complex for Claude, so the connector can never exist.",
+        "vi": "Công cụ quá phức tạp với Claude nên không thể có connector.",
+        "why": "Sai. Kết luận không có cơ sở."
+      },
+      {
+        "key": "D",
+        "en": "She should paste her login for the tool into the chat, so that Claude can sign in and read the projects directly.",
+        "vi": "Cô nên dán thông tin đăng nhập công cụ vào chat để Claude đăng nhập và đọc dự án trực tiếp.",
+        "why": "Sai. Lộ thông tin đăng nhập."
+      }
+    ],
+    "answer": [
+      "B"
+    ],
+    "keywords": [
+      {
+        "stem": "Team plan",
+        "option": "admin controls which connectors are available"
+      }
+    ],
+    "tip": "Gói Team, Enterprise: admin quyết định connector nào bật; cần thì đề nghị admin.",
+    "asks": "Hiểu quản trị connector.",
+    "lessonRef": "features/connectors",
+    "trapTags": [
+      "skip-governance",
+      "absolute-wording"
+    ],
+    "sources": [
+      {
+        "title": "CCAO-F Exam Guide v1.1",
+        "url": "https://cc.sj-cdn.net/instructor/6nizmqk8tpzpfjvt6qmmav7rh/public/1794946609/Claude_Certified_Associate_-_Foundations_Exam_Guide_Updated_Dec_7.pdf"
+      },
+      {
+        "title": "Use connectors to extend Claude's capabilities",
+        "url": "https://support.claude.com/en/articles/11176164-use-connectors-to-extend-claude-s-capabilities"
+      }
+    ],
+    "source": "ai"
+  },
+  {
+    "id": "ccao-f-ai-610",
+    "cert": "CCAO-F",
+    "domain": "config-knowledge",
+    "skill": "connector-knowledge",
+    "type": "single",
+    "stem": {
+      "en": "With the Google Drive connector, Claude cannot find a budget file that a colleague mentioned. The colleague hasn't shared it with the user. What explains this?",
+      "vi": "Với connector Google Drive, Claude không tìm thấy tệp ngân sách đồng nghiệp nhắc tới. Đồng nghiệp chưa chia sẻ tệp đó với người dùng. Điều gì giải thích việc này?"
+    },
+    "options": [
+      {
+        "key": "A",
+        "en": "The connector is broken and needs to be reinstalled.",
+        "vi": "Connector bị lỗi và cần cài lại.",
+        "why": "Sai. Đây là hành vi đúng."
+      },
+      {
+        "key": "B",
+        "en": "Claude needs a higher effort level to search more of the drive.",
+        "vi": "Claude cần effort cao hơn để tìm rộng hơn.",
+        "why": "Sai. Effort không mở quyền truy cập."
+      },
+      {
+        "key": "C",
+        "en": "Claude can access only files the user's own account can access.",
+        "vi": "Claude chỉ truy cập được tệp mà tài khoản người dùng truy cập được.",
+        "why": "Đúng. Connector theo quyền của người dùng."
+      },
+      {
+        "key": "D",
+        "en": "Claude only reads files that were created in the last 30 days, so older budget files are skipped automatically.",
+        "vi": "Claude chỉ đọc tệp tạo trong 30 ngày gần đây, nên tệp ngân sách cũ hơn tự bị bỏ qua.",
+        "why": "Sai. Không có quy tắc như vậy."
+      }
+    ],
+    "answer": [
+      "C"
+    ],
+    "keywords": [
+      {
+        "stem": "hasn't shared it with the user",
+        "option": "only files the user's own account can access"
+      }
+    ],
+    "tip": "Connector theo đúng quyền của tài khoản người dùng: không thấy được thì nhờ chia sẻ.",
+    "asks": "Hiểu phạm vi truy cập của connector.",
+    "lessonRef": "features/connectors",
+    "trapTags": [
+      "wrong-layer",
+      "plausible-but-unrelated"
+    ],
+    "sources": [
+      {
+        "title": "CCAO-F Exam Guide v1.1",
+        "url": "https://cc.sj-cdn.net/instructor/6nizmqk8tpzpfjvt6qmmav7rh/public/1794946609/Claude_Certified_Associate_-_Foundations_Exam_Guide_Updated_Dec_7.pdf"
+      },
+      {
+        "title": "Use Google Workspace connectors",
+        "url": "https://support.claude.com/en/articles/10166901-use-google-workspace-connectors"
+      }
+    ],
+    "source": "ai"
+  },
+  {
+    "id": "ccao-f-ai-611",
+    "cert": "CCAO-F",
+    "domain": "config-knowledge",
+    "skill": "connector-knowledge",
+    "type": "single",
+    "stem": {
+      "en": "A coordinator's approved connector lets Claude create calendar events. Claude proposes a meeting for 12 people next Tuesday. What should happen before the event is created?",
+      "vi": "Connector đã duyệt của một điều phối viên cho phép Claude tạo sự kiện lịch. Claude đề xuất cuộc họp 12 người vào thứ Ba tuần sau. Trước khi tạo sự kiện cần gì?"
+    },
+    "options": [
+      {
+        "key": "A",
+        "en": "Nothing; the connector is approved, so Claude can create the event and send invitations on its own.",
+        "vi": "Không cần gì; connector đã được duyệt nên Claude tự tạo sự kiện và gửi lời mời.",
+        "why": "Sai. Duyệt connector không thay việc xác nhận từng hành động."
+      },
+      {
+        "key": "B",
+        "en": "Claude should create it, and the coordinator can cancel it if it's wrong.",
+        "vi": "Claude cứ tạo, sai thì điều phối viên huỷ.",
+        "why": "Sai. Lời mời đã tới 12 người."
+      },
+      {
+        "key": "C",
+        "en": "Claude should wait a day in case anything changes.",
+        "vi": "Claude nên chờ một ngày phòng khi có thay đổi.",
+        "why": "Sai. Không phải cơ chế kiểm."
+      },
+      {
+        "key": "D",
+        "en": "The coordinator reviews the details and confirms the action.",
+        "vi": "Điều phối viên xem chi tiết và xác nhận hành động.",
+        "why": "Đúng. Hành động ảnh hưởng người khác cần người xác nhận."
+      }
+    ],
+    "answer": [
+      "D"
+    ],
+    "keywords": [
+      {
+        "stem": "create calendar events",
+        "option": "confirms the action"
+      }
+    ],
+    "tip": "Connector làm hành động thay mình: người xem chi tiết và xác nhận trước.",
+    "asks": "Kiểm soát hành động qua connector.",
+    "lessonRef": "features/connectors",
+    "trapTags": [
+      "remove-human-review"
+    ],
+    "sources": [
+      {
+        "title": "CCAO-F Exam Guide v1.1",
+        "url": "https://cc.sj-cdn.net/instructor/6nizmqk8tpzpfjvt6qmmav7rh/public/1794946609/Claude_Certified_Associate_-_Foundations_Exam_Guide_Updated_Dec_7.pdf"
+      },
+      {
+        "title": "Use connectors to extend Claude's capabilities",
+        "url": "https://support.claude.com/en/articles/11176164-use-connectors-to-extend-claude-s-capabilities"
+      }
+    ],
+    "source": "ai"
+  },
+  {
+    "id": "ccao-f-ai-612",
+    "cert": "CCAO-F",
+    "domain": "config-knowledge",
+    "skill": "connector-knowledge",
+    "type": "single",
+    "stem": {
+      "en": "An analyst sets up a Project for competitor research. The team folder has 80 files, including old drafts and duplicates. What should go into the Project's knowledge?",
+      "vi": "Một chuyên viên dựng Project cho nghiên cứu đối thủ. Thư mục của nhóm có 80 tệp, gồm cả bản nháp cũ và bản trùng. Nên đưa gì vào knowledge của Project?"
+    },
+    "options": [
+      {
+        "key": "A",
+        "en": "The current, relevant reference files, without old drafts or duplicates.",
+        "vi": "Các tệp tham chiếu hiện hành và liên quan, không có bản nháp cũ hay bản trùng.",
+        "why": "Đúng. Knowledge gọn, đúng bản giúp output đúng."
+      },
+      {
+        "key": "B",
+        "en": "All 80 files, so Claude has everything.",
+        "vi": "Cả 80 tệp, để Claude có đủ mọi thứ.",
+        "why": "Sai. Bản cũ, bản trùng gây nhầm."
+      },
+      {
+        "key": "C",
+        "en": "Only the single largest file in the folder, since it is the most likely to include all of the competitor details.",
+        "vi": "Chỉ tệp lớn nhất trong thư mục, vì nó có khả năng chứa đủ chi tiết về đối thủ nhất.",
+        "why": "Sai. Kích thước không phải tiêu chí."
+      },
+      {
+        "key": "D",
+        "en": "No files; Claude can search the web instead.",
+        "vi": "Không tệp nào; Claude tìm trên web là được.",
+        "why": "Sai. Bỏ tài liệu nội bộ quý."
+      }
+    ],
+    "answer": [
+      "A"
+    ],
+    "keywords": [
+      {
+        "stem": "old drafts and duplicates",
+        "option": "without old drafts or duplicates"
+      }
+    ],
+    "tip": "Knowledge của Project: chọn bản hiện hành, liên quan; bỏ nháp cũ, bản trùng.",
+    "asks": "Chọn tài liệu cho knowledge.",
+    "lessonRef": "features/connectors",
+    "trapTags": [
+      "change-everything",
+      "plausible-but-unrelated"
+    ],
+    "sources": [
+      {
+        "title": "CCAO-F Exam Guide v1.1",
+        "url": "https://cc.sj-cdn.net/instructor/6nizmqk8tpzpfjvt6qmmav7rh/public/1794946609/Claude_Certified_Associate_-_Foundations_Exam_Guide_Updated_Dec_7.pdf"
+      },
+      {
+        "title": "How can I create and manage projects?",
+        "url": "https://support.claude.com/en/articles/9519177-how-can-i-create-and-manage-projects"
+      }
+    ],
+    "source": "ai"
+  },
+  {
+    "id": "ccao-f-ai-613",
+    "cert": "CCAO-F",
+    "domain": "config-knowledge",
+    "skill": "connector-knowledge",
+    "type": "single",
+    "stem": {
+      "en": "A team wants to connect Claude to a shared drive that holds both project files and HR records. Only the project files are needed. What is the best approach?",
+      "vi": "Một nhóm muốn nối Claude với ổ chung chứa cả tệp dự án lẫn hồ sơ nhân sự. Chỉ cần tệp dự án. Cách tốt nhất là gì?"
+    },
+    "options": [
+      {
+        "key": "A",
+        "en": "Connect the whole drive, since Claude won't read the HR records unless asked.",
+        "vi": "Kết nối cả ổ, vì Claude không đọc hồ sơ nhân sự nếu không được hỏi.",
+        "why": "Sai. Mở truy cập rộng hơn cần thiết."
+      },
+      {
+        "key": "B",
+        "en": "Copy the HR records into the chat so Claude knows to avoid them.",
+        "vi": "Chép hồ sơ nhân sự vào chat để Claude biết mà tránh.",
+        "why": "Sai. Đưa dữ liệu nhạy cảm vào."
+      },
+      {
+        "key": "C",
+        "en": "Limit access to the project files only, for example by connecting a dedicated folder, following company policy.",
+        "vi": "Giới hạn truy cập ở tệp dự án, ví dụ một thư mục riêng, theo chính sách công ty.",
+        "why": "Đúng. Chỉ cấp quyền vừa đủ cho việc cần làm."
+      },
+      {
+        "key": "D",
+        "en": "Avoid connectors entirely and email files to Claude one by one, since that is always the safest option for any team.",
+        "vi": "Tránh hẳn connector, gửi từng tệp cho Claude qua email, vì đó luôn là cách an toàn nhất với mọi nhóm.",
+        "why": "Sai. Từ tuyệt đối; Claude không nhận email như vậy."
+      }
+    ],
+    "answer": [
+      "C"
+    ],
+    "keywords": [
+      {
+        "stem": "Only the project files are needed",
+        "option": "Limit access to the project files"
+      }
+    ],
+    "tip": "Kết nối nguồn dữ liệu: quyền vừa đủ, tách phần nhạy cảm ra.",
+    "asks": "Giới hạn phạm vi connector.",
+    "lessonRef": "features/connectors",
+    "trapTags": [
+      "skip-governance",
+      "absolute-wording"
+    ],
+    "sources": [
+      {
+        "title": "CCAO-F Exam Guide v1.1",
+        "url": "https://cc.sj-cdn.net/instructor/6nizmqk8tpzpfjvt6qmmav7rh/public/1794946609/Claude_Certified_Associate_-_Foundations_Exam_Guide_Updated_Dec_7.pdf"
+      },
+      {
+        "title": "Use connectors to extend Claude's capabilities",
+        "url": "https://support.claude.com/en/articles/11176164-use-connectors-to-extend-claude-s-capabilities"
+      },
+      {
+        "title": "Sensitive data in chats",
+        "url": "https://support.claude.com/en/articles/8325621-i-would-like-to-input-sensitive-data-into-my-chats-with-claude-who-can-view-my-conversations"
+      }
+    ],
+    "source": "ai"
+  },
+  {
+    "id": "ccao-f-ai-614",
+    "cert": "CCAO-F",
+    "domain": "config-knowledge",
+    "skill": "connector-knowledge",
+    "type": "single",
+    "stem": {
+      "en": "Using the Gmail connector, a manager asks Claude to summarize last week's emails from a vendor. The summary misses a key email. What is the most useful first check?",
+      "vi": "Dùng connector Gmail, một quản lý nhờ Claude tóm tắt email tuần trước từ một nhà cung cấp. Bản tóm tắt bỏ sót một email quan trọng. Kiểm gì trước là hữu ích nhất?"
+    },
+    "options": [
+      {
+        "key": "A",
+        "en": "Turn off the connector and paste all emails by hand.",
+        "vi": "Tắt connector, dán tay mọi email.",
+        "why": "Sai. Bỏ công cụ khi chưa tìm nguyên nhân."
+      },
+      {
+        "key": "B",
+        "en": "Ask Claude which emails it used, and check whether the missing one matches the search terms, such as the sender address or the date range.",
+        "vi": "Hỏi Claude đã dùng email nào, xem email bị sót có khớp điều kiện tìm (người gửi, ngày).",
+        "why": "Đúng. Xem Claude dựa vào nguồn nào rồi chỉnh yêu cầu tìm."
+      },
+      {
+        "key": "C",
+        "en": "Switch to a more capable model for the summary.",
+        "vi": "Đổi sang model mạnh hơn để tóm tắt.",
+        "why": "Sai. Lỗi ở phần tìm nguồn."
+      },
+      {
+        "key": "D",
+        "en": "Assume the email was deleted and move on without it, since Claude would have found it if it still existed in the inbox.",
+        "vi": "Coi như email đó đã bị xoá và làm tiếp, vì nếu còn nằm trong hộp thư thì chắc Claude đã tìm thấy.",
+        "why": "Sai. Giả định không kiểm."
+      }
+    ],
+    "answer": [
+      "B"
+    ],
+    "keywords": [
+      {
+        "stem": "misses a key email",
+        "option": "Ask Claude which emails it used"
+      }
+    ],
+    "tip": "Kết quả từ connector thiếu: kiểm Claude đã dùng nguồn nào, chỉnh điều kiện tìm.",
+    "asks": "Chẩn đoán kết quả connector thiếu.",
+    "lessonRef": "features/connectors",
+    "trapTags": [
+      "model-mismatch",
+      "change-everything"
+    ],
+    "sources": [
+      {
+        "title": "CCAO-F Exam Guide v1.1",
+        "url": "https://cc.sj-cdn.net/instructor/6nizmqk8tpzpfjvt6qmmav7rh/public/1794946609/Claude_Certified_Associate_-_Foundations_Exam_Guide_Updated_Dec_7.pdf"
+      },
+      {
+        "title": "Use Google Workspace connectors",
+        "url": "https://support.claude.com/en/articles/10166901-use-google-workspace-connectors"
+      }
+    ],
+    "source": "ai"
+  },
+  {
+    "id": "ccao-f-ai-615",
+    "cert": "CCAO-F",
+    "domain": "config-knowledge",
+    "skill": "connector-knowledge",
+    "type": "multi",
+    "stem": {
+      "en": "Which TWO situations are best suited to using a connector instead of uploading a file? (Choose two.)",
+      "vi": "HAI tình huống nào hợp dùng connector hơn là tải tệp lên? (Chọn hai.)"
+    },
+    "options": [
+      {
+        "key": "A",
+        "en": "A one-page memo that will never change.",
+        "vi": "Một bản ghi nhớ một trang không bao giờ đổi.",
+        "why": "Sai. Tải lên là đủ."
+      },
+      {
+        "key": "B",
+        "en": "Answering questions from a team's inbox that receives new messages every day.",
+        "vi": "Trả lời câu hỏi từ hộp thư nhóm có thư mới mỗi ngày.",
+        "why": "Đúng. Nguồn liên tục cập nhật."
+      },
+      {
+        "key": "C",
+        "en": "A photo of a whiteboard from today's meeting.",
+        "vi": "Ảnh chụp bảng trắng của cuộc họp hôm nay.",
+        "why": "Sai. Tệp đơn lẻ, cố định."
+      },
+      {
+        "key": "D",
+        "en": "Checking several documents in a shared folder that colleagues keep editing.",
+        "vi": "Kiểm nhiều tài liệu trong thư mục chung mà đồng nghiệp liên tục sửa.",
+        "why": "Đúng. Nhiều nguồn đang thay đổi."
+      }
+    ],
+    "answer": [
+      "B",
+      "D"
+    ],
+    "keywords": [
+      {
+        "stem": "connector",
+        "option": "receives new messages every day"
+      },
+      {
+        "stem": "instead of uploading a file",
+        "option": "colleagues keep editing"
+      }
+    ],
+    "tip": "Connector hợp với nguồn thay đổi liên tục; tệp cố định thì tải lên.",
+    "asks": "Phân biệt connector và tải tệp.",
+    "lessonRef": "features/connectors",
+    "trapTags": [
+      "plausible-but-unrelated"
+    ],
+    "sources": [
+      {
+        "title": "CCAO-F Exam Guide v1.1",
+        "url": "https://cc.sj-cdn.net/instructor/6nizmqk8tpzpfjvt6qmmav7rh/public/1794946609/Claude_Certified_Associate_-_Foundations_Exam_Guide_Updated_Dec_7.pdf"
+      },
+      {
+        "title": "Use connectors to extend Claude's capabilities",
+        "url": "https://support.claude.com/en/articles/11176164-use-connectors-to-extend-claude-s-capabilities"
+      }
+    ],
+    "source": "ai"
+  },
+  {
+    "id": "ccao-f-ai-616",
+    "cert": "CCAO-F",
+    "domain": "config-knowledge",
+    "skill": "connector-knowledge",
+    "type": "single",
+    "stem": {
+      "en": "A colleague shares an unofficial connector found online that could read the company's customer database. Company policy requires IT approval for new integrations. What should the team do?",
+      "vi": "Một đồng nghiệp chia sẻ connector không chính thức tìm thấy trên mạng, đọc được cơ sở dữ liệu khách hàng của công ty. Chính sách công ty yêu cầu IT duyệt tích hợp mới. Nhóm nên làm gì?"
+    },
+    "options": [
+      {
+        "key": "A",
+        "en": "Try it on a small part of the database first, then ask IT for approval if it turns out to work well for the team.",
+        "vi": "Thử trên một phần nhỏ cơ sở dữ liệu trước, chạy tốt thì mới xin IT duyệt.",
+        "why": "Sai. Vẫn đưa dữ liệu khách qua công cụ chưa duyệt."
+      },
+      {
+        "key": "B",
+        "en": "Use it, since it only reads data and doesn't change anything.",
+        "vi": "Dùng luôn, vì nó chỉ đọc chứ không sửa gì.",
+        "why": "Sai. Đọc dữ liệu khách vẫn là rủi ro."
+      },
+      {
+        "key": "C",
+        "en": "Ask Claude whether the connector is safe.",
+        "vi": "Hỏi Claude connector có an toàn không.",
+        "why": "Sai. Không thay quy trình duyệt."
+      },
+      {
+        "key": "D",
+        "en": "Not use it, and submit it to IT for review under the policy.",
+        "vi": "Không dùng, gửi IT xem xét theo chính sách.",
+        "why": "Đúng. Tích hợp chạm dữ liệu khách phải qua quy trình duyệt."
+      }
+    ],
+    "answer": [
+      "D"
+    ],
+    "keywords": [
+      {
+        "stem": "requires IT approval",
+        "option": "submit it to IT for review"
+      }
+    ],
+    "tip": "Connector chưa duyệt chạm dữ liệu công ty: không dùng, gửi IT duyệt.",
+    "asks": "Tuân thủ quy trình duyệt connector.",
+    "lessonRef": "features/connectors",
+    "trapTags": [
+      "skip-governance",
+      "ai-self-check"
+    ],
+    "sources": [
+      {
+        "title": "CCAO-F Exam Guide v1.1",
+        "url": "https://cc.sj-cdn.net/instructor/6nizmqk8tpzpfjvt6qmmav7rh/public/1794946609/Claude_Certified_Associate_-_Foundations_Exam_Guide_Updated_Dec_7.pdf"
+      },
+      {
+        "title": "Use connectors to extend Claude's capabilities",
+        "url": "https://support.claude.com/en/articles/11176164-use-connectors-to-extend-claude-s-capabilities"
+      }
+    ],
+    "source": "ai"
+  },
+  {
+    "id": "ccao-f-ai-617",
+    "cert": "CCAO-F",
+    "domain": "config-knowledge",
+    "skill": "config-lifecycle",
+    "type": "single",
+    "stem": {
+      "en": "A Project for drafting job ads worked well last year. This year the company changed its salary bands, and the ads now show old ranges. Nothing else changed. What is the most likely cause?",
+      "vi": "Một Project soạn tin tuyển dụng chạy tốt năm ngoái. Năm nay công ty đổi khung lương, và tin đăng giờ hiện mức cũ. Không có gì khác thay đổi. Nguyên nhân có khả năng nhất là gì?"
+    },
+    "options": [
+      {
+        "key": "A",
+        "en": "The model has become less accurate over time.",
+        "vi": "Model kém chính xác dần theo thời gian.",
+        "why": "Sai. Không phải nguyên nhân gần nhất."
+      },
+      {
+        "key": "B",
+        "en": "The Project's knowledge still contains the old salary bands.",
+        "vi": "Knowledge của Project vẫn chứa khung lương cũ.",
+        "why": "Đúng. Cấu hình không theo kịp thay đổi thực tế."
+      },
+      {
+        "key": "C",
+        "en": "The prompts are too short for Claude to work out the new ranges.",
+        "vi": "Prompt quá ngắn để Claude suy ra mức mới.",
+        "why": "Sai. Claude không tự biết mức mới."
+      },
+      {
+        "key": "D",
+        "en": "Too many people use the Project at the same time, so Claude gets confused about which salary bands apply to which role.",
+        "vi": "Quá nhiều người dùng Project cùng lúc nên Claude nhầm khung lương nào áp cho vị trí nào.",
+        "why": "Sai. Không phải cơ chế gây lỗi."
+      }
+    ],
+    "answer": [
+      "B"
+    ],
+    "keywords": [
+      {
+        "stem": "changed its salary bands",
+        "option": "still contains the old salary bands"
+      }
+    ],
+    "tip": "Output lỗi thời sau khi thực tế đổi: kiểm knowledge và instructions có còn bản cũ.",
+    "asks": "Chẩn đoán cấu hình lỗi thời.",
+    "lessonRef": "projects-skills/config-lifecycle",
+    "trapTags": [
+      "wrong-layer",
+      "plausible-but-unrelated"
+    ],
+    "sources": [
+      {
+        "title": "CCAO-F Exam Guide v1.1",
+        "url": "https://cc.sj-cdn.net/instructor/6nizmqk8tpzpfjvt6qmmav7rh/public/1794946609/Claude_Certified_Associate_-_Foundations_Exam_Guide_Updated_Dec_7.pdf"
+      },
+      {
+        "title": "How can I create and manage projects?",
+        "url": "https://support.claude.com/en/articles/9519177-how-can-i-create-and-manage-projects"
+      }
+    ],
+    "source": "ai"
+  },
+  {
+    "id": "ccao-f-ai-618",
+    "cert": "CCAO-F",
+    "domain": "config-knowledge",
+    "skill": "config-lifecycle",
+    "type": "single",
+    "stem": {
+      "en": "A team replaced the old travel policy in their Project with the new one, but kept the old file too \"for reference.\" Claude now mixes both policies. What is the best fix?",
+      "vi": "Một nhóm thêm chính sách công tác mới vào Project nhưng giữ cả tệp cũ \"để tham khảo\". Claude giờ trộn hai chính sách. Cách sửa tốt nhất là gì?"
+    },
+    "options": [
+      {
+        "key": "A",
+        "en": "Tell Claude in every chat to use only the newer policy.",
+        "vi": "Dặn Claude ở mọi chat chỉ dùng chính sách mới.",
+        "why": "Sai. Dựa vào lời dặn, dễ quên."
+      },
+      {
+        "key": "B",
+        "en": "Add a third file explaining which policy is current.",
+        "vi": "Thêm tệp thứ ba giải thích chính sách nào hiện hành.",
+        "why": "Sai. Vẫn để nguồn mâu thuẫn trong knowledge."
+      },
+      {
+        "key": "C",
+        "en": "Remove the old policy from the knowledge and archive it elsewhere.",
+        "vi": "Gỡ chính sách cũ khỏi knowledge, lưu trữ ở chỗ khác.",
+        "why": "Đúng. Knowledge chỉ giữ bản hiện hành."
+      },
+      {
+        "key": "D",
+        "en": "Start a new Project and leave the old one as it is, so that people who still need the old policy can keep using it.",
+        "vi": "Tạo Project mới, để nguyên cái cũ, để ai còn cần chính sách cũ vẫn dùng được.",
+        "why": "Sai. Hai Project song song gây nhầm."
+      }
+    ],
+    "answer": [
+      "C"
+    ],
+    "keywords": [
+      {
+        "stem": "kept the old file too",
+        "option": "Remove the old policy from the knowledge"
+      }
+    ],
+    "tip": "Bản cũ cạnh bản mới gây trộn: gỡ bản cũ khỏi knowledge, lưu trữ chỗ khác.",
+    "asks": "Dọn knowledge khi có bản mới.",
+    "lessonRef": "projects-skills/config-lifecycle",
+    "trapTags": [
+      "partial-fix",
+      "change-everything"
+    ],
+    "sources": [
+      {
+        "title": "CCAO-F Exam Guide v1.1",
+        "url": "https://cc.sj-cdn.net/instructor/6nizmqk8tpzpfjvt6qmmav7rh/public/1794946609/Claude_Certified_Associate_-_Foundations_Exam_Guide_Updated_Dec_7.pdf"
+      },
+      {
+        "title": "How can I create and manage projects?",
+        "url": "https://support.claude.com/en/articles/9519177-how-can-i-create-and-manage-projects"
+      }
+    ],
+    "source": "ai"
+  },
+  {
+    "id": "ccao-f-ai-619",
+    "cert": "CCAO-F",
+    "domain": "config-knowledge",
+    "skill": "config-lifecycle",
+    "type": "single",
+    "stem": {
+      "en": "A team lead wants to catch configuration problems in the team's Projects before they affect work. Which practice helps most?",
+      "vi": "Một trưởng nhóm muốn phát hiện vấn đề cấu hình trong các Project của nhóm trước khi ảnh hưởng công việc. Cách làm nào giúp nhiều nhất?"
+    },
+    "options": [
+      {
+        "key": "A",
+        "en": "A regular review of each Project's instructions and knowledge, with a named owner.",
+        "vi": "Rà định kỳ instructions và knowledge của từng Project, có người phụ trách rõ ràng.",
+        "why": "Đúng. Có lịch rà và người chịu trách nhiệm."
+      },
+      {
+        "key": "B",
+        "en": "Wait for complaints and fix problems as they come up.",
+        "vi": "Chờ có phàn nàn rồi sửa.",
+        "why": "Sai. Phát hiện muộn."
+      },
+      {
+        "key": "C",
+        "en": "Rebuild every Project from scratch each month, so that no outdated instructions or files can ever build up over time.",
+        "vi": "Dựng lại mọi Project từ đầu mỗi tháng, để không bao giờ tích tụ instructions hay tệp lỗi thời.",
+        "why": "Sai. Tốn công, mất cấu hình tốt."
+      },
+      {
+        "key": "D",
+        "en": "Ask Claude to report when its Project is out of date.",
+        "vi": "Nhờ Claude báo khi Project lỗi thời.",
+        "why": "Sai. Claude không biết thực tế đã đổi."
+      }
+    ],
+    "answer": [
+      "A"
+    ],
+    "keywords": [
+      {
+        "stem": "before they affect work",
+        "option": "A regular review"
+      }
+    ],
+    "tip": "Phòng xuống cấp: rà định kỳ, có người phụ trách từng cấu hình.",
+    "asks": "Quản lý vòng đời cấu hình.",
+    "lessonRef": "projects-skills/config-lifecycle",
+    "trapTags": [
+      "change-everything",
+      "ai-self-check"
+    ],
+    "sources": [
+      {
+        "title": "CCAO-F Exam Guide v1.1",
+        "url": "https://cc.sj-cdn.net/instructor/6nizmqk8tpzpfjvt6qmmav7rh/public/1794946609/Claude_Certified_Associate_-_Foundations_Exam_Guide_Updated_Dec_7.pdf"
+      },
+      {
+        "title": "How can I create and manage projects?",
+        "url": "https://support.claude.com/en/articles/9519177-how-can-i-create-and-manage-projects"
+      }
+    ],
+    "source": "ai"
+  },
+  {
+    "id": "ccao-f-ai-620",
+    "cert": "CCAO-F",
+    "domain": "config-knowledge",
+    "skill": "config-lifecycle",
+    "type": "single",
+    "stem": {
+      "en": "A colleague shared a Skill with you directly. The creator later fixes an error in it. What happens to your copy?",
+      "vi": "Một đồng nghiệp chia sẻ trực tiếp một Skill với bạn. Sau đó người tạo sửa một lỗi trong Skill. Bản của bạn thế nào?"
+    },
+    "options": [
+      {
+        "key": "A",
+        "en": "Nothing changes until you delete and re-add the Skill.",
+        "vi": "Không đổi gì cho tới khi bạn xoá rồi thêm lại Skill.",
+        "why": "Sai. Skill được chia sẻ tự cập nhật."
+      },
+      {
+        "key": "B",
+        "en": "You must ask Claude to download the update.",
+        "vi": "Bạn phải nhờ Claude tải bản cập nhật.",
+        "why": "Sai. Không có cơ chế này."
+      },
+      {
+        "key": "C",
+        "en": "It updates only after an organization admin approves it.",
+        "vi": "Chỉ cập nhật sau khi admin tổ chức duyệt.",
+        "why": "Sai. Đó là Skill đăng cho cả tổ chức."
+      },
+      {
+        "key": "D",
+        "en": "It updates automatically the next time you use the Skill.",
+        "vi": "Tự cập nhật ở lần dùng Skill kế tiếp.",
+        "why": "Đúng. Skill chia sẻ trực tiếp tự cập nhật cho người nhận."
+      }
+    ],
+    "answer": [
+      "D"
+    ],
+    "keywords": [
+      {
+        "stem": "shared a Skill with you directly",
+        "option": "updates automatically the next time"
+      }
+    ],
+    "tip": "Skill chia sẻ trực tiếp: tự cập nhật ở lần dùng sau. Skill đăng cho tổ chức: phải đăng lại và được duyệt.",
+    "asks": "Hiểu cập nhật Skill.",
+    "lessonRef": "projects-skills/config-lifecycle",
+    "trapTags": [
+      "outdated-practice",
+      "plausible-but-unrelated"
+    ],
+    "sources": [
+      {
+        "title": "CCAO-F Exam Guide v1.1",
+        "url": "https://cc.sj-cdn.net/instructor/6nizmqk8tpzpfjvt6qmmav7rh/public/1794946609/Claude_Certified_Associate_-_Foundations_Exam_Guide_Updated_Dec_7.pdf"
+      },
+      {
+        "title": "Use Skills in Claude",
+        "url": "https://support.claude.com/en/articles/12512180-use-skills-in-claude"
+      }
+    ],
+    "source": "ai"
+  },
+  {
+    "id": "ccao-f-ai-621",
+    "cert": "CCAO-F",
+    "domain": "config-knowledge",
+    "skill": "config-lifecycle",
+    "type": "single",
+    "stem": {
+      "en": "An owner updated a Skill that is published to the whole organization and re-submitted it. A week later, colleagues still get the old behavior. What is the most likely reason?",
+      "vi": "Người tạo cập nhật một Skill đã đăng cho cả tổ chức và gửi lại. Một tuần sau đồng nghiệp vẫn gặp hành vi cũ. Lý do có khả năng nhất là gì?"
+    },
+    "options": [
+      {
+        "key": "A",
+        "en": "The update hasn't been approved yet, so users stay on the approved version.",
+        "vi": "Bản cập nhật chưa được duyệt, nên người dùng vẫn ở bản đã duyệt.",
+        "why": "Đúng. Skill của tổ chức cần duyệt lại trước khi áp dụng."
+      },
+      {
+        "key": "B",
+        "en": "Skills never change after they are first published, so a new Skill must be created for any update to take effect.",
+        "vi": "Skill không bao giờ đổi sau lần đăng đầu, nên muốn cập nhật phải tạo Skill mới.",
+        "why": "Sai. Từ tuyệt đối, sai cơ chế."
+      },
+      {
+        "key": "C",
+        "en": "Colleagues need to clear their browser cache.",
+        "vi": "Đồng nghiệp cần xoá bộ nhớ đệm trình duyệt.",
+        "why": "Sai. Không liên quan."
+      },
+      {
+        "key": "D",
+        "en": "Claude prefers older versions of Skills.",
+        "vi": "Claude ưu tiên bản Skill cũ.",
+        "why": "Sai. Không có cơ chế như vậy."
+      }
+    ],
+    "answer": [
+      "A"
+    ],
+    "keywords": [
+      {
+        "stem": "published to the whole organization",
+        "option": "hasn't been approved yet"
+      }
+    ],
+    "tip": "Skill đăng cho tổ chức: bản sửa phải được duyệt, chưa duyệt thì người dùng vẫn ở bản cũ.",
+    "asks": "Hiểu vòng duyệt Skill của tổ chức.",
+    "lessonRef": "projects-skills/config-lifecycle",
+    "trapTags": [
+      "absolute-wording",
+      "plausible-but-unrelated"
+    ],
+    "sources": [
+      {
+        "title": "CCAO-F Exam Guide v1.1",
+        "url": "https://cc.sj-cdn.net/instructor/6nizmqk8tpzpfjvt6qmmav7rh/public/1794946609/Claude_Certified_Associate_-_Foundations_Exam_Guide_Updated_Dec_7.pdf"
+      },
+      {
+        "title": "Use Skills in Claude",
+        "url": "https://support.claude.com/en/articles/12512180-use-skills-in-claude"
+      }
+    ],
+    "source": "ai"
+  },
+  {
+    "id": "ccao-f-ai-622",
+    "cert": "CCAO-F",
+    "domain": "config-knowledge",
+    "skill": "config-lifecycle",
+    "type": "single",
+    "stem": {
+      "en": "A Project's instructions have grown to four pages over two years, with rules added by many people. Some rules now conflict and outputs are inconsistent. What is the best approach?",
+      "vi": "Instructions của một Project dài tới bốn trang sau hai năm, quy tắc do nhiều người thêm vào. Một số quy tắc giờ mâu thuẫn và output không nhất quán. Cách xử lý tốt nhất là gì?"
+    },
+    "options": [
+      {
+        "key": "A",
+        "en": "Add a rule at the top saying \"follow the most recent rule if two conflict.\"",
+        "vi": "Thêm quy tắc ở đầu: \"hai quy tắc mâu thuẫn thì theo cái mới nhất\".",
+        "why": "Sai. Claude không biết quy tắc nào mới hơn."
+      },
+      {
+        "key": "B",
+        "en": "Delete all the instructions and let Claude work without them.",
+        "vi": "Xoá hết instructions, để Claude làm không cần chúng.",
+        "why": "Sai. Mất cấu hình cần thiết."
+      },
+      {
+        "key": "C",
+        "en": "Consolidate them: remove outdated rules, resolve the conflicts together with the team, and then test the result on typical tasks.",
+        "vi": "Gộp lại: bỏ quy tắc lỗi thời, giải quyết mâu thuẫn cùng nhóm, rồi thử kết quả.",
+        "why": "Đúng. Dọn cấu hình có chủ đích và kiểm thử."
+      },
+      {
+        "key": "D",
+        "en": "Split the instructions across several new Projects so each one is shorter and easier for the team to read and maintain.",
+        "vi": "Chia instructions ra nhiều Project mới để mỗi cái ngắn hơn, dễ đọc và dễ duy trì cho nhóm.",
+        "why": "Sai. Tạo phân mảnh, mâu thuẫn vẫn còn."
+      }
+    ],
+    "answer": [
+      "C"
+    ],
+    "keywords": [
+      {
+        "stem": "Some rules now conflict",
+        "option": "Consolidate them"
+      }
+    ],
+    "tip": "Instructions phình to, mâu thuẫn: gộp, bỏ quy tắc cũ, thống nhất với nhóm, thử lại.",
+    "asks": "Dọn instructions bị xuống cấp.",
+    "lessonRef": "projects-skills/config-lifecycle",
+    "trapTags": [
+      "partial-fix",
+      "change-everything"
+    ],
+    "sources": [
+      {
+        "title": "CCAO-F Exam Guide v1.1",
+        "url": "https://cc.sj-cdn.net/instructor/6nizmqk8tpzpfjvt6qmmav7rh/public/1794946609/Claude_Certified_Associate_-_Foundations_Exam_Guide_Updated_Dec_7.pdf"
+      },
+      {
+        "title": "How can I create and manage projects?",
+        "url": "https://support.claude.com/en/articles/9519177-how-can-i-create-and-manage-projects"
+      }
+    ],
+    "source": "ai"
+  },
+  {
+    "id": "ccao-f-ai-623",
+    "cert": "CCAO-F",
+    "domain": "config-knowledge",
+    "skill": "config-lifecycle",
+    "type": "single",
+    "stem": {
+      "en": "A team lead rewrote the instructions of a Project that ten colleagues use daily. What should she do before everyone relies on the new version?",
+      "vi": "Một trưởng nhóm viết lại instructions của Project mà mười đồng nghiệp dùng hằng ngày. Cô nên làm gì trước khi mọi người dựa vào bản mới?"
+    },
+    "options": [
+      {
+        "key": "A",
+        "en": "Nothing; if something breaks, colleagues will tell her.",
+        "vi": "Không cần gì; hỏng thì đồng nghiệp sẽ báo.",
+        "why": "Sai. Lỗi lan cho cả nhóm."
+      },
+      {
+        "key": "B",
+        "en": "Test it on a few typical tasks, compare with previous outputs, and tell the team what changed.",
+        "vi": "Thử với vài việc điển hình, so với output trước, và báo nhóm đổi gì.",
+        "why": "Đúng. Thử trước, thông báo thay đổi."
+      },
+      {
+        "key": "C",
+        "en": "Ask Claude to confirm the new instructions are better.",
+        "vi": "Nhờ Claude xác nhận instructions mới tốt hơn.",
+        "why": "Sai. AI tự đánh giá."
+      },
+      {
+        "key": "D",
+        "en": "Keep the old instructions too, below the new ones, in case the new version doesn't work as well as she expects.",
+        "vi": "Giữ cả instructions cũ bên dưới bản mới, phòng khi bản mới không chạy tốt như cô kỳ vọng.",
+        "why": "Sai. Gây mâu thuẫn."
+      }
+    ],
+    "answer": [
+      "B"
+    ],
+    "keywords": [
+      {
+        "stem": "before everyone relies on the new version",
+        "option": "Test it on a few typical tasks"
+      }
+    ],
+    "tip": "Sửa cấu hình dùng chung: thử với việc điển hình, so sánh, báo nhóm.",
+    "asks": "Triển khai thay đổi cấu hình.",
+    "lessonRef": "projects-skills/config-lifecycle",
+    "trapTags": [
+      "remove-human-review",
+      "ai-self-check"
+    ],
+    "sources": [
+      {
+        "title": "CCAO-F Exam Guide v1.1",
+        "url": "https://cc.sj-cdn.net/instructor/6nizmqk8tpzpfjvt6qmmav7rh/public/1794946609/Claude_Certified_Associate_-_Foundations_Exam_Guide_Updated_Dec_7.pdf"
+      },
+      {
+        "title": "How can I create and manage projects?",
+        "url": "https://support.claude.com/en/articles/9519177-how-can-i-create-and-manage-projects"
+      }
+    ],
+    "source": "ai"
+  },
+  {
+    "id": "ccao-f-ai-624",
+    "cert": "CCAO-F",
+    "domain": "config-knowledge",
+    "skill": "config-lifecycle",
+    "type": "single",
+    "stem": {
+      "en": "An events Project was built for a conference that has now ended, and no one will use it again. What is the best practice?",
+      "vi": "Một Project sự kiện được dựng cho hội nghị đã kết thúc, và sẽ không ai dùng lại. Cách làm tốt nhất là gì?"
+    },
+    "options": [
+      {
+        "key": "A",
+        "en": "Keep it active indefinitely in case it's useful someday, even if no one is responsible for keeping it up to date.",
+        "vi": "Giữ hoạt động mãi phòng khi có ích, dù không ai phụ trách cập nhật.",
+        "why": "Sai. Cấu hình bỏ hoang gây nhầm."
+      },
+      {
+        "key": "B",
+        "en": "Leave it as is; unused Projects don't cause problems.",
+        "vi": "Để nguyên; Project không dùng thì không gây vấn đề.",
+        "why": "Sai. Dễ bị dùng nhầm sau này."
+      },
+      {
+        "key": "C",
+        "en": "Rename it to \"old\" and keep adding new events to it.",
+        "vi": "Đổi tên thành \"cũ\" rồi tiếp tục thêm sự kiện mới vào.",
+        "why": "Sai. Trộn cấu hình cũ và mới."
+      },
+      {
+        "key": "D",
+        "en": "Save anything worth reusing, then archive or delete the Project.",
+        "vi": "Lưu lại phần đáng dùng lại, rồi lưu trữ hoặc xoá Project.",
+        "why": "Đúng. Kết thúc vòng đời cấu hình có chủ đích."
+      }
+    ],
+    "answer": [
+      "D"
+    ],
+    "keywords": [
+      {
+        "stem": "no one will use it again",
+        "option": "archive or delete the Project"
+      }
+    ],
+    "tip": "Hết việc: giữ phần đáng dùng lại, lưu trữ hoặc xoá cấu hình.",
+    "asks": "Kết thúc vòng đời Project.",
+    "lessonRef": "projects-skills/config-lifecycle",
+    "trapTags": [
+      "skip-governance"
+    ],
+    "sources": [
+      {
+        "title": "CCAO-F Exam Guide v1.1",
+        "url": "https://cc.sj-cdn.net/instructor/6nizmqk8tpzpfjvt6qmmav7rh/public/1794946609/Claude_Certified_Associate_-_Foundations_Exam_Guide_Updated_Dec_7.pdf"
+      },
+      {
+        "title": "How can I create and manage projects?",
+        "url": "https://support.claude.com/en/articles/9519177-how-can-i-create-and-manage-projects"
+      }
+    ],
+    "source": "ai"
+  },
+  {
+    "id": "ccao-f-ai-625",
+    "cert": "CCAO-F",
+    "domain": "config-knowledge",
+    "skill": "config-lifecycle",
+    "type": "multi",
+    "stem": {
+      "en": "Which TWO signs most clearly indicate a Project's configuration needs review? (Choose two.)",
+      "vi": "HAI dấu hiệu nào cho thấy rõ nhất cấu hình của một Project cần được rà lại? (Chọn hai.)"
+    },
+    "options": [
+      {
+        "key": "A",
+        "en": "Outputs cite information that has since changed.",
+        "vi": "Output dẫn thông tin đã thay đổi.",
+        "why": "Đúng. Knowledge hay instructions lỗi thời."
+      },
+      {
+        "key": "B",
+        "en": "A team member prefers a different writing style.",
+        "vi": "Một thành viên thích văn phong khác.",
+        "why": "Sai. Sở thích cá nhân."
+      },
+      {
+        "key": "C",
+        "en": "The Project's owner has left the team.",
+        "vi": "Người phụ trách Project đã rời nhóm.",
+        "why": "Đúng. Cấu hình không còn ai chịu trách nhiệm."
+      },
+      {
+        "key": "D",
+        "en": "The Project was used a lot this week.",
+        "vi": "Project được dùng nhiều tuần này.",
+        "why": "Sai. Dùng nhiều không phải dấu hiệu lỗi."
+      }
+    ],
+    "answer": [
+      "A",
+      "C"
+    ],
+    "keywords": [
+      {
+        "stem": "needs review",
+        "option": "cite information that has since changed"
+      },
+      {
+        "stem": "configuration",
+        "option": "owner has left the team"
+      }
+    ],
+    "tip": "Dấu hiệu cần rà: output dẫn thông tin đã đổi, cấu hình mất người phụ trách.",
+    "asks": "Nhận diện cấu hình xuống cấp.",
+    "lessonRef": "projects-skills/config-lifecycle",
+    "trapTags": [
+      "plausible-but-unrelated"
+    ],
+    "sources": [
+      {
+        "title": "CCAO-F Exam Guide v1.1",
+        "url": "https://cc.sj-cdn.net/instructor/6nizmqk8tpzpfjvt6qmmav7rh/public/1794946609/Claude_Certified_Associate_-_Foundations_Exam_Guide_Updated_Dec_7.pdf"
+      },
+      {
+        "title": "How can I create and manage projects?",
+        "url": "https://support.claude.com/en/articles/9519177-how-can-i-create-and-manage-projects"
+      }
+    ],
+    "source": "ai"
+  },
+  {
+    "id": "ccao-f-ai-626",
+    "cert": "CCAO-F",
+    "domain": "config-knowledge",
+    "skill": "config-lifecycle",
+    "type": "single",
+    "stem": {
+      "en": "A manager is moving to a new role and owns five shared Projects and two Skills her team relies on. What should she do before leaving?",
+      "vi": "Một quản lý sắp chuyển vai trò, đang phụ trách năm Project dùng chung và hai Skill mà nhóm dựa vào. Cô nên làm gì trước khi chuyển?"
+    },
+    "options": [
+      {
+        "key": "A",
+        "en": "Hand over ownership to a named colleague, with notes on each item's purpose, sources, and pending changes, so the team keeps a clear owner.",
+        "vi": "Giao quyền phụ trách cho một đồng nghiệp cụ thể, kèm ghi chú mục đích, nguồn, việc đang dở.",
+        "why": "Đúng. Cấu hình dùng chung cần người phụ trách mới và bối cảnh."
+      },
+      {
+        "key": "B",
+        "en": "Delete them so no one uses outdated versions.",
+        "vi": "Xoá đi để không ai dùng bản lỗi thời.",
+        "why": "Sai. Nhóm mất công cụ đang dùng."
+      },
+      {
+        "key": "C",
+        "en": "Keep ownership and update them from her new role when she has time.",
+        "vi": "Vẫn giữ quyền phụ trách và cập nhật từ vai trò mới khi nào rảnh.",
+        "why": "Sai. Không ai chịu trách nhiệm thực tế."
+      },
+      {
+        "key": "D",
+        "en": "Tell the team to ask Claude if anything goes wrong with the Projects or Skills after she has moved to the new role.",
+        "vi": "Bảo nhóm cứ hỏi Claude nếu Project hay Skill có trục trặc gì sau khi cô đã chuyển sang vai trò mới.",
+        "why": "Sai. Claude không thay người phụ trách."
+      }
+    ],
+    "answer": [
+      "A"
+    ],
+    "keywords": [
+      {
+        "stem": "moving to a new role",
+        "option": "Hand over ownership to a named colleague"
+      }
+    ],
+    "tip": "Rời vai trò: bàn giao cấu hình cho người cụ thể, kèm mục đích, nguồn, việc dở.",
+    "asks": "Bàn giao cấu hình dùng chung.",
+    "lessonRef": "projects-skills/config-lifecycle",
+    "trapTags": [
+      "skip-governance",
+      "ai-self-check"
+    ],
+    "sources": [
+      {
+        "title": "CCAO-F Exam Guide v1.1",
+        "url": "https://cc.sj-cdn.net/instructor/6nizmqk8tpzpfjvt6qmmav7rh/public/1794946609/Claude_Certified_Associate_-_Foundations_Exam_Guide_Updated_Dec_7.pdf"
+      },
+      {
+        "title": "How can I create and manage projects?",
+        "url": "https://support.claude.com/en/articles/9519177-how-can-i-create-and-manage-projects"
+      }
+    ],
+    "source": "ai"
   }
 ]
