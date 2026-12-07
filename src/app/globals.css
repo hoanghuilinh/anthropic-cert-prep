@@ -57,8 +57,8 @@
     --card-foreground: oklch(0.145 0 0);
     --popover: oklch(1 0 0);
     --popover-foreground: oklch(0.145 0 0);
-    --primary: oklch(0.555 0.163 48.998);
-    --primary-foreground: oklch(0.987 0.022 95.277);
+    --primary: var(--brand-700);
+    --primary-foreground: var(--color-white);
     --secondary: oklch(0.967 0.001 286.375);
     --secondary-foreground: oklch(0.21 0.006 285.885);
     --muted: oklch(0.97 0 0);
@@ -72,16 +72,18 @@
     --border: oklch(0.922 0 0);
     --input: oklch(0.922 0 0);
     --ring: oklch(0.708 0 0);
-    --chart-1: oklch(0.879 0.169 91.605);
-    --chart-2: oklch(0.769 0.188 70.08);
-    --chart-3: oklch(0.666 0.179 58.318);
-    --chart-4: oklch(0.555 0.163 48.998);
-    --chart-5: oklch(0.473 0.137 46.201);
+    --chart-1: var(--brand-300);
+    --chart-2: var(--brand-400);
+    --chart-3: var(--brand-500);
+    --chart-4: var(--brand-600);
+    --chart-5: var(--brand-700);
     --radius: 0.625rem;
     --sidebar: oklch(0.985 0 0);
     --sidebar-foreground: oklch(0.145 0 0);
-    --sidebar-primary: oklch(0.666 0.179 58.318);
-    --sidebar-primary-foreground: oklch(0.987 0.022 95.277);
+    --sidebar-primary: var(--brand-700);
+    --sidebar-primary-foreground: var(--color-white);
+    /* Icon của mục nav đang mở: đúng màu huy hiệu (bậc 600). */
+    --cert: var(--brand-600);
     --sidebar-accent: oklch(0.97 0 0);
     --sidebar-accent-foreground: oklch(0.205 0 0);
     --sidebar-border: oklch(0.922 0 0);
@@ -95,8 +97,8 @@
     --card-foreground: oklch(0.985 0 0);
     --popover: oklch(0.205 0 0);
     --popover-foreground: oklch(0.985 0 0);
-    --primary: oklch(0.473 0.137 46.201);
-    --primary-foreground: oklch(0.987 0.022 95.277);
+    --primary: var(--brand-400);
+    --primary-foreground: var(--brand-950);
     --secondary: oklch(0.274 0.006 286.033);
     --secondary-foreground: oklch(0.985 0 0);
     --muted: oklch(0.269 0 0);
@@ -109,15 +111,16 @@
     --border: oklch(1 0 0 / 10%);
     --input: oklch(1 0 0 / 15%);
     --ring: oklch(0.556 0 0);
-    --chart-1: oklch(0.879 0.169 91.605);
-    --chart-2: oklch(0.769 0.188 70.08);
-    --chart-3: oklch(0.666 0.179 58.318);
-    --chart-4: oklch(0.555 0.163 48.998);
-    --chart-5: oklch(0.473 0.137 46.201);
+    --chart-1: var(--brand-700);
+    --chart-2: var(--brand-600);
+    --chart-3: var(--brand-500);
+    --chart-4: var(--brand-400);
+    --chart-5: var(--brand-300);
     --sidebar: oklch(0.205 0 0);
     --sidebar-foreground: oklch(0.985 0 0);
-    --sidebar-primary: oklch(0.769 0.188 70.08);
-    --sidebar-primary-foreground: oklch(0.279 0.077 45.635);
+    --sidebar-primary: var(--brand-400);
+    --sidebar-primary-foreground: var(--brand-950);
+    --cert: var(--brand-400);
     --sidebar-accent: oklch(0.269 0 0);
     --sidebar-accent-foreground: oklch(0.985 0 0);
     --sidebar-border: oklch(1 0 0 / 10%);
@@ -135,12 +138,53 @@
     @apply font-sans;
     }
 }
-/* Màu chứng chỉ (lấy từ huy hiệu public/certs/<mã>.svg), chỉ dùng cho icon của mục nav đang mở.
-   Đặt theo data-cert trên nav của thanh bên. Tối: pha 25% trắng để đạt 3:1 trên nền sidebar-accent. */
-[data-cert="ccao-f"] { --cert-base: #009966; }
-[data-cert="ccdv-f"] { --cert-base: #0084d1; }
-[data-cert="ccdv-p"] { --cert-base: #4f39f6; }
-[data-cert="ccar-f"] { --cert-base: #9810fa; }
-[data-cert="ccar-p"] { --cert-base: #ec003f; }
-[data-cert] { --cert: var(--cert-base, var(--foreground)); }
-.dark [data-cert] { --cert: color-mix(in oklab, var(--cert-base, var(--foreground)) 75%, white); }
+
+/*
+ * Màu thương hiệu theo chứng chỉ (docs/ui-rules.md mục 2). data-cert đặt trên <html>
+ * (script trong layout.tsx trước khi trang hiện, AppShell cập nhật khi chuyển trang),
+ * nên cả Dialog, Select, Popover, Sheet cũng đổi màu theo. Chỉ dùng màu Tailwind.
+ * primary: sáng bậc 700 chữ trắng, tối bậc 400 chữ bậc 950 (đều từ 4.5:1).
+ * chart-4: sáng bậc 600, tối bậc 400 (từ 3:1 trên nền card). Thêm chứng chỉ: thêm một khối.
+ * Tránh họ xanh lá và đỏ cho chứng chỉ mới (trùng màu Đúng / Sai).
+ */
+:root,
+[data-cert="ccao-f"] {
+    --brand-300: var(--color-emerald-300);
+    --brand-400: var(--color-emerald-400);
+    --brand-500: var(--color-emerald-500);
+    --brand-600: var(--color-emerald-600);
+    --brand-700: var(--color-emerald-700);
+    --brand-950: var(--color-emerald-950);
+}
+[data-cert="ccdv-f"] {
+    --brand-300: var(--color-sky-300);
+    --brand-400: var(--color-sky-400);
+    --brand-500: var(--color-sky-500);
+    --brand-600: var(--color-sky-600);
+    --brand-700: var(--color-sky-700);
+    --brand-950: var(--color-sky-950);
+}
+[data-cert="ccdv-p"] {
+    --brand-300: var(--color-indigo-300);
+    --brand-400: var(--color-indigo-400);
+    --brand-500: var(--color-indigo-500);
+    --brand-600: var(--color-indigo-600);
+    --brand-700: var(--color-indigo-700);
+    --brand-950: var(--color-indigo-950);
+}
+[data-cert="ccar-f"] {
+    --brand-300: var(--color-purple-300);
+    --brand-400: var(--color-purple-400);
+    --brand-500: var(--color-purple-500);
+    --brand-600: var(--color-purple-600);
+    --brand-700: var(--color-purple-700);
+    --brand-950: var(--color-purple-950);
+}
+[data-cert="ccar-p"] {
+    --brand-300: var(--color-rose-300);
+    --brand-400: var(--color-rose-400);
+    --brand-500: var(--color-rose-500);
+    --brand-600: var(--color-rose-600);
+    --brand-700: var(--color-rose-700);
+    --brand-950: var(--color-rose-950);
+}

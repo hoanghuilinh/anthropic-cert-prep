@@ -3,6 +3,7 @@ import { AppShell } from "@/components/AppShell.tsx";
 import { Inter } from "next/font/google";
 import { ThemeProvider } from "@/components/theme-provider.tsx";
 import { TooltipProvider } from "@/components/ui/tooltip.tsx";
+import { certThemeScript } from "@/lib/nav.ts";
 import { cn } from "@/lib/utils.ts";
 import "./globals.css";
 
@@ -34,6 +35,10 @@ export const viewport: Viewport = {
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
     <html lang="vi" className={cn("font-sans", inter.variable)} suppressHydrationWarning>
+      <head>
+        {/* Màu thương hiệu theo chứng chỉ (docs/ui-rules.md mục 2): đặt data-cert trước khi trang hiện. */}
+        <script dangerouslySetInnerHTML={{ __html: certThemeScript() }} />
+      </head>
       <body className="min-h-dvh">
         <ThemeProvider>
           <TooltipProvider>

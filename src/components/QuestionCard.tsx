@@ -352,7 +352,7 @@ export function QuestionCard({
 
 const CARD_STATE: Record<OptionState, string> = {
   idle: "cursor-pointer hover:bg-muted/50",
-  picked: "cursor-pointer border-primary bg-primary/5",
+  picked: "cursor-pointer border-foreground bg-muted",
   correct: "border-success bg-success/10",
   missed: "border-dashed border-success",
   wrong: "border-destructive bg-destructive/10",
@@ -361,7 +361,7 @@ const CARD_STATE: Record<OptionState, string> = {
 
 const LETTER_STATE: Record<OptionState, string> = {
   idle: "border-border text-muted-foreground",
-  picked: "border-primary bg-primary text-primary-foreground",
+  picked: "border-foreground bg-foreground text-background",
   correct: "border-success bg-success text-success-foreground",
   missed: "border-success text-success",
   wrong: "border-destructive text-destructive",

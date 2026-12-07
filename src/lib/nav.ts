@@ -49,6 +49,12 @@ export const NAV: NavGroup[] = [
 ];
 
 const SECTIONS = new Set(NAV.flatMap((g) => g.items.map((i) => i.section)).filter(Boolean));
+/** Đoạn script chạy trước khi trang hiện: đặt data-cert trên <html> để màu thương hiệu đúng ngay từ đầu (không nháy màu). */
+export function certThemeScript(): string {
+  const slugs = JSON.stringify(CERTS.map((c) => certSlug(c.code)));
+  return `try{var s=location.pathname.split("/").filter(Boolean)[1];document.documentElement.dataset.cert=${slugs}.indexOf(s)>=0?s:${JSON.stringify(DEFAULT_CERT)}}catch(e){}`;
+}
+
 export const DEFAULT_CERT = certSlug(CERTS.find((c) => c.status === "active")!.code);
 
 /** Mục và chứng chỉ (slug, chữ thường) của một đường dẫn. Trang không thuộc chứng chỉ nào dùng chứng chỉ mặc định. */

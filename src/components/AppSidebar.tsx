@@ -149,7 +149,7 @@ export function AppSidebar() {
         </SidebarMenu>
       </SidebarHeader>
       <SidebarContent>
-        <nav aria-label="Điều hướng chính" className="contents" data-cert={cert}>
+        <nav aria-label="Điều hướng chính" className="contents">
           {NAV.map((group) => (
             <SidebarGroup key={group.label}>
               <SidebarGroupLabel>{group.label}</SidebarGroupLabel>

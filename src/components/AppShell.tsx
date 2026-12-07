@@ -46,6 +46,10 @@ export function AppShell({ children }: { children: React.ReactNode }) {
   }, []);
 
   const { section, cert } = parsePath(usePathname());
+  // Màu thương hiệu theo chứng chỉ: data-cert trên <html> để cả Dialog, Select, Popover đổi màu theo.
+  useEffect(() => {
+    document.documentElement.dataset.cert = cert;
+  }, [cert]);
 
   return (
     <FocusContext.Provider value={setFocus}>
