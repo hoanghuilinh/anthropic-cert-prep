@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useState, useSyncExternalStore } from "react";
-import { ArrowUpDown, LogIn, LogOut, Sync } from "kubai-icons-react";
+import { ChevronsUpDown, LogIn, LogOut, RefreshCw } from "lucide-react";
 import { cn } from "@/lib/utils.ts";
 import { Tooltip, TooltipContent, TooltipTrigger } from "@/components/ui/tooltip.tsx";
 import { SidebarMenuButton, SidebarMenuItem, useSidebar } from "@/components/ui/sidebar.tsx";
@@ -69,11 +69,11 @@ export function AccountMenu() {
                   {s.phase === "error" ? "Chưa lưu được tiến độ" : s.phase === "syncing" ? "Đang lưu tiến độ…" : s.email}
                 </span>
               </span>
-              <ArrowUpDown trigger="parent" className="ml-auto text-muted-foreground" aria-hidden />
+              <ChevronsUpDown className="ml-auto text-muted-foreground" aria-hidden />
             </SidebarMenuButton>
           ) : (
             <SidebarMenuButton disabled={s.phase === "loading"}>
-              <LogIn trigger="parent" aria-hidden />
+              <LogIn aria-hidden />
               <span>Đăng nhập</span>
             </SidebarMenuButton>
           )}
@@ -108,7 +108,7 @@ function SignedIn({ s }: { s: SyncState }) {
               void syncNow();
             }}
           >
-            <Sync trigger="parent" aria-hidden />
+            <RefreshCw aria-hidden />
             Thử lại
           </DropdownMenuItem>
         </>
@@ -121,7 +121,7 @@ function SignedIn({ s }: { s: SyncState }) {
       )}
       <DropdownMenuSeparator />
       <DropdownMenuItem onSelect={() => void signOut()}>
-        <LogOut trigger="parent" aria-hidden />
+        <LogOut aria-hidden />
         Đăng xuất
       </DropdownMenuItem>
     </>
@@ -156,7 +156,7 @@ function SignIn() {
           }
         }}
       >
-        <LogIn trigger="parent" aria-hidden />
+        <LogIn aria-hidden />
         {busy ? "Đang chuyển sang Google…" : "Tiếp tục với Google"}
       </DropdownMenuItem>
       {error && <p className="px-2 py-1.5 text-xs text-destructive">{error}</p>}

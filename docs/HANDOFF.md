@@ -1,4 +1,4 @@
-# Bàn giao (cập nhật 2026-12-06)
+# Bàn giao (cập nhật 2026-12-07)
 
 Dành cho một phiên Claude Code mới (máy khác hoặc tài khoản khác), không có bộ nhớ hay hội thoại trước. Đọc `CLAUDE.md` trước, rồi file này. Mọi thứ cần biết đều nằm trong repo; không phụ thuộc vào bộ nhớ (memory) của phiên cũ.
 
@@ -25,13 +25,16 @@ Dành cho một phiên Claude Code mới (máy khác hoặc tài khoản khác),
 
 - Dữ liệu thô: `data/source/ccao-f-810.json` (810 câu team) và `data/source/ccao-f-extra-118.json` (118 câu sưu tầm).
 - Bốn chứng chỉ còn lại (CCAR-F, CCAR-P, CCDV-F, CCDV-P) đang để "Sắp có".
-- **Giao diện (2026-12-06):** toàn bộ trang đã làm lại bằng shadcn/ui + Tailwind (preset `b1HXwyDE8`, chế độ tối; icon nay là Kubai Icons kiểu Layered, xem dưới). Quy tắc bắt buộc ở `docs/ui-rules.md`; không còn `legacy.css`. Đã gộp vào `main`.
+- **Giao diện (2026-12-06):** toàn bộ trang đã làm lại bằng shadcn/ui + Tailwind (preset `b1HXwyDE8`, icon Lucide, chế độ tối). Quy tắc bắt buộc ở `docs/ui-rules.md`; không còn `legacy.css`. Đã gộp vào `main`.
 
-## 1. Phiên 2026-12-07: chuyển icon sang Kubai Icons (Layered)
+## 1a0. Phiên 2026-12-07: đã thử Kubai Icons, không dùng
 
-- Bỏ `lucide-react`, dùng `kubai-icons-react` (kiểu Layered, hover motion có sẵn, `trigger="parent"` cho icon trong nút, link, thẻ). Bảng ánh xạ và quy tắc ở mục 8 của `docs/ui-rules.md`.
-- Không có dấu tích và dấu X trơn ở kiểu Layered: đúng/sai và nút đóng dùng `CircleCheck` / `CircleX`; ô `Checkbox` không còn icon tích (chỉ tô nền `primary`).
-- Khoá cho về sau: ESLint `no-restricted-imports`, `scripts/check-icons.mjs` trong `lint` và `build`, mục "Icons" trong `CLAUDE.md` và `AGENTS.md`, `components.json` `"iconLibrary": "none"`.
+- Đã thử chuyển icon sang Kubai Icons (https://icons.kubai.design/), kiểu Layered (PR #42, đã gộp rồi revert) và bản Layered cho nav + Line cho icon tiện ích, nav 24px, icon mục đang mở tô màu chứng chỉ (PR #43, đóng không gộp). **Linh quyết định không dùng, giữ Lucide.** Không đề xuất lại bộ này cho điều hướng hay icon trong nút.
+- Lý do:
+  - Icon Layered quá chi tiết, ở 16 đến 24px khó nhận ra tính năng; phải tới khoảng 48px mới nhìn rõ, chỉ hợp với thẻ hoặc khối UI lớn.
+  - Tương phản kém: các lớp con pha trắng, có độ trong suốt, kể cả khi tô màu đậm hơn.
+  - Icon nào cũng có animation khi rê chuột là lạm dụng, gây khó chịu và nặng hiệu suất.
+- Ý còn có thể dùng lại với Lucide (chưa làm, chờ Linh quyết): tô icon của mục nav đang mở bằng màu huy hiệu chứng chỉ (CCAO-F xanh lá), kiểm tra tương phản 3:1 ở cả sáng và tối.
 
 ## 1a. Phiên 2026-12-06 (cuối ngày): theo exam guide chính thức
 

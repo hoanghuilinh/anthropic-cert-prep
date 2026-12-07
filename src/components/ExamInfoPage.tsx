@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { ChevronRight, ExternalLink } from "kubai-icons-react";
+import { ChevronRight, ExternalLink } from "lucide-react";
 import { PageHeader, SectionTitle } from "@/components/PageHeader.tsx";
 import { Badge } from "@/components/ui/badge.tsx";
 import { Button } from "@/components/ui/button.tsx";
@@ -27,7 +27,7 @@ function SourceLink({ href, children }: { href: string; children: React.ReactNod
       className="inline-flex items-center gap-1 text-foreground underline underline-offset-4"
     >
       {children}
-      <ExternalLink trigger="parent" className="size-3" aria-hidden />
+      <ExternalLink className="size-3" aria-hidden />
     </a>
   );
 }
@@ -114,7 +114,7 @@ export function ExamInfoPage({ cert, info }: { cert: Cert; info: ExamInfo }) {
                   <Button variant="ghost" size="sm" asChild>
                     <Link href={`/practice/${slug}?domain=${d.id}`}>
                       Luyện domain này
-                      <ChevronRight trigger="parent" data-icon="inline-end" aria-hidden />
+                      <ChevronRight data-icon="inline-end" aria-hidden />
                     </Link>
                   </Button>
                 </div>

@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { useEffect, useMemo, useState } from "react";
-import { ChevronRight, Stop } from "kubai-icons-react";
+import { ChevronRight, SquareStop } from "lucide-react";
 import { STAGES, backfillFromAttempts, reviewAnswer, summarize, type ReviewItem } from "@/lib/review.ts";
 import { readJSON, recordAttempt, useNow, useSrsItems, useStoredState, type Attempt, type LangMode } from "@/lib/storage.ts";
 import { prefetchQuestions, useQuestions } from "@/lib/questionLoader.ts";
@@ -129,7 +129,7 @@ export function Review({ cert, questions }: { cert: Cert; questions: QuestionMet
 
         <nav aria-label="Chuyển câu" className="flex justify-between gap-2">
           <Button variant="outline" size="lg" onClick={() => setQueue(null)}>
-            <Stop trigger="parent" data-icon="inline-start" aria-hidden />
+            <SquareStop data-icon="inline-start" aria-hidden />
             Dừng
           </Button>
           <Button
@@ -141,7 +141,7 @@ export function Review({ cert, questions }: { cert: Cert; questions: QuestionMet
             }}
           >
             {index === queue.length - 1 ? "Xem kết quả" : "Câu tiếp"}
-            <ChevronRight trigger="parent" data-icon="inline-end" aria-hidden />
+            <ChevronRight data-icon="inline-end" aria-hidden />
           </Button>
         </nav>
       </div>

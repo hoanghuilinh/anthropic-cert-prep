@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
-import { Book, ChevronLeft, ChevronRight, Grid, Shuffle } from "kubai-icons-react";
+import { BookA, ChevronLeft, ChevronRight, Grid3x3, Shuffle } from "lucide-react";
 import { EXTENDED_LABEL, type GlossaryTerm } from "@/data/glossary.ts";
 import { readJSON, writeJSON } from "@/lib/kv.ts";
 import { useStoredState } from "@/lib/storage.ts";
@@ -182,7 +182,7 @@ export function Flashcards({ cert }: { cert: Cert }) {
       >
         <Button variant="outline" asChild>
           <Link href={`/glossary/${slug}`}>
-            <Book trigger="parent" data-icon="inline-start" aria-hidden />
+            <BookA data-icon="inline-start" aria-hidden />
             Bảng thuật ngữ
           </Link>
         </Button>
@@ -272,7 +272,7 @@ export function Flashcards({ cert }: { cert: Cert }) {
                 <WeakToggle active={weak.includes(t.id)} onToggle={() => toggleWeak(t.id)} />
                 {order === "shuffle" && (
                   <Button variant="ghost" size="sm" onClick={reshuffle}>
-                    <Shuffle trigger="parent" data-icon="inline-start" aria-hidden />
+                    <Shuffle data-icon="inline-start" aria-hidden />
                     Xáo lại
                   </Button>
                 )}
@@ -322,7 +322,7 @@ export function Flashcards({ cert }: { cert: Cert }) {
           <div className="flex flex-col gap-3">
             <div className="grid grid-cols-3 gap-2">
               <Button size="lg" variant="outline" onClick={() => go(-1)} aria-label="Thẻ trước">
-                <ChevronLeft trigger="parent" data-icon="inline-start" aria-hidden />
+                <ChevronLeft data-icon="inline-start" aria-hidden />
                 <span className="hidden sm:inline">Thẻ trước</span>
               </Button>
               <Button size="lg" onClick={() => setFlipped((f) => !f)}>
@@ -335,7 +335,7 @@ export function Flashcards({ cert }: { cert: Cert }) {
                 aria-label={index === total - 1 ? "Về thẻ 1" : "Thẻ tiếp"}
               >
                 <span className="hidden sm:inline">{index === total - 1 ? "Về thẻ 1" : "Thẻ tiếp"}</span>
-                <ChevronRight trigger="parent" data-icon="inline-end" aria-hidden />
+                <ChevronRight data-icon="inline-end" aria-hidden />
               </Button>
             </div>
             <p className="m-0 text-center text-xs text-muted-foreground">
@@ -378,7 +378,7 @@ function CardList({
           className="tabular-nums"
           aria-label={`Thẻ ${index + 1} trên ${deck.length}, mở danh sách thẻ`}
         >
-          <Grid trigger="parent" data-icon="inline-start" aria-hidden />
+          <Grid3x3 data-icon="inline-start" aria-hidden />
           Thẻ {index + 1}/{deck.length}
         </Button>
       </SheetTrigger>

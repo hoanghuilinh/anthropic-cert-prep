@@ -134,14 +134,3 @@
     @apply font-sans;
     }
 }
-/*
- * Kubai Icons (Layered) ở chế độ tối: kiểu Layered tạo các lớp bằng cách pha màu chính với trắng,
- * nên khi màu chữ gần trắng các lớp nhập thành một khối trắng, mất nét chi tiết. Ở chế độ tối,
- * màu chính của icon là màu chữ hạ xuống tông giữa (vẫn theo currentColor), viền cùng màu, nét chi tiết trắng.
- * Chỉ đổi biến màu của thư viện (--ki-*), không đụng hover motion.
- */
-.dark .kubai-icon:not(.kubai-duotone):not(.kubai-line) {
-  --ki-c: color-mix(in srgb, currentColor 55%, #000);
-  --ki-e: color-mix(in srgb, currentColor 55%, #000);
-  --ki-w: #fff;
-}

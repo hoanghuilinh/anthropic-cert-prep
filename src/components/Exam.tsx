@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { useCallback, useEffect, useId, useMemo, useRef, useState } from "react";
-import { CircleCheck, ChevronDown, ChevronLeft, ChevronRight, FileText, Flag, Timer, CircleX } from "kubai-icons-react";
+import { Check, ChevronDown, ChevronLeft, ChevronRight, FileText, Flag, Timer, X } from "lucide-react";
 import {
   DEFAULT_PRESET,
   EXAM_PRESETS,
@@ -223,7 +223,7 @@ export function Exam({ cert, questions }: { cert: Cert; questions: QuestionMeta[
       >
         <Button variant="outline" asChild>
           <Link href={`/exam-info/${certSlug(cert.code)}`}>
-            <FileText trigger="parent" data-icon="inline-start" aria-hidden />
+            <FileText data-icon="inline-start" aria-hidden />
             Về kỳ thi
           </Link>
         </Button>
@@ -616,7 +616,7 @@ function Running({
           </Badge>
         )}
         <Toggle variant="outline" pressed={flagged} onPressedChange={toggleFlag} aria-label="Đánh dấu câu này để xem lại">
-          <Flag trigger="parent" data-icon="inline-start" aria-hidden />
+          <Flag data-icon="inline-start" aria-hidden />
           {flagged ? "Bỏ đánh dấu" : "Đánh dấu câu này"}
         </Toggle>
       </div>
@@ -660,13 +660,13 @@ function Running({
 
       <nav aria-label="Chuyển câu" className="flex justify-between gap-2">
         <Button variant="outline" size="lg" disabled={index === 0} onClick={() => go(index - 1)}>
-          <ChevronLeft trigger="parent" data-icon="inline-start" aria-hidden />
+          <ChevronLeft data-icon="inline-start" aria-hidden />
           Câu trước
         </Button>
         {index < session.ids.length - 1 ? (
           <Button size="lg" onClick={() => go(index + 1)}>
             Câu tiếp
-            <ChevronRight trigger="parent" data-icon="inline-end" aria-hidden />
+            <ChevronRight data-icon="inline-end" aria-hidden />
           </Button>
         ) : (
           <Button size="lg" onClick={askSubmit}>
@@ -692,7 +692,7 @@ function Running({
                 aria-label={`Câu ${i + 1}${done ? ", đã trả lời" : ", chưa trả lời"}${fl ? ", đã đánh dấu" : ""}`}
               >
                 {i + 1}
-                {fl && <Flag trigger="parent" className="absolute -top-1 -right-1 size-3! fill-current" aria-hidden />}
+                {fl && <Flag className="absolute -top-1 -right-1 size-3! fill-current" aria-hidden />}
               </Button>
             );
           })}
@@ -787,7 +787,7 @@ function Result({
           </span>
           <div className="flex flex-col gap-1">
             <span className="flex items-center gap-2 font-medium">
-              {r.passed ? <CircleCheck className="size-5 text-success" aria-hidden /> : <CircleX className="size-5 text-destructive" aria-hidden />}
+              {r.passed ? <Check className="size-5 text-success" aria-hidden /> : <X className="size-5 text-destructive" aria-hidden />}
               {r.passed ? "Đạt mốc tham khảo" : "Chưa đạt mốc tham khảo"}
             </span>
             <span className="text-sm text-muted-foreground tabular-nums">
@@ -933,9 +933,9 @@ function Result({
                   className="flex w-full items-center gap-3 rounded-2xl border bg-card px-4 py-3 text-left text-sm outline-none transition-colors hover:bg-muted/50 focus-visible:border-ring focus-visible:ring-3 focus-visible:ring-ring/30"
                 >
                   {ok ? (
-                    <CircleCheck className="size-4 shrink-0 text-success" aria-hidden />
+                    <Check className="size-4 shrink-0 text-success" aria-hidden />
                   ) : (
-                    <CircleX className="size-4 shrink-0 text-destructive" aria-hidden />
+                    <X className="size-4 shrink-0 text-destructive" aria-hidden />
                   )}
                   <span className="shrink-0 font-medium tabular-nums">Câu {x.n}</span>
                   <span className="min-w-0 flex-1 truncate text-muted-foreground" lang="en">
@@ -949,7 +949,7 @@ function Result({
                   <Badge variant={ok ? "success" : "destructive"} className="shrink-0">
                     {ok ? "Đúng" : x.picked.length ? "Sai" : "Bỏ trống"}
                   </Badge>
-                  <ChevronDown trigger="parent"
+                  <ChevronDown
                     className={cn("size-4 shrink-0 text-muted-foreground transition-transform", isOpen && "rotate-180")}
                     aria-hidden
                   />

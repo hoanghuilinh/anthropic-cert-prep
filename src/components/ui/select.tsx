@@ -3,7 +3,7 @@
 import * as React from "react"
 import { cn } from "cn"
 import { Select as SelectPrimitive } from "radix-ui"
-import { ChevronDownIcon, CircleCheckIcon, ChevronUpIcon } from "kubai-icons-react"
+import { ChevronDownIcon, CheckIcon, ChevronUpIcon } from "lucide-react"
 
 function Select({
   ...props
@@ -70,7 +70,7 @@ function SelectTrigger({
     >
       {children}
       <SelectPrimitive.Icon asChild>
-        <ChevronDownIcon trigger="parent" className="pointer-events-none size-4 flex-none text-muted-foreground" />
+        <ChevronDownIcon className="pointer-events-none size-4 flex-none text-muted-foreground" />
       </SelectPrimitive.Icon>
     </SelectPrimitive.Trigger>
   )
@@ -130,7 +130,6 @@ function SelectItem({
   return (
     <SelectPrimitive.Item
       data-slot="select-item"
-      data-kubai-trigger
       className={cn(
         "relative flex min-h-7 w-full cursor-default items-center gap-2 rounded-xl py-1.5 pr-8 pl-2 text-sm outline-hidden select-none focus:bg-accent focus:text-accent-foreground not-data-[variant=destructive]:focus:**:text-accent-foreground data-disabled:pointer-events-none data-disabled:opacity-50 [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-4 *:[span]:last:flex *:[span]:last:items-center *:[span]:last:gap-2",
         className
@@ -139,7 +138,7 @@ function SelectItem({
     >
       <span className="pointer-events-none absolute right-2 flex size-4 items-center justify-center">
         <SelectPrimitive.ItemIndicator>
-          <CircleCheckIcon trigger="parent" className="pointer-events-none" />
+          <CheckIcon className="pointer-events-none" />
         </SelectPrimitive.ItemIndicator>
       </span>
       <SelectPrimitive.ItemText>{children}</SelectPrimitive.ItemText>
@@ -173,7 +172,7 @@ function SelectScrollUpButton({
       )}
       {...props}
     >
-      <ChevronUpIcon trigger="parent"
+      <ChevronUpIcon
       />
     </SelectPrimitive.ScrollUpButton>
   )
@@ -192,7 +191,7 @@ function SelectScrollDownButton({
       )}
       {...props}
     >
-      <ChevronDownIcon trigger="parent"
+      <ChevronDownIcon
       />
     </SelectPrimitive.ScrollDownButton>
   )

@@ -10,7 +10,7 @@ Nền tảng: **shadcn/ui + Tailwind CSS v4**, preset `b1HXwyDE8` ([xem preset](
 | Base color | Neutral |
 | Theme, chart | Amber |
 | Font | Inter (heading và body), subset `latin` + `vietnamese` |
-| Icon | Kubai Icons, kiểu Layered (`kubai-icons-react`), xem mục 8 |
+| Icon | Lucide (`lucide-react`) |
 | Radius | Default (`--radius: 0.625rem`) |
 | Menu | Default / Solid, accent Subtle |
 
@@ -147,16 +147,16 @@ Khung do `src/components/AppShell.tsx` dựng (shadcn `Sidebar`, `collapsible="i
   - Hover: mục chưa mở nền `sidebar-accent` (xám, mặc định của preset). Mục đang mở giữ nền trắng, bóng đậm lên `shadow-md` (sáng); tối giữ nền `sidebar-accent`, không bóng.
   - Chân: dải chọn **Giao diện** (`ThemeToggle`): `ToggleGroup` kiểu tab, nền `bg-muted`, mục đang chọn là viên `bg-background shadow-sm`; hai mục Sáng (`Sun`, mặc định) và Tối (`Moon`), nhớ lựa chọn gần nhất. Thanh bên thu gọn thì thay bằng một nút icon đổi sáng / tối. Dưới là tài khoản: thẻ `bg-background ring-1 ring-sidebar-border shadow-xs`, rê chuột hoặc mở menu thì `shadow-md` như mục đang mở (tối: `bg-sidebar-accent`), avatar chữ cái đầu, tên, email; menu mở sang phải, trên mobile mở lên trên.
 - **Dưới `lg` (1024px)** thanh bên thành `Sheet` trượt từ trái (`useIsMobile` trong `src/hooks/use-mobile.ts`), mở bằng nút ở thanh trên; bấm một mục thì Sheet tự đóng.
-- **Thanh trên** của vùng nội dung: `sticky top-0 z-30 h-14 border-b bg-background/80 backdrop-blur`; nút thu / mở (icon `Sidebar`, Tooltip "Thanh bên (Ctrl + B)"), dưới `lg` thêm logo CertPrep (`size-6`, chữ "CertPrep" từ `sm`, dẫn về Trang chủ) vì thanh bên đang ẩn, `Separator` dọc, rồi `Breadcrumb` "CCAO-F > Luyện tập" (mã chứng chỉ ẩn dưới `sm`; trang con như một bài học thì tên mục là link). Thanh dính riêng của trang (đồng hồ thi thử) đặt `top-14 z-20`.
+- **Thanh trên** của vùng nội dung: `sticky top-0 z-30 h-14 border-b bg-background/80 backdrop-blur`; nút thu / mở (icon `PanelLeft`, Tooltip "Thanh bên (Ctrl + B)"), dưới `lg` thêm logo CertPrep (`size-6`, chữ "CertPrep" từ `sm`, dẫn về Trang chủ) vì thanh bên đang ẩn, `Separator` dọc, rồi `Breadcrumb` "CCAO-F > Luyện tập" (mã chứng chỉ ẩn dưới `sm`; trang con như một bài học thì tên mục là link). Thanh dính riêng của trang (đồng hồ thi thử) đặt `top-14 z-20`.
 - **Chế độ tập trung:** trang gọi `useFocusMode(true)` (`src/components/FocusMode.tsx`) thì thanh bên thu về icon, người dùng vẫn mở lại được; rời trang thì trở lại lựa chọn cũ. Đang dùng cho lúc làm bài Thi thử (bài làm tự lưu nên không cần hỏi khi rời trang).
 - **Nút sang trang liên quan** (ví dụ Thuật ngữ và Flashcard): luôn đặt ở khối tiêu đề (`PageHeader` children), dạng `outline`, kèm icon của trang đích. Không dùng `default` (amber) vì đây là điều hướng phụ, không phải hành động chính. Thanh công cụ chỉ chứa control lọc hoặc đổi cách hiển thị.
 - Mỗi trang mở đầu bằng khối tiêu đề: h1 theo thang chữ, dưới là caption mô tả ngắn (`text-sm text-muted-foreground`).
   - Trang công cụ (Luyện tập, Thi thử, Ôn câu sai, Bài học, Flashcard, Thuật ngữ, Thống kê) thêm một dòng "Khi nào dùng: …" (`PageHeader when`, `text-xs text-muted-foreground`, nhãn `font-medium text-foreground`) để người mới biết trang nằm ở đâu trong lộ trình. Không làm tour hướng dẫn bật popup từng bước.
   - Trang trống (chưa có dữ liệu) nói bước tiếp theo và có nút dẫn tới đó.
-- **Thanh "Đang theo lộ trình"** (`PlanBar`, trong `AppShell`, trên nội dung trang): hiện khi người học bấm một việc ở trang Lộ trình hoặc thẻ Hôm nay (ghi vào sessionStorage `acp:plan-trail`, chỉ trong tab đang mở). Gồm icon `Route`, việc đang làm và chặng, nút `ghost` "Quay lại lộ trình" và nút icon `CircleX` (có `aria-label`, Tooltip) để ẩn. Không hiện ở Trang chủ, Lộ trình, Thống kê và khi đang làm bài thi (chế độ tập trung).
+- **Thanh "Đang theo lộ trình"** (`PlanBar`, trong `AppShell`, trên nội dung trang): hiện khi người học bấm một việc ở trang Lộ trình hoặc thẻ Hôm nay (ghi vào sessionStorage `acp:plan-trail`, chỉ trong tab đang mở). Gồm icon `Route`, việc đang làm và chặng, nút `ghost` "Quay lại lộ trình" và nút icon `X` (có `aria-label`, Tooltip) để ẩn. Không hiện ở Trang chủ, Lộ trình, Thống kê và khi đang làm bài thi (chế độ tập trung).
 - **Luyện tập** (`Practice`):
   - Nhận bộ lọc qua URL: `?domain=`, `?lesson=` (bài học), `?skill=` (kỹ năng, từ Thống kê và Lộ trình). Đang lọc theo bài học hoặc kỹ năng thì có dải `rounded-2xl bg-muted/50` nói đang luyện bao nhiêu câu của bài hay kỹ năng nào, kèm nút `ghost` "Luyện tất cả câu".
-  - Dòng trên thanh tiến độ: nút `outline` `size="sm"` "Câu 200/810" (icon `Grid`) mở **danh sách câu** (`Sheet`, `QuestionList`); bên phải là tiến độ thật của bộ lọc "Đã làm 200/810 · Đúng 80%" (tính từ các lần trả lời đã lưu, không về 0 khi tải lại trang). `Progress` thể hiện số câu đã làm, không phải vị trí câu đang xem.
+  - Dòng trên thanh tiến độ: nút `outline` `size="sm"` "Câu 200/810" (icon `Grid3x3`) mở **danh sách câu** (`Sheet`, `QuestionList`); bên phải là tiến độ thật của bộ lọc "Đã làm 200/810 · Đúng 80%" (tính từ các lần trả lời đã lưu, không về 0 khi tải lại trang). `Progress` thể hiện số câu đã làm, không phải vị trí câu đang xem.
   - Danh sách câu: chú thích màu kèm số câu (Chưa làm, Đúng, Sai, Đang xem), `ToggleGroup` lọc Tất cả / Chưa làm / Sai / Đúng, ô `Input` "Tới câu số", lưới ô số chia nhóm 50 câu, nút chính "Tới câu chưa làm tiếp theo". Bấm một ô thì nhảy tới câu đó và đóng Sheet; mở Sheet thì cuộn và focus ô đang xem.
   - Ô số: chưa làm `border`; đúng `border-success bg-success/10 text-success`; sai `border-destructive bg-destructive/10 text-destructive`; đang xem thêm `ring-2 ring-primary ring-offset-2`, `aria-current`. Mỗi ô có `aria-label` nói rõ trạng thái ("Câu 12, sai"), không chỉ dựa vào màu. Trạng thái lấy theo lần trả lời gần nhất của câu (mọi chế độ).
   - Vị trí câu đang xem được nhớ theo từng bộ lọc (chứng chỉ, bộ đề, domain hoặc bài học), lưu bằng mã câu ở khoá `practice:pos`, đồng bộ qua tài khoản như tiến độ khác. Mở lại ở giữa danh sách thì hiện dòng "Tiếp tục từ câu N" kèm nút `ghost` "Làm lại từ câu 1".
@@ -172,9 +172,9 @@ Khung do `src/components/AppShell.tsx` dựng (shadcn `Sidebar`, `collapsible="i
 - **Thẻ "Hôm nay"** (`TodayCard`, đầu Trang chủ khi đã có lộ trình, thay danh sách "Việc nên làm hôm nay"): chặng đang làm, một việc chính với nút `default` "Tiếp tục", mục tiêu ngày (số câu theo số phút: 15 phút 10 câu, 30 phút 20 câu, 60 phút 40 câu) bằng `Progress`, chuỗi ngày học (icon `Flame`), tối đa 2 việc phụ theo thứ tự ưu tiên (bài thi dở, câu sai đến hạn, "Ôn N thuật ngữ chưa nắm" mở Flashcard lọc sẵn bằng `?filter=weak`), link `ghost` "Xem lộ trình". Chưa có lộ trình thì Trang chủ hiện thẻ thiết lập; đã chọn "Bỏ qua" thì giữ giao diện cũ.
 - **Flashcard** (`Flashcards`): vào là học ngay, không có lượt, lịch ôn hay tự chấm Nhớ / Chưa nhớ.
   - Thứ tự thẻ dùng chung với trang Thuật ngữ: A–Z theo tên tiếng Anh (`SORTED_TERMS` trong `src/lib/terms.ts`). Không tự sắp xếp riêng ở trang nào.
-  - Nút `outline` "Bảng thuật ngữ" (icon `Book`) ở khối tiêu đề, cùng chỗ với nút `outline` "Học bằng flashcard" (icon `Layers`) của trang Thuật ngữ.
+  - Nút `outline` "Bảng thuật ngữ" (icon `BookA`) ở khối tiêu đề, cùng chỗ với nút `outline` "Học bằng flashcard" (icon `Layers`) của trang Thuật ngữ.
   - Thanh công cụ theo quy tắc mục 5, `sm:grid-cols-3` như Luyện tập: `Select` lọc domain, `ToggleGroup` mặt trước "Thuật ngữ / Nghĩa", `ToggleGroup` thứ tự "Mặc định / Xáo thẻ"; mỗi mục có Tooltip giải thích. Đang xáo thì dòng "Thẻ N/M" có thêm nút `ghost` `size="sm"` "Xáo lại" (icon `Shuffle`) ở bên phải. Thứ tự xáo được lưu (`cards:shuffle`), tải lại không xáo lại.
-  - Nút `outline` `size="sm"` "Thẻ N/M" (icon `Grid`) mở **danh sách thẻ** (`Sheet`, bên phải từ `lg`, từ dưới lên dưới `lg`): mỗi dòng số thứ tự và tên thuật ngữ theo thứ tự đang dùng, dòng đang học `ring-1 ring-primary bg-primary/5`, `aria-current`. Bấm một dòng thì tới thẻ đó và đóng Sheet.
+  - Nút `outline` `size="sm"` "Thẻ N/M" (icon `Grid3x3`) mở **danh sách thẻ** (`Sheet`, bên phải từ `lg`, từ dưới lên dưới `lg`): mỗi dòng số thứ tự và tên thuật ngữ theo thứ tự đang dùng, dòng đang học `ring-1 ring-primary bg-primary/5`, `aria-current`. Bấm một dòng thì tới thẻ đó và đóng Sheet.
   - Dưới là `Progress` và thẻ lật (bấm, Space, hoặc vuốt trái / phải trên màn hình cảm ứng để chuyển thẻ). Tên domain là caption `text-xs text-muted-foreground` ở góc trên bên trái thẻ, không dùng Badge (ngoại lệ của bảng Badge, để người học tập trung vào nội dung); đang lọc một domain thì ẩn. Thuật ngữ có cờ `extended` thêm "Ngoài trọng tâm thi" vào cùng dòng caption (cách bằng " · "); popup thuật ngữ thêm một dòng caption giải thích. Không ghi "Bấm để lật" trên thẻ.
   - Hàng nút `size="lg"`: "Thẻ trước" (`outline`), "Lật thẻ" (`default`), "Thẻ tiếp" (`outline`, thẻ cuối là "Về thẻ 1"); dưới `sm` hai nút bên chỉ còn icon, có `aria-label`. Một dòng hướng dẫn caption dưới hàng nút: thiết bị có chuột "Bấm vào thẻ hoặc nhấn Space để lật thẻ, phím mũi tên trái / phải để chuyển thẻ", màn hình cảm ứng (`pointer-coarse:`) "Chạm vào thẻ để lật, vuốt trái / phải để chuyển thẻ".
   - Vị trí thẻ nhớ theo từng thứ tự và domain (`cards:pos`). Flashcard vẫn nhận `?term=<mã>` để mở đúng thẻ.
@@ -183,7 +183,7 @@ Khung do `src/components/AppShell.tsx` dựng (shadcn `Sidebar`, `collapsible="i
 - **Thuật ngữ** (`Glossary`):
   - Thanh công cụ `sm:grid-cols-3`: ô tìm (`Input`), `Select` lọc (Tất cả, Chưa nắm, từng domain), `ToggleGroup` cách hiển thị "Gọn / Chi tiết" (lưu `terms:view`, mặc định Gọn). Đang lọc thì có dòng đếm "N/67 thuật ngữ".
   - Chỉ mục A–Z (`nav`, `sticky top-14 z-20 bg-background`) khi danh sách từ 10 thẻ: mỗi chữ cái một `Button ghost size="icon-sm"`, chữ không có thẻ thì `disabled`; bấm thì cuộn tới thẻ đầu tiên của chữ đó (thẻ có `scroll-mt-28` để không bị thanh trên và chỉ mục che).
-  - Thẻ: tên tiếng Anh, Badge domain, nút `ghost` `size="sm"` "Chưa nắm" (icon `Bookmark` có kiểm soát `active={weak}`, đã đánh dấu thì icon ở trạng thái active và `aria-pressed` nền `muted`) ở góc phải; định nghĩa; dòng "Đừng nhầm với <thuật ngữ>: <điểm khác>" (dữ liệu `CONFUSABLE_PAIRS` trong `src/data/glossary.ts`, hiện ở cả hai thẻ của cặp, tên thuật ngữ là link tới thẻ đó, thẻ vừa tới có `ring-2 ring-primary/40`).
+  - Thẻ: tên tiếng Anh, Badge domain, nút `ghost` `size="sm"` "Chưa nắm" (icon `Bookmark`, đã đánh dấu thì `BookmarkCheck` và `aria-pressed` nền `muted`) ở góc phải; định nghĩa; dòng "Đừng nhầm với <thuật ngữ>: <điểm khác>" (dữ liệu `CONFUSABLE_PAIRS` trong `src/data/glossary.ts`, hiện ở cả hai thẻ của cặp, tên thuật ngữ là link tới thẻ đó, thẻ vừa tới có `ring-2 ring-primary/40`).
   - Ví dụ song ngữ và link tài liệu chính thức (trên một dòng, tự xuống dòng khi hẹp): chế độ Chi tiết hiện sẵn; chế độ Gọn thu trong `Collapsible` với nút `ghost` `size="xs"` "Ví dụ và nguồn" (icon `ChevronDown`, xoay khi mở); đang tìm mà chữ khớp nằm trong ví dụ thì mở sẵn.
   - Tìm kiếm không phân biệt dấu (`fold` trong `src/lib/terms.ts`), phần chữ khớp tô bằng `<mark>` `rounded-sm bg-primary/20 text-foreground` (một ngoại lệ của amber: nền nhạt, chữ vẫn màu chữ thường).
   - Đánh dấu "Chưa nắm" lưu ở khoá `terms:weak` (đồng bộ qua tài khoản), dùng chung với Flashcard: ô lọc domain của Flashcard có mục "Chưa nắm (N)", hàng "Thẻ N/M" có cùng nút "Chưa nắm". Không có nút "Lật thẻ này" và không liệt kê câu hỏi có dùng thuật ngữ.
@@ -217,8 +217,8 @@ Bàn phím:
 | Hover | `hover:bg-muted/50` |
 | Focus bàn phím | `has-[:focus-visible]:border-ring has-[:focus-visible]:ring-3 has-[:focus-visible]:ring-ring/30` |
 | Đang chọn (chưa kiểm tra) | `border-primary bg-primary/5` |
-| Đúng (sau kiểm tra) | `border-success bg-success/10`, icon `CircleCheck` `text-success`, chữ ẩn "Đáp án đúng" |
-| Chọn sai | `border-destructive bg-destructive/10`, icon `CircleX` `text-destructive`, chữ ẩn "Bạn chọn, sai" |
+| Đúng (sau kiểm tra) | `border-success bg-success/10`, icon `Check` `text-success`, chữ ẩn "Đáp án đúng" |
+| Chọn sai | `border-destructive bg-destructive/10`, icon `X` `text-destructive`, chữ ẩn "Bạn chọn, sai" |
 | Đáp án đúng bị bỏ sót | `border-success border-dashed` |
 | Khoá (đã kiểm tra, thi đã nộp) | không hover, `cursor-default`; đáp án không liên quan `opacity-70` |
 | Disabled | `opacity-50 cursor-not-allowed` |
@@ -227,24 +227,19 @@ Ký hiệu A/B/C/D: ô tròn `size-6 rounded-full border text-xs font-medium`, �
 
 ## 8. Icon
 
-- **Chỉ dùng Kubai Icons, kiểu Layered, giữ nguyên hover motion có sẵn** (https://icons.kubai.design/). Import từ `kubai-icons-react` (Layered là mặc định của gói). Không dùng `kubai-icons-react/duotone` (Two-tone) hay `kubai-icons-react/line` (Line), kể cả cho một icon hay làm dự phòng. Không dùng Lucide, [HL] Icons, Heroicons, Font Awesome, Material, emoji, ký tự (`← → ↗ ✓ ✗ ▾`), SVG tự vẽ. Quy tắc này đè lên mọi sở thích icon chung hay cá nhân.
-- Tìm icon theo tên và tag ở https://icons.kubai.design/data/index.json (bản trong gói: `node_modules/kubai-icons/dist/icons.json`). Không có icon hợp thì liệt kê và hỏi Linh, không tự chế.
-- ESLint (`no-restricted-imports`) và `scripts/check-icons.mjs` (chạy trong `npm run lint` và `npm run build`) chặn các thư viện trên; danh sách ở `scripts/banned-icons.mjs`.
-- `components.json` đặt `"iconLibrary": "none"`: `npx shadcn add` sẽ để lại `IconPlaceholder` (build lỗi), phải thay ngay bằng icon Kubai Layered.
-- **Hover motion**: không tắt, không đè, không tự viết lại bằng CSS hay JS. Icon nằm trong Button, link, mục menu, thẻ bấm được thì thêm `trigger="parent"` để motion chạy khi rê chuột hoặc focus bàn phím lên phần tử cha. Icon nằm sâu trong `<span>` thì thêm `data-kubai-trigger` vào phần tử bấm được (`SelectItem`, `DropdownMenuCheckboxItem`, `DropdownMenuRadioItem` đã có sẵn). Icon trang trí đứng riêng giữ mặc định. Thư viện tự tôn trọng `prefers-reduced-motion`.
-- Kích thước đặt bằng class như trước: `size-4` (16px) trong nút, control, dòng chữ thường; `size-5` (20px) cạnh tiêu đề và số lớn; `size-3` trong `Badge` và caption `text-xs`. Button của preset tự đặt `size-4` cho svg. Không dùng prop `size` hay `strokeWidth` (chỉ có ở kiểu Line).
-- Màu theo `currentColor` (icon Layered tự sinh các lớp màu từ màu chữ), không truyền prop `color`. Chế độ tối: `globals.css` hạ màu chính của icon Layered xuống tông giữa (`--ki-c`, `--ki-e` là `currentColor` pha 45% đen), vì icon Layered pha màu chính với trắng nên trên chữ gần trắng sẽ thành khối trắng mất chi tiết. Không đặt biến `--ki-*` ở chỗ khác. Icon trang trí có `aria-hidden`; icon mang nghĩa có `aria-label` thì thêm `aria-hidden={false}` (Kubai mặc định ẩn icon khi không có `title`). Icon đứng trước chữ trong nút thêm `data-icon="inline-start"`, sau chữ thêm `data-icon="inline-end"`.
-- Kiểu dữ liệu cho mảng icon (nav, việc cần làm): `KubaiIconComponent`.
-- Ô `Checkbox` không có icon tích (Kubai Layered không có dấu tích trơn): trạng thái chọn thể hiện bằng nền `primary`.
+- Chỉ dùng `lucide-react`. Không emoji, không ký tự (`← → ↗ ✓ ✗ ▾`), không SVG tự vẽ, không thư viện khác.
+- Trong câu chữ cũng không dùng ký tự mũi tên: viết bằng lời ("mốc 1, 3 rồi 7 ngày", "Từ thuật ngữ sang nghĩa"). Link dạng "Luyện domain này" đặt icon `ChevronRight` (`data-icon="inline-end"`) thay cho `→`.
+- Kích thước: `size-4` (16px) trong nút, control, dòng chữ thường; `size-5` (20px) cạnh tiêu đề và số lớn. Riêng trong `Badge` và dòng caption `text-xs` dùng `size-3` (preset Badge tự ép `size-3`). Button của preset đã tự đặt `size-4` cho svg.
+- Màu theo `currentColor`; icon trang trí có `aria-hidden`. Icon đứng trước chữ trong nút thêm `data-icon="inline-start"`, sau chữ thêm `data-icon="inline-end"`.
 - Bảng dùng chung:
 
 | Việc | Icon |
 |---|---|
 | Câu trước / Câu tiếp, Thẻ trước / Thẻ tiếp | `ChevronLeft` / `ChevronRight` |
 | Từ khoá đề dẫn tới đáp án | `ArrowRight` |
-| Đúng / Sai, nút đóng | `CircleCheck` / `CircleX` (Kubai không có dấu tích và dấu X trơn ở kiểu Layered) |
+| Đúng / Sai | `Check` / `X` |
 | Đánh dấu câu (thi thử) | `Flag` |
-| Dừng lượt ôn / lượt học | `Stop` |
+| Dừng lượt ôn / lượt học | `SquareStop` |
 | Học bằng flashcard | `Layers` |
 | Thử lại khi lỗi tải | `RotateCw` |
 | Đăng nhập / đăng xuất | `LogIn` / `LogOut` |
@@ -255,24 +250,22 @@ Ký hiệu A/B/C/D: ô tròn `size-6 rounded-full border text-xs font-medium`, �
 | Tài liệu chính thức | `ExternalLink` |
 | Bài học | `BookOpen` |
 | Báo lỗi | `Bug` |
-| Thu / mở thanh bên | `Sidebar` |
-| Trang chủ | `Home` |
-| Mở menu chọn (chứng chỉ, tài khoản) | `ArrowUpDown` |
+| Thu / mở thanh bên | `PanelLeft` |
+| Trang chủ | `House` |
+| Mở menu chọn (chứng chỉ, tài khoản) | `ChevronsUpDown` |
 | Sáng / tối | `Sun` / `Moon` |
 | Thời gian thi, chế độ Thi thử | `Timer` |
-| Chế độ Luyện tập / Theo domain | `ListChecks` / `LayoutDashboard` |
+| Chế độ Luyện tập / Theo domain | `ListChecks` / `LayoutGrid` |
 | Chế độ Ôn câu sai | `RotateCcw` |
-| Thuật ngữ / Thống kê | `Book` / `ChartBar` |
-| Danh sách câu (Luyện tập), danh sách thẻ (Flashcard) | `Grid` |
+| Thuật ngữ / Thống kê | `BookA` / `ChartColumn` |
+| Danh sách câu (Luyện tập), danh sách thẻ (Flashcard) | `Grid3x3` |
 | Xáo thẻ | `Shuffle` |
 | Lộ trình | `Route` |
 | Về kỳ thi (thông tin chính thức) | `FileText` |
 | Chuỗi ngày học | `Flame` |
 | Ngày thi | `CalendarDays` |
-| Đổi thiết lập lộ trình | `Sliders` |
-| Đồng bộ lại tiến độ | `Sync` |
 | Tìm kiếm | `Search` |
-| Đánh dấu thuật ngữ chưa nắm / đã đánh dấu | `Bookmark` (`active={false}` / `active={true}`) |
+| Đánh dấu thuật ngữ chưa nắm / đã đánh dấu | `Bookmark` / `BookmarkCheck` |
 | Mở phần thu gọn ("Ví dụ và nguồn") | `ChevronDown` |
 
 ## 9. Biểu đồ

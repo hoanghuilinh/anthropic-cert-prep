@@ -1,7 +1,8 @@
 "use client";
 
 import Link from "next/link";
-import { type KubaiIconComponent, ChevronRight, Flame, Layers, RotateCcw, Timer } from "kubai-icons-react";
+import type { LucideIcon } from "lucide-react";
+import { ChevronRight, Flame, Layers, RotateCcw, Timer } from "lucide-react";
 import { DAILY_QUESTIONS, type Plan, type PlanSettings } from "@/lib/plan.ts";
 import { setPlanTrail } from "@/lib/planTrail.ts";
 import { Badge } from "@/components/ui/badge.tsx";
@@ -13,7 +14,7 @@ const PHASE_TITLE = { 1: "Nền tảng", 2: "Luyện sâu", 3: "Thi thử", 4: "
 
 export interface SideTask {
   key: string;
-  icon: KubaiIconComponent;
+  icon: LucideIcon;
   label: string;
   href: string;
 }
@@ -80,7 +81,7 @@ export function TodayCard({
                 onClick={() => setPlanTrail({ cert: slug, step: plan.current!.title, task: plan.nextTask!.label })}
               >
                 Tiếp tục
-                <ChevronRight trigger="parent" data-icon="inline-end" aria-hidden />
+                <ChevronRight data-icon="inline-end" aria-hidden />
               </Link>
             </Button>
           </div>
@@ -104,9 +105,9 @@ export function TodayCard({
                   href={t.href}
                   className="flex items-center gap-3 rounded-xl border p-3 text-sm no-underline outline-none transition-colors hover:bg-muted/50 focus-visible:border-ring focus-visible:ring-3 focus-visible:ring-ring/30"
                 >
-                  <t.icon trigger="parent" className="size-4 shrink-0 text-muted-foreground" aria-hidden />
+                  <t.icon className="size-4 shrink-0 text-muted-foreground" aria-hidden />
                   <span className="min-w-0 flex-1 text-foreground">{t.label}</span>
-                  <ChevronRight trigger="parent" className="size-4 shrink-0 text-muted-foreground" aria-hidden />
+                  <ChevronRight className="size-4 shrink-0 text-muted-foreground" aria-hidden />
                 </Link>
               </li>
             ))}
@@ -117,7 +118,7 @@ export function TodayCard({
         <Button variant="ghost" size="sm" asChild>
           <Link href={`/roadmap/${slug}`}>
             Xem lộ trình
-            <ChevronRight trigger="parent" data-icon="inline-end" aria-hidden />
+            <ChevronRight data-icon="inline-end" aria-hidden />
           </Link>
         </Button>
       </CardFooter>

@@ -5,7 +5,7 @@ import { cn } from "cn"
 import { Dialog as DialogPrimitive } from "radix-ui"
 
 import { Button } from "@/components/ui/button"
-import { CircleXIcon } from "kubai-icons-react"
+import { XIcon } from "lucide-react"
 
 function Dialog({
   ...props
@@ -74,7 +74,7 @@ function DialogContent({
               className="absolute top-4 right-4 bg-secondary"
               size="icon-sm"
             >
-              <CircleXIcon trigger="parent"
+              <XIcon
               />
               <span className="sr-only">Đóng</span>
             </Button>
