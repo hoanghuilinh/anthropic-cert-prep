@@ -79,4 +79,4 @@ Cách gắn lần đầu: kỹ năng mặc định theo cặp bài học (`lesso
 
 Số câu theo kỹ năng sau lần gắn đầu (ít câu là chỗ cần viết thêm): End-to-End Deliverable Workflows 4, Capability Communication 4, Configuration Lifecycle and Degradation 15, Review Depth and Escalation 23, Connector and Knowledge Management 33, Use-Case Appropriateness 35, Output Adaptation and Format Selection 35; các kỹ năng còn lại từ 40 câu trở lên.
 
-Sau khi viết thêm câu `ccao-f-ai-301…626` (1554 câu): mọi kỹ năng có ít nhất 43 câu. Ít nhất là Output Adaptation and Format Selection 43, Capability Communication 44, End-to-End Deliverable Workflows 45; các kỹ năng còn lại từ 50 câu trở lên. Tỷ lệ domain của cả ngân hàng lệch tỷ lệ chính thức dưới 1 điểm.
+Sau khi viết thêm câu `ccao-f-ai-301…654` (1582 câu): mọi kỹ năng trong 21 kỹ năng có ít nhất 50 câu. Tỷ lệ domain của cả ngân hàng lệch tỷ lệ chính thức không quá 0,5 điểm.

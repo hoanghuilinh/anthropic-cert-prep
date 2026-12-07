@@ -4498,5 +4498,257 @@
       }
     ],
     "source": "ai"
+  },
+  {
+    "id": "ccao-f-ai-651",
+    "cert": "CCAO-F",
+    "domain": "capability-selection",
+    "skill": "capability-selection",
+    "type": "single",
+    "stem": {
+      "en": "An analyst needs a well-sourced overview of how five competitors have changed their pricing over the past year, drawing on many web pages. Which feature fits best?",
+      "vi": "Một chuyên viên cần bản tổng quan có nguồn rõ về việc năm đối thủ thay đổi giá trong năm qua, từ nhiều trang web. Tính năng nào phù hợp nhất?"
+    },
+    "options": [
+      {
+        "key": "A",
+        "en": "A single web search for one competitor's current price.",
+        "vi": "Một lần web search giá hiện tại của một đối thủ.",
+        "why": "Sai. Quá hẹp."
+      },
+      {
+        "key": "B",
+        "en": "Asking Claude from its training data.",
+        "vi": "Hỏi Claude theo dữ liệu huấn luyện.",
+        "why": "Sai. Có thể cũ, không có nguồn."
+      },
+      {
+        "key": "C",
+        "en": "Code execution on last year's internal sales file, since it contains detailed figures that can be analyzed precisely.",
+        "vi": "Code execution trên tệp doanh số nội bộ năm ngoái, vì nó có số liệu chi tiết phân tích chính xác được.",
+        "why": "Sai. Không có dữ liệu giá đối thủ."
+      },
+      {
+        "key": "D",
+        "en": "Research, which searches many sources and gives a cited report.",
+        "vi": "Research, tìm nhiều nguồn và cho báo cáo có trích dẫn.",
+        "why": "Đúng. Điều tra sâu, nhiều nguồn, có trích dẫn."
+      }
+    ],
+    "answer": [
+      "D"
+    ],
+    "keywords": [
+      {
+        "stem": "many web pages",
+        "option": "Research, which searches many sources"
+      }
+    ],
+    "tip": "Điều tra sâu nhiều nguồn, cần trích dẫn: Research. Tra nhanh một dữ kiện: web search.",
+    "asks": "Chọn Research hay web search.",
+    "lessonRef": "features/research-vs-web-search",
+    "trapTags": [
+      "wrong-feature",
+      "outdated-practice"
+    ],
+    "sources": [
+      {
+        "title": "CCAO-F Exam Guide v1.1",
+        "url": "https://cc.sj-cdn.net/instructor/6nizmqk8tpzpfjvt6qmmav7rh/public/1794946609/Claude_Certified_Associate_-_Foundations_Exam_Guide_Updated_Dec_7.pdf"
+      },
+      {
+        "title": "Use Research on Claude",
+        "url": "https://support.claude.com/en/articles/11088861-use-research-on-claude"
+      }
+    ],
+    "source": "ai"
+  },
+  {
+    "id": "ccao-f-ai-652",
+    "cert": "CCAO-F",
+    "domain": "capability-selection",
+    "skill": "capability-selection",
+    "type": "single",
+    "stem": {
+      "en": "A coordinator uploads a spreadsheet of 3,000 event registrations and needs the exact number of attendees per city. Which approach fits best?",
+      "vi": "Một điều phối viên tải lên bảng tính 3.000 lượt đăng ký sự kiện và cần số người tham dự chính xác theo từng thành phố. Cách nào phù hợp nhất?"
+    },
+    "options": [
+      {
+        "key": "A",
+        "en": "Ask Claude to estimate the counts by reading the rows.",
+        "vi": "Nhờ Claude ước lượng bằng cách đọc các dòng.",
+        "why": "Sai. Đếm chính xác cần tính toán."
+      },
+      {
+        "key": "B",
+        "en": "Have Claude use code execution to count registrations by city.",
+        "vi": "Để Claude dùng code execution đếm số đăng ký theo thành phố.",
+        "why": "Đúng. Phép tính chính xác trên dữ liệu: code execution."
+      },
+      {
+        "key": "C",
+        "en": "Use web search to find typical attendance by city.",
+        "vi": "Dùng web search tìm số người tham dự điển hình theo thành phố.",
+        "why": "Sai. Không liên quan dữ liệu của cô."
+      },
+      {
+        "key": "D",
+        "en": "Switch to the most capable model and ask for the counts in a normal reply, since stronger models read rows more accurately.",
+        "vi": "Đổi sang model mạnh nhất và hỏi số đếm trong câu trả lời thường, vì model mạnh đọc dòng chính xác hơn.",
+        "why": "Sai. Đếm chính xác vẫn nên dùng code."
+      }
+    ],
+    "answer": [
+      "B"
+    ],
+    "keywords": [
+      {
+        "stem": "exact number of attendees per city",
+        "option": "code execution to count"
+      }
+    ],
+    "tip": "Số liệu chính xác trên tệp lớn: code execution.",
+    "asks": "Chọn code execution.",
+    "lessonRef": "features/code-execution-and-files",
+    "trapTags": [
+      "model-mismatch",
+      "wrong-feature"
+    ],
+    "sources": [
+      {
+        "title": "CCAO-F Exam Guide v1.1",
+        "url": "https://cc.sj-cdn.net/instructor/6nizmqk8tpzpfjvt6qmmav7rh/public/1794946609/Claude_Certified_Associate_-_Foundations_Exam_Guide_Updated_Dec_7.pdf"
+      },
+      {
+        "title": "Create and edit files with Claude",
+        "url": "https://support.claude.com/en/articles/12111783-create-and-edit-files-with-claude"
+      }
+    ],
+    "source": "ai"
+  },
+  {
+    "id": "ccao-f-ai-653",
+    "cert": "CCAO-F",
+    "domain": "capability-selection",
+    "skill": "context-memory",
+    "type": "single",
+    "stem": {
+      "en": "After a very long chat about a project plan, Claude starts forgetting decisions made early in the conversation. What is the best next step?",
+      "vi": "Sau một chat rất dài về kế hoạch dự án, Claude bắt đầu quên các quyết định đã chốt từ đầu cuộc trò chuyện. Bước tiếp theo tốt nhất là gì?"
+    },
+    "options": [
+      {
+        "key": "A",
+        "en": "Ask Claude for a summary of key decisions, then start a new chat with that summary.",
+        "vi": "Nhờ Claude tóm tắt quyết định chính, rồi mở chat mới kèm bản tóm tắt.",
+        "why": "Đúng. Chat quá dài thì bắt đầu lại với bản tóm tắt."
+      },
+      {
+        "key": "B",
+        "en": "Keep going in the same chat and repeat each decision every few messages.",
+        "vi": "Tiếp tục chat cũ, cứ vài tin lại nhắc lại từng quyết định.",
+        "why": "Sai. Càng làm chat dài thêm."
+      },
+      {
+        "key": "C",
+        "en": "Switch to incognito mode.",
+        "vi": "Chuyển sang chế độ incognito.",
+        "why": "Sai. Không liên quan độ dài chat."
+      },
+      {
+        "key": "D",
+        "en": "Lower the effort level so Claude has more room to remember the earlier parts of the conversation.",
+        "vi": "Hạ mức effort xuống để Claude có thêm chỗ nhớ các phần đầu của cuộc trò chuyện này.",
+        "why": "Sai. Effort không mở rộng bối cảnh."
+      }
+    ],
+    "answer": [
+      "A"
+    ],
+    "keywords": [
+      {
+        "stem": "very long chat",
+        "option": "start a new chat with that summary"
+      }
+    ],
+    "tip": "Chat quá dài: tóm tắt quyết định chính, mở chat mới với bản tóm tắt.",
+    "asks": "Xử lý chat dài.",
+    "lessonRef": "models-context/long-conversations",
+    "trapTags": [
+      "wrong-feature",
+      "partial-fix"
+    ],
+    "sources": [
+      {
+        "title": "CCAO-F Exam Guide v1.1",
+        "url": "https://cc.sj-cdn.net/instructor/6nizmqk8tpzpfjvt6qmmav7rh/public/1794946609/Claude_Certified_Associate_-_Foundations_Exam_Guide_Updated_Dec_7.pdf"
+      },
+      {
+        "title": "Use chat search and memory",
+        "url": "https://support.claude.com/en/articles/11817273-use-claude-s-chat-search-and-memory-to-build-on-previous-context"
+      }
+    ],
+    "source": "ai"
+  },
+  {
+    "id": "ccao-f-ai-654",
+    "cert": "CCAO-F",
+    "domain": "capability-selection",
+    "skill": "model-effort",
+    "type": "single",
+    "stem": {
+      "en": "A support team needs to sort thousands of short customer messages into five categories every day. Speed and cost matter more than deep reasoning. Which choice fits best?",
+      "vi": "Một nhóm hỗ trợ cần phân loại hàng nghìn tin nhắn ngắn của khách vào năm nhóm mỗi ngày. Tốc độ và chi phí quan trọng hơn suy luận sâu. Lựa chọn nào phù hợp nhất?"
+    },
+    "options": [
+      {
+        "key": "A",
+        "en": "The most capable model at the highest effort, so every message is classified as carefully as possible.",
+        "vi": "Model mạnh nhất với effort cao nhất, để mọi tin nhắn được phân loại cẩn thận nhất có thể.",
+        "why": "Sai. Tốn kém, chậm, không cần cho việc đơn giản."
+      },
+      {
+        "key": "B",
+        "en": "Research mode, so Claude can look up each customer.",
+        "vi": "Chế độ Research, để Claude tra từng khách.",
+        "why": "Sai. Sai tính năng."
+      },
+      {
+        "key": "C",
+        "en": "A fast, lightweight model such as Haiku with clear category definitions.",
+        "vi": "Một model nhanh, nhẹ như Haiku với định nghĩa nhóm rõ ràng.",
+        "why": "Đúng. Việc đơn giản, khối lượng lớn: model nhanh, nhẹ."
+      },
+      {
+        "key": "D",
+        "en": "A new chat for every message, so earlier messages don't affect the next one.",
+        "vi": "Mỗi tin một chat mới, để tin trước không ảnh hưởng tin sau.",
+        "why": "Sai. Không giải quyết tốc độ, chi phí."
+      }
+    ],
+    "answer": [
+      "C"
+    ],
+    "keywords": [
+      {
+        "stem": "Speed and cost matter more",
+        "option": "A fast, lightweight model such as Haiku"
+      }
+    ],
+    "tip": "Việc đơn giản, khối lượng lớn: model nhanh, nhẹ; việc khó: model mạnh, effort cao.",
+    "asks": "Chọn model theo việc.",
+    "lessonRef": "models-context/choosing-a-model",
+    "trapTags": [
+      "overengineering",
+      "wrong-feature"
+    ],
+    "sources": [
+      {
+        "title": "CCAO-F Exam Guide v1.1",
+        "url": "https://cc.sj-cdn.net/instructor/6nizmqk8tpzpfjvt6qmmav7rh/public/1794946609/Claude_Certified_Associate_-_Foundations_Exam_Guide_Updated_Dec_7.pdf"
+      }
+    ],
+    "source": "ai"
   }
 ]
