@@ -669,11 +669,13 @@
     "original": {
       "n": 730,
       "explanationEn": "A citation in a research report tells you where a claim came from. It does not tell you that the claim is correct, complete, or taken from the best available source. Claude writes its own summary of each page it reads, and a summary can leave out a condition or misread a passage. Anthropic's help article advises users to review the original websites and to use authoritative (official and reliable) sources for critical decisions: Enable and use web search.\n\nHow deeply to review depends on what readers will do with the output. About 300 companies will plan label changes from this bulletin, and a bulletin that has been sent is hard to take back. The effective date and the exemption are the two claims that members will act on, so they need the most careful check. Once the bulletin goes out under the association's name, the analyst is responsible for both claims.\n\nReading the exemption section on the regulator's page is needed because the analyst has only read Claude's summary of it. If the summary left out a condition, some members would wrongly believe that they qualify. Only the original text shows what the summary left out.\n\nConfirming the date in the published rule is needed for a different reason: the quality of the source. The law firm's blog post may be accurate, but it is another party's description of the rule. It could contain an error, or it could describe an earlier draft. Members will schedule work around this date, so the date should come from the official text.\n\nChecking that all 14 links open has some value, because it catches invented sources. It does not show that each page supports the claim attached to it, and it does not make a blog post an official source. Asking Claude to rate its own confidence does not help, because the rating is generated text and not a measurement. Anthropic states that Claude should not be treated as a single source of truth: Claude is providing incorrect or misleading responses. A disclaimer that tells members to check the facts themselves leaves both claims unverified, and the association is still accountable for what it sends.",
-      "notes": []
+      "notes": [
+        "2026-12-07: đổi phân loại từ Capability Selection / capability-selection sang Output Quality / hallucination-verification (kiểm trích dẫn Research trước khi gửi); không đổi đề, đáp án."
+      ]
     },
     "cert": "CCAO-F",
-    "domain": "capability-selection",
-    "skill": "capability-selection",
+    "domain": "output-quality",
+    "skill": "hallucination-verification",
     "type": "multi",
     "stem": {
       "en": "A policy analyst at a food producers' trade association used Claude's research feature to draft a bulletin on a new packaging-label rule. About 300 member companies will plan label changes from the bulletin. Claude's report has 14 linked citations. For the rule's effective date, it cites a law firm's blog post. For the small-producer exemption, it cites the regulator's guidance page, which the analyst has seen only through Claude's summary. Which two checks should the analyst make before the bulletin is sent? (Select TWO.)",
@@ -727,7 +729,7 @@
     ],
     "tip": "Đề có \"báo cáo Research có trích dẫn, dùng cho quyết định của nhiều người\" thì chọn \"đọc nguồn gốc\" và \"thay nguồn phụ bằng nguồn chính thức\".",
     "asks": "Kiểm trích dẫn của Research theo mức hệ quả.",
-    "lessonRef": "features/research-vs-web-search",
+    "lessonRef": "reliability/verify-against-source",
     "trapTags": [
       "ai-self-check",
       "partial-fix"

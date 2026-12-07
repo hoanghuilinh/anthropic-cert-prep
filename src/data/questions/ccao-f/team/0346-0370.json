@@ -1234,11 +1234,13 @@
     "original": {
       "n": 363,
       "explanationEn": "One checked analysis often needs to become several documents, because different readers need different things. An operations team wants the timeline, the cause, and enough detail to question the work. A customer wants to know what happened to their service and what the company is doing about it, in words they already use. An email that goes outside the company also needs a decision about what is disclosed. The engineers' names and the cost estimate were written for internal readers and do not help a customer.\n\nEditing for an audience changes some things and must leave other things the same. Length, order, vocabulary, level of detail, and what is left out can all change. The facts cannot change: the numbers, the direction of the finding, and any caveat that could affect a decision. The outage lasted nine hours, so the customer email must say nine hours. Calling it \"a brief interruption\" is not a change of tone. It changes the finding. Adapting a text for a new reader does not mean making the facts seem less serious.\n\nThe other approaches each miss one part of this. Sending the full analysis treats a checked document as if it were also the right document for the reader. The facts are correct, but the document is too long for a customer and shows internal details to people outside the company. Cutting the analysis to one page with the technical timeline changes only the length. The vocabulary, the order, and the level of detail still suit a specialist.\n\nA good request to Claude names the reader, the purpose, and what to cover and what to leave out. Anthropic gives the same advice for document requests in Get started with Claude Docs: state the purpose, the audience, and the coverage. After Claude returns the email, the manager should still read it and compare the outage length and the credit with her checked analysis. The email goes to an external audience and cannot be taken back after it is sent, and she is accountable for every statement in it.",
-      "notes": []
+      "notes": [
+        "2026-12-07: đổi phân loại từ Task and Prompting / prompt-construction sang Output Quality / output-adaptation (chuyển bản phân tích nội bộ thành email cho khách); không đổi đề, đáp án."
+      ]
     },
     "cert": "CCAO-F",
-    "domain": "task-prompting",
-    "skill": "prompt-construction",
+    "domain": "output-quality",
+    "skill": "output-adaptation",
     "type": "single",
     "stem": {
       "en": "A service manager at a regional internet provider has a two-page incident analysis that Claude drafted for the operations team. She has checked it against the incident log: service was down for nine hours for 4,200 customers, and each will receive a one-week credit. The analysis also names two on-call engineers and estimates the cost to the company. She must now email the affected customers. Which next step best fits this audience?",
@@ -1369,12 +1371,13 @@
       "n": 365,
       "explanationEn": "Legal statements to customers and commitments outside policy both carry consequences if wrong. These are the outputs a person must own before they leave the organisation.\n\nWhy not the others: A is internal and low stakes; D is routine and templated; E is grounded in approved content and easily checked.",
       "notes": [
-        "Giải thích gốc gắn nhầm chữ cái ở phần \"Why not the others\" (C là đáp án đúng nhưng bị gắn lý do của D, và lý do của E bị gắn cho D); đã sửa thành A nội bộ rủi ro thấp, D thường lệ theo mẫu, E dựa trên nội dung đã duyệt. Đáp án đúng B, C giữ nguyên."
+        "Giải thích gốc gắn nhầm chữ cái ở phần \"Why not the others\" (C là đáp án đúng nhưng bị gắn lý do của D, và lý do của E bị gắn cho D); đã sửa thành A nội bộ rủi ro thấp, D thường lệ theo mẫu, E dựa trên nội dung đã duyệt. Đáp án đúng B, C giữ nguyên.",
+        "2026-12-07: đổi phân loại từ Responsible Use and Governance / use-case-appropriateness sang Output Quality / review-depth (chọn output nào phải có người duyệt trước khi gửi); không đổi đề, đáp án."
       ]
     },
     "cert": "CCAO-F",
-    "domain": "responsible-governance",
-    "skill": "use-case-appropriateness",
+    "domain": "output-quality",
+    "skill": "review-depth",
     "type": "multi",
     "stem": {
       "en": "A customer-support team leader is deciding which Claude-drafted outputs may be sent without a second reviewer.\n\nWhich two outputs most clearly require human review before release? (Choose two.) Each correct answer presents a complete solution.",

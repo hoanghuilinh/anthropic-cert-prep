@@ -1166,11 +1166,13 @@
     "original": {
       "n": 562,
       "explanationEn": "Research runs many searches, each one building on the earlier ones, and returns a report with citations. The citations show where the content came from. They do not show that the sources agree with each other, or that a figure applies to the reader's situation. The report in this scenario gives one figure, about 30 percent. The sources, however, give 40 percent and 12 percent, and they measure different conditions. Two of them are manufacturer pages, and the independent study covers cold-weather routes similar to the coordinator's own routes.\n\nThree habits keep a research summary easy to check. First, set the scope of the question before starting. Second, ask for the source next to each claim, not collected in a list at the end. Third, ask Claude to report disagreement between sources instead of combining the figures into one statement. The disagreement is often the most useful finding. For this plan, the difference between 40 percent and 12 percent tells the finance director that the savings depend on route conditions and on who published the figure. A cost section that states the range, with the conditions for each figure, can be justified when someone opens the sources. The coordinator still decides which figure to plan on, and she remains accountable for that choice.\n\nThe other requests fix a different problem. Code-executed analysis makes arithmetic exact, and it is the right choice when figures must be calculated from a data file. However, an exact average of three figures that measure different things is still not a figure for her routes. Running Research again on Opus with a higher effort level may improve the reasoning, but the sources will still disagree, and a request for one figure is likely to produce the same kind of answer. A reference list at the end shows that sources exist, but the reader cannot see which source supports which claim. The 30 percent figure would therefore still look like a result that the sources agree on.\n\nFurther reading: Use Research on Claude and Enable and use web search.",
-      "notes": []
+      "notes": [
+        "2026-12-07: đổi phân loại từ Capability Selection / capability-selection sang Output Quality / hallucination-verification (đọc báo cáo Research có trích dẫn một cách phản biện); không đổi đề, đáp án."
+      ]
     },
     "cert": "CCAO-F",
-    "domain": "capability-selection",
-    "skill": "capability-selection",
+    "domain": "output-quality",
+    "skill": "hallucination-verification",
     "type": "single",
     "stem": {
       "en": "A fleet coordinator at a grocery delivery company is preparing a plan to replace diesel vans with electric ones. She used Research, and Claude's cited report says electric vans cut running costs by about 30 percent. When she opens the sources, two manufacturer pages claim 40 percent, and an independent study of cold-weather routes like hers found 12 percent. The plan goes to the finance director next week. Which request should the coordinator make before the cost section of the plan is written?",
@@ -1213,7 +1215,7 @@
     ],
     "tip": "Đề có \"báo cáo Research gộp các nguồn mâu thuẫn thành một số\" thì chọn \"nguồn cạnh từng nhận định + nêu chỗ bất đồng\".",
     "asks": "Đọc báo cáo Research có trích dẫn một cách phản biện.",
-    "lessonRef": "features/research-vs-web-search",
+    "lessonRef": "reliability/verify-against-source",
     "trapTags": [
       "wrong-feature",
       "model-mismatch"
@@ -1620,11 +1622,13 @@
     "original": {
       "n": 568,
       "explanationEn": "The policy has two parts. The first part says that the Claude workspace is approved for client-confidential files, so the study may be uploaded. The second part says who may view the file: only staff assigned to the engagement. The lead therefore needs a control that decides who can open the Project.\n\nOn Team and Enterprise plans, Project visibility is that control. A public Project can be viewed and used by everyone in the organization. A private Project can be viewed and used only by the people invited to it. Making the Project private and inviting the five assigned colleagues gives the team a shared place to work and keeps the study away from other staff. See Manage project visibility and sharing.\n\nThe team's convention of open Projects is useful for reusing good setups, but a convention cannot override a stated company policy. It is true that chats inside a Project stay private unless a member shares them, and this fact can mislead people. Chats are private, but the Project's knowledge and instructions are visible to anyone with view access. A file added to an open Project is therefore open to the whole organization.\n\nThe other two approaches use controls that solve different problems. A Project instruction shapes how Claude answers. It cannot stop a person from opening a file that the person already has access to. Memory settings decide whether a chat uses or adds to one user's saved memory, as described in Use Claude's chat search and memory. Memory settings do not change who can see Project files. A good habit is to name the question that the policy asks (what may be uploaded, who may see it, or what may be remembered) and then choose the control that answers that question.",
-      "notes": []
+      "notes": [
+        "2026-12-07: đổi phân loại từ Workflow Design / repeatable-workflows sang Responsible Use and Governance / data-protection (đặt quyền xem Project theo chính sách dữ liệu mật); không đổi đề, đáp án."
+      ]
     },
     "cert": "CCAO-F",
-    "domain": "workflow-design",
-    "skill": "repeatable-workflows",
+    "domain": "responsible-governance",
+    "skill": "data-protection",
     "type": "single",
     "stem": {
       "en": "An engagement lead at a market research agency is setting up a Project so that five assigned colleagues can draft a report from a client's unreleased pricing study. By team convention, the agency's Projects are open to everyone in the organization so that staff can reuse good setups. Company policy approves the Claude workspace for client-confidential files but allows only staff assigned to the engagement to view them. Which setup meets the policy?",
@@ -1667,7 +1671,7 @@
     ],
     "tip": "Đề có \"chỉ người được phân công được xem file\" thì chọn \"Project private, chỉ mời đúng người\".",
     "asks": "Chọn đúng kiểm soát quyền xem Project.",
-    "lessonRef": "projects-skills/shared-templates",
+    "lessonRef": "responsible-use/data-minimization",
     "trapTags": [
       "wrong-layer",
       "misread-constraint"

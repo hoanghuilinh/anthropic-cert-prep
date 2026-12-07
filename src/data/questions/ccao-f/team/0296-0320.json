@@ -330,11 +330,13 @@
     "original": {
       "n": 300,
       "explanationEn": "Correct option:\n\nShort talking points on impact and status in plain language, marking what is confirmed and what is still under investigation\n\nAgents on live calls need information they can find and say quickly. Short talking points in plain language suit that use far better than an engineering explanation.\n\nFocusing on impact and status covers what customers ask about most. Marking what is confirmed and what is still under investigation lets agents answer honestly without guessing or overstating.\n\nThe facts stay the same as in the engineering version; only the format, language, and level of detail change for the new audience.\n\nIncorrect options:\n\nGive the agents the engineering explanation unchanged, so that they can answer any technical question a customer might ask - An engineering explanation is hard to use during a live call, and agents may struggle to translate it for customers. Technical depth is not what this audience needs.\n\nAdapt the content to how agents will use it. Short, plain-language points are faster and safer on calls. Detail is not the same as usefulness on a live call.\n\nA version that presents the suspected cause as confirmed, so that agents sound certain and customers are reassured more quickly on calls - Presenting a suspected cause as confirmed is inaccurate. If the investigation finds a different cause, customers will have been misinformed and trust will suffer.\n\nMark uncertain points clearly. Agents can be reassuring and honest at the same time. Accuracy matters most when customers are already concerned and may act on what agents say.\n\nA version that leaves out every uncertain detail, so agents never have to tell customers that something is still unknown - Leaving out uncertain details means agents cannot answer common questions such as why the incident happened. Customers may hear guesses instead.\n\nGive agents approved wording for what is still unknown, so they can address it confidently. Avoiding uncertainty leaves agents unprepared for the most likely customer questions.\n\nReferences:\n\nAnthropic: Prompt engineering for business performance\n\nClaude Platform documentation: Prompting best practices\n\nClaude Platform documentation: Prompt engineering overview",
-      "notes": []
+      "notes": [
+        "2026-12-07: đổi phân loại từ Task and Prompting / prompt-construction sang Output Quality / output-adaptation (viết lại giải thích sự cố cho nhân viên tuyến đầu); không đổi đề, đáp án."
+      ]
     },
     "cert": "CCAO-F",
-    "domain": "task-prompting",
-    "skill": "prompt-construction",
+    "domain": "output-quality",
+    "skill": "output-adaptation",
     "type": "single",
     "stem": {
       "en": "Claude wrote a technically accurate incident explanation for engineers. Frontline support agents now need a version they can use while customers are on the phone, and some details about the cause are still under investigation.\n\nWhich adaptation is BEST?",
