@@ -3,7 +3,7 @@
 import Link from "next/link";
 import { useEffect, useMemo, useState } from "react";
 import { Bar, BarChart, CartesianGrid, LabelList, Line, LineChart, ReferenceLine, XAxis, YAxis } from "recharts";
-import { ChevronRight } from "kubai-icons-react";
+import { ChevronRight } from "kubai-icons-react/line";
 import type { ExamRecord } from "@/lib/exam.ts";
 import { EXAM_PRESETS } from "@/lib/exam.ts";
 import { readJSON } from "@/lib/kv.ts";

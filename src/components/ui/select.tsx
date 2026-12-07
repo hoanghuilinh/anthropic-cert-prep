@@ -3,7 +3,7 @@
 import * as React from "react"
 import { cn } from "cn"
 import { Select as SelectPrimitive } from "radix-ui"
-import { ChevronDownIcon, CircleCheckIcon, ChevronUpIcon } from "kubai-icons-react"
+import { ChevronDownIcon, CheckIcon, ChevronUpIcon } from "kubai-icons-react/line"
 
 function Select({
   ...props
@@ -139,7 +139,7 @@ function SelectItem({
     >
       <span className="pointer-events-none absolute right-2 flex size-4 items-center justify-center">
         <SelectPrimitive.ItemIndicator>
-          <CircleCheckIcon trigger="parent" className="pointer-events-none" />
+          <CheckIcon trigger="parent" className="pointer-events-none" />
         </SelectPrimitive.ItemIndicator>
       </span>
       <SelectPrimitive.ItemText>{children}</SelectPrimitive.ItemText>

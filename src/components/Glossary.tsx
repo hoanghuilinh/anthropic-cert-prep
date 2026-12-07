@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { useEffect, useMemo, useState } from "react";
-import { ChevronDown, ExternalLink, Layers, Search } from "kubai-icons-react";
+import { ChevronDown, ExternalLink, Layers, Search } from "kubai-icons-react/line";
 import { EXTENDED_LABEL, GLOSSARY, type GlossaryTerm } from "@/data/glossary.ts";
 import { useStoredState } from "@/lib/storage.ts";
 import { SORTED_TERMS, WEAK_FILTER, fold } from "@/lib/terms.ts";

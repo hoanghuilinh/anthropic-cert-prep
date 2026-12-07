@@ -1,7 +1,7 @@
 "use client";
 
 import { useSyncExternalStore } from "react";
-import { Moon, Sun, type KubaiIconComponent } from "kubai-icons-react";
+import { Moon, Sun, type KubaiIconComponent } from "kubai-icons-react/line";
 import { useTheme } from "next-themes";
 import { writeJSON } from "@/lib/storage.ts";
 import { SidebarMenuButton, SidebarMenuItem } from "@/components/ui/sidebar.tsx";

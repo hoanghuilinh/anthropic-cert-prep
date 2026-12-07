@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { useMemo } from "react";
-import { BookOpen, ChevronRight } from "kubai-icons-react";
+import { BookOpen, ChevronRight } from "kubai-icons-react/line";
 import { PREP_GROUPS, PREP_TASKS, SELF_LEVELS, prepKey, selfKey, type SelfLevel } from "@/data/prep.ts";
 import { lastResults } from "@/lib/practice.ts";
 import { skillStats } from "@/lib/stats.ts";

@@ -10,7 +10,7 @@ Nền tảng: **shadcn/ui + Tailwind CSS v4**, preset `b1HXwyDE8` ([xem preset](
 | Base color | Neutral |
 | Theme, chart | Amber |
 | Font | Inter (heading và body), subset `latin` + `vietnamese` |
-| Icon | Kubai Icons, kiểu Layered (`kubai-icons-react`), xem mục 8 |
+| Icon | Kubai Icons: Layered (`kubai-icons-react`) cho icon nhận diện, Line (`kubai-icons-react/line`) cho icon tiện ích, xem mục 8 |
 | Radius | Default (`--radius: 0.625rem`) |
 | Menu | Default / Solid, accent Subtle |
 
@@ -40,6 +40,7 @@ Chỉ dùng biến của shadcn qua class Tailwind: `bg-background`, `bg-card`, 
 | Viền, ô nhập | `border`, `input` | |
 | Focus | `ring` | |
 | Biểu đồ | `chart-1` … `chart-5` | Thang amber từ sáng (1) tới đậm (5) |
+| Màu chứng chỉ | `cert` | Chỉ cho icon của mục nav đang mở (xem mục 6). Lấy từ màu huy hiệu, đặt theo `data-cert` |
 
 **Amber (`primary`) chỉ dùng cho:**
 
@@ -142,7 +143,8 @@ Khung do `src/components/AppShell.tsx` dựng (shadcn `Sidebar`, `collapsible="i
 - **Thanh bên** (`AppSidebar`), rộng 16rem, thu gọn còn 3rem (chỉ icon, rê chuột hiện Tooltip). Thu / mở bằng nút ở thanh trên hoặc Ctrl/Cmd + B; không có `SidebarRail` (mép phải không bấm, không kéo, không đổi con trỏ chuột); lựa chọn được nhớ qua cookie `sidebar_state`.
   - Đầu: **ô chọn chứng chỉ** (`DropdownMenu`, huy hiệu chứng chỉ, mã, cấp bậc). Không đặt logo CertPrep ở thanh bên: trùng vị trí và vai trò với ô chọn chứng chỉ; Trang chủ đã có mục riêng trong nav. Đổi chứng chỉ thì ở lại cùng mục. Chứng chỉ chưa có nội dung: mờ, Badge `outline` "Sắp có", không chọn được.
   - Giữa: nav chia nhóm có `SidebarGroupLabel`: **Tổng quan** (Trang chủ, Về kỳ thi, Lộ trình, Thống kê), **Luyện thi** (Luyện tập, Thi thử, Ôn câu sai), **Học** (Bài học, Flashcard, Thuật ngữ). Thêm tính năng: thêm một mục vào `NAV` đúng nhóm, kèm icon trong bảng mục 8.
-  - Mục đang mở: `aria-current="page"`, nổi lên như thẻ (sáng: `bg-background` + `ring-1 ring-sidebar-border` + `shadow-xs`; tối: `bg-sidebar-accent`), chữ `font-medium`. Không dùng chữ amber.
+  - Icon nav: Kubai Layered `size-5` (20px). Thanh bên thu gọn: nút `p-1.5` (ngoại lệ thang spacing, để icon 20px nằm giữa nút 32px).
+  - Mục đang mở: `aria-current="page"`, nổi lên như thẻ (sáng: `bg-background` + `ring-1 ring-sidebar-border` + `shadow-xs`; tối: `bg-sidebar-accent`), chữ `font-medium`. Không dùng chữ amber. Icon của mục đang mở tô **màu chứng chỉ** (`text-cert`): token `--cert` trong `globals.css` lấy từ màu huy hiệu (`public/certs/<mã>.svg`), đặt theo `data-cert` trên `nav` của thanh bên; chế độ tối pha 25% trắng để đạt 3:1. Chữ vẫn màu thường. Thêm chứng chỉ mới thì thêm một dòng `[data-cert="<mã>"]`.
   - Số câu đến hạn (Ôn câu sai): `SidebarMenuBadge` nền `primary`; khi thu gọn thay bằng chấm `size-2 bg-primary` trên icon, số vẫn có trong Tooltip.
   - Hover: mục chưa mở nền `sidebar-accent` (xám, mặc định của preset). Mục đang mở giữ nền trắng, bóng đậm lên `shadow-md` (sáng); tối giữ nền `sidebar-accent`, không bóng.
   - Chân: dải chọn **Giao diện** (`ThemeToggle`): `ToggleGroup` kiểu tab, nền `bg-muted`, mục đang chọn là viên `bg-background shadow-sm`; hai mục Sáng (`Sun`, mặc định) và Tối (`Moon`), nhớ lựa chọn gần nhất. Thanh bên thu gọn thì thay bằng một nút icon đổi sáng / tối. Dưới là tài khoản: thẻ `bg-background ring-1 ring-sidebar-border shadow-xs`, rê chuột hoặc mở menu thì `shadow-md` như mục đang mở (tối: `bg-sidebar-accent`), avatar chữ cái đầu, tên, email; menu mở sang phải, trên mobile mở lên trên.
@@ -153,7 +155,7 @@ Khung do `src/components/AppShell.tsx` dựng (shadcn `Sidebar`, `collapsible="i
 - Mỗi trang mở đầu bằng khối tiêu đề: h1 theo thang chữ, dưới là caption mô tả ngắn (`text-sm text-muted-foreground`).
   - Trang công cụ (Luyện tập, Thi thử, Ôn câu sai, Bài học, Flashcard, Thuật ngữ, Thống kê) thêm một dòng "Khi nào dùng: …" (`PageHeader when`, `text-xs text-muted-foreground`, nhãn `font-medium text-foreground`) để người mới biết trang nằm ở đâu trong lộ trình. Không làm tour hướng dẫn bật popup từng bước.
   - Trang trống (chưa có dữ liệu) nói bước tiếp theo và có nút dẫn tới đó.
-- **Thanh "Đang theo lộ trình"** (`PlanBar`, trong `AppShell`, trên nội dung trang): hiện khi người học bấm một việc ở trang Lộ trình hoặc thẻ Hôm nay (ghi vào sessionStorage `acp:plan-trail`, chỉ trong tab đang mở). Gồm icon `Route`, việc đang làm và chặng, nút `ghost` "Quay lại lộ trình" và nút icon `CircleX` (có `aria-label`, Tooltip) để ẩn. Không hiện ở Trang chủ, Lộ trình, Thống kê và khi đang làm bài thi (chế độ tập trung).
+- **Thanh "Đang theo lộ trình"** (`PlanBar`, trong `AppShell`, trên nội dung trang): hiện khi người học bấm một việc ở trang Lộ trình hoặc thẻ Hôm nay (ghi vào sessionStorage `acp:plan-trail`, chỉ trong tab đang mở). Gồm icon `Route`, việc đang làm và chặng, nút `ghost` "Quay lại lộ trình" và nút icon `X` (có `aria-label`, Tooltip) để ẩn. Không hiện ở Trang chủ, Lộ trình, Thống kê và khi đang làm bài thi (chế độ tập trung).
 - **Luyện tập** (`Practice`):
   - Nhận bộ lọc qua URL: `?domain=`, `?lesson=` (bài học), `?skill=` (kỹ năng, từ Thống kê và Lộ trình). Đang lọc theo bài học hoặc kỹ năng thì có dải `rounded-2xl bg-muted/50` nói đang luyện bao nhiêu câu của bài hay kỹ năng nào, kèm nút `ghost` "Luyện tất cả câu".
   - Dòng trên thanh tiến độ: nút `outline` `size="sm"` "Câu 200/810" (icon `Grid`) mở **danh sách câu** (`Sheet`, `QuestionList`); bên phải là tiến độ thật của bộ lọc "Đã làm 200/810 · Đúng 80%" (tính từ các lần trả lời đã lưu, không về 0 khi tải lại trang). `Progress` thể hiện số câu đã làm, không phải vị trí câu đang xem.
@@ -172,7 +174,7 @@ Khung do `src/components/AppShell.tsx` dựng (shadcn `Sidebar`, `collapsible="i
 - **Thẻ "Hôm nay"** (`TodayCard`, đầu Trang chủ khi đã có lộ trình, thay danh sách "Việc nên làm hôm nay"): chặng đang làm, một việc chính với nút `default` "Tiếp tục", mục tiêu ngày (số câu theo số phút: 15 phút 10 câu, 30 phút 20 câu, 60 phút 40 câu) bằng `Progress`, chuỗi ngày học (icon `Flame`), tối đa 2 việc phụ theo thứ tự ưu tiên (bài thi dở, câu sai đến hạn, "Ôn N thuật ngữ chưa nắm" mở Flashcard lọc sẵn bằng `?filter=weak`), link `ghost` "Xem lộ trình". Chưa có lộ trình thì Trang chủ hiện thẻ thiết lập; đã chọn "Bỏ qua" thì giữ giao diện cũ.
 - **Flashcard** (`Flashcards`): vào là học ngay, không có lượt, lịch ôn hay tự chấm Nhớ / Chưa nhớ.
   - Thứ tự thẻ dùng chung với trang Thuật ngữ: A–Z theo tên tiếng Anh (`SORTED_TERMS` trong `src/lib/terms.ts`). Không tự sắp xếp riêng ở trang nào.
-  - Nút `outline` "Bảng thuật ngữ" (icon `Book`) ở khối tiêu đề, cùng chỗ với nút `outline` "Học bằng flashcard" (icon `Layers`) của trang Thuật ngữ.
+  - Nút `outline` "Bảng thuật ngữ" (icon `BookA`) ở khối tiêu đề, cùng chỗ với nút `outline` "Học bằng flashcard" (icon `Layers`) của trang Thuật ngữ.
   - Thanh công cụ theo quy tắc mục 5, `sm:grid-cols-3` như Luyện tập: `Select` lọc domain, `ToggleGroup` mặt trước "Thuật ngữ / Nghĩa", `ToggleGroup` thứ tự "Mặc định / Xáo thẻ"; mỗi mục có Tooltip giải thích. Đang xáo thì dòng "Thẻ N/M" có thêm nút `ghost` `size="sm"` "Xáo lại" (icon `Shuffle`) ở bên phải. Thứ tự xáo được lưu (`cards:shuffle`), tải lại không xáo lại.
   - Nút `outline` `size="sm"` "Thẻ N/M" (icon `Grid`) mở **danh sách thẻ** (`Sheet`, bên phải từ `lg`, từ dưới lên dưới `lg`): mỗi dòng số thứ tự và tên thuật ngữ theo thứ tự đang dùng, dòng đang học `ring-1 ring-primary bg-primary/5`, `aria-current`. Bấm một dòng thì tới thẻ đó và đóng Sheet.
   - Dưới là `Progress` và thẻ lật (bấm, Space, hoặc vuốt trái / phải trên màn hình cảm ứng để chuyển thẻ). Tên domain là caption `text-xs text-muted-foreground` ở góc trên bên trái thẻ, không dùng Badge (ngoại lệ của bảng Badge, để người học tập trung vào nội dung); đang lọc một domain thì ẩn. Thuật ngữ có cờ `extended` thêm "Ngoài trọng tâm thi" vào cùng dòng caption (cách bằng " · "); popup thuật ngữ thêm một dòng caption giải thích. Không ghi "Bấm để lật" trên thẻ.
@@ -217,8 +219,8 @@ Bàn phím:
 | Hover | `hover:bg-muted/50` |
 | Focus bàn phím | `has-[:focus-visible]:border-ring has-[:focus-visible]:ring-3 has-[:focus-visible]:ring-ring/30` |
 | Đang chọn (chưa kiểm tra) | `border-primary bg-primary/5` |
-| Đúng (sau kiểm tra) | `border-success bg-success/10`, icon `CircleCheck` `text-success`, chữ ẩn "Đáp án đúng" |
-| Chọn sai | `border-destructive bg-destructive/10`, icon `CircleX` `text-destructive`, chữ ẩn "Bạn chọn, sai" |
+| Đúng (sau kiểm tra) | `border-success bg-success/10`, icon `Check` `text-success`, chữ ẩn "Đáp án đúng" |
+| Chọn sai | `border-destructive bg-destructive/10`, icon `X` `text-destructive`, chữ ẩn "Bạn chọn, sai" |
 | Đáp án đúng bị bỏ sót | `border-success border-dashed` |
 | Khoá (đã kiểm tra, thi đã nộp) | không hover, `cursor-default`; đáp án không liên quan `opacity-70` |
 | Disabled | `opacity-50 cursor-not-allowed` |
@@ -227,28 +229,30 @@ Ký hiệu A/B/C/D: ô tròn `size-6 rounded-full border text-xs font-medium`, �
 
 ## 8. Icon
 
-- **Chỉ dùng Kubai Icons, kiểu Layered, giữ nguyên hover motion có sẵn** (https://icons.kubai.design/). Import từ `kubai-icons-react` (Layered là mặc định của gói). Không dùng `kubai-icons-react/duotone` (Two-tone) hay `kubai-icons-react/line` (Line), kể cả cho một icon hay làm dự phòng. Không dùng Lucide, [HL] Icons, Heroicons, Font Awesome, Material, emoji, ký tự (`← → ↗ ✓ ✗ ▾`), SVG tự vẽ. Quy tắc này đè lên mọi sở thích icon chung hay cá nhân.
-- Tìm icon theo tên và tag ở https://icons.kubai.design/data/index.json (bản trong gói: `node_modules/kubai-icons/dist/icons.json`). Không có icon hợp thì liệt kê và hỏi Linh, không tự chế.
+- **Chỉ dùng Kubai Icons, giữ nguyên hover motion có sẵn** (https://icons.kubai.design/), hai kiểu:
+  - **Layered** (`kubai-icons-react`) cho icon nhận diện cỡ **20px trở lên**: nav thanh bên, ô icon "Việc nên làm hôm nay" ở Trang chủ, icon cạnh tiêu đề thẻ (thiết lập lộ trình), dòng kết quả Đúng/Sai của câu hỏi. Dưới 20px icon Layered bị nhoè (gradient, bóng đổ, lề cho bóng), nên không dùng.
+  - **Line** (`kubai-icons-react/line`) cho icon tiện ích (mũi tên, chevron, dấu tích, dấu X, tìm kiếm, link ngoài, đóng) và **mọi icon 16px** trong nút, menu, Badge, dòng chữ. Không truyền `strokeWidth` hay `variant`, giữ mặc định (nét 2, `outline`).
+  - Không dùng `kubai-icons-react/duotone` (Two-tone). Không dùng Lucide, [HL] Icons, Heroicons, Font Awesome, Material, emoji, ký tự (`← → ↗ ✓ ✗ ▾`), SVG tự vẽ. Quy tắc này đè lên mọi sở thích icon chung hay cá nhân.
+- Tìm icon theo tên và tag ở https://icons.kubai.design/data/index.json (bản trong gói: `node_modules/kubai-icons/dist/icons.json`, Line: `dist/line/icons.json`). Hai kiểu dùng chung tên. Không có icon hợp thì liệt kê và hỏi Linh, không tự chế.
 - ESLint (`no-restricted-imports`) và `scripts/check-icons.mjs` (chạy trong `npm run lint` và `npm run build`) chặn các thư viện trên; danh sách ở `scripts/banned-icons.mjs`.
-- `components.json` đặt `"iconLibrary": "none"`: `npx shadcn add` sẽ để lại `IconPlaceholder` (build lỗi), phải thay ngay bằng icon Kubai Layered.
+- `components.json` đặt `"iconLibrary": "none"`: `npx shadcn add` sẽ để lại `IconPlaceholder` (build lỗi), phải thay ngay bằng icon Kubai (thường là Line).
 - **Hover motion**: không tắt, không đè, không tự viết lại bằng CSS hay JS. Icon nằm trong Button, link, mục menu, thẻ bấm được thì thêm `trigger="parent"` để motion chạy khi rê chuột hoặc focus bàn phím lên phần tử cha. Icon nằm sâu trong `<span>` thì thêm `data-kubai-trigger` vào phần tử bấm được (`SelectItem`, `DropdownMenuCheckboxItem`, `DropdownMenuRadioItem` đã có sẵn). Icon trang trí đứng riêng giữ mặc định. Thư viện tự tôn trọng `prefers-reduced-motion`.
-- Kích thước đặt bằng class như trước: `size-4` (16px) trong nút, control, dòng chữ thường; `size-5` (20px) cạnh tiêu đề và số lớn; `size-3` trong `Badge` và caption `text-xs`. Button của preset tự đặt `size-4` cho svg. Không dùng prop `size` hay `strokeWidth` (chỉ có ở kiểu Line).
-- Màu theo `currentColor` (icon Layered tự sinh các lớp màu từ màu chữ), không truyền prop `color`. Chế độ tối: `globals.css` hạ màu chính của icon Layered xuống tông giữa (`--ki-c`, `--ki-e` là `currentColor` pha 45% đen), vì icon Layered pha màu chính với trắng nên trên chữ gần trắng sẽ thành khối trắng mất chi tiết. Không đặt biến `--ki-*` ở chỗ khác. Icon trang trí có `aria-hidden`; icon mang nghĩa có `aria-label` thì thêm `aria-hidden={false}` (Kubai mặc định ẩn icon khi không có `title`). Icon đứng trước chữ trong nút thêm `data-icon="inline-start"`, sau chữ thêm `data-icon="inline-end"`.
+- Kích thước đặt bằng class: Line `size-4` (16px) trong nút, control, dòng chữ thường, `size-3` trong `Badge` và caption `text-xs`; Layered `size-5` (20px) trở lên. Button của preset tự đặt `size-4` cho svg. Không dùng prop `size`.
+- Màu theo `currentColor`, không truyền prop `color` (ngoại lệ duy nhất: icon nav đang mở dùng class `text-cert`, mục 6). Chế độ tối: `globals.css` hạ màu chính của icon Layered xuống tông giữa (`--ki-c`, `--ki-e` là `currentColor` pha 45% đen), vì icon Layered pha màu chính với trắng nên trên chữ gần trắng sẽ thành khối trắng mất chi tiết; icon `text-cert` không bị hạ. Không đặt biến `--ki-*` ở chỗ khác. Icon trang trí có `aria-hidden`; icon mang nghĩa có `aria-label` thì thêm `aria-hidden={false}` (Kubai mặc định ẩn icon khi không có `title`). Icon đứng trước chữ trong nút thêm `data-icon="inline-start"`, sau chữ thêm `data-icon="inline-end"`.
 - Kiểu dữ liệu cho mảng icon (nav, việc cần làm): `KubaiIconComponent`.
-- Ô `Checkbox` không có icon tích (Kubai Layered không có dấu tích trơn): trạng thái chọn thể hiện bằng nền `primary`.
 - Bảng dùng chung:
 
-| Việc | Icon |
+| Việc | Icon (Layered khi ở nav hoặc ô icon 20px, Line khi trong nút hay dòng chữ) |
 |---|---|
 | Câu trước / Câu tiếp, Thẻ trước / Thẻ tiếp | `ChevronLeft` / `ChevronRight` |
 | Từ khoá đề dẫn tới đáp án | `ArrowRight` |
-| Đúng / Sai, nút đóng | `CircleCheck` / `CircleX` (Kubai không có dấu tích và dấu X trơn ở kiểu Layered) |
+| Đúng / Sai, nút đóng, dấu tích của Checkbox và mục đang chọn | `Check` / `X` (Line) |
 | Đánh dấu câu (thi thử) | `Flag` |
 | Dừng lượt ôn / lượt học | `Stop` |
 | Học bằng flashcard | `Layers` |
 | Thử lại khi lỗi tải | `RotateCw` |
 | Đăng nhập / đăng xuất | `LogIn` / `LogOut` |
-| Kết quả đúng / sai (tiêu đề) | `CircleCheck` / `CircleX` |
+| Kết quả đúng / sai (tiêu đề câu hỏi, Layered 20px) | `CircleCheck` / `CircleX` |
 | Mẹo nhớ | `Lightbulb` |
 | Gợi ý từ khoá | `Highlighter` |
 | Bản dịch | `Languages` |
@@ -257,12 +261,12 @@ Ký hiệu A/B/C/D: ô tròn `size-6 rounded-full border text-xs font-medium`, �
 | Báo lỗi | `Bug` |
 | Thu / mở thanh bên | `Sidebar` |
 | Trang chủ | `Home` |
-| Mở menu chọn (chứng chỉ, tài khoản) | `ArrowUpDown` |
+| Mở menu chọn (chứng chỉ, tài khoản) | `ChevronsUpDown` |
 | Sáng / tối | `Sun` / `Moon` |
 | Thời gian thi, chế độ Thi thử | `Timer` |
 | Chế độ Luyện tập / Theo domain | `ListChecks` / `LayoutDashboard` |
 | Chế độ Ôn câu sai | `RotateCcw` |
-| Thuật ngữ / Thống kê | `Book` / `ChartBar` |
+| Thuật ngữ / Thống kê | `Book` (nav, Layered), `BookA` (nút, Line) / `ChartBar` |
 | Danh sách câu (Luyện tập), danh sách thẻ (Flashcard) | `Grid` |
 | Xáo thẻ | `Shuffle` |
 | Lộ trình | `Route` |

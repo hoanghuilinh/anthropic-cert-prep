@@ -1,4 +1,4 @@
-import { RotateCw } from "kubai-icons-react";
+import { RotateCw } from "kubai-icons-react/line";
 import { Button } from "@/components/ui/button.tsx";
 import { Card, CardContent } from "@/components/ui/card.tsx";
 import { Skeleton } from "@/components/ui/skeleton.tsx";

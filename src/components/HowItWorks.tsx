@@ -1,6 +1,6 @@
 "use client";
 
-import { ChevronDown } from "kubai-icons-react";
+import { ChevronDown } from "kubai-icons-react/line";
 import { Button } from "@/components/ui/button.tsx";
 import { Collapsible, CollapsibleContent, CollapsibleTrigger } from "@/components/ui/collapsible.tsx";
 

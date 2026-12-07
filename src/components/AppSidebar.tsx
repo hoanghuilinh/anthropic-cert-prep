@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
-import { CircleCheck, ArrowUpDown } from "kubai-icons-react";
+import { Check, ChevronsUpDown } from "kubai-icons-react/line";
 import { CERTS, certSlug } from "@/data/certs.ts";
 import { NAV, navHref, parsePath, type NavItem } from "@/lib/nav.ts";
 import { Badge } from "@/components/ui/badge.tsx";
@@ -55,7 +55,7 @@ function CertSwitcher({ section, cert }: { section: string; cert: string }) {
                     {current.level} · {current.tier}
                   </span>
                 </span>
-                <ArrowUpDown trigger="parent" className="ml-auto text-muted-foreground" aria-hidden />
+                <ChevronsUpDown trigger="parent" className="ml-auto text-muted-foreground" aria-hidden />
               </SidebarMenuButton>
             </DropdownMenuTrigger>
           </TooltipTrigger>
@@ -88,7 +88,7 @@ function CertSwitcher({ section, cert }: { section: string; cert: string }) {
                   {soon ? (
                     <Badge variant="outline">Sắp có</Badge>
                   ) : slug === cert ? (
-                    <CircleCheck trigger="parent" className="text-foreground" aria-label="Đang chọn" aria-hidden={false} />
+                    <Check trigger="parent" className="text-foreground" aria-label="Đang chọn" aria-hidden={false} />
                   ) : null}
                 </DropdownMenuItem>
               );
@@ -112,10 +112,10 @@ function NavLink({ item, cert, active, due }: { item: NavItem; cert: string; act
   const unit = "câu";
   return (
     <SidebarMenuItem>
-      <SidebarMenuButton asChild isActive={active} tooltip={due ? `${item.label} (${due} ${unit} đến hạn)` : item.label} className={activeItem}>
+      <SidebarMenuButton asChild isActive={active} tooltip={due ? `${item.label} (${due} ${unit} đến hạn)` : item.label} className={`${activeItem} group-data-[collapsible=icon]:p-1.5!`}>
         <Link href={navHref(item, cert)} aria-current={active ? "page" : undefined} onClick={() => setOpenMobile(false)} className="no-underline" data-kubai-trigger>
           <span className="relative flex">
-            <item.icon trigger="parent" aria-hidden />
+            <item.icon trigger="parent" className={active ? "size-5! text-cert" : "size-5!"} aria-hidden />
             {/* Thanh bên thu gọn: huy hiệu số bị ẩn, thay bằng chấm nhỏ trên icon. */}
             {!!due && (
               <span aria-hidden className="absolute -top-1 -right-1 hidden size-2 rounded-full bg-primary group-data-[collapsible=icon]:block" />
@@ -149,7 +149,7 @@ export function AppSidebar() {
         </SidebarMenu>
       </SidebarHeader>
       <SidebarContent>
-        <nav aria-label="Điều hướng chính" className="contents">
+        <nav aria-label="Điều hướng chính" className="contents" data-cert={cert}>
           {NAV.map((group) => (
             <SidebarGroup key={group.label}>
               <SidebarGroupLabel>{group.label}</SidebarGroupLabel>

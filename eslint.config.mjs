@@ -2,7 +2,7 @@ import { defineConfig, globalIgnores } from "eslint/config";
 import nextVitals from "eslint-config-next/core-web-vitals";
 import nextTs from "eslint-config-next/typescript";
 
-// Icon: chỉ Kubai Icons kiểu Layered (import từ "kubai-icons-react"). Danh sách thư viện cấm
+// Icon: chỉ Kubai Icons, Layered ("kubai-icons-react") và Line ("kubai-icons-react/line"). Danh sách cấm
 // dùng chung với scripts/check-icons.mjs (chạy trong lint và build).
 import { BANNED_IMPORT_PATTERNS, ICON_MESSAGE } from "./scripts/banned-icons.mjs";
 

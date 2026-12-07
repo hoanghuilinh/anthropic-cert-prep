@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { useEffect, useMemo, useState } from "react";
-import { ChevronRight, Stop } from "kubai-icons-react";
+import { ChevronRight, Stop } from "kubai-icons-react/line";
 import { STAGES, backfillFromAttempts, reviewAnswer, summarize, type ReviewItem } from "@/lib/review.ts";
 import { readJSON, recordAttempt, useNow, useSrsItems, useStoredState, type Attempt, type LangMode } from "@/lib/storage.ts";
 import { prefetchQuestions, useQuestions } from "@/lib/questionLoader.ts";

@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { CalendarDays, ChevronDown, ChevronRight, CircleCheck, Sliders } from "kubai-icons-react";
+import { CalendarDays, ChevronDown, ChevronRight, CircleCheck, Sliders } from "kubai-icons-react/line";
 import { DAILY_QUESTIONS, formatDate, type Plan, type PlanStep } from "@/lib/plan.ts";
 import type { Cert, QuestionMeta } from "@/lib/types.ts";
 import { setPlanTrail } from "@/lib/planTrail.ts";

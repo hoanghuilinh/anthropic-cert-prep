@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useState, useSyncExternalStore } from "react";
-import { ArrowUpDown, LogIn, LogOut, Sync } from "kubai-icons-react";
+import { ChevronsUpDown, LogIn, LogOut, Sync } from "kubai-icons-react/line";
 import { cn } from "@/lib/utils.ts";
 import { Tooltip, TooltipContent, TooltipTrigger } from "@/components/ui/tooltip.tsx";
 import { SidebarMenuButton, SidebarMenuItem, useSidebar } from "@/components/ui/sidebar.tsx";
@@ -69,7 +69,7 @@ export function AccountMenu() {
                   {s.phase === "error" ? "Chưa lưu được tiến độ" : s.phase === "syncing" ? "Đang lưu tiến độ…" : s.email}
                 </span>
               </span>
-              <ArrowUpDown trigger="parent" className="ml-auto text-muted-foreground" aria-hidden />
+              <ChevronsUpDown trigger="parent" className="ml-auto text-muted-foreground" aria-hidden />
             </SidebarMenuButton>
           ) : (
             <SidebarMenuButton disabled={s.phase === "loading"}>

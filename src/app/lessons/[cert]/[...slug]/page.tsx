@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { CircleCheck, ChevronLeft, ChevronRight, ExternalLink, Lightbulb, CircleX } from "kubai-icons-react";
+import { Check, ChevronLeft, ChevronRight, ExternalLink, Lightbulb, X } from "kubai-icons-react/line";
 import { ReadToggle } from "@/components/LessonRead.tsx";
 import { LessonTerms } from "@/components/WeakTerm.tsx";
 import { SectionTitle } from "@/components/PageHeader.tsx";
@@ -127,14 +127,14 @@ export default async function LessonPage({ params }: { params: Params }) {
                 <p className="m-0 font-medium">{c.situation}</p>
                 <div className="grid gap-2 sm:grid-cols-2">
                   <p className="m-0 flex gap-2 rounded-2xl bg-destructive/10 p-3">
-                    <CircleX className="mt-1.5 size-4 shrink-0 text-destructive" aria-hidden />
+                    <X className="mt-1.5 size-4 shrink-0 text-destructive" aria-hidden />
                     <span>
                       <strong className="font-medium text-destructive">Sai: </strong>
                       {c.wrong}
                     </span>
                   </p>
                   <p className="m-0 flex gap-2 rounded-2xl bg-success/10 p-3">
-                    <CircleCheck className="mt-1.5 size-4 shrink-0 text-success" aria-hidden />
+                    <Check className="mt-1.5 size-4 shrink-0 text-success" aria-hidden />
                     <span>
                       <strong className="font-medium text-success">Đúng: </strong>
                       {c.right}
@@ -187,7 +187,7 @@ export default async function LessonPage({ params }: { params: Params }) {
           <ul className="m-0 flex list-none flex-col gap-2 p-0">
             {d.checklist.map((x) => (
               <li key={x} className="flex gap-2">
-                <CircleCheck className="mt-1.5 size-4 shrink-0 text-muted-foreground" aria-hidden />
+                <Check className="mt-1.5 size-4 shrink-0 text-muted-foreground" aria-hidden />
                 <span>{x}</span>
               </li>
             ))}

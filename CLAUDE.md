@@ -17,7 +17,7 @@ Linh làm ở **hai máy** (máy công ty, máy nhà): luôn `git pull` trước
 
 ## Stack
 
-**Mọi thay đổi UI phải tuân theo `docs/ui-rules.md`** (shadcn/ui preset `b1HXwyDE8`, Tailwind, chỉ token màu, có chế độ tối). Icon của dự án này là **Kubai Icons, kiểu Layered** (xem mục "Icons" bên dưới và mục 8 của `docs/ui-rules.md`): Linh đã duyệt ngoại lệ này, dự án không dùng bộ [HL] Icons hay Lucide.
+**Mọi thay đổi UI phải tuân theo `docs/ui-rules.md`** (shadcn/ui preset `b1HXwyDE8`, Tailwind, chỉ token màu, có chế độ tối). Icon của dự án này là **Kubai Icons** (Layered cho icon nhận diện, Line cho icon tiện ích) (xem mục "Icons" bên dưới và mục 8 của `docs/ui-rules.md`): Linh đã duyệt ngoại lệ này, dự án không dùng bộ [HL] Icons hay Lucide.
 
 Quy tắc UI dưới đây được nạp tự động vào mọi phiên (import), coi như đã đọc; vẫn đọc lại file khi sửa UI để chắc có bản mới nhất:
 
@@ -38,9 +38,9 @@ npm run audit:vi                  # đo bản tiếng Việt có làm lộ đáp
 
 ## Icons
 
-All icons in this project must be Kubai Icons, Layered style only, with the built-in hover motion kept on. Find icons via https://icons.kubai.design/data/index.json. Never use Lucide, [HL] Icons, Heroicons, Font Awesome, Material, emoji, the Two-tone or Line styles, or hand-drawn SVG. This rule overrides any personal or global icon preference. If no icon fits, list it and ask instead of improvising.
+All icons in this project must be Kubai Icons, with the built-in hover motion kept on: the Layered style for identity icons at 20px or larger (sidebar nav, Dashboard task tiles, card titles, result headings), the Line style (`kubai-icons-react/line`) for utility icons (arrows, chevrons, check, x, search, external link) and every 16px icon inside a button or a line of text. Find icons via https://icons.kubai.design/data/index.json. Never use Lucide, [HL] Icons, Heroicons, Font Awesome, Material, emoji, the Two-tone style, or hand-drawn SVG. This rule overrides any personal or global icon preference. If no icon fits, list it and ask instead of improvising.
 
-Cách dùng: import từ `kubai-icons-react` (Layered là mặc định), `trigger="parent"` cho icon trong nút, link, thẻ bấm được. ESLint và `npm run check:icons` (chạy trong lint và build) chặn thư viện khác; danh sách ở `scripts/banned-icons.mjs`.
+Cách dùng: Layered import từ `kubai-icons-react`, Line từ `kubai-icons-react/line`; `trigger="parent"` cho icon trong nút, link, thẻ bấm được. ESLint và `npm run check:icons` (chạy trong lint và build) chặn thư viện khác; danh sách ở `scripts/banned-icons.mjs`.
 
 ## Cấu trúc
 

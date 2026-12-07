@@ -33,6 +33,12 @@ Dành cho một phiên Claude Code mới (máy khác hoặc tài khoản khác),
 - Không có dấu tích và dấu X trơn ở kiểu Layered: đúng/sai và nút đóng dùng `CircleCheck` / `CircleX`; ô `Checkbox` không còn icon tích (chỉ tô nền `primary`).
 - Khoá cho về sau: ESLint `no-restricted-imports`, `scripts/check-icons.mjs` trong `lint` và `build`, mục "Icons" trong `CLAUDE.md` và `AGENTS.md`, `components.json` `"iconLibrary": "none"`.
 
+## 1. Phiên 2026-12-07 (tiếp): thử nghiệm icon, chỉnh sau khi xem bản demo
+
+- Đang thử nghiệm, chưa chắc áp dụng: PR này chờ Linh duyệt trên bản preview, không tự merge.
+- Layered chỉ còn cho icon nhận diện 20px (nav, ô việc Trang chủ, tiêu đề thẻ, kết quả câu hỏi); icon tiện ích và icon 16px chuyển sang Kubai Line (giống Lucide, giữ hover motion). Checkbox có lại dấu tích, nút đóng và đúng/sai dùng `check` / `x`.
+- Icon nav đang mở tô màu chứng chỉ (token `--cert`, `data-cert`), xem mục 6 và 8 của `docs/ui-rules.md`.
+
 ## 1a. Phiên 2026-12-06 (cuối ngày): theo exam guide chính thức
 
 - **Nguyên tắc:** mọi thông tin về kỳ thi lấy từ exam guide chính thức; tóm tắt, link PDF và lịch sử ở `docs/exam-guide-ccao-f.md`. Trước đó app tự đặt đề 40 câu / 50 phút và 7 domain ước lượng: đã sửa.

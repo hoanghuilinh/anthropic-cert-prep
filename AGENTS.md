@@ -4,7 +4,7 @@ Project instructions for coding agents are in `CLAUDE.md` (Vietnamese). Read it 
 
 ## Icons
 
-All icons in this project must be Kubai Icons, Layered style only, with the built-in hover motion kept on. Find icons via https://icons.kubai.design/data/index.json. Never use Lucide, [HL] Icons, Heroicons, Font Awesome, Material, emoji, the Two-tone or Line styles, or hand-drawn SVG. This rule overrides any personal or global icon preference. If no icon fits, list it and ask instead of improvising.
+All icons in this project must be Kubai Icons, with the built-in hover motion kept on: the Layered style for identity icons at 20px or larger (sidebar nav, Dashboard task tiles, card titles, result headings), the Line style (`kubai-icons-react/line`) for utility icons (arrows, chevrons, check, x, search, external link) and every 16px icon inside a button or a line of text. Find icons via https://icons.kubai.design/data/index.json. Never use Lucide, [HL] Icons, Heroicons, Font Awesome, Material, emoji, the Two-tone style, or hand-drawn SVG. This rule overrides any personal or global icon preference. If no icon fits, list it and ask instead of improvising.
 
 <!-- BEGIN:nextjs-agent-rules -->
 

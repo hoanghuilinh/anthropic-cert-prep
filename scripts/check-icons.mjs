@@ -1,4 +1,4 @@
-// Kiểm tra icon: thất bại nếu package.json hoặc file nguồn dùng thư viện icon ngoài Kubai Layered.
+// Kiểm tra icon: thất bại nếu package.json hoặc file nguồn dùng thư viện icon ngoài Kubai (Layered, Line).
 // Chạy trong `npm run lint` và `npm run build` (Vercel build mỗi lần push và mỗi PR).
 import { readFileSync, readdirSync, statSync } from "node:fs";
 import { join, relative } from "node:path";
@@ -37,4 +37,4 @@ if (errors.length) {
   console.error(`${ICON_MESSAGE}\n${errors.map((e) => `  ${e}`).join("\n")}`);
   process.exit(1);
 }
-console.log("check-icons: OK, chỉ có Kubai Icons (Layered).");
+console.log("check-icons: OK, chỉ có Kubai Icons (Layered, Line).");

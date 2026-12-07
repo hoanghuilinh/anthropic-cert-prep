@@ -2,7 +2,8 @@
 
 import Link from "next/link";
 import { useId, useRef, useState } from "react";
-import { ArrowRight, BookOpen, Bug, CircleCheck, ChevronDown, CircleX, ExternalLink, Highlighter, Lightbulb } from "kubai-icons-react";
+import { CircleCheck, CircleX } from "kubai-icons-react";
+import { ArrowRight, BookOpen, Bug, ChevronDown, ExternalLink, Highlighter, Lightbulb, Check, X } from "kubai-icons-react/line";
 import { TRAP_TAGS, type Domain, type OptionKey, type Question } from "@/lib/types.ts";
 import { GLOSSARY, termsInText } from "@/data/glossary.ts";
 import { getLesson } from "@/data/lessons/index.ts";
@@ -154,7 +155,7 @@ export function QuestionCard({
         </Badge>
         {last && !checked && now > 0 && (
           <Badge variant={last.correct ? "success" : "destructive"} className="sm:ml-auto">
-            {last.correct ? <CircleCheck aria-hidden /> : <CircleX aria-hidden />}
+            {last.correct ? <Check aria-hidden /> : <X aria-hidden />}
             Lần trước {last.correct ? "đúng" : "sai"}
             {last.picked.length > 0 && `, chọn ${[...last.picked].sort().join(", ")}`}, {daysAgo(last.at, now)}
           </Badge>
@@ -510,8 +511,8 @@ export function OptionCard({
         {letter}
       </span>
       <span className="flex min-w-0 flex-1 flex-col gap-1">{children}</span>
-      {(state === "correct" || state === "missed") && <CircleCheck className="size-4 shrink-0 text-success" aria-hidden />}
-      {state === "wrong" && <CircleX className="size-4 shrink-0 text-destructive" aria-hidden />}
+      {(state === "correct" || state === "missed") && <Check className="size-4 shrink-0 text-success" aria-hidden />}
+      {state === "wrong" && <X className="size-4 shrink-0 text-destructive" aria-hidden />}
       {stateText && <span className="sr-only">{stateText}</span>}
     </label>
   );

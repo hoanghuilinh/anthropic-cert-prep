@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
-import { Book, ChevronLeft, ChevronRight, Grid, Shuffle } from "kubai-icons-react";
+import { BookA, ChevronLeft, ChevronRight, Grid, Shuffle } from "kubai-icons-react/line";
 import { EXTENDED_LABEL, type GlossaryTerm } from "@/data/glossary.ts";
 import { readJSON, writeJSON } from "@/lib/kv.ts";
 import { useStoredState } from "@/lib/storage.ts";
@@ -182,7 +182,7 @@ export function Flashcards({ cert }: { cert: Cert }) {
       >
         <Button variant="outline" asChild>
           <Link href={`/glossary/${slug}`}>
-            <Book trigger="parent" data-icon="inline-start" aria-hidden />
+            <BookA trigger="parent" data-icon="inline-start" aria-hidden />
             Bảng thuật ngữ
           </Link>
         </Button>

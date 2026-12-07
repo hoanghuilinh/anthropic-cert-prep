@@ -1,7 +1,7 @@
 "use client";
 
 import { useMemo, useRef, useState } from "react";
-import { Grid } from "kubai-icons-react";
+import { Grid } from "kubai-icons-react/line";
 import { useIsMobile } from "@/hooks/use-mobile.ts";
 import { statusOf, type LastResult, type QuestionStatus } from "@/lib/practice.ts";
 import { cn } from "@/lib/utils.ts";

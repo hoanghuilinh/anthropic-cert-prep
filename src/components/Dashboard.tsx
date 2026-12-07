@@ -2,7 +2,8 @@
 
 import Link from "next/link";
 import { useMemo } from "react";
-import { type KubaiIconComponent, BookOpen, ChartBar, ChevronRight, LayoutDashboard, ListChecks, RotateCcw, Timer } from "kubai-icons-react";
+import { type KubaiIconComponent, BookOpen, LayoutDashboard, ListChecks, RotateCcw, Timer } from "kubai-icons-react";
+import { ChartBar, ChevronRight } from "kubai-icons-react/line";
 import type { ExamRecord, ExamSession } from "@/lib/exam.ts";
 import { PASS_PERCENT } from "@/lib/exam.ts";
 import { useHydrated, useNow, useSrsItems, useStoredValue } from "@/lib/storage.ts";

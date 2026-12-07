@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { ChevronRight, ExternalLink } from "kubai-icons-react";
+import { ChevronRight, ExternalLink } from "kubai-icons-react/line";
 import { PageHeader, SectionTitle } from "@/components/PageHeader.tsx";
 import { Badge } from "@/components/ui/badge.tsx";
 import { Button } from "@/components/ui/button.tsx";

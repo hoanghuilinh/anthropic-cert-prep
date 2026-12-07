@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { useCallback, useEffect, useId, useMemo, useRef, useState } from "react";
-import { CircleCheck, ChevronDown, ChevronLeft, ChevronRight, FileText, Flag, Timer, CircleX } from "kubai-icons-react";
+import { Check, ChevronDown, ChevronLeft, ChevronRight, FileText, Flag, Timer, X } from "kubai-icons-react/line";
 import {
   DEFAULT_PRESET,
   EXAM_PRESETS,
@@ -787,7 +787,7 @@ function Result({
           </span>
           <div className="flex flex-col gap-1">
             <span className="flex items-center gap-2 font-medium">
-              {r.passed ? <CircleCheck className="size-5 text-success" aria-hidden /> : <CircleX className="size-5 text-destructive" aria-hidden />}
+              {r.passed ? <Check className="size-5 text-success" aria-hidden /> : <X className="size-5 text-destructive" aria-hidden />}
               {r.passed ? "Đạt mốc tham khảo" : "Chưa đạt mốc tham khảo"}
             </span>
             <span className="text-sm text-muted-foreground tabular-nums">
@@ -933,9 +933,9 @@ function Result({
                   className="flex w-full items-center gap-3 rounded-2xl border bg-card px-4 py-3 text-left text-sm outline-none transition-colors hover:bg-muted/50 focus-visible:border-ring focus-visible:ring-3 focus-visible:ring-ring/30"
                 >
                   {ok ? (
-                    <CircleCheck className="size-4 shrink-0 text-success" aria-hidden />
+                    <Check className="size-4 shrink-0 text-success" aria-hidden />
                   ) : (
-                    <CircleX className="size-4 shrink-0 text-destructive" aria-hidden />
+                    <X className="size-4 shrink-0 text-destructive" aria-hidden />
                   )}
                   <span className="shrink-0 font-medium tabular-nums">Câu {x.n}</span>
                   <span className="min-w-0 flex-1 truncate text-muted-foreground" lang="en">

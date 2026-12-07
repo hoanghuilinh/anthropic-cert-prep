@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { type KubaiIconComponent, ChevronRight, Flame, Layers, RotateCcw, Timer } from "kubai-icons-react";
+import { type KubaiIconComponent, ChevronRight, Flame, Layers, RotateCcw, Timer } from "kubai-icons-react/line";
 import { DAILY_QUESTIONS, type Plan, type PlanSettings } from "@/lib/plan.ts";
 import { setPlanTrail } from "@/lib/planTrail.ts";
 import { Badge } from "@/components/ui/badge.tsx";

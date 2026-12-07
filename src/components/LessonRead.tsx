@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { useMemo } from "react";
-import { CircleCheck } from "kubai-icons-react";
+import { CircleCheck } from "kubai-icons-react/line";
 import { readJSON, writeJSON } from "@/lib/kv.ts";
 import { useHydrated, useStoredValue } from "@/lib/storage.ts";
 import type { Lesson } from "@/data/lessons/types.ts";
