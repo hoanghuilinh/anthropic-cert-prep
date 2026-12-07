@@ -1731,7 +1731,7 @@
         "key": "C",
         "en": "Hold the transferred work context in Incognito chats so that it stays private from colleagues and out of chat history while still carrying across all of the planner's future sessions with Claude",
         "vi": "Giữ bối cảnh công việc đã chuyển trong các chat Incognito để nó riêng tư với đồng nghiệp và không nằm trong lịch sử chat, mà vẫn được mang sang mọi phiên làm việc sau này của người lập kế hoạch với Claude",
-        "why": "Sai. Chat Incognito không dùng hay thêm vào memory và không được lưu, nên bối cảnh không mang sang phiên sau."
+        "why": "Sai. Chat Incognito không dùng hay thêm vào memory và không vào lịch sử chat, nên bối cảnh không mang sang phiên sau."
       },
       {
         "key": "D",

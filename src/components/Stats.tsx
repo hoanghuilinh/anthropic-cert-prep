@@ -104,7 +104,11 @@ export function Stats({ cert, questions }: { cert: Cert; questions: QuestionMeta
   if (!s.hasData) {
     return (
       <div className="flex flex-col gap-6">
-        <PageHeader title={`Thống kê ${cert.code}`} when="mỗi tuần một lần, để biết domain nào còn yếu và kiểu bẫy hay mắc." />
+        <PageHeader
+          title={`Thống kê ${cert.code}`}
+          description="Tỷ lệ đúng theo domain, kỹ năng và kiểu bẫy, tính từ các câu bạn đã làm."
+          when="mỗi tuần một lần, để biết domain nào còn yếu và kiểu bẫy hay mắc."
+        />
         {setBar}
         <LoginNudge />
         <Card>

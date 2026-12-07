@@ -1233,7 +1233,7 @@
         "key": "B",
         "en": "Run the work in an Incognito chat, since those conversations are deleted automatically.",
         "vi": "Thực hiện công việc trong một chat Incognito, vì các cuộc trò chuyện đó tự động bị xoá.",
-        "why": "Sai. Thời gian lưu dữ liệu chỉ quyết định lưu bao lâu, không quyết định tính năng có được duyệt cho dữ liệu y tế không."
+        "why": "Sai. Chat incognito không bị xoá ngay (mặc định vẫn được giữ 30 ngày), và thời gian lưu cũng không quyết định tính năng có được duyệt cho dữ liệu y tế không."
       },
       {
         "key": "C",
