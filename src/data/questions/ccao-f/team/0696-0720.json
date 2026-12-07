@@ -590,7 +590,8 @@
       "n": 704,
       "explanationEn": "A specific-looking detail that cannot be located in the source is the classic sign of a fabrication. Checking against the source is quick and decisive, and the instruction prevents a repeat.\n\nWhy not the others: B hides the problem rather than resolving it; C asks the model to verify itself; D assumes availability of the source prevents fabrication, which it does not.",
       "notes": [
-        "Giải thích gốc gắn nhầm chữ cái ở phần \"Why not the others\" (nhận xét \"assumes availability of the source\" thuộc D, \"hides the problem\" thuộc B, \"asks the model to verify itself\" thuộc C); đã sửa lại cho đúng. Đáp án đúng A giữ nguyên."
+        "Giải thích gốc gắn nhầm chữ cái ở phần \"Why not the others\" (nhận xét \"assumes availability of the source\" thuộc D, \"hides the problem\" thuộc B, \"asks the model to verify itself\" thuộc C); đã sửa lại cho đúng. Đáp án đúng A giữ nguyên.",
+        "2026-12-07: thêm link tài liệu chính thức (trường sources); không đổi đề, đáp án."
       ]
     },
     "cert": "CCAO-F",
@@ -643,7 +644,16 @@
       "ai-self-check",
       "partial-fix"
     ],
-    "sources": []
+    "sources": [
+      {
+        "title": "Claude is providing incorrect or misleading responses",
+        "url": "https://support.claude.com/en/articles/8525154-claude-is-providing-incorrect-or-misleading-responses-what-s-going-on"
+      },
+      {
+        "title": "Claude Platform documentation: Reduce hallucinations",
+        "url": "https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/reduce-hallucinations"
+      }
+    ]
   },
   {
     "id": "ccao-f-705",
@@ -941,7 +951,8 @@
       "n": 709,
       "explanationEn": "System-level instructions work when they define the audience, tone, structure and behaviour under uncertainty. Vague virtues produce vague results.\n\nWhy not the others: B removes the only lever for consistency; C describes the team, not the output; D another vague virtue.",
       "notes": [
-        "Giải thích gốc gắn nhầm chữ cái ở phần \"Why not the others\" (ghi \"A another vague virtue\" trong khi A là đáp án đúng; nhận xét đó thuộc D); đã sửa thành B, C, D. Đáp án đúng A giữ nguyên."
+        "Giải thích gốc gắn nhầm chữ cái ở phần \"Why not the others\" (ghi \"A another vague virtue\" trong khi A là đáp án đúng; nhận xét đó thuộc D); đã sửa thành B, C, D. Đáp án đúng A giữ nguyên.",
+        "2026-12-07: thêm link tài liệu chính thức (trường sources); không đổi đề, đáp án."
       ]
     },
     "cert": "CCAO-F",
@@ -994,7 +1005,16 @@
       "partial-fix",
       "plausible-but-unrelated"
     ],
-    "sources": []
+    "sources": [
+      {
+        "title": "Claude Platform documentation: Prompting best practices",
+        "url": "https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices"
+      },
+      {
+        "title": "Introduction to prompt design",
+        "url": "https://support.claude.com/en/articles/7996853-introduction-to-prompt-design"
+      }
+    ]
   },
   {
     "id": "ccao-f-710",
@@ -1592,7 +1612,8 @@
       "n": 718,
       "explanationEn": "Good instructions are specific about audience, tone and length, and tell Claude how to behave when it lacks information.\n\nWhy not the others: A delegates the decisions the instructions exist to make; B a rigid rule that is wrong for most platforms; C aspirational, not actionable.",
       "notes": [
-        "Giải thích gốc gắn nhầm chữ cái ở phần \"Why not the others\" (ghi A, C, E trong khi đáp án đúng là D, E; nhận xét \"aspirational\" thuộc C, \"delegates the decisions\" thuộc A, \"rigid rule\" thuộc B); đã sửa thành A, B, C. Đáp án đúng D, E giữ nguyên."
+        "Giải thích gốc gắn nhầm chữ cái ở phần \"Why not the others\" (ghi A, C, E trong khi đáp án đúng là D, E; nhận xét \"aspirational\" thuộc C, \"delegates the decisions\" thuộc A, \"rigid rule\" thuộc B); đã sửa thành A, B, C. Đáp án đúng D, E giữ nguyên.",
+        "2026-12-07: thêm link tài liệu chính thức (trường sources); không đổi đề, đáp án."
       ]
     },
     "cert": "CCAO-F",
@@ -1656,7 +1677,16 @@
       "absolute-wording",
       "plausible-but-unrelated"
     ],
-    "sources": []
+    "sources": [
+      {
+        "title": "Claude Platform documentation: Prompting best practices",
+        "url": "https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices"
+      },
+      {
+        "title": "Introduction to prompt design",
+        "url": "https://support.claude.com/en/articles/7996853-introduction-to-prompt-design"
+      }
+    ]
   },
   {
     "id": "ccao-f-719",

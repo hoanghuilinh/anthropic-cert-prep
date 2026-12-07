@@ -1554,7 +1554,8 @@
       "n": 767,
       "explanationEn": "Knowledge sources must be maintained. Replacing the stale file fixes the cause; the date instruction makes staleness visible next time.\n\nWhy not the others: A abandons a useful configuration for a maintenance task; B a per-chat workaround that leaves the wrong source in place; C leaves two conflicting sources for Claude to choose between.",
       "notes": [
-        "Giải thích gốc gắn nhầm chữ cái ở phần \"Why not the others\" (ghi B, C, D trong khi đáp án đúng là D; nhận xét \"abandons a useful configuration\" thuộc A, \"per-chat workaround\" thuộc B, \"two conflicting sources\" thuộc C); đã sửa thành A, B, C. Đáp án đúng D giữ nguyên."
+        "Giải thích gốc gắn nhầm chữ cái ở phần \"Why not the others\" (ghi B, C, D trong khi đáp án đúng là D; nhận xét \"abandons a useful configuration\" thuộc A, \"per-chat workaround\" thuộc B, \"two conflicting sources\" thuộc C); đã sửa thành A, B, C. Đáp án đúng D giữ nguyên.",
+        "2026-12-07: thêm link tài liệu chính thức (trường sources); không đổi đề, đáp án."
       ]
     },
     "cert": "CCAO-F",
@@ -1607,7 +1608,16 @@
       "partial-fix",
       "change-everything"
     ],
-    "sources": []
+    "sources": [
+      {
+        "title": "What are Projects?",
+        "url": "https://support.claude.com/en/articles/9517075-what-are-projects"
+      },
+      {
+        "title": "How can I create and manage projects?",
+        "url": "https://support.claude.com/en/articles/9519177-how-can-i-create-and-manage-projects"
+      }
+    ]
   },
   {
     "id": "ccao-f-768",

@@ -1535,7 +1535,8 @@
       "n": 492,
       "explanationEn": "Project knowledge should be current, authoritative and relevant to the questions the Project answers.\n\nWhy not the others: A superseded content invites wrong answers; C personal data with no bearing on procedures; E volume without relevance.",
       "notes": [
-        "Giải thích gốc gắn nhầm chữ cái ở phần \"Why not the others\" (B (đáp án đúng) bị gán lý do của E, E lý do của A, C giữ đúng, và A không được nhắc); đã sửa thành A: nội dung đã thay thế, C: dữ liệu cá nhân, E: nhiều mà không liên quan. Đáp án đúng B, D giữ nguyên."
+        "Giải thích gốc gắn nhầm chữ cái ở phần \"Why not the others\" (B (đáp án đúng) bị gán lý do của E, E lý do của A, C giữ đúng, và A không được nhắc); đã sửa thành A: nội dung đã thay thế, C: dữ liệu cá nhân, E: nhiều mà không liên quan. Đáp án đúng B, D giữ nguyên.",
+        "2026-12-07: thêm link tài liệu chính thức (trường sources); không đổi đề, đáp án."
       ]
     },
     "cert": "CCAO-F",
@@ -1599,7 +1600,16 @@
       "outdated-practice",
       "overengineering"
     ],
-    "sources": []
+    "sources": [
+      {
+        "title": "How can I create and manage projects?",
+        "url": "https://support.claude.com/en/articles/9519177-how-can-i-create-and-manage-projects"
+      },
+      {
+        "title": "Claude Help Center: Retrieval augmented generation (RAG) for projects",
+        "url": "https://support.claude.com/en/articles/11473015-retrieval-augmented-generation-rag-for-projects"
+      }
+    ]
   },
   {
     "id": "ccao-f-493",
@@ -1677,7 +1687,8 @@
       "n": 494,
       "explanationEn": "Identifiability and the terms under which the data was collected are the two privacy questions that decide whether the upload is permissible.\n\nWhy not the others: B confirmation is not the goal of analysis; C a quality question, not a privacy one; D the collection channel is irrelevant to the privacy obligation.",
       "notes": [
-        "Giải thích gốc gắn nhầm chữ cái ở phần \"Why not the others\" (C được gán lý do của D, D lý do của C, E (đáp án đúng) bị gán lý do của B, và B không được nhắc); đã sửa thành B: xác nhận định kiến, C: câu hỏi chất lượng, D: kênh thu thập. Đáp án đúng A, E giữ nguyên."
+        "Giải thích gốc gắn nhầm chữ cái ở phần \"Why not the others\" (C được gán lý do của D, D lý do của C, E (đáp án đúng) bị gán lý do của B, và B không được nhắc); đã sửa thành B: xác nhận định kiến, C: câu hỏi chất lượng, D: kênh thu thập. Đáp án đúng A, E giữ nguyên.",
+        "2026-12-07: thêm link tài liệu chính thức (trường sources); không đổi đề, đáp án."
       ]
     },
     "cert": "CCAO-F",
@@ -1740,7 +1751,16 @@
     "trapTags": [
       "plausible-but-unrelated"
     ],
-    "sources": []
+    "sources": [
+      {
+        "title": "Claude Help Center: Who can view my conversations when I input sensitive data?",
+        "url": "https://support.claude.com/en/articles/8325621-i-would-like-to-input-sensitive-data-into-my-chats-with-claude-who-can-view-my-conversations"
+      },
+      {
+        "title": "Claude Help Center: Who owns and manages the data of my team?",
+        "url": "https://support.claude.com/en/articles/9265372-who-owns-and-manages-the-data-of-my-team"
+      }
+    ]
   },
   {
     "id": "ccao-f-495",

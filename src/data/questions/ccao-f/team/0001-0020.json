@@ -149,7 +149,8 @@
       "n": 3,
       "explanationEn": "Ethical use rests on transparency where it matters and clear human accountability for what is published.\n\nWhy not the others: A review does not remove the question of disclosure; B misplaces accountability on the tool; D structures the work to dodge transparency rather than to meet it.",
       "notes": [
-        "Giải thích gốc ghi nhầm \"C\" ở phần \"Why not the others\"; đã sửa thành \"D\" (C là đáp án đúng)."
+        "Giải thích gốc ghi nhầm \"C\" ở phần \"Why not the others\"; đã sửa thành \"D\" (C là đáp án đúng).",
+        "2026-12-07: thêm link tài liệu chính thức (trường sources); không đổi đề, đáp án."
       ]
     },
     "cert": "CCAO-F",
@@ -201,6 +202,16 @@
     "trapTags": [
       "skip-governance",
       "plausible-but-unrelated"
+    ],
+    "sources": [
+      {
+        "title": "Usage Policy",
+        "url": "https://www.anthropic.com/legal/aup"
+      },
+      {
+        "title": "Writing an AI diligence statement",
+        "url": "https://academy.claude.com/tutorials/writing-an-ai-diligence-statement"
+      }
     ]
   },
   {
@@ -273,7 +284,10 @@
     "source": "team",
     "original": {
       "n": 5,
-      "explanationEn": "The Haiku, Sonnet, and Opus tiers are organized as a **trade-off**, not a ladder where the top rung is always the right one. **Haiku** is the fastest and most efficient of the three and is built for high-volume, cost-sensitive work such as summarization, classification, and routing. **Sonnet** is the balanced, everyday model that excels at well-scoped tasks across analysis, documents, and slides. Among these three tiers, **Opus** is the strongest, intended for complex and long-running work where reasoning depth matters more than speed. (Anthropic also offers other models beyond these three, but the selection logic described here is about choosing among Haiku, Sonnet, and Opus.) The useful mental model is to start from what the task requires and then take the least costly tier that meets it, because a deeper tier spends more waiting time and more usage on every single request.\n\nTwo signals decide most choices: *volume* and *consequence*. When a task runs across hundreds of items and each item has a clear right answer, the speed and efficiency of Haiku compound, and the extra reasoning of a deeper tier adds little. When a task is ambiguous, several constraints interact, or a subtle mistake would be expensive, Opus earns its cost. That second signal does not depend on volume at all, which is why a single important decision, such as a one-time recommendation that leadership will act on, can justify Opus even though it will never be repeated. Between those two ends sits the large middle of professional work, where Sonnet is a sound default.\n\nThe two incorrect approaches reflect common assumptions people make before they learn the tiers. Treating Haiku as an outdated model and moving its routine work to Sonnet ignores that Haiku is a current tier designed for a specific job, and that on well-structured work it typically returns usable output faster and with less usage. Preferring Opus for every customer-facing task confuses *who reads the output* with *how hard the task is*; short routine replies with a clear shape do not need the deepest of the three tiers, and defaulting to it slows the work and uses up a plan's allowance sooner. In the Claude chat interface, the model is chosen from the model menu beside the send button, and a change applies from the next response onward, so adjusting the tier mid-conversation when the nature of the work changes is easy.\n\nSee the product pages for [Claude Haiku](https://www.anthropic.com/claude/haiku), [Claude Sonnet](https://www.anthropic.com/claude/sonnet), and [Claude Opus](https://www.anthropic.com/claude/opus), and the Help Center article on how to [change the model, effort, and thinking settings](https://support.claude.com/en/articles/8664678-change-the-model-effort-and-thinking-settings)."
+      "explanationEn": "The Haiku, Sonnet, and Opus tiers are organized as a **trade-off**, not a ladder where the top rung is always the right one. **Haiku** is the fastest and most efficient of the three and is built for high-volume, cost-sensitive work such as summarization, classification, and routing. **Sonnet** is the balanced, everyday model that excels at well-scoped tasks across analysis, documents, and slides. Among these three tiers, **Opus** is the strongest, intended for complex and long-running work where reasoning depth matters more than speed. (Anthropic also offers other models beyond these three, but the selection logic described here is about choosing among Haiku, Sonnet, and Opus.) The useful mental model is to start from what the task requires and then take the least costly tier that meets it, because a deeper tier spends more waiting time and more usage on every single request.\n\nTwo signals decide most choices: *volume* and *consequence*. When a task runs across hundreds of items and each item has a clear right answer, the speed and efficiency of Haiku compound, and the extra reasoning of a deeper tier adds little. When a task is ambiguous, several constraints interact, or a subtle mistake would be expensive, Opus earns its cost. That second signal does not depend on volume at all, which is why a single important decision, such as a one-time recommendation that leadership will act on, can justify Opus even though it will never be repeated. Between those two ends sits the large middle of professional work, where Sonnet is a sound default.\n\nThe two incorrect approaches reflect common assumptions people make before they learn the tiers. Treating Haiku as an outdated model and moving its routine work to Sonnet ignores that Haiku is a current tier designed for a specific job, and that on well-structured work it typically returns usable output faster and with less usage. Preferring Opus for every customer-facing task confuses *who reads the output* with *how hard the task is*; short routine replies with a clear shape do not need the deepest of the three tiers, and defaulting to it slows the work and uses up a plan's allowance sooner. In the Claude chat interface, the model is chosen from the model menu beside the send button, and a change applies from the next response onward, so adjusting the tier mid-conversation when the nature of the work changes is easy.\n\nSee the product pages for [Claude Haiku](https://www.anthropic.com/claude/haiku), [Claude Sonnet](https://www.anthropic.com/claude/sonnet), and [Claude Opus](https://www.anthropic.com/claude/opus), and the Help Center article on how to [change the model, effort, and thinking settings](https://support.claude.com/en/articles/8664678-change-the-model-effort-and-thinking-settings).",
+      "notes": [
+        "2026-12-07: thêm link tài liệu chính thức (trường sources); không đổi đề, đáp án."
+      ]
     },
     "cert": "CCAO-F",
     "domain": "capability-selection",
@@ -329,6 +343,16 @@
     "trapTags": [
       "model-mismatch",
       "absolute-wording"
+    ],
+    "sources": [
+      {
+        "title": "Claude Platform documentation: Choosing the right model",
+        "url": "https://platform.claude.com/docs/en/about-claude/models/choosing-a-model"
+      },
+      {
+        "title": "Claude Platform documentation: Models overview",
+        "url": "https://platform.claude.com/docs/en/models/overview"
+      }
     ]
   },
   {
@@ -336,7 +360,10 @@
     "source": "team",
     "original": {
       "n": 6,
-      "explanationEn": "Correct options:\n\n**Explain the known limitations and the kinds of factual mistakes that staff should check in each update**\n\nCommunicating limitations helps staff use the drafts with realistic expectations. Relevant examples include unsupported delivery claims, missing conditions, and language that conflicts with the cooperative's supplier policy.\n\nThe message should connect each limitation with the corresponding review action. Staff can then check the draft against approved records instead of assuming fluency indicates that every detail is correct.\n\nThis transparency supports informed adoption without dismissing Claude's benefits. It works alongside a clear account of where the assistant contributes and where people retain responsibility for the final update.\n\n**Describe the drafting work Claude supports and identify the purchasing decisions and approvals people retain**\n\nAn accurate division of work tells staff how to use the integration. Claude can help transform approved facts into a draft while people retain decisions and approval responsibilities defined by the workflow.\n\nNaming those boundaries also makes handoffs actionable. The cooperative can specify who checks supplier commitments, who resolves uncertain facts, and who authorizes the message before it leaves the team.\n\nThe communication should reflect the actual implemented process. Pairing these responsibilities with the known limitations helps users understand both the value of assistance and the accountability that accompanies it.\n\nIncorrect options:\n\n**Present one strong demonstration update as the standard staff can expect** - A demonstration shows performance on one example. It does not establish reliability across different suppliers, incomplete records, or requests with unusual commitments, so presenting it as the expected standard overstates what staff will receive.\n\nPresent the demonstration as an illustration of the assistance, then explain the checks that remain. A favorable sample cannot set expectations for every later update.\n\n**Explain that Claude drafts from approved supplier records, so staff mainly need to check tone and formatting before sending** - Working from approved records helps, but Claude can still misstate a delivery date, drop a supplier condition, or add an unsupported claim. Limiting the review to tone and formatting leaves those factual errors unchecked.\n\nPurchasing staff need to know which facts and commitments they must verify. An accurate message sets expectations about both the drafting help and the review that stays with people.\n\n**Describe the workflow in general terms so staff focus on the expected time savings** - A general description that leads with time savings does not tell staff what Claude drafts, what information it uses, or who approves the result. Staff cannot infer a reliable division of responsibility from it.\n\nExplain the actual assistance and the review boundary. Users need to know when a generated supplier update requires correction or a purchasing decision before it is sent.\n\nReferences:\n\n[Claude Academy: The 4 Ds of AI Fluency, Behavioral Indicators](https://academy.claude.com/tutorials/the-4-ds-of-ai-fluency-behavioral-indicators)\n\n[Claude Academy: AI Fluency, Framework and foundations](https://academy.claude.com/courses/ai-fluency-framework-foundations)\n\n[Claude Help Center: Claude is providing incorrect or misleading responses. What's going on?](https://support.claude.com/en/articles/8525154-claude-is-providing-incorrect-or-misleading-responses-what-s-going-on)"
+      "explanationEn": "Correct options:\n\n**Explain the known limitations and the kinds of factual mistakes that staff should check in each update**\n\nCommunicating limitations helps staff use the drafts with realistic expectations. Relevant examples include unsupported delivery claims, missing conditions, and language that conflicts with the cooperative's supplier policy.\n\nThe message should connect each limitation with the corresponding review action. Staff can then check the draft against approved records instead of assuming fluency indicates that every detail is correct.\n\nThis transparency supports informed adoption without dismissing Claude's benefits. It works alongside a clear account of where the assistant contributes and where people retain responsibility for the final update.\n\n**Describe the drafting work Claude supports and identify the purchasing decisions and approvals people retain**\n\nAn accurate division of work tells staff how to use the integration. Claude can help transform approved facts into a draft while people retain decisions and approval responsibilities defined by the workflow.\n\nNaming those boundaries also makes handoffs actionable. The cooperative can specify who checks supplier commitments, who resolves uncertain facts, and who authorizes the message before it leaves the team.\n\nThe communication should reflect the actual implemented process. Pairing these responsibilities with the known limitations helps users understand both the value of assistance and the accountability that accompanies it.\n\nIncorrect options:\n\n**Present one strong demonstration update as the standard staff can expect** - A demonstration shows performance on one example. It does not establish reliability across different suppliers, incomplete records, or requests with unusual commitments, so presenting it as the expected standard overstates what staff will receive.\n\nPresent the demonstration as an illustration of the assistance, then explain the checks that remain. A favorable sample cannot set expectations for every later update.\n\n**Explain that Claude drafts from approved supplier records, so staff mainly need to check tone and formatting before sending** - Working from approved records helps, but Claude can still misstate a delivery date, drop a supplier condition, or add an unsupported claim. Limiting the review to tone and formatting leaves those factual errors unchecked.\n\nPurchasing staff need to know which facts and commitments they must verify. An accurate message sets expectations about both the drafting help and the review that stays with people.\n\n**Describe the workflow in general terms so staff focus on the expected time savings** - A general description that leads with time savings does not tell staff what Claude drafts, what information it uses, or who approves the result. Staff cannot infer a reliable division of responsibility from it.\n\nExplain the actual assistance and the review boundary. Users need to know when a generated supplier update requires correction or a purchasing decision before it is sent.\n\nReferences:\n\n[Claude Academy: The 4 Ds of AI Fluency, Behavioral Indicators](https://academy.claude.com/tutorials/the-4-ds-of-ai-fluency-behavioral-indicators)\n\n[Claude Academy: AI Fluency, Framework and foundations](https://academy.claude.com/courses/ai-fluency-framework-foundations)\n\n[Claude Help Center: Claude is providing incorrect or misleading responses. What's going on?](https://support.claude.com/en/articles/8525154-claude-is-providing-incorrect-or-misleading-responses-what-s-going-on)",
+      "notes": [
+        "2026-12-07: thêm link tài liệu chính thức (trường sources); không đổi đề, đáp án."
+      ]
     },
     "cert": "CCAO-F",
     "domain": "workflow-design",
@@ -398,6 +425,16 @@
     "trapTags": [
       "remove-human-review",
       "plausible-but-unrelated"
+    ],
+    "sources": [
+      {
+        "title": "A closer look at Delegation",
+        "url": "https://academy.claude.com/courses/ai-fluency-framework-foundations/a-closer-look-at-delegation"
+      },
+      {
+        "title": "Claude Academy: AI Fluency, Framework and foundations",
+        "url": "https://academy.claude.com/courses/ai-fluency-framework-foundations"
+      }
     ]
   },
   {
@@ -405,7 +442,10 @@
     "source": "team",
     "original": {
       "n": 7,
-      "explanationEn": "Correct option:\n\n**Consolidate all of the accepted feedback into one revised prompt, and regenerate the brief from that prompt**\n\nThe feedback is spread across eight rounds, so each revision attends mostly to the latest correction. Earlier fixes slip back because nothing restates them together.\n\nConsolidating all accepted feedback into one revised prompt gives Claude every requirement at once: the approved budget, the excluded segment, and each later fix. Regenerating from that prompt produces a brief that reflects all of them.\n\nThe consolidated prompt also becomes a reusable record of what was decided, which makes the next iteration easier to manage.\n\nIncorrect options:\n\n**Keep giving one correction per round, since each round of feedback will eventually cover every issue in the brief** - One correction per round is what is causing earlier fixes to slip. More rounds would continue the pattern rather than resolve it.\n\nIteration works best when accepted feedback accumulates in the prompt. Bring all of it together so nothing is lost. Repeating the same pattern will keep producing the same regression.\n\n**Turn on memory, so that Claude carries the earlier corrections forward into every later round of feedback on the brief** - Memory carries context across chats; it does not make Claude apply every earlier correction within this conversation. The problem is scattered feedback, not missing memory.\n\nPut the accepted feedback in one place, in the prompt, so Claude sees all of it together. The fix belongs in the prompt itself, where every requirement is visible together.\n\n**Start again from a blank chat with the original one-line request, since the conversation has become too long to fix** - Starting from the original one-line request throws away eight rounds of useful decisions. The new draft would repeat the original problems.\n\nA fresh start can help, but only if it carries the accepted feedback forward. Consolidate first, then regenerate. The useful decisions from eight rounds are worth keeping.\n\nReferences:\n\n[Claude: Prompt engineering best practices for 2026](https://claude.com/resources/articles/best-practices-for-prompt-engineering)\n\n[Claude Help Center: My prompt isn't giving me a helpful answer](https://support.claude.com/en/articles/7996857-my-prompt-isn-t-giving-me-a-helpful-answer)\n\n[Claude Platform documentation: Prompting best practices](https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices)"
+      "explanationEn": "Correct option:\n\n**Consolidate all of the accepted feedback into one revised prompt, and regenerate the brief from that prompt**\n\nThe feedback is spread across eight rounds, so each revision attends mostly to the latest correction. Earlier fixes slip back because nothing restates them together.\n\nConsolidating all accepted feedback into one revised prompt gives Claude every requirement at once: the approved budget, the excluded segment, and each later fix. Regenerating from that prompt produces a brief that reflects all of them.\n\nThe consolidated prompt also becomes a reusable record of what was decided, which makes the next iteration easier to manage.\n\nIncorrect options:\n\n**Keep giving one correction per round, since each round of feedback will eventually cover every issue in the brief** - One correction per round is what is causing earlier fixes to slip. More rounds would continue the pattern rather than resolve it.\n\nIteration works best when accepted feedback accumulates in the prompt. Bring all of it together so nothing is lost. Repeating the same pattern will keep producing the same regression.\n\n**Turn on memory, so that Claude carries the earlier corrections forward into every later round of feedback on the brief** - Memory carries context across chats; it does not make Claude apply every earlier correction within this conversation. The problem is scattered feedback, not missing memory.\n\nPut the accepted feedback in one place, in the prompt, so Claude sees all of it together. The fix belongs in the prompt itself, where every requirement is visible together.\n\n**Start again from a blank chat with the original one-line request, since the conversation has become too long to fix** - Starting from the original one-line request throws away eight rounds of useful decisions. The new draft would repeat the original problems.\n\nA fresh start can help, but only if it carries the accepted feedback forward. Consolidate first, then regenerate. The useful decisions from eight rounds are worth keeping.\n\nReferences:\n\n[Claude: Prompt engineering best practices for 2026](https://claude.com/resources/articles/best-practices-for-prompt-engineering)\n\n[Claude Help Center: My prompt isn't giving me a helpful answer](https://support.claude.com/en/articles/7996857-my-prompt-isn-t-giving-me-a-helpful-answer)\n\n[Claude Platform documentation: Prompting best practices](https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices)",
+      "notes": [
+        "2026-12-07: thêm link tài liệu chính thức (trường sources); không đổi đề, đáp án."
+      ]
     },
     "cert": "CCAO-F",
     "domain": "task-prompting",
@@ -457,6 +497,16 @@
       "partial-fix",
       "wrong-feature",
       "change-everything"
+    ],
+    "sources": [
+      {
+        "title": "My prompt isn't giving me a helpful answer",
+        "url": "https://support.claude.com/en/articles/7996857-my-prompt-isn-t-giving-me-a-helpful-answer"
+      },
+      {
+        "title": "Claude Platform documentation: Prompting best practices",
+        "url": "https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices"
+      }
     ]
   },
   {
@@ -464,7 +514,10 @@
     "source": "team",
     "original": {
       "n": 8,
-      "explanationEn": "Claude Projects give a recurring, decomposed workflow a durable home. **Project instructions** are applied to every chat inside the Project, which makes them the right place for a standard step sequence the team wants followed each time, such as extract the figures, check them, then draft the summary. Writing the steps there once means nobody has to re-explain the workflow in each new conversation, and the decomposition stays consistent from month to month. **Project knowledge** also applies across chats, but it carries content rather than process; whatever is saved there becomes available to every chat, which is exactly why it is the wrong place for monthly results that must not influence the next month's analysis.\n\nRunning each month in its own chat fits the second requirement because, by default, ordinary conversation context is not shared between chats in a Project unless it is added to the knowledge base. A new chat therefore starts from the Project's instructions and knowledge rather than from last month's back-and-forth. The team should note two caveats: this separation holds only if they avoid saving monthly data into Project knowledge, and features such as memory or searching past chats can bring earlier conversations back into play unless those settings are managed. See [How can I create and manage Projects?](https://support.claude.com/en/articles/9519177-how-can-i-create-and-manage-projects) for how instructions, knowledge, and chat context behave.\n\nThe Thinking setting is a different kind of tool. It lets Claude spend more time planning and breaking down a problem before answering, which can help on genuinely complex work, but it does not encode the team's agreed sequence of steps. Clear, explicit decomposition in the prompt or instructions still decides what Claude actually does; see [Change the model, effort, and thinking settings](https://support.claude.com/en/articles/8664678-change-the-model-effort-and-thinking-settings)."
+      "explanationEn": "Claude Projects give a recurring, decomposed workflow a durable home. **Project instructions** are applied to every chat inside the Project, which makes them the right place for a standard step sequence the team wants followed each time, such as extract the figures, check them, then draft the summary. Writing the steps there once means nobody has to re-explain the workflow in each new conversation, and the decomposition stays consistent from month to month. **Project knowledge** also applies across chats, but it carries content rather than process; whatever is saved there becomes available to every chat, which is exactly why it is the wrong place for monthly results that must not influence the next month's analysis.\n\nRunning each month in its own chat fits the second requirement because, by default, ordinary conversation context is not shared between chats in a Project unless it is added to the knowledge base. A new chat therefore starts from the Project's instructions and knowledge rather than from last month's back-and-forth. The team should note two caveats: this separation holds only if they avoid saving monthly data into Project knowledge, and features such as memory or searching past chats can bring earlier conversations back into play unless those settings are managed. See [How can I create and manage Projects?](https://support.claude.com/en/articles/9519177-how-can-i-create-and-manage-projects) for how instructions, knowledge, and chat context behave.\n\nThe Thinking setting is a different kind of tool. It lets Claude spend more time planning and breaking down a problem before answering, which can help on genuinely complex work, but it does not encode the team's agreed sequence of steps. Clear, explicit decomposition in the prompt or instructions still decides what Claude actually does; see [Change the model, effort, and thinking settings](https://support.claude.com/en/articles/8664678-change-the-model-effort-and-thinking-settings).",
+      "notes": [
+        "2026-12-07: thêm link tài liệu chính thức (trường sources); không đổi đề, đáp án."
+      ]
     },
     "cert": "CCAO-F",
     "domain": "config-knowledge",
@@ -520,6 +573,16 @@
     "trapTags": [
       "wrong-feature",
       "plausible-but-unrelated"
+    ],
+    "sources": [
+      {
+        "title": "How can I create and manage projects?",
+        "url": "https://support.claude.com/en/articles/9519177-how-can-i-create-and-manage-projects"
+      },
+      {
+        "title": "Use Claude's chat search and memory to build on previous context",
+        "url": "https://support.claude.com/en/articles/11817273-use-claude-s-chat-search-and-memory-to-build-on-previous-context"
+      }
     ]
   },
   {
@@ -527,7 +590,10 @@
     "source": "team",
     "original": {
       "n": 9,
-      "explanationEn": "The task has four separate needs, and each one matches a different Claude capability. The late-fee schedule is reference material that stays the same, so it belongs in a **Project**'s knowledge, where every chat in that Project can use it without a new upload. The rules for how to do the comparison are standing instructions for the same Project. Each building's total must be exact, so the totals should come from **code-executed analysis**, where Claude writes and runs code on the uploaded ledger instead of predicting the numbers as text. The standard layout is a repeatable procedure, which is what a **Skill** is for, and the company has already approved one.\n\nSkills are not stored inside a Project. They are available in any conversation, and Claude loads the relevant one when the task calls for it, so the approved Skill also works in chats inside the new Project. A Skill reduces variation in format, but it does not remove the need for review. The analyst should still read each report before it goes to owners. She also still uploads the new ledger export each month, because that file is the only part that changes.\n\nThe other setups each miss one need. A Project without code-executed analysis removes the repeated pasting, but totals written directly in a reply can contain small arithmetic errors, and a hand check of a few buildings will not find an error in a building she did not check. Opus at a higher effort level gives more thorough reasoning, but it is slower and uses more of her usage allowance. This task is routine, and a stronger model does not turn a predicted total into a computed one or stop the monthly re-pasting. Memory carries facts such as preferences and role context between chats; a full reference document belongs in Project knowledge. Research runs many searches across the web and connected tools to investigate a question, so it does not suit a calculation on one uploaded file.\n\nA useful way to choose a setup is to ask four questions about the task. What reference material repeats? What rules repeat? What procedure repeats? Which results must be computed and not only look correct? The answers point to Project knowledge, Project instructions, a Skill, and code-executed analysis.\n\nFurther reading: [How can I create and manage projects?](https://support.claude.com/en/articles/9519177-how-can-i-create-and-manage-projects), [What are skills?](https://support.claude.com/en/articles/12512176-what-are-skills), [Create and edit files with Claude](https://support.claude.com/en/articles/12111783-create-and-edit-files-with-claude), [Use research on Claude](https://support.claude.com/en/articles/11088861-use-research-on-claude), and [Change the model, effort, and thinking settings](https://support.claude.com/en/articles/8664678-change-the-model-effort-and-thinking-settings)."
+      "explanationEn": "The task has four separate needs, and each one matches a different Claude capability. The late-fee schedule is reference material that stays the same, so it belongs in a **Project**'s knowledge, where every chat in that Project can use it without a new upload. The rules for how to do the comparison are standing instructions for the same Project. Each building's total must be exact, so the totals should come from **code-executed analysis**, where Claude writes and runs code on the uploaded ledger instead of predicting the numbers as text. The standard layout is a repeatable procedure, which is what a **Skill** is for, and the company has already approved one.\n\nSkills are not stored inside a Project. They are available in any conversation, and Claude loads the relevant one when the task calls for it, so the approved Skill also works in chats inside the new Project. A Skill reduces variation in format, but it does not remove the need for review. The analyst should still read each report before it goes to owners. She also still uploads the new ledger export each month, because that file is the only part that changes.\n\nThe other setups each miss one need. A Project without code-executed analysis removes the repeated pasting, but totals written directly in a reply can contain small arithmetic errors, and a hand check of a few buildings will not find an error in a building she did not check. Opus at a higher effort level gives more thorough reasoning, but it is slower and uses more of her usage allowance. This task is routine, and a stronger model does not turn a predicted total into a computed one or stop the monthly re-pasting. Memory carries facts such as preferences and role context between chats; a full reference document belongs in Project knowledge. Research runs many searches across the web and connected tools to investigate a question, so it does not suit a calculation on one uploaded file.\n\nA useful way to choose a setup is to ask four questions about the task. What reference material repeats? What rules repeat? What procedure repeats? Which results must be computed and not only look correct? The answers point to Project knowledge, Project instructions, a Skill, and code-executed analysis.\n\nFurther reading: [How can I create and manage projects?](https://support.claude.com/en/articles/9519177-how-can-i-create-and-manage-projects), [What are skills?](https://support.claude.com/en/articles/12512176-what-are-skills), [Create and edit files with Claude](https://support.claude.com/en/articles/12111783-create-and-edit-files-with-claude), [Use research on Claude](https://support.claude.com/en/articles/11088861-use-research-on-claude), and [Change the model, effort, and thinking settings](https://support.claude.com/en/articles/8664678-change-the-model-effort-and-thinking-settings).",
+      "notes": [
+        "2026-12-07: thêm link tài liệu chính thức (trường sources); không đổi đề, đáp án."
+      ]
     },
     "cert": "CCAO-F",
     "domain": "capability-selection",
@@ -579,6 +645,16 @@
       "partial-fix",
       "wrong-feature",
       "model-mismatch"
+    ],
+    "sources": [
+      {
+        "title": "Create and edit files with Claude",
+        "url": "https://support.claude.com/en/articles/12111783-create-and-edit-files-with-claude"
+      },
+      {
+        "title": "Upload files to Claude",
+        "url": "https://support.claude.com/en/articles/8241126-upload-files-to-claude"
+      }
     ]
   },
   {

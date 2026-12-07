@@ -163,7 +163,8 @@
       "n": 548,
       "explanationEn": "Understand the data and the impact first, then test against policy, then decide, then record.\n\nWhy not the others: B writes up an outcome that has not yet been decided; C compares the proposal with policy before knowing what data is involved; D approves or declines before the policy comparison.",
       "notes": [
-        "Giải thích gốc gắn nhầm chữ cái ở phần \"Why not the others\" (A (đáp án đúng) bị gán lý do của B, C lý do của D, D lý do của C, và B không được nhắc); đã sửa thành B: ghi lại kết quả chưa quyết định, C: so chính sách trước khi biết dữ liệu, D: quyết định trước khi so chính sách. Đáp án đúng A giữ nguyên."
+        "Giải thích gốc gắn nhầm chữ cái ở phần \"Why not the others\" (A (đáp án đúng) bị gán lý do của B, C lý do của D, D lý do của C, và B không được nhắc); đã sửa thành B: ghi lại kết quả chưa quyết định, C: so chính sách trước khi biết dữ liệu, D: quyết định trước khi so chính sách. Đáp án đúng A giữ nguyên.",
+        "2026-12-07: thêm link tài liệu chính thức (trường sources); không đổi đề, đáp án."
       ]
     },
     "cert": "CCAO-F",
@@ -232,7 +233,16 @@
     "trapTags": [
       "skip-governance"
     ],
-    "sources": []
+    "sources": [
+      {
+        "title": "Claude Help Center: Who can view my conversations when I input sensitive data?",
+        "url": "https://support.claude.com/en/articles/8325621-i-would-like-to-input-sensitive-data-into-my-chats-with-claude-who-can-view-my-conversations"
+      },
+      {
+        "title": "Claude Help Center: Who owns and manages the data of my team?",
+        "url": "https://support.claude.com/en/articles/9265372-who-owns-and-manages-the-data-of-my-team"
+      }
+    ]
   },
   {
     "id": "ccao-f-549",

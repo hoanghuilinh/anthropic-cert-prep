@@ -954,7 +954,8 @@
       "n": 258,
       "explanationEn": "Diagnosis before treatment: name the gap, find its cause in the prompt, change one thing, re-test on the same inputs, then decide.\n\nWhy not the others: A inspects the prompt before the gap has been named; B changes the prompt before checking whether it is the cause; C re-runs before anything has been changed. How did you go? If this helped your CCAO-F preparation, share it with someone else who’s preparing.",
       "notes": [
-        "Giải thích gốc gắn nhầm chữ cái ở phần \"Why not the others\" (lý do bị lệch vòng giữa A, B, C); đã sửa thành A xem prompt trước khi gọi tên khoảng chênh, B sửa prompt trước khi kiểm tra nguyên nhân, C chạy lại trước khi thay đổi. Đáp án đúng D giữ nguyên."
+        "Giải thích gốc gắn nhầm chữ cái ở phần \"Why not the others\" (lý do bị lệch vòng giữa A, B, C); đã sửa thành A xem prompt trước khi gọi tên khoảng chênh, B sửa prompt trước khi kiểm tra nguyên nhân, C chạy lại trước khi thay đổi. Đáp án đúng D giữ nguyên.",
+        "2026-12-07: thêm link tài liệu chính thức (trường sources); không đổi đề, đáp án."
       ]
     },
     "cert": "CCAO-F",
@@ -1023,7 +1024,16 @@
     "trapTags": [
       "change-everything"
     ],
-    "sources": []
+    "sources": [
+      {
+        "title": "My prompt isn't giving me a helpful answer",
+        "url": "https://support.claude.com/en/articles/7996857-my-prompt-isn-t-giving-me-a-helpful-answer"
+      },
+      {
+        "title": "Claude Platform documentation: Prompting best practices",
+        "url": "https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices"
+      }
+    ]
   },
   {
     "id": "ccao-f-259",

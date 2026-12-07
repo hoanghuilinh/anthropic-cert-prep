@@ -6,7 +6,8 @@
       "n": 771,
       "explanationEn": "Good iteration keeps what worked and names exactly what must change. Both gaps (tone and the missing budget) are specific, so the follow-up should address both specifically.\n\nWhy not the others: A gives Claude nothing to act on; C asks for diagnosis when the officer already knows what needs to change; D discards the accurate content and still does not mention the budget.",
       "notes": [
-        "Giải thích gốc gắn nhầm chữ cái ở phần \"Why not the others\" (ghi \"B discards the accurate content\" trong khi B là đáp án đúng; nhận xét đó thuộc D); đã sửa thành A, C, D. Đáp án đúng B giữ nguyên."
+        "Giải thích gốc gắn nhầm chữ cái ở phần \"Why not the others\" (ghi \"B discards the accurate content\" trong khi B là đáp án đúng; nhận xét đó thuộc D); đã sửa thành A, C, D. Đáp án đúng B giữ nguyên.",
+        "2026-12-07: thêm link tài liệu chính thức (trường sources); không đổi đề, đáp án."
       ]
     },
     "cert": "CCAO-F",
@@ -59,7 +60,16 @@
       "change-everything",
       "partial-fix"
     ],
-    "sources": []
+    "sources": [
+      {
+        "title": "My prompt isn't giving me a helpful answer",
+        "url": "https://support.claude.com/en/articles/7996857-my-prompt-isn-t-giving-me-a-helpful-answer"
+      },
+      {
+        "title": "Claude Platform documentation: Prompting best practices",
+        "url": "https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices"
+      }
+    ]
   },
   {
     "id": "ccao-f-772",
@@ -743,7 +753,8 @@
       "n": 781,
       "explanationEn": "Audience first, then strip what the audience must not see, then rewrite, then verify, then approve. Removing internal content before the rewrite stops it leaking into the new draft.\n\nWhy not the others: A rewrites before internal content is removed, so it may be carried into the article; B sends for approval before the accuracy check; C checks accuracy before there is a rewrite to check.",
       "notes": [
-        "Giải thích gốc gắn nhầm chữ cái ở phần \"Why not the others\" (ghi C, D trong khi đáp án đúng là D; nhận xét \"sends for approval before the accuracy check\" thuộc B, \"checks accuracy before there is a rewrite\" thuộc C); đã sửa thành A, B, C. Đáp án đúng D giữ nguyên."
+        "Giải thích gốc gắn nhầm chữ cái ở phần \"Why not the others\" (ghi C, D trong khi đáp án đúng là D; nhận xét \"sends for approval before the accuracy check\" thuộc B, \"checks accuracy before there is a rewrite\" thuộc C); đã sửa thành A, B, C. Đáp án đúng D giữ nguyên.",
+        "2026-12-07: thêm link tài liệu chính thức (trường sources); không đổi đề, đáp án."
       ]
     },
     "cert": "CCAO-F",
@@ -813,7 +824,16 @@
       "skip-governance",
       "partial-fix"
     ],
-    "sources": []
+    "sources": [
+      {
+        "title": "Claude Platform documentation: Prompting best practices",
+        "url": "https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices"
+      },
+      {
+        "title": "Introduction to prompt design",
+        "url": "https://support.claude.com/en/articles/7996853-introduction-to-prompt-design"
+      }
+    ]
   },
   {
     "id": "ccao-f-782",

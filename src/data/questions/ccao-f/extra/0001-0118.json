@@ -55,6 +55,16 @@
     "trapTags": [
       "misread-constraint",
       "plausible-but-unrelated"
+    ],
+    "sources": [
+      {
+        "title": "Claude Help Center: Who can view my conversations when I input sensitive data?",
+        "url": "https://support.claude.com/en/articles/8325621-i-would-like-to-input-sensitive-data-into-my-chats-with-claude-who-can-view-my-conversations"
+      },
+      {
+        "title": "Claude Help Center: Who owns and manages the data of my team?",
+        "url": "https://support.claude.com/en/articles/9265372-who-owns-and-manages-the-data-of-my-team"
+      }
     ]
   },
   {
@@ -113,6 +123,16 @@
     "trapTags": [
       "skip-governance",
       "partial-fix"
+    ],
+    "sources": [
+      {
+        "title": "A closer look at Delegation",
+        "url": "https://academy.claude.com/courses/ai-fluency-framework-foundations/a-closer-look-at-delegation"
+      },
+      {
+        "title": "Claude Academy: AI Fluency, Framework and foundations",
+        "url": "https://academy.claude.com/courses/ai-fluency-framework-foundations"
+      }
     ]
   },
   {
@@ -182,6 +202,16 @@
     "trapTags": [
       "misread-constraint",
       "plausible-but-unrelated"
+    ],
+    "sources": [
+      {
+        "title": "Claude Platform documentation: Prompting best practices",
+        "url": "https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices"
+      },
+      {
+        "title": "Introduction to prompt design",
+        "url": "https://support.claude.com/en/articles/7996853-introduction-to-prompt-design"
+      }
     ]
   },
   {
@@ -239,6 +269,16 @@
     "lessonRef": "features/connectors",
     "trapTags": [
       "skip-governance"
+    ],
+    "sources": [
+      {
+        "title": "Use connectors to extend Claude's capabilities",
+        "url": "https://support.claude.com/en/articles/11176164-use-connectors-to-extend-claude-s-capabilities"
+      },
+      {
+        "title": "Claude Help Center: Manage Claude's tool access",
+        "url": "https://support.claude.com/en/articles/13730515-manage-claude-s-tool-access"
+      }
     ]
   },
   {
@@ -296,6 +336,16 @@
     "lessonRef": "ai-fluency/delegation",
     "trapTags": [
       "remove-human-review"
+    ],
+    "sources": [
+      {
+        "title": "A closer look at Delegation",
+        "url": "https://academy.claude.com/courses/ai-fluency-framework-foundations/a-closer-look-at-delegation"
+      },
+      {
+        "title": "Claude Academy: AI Fluency, Framework and foundations",
+        "url": "https://academy.claude.com/courses/ai-fluency-framework-foundations"
+      }
     ]
   },
   {
@@ -370,6 +420,16 @@
         "en": "Examine the content for unsupported generalizations, fairness concerns, and accuracy issues.",
         "vi": "Kiểm tra nội dung về khái quát hoá thiếu căn cứ, công bằng và độ chính xác."
       }
+    ],
+    "sources": [
+      {
+        "title": "Usage Policy",
+        "url": "https://www.anthropic.com/legal/aup"
+      },
+      {
+        "title": "Claude Academy: The 4 Ds of AI Fluency, Behavioral Indicators",
+        "url": "https://academy.claude.com/tutorials/the-4-ds-of-ai-fluency-behavioral-indicators"
+      }
     ]
   },
   {
@@ -428,6 +488,16 @@
     "trapTags": [
       "partial-fix",
       "plausible-but-unrelated"
+    ],
+    "sources": [
+      {
+        "title": "Claude Platform documentation: Prompting best practices",
+        "url": "https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices"
+      },
+      {
+        "title": "Introduction to prompt design",
+        "url": "https://support.claude.com/en/articles/7996853-introduction-to-prompt-design"
+      }
     ]
   },
   {
@@ -486,6 +556,16 @@
     "trapTags": [
       "model-mismatch",
       "absolute-wording"
+    ],
+    "sources": [
+      {
+        "title": "Claude Platform documentation: Choosing the right model",
+        "url": "https://platform.claude.com/docs/en/about-claude/models/choosing-a-model"
+      },
+      {
+        "title": "Claude Platform documentation: Models overview",
+        "url": "https://platform.claude.com/docs/en/models/overview"
+      }
     ]
   },
   {
@@ -543,6 +623,16 @@
     "lessonRef": "projects-skills/what-are-projects",
     "trapTags": [
       "partial-fix"
+    ],
+    "sources": [
+      {
+        "title": "What are Projects?",
+        "url": "https://support.claude.com/en/articles/9517075-what-are-projects"
+      },
+      {
+        "title": "How can I create and manage projects?",
+        "url": "https://support.claude.com/en/articles/9519177-how-can-i-create-and-manage-projects"
+      }
     ]
   },
   {
@@ -601,6 +691,16 @@
     "trapTags": [
       "wrong-feature",
       "partial-fix"
+    ],
+    "sources": [
+      {
+        "title": "Create and edit files with Claude",
+        "url": "https://support.claude.com/en/articles/12111783-create-and-edit-files-with-claude"
+      },
+      {
+        "title": "Upload files to Claude",
+        "url": "https://support.claude.com/en/articles/8241126-upload-files-to-claude"
+      }
     ]
   },
   {
@@ -675,6 +775,16 @@
         "en": "Add the supporting facts and constraints relevant to the task.",
         "vi": "Thêm dữ kiện và ràng buộc liên quan."
       }
+    ],
+    "sources": [
+      {
+        "title": "Claude Platform documentation: Prompting best practices",
+        "url": "https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices"
+      },
+      {
+        "title": "Introduction to prompt design",
+        "url": "https://support.claude.com/en/articles/7996853-introduction-to-prompt-design"
+      }
     ]
   },
   {
@@ -732,6 +842,16 @@
     "lessonRef": "prompting/structure-and-format",
     "trapTags": [
       "plausible-but-unrelated"
+    ],
+    "sources": [
+      {
+        "title": "Claude Platform documentation: Prompting best practices",
+        "url": "https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices"
+      },
+      {
+        "title": "Introduction to prompt design",
+        "url": "https://support.claude.com/en/articles/7996853-introduction-to-prompt-design"
+      }
     ]
   },
   {
@@ -804,6 +924,16 @@
     "trapTags": [
       "skip-governance",
       "remove-human-review"
+    ],
+    "sources": [
+      {
+        "title": "Usage Policy",
+        "url": "https://www.anthropic.com/legal/aup"
+      },
+      {
+        "title": "Claude Help Center: Who owns and manages the data of my team?",
+        "url": "https://support.claude.com/en/articles/9265372-who-owns-and-manages-the-data-of-my-team"
+      }
     ]
   },
   {
@@ -862,6 +992,16 @@
     "trapTags": [
       "wrong-layer",
       "partial-fix"
+    ],
+    "sources": [
+      {
+        "title": "How can I create and manage projects?",
+        "url": "https://support.claude.com/en/articles/9519177-how-can-i-create-and-manage-projects"
+      },
+      {
+        "title": "Use Claude's chat search and memory to build on previous context",
+        "url": "https://support.claude.com/en/articles/11817273-use-claude-s-chat-search-and-memory-to-build-on-previous-context"
+      }
     ]
   },
   {
@@ -919,6 +1059,16 @@
     "lessonRef": "prompting/audience-and-context",
     "trapTags": [
       "partial-fix"
+    ],
+    "sources": [
+      {
+        "title": "Claude Platform documentation: Prompting best practices",
+        "url": "https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices"
+      },
+      {
+        "title": "Introduction to prompt design",
+        "url": "https://support.claude.com/en/articles/7996853-introduction-to-prompt-design"
+      }
     ]
   },
   {
@@ -977,6 +1127,16 @@
     "trapTags": [
       "partial-fix",
       "plausible-but-unrelated"
+    ],
+    "sources": [
+      {
+        "title": "Claude is providing incorrect or misleading responses",
+        "url": "https://support.claude.com/en/articles/8525154-claude-is-providing-incorrect-or-misleading-responses-what-s-going-on"
+      },
+      {
+        "title": "Claude Platform documentation: Reduce hallucinations",
+        "url": "https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/reduce-hallucinations"
+      }
     ]
   },
   {
@@ -1035,6 +1195,16 @@
     "trapTags": [
       "partial-fix",
       "ai-self-check"
+    ],
+    "sources": [
+      {
+        "title": "Claude is providing incorrect or misleading responses",
+        "url": "https://support.claude.com/en/articles/8525154-claude-is-providing-incorrect-or-misleading-responses-what-s-going-on"
+      },
+      {
+        "title": "Claude Platform documentation: Reduce hallucinations",
+        "url": "https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/reduce-hallucinations"
+      }
     ]
   },
   {
@@ -1104,6 +1274,16 @@
     "trapTags": [
       "skip-governance",
       "plausible-but-unrelated"
+    ],
+    "sources": [
+      {
+        "title": "Use connectors to extend Claude's capabilities",
+        "url": "https://support.claude.com/en/articles/11176164-use-connectors-to-extend-claude-s-capabilities"
+      },
+      {
+        "title": "Claude Help Center: Manage Claude's tool access",
+        "url": "https://support.claude.com/en/articles/13730515-manage-claude-s-tool-access"
+      }
     ]
   },
   {
@@ -1173,6 +1353,16 @@
     "trapTags": [
       "skip-governance",
       "plausible-but-unrelated"
+    ],
+    "sources": [
+      {
+        "title": "What are Skills?",
+        "url": "https://support.claude.com/en/articles/12512176-what-are-skills"
+      },
+      {
+        "title": "Use Skills in Claude",
+        "url": "https://support.claude.com/en/articles/12512180-use-skills-in-claude"
+      }
     ]
   },
   {
@@ -1230,6 +1420,16 @@
     "lessonRef": "projects-skills/memory-and-incognito",
     "trapTags": [
       "wrong-feature"
+    ],
+    "sources": [
+      {
+        "title": "Claude Help Center: Import and export your memory from Claude",
+        "url": "https://support.claude.com/en/articles/12123587-import-and-export-your-memory-from-claude"
+      },
+      {
+        "title": "Use Claude's chat search and memory to build on previous context",
+        "url": "https://support.claude.com/en/articles/11817273-use-claude-s-chat-search-and-memory-to-build-on-previous-context"
+      }
     ]
   },
   {
@@ -1287,6 +1487,16 @@
     "lessonRef": "features/artifacts",
     "trapTags": [
       "wrong-feature"
+    ],
+    "sources": [
+      {
+        "title": "Claude Help Center: What are artifacts and how do I use them?",
+        "url": "https://support.claude.com/en/articles/17153992-what-are-artifacts-and-how-do-i-use-them"
+      },
+      {
+        "title": "Create and edit files with Claude",
+        "url": "https://support.claude.com/en/articles/12111783-create-and-edit-files-with-claude"
+      }
     ]
   },
   {
@@ -1361,6 +1571,16 @@
         "en": "Pilot the change with a small group and measure the effect against the prior baseline.",
         "vi": "Pilot với nhóm nhỏ và đo so với baseline."
       }
+    ],
+    "sources": [
+      {
+        "title": "A closer look at Delegation",
+        "url": "https://academy.claude.com/courses/ai-fluency-framework-foundations/a-closer-look-at-delegation"
+      },
+      {
+        "title": "Claude Academy: AI Fluency, Framework and foundations",
+        "url": "https://academy.claude.com/courses/ai-fluency-framework-foundations"
+      }
     ]
   },
   {
@@ -1419,6 +1639,16 @@
     "trapTags": [
       "partial-fix",
       "plausible-but-unrelated"
+    ],
+    "sources": [
+      {
+        "title": "Claude Help Center: Who can view my conversations when I input sensitive data?",
+        "url": "https://support.claude.com/en/articles/8325621-i-would-like-to-input-sensitive-data-into-my-chats-with-claude-who-can-view-my-conversations"
+      },
+      {
+        "title": "Claude Help Center: Who owns and manages the data of my team?",
+        "url": "https://support.claude.com/en/articles/9265372-who-owns-and-manages-the-data-of-my-team"
+      }
     ]
   },
   {
@@ -1477,6 +1707,16 @@
     "trapTags": [
       "remove-human-review",
       "excessive-review"
+    ],
+    "sources": [
+      {
+        "title": "Usage Policy",
+        "url": "https://www.anthropic.com/legal/aup"
+      },
+      {
+        "title": "Claude Academy: The 4 Ds of AI Fluency, Behavioral Indicators",
+        "url": "https://academy.claude.com/tutorials/the-4-ds-of-ai-fluency-behavioral-indicators"
+      }
     ]
   },
   {
@@ -1551,6 +1791,16 @@
         "en": "Confirm the new chat is on-task before continuing the work.",
         "vi": "Kiểm tra chat mới đúng hướng trước khi làm tiếp."
       }
+    ],
+    "sources": [
+      {
+        "title": "Usage limit best practices",
+        "url": "https://support.claude.com/en/articles/9797557-usage-limit-best-practices"
+      },
+      {
+        "title": "Claude Platform documentation: Context windows",
+        "url": "https://platform.claude.com/docs/en/build-with-claude/context-windows"
+      }
     ]
   },
   {
@@ -1609,6 +1859,16 @@
     "trapTags": [
       "change-everything",
       "overengineering"
+    ],
+    "sources": [
+      {
+        "title": "My prompt isn't giving me a helpful answer",
+        "url": "https://support.claude.com/en/articles/7996857-my-prompt-isn-t-giving-me-a-helpful-answer"
+      },
+      {
+        "title": "Claude Platform documentation: Prompting best practices",
+        "url": "https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices"
+      }
     ]
   },
   {
@@ -1678,6 +1938,16 @@
     "trapTags": [
       "change-everything",
       "partial-fix"
+    ],
+    "sources": [
+      {
+        "title": "Use Claude's chat search and memory to build on previous context",
+        "url": "https://support.claude.com/en/articles/11817273-use-claude-s-chat-search-and-memory-to-build-on-previous-context"
+      },
+      {
+        "title": "Use incognito chats",
+        "url": "https://support.claude.com/en/articles/12260368-use-incognito-chats"
+      }
     ]
   },
   {
@@ -1736,6 +2006,16 @@
     "trapTags": [
       "misread-constraint",
       "plausible-but-unrelated"
+    ],
+    "sources": [
+      {
+        "title": "Anthropic research: Evaluating and mitigating discrimination in language model decisions",
+        "url": "https://www.anthropic.com/research/evaluating-and-mitigating-discrimination-in-language-model-decisions"
+      },
+      {
+        "title": "Usage Policy",
+        "url": "https://www.anthropic.com/legal/aup"
+      }
     ]
   },
   {
@@ -1793,6 +2073,16 @@
     "lessonRef": "responsible-use/human-oversight",
     "trapTags": [
       "plausible-but-unrelated"
+    ],
+    "sources": [
+      {
+        "title": "Usage Policy",
+        "url": "https://www.anthropic.com/legal/aup"
+      },
+      {
+        "title": "Claude Academy: The 4 Ds of AI Fluency, Behavioral Indicators",
+        "url": "https://academy.claude.com/tutorials/the-4-ds-of-ai-fluency-behavioral-indicators"
+      }
     ]
   },
   {
@@ -1851,6 +2141,16 @@
     "trapTags": [
       "remove-human-review",
       "ai-self-check"
+    ],
+    "sources": [
+      {
+        "title": "A closer look at Delegation",
+        "url": "https://academy.claude.com/courses/ai-fluency-framework-foundations/a-closer-look-at-delegation"
+      },
+      {
+        "title": "Claude Academy: AI Fluency, Framework and foundations",
+        "url": "https://academy.claude.com/courses/ai-fluency-framework-foundations"
+      }
     ]
   },
   {
@@ -1919,6 +2219,16 @@
     "lessonRef": "prompting/brainstorming",
     "trapTags": [
       "misread-constraint"
+    ],
+    "sources": [
+      {
+        "title": "Claude Platform documentation: Prompting best practices",
+        "url": "https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices"
+      },
+      {
+        "title": "Claude: Prompt engineering best practices for 2026",
+        "url": "https://claude.com/resources/articles/best-practices-for-prompt-engineering"
+      }
     ]
   },
   {
@@ -1977,6 +2287,16 @@
     "trapTags": [
       "plausible-but-unrelated",
       "partial-fix"
+    ],
+    "sources": [
+      {
+        "title": "Claude is providing incorrect or misleading responses",
+        "url": "https://support.claude.com/en/articles/8525154-claude-is-providing-incorrect-or-misleading-responses-what-s-going-on"
+      },
+      {
+        "title": "Claude Platform documentation: Reduce hallucinations",
+        "url": "https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/reduce-hallucinations"
+      }
     ]
   },
   {
@@ -2035,6 +2355,16 @@
     "trapTags": [
       "ai-self-check",
       "remove-human-review"
+    ],
+    "sources": [
+      {
+        "title": "Writing an AI diligence statement",
+        "url": "https://academy.claude.com/tutorials/writing-an-ai-diligence-statement"
+      },
+      {
+        "title": "Claude Academy: The 4 Ds of AI Fluency, Behavioral Indicators",
+        "url": "https://academy.claude.com/tutorials/the-4-ds-of-ai-fluency-behavioral-indicators"
+      }
     ]
   },
   {
@@ -2093,6 +2423,16 @@
     "trapTags": [
       "overengineering",
       "change-everything"
+    ],
+    "sources": [
+      {
+        "title": "Claude Platform documentation: Prompting best practices",
+        "url": "https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices"
+      },
+      {
+        "title": "My prompt isn't giving me a helpful answer",
+        "url": "https://support.claude.com/en/articles/7996857-my-prompt-isn-t-giving-me-a-helpful-answer"
+      }
     ]
   },
   {
@@ -2167,6 +2507,16 @@
         "en": "Assess the output's accuracy, completeness, and any unverified claims.",
         "vi": "Đánh giá độ chính xác, đầy đủ và các khẳng định chưa kiểm chứng."
       }
+    ],
+    "sources": [
+      {
+        "title": "Usage Policy",
+        "url": "https://www.anthropic.com/legal/aup"
+      },
+      {
+        "title": "Claude Academy: The 4 Ds of AI Fluency, Behavioral Indicators",
+        "url": "https://academy.claude.com/tutorials/the-4-ds-of-ai-fluency-behavioral-indicators"
+      }
     ]
   },
   {
@@ -2225,6 +2575,16 @@
     "trapTags": [
       "partial-fix",
       "overengineering"
+    ],
+    "sources": [
+      {
+        "title": "Claude Platform documentation: Prompting best practices",
+        "url": "https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices"
+      },
+      {
+        "title": "Introduction to prompt design",
+        "url": "https://support.claude.com/en/articles/7996853-introduction-to-prompt-design"
+      }
     ]
   },
   {
@@ -2282,6 +2642,16 @@
     "lessonRef": "models-context/choosing-a-model",
     "trapTags": [
       "model-mismatch"
+    ],
+    "sources": [
+      {
+        "title": "Claude Platform documentation: Choosing the right model",
+        "url": "https://platform.claude.com/docs/en/about-claude/models/choosing-a-model"
+      },
+      {
+        "title": "Claude Platform documentation: Models overview",
+        "url": "https://platform.claude.com/docs/en/models/overview"
+      }
     ]
   },
   {
@@ -2340,6 +2710,16 @@
     "trapTags": [
       "ai-self-check",
       "partial-fix"
+    ],
+    "sources": [
+      {
+        "title": "Claude is providing incorrect or misleading responses",
+        "url": "https://support.claude.com/en/articles/8525154-claude-is-providing-incorrect-or-misleading-responses-what-s-going-on"
+      },
+      {
+        "title": "Claude Platform documentation: Reduce hallucinations",
+        "url": "https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/reduce-hallucinations"
+      }
     ]
   },
   {
@@ -2398,6 +2778,16 @@
     "trapTags": [
       "outdated-practice",
       "absolute-wording"
+    ],
+    "sources": [
+      {
+        "title": "How can I create and manage projects?",
+        "url": "https://support.claude.com/en/articles/9519177-how-can-i-create-and-manage-projects"
+      },
+      {
+        "title": "Understanding Claude's personalization features",
+        "url": "https://support.claude.com/en/articles/10185728-understanding-claude-s-personalization-features"
+      }
     ]
   },
   {
@@ -2456,6 +2846,16 @@
     "trapTags": [
       "partial-fix",
       "plausible-but-unrelated"
+    ],
+    "sources": [
+      {
+        "title": "What are Projects?",
+        "url": "https://support.claude.com/en/articles/9517075-what-are-projects"
+      },
+      {
+        "title": "How can I create and manage projects?",
+        "url": "https://support.claude.com/en/articles/9519177-how-can-i-create-and-manage-projects"
+      }
     ]
   },
   {
@@ -2524,6 +2924,16 @@
     "lessonRef": "prompting/prompt-chaining",
     "trapTags": [
       "misread-constraint"
+    ],
+    "sources": [
+      {
+        "title": "Claude Platform documentation: Prompting best practices",
+        "url": "https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices"
+      },
+      {
+        "title": "My prompt isn't giving me a helpful answer",
+        "url": "https://support.claude.com/en/articles/7996857-my-prompt-isn-t-giving-me-a-helpful-answer"
+      }
     ]
   },
   {
@@ -2593,6 +3003,16 @@
     "trapTags": [
       "misread-constraint",
       "wrong-feature"
+    ],
+    "sources": [
+      {
+        "title": "Use incognito chats",
+        "url": "https://support.claude.com/en/articles/12260368-use-incognito-chats"
+      },
+      {
+        "title": "Claude Help Center: Who can view my conversations when I input sensitive data?",
+        "url": "https://support.claude.com/en/articles/8325621-i-would-like-to-input-sensitive-data-into-my-chats-with-claude-who-can-view-my-conversations"
+      }
     ]
   },
   {
@@ -2662,6 +3082,16 @@
     "trapTags": [
       "absolute-wording",
       "change-everything"
+    ],
+    "sources": [
+      {
+        "title": "My prompt isn't giving me a helpful answer",
+        "url": "https://support.claude.com/en/articles/7996857-my-prompt-isn-t-giving-me-a-helpful-answer"
+      },
+      {
+        "title": "Claude Platform documentation: Prompting best practices",
+        "url": "https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices"
+      }
     ]
   },
   {
@@ -2731,6 +3161,16 @@
     "trapTags": [
       "remove-human-review",
       "partial-fix"
+    ],
+    "sources": [
+      {
+        "title": "Create and edit files with Claude",
+        "url": "https://support.claude.com/en/articles/12111783-create-and-edit-files-with-claude"
+      },
+      {
+        "title": "Upload files to Claude",
+        "url": "https://support.claude.com/en/articles/8241126-upload-files-to-claude"
+      }
     ]
   },
   {
@@ -2789,6 +3229,16 @@
     "trapTags": [
       "ai-self-check",
       "partial-fix"
+    ],
+    "sources": [
+      {
+        "title": "AI Fluency: Discernment",
+        "url": "https://academy.claude.com/courses/ai-fluency-framework-foundations/a-closer-look-at-discernment"
+      },
+      {
+        "title": "Claude Academy: The 4 Ds of AI Fluency, Behavioral Indicators",
+        "url": "https://academy.claude.com/tutorials/the-4-ds-of-ai-fluency-behavioral-indicators"
+      }
     ]
   },
   {
@@ -2857,6 +3307,16 @@
     "lessonRef": "ai-fluency/delegation",
     "trapTags": [
       "plausible-but-unrelated"
+    ],
+    "sources": [
+      {
+        "title": "A closer look at Delegation",
+        "url": "https://academy.claude.com/courses/ai-fluency-framework-foundations/a-closer-look-at-delegation"
+      },
+      {
+        "title": "Claude Academy: AI Fluency, Framework and foundations",
+        "url": "https://academy.claude.com/courses/ai-fluency-framework-foundations"
+      }
     ]
   },
   {
@@ -2915,6 +3375,16 @@
     "trapTags": [
       "change-everything",
       "skip-governance"
+    ],
+    "sources": [
+      {
+        "title": "Claude is providing incorrect or misleading responses",
+        "url": "https://support.claude.com/en/articles/8525154-claude-is-providing-incorrect-or-misleading-responses-what-s-going-on"
+      },
+      {
+        "title": "Claude Platform documentation: Reduce hallucinations",
+        "url": "https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/reduce-hallucinations"
+      }
     ]
   },
   {
@@ -2983,6 +3453,16 @@
     "lessonRef": "ai-fluency/delegation",
     "trapTags": [
       "remove-human-review"
+    ],
+    "sources": [
+      {
+        "title": "A closer look at Delegation",
+        "url": "https://academy.claude.com/courses/ai-fluency-framework-foundations/a-closer-look-at-delegation"
+      },
+      {
+        "title": "Claude Academy: AI Fluency, Framework and foundations",
+        "url": "https://academy.claude.com/courses/ai-fluency-framework-foundations"
+      }
     ]
   },
   {
@@ -3052,6 +3532,16 @@
     "trapTags": [
       "change-everything",
       "ai-self-check"
+    ],
+    "sources": [
+      {
+        "title": "My prompt isn't giving me a helpful answer",
+        "url": "https://support.claude.com/en/articles/7996857-my-prompt-isn-t-giving-me-a-helpful-answer"
+      },
+      {
+        "title": "Claude Platform documentation: Prompting best practices",
+        "url": "https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices"
+      }
     ]
   },
   {
@@ -3110,6 +3600,16 @@
     "trapTags": [
       "model-mismatch",
       "overengineering"
+    ],
+    "sources": [
+      {
+        "title": "Claude Platform documentation: Choosing the right model",
+        "url": "https://platform.claude.com/docs/en/about-claude/models/choosing-a-model"
+      },
+      {
+        "title": "Claude Platform documentation: Models overview",
+        "url": "https://platform.claude.com/docs/en/models/overview"
+      }
     ]
   },
   {
@@ -3179,6 +3679,16 @@
     "trapTags": [
       "change-everything",
       "outdated-practice"
+    ],
+    "sources": [
+      {
+        "title": "Usage limit best practices",
+        "url": "https://support.claude.com/en/articles/9797557-usage-limit-best-practices"
+      },
+      {
+        "title": "Claude Platform documentation: Context windows",
+        "url": "https://platform.claude.com/docs/en/build-with-claude/context-windows"
+      }
     ]
   },
   {
@@ -3248,6 +3758,16 @@
     "trapTags": [
       "wrong-layer",
       "partial-fix"
+    ],
+    "sources": [
+      {
+        "title": "My prompt isn't giving me a helpful answer",
+        "url": "https://support.claude.com/en/articles/7996857-my-prompt-isn-t-giving-me-a-helpful-answer"
+      },
+      {
+        "title": "Claude Platform documentation: Prompting best practices",
+        "url": "https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices"
+      }
     ]
   },
   {
@@ -3322,6 +3842,16 @@
         "en": "Document the final requirements set with source traceability and status.",
         "vi": "Ghi lại bộ yêu cầu cuối cùng kèm truy vết và trạng thái."
       }
+    ],
+    "sources": [
+      {
+        "title": "A closer look at Delegation",
+        "url": "https://academy.claude.com/courses/ai-fluency-framework-foundations/a-closer-look-at-delegation"
+      },
+      {
+        "title": "Claude Academy: AI Fluency, Framework and foundations",
+        "url": "https://academy.claude.com/courses/ai-fluency-framework-foundations"
+      }
     ]
   },
   {
@@ -3379,6 +3909,16 @@
     "lessonRef": "prompting/iterative-refinement",
     "trapTags": [
       "change-everything"
+    ],
+    "sources": [
+      {
+        "title": "My prompt isn't giving me a helpful answer",
+        "url": "https://support.claude.com/en/articles/7996857-my-prompt-isn-t-giving-me-a-helpful-answer"
+      },
+      {
+        "title": "Claude Platform documentation: Prompting best practices",
+        "url": "https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices"
+      }
     ]
   },
   {
@@ -3436,6 +3976,16 @@
     "lessonRef": "prompting/iterative-refinement",
     "trapTags": [
       "change-everything"
+    ],
+    "sources": [
+      {
+        "title": "My prompt isn't giving me a helpful answer",
+        "url": "https://support.claude.com/en/articles/7996857-my-prompt-isn-t-giving-me-a-helpful-answer"
+      },
+      {
+        "title": "Claude Platform documentation: Prompting best practices",
+        "url": "https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices"
+      }
     ]
   },
   {
@@ -3510,6 +4060,16 @@
         "en": "Identify the data types involved and whether sensitive data is implicated.",
         "vi": "Xác định loại dữ liệu và có dữ liệu nhạy cảm không."
       }
+    ],
+    "sources": [
+      {
+        "title": "Usage Policy",
+        "url": "https://www.anthropic.com/legal/aup"
+      },
+      {
+        "title": "Claude Help Center: Who owns and manages the data of my team?",
+        "url": "https://support.claude.com/en/articles/9265372-who-owns-and-manages-the-data-of-my-team"
+      }
     ]
   },
   {
@@ -3579,6 +4139,16 @@
     "trapTags": [
       "plausible-but-unrelated",
       "misread-constraint"
+    ],
+    "sources": [
+      {
+        "title": "How can I create and manage projects?",
+        "url": "https://support.claude.com/en/articles/9519177-how-can-i-create-and-manage-projects"
+      },
+      {
+        "title": "Claude Help Center: Retrieval augmented generation (RAG) for projects",
+        "url": "https://support.claude.com/en/articles/11473015-retrieval-augmented-generation-rag-for-projects"
+      }
     ]
   },
   {
@@ -3637,6 +4207,16 @@
     "trapTags": [
       "wrong-layer",
       "model-mismatch"
+    ],
+    "sources": [
+      {
+        "title": "Usage limit best practices",
+        "url": "https://support.claude.com/en/articles/9797557-usage-limit-best-practices"
+      },
+      {
+        "title": "Claude Platform documentation: Context windows",
+        "url": "https://platform.claude.com/docs/en/build-with-claude/context-windows"
+      }
     ]
   },
   {
@@ -3695,6 +4275,16 @@
     "trapTags": [
       "ai-self-check",
       "partial-fix"
+    ],
+    "sources": [
+      {
+        "title": "Usage Policy",
+        "url": "https://www.anthropic.com/legal/aup"
+      },
+      {
+        "title": "Claude Academy: The 4 Ds of AI Fluency, Behavioral Indicators",
+        "url": "https://academy.claude.com/tutorials/the-4-ds-of-ai-fluency-behavioral-indicators"
+      }
     ]
   },
   {
@@ -3752,6 +4342,16 @@
     "lessonRef": "prompting/structure-and-format",
     "trapTags": [
       "absolute-wording"
+    ],
+    "sources": [
+      {
+        "title": "Claude Platform documentation: Prompting best practices",
+        "url": "https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices"
+      },
+      {
+        "title": "Introduction to prompt design",
+        "url": "https://support.claude.com/en/articles/7996853-introduction-to-prompt-design"
+      }
     ]
   },
   {
@@ -3821,6 +4421,16 @@
     "trapTags": [
       "misread-constraint",
       "skip-governance"
+    ],
+    "sources": [
+      {
+        "title": "Use connectors to extend Claude's capabilities",
+        "url": "https://support.claude.com/en/articles/11176164-use-connectors-to-extend-claude-s-capabilities"
+      },
+      {
+        "title": "Claude Help Center: Manage Claude's tool access",
+        "url": "https://support.claude.com/en/articles/13730515-manage-claude-s-tool-access"
+      }
     ]
   },
   {
@@ -3878,6 +4488,16 @@
     "lessonRef": "models-context/choosing-a-model",
     "trapTags": [
       "model-mismatch"
+    ],
+    "sources": [
+      {
+        "title": "Claude Platform documentation: Choosing the right model",
+        "url": "https://platform.claude.com/docs/en/about-claude/models/choosing-a-model"
+      },
+      {
+        "title": "Claude Platform documentation: Models overview",
+        "url": "https://platform.claude.com/docs/en/models/overview"
+      }
     ]
   },
   {
@@ -3936,6 +4556,16 @@
     "trapTags": [
       "overengineering",
       "partial-fix"
+    ],
+    "sources": [
+      {
+        "title": "Claude Platform documentation: Prompting best practices",
+        "url": "https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices"
+      },
+      {
+        "title": "My prompt isn't giving me a helpful answer",
+        "url": "https://support.claude.com/en/articles/7996857-my-prompt-isn-t-giving-me-a-helpful-answer"
+      }
     ]
   },
   {
@@ -3993,6 +4623,16 @@
     "lessonRef": "prompting/structure-and-format",
     "trapTags": [
       "plausible-but-unrelated"
+    ],
+    "sources": [
+      {
+        "title": "Claude Platform documentation: Prompting best practices",
+        "url": "https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices"
+      },
+      {
+        "title": "Introduction to prompt design",
+        "url": "https://support.claude.com/en/articles/7996853-introduction-to-prompt-design"
+      }
     ]
   },
   {
@@ -4061,6 +4701,16 @@
     "lessonRef": "models-context/long-conversations",
     "trapTags": [
       "plausible-but-unrelated"
+    ],
+    "sources": [
+      {
+        "title": "Usage limit best practices",
+        "url": "https://support.claude.com/en/articles/9797557-usage-limit-best-practices"
+      },
+      {
+        "title": "Claude Platform documentation: Context windows",
+        "url": "https://platform.claude.com/docs/en/build-with-claude/context-windows"
+      }
     ]
   },
   {
@@ -4118,6 +4768,16 @@
     "lessonRef": "prompting/iterative-refinement",
     "trapTags": [
       "plausible-but-unrelated"
+    ],
+    "sources": [
+      {
+        "title": "My prompt isn't giving me a helpful answer",
+        "url": "https://support.claude.com/en/articles/7996857-my-prompt-isn-t-giving-me-a-helpful-answer"
+      },
+      {
+        "title": "Claude Platform documentation: Prompting best practices",
+        "url": "https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices"
+      }
     ]
   },
   {
@@ -4186,6 +4846,16 @@
     "lessonRef": "responsible-use/data-minimization",
     "trapTags": [
       "misread-constraint"
+    ],
+    "sources": [
+      {
+        "title": "Claude Help Center: Who can view my conversations when I input sensitive data?",
+        "url": "https://support.claude.com/en/articles/8325621-i-would-like-to-input-sensitive-data-into-my-chats-with-claude-who-can-view-my-conversations"
+      },
+      {
+        "title": "Claude Help Center: Who owns and manages the data of my team?",
+        "url": "https://support.claude.com/en/articles/9265372-who-owns-and-manages-the-data-of-my-team"
+      }
     ]
   },
   {
@@ -4244,6 +4914,16 @@
     "trapTags": [
       "remove-human-review",
       "ai-self-check"
+    ],
+    "sources": [
+      {
+        "title": "Claude is providing incorrect or misleading responses",
+        "url": "https://support.claude.com/en/articles/8525154-claude-is-providing-incorrect-or-misleading-responses-what-s-going-on"
+      },
+      {
+        "title": "Claude Platform documentation: Reduce hallucinations",
+        "url": "https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/reduce-hallucinations"
+      }
     ]
   },
   {
@@ -4302,6 +4982,16 @@
     "trapTags": [
       "overengineering",
       "partial-fix"
+    ],
+    "sources": [
+      {
+        "title": "Claude Platform documentation: Prompting best practices",
+        "url": "https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices"
+      },
+      {
+        "title": "Introduction to prompt design",
+        "url": "https://support.claude.com/en/articles/7996853-introduction-to-prompt-design"
+      }
     ]
   },
   {
@@ -4359,6 +5049,16 @@
     "lessonRef": "ai-fluency/four-ds",
     "trapTags": [
       "partial-fix"
+    ],
+    "sources": [
+      {
+        "title": "Claude Academy: The 4 Ds of AI Fluency, Behavioral Indicators",
+        "url": "https://academy.claude.com/tutorials/the-4-ds-of-ai-fluency-behavioral-indicators"
+      },
+      {
+        "title": "Claude Academy: AI Fluency, Framework and foundations",
+        "url": "https://academy.claude.com/courses/ai-fluency-framework-foundations"
+      }
     ]
   },
   {
@@ -4416,6 +5116,16 @@
     "lessonRef": "projects-skills/project-instructions",
     "trapTags": [
       "partial-fix"
+    ],
+    "sources": [
+      {
+        "title": "How can I create and manage projects?",
+        "url": "https://support.claude.com/en/articles/9519177-how-can-i-create-and-manage-projects"
+      },
+      {
+        "title": "Understanding Claude's personalization features",
+        "url": "https://support.claude.com/en/articles/10185728-understanding-claude-s-personalization-features"
+      }
     ]
   },
   {
@@ -4485,6 +5195,16 @@
     "trapTags": [
       "plausible-but-unrelated",
       "misread-constraint"
+    ],
+    "sources": [
+      {
+        "title": "Claude Platform documentation: Define success criteria and build evaluations",
+        "url": "https://platform.claude.com/docs/en/test-and-evaluate/develop-tests"
+      },
+      {
+        "title": "Claude Platform documentation: Increase output consistency",
+        "url": "https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/increase-consistency"
+      }
     ]
   },
   {
@@ -4542,6 +5262,16 @@
     "lessonRef": "prompting/prompt-chaining",
     "trapTags": [
       "misread-constraint"
+    ],
+    "sources": [
+      {
+        "title": "Claude Platform documentation: Prompting best practices",
+        "url": "https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices"
+      },
+      {
+        "title": "My prompt isn't giving me a helpful answer",
+        "url": "https://support.claude.com/en/articles/7996857-my-prompt-isn-t-giving-me-a-helpful-answer"
+      }
     ]
   },
   {
@@ -4610,6 +5340,16 @@
     "lessonRef": "ai-fluency/delegation",
     "trapTags": [
       "change-everything"
+    ],
+    "sources": [
+      {
+        "title": "A closer look at Delegation",
+        "url": "https://academy.claude.com/courses/ai-fluency-framework-foundations/a-closer-look-at-delegation"
+      },
+      {
+        "title": "Claude Academy: AI Fluency, Framework and foundations",
+        "url": "https://academy.claude.com/courses/ai-fluency-framework-foundations"
+      }
     ]
   },
   {
@@ -4668,6 +5408,16 @@
     "trapTags": [
       "skip-governance",
       "partial-fix"
+    ],
+    "sources": [
+      {
+        "title": "Claude Help Center: Who can view my conversations when I input sensitive data?",
+        "url": "https://support.claude.com/en/articles/8325621-i-would-like-to-input-sensitive-data-into-my-chats-with-claude-who-can-view-my-conversations"
+      },
+      {
+        "title": "Usage Policy",
+        "url": "https://www.anthropic.com/legal/aup"
+      }
     ]
   },
   {
@@ -4737,6 +5487,16 @@
     "trapTags": [
       "plausible-but-unrelated",
       "ai-self-check"
+    ],
+    "sources": [
+      {
+        "title": "Use Research on Claude",
+        "url": "https://support.claude.com/en/articles/11088861-use-research-on-claude"
+      },
+      {
+        "title": "When should I use web search, extended thinking, and Research?",
+        "url": "https://support.claude.com/en/articles/11095361-when-should-i-use-web-search-extended-thinking-and-research"
+      }
     ]
   },
   {
@@ -4806,6 +5566,16 @@
     "trapTags": [
       "wrong-feature",
       "overengineering"
+    ],
+    "sources": [
+      {
+        "title": "Create and edit files with Claude",
+        "url": "https://support.claude.com/en/articles/12111783-create-and-edit-files-with-claude"
+      },
+      {
+        "title": "Upload files to Claude",
+        "url": "https://support.claude.com/en/articles/8241126-upload-files-to-claude"
+      }
     ]
   },
   {
@@ -4866,6 +5636,16 @@
     "lessonRef": "ai-fluency/delegation",
     "trapTags": [
       "plausible-but-unrelated"
+    ],
+    "sources": [
+      {
+        "title": "A closer look at Delegation",
+        "url": "https://academy.claude.com/courses/ai-fluency-framework-foundations/a-closer-look-at-delegation"
+      },
+      {
+        "title": "Claude Academy: AI Fluency, Framework and foundations",
+        "url": "https://academy.claude.com/courses/ai-fluency-framework-foundations"
+      }
     ]
   },
   {
@@ -4923,6 +5703,16 @@
     "lessonRef": "reliability/testing-prompts",
     "trapTags": [
       "plausible-but-unrelated"
+    ],
+    "sources": [
+      {
+        "title": "Claude Platform documentation: Define success criteria and build evaluations",
+        "url": "https://platform.claude.com/docs/en/test-and-evaluate/develop-tests"
+      },
+      {
+        "title": "Claude Platform documentation: Increase output consistency",
+        "url": "https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/increase-consistency"
+      }
     ]
   },
   {
@@ -4981,6 +5771,16 @@
     "trapTags": [
       "change-everything",
       "overengineering"
+    ],
+    "sources": [
+      {
+        "title": "My prompt isn't giving me a helpful answer",
+        "url": "https://support.claude.com/en/articles/7996857-my-prompt-isn-t-giving-me-a-helpful-answer"
+      },
+      {
+        "title": "Claude Platform documentation: Prompting best practices",
+        "url": "https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices"
+      }
     ]
   },
   {
@@ -5049,6 +5849,16 @@
     "lessonRef": "responsible-use/human-oversight",
     "trapTags": [
       "plausible-but-unrelated"
+    ],
+    "sources": [
+      {
+        "title": "Anthropic research: Evaluating and mitigating discrimination in language model decisions",
+        "url": "https://www.anthropic.com/research/evaluating-and-mitigating-discrimination-in-language-model-decisions"
+      },
+      {
+        "title": "Usage Policy",
+        "url": "https://www.anthropic.com/legal/aup"
+      }
     ]
   },
   {
@@ -5118,6 +5928,16 @@
     "trapTags": [
       "remove-human-review",
       "skip-governance"
+    ],
+    "sources": [
+      {
+        "title": "What are Skills?",
+        "url": "https://support.claude.com/en/articles/12512176-what-are-skills"
+      },
+      {
+        "title": "Use Skills in Claude",
+        "url": "https://support.claude.com/en/articles/12512180-use-skills-in-claude"
+      }
     ]
   },
   {
@@ -5175,6 +5995,16 @@
     "lessonRef": "responsible-use/ai-policy",
     "trapTags": [
       "partial-fix"
+    ],
+    "sources": [
+      {
+        "title": "Usage Policy",
+        "url": "https://www.anthropic.com/legal/aup"
+      },
+      {
+        "title": "Claude Help Center: Who owns and manages the data of my team?",
+        "url": "https://support.claude.com/en/articles/9265372-who-owns-and-manages-the-data-of-my-team"
+      }
     ]
   },
   {
@@ -5244,6 +6074,16 @@
     "trapTags": [
       "absolute-wording",
       "remove-human-review"
+    ],
+    "sources": [
+      {
+        "title": "Usage Policy",
+        "url": "https://www.anthropic.com/legal/aup"
+      },
+      {
+        "title": "Writing an AI diligence statement",
+        "url": "https://academy.claude.com/tutorials/writing-an-ai-diligence-statement"
+      }
     ]
   },
   {
@@ -5301,6 +6141,16 @@
     "lessonRef": "ai-fluency/delegation",
     "trapTags": [
       "misread-constraint"
+    ],
+    "sources": [
+      {
+        "title": "A closer look at Delegation",
+        "url": "https://academy.claude.com/courses/ai-fluency-framework-foundations/a-closer-look-at-delegation"
+      },
+      {
+        "title": "Claude Academy: AI Fluency, Framework and foundations",
+        "url": "https://academy.claude.com/courses/ai-fluency-framework-foundations"
+      }
     ]
   },
   {
@@ -5358,6 +6208,16 @@
     "lessonRef": "features/artifacts",
     "trapTags": [
       "wrong-feature"
+    ],
+    "sources": [
+      {
+        "title": "Claude Help Center: What are artifacts and how do I use them?",
+        "url": "https://support.claude.com/en/articles/17153992-what-are-artifacts-and-how-do-i-use-them"
+      },
+      {
+        "title": "Create and edit files with Claude",
+        "url": "https://support.claude.com/en/articles/12111783-create-and-edit-files-with-claude"
+      }
     ]
   },
   {
@@ -5432,6 +6292,16 @@
         "en": "Identify the major stages the persona moves through.",
         "vi": "Xác định các giai đoạn chính persona đi qua."
       }
+    ],
+    "sources": [
+      {
+        "title": "Claude Platform documentation: Prompting best practices",
+        "url": "https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices"
+      },
+      {
+        "title": "My prompt isn't giving me a helpful answer",
+        "url": "https://support.claude.com/en/articles/7996857-my-prompt-isn-t-giving-me-a-helpful-answer"
+      }
     ]
   },
   {
@@ -5490,6 +6360,16 @@
     "trapTags": [
       "remove-human-review",
       "plausible-but-unrelated"
+    ],
+    "sources": [
+      {
+        "title": "Use connectors to extend Claude's capabilities",
+        "url": "https://support.claude.com/en/articles/11176164-use-connectors-to-extend-claude-s-capabilities"
+      },
+      {
+        "title": "Use Google Workspace connectors",
+        "url": "https://support.claude.com/en/articles/10166901-use-google-workspace-connectors"
+      }
     ]
   },
   {
@@ -5564,6 +6444,16 @@
         "en": "Define the inputs Claude needs, the outputs Claude returns, and the hand-offs around each step.",
         "vi": "Định nghĩa đầu vào, đầu ra và điểm bàn giao quanh mỗi bước."
       }
+    ],
+    "sources": [
+      {
+        "title": "A closer look at Delegation",
+        "url": "https://academy.claude.com/courses/ai-fluency-framework-foundations/a-closer-look-at-delegation"
+      },
+      {
+        "title": "Claude Academy: AI Fluency, Framework and foundations",
+        "url": "https://academy.claude.com/courses/ai-fluency-framework-foundations"
+      }
     ]
   },
   {
@@ -5622,6 +6512,16 @@
     "trapTags": [
       "partial-fix",
       "ai-self-check"
+    ],
+    "sources": [
+      {
+        "title": "Claude Platform documentation: Prompting best practices",
+        "url": "https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices"
+      },
+      {
+        "title": "Introduction to prompt design",
+        "url": "https://support.claude.com/en/articles/7996853-introduction-to-prompt-design"
+      }
     ]
   },
   {
@@ -5696,6 +6596,16 @@
         "en": "Read the business case end to end to form an initial impression.",
         "vi": "Đọc toàn bộ để có ấn tượng ban đầu."
       }
+    ],
+    "sources": [
+      {
+        "title": "Claude Platform documentation: Define success criteria and build evaluations",
+        "url": "https://platform.claude.com/docs/en/test-and-evaluate/develop-tests"
+      },
+      {
+        "title": "Claude Platform documentation: Increase output consistency",
+        "url": "https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/increase-consistency"
+      }
     ]
   },
   {
@@ -5764,6 +6674,16 @@
     "lessonRef": "models-context/long-conversations",
     "trapTags": [
       "plausible-but-unrelated"
+    ],
+    "sources": [
+      {
+        "title": "Usage limit best practices",
+        "url": "https://support.claude.com/en/articles/9797557-usage-limit-best-practices"
+      },
+      {
+        "title": "Claude Platform documentation: Context windows",
+        "url": "https://platform.claude.com/docs/en/build-with-claude/context-windows"
+      }
     ]
   },
   {
@@ -5822,6 +6742,16 @@
     "trapTags": [
       "partial-fix",
       "wrong-layer"
+    ],
+    "sources": [
+      {
+        "title": "How can I create and manage projects?",
+        "url": "https://support.claude.com/en/articles/9519177-how-can-i-create-and-manage-projects"
+      },
+      {
+        "title": "Understanding Claude's personalization features",
+        "url": "https://support.claude.com/en/articles/10185728-understanding-claude-s-personalization-features"
+      }
     ]
   },
   {
@@ -5879,6 +6809,16 @@
     "lessonRef": "reliability/verify-against-source",
     "trapTags": [
       "plausible-but-unrelated"
+    ],
+    "sources": [
+      {
+        "title": "Claude is providing incorrect or misleading responses",
+        "url": "https://support.claude.com/en/articles/8525154-claude-is-providing-incorrect-or-misleading-responses-what-s-going-on"
+      },
+      {
+        "title": "Claude Platform documentation: Reduce hallucinations",
+        "url": "https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/reduce-hallucinations"
+      }
     ]
   },
   {
@@ -5936,6 +6876,16 @@
     "lessonRef": "prompting/prompt-chaining",
     "trapTags": [
       "misread-constraint"
+    ],
+    "sources": [
+      {
+        "title": "Claude Platform documentation: Prompting best practices",
+        "url": "https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices"
+      },
+      {
+        "title": "My prompt isn't giving me a helpful answer",
+        "url": "https://support.claude.com/en/articles/7996857-my-prompt-isn-t-giving-me-a-helpful-answer"
+      }
     ]
   },
   {
@@ -5994,6 +6944,16 @@
     "trapTags": [
       "partial-fix",
       "wrong-layer"
+    ],
+    "sources": [
+      {
+        "title": "What are Skills?",
+        "url": "https://support.claude.com/en/articles/12512176-what-are-skills"
+      },
+      {
+        "title": "Use Skills in Claude",
+        "url": "https://support.claude.com/en/articles/12512180-use-skills-in-claude"
+      }
     ]
   },
   {
@@ -6051,6 +7011,16 @@
     "lessonRef": "ai-fluency/four-ds",
     "trapTags": [
       "absolute-wording"
+    ],
+    "sources": [
+      {
+        "title": "Claude Academy: The 4 Ds of AI Fluency, Behavioral Indicators",
+        "url": "https://academy.claude.com/tutorials/the-4-ds-of-ai-fluency-behavioral-indicators"
+      },
+      {
+        "title": "Claude Academy: AI Fluency, Framework and foundations",
+        "url": "https://academy.claude.com/courses/ai-fluency-framework-foundations"
+      }
     ]
   },
   {
@@ -6109,6 +7079,16 @@
     "trapTags": [
       "wrong-layer",
       "plausible-but-unrelated"
+    ],
+    "sources": [
+      {
+        "title": "Claude Platform documentation: Prompting best practices",
+        "url": "https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices"
+      },
+      {
+        "title": "Introduction to prompt design",
+        "url": "https://support.claude.com/en/articles/7996853-introduction-to-prompt-design"
+      }
     ]
   },
   {
@@ -6166,6 +7146,16 @@
     "lessonRef": "reliability/verify-against-source",
     "trapTags": [
       "ai-self-check"
+    ],
+    "sources": [
+      {
+        "title": "Claude is providing incorrect or misleading responses",
+        "url": "https://support.claude.com/en/articles/8525154-claude-is-providing-incorrect-or-misleading-responses-what-s-going-on"
+      },
+      {
+        "title": "Claude Platform documentation: Reduce hallucinations",
+        "url": "https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/reduce-hallucinations"
+      }
     ]
   },
   {
@@ -6234,6 +7224,16 @@
     "lessonRef": "responsible-use/disclosure",
     "trapTags": [
       "misread-constraint"
+    ],
+    "sources": [
+      {
+        "title": "Usage Policy",
+        "url": "https://www.anthropic.com/legal/aup"
+      },
+      {
+        "title": "Writing an AI diligence statement",
+        "url": "https://academy.claude.com/tutorials/writing-an-ai-diligence-statement"
+      }
     ]
   },
   {
@@ -6302,6 +7302,16 @@
     "lessonRef": "ai-fluency/four-ds",
     "trapTags": [
       "plausible-but-unrelated"
+    ],
+    "sources": [
+      {
+        "title": "Claude Academy: The 4 Ds of AI Fluency, Behavioral Indicators",
+        "url": "https://academy.claude.com/tutorials/the-4-ds-of-ai-fluency-behavioral-indicators"
+      },
+      {
+        "title": "Claude Academy: AI Fluency, Framework and foundations",
+        "url": "https://academy.claude.com/courses/ai-fluency-framework-foundations"
+      }
     ]
   },
   {
@@ -6360,6 +7370,16 @@
     "trapTags": [
       "absolute-wording",
       "remove-human-review"
+    ],
+    "sources": [
+      {
+        "title": "A closer look at Delegation",
+        "url": "https://academy.claude.com/courses/ai-fluency-framework-foundations/a-closer-look-at-delegation"
+      },
+      {
+        "title": "Claude Academy: AI Fluency, Framework and foundations",
+        "url": "https://academy.claude.com/courses/ai-fluency-framework-foundations"
+      }
     ]
   },
   {
@@ -6417,6 +7437,16 @@
     "lessonRef": "models-context/choosing-a-model",
     "trapTags": [
       "model-mismatch"
+    ],
+    "sources": [
+      {
+        "title": "Claude Platform documentation: Choosing the right model",
+        "url": "https://platform.claude.com/docs/en/about-claude/models/choosing-a-model"
+      },
+      {
+        "title": "Claude Platform documentation: Models overview",
+        "url": "https://platform.claude.com/docs/en/models/overview"
+      }
     ]
   },
   {
@@ -6475,6 +7505,16 @@
     "trapTags": [
       "partial-fix",
       "overengineering"
+    ],
+    "sources": [
+      {
+        "title": "Anthropic research: Evaluating and mitigating discrimination in language model decisions",
+        "url": "https://www.anthropic.com/research/evaluating-and-mitigating-discrimination-in-language-model-decisions"
+      },
+      {
+        "title": "Usage Policy",
+        "url": "https://www.anthropic.com/legal/aup"
+      }
     ]
   },
   {
@@ -6543,6 +7583,16 @@
     "lessonRef": "reliability/testing-prompts",
     "trapTags": [
       "misread-constraint"
+    ],
+    "sources": [
+      {
+        "title": "Claude Platform documentation: Define success criteria and build evaluations",
+        "url": "https://platform.claude.com/docs/en/test-and-evaluate/develop-tests"
+      },
+      {
+        "title": "Claude Platform documentation: Increase output consistency",
+        "url": "https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/increase-consistency"
+      }
     ]
   },
   {
@@ -6611,6 +7661,16 @@
     "lessonRef": "prompting/structure-and-format",
     "trapTags": [
       "plausible-but-unrelated"
+    ],
+    "sources": [
+      {
+        "title": "Claude Platform documentation: Prompting best practices",
+        "url": "https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices"
+      },
+      {
+        "title": "Introduction to prompt design",
+        "url": "https://support.claude.com/en/articles/7996853-introduction-to-prompt-design"
+      }
     ]
   },
   {
@@ -6680,6 +7740,16 @@
     "trapTags": [
       "wrong-layer",
       "plausible-but-unrelated"
+    ],
+    "sources": [
+      {
+        "title": "How can I create and manage projects?",
+        "url": "https://support.claude.com/en/articles/9519177-how-can-i-create-and-manage-projects"
+      },
+      {
+        "title": "Understanding Claude's personalization features",
+        "url": "https://support.claude.com/en/articles/10185728-understanding-claude-s-personalization-features"
+      }
     ]
   },
   {
@@ -6737,6 +7807,16 @@
     "lessonRef": "features/code-execution-and-files",
     "trapTags": [
       "wrong-feature"
+    ],
+    "sources": [
+      {
+        "title": "Create and edit files with Claude",
+        "url": "https://support.claude.com/en/articles/12111783-create-and-edit-files-with-claude"
+      },
+      {
+        "title": "Upload files to Claude",
+        "url": "https://support.claude.com/en/articles/8241126-upload-files-to-claude"
+      }
     ]
   },
   {
@@ -6794,6 +7874,16 @@
     "lessonRef": "responsible-use/data-minimization",
     "trapTags": [
       "misread-constraint"
+    ],
+    "sources": [
+      {
+        "title": "Claude Help Center: Who can view my conversations when I input sensitive data?",
+        "url": "https://support.claude.com/en/articles/8325621-i-would-like-to-input-sensitive-data-into-my-chats-with-claude-who-can-view-my-conversations"
+      },
+      {
+        "title": "Claude Help Center: Who owns and manages the data of my team?",
+        "url": "https://support.claude.com/en/articles/9265372-who-owns-and-manages-the-data-of-my-team"
+      }
     ]
   },
   {
@@ -6851,6 +7941,16 @@
     "lessonRef": "models-context/long-conversations",
     "trapTags": [
       "plausible-but-unrelated"
+    ],
+    "sources": [
+      {
+        "title": "Usage limit best practices",
+        "url": "https://support.claude.com/en/articles/9797557-usage-limit-best-practices"
+      },
+      {
+        "title": "Claude Platform documentation: Context windows",
+        "url": "https://platform.claude.com/docs/en/build-with-claude/context-windows"
+      }
     ]
   },
   {
@@ -6912,6 +8012,16 @@
     "trapTags": [
       "partial-fix",
       "model-mismatch"
+    ],
+    "sources": [
+      {
+        "title": "Usage limit best practices",
+        "url": "https://support.claude.com/en/articles/9797557-usage-limit-best-practices"
+      },
+      {
+        "title": "Claude Platform documentation: Context windows",
+        "url": "https://platform.claude.com/docs/en/build-with-claude/context-windows"
+      }
     ]
   },
   {
@@ -6969,6 +8079,16 @@
     "lessonRef": "projects-skills/project-instructions",
     "trapTags": [
       "partial-fix"
+    ],
+    "sources": [
+      {
+        "title": "How can I create and manage projects?",
+        "url": "https://support.claude.com/en/articles/9519177-how-can-i-create-and-manage-projects"
+      },
+      {
+        "title": "Understanding Claude's personalization features",
+        "url": "https://support.claude.com/en/articles/10185728-understanding-claude-s-personalization-features"
+      }
     ]
   },
   {
@@ -7026,6 +8146,16 @@
     "lessonRef": "projects-skills/project-instructions",
     "trapTags": [
       "misread-constraint"
+    ],
+    "sources": [
+      {
+        "title": "How can I create and manage projects?",
+        "url": "https://support.claude.com/en/articles/9519177-how-can-i-create-and-manage-projects"
+      },
+      {
+        "title": "Understanding Claude's personalization features",
+        "url": "https://support.claude.com/en/articles/10185728-understanding-claude-s-personalization-features"
+      }
     ]
   },
   {
@@ -7100,6 +8230,16 @@
         "en": "Document the root cause and the resolution for future reference.",
         "vi": "Ghi lại nguyên nhân và cách xử lý."
       }
+    ],
+    "sources": [
+      {
+        "title": "Claude Platform documentation: Define success criteria and build evaluations",
+        "url": "https://platform.claude.com/docs/en/test-and-evaluate/develop-tests"
+      },
+      {
+        "title": "Claude Platform documentation: Increase output consistency",
+        "url": "https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/increase-consistency"
+      }
     ]
   },
   {
@@ -7157,6 +8297,16 @@
     "lessonRef": "reliability/testing-prompts",
     "trapTags": [
       "plausible-but-unrelated"
+    ],
+    "sources": [
+      {
+        "title": "Claude Platform documentation: Define success criteria and build evaluations",
+        "url": "https://platform.claude.com/docs/en/test-and-evaluate/develop-tests"
+      },
+      {
+        "title": "Claude Platform documentation: Increase output consistency",
+        "url": "https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/increase-consistency"
+      }
     ]
   },
   {
@@ -7231,6 +8381,16 @@
         "en": "Read the brief end to end and flag any claims that feel surprising.",
         "vi": "Đọc toàn bộ và đánh dấu chỗ thấy bất ngờ."
       }
+    ],
+    "sources": [
+      {
+        "title": "Claude is providing incorrect or misleading responses",
+        "url": "https://support.claude.com/en/articles/8525154-claude-is-providing-incorrect-or-misleading-responses-what-s-going-on"
+      },
+      {
+        "title": "Claude Platform documentation: Reduce hallucinations",
+        "url": "https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/reduce-hallucinations"
+      }
     ]
   },
   {
@@ -7289,6 +8449,16 @@
     "trapTags": [
       "model-mismatch",
       "change-everything"
+    ],
+    "sources": [
+      {
+        "title": "How can I create and manage projects?",
+        "url": "https://support.claude.com/en/articles/9519177-how-can-i-create-and-manage-projects"
+      },
+      {
+        "title": "Understanding Claude's personalization features",
+        "url": "https://support.claude.com/en/articles/10185728-understanding-claude-s-personalization-features"
+      }
     ]
   },
   {
@@ -7347,6 +8517,16 @@
     "trapTags": [
       "ai-self-check",
       "plausible-but-unrelated"
+    ],
+    "sources": [
+      {
+        "title": "Claude is providing incorrect or misleading responses",
+        "url": "https://support.claude.com/en/articles/8525154-claude-is-providing-incorrect-or-misleading-responses-what-s-going-on"
+      },
+      {
+        "title": "Claude Platform documentation: Reduce hallucinations",
+        "url": "https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/reduce-hallucinations"
+      }
     ]
   }
 ]

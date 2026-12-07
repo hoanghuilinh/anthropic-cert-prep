@@ -574,7 +574,8 @@
       "n": 654,
       "explanationEn": "Maintenance is find, replace, update, verify, then communicate. Testing before telling the team avoids announcing a change that has not actually worked.\n\nWhy not the others: A replaces files before knowing which ones are affected; C notifies the team before the change has been tested; D notifies the team before the change has been tested.",
       "notes": [
-        "Giải thích gốc gắn nhầm chữ cái ở phần \"Why not the others\" (ghi \"B replaces files before knowing which ones are affected\" trong khi phương án thay file trước là A); đã sửa thành A. Đáp án đúng B giữ nguyên."
+        "Giải thích gốc gắn nhầm chữ cái ở phần \"Why not the others\" (ghi \"B replaces files before knowing which ones are affected\" trong khi phương án thay file trước là A); đã sửa thành A. Đáp án đúng B giữ nguyên.",
+        "2026-12-07: thêm link tài liệu chính thức (trường sources); không đổi đề, đáp án."
       ]
     },
     "cert": "CCAO-F",
@@ -644,7 +645,16 @@
       "skip-governance",
       "partial-fix"
     ],
-    "sources": []
+    "sources": [
+      {
+        "title": "Manage project visibility and sharing",
+        "url": "https://support.claude.com/en/articles/9519189-manage-project-visibility-and-sharing"
+      },
+      {
+        "title": "How can I create and manage projects?",
+        "url": "https://support.claude.com/en/articles/9519177-how-can-i-create-and-manage-projects"
+      }
+    ]
   },
   {
     "id": "ccao-f-655",
@@ -1277,7 +1287,8 @@
       "n": 664,
       "explanationEn": "Stakeholders need to know what Claude does, what it does not do, and where people remain in control, in concrete terms.\n\nWhy not the others: A so general that it says nothing about the workflow; C overstates the capability and removes the human role; D names a limitation but assigns review to the wrong people and omits the value.",
       "notes": [
-        "Giải thích gốc gắn nhầm chữ cái ở phần \"Why not the others\" (A và C bị đổi chỗ: A là phát biểu quá chung, C là phát biểu phóng đại năng lực); đã đổi lại cho đúng. Đáp án đúng B giữ nguyên."
+        "Giải thích gốc gắn nhầm chữ cái ở phần \"Why not the others\" (A và C bị đổi chỗ: A là phát biểu quá chung, C là phát biểu phóng đại năng lực); đã đổi lại cho đúng. Đáp án đúng B giữ nguyên.",
+        "2026-12-07: thêm link tài liệu chính thức (trường sources); không đổi đề, đáp án."
       ]
     },
     "cert": "CCAO-F",
@@ -1330,7 +1341,16 @@
       "remove-human-review",
       "absolute-wording"
     ],
-    "sources": []
+    "sources": [
+      {
+        "title": "A closer look at Delegation",
+        "url": "https://academy.claude.com/courses/ai-fluency-framework-foundations/a-closer-look-at-delegation"
+      },
+      {
+        "title": "Claude Academy: AI Fluency, Framework and foundations",
+        "url": "https://academy.claude.com/courses/ai-fluency-framework-foundations"
+      }
+    ]
   },
   {
     "id": "ccao-f-665",

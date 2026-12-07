@@ -759,7 +759,8 @@
       "n": 106,
       "explanationEn": "Completeness can only be confirmed against the source. A keyword sweep of the agreement is a direct, repeatable test that catches anything the model skipped.\n\nWhy not the others: A the table of contents may not list every leave type; B two consistent answers can both be incomplete; D relies on the model to find its own omissions.",
       "notes": [
-        "Giải thích gốc gắn nhầm chữ cái ở phần \"Why not the others\" (A, C, D); đã sửa thành A (mục lục), B (hai câu trả lời nhất quán), D (để model tự tìm chỗ thiếu). Đáp án đúng C giữ nguyên."
+        "Giải thích gốc gắn nhầm chữ cái ở phần \"Why not the others\" (A, C, D); đã sửa thành A (mục lục), B (hai câu trả lời nhất quán), D (để model tự tìm chỗ thiếu). Đáp án đúng C giữ nguyên.",
+        "2026-12-07: thêm link tài liệu chính thức (trường sources); không đổi đề, đáp án."
       ]
     },
     "cert": "CCAO-F",
@@ -812,7 +813,16 @@
       "ai-self-check",
       "partial-fix"
     ],
-    "sources": []
+    "sources": [
+      {
+        "title": "Claude is providing incorrect or misleading responses",
+        "url": "https://support.claude.com/en/articles/8525154-claude-is-providing-incorrect-or-misleading-responses-what-s-going-on"
+      },
+      {
+        "title": "Claude Platform documentation: Reduce hallucinations",
+        "url": "https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/reduce-hallucinations"
+      }
+    ]
   },
   {
     "id": "ccao-f-107",

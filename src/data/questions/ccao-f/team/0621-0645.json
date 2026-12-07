@@ -767,7 +767,8 @@
       "n": 631,
       "explanationEn": "Integration starts with understanding the existing workflow and proving the change on a small scale against a baseline.\n\nWhy not the others: A produces inconsistent practice and no measurable result; C removes a human control; D skips the pilot.",
       "notes": [
-        "Giải thích gốc gắn nhầm chữ cái ở phần \"Why not the others\" (A bị gán lý do của D, B (đáp án đúng) lý do của A, và D không được nhắc); đã sửa thành A: cách làm không đồng nhất, C: bỏ kiểm soát của người, D: bỏ qua thí điểm. Đáp án đúng B, E giữ nguyên."
+        "Giải thích gốc gắn nhầm chữ cái ở phần \"Why not the others\" (A bị gán lý do của D, B (đáp án đúng) lý do của A, và D không được nhắc); đã sửa thành A: cách làm không đồng nhất, C: bỏ kiểm soát của người, D: bỏ qua thí điểm. Đáp án đúng B, E giữ nguyên.",
+        "2026-12-07: thêm link tài liệu chính thức (trường sources); không đổi đề, đáp án."
       ]
     },
     "cert": "CCAO-F",
@@ -831,7 +832,16 @@
       "change-everything",
       "remove-human-review"
     ],
-    "sources": []
+    "sources": [
+      {
+        "title": "A closer look at Delegation",
+        "url": "https://academy.claude.com/courses/ai-fluency-framework-foundations/a-closer-look-at-delegation"
+      },
+      {
+        "title": "Claude Academy: AI Fluency, Framework and foundations",
+        "url": "https://academy.claude.com/courses/ai-fluency-framework-foundations"
+      }
+    ]
   },
   {
     "id": "ccao-f-632",

@@ -545,7 +545,8 @@
       "n": 228,
       "explanationEn": "Automated decisions about people and confidential third-party material are the two categories that need governance review before use.\n\nWhy not the others: D routine, internal and low risk; C a learning task with no data concern; B routine drafting.",
       "notes": [
-        "Giải thích gốc gắn nhầm chữ cái ở phần \"Why not the others\" (C, D, E lệch vòng); đã sửa thành D (việc thường lệ, nội bộ), C (việc học hỏi), B (soạn thảo thường lệ). Đáp án đúng A, E giữ nguyên."
+        "Giải thích gốc gắn nhầm chữ cái ở phần \"Why not the others\" (C, D, E lệch vòng); đã sửa thành D (việc thường lệ, nội bộ), C (việc học hỏi), B (soạn thảo thường lệ). Đáp án đúng A, E giữ nguyên.",
+        "2026-12-07: thêm link tài liệu chính thức (trường sources); không đổi đề, đáp án."
       ]
     },
     "cert": "CCAO-F",
@@ -609,7 +610,16 @@
       "excessive-review",
       "skip-governance"
     ],
-    "sources": []
+    "sources": [
+      {
+        "title": "Usage Policy",
+        "url": "https://www.anthropic.com/legal/aup"
+      },
+      {
+        "title": "Claude Help Center: Who owns and manages the data of my team?",
+        "url": "https://support.claude.com/en/articles/9265372-who-owns-and-manages-the-data-of-my-team"
+      }
+    ]
   },
   {
     "id": "ccao-f-229",
@@ -1061,7 +1071,8 @@
       "n": 235,
       "explanationEn": "Augment the step where the time goes, keep a person on review, and leave a working process alone elsewhere. That is the lowest-risk way to integrate.\n\nWhy not the others: C forgoes an available gain for no reason; B targets the wrong step and introduces a calculation risk; D a wholesale redesign for a single bottleneck.",
       "notes": [
-        "Giải thích gốc gắn nhầm chữ cái ở phần \"Why not the others\" (A); đã sửa thành C (đợi Claude làm hết, bỏ lỡ lợi ích). B và D giữ nguyên. Đáp án đúng A giữ nguyên."
+        "Giải thích gốc gắn nhầm chữ cái ở phần \"Why not the others\" (A); đã sửa thành C (đợi Claude làm hết, bỏ lỡ lợi ích). B và D giữ nguyên. Đáp án đúng A giữ nguyên.",
+        "2026-12-07: thêm link tài liệu chính thức (trường sources); không đổi đề, đáp án."
       ]
     },
     "cert": "CCAO-F",
@@ -1114,7 +1125,16 @@
       "change-everything",
       "overengineering"
     ],
-    "sources": []
+    "sources": [
+      {
+        "title": "A closer look at Delegation",
+        "url": "https://academy.claude.com/courses/ai-fluency-framework-foundations/a-closer-look-at-delegation"
+      },
+      {
+        "title": "Claude Academy: AI Fluency, Framework and foundations",
+        "url": "https://academy.claude.com/courses/ai-fluency-framework-foundations"
+      }
+    ]
   },
   {
     "id": "ccao-f-236",
@@ -1411,7 +1431,8 @@
       "n": 240,
       "explanationEn": "Specific figures with the source at hand should each be checked directly. Asking for the supporting sentence exposes any figure that was inferred rather than extracted.\n\nWhy not the others: A sampling one of three figures is not validation; D plausibility is not accuracy; C asks the model to mark its own work.",
       "notes": [
-        "Giải thích gốc gắn nhầm chữ cái ở phần \"Why not the others\" (B); đã sửa thành D (so với số năm ngoái chỉ là hợp lý, không phải chính xác). A và C giữ nguyên. Đáp án đúng B giữ nguyên."
+        "Giải thích gốc gắn nhầm chữ cái ở phần \"Why not the others\" (B); đã sửa thành D (so với số năm ngoái chỉ là hợp lý, không phải chính xác). A và C giữ nguyên. Đáp án đúng B giữ nguyên.",
+        "2026-12-07: thêm link tài liệu chính thức (trường sources); không đổi đề, đáp án."
       ]
     },
     "cert": "CCAO-F",
@@ -1465,7 +1486,16 @@
       "partial-fix",
       "plausible-but-unrelated"
     ],
-    "sources": []
+    "sources": [
+      {
+        "title": "Claude is providing incorrect or misleading responses",
+        "url": "https://support.claude.com/en/articles/8525154-claude-is-providing-incorrect-or-misleading-responses-what-s-going-on"
+      },
+      {
+        "title": "Claude Platform documentation: Reduce hallucinations",
+        "url": "https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/reduce-hallucinations"
+      }
+    ]
   },
   {
     "id": "ccao-f-241",

@@ -452,7 +452,8 @@
       "n": 177,
       "explanationEn": "Curating information means reducing it to what the audience needs while keeping a path back to the evidence. Themes with counts and quotes, plus a filterable table, do both.\n\nWhy not the others: C misrepresents the data; E preserves the volume and alters the respondents' words; B removes all the detail the meeting needs.",
       "notes": [
-        "Giải thích gốc gắn nhầm chữ cái ở phần \"Why not the others\" (A, B, D); đã sửa thành C (trình bày sai lệch), E (giữ khối lượng, đổi lời), B (bỏ hết chi tiết). Đáp án đúng A, D giữ nguyên."
+        "Giải thích gốc gắn nhầm chữ cái ở phần \"Why not the others\" (A, B, D); đã sửa thành C (trình bày sai lệch), E (giữ khối lượng, đổi lời), B (bỏ hết chi tiết). Đáp án đúng A, D giữ nguyên.",
+        "2026-12-07: thêm link tài liệu chính thức (trường sources); không đổi đề, đáp án."
       ]
     },
     "cert": "CCAO-F",
@@ -516,7 +517,16 @@
       "plausible-but-unrelated",
       "partial-fix"
     ],
-    "sources": []
+    "sources": [
+      {
+        "title": "Claude Platform documentation: Prompting best practices",
+        "url": "https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices"
+      },
+      {
+        "title": "Introduction to prompt design",
+        "url": "https://support.claude.com/en/articles/7996853-introduction-to-prompt-design"
+      }
+    ]
   },
   {
     "id": "ccao-f-178",
@@ -913,7 +923,8 @@
       "n": 183,
       "explanationEn": "Process optimisation is measure, locate, propose, test, then roll out. The baseline from the first step is what the pilot is measured against.\n\nWhy not the others: B asks for options before the bottleneck is known; D identifies the bottleneck before the process has been measured; C rolls out before the pilot.",
       "notes": [
-        "Giải thích gốc gắn nhầm chữ cái ở phần \"Why not the others\" (A, B); đã sửa thành B (xin phương án trước khi biết điểm nghẽn) và D (tìm điểm nghẽn trước khi đo). C (triển khai trước khi thử) giữ nguyên. Đáp án đúng A giữ nguyên."
+        "Giải thích gốc gắn nhầm chữ cái ở phần \"Why not the others\" (A, B); đã sửa thành B (xin phương án trước khi biết điểm nghẽn) và D (tìm điểm nghẽn trước khi đo). C (triển khai trước khi thử) giữ nguyên. Đáp án đúng A giữ nguyên.",
+        "2026-12-07: thêm link tài liệu chính thức (trường sources); không đổi đề, đáp án."
       ]
     },
     "cert": "CCAO-F",
@@ -982,7 +993,16 @@
     "trapTags": [
       "change-everything"
     ],
-    "sources": []
+    "sources": [
+      {
+        "title": "A closer look at Delegation",
+        "url": "https://academy.claude.com/courses/ai-fluency-framework-foundations/a-closer-look-at-delegation"
+      },
+      {
+        "title": "Claude Academy: AI Fluency, Framework and foundations",
+        "url": "https://academy.claude.com/courses/ai-fluency-framework-foundations"
+      }
+    ]
   },
   {
     "id": "ccao-f-184",
@@ -1145,7 +1165,8 @@
       "n": 186,
       "explanationEn": "\"Review\" without criteria or an output specification leaves Claude to guess the purpose. The fix is in the prompt.\n\nWhy not the others: B a single position description is well within limits; A any tier can do a criteria check if asked for one; D format is not a prerequisite for comparison.",
       "notes": [
-        "Giải thích gốc gắn nhầm chữ cái ở phần \"Why not the others\" (C); đã sửa thành A (model nào cũng làm được). B và D giữ nguyên. Đáp án đúng C giữ nguyên."
+        "Giải thích gốc gắn nhầm chữ cái ở phần \"Why not the others\" (C); đã sửa thành A (model nào cũng làm được). B và D giữ nguyên. Đáp án đúng C giữ nguyên.",
+        "2026-12-07: thêm link tài liệu chính thức (trường sources); không đổi đề, đáp án."
       ]
     },
     "cert": "CCAO-F",
@@ -1198,7 +1219,16 @@
       "model-mismatch",
       "plausible-but-unrelated"
     ],
-    "sources": []
+    "sources": [
+      {
+        "title": "Claude Platform documentation: Prompting best practices",
+        "url": "https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices"
+      },
+      {
+        "title": "Introduction to prompt design",
+        "url": "https://support.claude.com/en/articles/7996853-introduction-to-prompt-design"
+      }
+    ]
   },
   {
     "id": "ccao-f-187",
