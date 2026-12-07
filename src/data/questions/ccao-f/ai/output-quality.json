@@ -7158,5 +7158,443 @@
       }
     ],
     "source": "ai"
+  },
+  {
+    "id": "ccao-f-ai-627",
+    "cert": "CCAO-F",
+    "domain": "output-quality",
+    "skill": "output-adaptation",
+    "type": "single",
+    "stem": {
+      "en": "Claude wrote a detailed technical analysis of a server outage for the IT team. The same findings now need to go to the CEO, who has two minutes to read them. What is the best request?",
+      "vi": "Claude đã viết phân tích kỹ thuật chi tiết về sự cố máy chủ cho nhóm IT. Giờ các phát hiện đó cần gửi cho CEO, người chỉ có hai phút để đọc. Yêu cầu nào tốt nhất?"
+    },
+    "options": [
+      {
+        "key": "A",
+        "en": "\"Make it shorter.\"",
+        "vi": "\"Viết ngắn lại giúp tôi, càng ngắn càng tốt.\"",
+        "why": "Sai. Không nói rõ người đọc và điều họ cần."
+      },
+      {
+        "key": "B",
+        "en": "\"Rewrite it for the CEO: what happened, business impact, and decisions needed, in five lines, no jargon.\"",
+        "vi": "\"Viết lại cho CEO: chuyện gì xảy ra, ảnh hưởng, quyết định cần có; năm dòng, không thuật ngữ.\"",
+        "why": "Đúng. Nêu rõ người đọc, nội dung họ cần và độ dài."
+      },
+      {
+        "key": "C",
+        "en": "Send the full analysis, since the CEO can skip to the parts that matter to her.",
+        "vi": "Gửi nguyên bản phân tích đầy đủ, để CEO tự đọc lướt tới những phần quan trọng với bà.",
+        "why": "Sai. Không hợp người đọc và thời gian của họ."
+      },
+      {
+        "key": "D",
+        "en": "\"Translate the technical terms into simpler words and keep everything else exactly as it is, including all the server logs.\"",
+        "vi": "\"Thay thuật ngữ kỹ thuật bằng từ đơn giản, giữ nguyên mọi thứ khác, kể cả toàn bộ log máy chủ.\"",
+        "why": "Sai. Vẫn quá dài, sai trọng tâm."
+      }
+    ],
+    "answer": [
+      "B"
+    ],
+    "keywords": [
+      {
+        "stem": "two minutes to read them",
+        "option": "in five lines, no jargon"
+      }
+    ],
+    "tip": "Đổi người đọc: nói rõ họ là ai, cần biết gì, độ dài bao nhiêu.",
+    "asks": "Điều chỉnh output theo người đọc.",
+    "lessonRef": "prompting/audience-and-context",
+    "trapTags": [
+      "partial-fix",
+      "misread-constraint"
+    ],
+    "sources": [
+      {
+        "title": "CCAO-F Exam Guide v1.1",
+        "url": "https://cc.sj-cdn.net/instructor/6nizmqk8tpzpfjvt6qmmav7rh/public/1794946609/Claude_Certified_Associate_-_Foundations_Exam_Guide_Updated_Dec_7.pdf"
+      },
+      {
+        "title": "My prompt isn't giving me a helpful answer",
+        "url": "https://support.claude.com/en/articles/7996857-my-prompt-isn-t-giving-me-a-helpful-answer"
+      }
+    ],
+    "source": "ai"
+  },
+  {
+    "id": "ccao-f-ai-628",
+    "cert": "CCAO-F",
+    "domain": "output-quality",
+    "skill": "output-adaptation",
+    "type": "single",
+    "stem": {
+      "en": "A trainer wants a one-page checklist that she will keep editing with Claude over several turns, then download to share. Which output form fits best?",
+      "vi": "Một người đào tạo muốn một checklist một trang mà cô sẽ tiếp tục chỉnh với Claude qua nhiều lượt, rồi tải về để chia sẻ. Dạng output nào phù hợp nhất?"
+    },
+    "options": [
+      {
+        "key": "A",
+        "en": "A normal chat reply, copied into a document each time she changes it.",
+        "vi": "Câu trả lời chat thông thường, mỗi lần sửa lại chép sang tài liệu.",
+        "why": "Sai. Tốn công, dễ lệch phiên bản."
+      },
+      {
+        "key": "B",
+        "en": "A long paragraph describing each checklist item in detail.",
+        "vi": "Một đoạn văn dài mô tả kỹ từng mục checklist.",
+        "why": "Sai. Sai dạng nội dung."
+      },
+      {
+        "key": "C",
+        "en": "A series of separate chats, one for each section of the checklist, so that each part can be edited and checked on its own.",
+        "vi": "Một loạt chat riêng, mỗi chat một phần checklist, để từng phần được sửa và kiểm riêng.",
+        "why": "Sai. Phân mảnh, khó ghép."
+      },
+      {
+        "key": "D",
+        "en": "An artifact, so the checklist sits in its own panel she can refine and download.",
+        "vi": "Một artifact, để checklist nằm ở khung riêng mà cô chỉnh tiếp và tải về được.",
+        "why": "Đúng. Nội dung độc lập, sửa nhiều lượt, cần tải về: artifact."
+      }
+    ],
+    "answer": [
+      "D"
+    ],
+    "keywords": [
+      {
+        "stem": "keep editing",
+        "option": "An artifact"
+      }
+    ],
+    "tip": "Nội dung độc lập, sửa qua nhiều lượt, cần tải hay chia sẻ: dùng artifact.",
+    "asks": "Chọn artifact hay trả lời thường.",
+    "lessonRef": "features/artifacts",
+    "trapTags": [
+      "wrong-feature",
+      "overengineering"
+    ],
+    "sources": [
+      {
+        "title": "CCAO-F Exam Guide v1.1",
+        "url": "https://cc.sj-cdn.net/instructor/6nizmqk8tpzpfjvt6qmmav7rh/public/1794946609/Claude_Certified_Associate_-_Foundations_Exam_Guide_Updated_Dec_7.pdf"
+      },
+      {
+        "title": "What are artifacts and how do I use them?",
+        "url": "https://support.claude.com/en/articles/17153992-what-are-artifacts-and-how-do-i-use-them"
+      }
+    ],
+    "source": "ai"
+  },
+  {
+    "id": "ccao-f-ai-629",
+    "cert": "CCAO-F",
+    "domain": "output-quality",
+    "skill": "output-adaptation",
+    "type": "single",
+    "stem": {
+      "en": "A product team needs the same release notes in two versions: one for customers and one for the support team. What is the best way to ask Claude?",
+      "vi": "Một nhóm sản phẩm cần cùng một ghi chú phát hành ở hai bản: cho khách hàng và cho nhóm hỗ trợ. Cách nhờ Claude tốt nhất là gì?"
+    },
+    "options": [
+      {
+        "key": "A",
+        "en": "Ask for one version that works for both audiences.",
+        "vi": "Nhờ một bản dùng chung cho cả hai nhóm người đọc.",
+        "why": "Sai. Hai nhóm cần nội dung khác nhau."
+      },
+      {
+        "key": "B",
+        "en": "Specify both audiences and what each needs: benefits in plain language for customers; known issues and workarounds for support.",
+        "vi": "Nêu hai nhóm và điều mỗi nhóm cần: lợi ích dễ hiểu cho khách; lỗi đã biết, cách xử lý cho hỗ trợ.",
+        "why": "Đúng. Mỗi bản theo đúng người đọc và mục đích."
+      },
+      {
+        "key": "C",
+        "en": "Ask for the support version, then delete the technical parts for customers.",
+        "vi": "Nhờ bản cho hỗ trợ, rồi xoá phần kỹ thuật cho khách.",
+        "why": "Sai. Cắt bớt không tạo giọng phù hợp với khách."
+      },
+      {
+        "key": "D",
+        "en": "Ask for the customer version and let support read it too, since support staff can always look up the technical details themselves.",
+        "vi": "Nhờ bản cho khách, để nhóm hỗ trợ đọc luôn, vì nhân viên hỗ trợ lúc nào cũng tự tra được chi tiết kỹ thuật.",
+        "why": "Sai. Thiếu thông tin hỗ trợ cần."
+      }
+    ],
+    "answer": [
+      "B"
+    ],
+    "keywords": [
+      {
+        "stem": "one for customers and one for the support team",
+        "option": "Specify both audiences and what each needs"
+      }
+    ],
+    "tip": "Nhiều người đọc: nêu từng nhóm và điều họ cần, tạo bản riêng.",
+    "asks": "Điều chỉnh nội dung theo nhiều nhóm người đọc.",
+    "lessonRef": "prompting/audience-and-context",
+    "trapTags": [
+      "partial-fix"
+    ],
+    "sources": [
+      {
+        "title": "CCAO-F Exam Guide v1.1",
+        "url": "https://cc.sj-cdn.net/instructor/6nizmqk8tpzpfjvt6qmmav7rh/public/1794946609/Claude_Certified_Associate_-_Foundations_Exam_Guide_Updated_Dec_7.pdf"
+      }
+    ],
+    "source": "ai"
+  },
+  {
+    "id": "ccao-f-ai-630",
+    "cert": "CCAO-F",
+    "domain": "output-quality",
+    "skill": "output-adaptation",
+    "type": "single",
+    "stem": {
+      "en": "A finance analyst needs Claude's comparison of 12 vendors on price, delivery time, and rating, so managers can scan it quickly. Which format fits best?",
+      "vi": "Một chuyên viên tài chính cần Claude so sánh 12 nhà cung cấp theo giá, thời gian giao và đánh giá, để quản lý xem nhanh. Định dạng nào phù hợp nhất?"
+    },
+    "options": [
+      {
+        "key": "A",
+        "en": "A table with one row per vendor and a column for each criterion.",
+        "vi": "Một bảng, mỗi nhà cung cấp một dòng, mỗi tiêu chí một cột.",
+        "why": "Đúng. So sánh nhiều mục theo nhiều tiêu chí: bảng."
+      },
+      {
+        "key": "B",
+        "en": "Twelve paragraphs, one for each vendor.",
+        "vi": "Mười hai đoạn văn, mỗi nhà cung cấp một đoạn.",
+        "why": "Sai. Khó so sánh nhanh."
+      },
+      {
+        "key": "C",
+        "en": "A single long sentence listing all vendors.",
+        "vi": "Một câu dài liệt kê mọi nhà cung cấp.",
+        "why": "Sai. Không đọc lướt được."
+      },
+      {
+        "key": "D",
+        "en": "A narrative story describing how the vendors were chosen and compared, so that managers understand the full reasoning behind it.",
+        "vi": "Một câu chuyện kể cách chọn và so sánh nhà cung cấp, để quản lý hiểu toàn bộ lập luận phía sau.",
+        "why": "Sai. Không hợp mục đích xem nhanh."
+      }
+    ],
+    "answer": [
+      "A"
+    ],
+    "keywords": [
+      {
+        "stem": "scan it quickly",
+        "option": "A table with one row per vendor"
+      }
+    ],
+    "tip": "Nhiều mục, nhiều tiêu chí, cần xem nhanh: bảng.",
+    "asks": "Chọn định dạng output.",
+    "lessonRef": "prompting/audience-and-context",
+    "trapTags": [
+      "plausible-but-unrelated"
+    ],
+    "sources": [
+      {
+        "title": "CCAO-F Exam Guide v1.1",
+        "url": "https://cc.sj-cdn.net/instructor/6nizmqk8tpzpfjvt6qmmav7rh/public/1794946609/Claude_Certified_Associate_-_Foundations_Exam_Guide_Updated_Dec_7.pdf"
+      },
+      {
+        "title": "Create and edit files with Claude",
+        "url": "https://support.claude.com/en/articles/12111783-create-and-edit-files-with-claude"
+      }
+    ],
+    "source": "ai"
+  },
+  {
+    "id": "ccao-f-ai-631",
+    "cert": "CCAO-F",
+    "domain": "output-quality",
+    "skill": "output-adaptation",
+    "type": "single",
+    "stem": {
+      "en": "Claude drafted a warm, informal welcome email for new interns. The same message must now go to a client's board as a formal announcement. What should change most?",
+      "vi": "Claude soạn email chào mừng thân mật cho thực tập sinh mới. Giờ cùng nội dung phải gửi hội đồng của khách hàng dưới dạng thông báo trang trọng. Điều gì cần đổi nhiều nhất?"
+    },
+    "options": [
+      {
+        "key": "A",
+        "en": "Only the subject line, since the content is the same.",
+        "vi": "Chỉ tiêu đề email, vì nội dung giống nhau.",
+        "why": "Sai. Giọng và cấu trúc cũng phải đổi."
+      },
+      {
+        "key": "B",
+        "en": "Nothing; a friendly tone works for every audience.",
+        "vi": "Không gì cả; giọng thân thiện hợp với mọi người đọc.",
+        "why": "Sai. Từ tuyệt đối, sai người đọc."
+      },
+      {
+        "key": "C",
+        "en": "Tone, structure, and level of detail, to suit a formal board audience.",
+        "vi": "Giọng văn, cấu trúc và mức chi tiết, cho hợp với hội đồng trang trọng.",
+        "why": "Đúng. Đổi người đọc thì đổi giọng, cấu trúc, chi tiết."
+      },
+      {
+        "key": "D",
+        "en": "The length only, by adding more paragraphs about the interns' backgrounds, hobbies, and favorite parts of the office.",
+        "vi": "Chỉ độ dài, bằng cách thêm đoạn về lý lịch, sở thích của thực tập sinh và chỗ họ thích ở văn phòng.",
+        "why": "Sai. Thêm chi tiết không hợp."
+      }
+    ],
+    "answer": [
+      "C"
+    ],
+    "keywords": [
+      {
+        "stem": "formal announcement",
+        "option": "Tone, structure, and level of detail"
+      }
+    ],
+    "tip": "Đổi người đọc thì đổi cả giọng, cấu trúc, mức chi tiết.",
+    "asks": "Điều chỉnh giọng theo người đọc.",
+    "lessonRef": "prompting/audience-and-context",
+    "trapTags": [
+      "absolute-wording",
+      "partial-fix"
+    ],
+    "sources": [
+      {
+        "title": "CCAO-F Exam Guide v1.1",
+        "url": "https://cc.sj-cdn.net/instructor/6nizmqk8tpzpfjvt6qmmav7rh/public/1794946609/Claude_Certified_Associate_-_Foundations_Exam_Guide_Updated_Dec_7.pdf"
+      }
+    ],
+    "source": "ai"
+  },
+  {
+    "id": "ccao-f-ai-632",
+    "cert": "CCAO-F",
+    "domain": "output-quality",
+    "skill": "output-adaptation",
+    "type": "single",
+    "stem": {
+      "en": "A manager asks Claude, \"What does 'net promoter score' mean?\" Which output form fits best?",
+      "vi": "Một quản lý hỏi Claude: \"'Net promoter score' nghĩa là gì?\" Dạng output nào phù hợp nhất?"
+    },
+    "options": [
+      {
+        "key": "A",
+        "en": "An artifact with a full report on customer metrics.",
+        "vi": "Một artifact chứa báo cáo đầy đủ về chỉ số khách hàng.",
+        "why": "Sai. Quá mức cho câu hỏi ngắn."
+      },
+      {
+        "key": "B",
+        "en": "An interactive dashboard showing sample scores.",
+        "vi": "Một dashboard tương tác hiển thị điểm mẫu.",
+        "why": "Sai. Không cần cho một định nghĩa."
+      },
+      {
+        "key": "C",
+        "en": "A downloadable spreadsheet with example survey responses, so that the manager can work out the score by hand.",
+        "vi": "Một bảng tính tải về có câu trả lời khảo sát mẫu, để quản lý tự tính điểm.",
+        "why": "Sai. Lệch khỏi câu hỏi."
+      },
+      {
+        "key": "D",
+        "en": "A short answer in the chat with a one-line example.",
+        "vi": "Câu trả lời ngắn trong chat kèm một ví dụ một dòng.",
+        "why": "Đúng. Câu hỏi nhanh: trả lời ngắn trong chat."
+      }
+    ],
+    "answer": [
+      "D"
+    ],
+    "keywords": [
+      {
+        "stem": "What does 'net promoter score' mean",
+        "option": "A short answer in the chat"
+      }
+    ],
+    "tip": "Câu hỏi nhanh: trả lời ngắn trong chat; artifact dành cho nội dung độc lập cần chỉnh, tải.",
+    "asks": "Biết khi nào không cần artifact.",
+    "lessonRef": "features/artifacts",
+    "trapTags": [
+      "overengineering",
+      "wrong-feature"
+    ],
+    "sources": [
+      {
+        "title": "CCAO-F Exam Guide v1.1",
+        "url": "https://cc.sj-cdn.net/instructor/6nizmqk8tpzpfjvt6qmmav7rh/public/1794946609/Claude_Certified_Associate_-_Foundations_Exam_Guide_Updated_Dec_7.pdf"
+      },
+      {
+        "title": "What are artifacts and how do I use them?",
+        "url": "https://support.claude.com/en/articles/17153992-what-are-artifacts-and-how-do-i-use-them"
+      }
+    ],
+    "source": "ai"
+  },
+  {
+    "id": "ccao-f-ai-633",
+    "cert": "CCAO-F",
+    "domain": "output-quality",
+    "skill": "output-adaptation",
+    "type": "multi",
+    "stem": {
+      "en": "Which TWO details most help Claude adapt an output to its reader? (Choose two.)",
+      "vi": "HAI thông tin nào giúp Claude điều chỉnh output theo người đọc nhiều nhất? (Chọn hai.)"
+    },
+    "options": [
+      {
+        "key": "A",
+        "en": "Who the reader is and what they already know.",
+        "vi": "Người đọc là ai và họ đã biết gì.",
+        "why": "Đúng. Quyết định mức giải thích, thuật ngữ."
+      },
+      {
+        "key": "B",
+        "en": "How long you have used Claude.",
+        "vi": "Bạn đã dùng Claude bao lâu.",
+        "why": "Sai. Không liên quan người đọc."
+      },
+      {
+        "key": "C",
+        "en": "What the reader needs to do with the output.",
+        "vi": "Người đọc cần làm gì với output.",
+        "why": "Đúng. Quyết định trọng tâm, định dạng."
+      },
+      {
+        "key": "D",
+        "en": "Which model you used last week.",
+        "vi": "Tuần trước bạn dùng model nào.",
+        "why": "Sai. Không liên quan."
+      }
+    ],
+    "answer": [
+      "A",
+      "C"
+    ],
+    "keywords": [
+      {
+        "stem": "adapt an output to its reader",
+        "option": "Who the reader is"
+      },
+      {
+        "stem": "to its reader",
+        "option": "What the reader needs to do"
+      }
+    ],
+    "tip": "Điều chỉnh theo người đọc: họ là ai, biết gì, cần làm gì với output.",
+    "asks": "Thông tin cần để điều chỉnh output.",
+    "lessonRef": "prompting/audience-and-context",
+    "trapTags": [
+      "plausible-but-unrelated"
+    ],
+    "sources": [
+      {
+        "title": "CCAO-F Exam Guide v1.1",
+        "url": "https://cc.sj-cdn.net/instructor/6nizmqk8tpzpfjvt6qmmav7rh/public/1794946609/Claude_Certified_Associate_-_Foundations_Exam_Guide_Updated_Dec_7.pdf"
+      }
+    ],
+    "source": "ai"
   }
 ]

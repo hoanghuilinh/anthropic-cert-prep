@@ -15,13 +15,13 @@ Dành cho một phiên Claude Code mới (máy khác hoặc tài khoản khác),
   - **Thống kê:** mức sẵn sàng, có công thức minh bạch.
   - Tiến độ học lưu ở localStorage.
 - Bộ lọc bộ đề (`SetPicker`) có ở Luyện tập, Thi thử, Ôn câu sai và Thống kê. Lựa chọn dùng chung giữa các trang; lịch sử thi ghi lại bộ đề.
-- Ngân hàng câu CCAO-F có **1554 câu**, chia ba bộ đề (`src/data/questionSets.ts`):
+- Ngân hàng câu CCAO-F có **1582 câu**, chia ba bộ đề (`src/data/questionSets.ts`):
 
   | Bộ đề | Số câu | Id | Ghi chú |
   |---|---|---|---|
   | Bộ đề chính | 810 | `ccao-f-001…810` | Câu team, đã làm giàu đủ (`docs/ENRICHMENT-PROGRESS.md`). |
   | Bộ đề sưu tầm | 118 | `ccao-f-x-001…118` | Đã làm giàu đủ. |
-  | Claude biên soạn | 626 | `ccao-f-ai-001…626` | 300 câu ban đầu đúng đích domain; câu 301–626 viết thêm cho các kỹ năng v1.1 còn ít câu và để cả ngân hàng đạt tỷ lệ domain chính thức. Phân bổ, chuẩn chất lượng và ghi chú từng lô: `docs/ccao-f-analysis.md`. |
+  | Claude biên soạn | 654 | `ccao-f-ai-001…654` | 300 câu ban đầu đúng đích domain; câu 301–654 viết thêm cho các kỹ năng v1.1 còn ít câu và để cả ngân hàng đạt tỷ lệ domain chính thức. Phân bổ, chuẩn chất lượng và ghi chú từng lô: `docs/ccao-f-analysis.md`. |
 
 - Dữ liệu thô: `data/source/ccao-f-810.json` (810 câu team) và `data/source/ccao-f-extra-118.json` (118 câu sưu tầm).
 - Bốn chứng chỉ còn lại (CCAR-F, CCAR-P, CCDV-F, CCDV-P) đang để "Sắp có".
