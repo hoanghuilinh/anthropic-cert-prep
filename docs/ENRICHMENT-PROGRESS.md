@@ -5,7 +5,7 @@
 - Đã xong: **810/810** câu (100%).
 - Các khoảng đã xong: 1–810.
 - Câu tiếp theo cần làm: **hết**.
-- Theo domain: prompting 144, projects-skills 134, responsible-use 126, reliability 116, features 112, ai-fluency 111, models-context 67.
+- Theo domain: output-quality 180, task-prompting 147, capability-selection 138, config-knowledge 128, responsible-governance 116, workflow-design 101.
 
 | Khoảng | Đã xong | Trạng thái |
 |---|---|---|
