@@ -1242,7 +1242,9 @@
     "original": {
       "n": 338,
       "explanationEn": "A workflow step marked human-reviewed protects the organization only when a specific person does the review. The map for this workflow names \"the recruiting team\" as the reviewer. Five people can send a letter, so each of them can believe that another recruiter has already checked it. The result is that nobody checks, and two letters with the wrong salary reached candidates. The review existed on the map but not in practice.\n\nA real review has three parts: a named person who is answerable for the result, a source to check the output against, and a record that the check happened. Assigning each letter to the recruiter who owns that hire gives the step an owner. Checking the salary against the approved offer form gives that recruiter a source, so the review is a comparison and not a quick read. Recording the check lets the lead see which letters were reviewed and by whom. An offer letter goes to a person outside the organization, the candidate acts on it, and it is hard to take back after it is sent. For these reasons, this step needs that level of care. Anthropic's AI Fluency material describes this duty as part of Diligence: the person who uses or shares an AI output is responsible for verifying it and vouching for it (personally standing behind it) (see the AI Fluency Key Terminology Cheat Sheet).\n\nAsking Claude to compare its own draft with the form and mark it as verified does not create a human review. Claude can produce incorrect statements that sound confident, and Anthropic advises users not to treat it as a single source of truth (see Claude is providing incorrect or misleading responses). Changing the model or the effort level may reduce drafting errors, but the cause of this problem is the design of the workflow, not the quality of the model. Any error that remains would still be sent unchecked. Returning the drafting to the recruiters removes work that Claude does well and that a person can easily correct. It also leaves the letters without a named checker, and people make typing errors too.\n\nDelegation means deciding which work people do, which work AI does, and how the two share a task (see AI Fluency: Delegation). The drafting can be delegated. The responsibility for what the letter says cannot be delegated, so the map must state who holds that responsibility for each letter.",
-      "notes": []
+      "notes": [
+        "2026-12-07: thay link PDF AI Fluency trên www-cdn.anthropic.com (không kiểm được, trang khoá học không còn liên kết) bằng trang khoá học AI Fluency: Framework & Foundations; không đổi đề, đáp án."
+      ]
     },
     "cert": "CCAO-F",
     "domain": "workflow-design",
@@ -1297,8 +1299,8 @@
     ],
     "sources": [
       {
-        "title": "AI Fluency Key Terminology Cheat Sheet",
-        "url": "https://www-cdn.anthropic.com/4286688a2f9d88c74d98f740778a9fc81fb18ba7.pdf"
+        "title": "AI Fluency: Framework & Foundations",
+        "url": "https://academy.claude.com/courses/ai-fluency-framework-foundations"
       },
       {
         "title": "Claude is providing incorrect or misleading responses",

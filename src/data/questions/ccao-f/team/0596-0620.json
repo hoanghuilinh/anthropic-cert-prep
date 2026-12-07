@@ -1584,7 +1584,9 @@
     "original": {
       "n": 618,
       "explanationEn": "Correct options:\n\nIdentify which registration tasks need human judgment, empathy, or accountable decisions, determine which responsibilities staff must retain, and define Claude's assistance around those boundaries\n\nA registration workflow includes more than producing text. Some interactions require staff to interpret circumstances, maintain a relationship, or make a decision for which the department must retain responsibility.\n\nClaude can support those people with drafts or organized evidence without becoming the final decision owner. The department should identify the boundary between useful assistance and the human role the workflow needs.\n\nThis does not mean AI cannot produce creative or empathetic-sounding language. The relevant question is whether the particular step calls for human ownership and judgment in its real operating context.\n\nAssess how reversible a registration mistake would be and what consequences it could have for participants, and keep staff responsible wherever the potential impact is high\n\nReversibility and consequence help determine how safely a task can be delegated. An easily corrected draft differs from a decision that immediately changes someone's eligibility or access.\n\nThe department should connect those factors with the proposed level of AI involvement and review. A task may suit assistance while its final decision remains with an accountable person.\n\nDelegation should reflect the actual activity and consequences, not a general enthusiasm for automation. This assessment works alongside identifying which parts require human judgment or interpersonal responsibility.\n\nIncorrect options:\n\nAssess which registration steps Claude processes accurately from the existing forms during testing, and delegate every step that reaches the department's agreed accuracy target to Claude so that staff can focus on other work - Test accuracy shows what Claude can do, not what it should own. An eligibility decision can meet an accuracy target and still need an accountable person because of its consequences for participants.\n\nCombine capability evidence with consequence, reversibility, and required human ownership. Accuracy is one input to delegation, not the whole decision.\n\nKeep the registration tasks currently handled by senior staff with people, and delegate the routine registration tasks currently handled by junior staff to Claude after a short trial - Seniority does not classify the work. Junior staff may handle sensitive eligibility questions, while senior staff may do routine data entry.\n\nEvaluate each step's decisions, consequences, and need for human judgment. Job level alone does not establish which work Claude can appropriately support. Seniority-based delegation could hand a consequential eligibility decision to Claude simply because a junior colleague used to make it.\n\nDelegate the registration steps that save the most staff time, and add a monthly sample review of Claude's outputs to catch any errors that reach participants - Time savings matter, but the steps that save the most time may include consequential decisions about participants. A monthly sample review comes after the outcomes have already affected people.\n\nWeigh benefit against consequence and reversibility, and keep an accountable owner for high-impact decisions before they take effect. Some registration steps cannot be undone once a participant is affected.\n\nReferences:\n\nClaude Academy: The 4 Ds of AI Fluency, Behavioral Indicators\n\nAnthropic: The AI Fluency Framework\n\nClaude Academy: AI Fluency, Framework and foundations",
-      "notes": []
+      "notes": [
+        "2026-12-07: thay link PDF AI Fluency trên www-cdn.anthropic.com (không kiểm được, trang khoá học không còn liên kết) bằng trang khoá học AI Fluency: Framework & Foundations; không đổi đề, đáp án."
+      ]
     },
     "cert": "CCAO-F",
     "domain": "workflow-design",
@@ -1653,11 +1655,7 @@
         "url": "https://academy.claude.com/tutorials/the-4-ds-of-ai-fluency-behavioral-indicators"
       },
       {
-        "title": "Anthropic: The AI Fluency Framework",
-        "url": "https://www-cdn.anthropic.com/b383cf6baddbfc72fdf8b0ed533a518e2872d531.pdf"
-      },
-      {
-        "title": "Claude Academy: AI Fluency, Framework and foundations",
+        "title": "AI Fluency: Framework & Foundations",
         "url": "https://academy.claude.com/courses/ai-fluency-framework-foundations"
       }
     ]

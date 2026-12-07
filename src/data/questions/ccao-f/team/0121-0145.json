@@ -1171,7 +1171,9 @@
     "original": {
       "n": 137,
       "explanationEn": "Delegation means deciding, step by step, which work Claude does, which work a person does, and which work they share. The aim is not to automate as much as possible. Each step is judged separately with four questions: Can an error be undone? How costly is an error? Does the step need human judgment or empathy? Who must answer for the result?\n\nThe course workflow has three different kinds of step. Calculating enrollment and cost for about 140 courses is a numeric task on a defined file, so code-executed analysis is a good fit. The figures are computed from the rows in the export, and they can be checked. Drafting a ranked list is synthesis, which Claude also does well, and a draft is easy to change. Choosing which courses to cancel is different. That choice compares cost with students' graduation requirements and an employer partnership. These needs compete with each other, and the export contains no information about them. The director must also answer to students, instructors and the employer for the result. A step like this stays with a person, who uses Claude's ranking as one input.\n\nPublishing the ranking because the figures matched the registrar's totals is over-delegation. Correct figures show that the calculation step works. They do not show that the next step, the decision, is suitable for Claude. A common mistake when mapping a workflow is to give Claude a step because the step before it went well. Each step must be judged separately. Uploading the graduation requirements and the partnership agreement is a useful practice, because the draft ranking will be better informed. It is only part of the fix. Claude can list the competing needs, but deciding which need matters more is a judgment about the college's priorities, and the director stays accountable for it. Removing Claude completely is an over-correction. It gives up computed figures and a helpful first draft on steps where an error is cheap to find and correct.\n\nAnthropic's AI Fluency material describes the same planning process: define a good result, break the work into parts, identify the parts that need human expertise or judgment, and then plan the work using the strengths of both the person and the AI. See AI Fluency: Delegation and the AI Fluency Key Terminology Cheat Sheet.",
-      "notes": []
+      "notes": [
+        "2026-12-07: thay link PDF AI Fluency trên www-cdn.anthropic.com (không kiểm được, trang khoá học không còn liên kết) bằng trang khoá học AI Fluency: Framework & Foundations; không đổi đề, đáp án."
+      ]
     },
     "cert": "CCAO-F",
     "domain": "workflow-design",
@@ -1230,8 +1232,8 @@
         "url": "https://academy.claude.com/courses/ai-fluency-framework-foundations/a-closer-look-at-delegation"
       },
       {
-        "title": "AI Fluency Key Terminology Cheat Sheet",
-        "url": "https://www-cdn.anthropic.com/4286688a2f9d88c74d98f740778a9fc81fb18ba7.pdf"
+        "title": "AI Fluency: Framework & Foundations",
+        "url": "https://academy.claude.com/courses/ai-fluency-framework-foundations"
       }
     ]
   },
