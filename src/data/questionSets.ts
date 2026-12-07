@@ -23,7 +23,7 @@ export const QUESTION_SETS: QuestionSet[] = [
   {
     id: "claude",
     name: "Claude biên soạn",
-    description: "512 câu Claude viết mới, có link tài liệu chính thức.",
+    description: "586 câu Claude viết mới, có link tài liệu chính thức.",
   },
   {
     id: "extra",
