@@ -3453,5 +3453,620 @@
       }
     ],
     "source": "ai"
+  },
+  {
+    "id": "ccao-f-ai-587",
+    "cert": "CCAO-F",
+    "domain": "task-prompting",
+    "skill": "task-decomposition",
+    "type": "single",
+    "stem": {
+      "en": "An HR generalist asks Claude in one prompt to read 90 exit-interview notes, find the main reasons people left, estimate the cost of turnover, and write a retention plan. The plan is vague and the cost figure has no basis. What is the best next step?",
+      "vi": "Một chuyên viên nhân sự nhờ Claude trong một prompt: đọc 90 ghi chú phỏng vấn nghỉ việc, tìm lý do chính khiến người ta nghỉ, ước tính chi phí nghỉ việc và viết kế hoạch giữ chân. Kế hoạch mơ hồ, con số chi phí không có cơ sở. Bước tiếp theo tốt nhất là gì?"
+    },
+    "options": [
+      {
+        "key": "A",
+        "en": "Ask for the same output again, but tell Claude to make the plan much more detailed.",
+        "vi": "Yêu cầu lại cùng output, dặn Claude viết kế hoạch chi tiết hơn nhiều.",
+        "why": "Sai. Vẫn dồn mọi phần vào một lượt."
+      },
+      {
+        "key": "B",
+        "en": "Split the work: first themes from the notes, then the cost estimate with her salary data, then the plan built on both.",
+        "vi": "Tách việc: trước là chủ đề từ ghi chú, rồi ước tính chi phí với dữ liệu lương của cô, rồi kế hoạch dựa trên cả hai.",
+        "why": "Đúng. Mỗi bước có đầu vào riêng, bước sau dựa trên kết quả đã kiểm của bước trước."
+      },
+      {
+        "key": "C",
+        "en": "Drop the cost estimate, since Claude cannot estimate costs.",
+        "vi": "Bỏ phần ước tính chi phí, vì Claude không ước tính chi phí được.",
+        "why": "Sai. Thiếu dữ liệu, không phải không làm được."
+      },
+      {
+        "key": "D",
+        "en": "Switch to a more capable model and keep the single prompt.",
+        "vi": "Đổi sang model mạnh hơn, giữ nguyên một prompt.",
+        "why": "Sai. Gốc vấn đề là cách chia việc và thiếu dữ liệu."
+      }
+    ],
+    "answer": [
+      "B"
+    ],
+    "keywords": [
+      {
+        "stem": "in one prompt",
+        "option": "Split the work"
+      }
+    ],
+    "tip": "Một prompt ôm nhiều phần phụ thuộc nhau cho kết quả mơ hồ: tách thành các bước, mỗi bước có đầu vào riêng.",
+    "asks": "Tách việc nhiều phần phụ thuộc nhau.",
+    "lessonRef": "prompting/prompt-chaining",
+    "trapTags": [
+      "partial-fix",
+      "model-mismatch"
+    ],
+    "sources": [
+      {
+        "title": "CCAO-F Exam Guide v1.1",
+        "url": "https://cc.sj-cdn.net/instructor/6nizmqk8tpzpfjvt6qmmav7rh/public/1794946609/Claude_Certified_Associate_-_Foundations_Exam_Guide_Updated_Dec_7.pdf"
+      },
+      {
+        "title": "My prompt isn't giving me a helpful answer",
+        "url": "https://support.claude.com/en/articles/7996857-my-prompt-isn-t-giving-me-a-helpful-answer"
+      }
+    ],
+    "source": "ai"
+  },
+  {
+    "id": "ccao-f-ai-588",
+    "cert": "CCAO-F",
+    "domain": "task-prompting",
+    "skill": "task-decomposition",
+    "type": "single",
+    "stem": {
+      "en": "A grants officer splits a proposal into steps: outline, budget table, narrative, and a final consistency check. The budget may change after the funder's call next week. What should she do with the narrative step?",
+      "vi": "Một chuyên viên tài trợ tách đề xuất thành các bước: dàn ý, bảng ngân sách, phần thuyết minh và bước kiểm tính nhất quán cuối. Ngân sách có thể đổi sau cuộc gọi với nhà tài trợ tuần sau. Cô nên làm gì với bước thuyết minh?"
+    },
+    "options": [
+      {
+        "key": "A",
+        "en": "Write the narrative now and fix the numbers in it later if the budget changes.",
+        "vi": "Viết thuyết minh ngay, ngân sách đổi thì sửa số sau.",
+        "why": "Sai. Dễ sót chỗ số không khớp."
+      },
+      {
+        "key": "B",
+        "en": "Skip the outline so there is more time for the budget.",
+        "vi": "Bỏ bước dàn ý để có thêm thời gian cho ngân sách.",
+        "why": "Sai. Không liên quan tới phụ thuộc."
+      },
+      {
+        "key": "C",
+        "en": "Finish the parts that don't depend on the budget, and draft budget-dependent sections after the call.",
+        "vi": "Làm xong phần không phụ thuộc ngân sách, phần phụ thuộc ngân sách để sau cuộc gọi.",
+        "why": "Đúng. Sắp bước theo phụ thuộc, không làm trước phần đầu vào chưa chốt."
+      },
+      {
+        "key": "D",
+        "en": "Ask Claude to guess the final budget so the narrative can be written now, then compare it with the real budget after the funder's call.",
+        "vi": "Nhờ Claude đoán ngân sách cuối để viết thuyết minh ngay, rồi so với ngân sách thật sau cuộc gọi với nhà tài trợ.",
+        "why": "Sai. Dựng trên giả định chưa chốt."
+      }
+    ],
+    "answer": [
+      "C"
+    ],
+    "keywords": [
+      {
+        "stem": "may change after the funder's call",
+        "option": "draft budget-dependent sections after the call"
+      }
+    ],
+    "tip": "Bước phụ thuộc đầu vào chưa chốt: làm phần độc lập trước, phần phụ thuộc để sau.",
+    "asks": "Sắp thứ tự bước theo phụ thuộc.",
+    "lessonRef": "prompting/prompt-chaining",
+    "trapTags": [
+      "misread-constraint",
+      "partial-fix"
+    ],
+    "sources": [
+      {
+        "title": "CCAO-F Exam Guide v1.1",
+        "url": "https://cc.sj-cdn.net/instructor/6nizmqk8tpzpfjvt6qmmav7rh/public/1794946609/Claude_Certified_Associate_-_Foundations_Exam_Guide_Updated_Dec_7.pdf"
+      }
+    ],
+    "source": "ai"
+  },
+  {
+    "id": "ccao-f-ai-589",
+    "cert": "CCAO-F",
+    "domain": "task-prompting",
+    "skill": "task-decomposition",
+    "type": "single",
+    "stem": {
+      "en": "A team lead wants Claude's help with \"improve our customer onboarding.\" Before writing any prompts, what is the most useful first step?",
+      "vi": "Một trưởng nhóm muốn Claude giúp \"cải thiện quy trình tiếp nhận khách hàng\". Trước khi viết prompt, bước đầu hữu ích nhất là gì?"
+    },
+    "options": [
+      {
+        "key": "A",
+        "en": "Break the goal into concrete sub-tasks, such as mapping current steps, collecting complaints, and drafting changes.",
+        "vi": "Chia mục tiêu thành việc con cụ thể, như vẽ các bước hiện tại, gom phản ánh của khách, soạn thay đổi.",
+        "why": "Đúng. Mục tiêu rộng cần chia thành việc con rõ ràng trước."
+      },
+      {
+        "key": "B",
+        "en": "Ask Claude for a complete new onboarding process in one message.",
+        "vi": "Nhờ Claude viết cả quy trình mới trong một tin nhắn.",
+        "why": "Sai. Mục tiêu quá rộng, thiếu bối cảnh."
+      },
+      {
+        "key": "C",
+        "en": "Write one very long prompt describing everything the team knows about onboarding, its history, and every customer complaint from the past two years.",
+        "vi": "Viết một prompt rất dài mô tả mọi điều nhóm biết về quy trình, lịch sử của nó và mọi phản ánh của khách trong hai năm qua.",
+        "why": "Sai. Dồn hết vào một lượt, chưa chia việc."
+      },
+      {
+        "key": "D",
+        "en": "Wait until the team has a full plan, then use Claude only for formatting.",
+        "vi": "Chờ nhóm có kế hoạch đầy đủ rồi mới dùng Claude để định dạng.",
+        "why": "Sai. Bỏ phí phần Claude giúp được."
+      }
+    ],
+    "answer": [
+      "A"
+    ],
+    "keywords": [
+      {
+        "stem": "improve our customer onboarding",
+        "option": "Break the goal into concrete sub-tasks"
+      }
+    ],
+    "tip": "Mục tiêu rộng: chia thành việc con cụ thể trước khi viết prompt.",
+    "asks": "Bước đầu khi chia việc.",
+    "lessonRef": "prompting/prompt-chaining",
+    "trapTags": [
+      "overengineering",
+      "excessive-review"
+    ],
+    "sources": [
+      {
+        "title": "CCAO-F Exam Guide v1.1",
+        "url": "https://cc.sj-cdn.net/instructor/6nizmqk8tpzpfjvt6qmmav7rh/public/1794946609/Claude_Certified_Associate_-_Foundations_Exam_Guide_Updated_Dec_7.pdf"
+      }
+    ],
+    "source": "ai"
+  },
+  {
+    "id": "ccao-f-ai-590",
+    "cert": "CCAO-F",
+    "domain": "task-prompting",
+    "skill": "task-decomposition",
+    "type": "single",
+    "stem": {
+      "en": "A buyer chains three prompts: extract prices from five supplier quotes, compare them, then write a recommendation. The recommendation names the wrong cheapest supplier. Where should he look first?",
+      "vi": "Một nhân viên mua hàng nối ba prompt: trích giá từ năm báo giá, so sánh, rồi viết khuyến nghị. Khuyến nghị nêu sai nhà cung cấp rẻ nhất. Anh nên xem chỗ nào trước?"
+    },
+    "options": [
+      {
+        "key": "A",
+        "en": "The recommendation prompt, since that is where the error appears.",
+        "vi": "Prompt khuyến nghị, vì lỗi hiện ra ở đó.",
+        "why": "Sai. Lỗi có thể đến từ bước trước."
+      },
+      {
+        "key": "B",
+        "en": "The writing style of the recommendation, since it may sound too confident about the supplier it picked.",
+        "vi": "Văn phong của khuyến nghị, vì nó có thể nghe quá chắc chắn về nhà cung cấp được chọn.",
+        "why": "Sai. Không liên quan tới sai số liệu."
+      },
+      {
+        "key": "C",
+        "en": "The model setting, since a stronger model would not make this mistake.",
+        "vi": "Thiết lập model, vì model mạnh hơn sẽ không mắc lỗi này.",
+        "why": "Sai. Chưa tìm nguyên nhân."
+      },
+      {
+        "key": "D",
+        "en": "The extracted prices from step one, checked against the quotes.",
+        "vi": "Bảng giá trích ở bước một, đối chiếu với báo giá.",
+        "why": "Đúng. Lỗi đầu chuỗi lan xuống các bước sau."
+      }
+    ],
+    "answer": [
+      "D"
+    ],
+    "keywords": [
+      {
+        "stem": "names the wrong cheapest supplier",
+        "option": "extracted prices from step one"
+      }
+    ],
+    "tip": "Chuỗi prompt sai ở cuối: kiểm đầu ra của bước đầu trước.",
+    "asks": "Tìm lỗi trong chuỗi prompt.",
+    "lessonRef": "prompting/prompt-chaining",
+    "trapTags": [
+      "wrong-layer",
+      "model-mismatch"
+    ],
+    "sources": [
+      {
+        "title": "CCAO-F Exam Guide v1.1",
+        "url": "https://cc.sj-cdn.net/instructor/6nizmqk8tpzpfjvt6qmmav7rh/public/1794946609/Claude_Certified_Associate_-_Foundations_Exam_Guide_Updated_Dec_7.pdf"
+      }
+    ],
+    "source": "ai"
+  },
+  {
+    "id": "ccao-f-ai-591",
+    "cert": "CCAO-F",
+    "domain": "task-prompting",
+    "skill": "task-decomposition",
+    "type": "single",
+    "stem": {
+      "en": "A marketing coordinator needs a short thank-you note to one customer. A colleague suggests splitting it into a chain: tone analysis, outline, draft, and review. What is the best advice?",
+      "vi": "Một điều phối viên marketing cần một lời cảm ơn ngắn gửi một khách. Đồng nghiệp gợi ý tách thành chuỗi: phân tích giọng, dàn ý, bản nháp, rà soát. Lời khuyên tốt nhất là gì?"
+    },
+    "options": [
+      {
+        "key": "A",
+        "en": "Follow the chain, since more steps always give better results.",
+        "vi": "Làm theo chuỗi, vì nhiều bước hơn luôn cho kết quả tốt hơn.",
+        "why": "Sai. Từ tuyệt đối, chia quá mức."
+      },
+      {
+        "key": "B",
+        "en": "Use one clear prompt with the context and tone; a simple task doesn't need decomposing.",
+        "vi": "Dùng một prompt rõ bối cảnh và giọng; việc đơn giản không cần chia nhỏ.",
+        "why": "Đúng. Chia nhỏ khi việc có nhiều phần phụ thuộc, không phải mọi việc."
+      },
+      {
+        "key": "C",
+        "en": "Ask Claude to decide how many steps to use.",
+        "vi": "Để Claude quyết định dùng bao nhiêu bước.",
+        "why": "Sai. Người dùng tự đánh giá độ phức tạp."
+      },
+      {
+        "key": "D",
+        "en": "Write the note by hand, since Claude is meant for large tasks and is not really worth using for a single short note.",
+        "vi": "Tự viết tay, vì Claude dành cho việc lớn và không thật sự đáng dùng cho một lời cảm ơn ngắn.",
+        "why": "Sai. Claude vẫn giúp được việc nhỏ."
+      }
+    ],
+    "answer": [
+      "B"
+    ],
+    "keywords": [
+      {
+        "stem": "a short thank-you note",
+        "option": "a simple task doesn't need decomposing"
+      }
+    ],
+    "tip": "Không chia nhỏ việc đơn giản: chỉ tách khi có nhiều phần phụ thuộc.",
+    "asks": "Biết khi nào không cần chia việc.",
+    "lessonRef": "prompting/prompt-chaining",
+    "trapTags": [
+      "overengineering",
+      "absolute-wording"
+    ],
+    "sources": [
+      {
+        "title": "CCAO-F Exam Guide v1.1",
+        "url": "https://cc.sj-cdn.net/instructor/6nizmqk8tpzpfjvt6qmmav7rh/public/1794946609/Claude_Certified_Associate_-_Foundations_Exam_Guide_Updated_Dec_7.pdf"
+      }
+    ],
+    "source": "ai"
+  },
+  {
+    "id": "ccao-f-ai-592",
+    "cert": "CCAO-F",
+    "domain": "task-prompting",
+    "skill": "task-decomposition",
+    "type": "single",
+    "stem": {
+      "en": "An analyst asks Claude to clean a sales spreadsheet, calculate regional growth, and chart it, all at once. The chart shows impossible growth for one region. Which redesign helps most?",
+      "vi": "Một chuyên viên nhờ Claude cùng lúc làm sạch bảng tính doanh số, tính tăng trưởng theo vùng và vẽ biểu đồ. Biểu đồ cho thấy một vùng tăng trưởng vô lý. Cách thiết kế lại nào giúp nhiều nhất?"
+    },
+    "options": [
+      {
+        "key": "A",
+        "en": "Ask Claude to redraw the chart with a different chart type.",
+        "vi": "Nhờ Claude vẽ lại bằng một loại biểu đồ khác hẳn.",
+        "why": "Sai. Lỗi ở dữ liệu, không ở hình."
+      },
+      {
+        "key": "B",
+        "en": "Remove the region with impossible growth from the chart so the overall picture looks reasonable.",
+        "vi": "Bỏ vùng có tăng trưởng vô lý ra khỏi biểu đồ để bức tranh chung trông hợp lý hơn.",
+        "why": "Sai. Che lỗi, không sửa."
+      },
+      {
+        "key": "C",
+        "en": "Do it in stages and check each: review the cleaned data, then the growth figures, then the chart.",
+        "vi": "Làm và kiểm từng chặng: dữ liệu đã làm sạch, số tăng trưởng, rồi biểu đồ.",
+        "why": "Đúng. Có điểm kiểm giữa các chặng để bắt lỗi sớm."
+      },
+      {
+        "key": "D",
+        "en": "Ask Claude whether the chart is correct.",
+        "vi": "Hỏi Claude xem biểu đồ đó có đúng hay không.",
+        "why": "Sai. AI tự kiểm, không định vị được lỗi."
+      }
+    ],
+    "answer": [
+      "C"
+    ],
+    "keywords": [
+      {
+        "stem": "all at once",
+        "option": "Do it in stages and check each"
+      }
+    ],
+    "tip": "Việc dữ liệu nhiều chặng: tách chặng, kiểm giữa các chặng.",
+    "asks": "Đặt điểm kiểm giữa các bước.",
+    "lessonRef": "prompting/prompt-chaining",
+    "trapTags": [
+      "partial-fix",
+      "ai-self-check"
+    ],
+    "sources": [
+      {
+        "title": "CCAO-F Exam Guide v1.1",
+        "url": "https://cc.sj-cdn.net/instructor/6nizmqk8tpzpfjvt6qmmav7rh/public/1794946609/Claude_Certified_Associate_-_Foundations_Exam_Guide_Updated_Dec_7.pdf"
+      },
+      {
+        "title": "Create and edit files with Claude",
+        "url": "https://support.claude.com/en/articles/12111783-create-and-edit-files-with-claude"
+      }
+    ],
+    "source": "ai"
+  },
+  {
+    "id": "ccao-f-ai-593",
+    "cert": "CCAO-F",
+    "domain": "task-prompting",
+    "skill": "task-decomposition",
+    "type": "multi",
+    "stem": {
+      "en": "Which TWO signs most clearly suggest a task should be broken into separate steps for Claude? (Choose two.)",
+      "vi": "HAI dấu hiệu nào cho thấy rõ nhất một việc nên được tách thành các bước riêng cho Claude? (Chọn hai.)"
+    },
+    "options": [
+      {
+        "key": "A",
+        "en": "Later parts depend on results that should be checked first.",
+        "vi": "Phần sau phụ thuộc kết quả cần kiểm trước.",
+        "why": "Đúng. Cần điểm kiểm giữa các phần."
+      },
+      {
+        "key": "B",
+        "en": "The task can be described in one short sentence.",
+        "vi": "Việc mô tả được trong một câu ngắn.",
+        "why": "Sai. Dấu hiệu việc đơn giản."
+      },
+      {
+        "key": "C",
+        "en": "The task is something Claude has done for you before.",
+        "vi": "Việc Claude từng làm cho bạn trước đây.",
+        "why": "Sai. Không liên quan."
+      },
+      {
+        "key": "D",
+        "en": "The parts need different inputs or different kinds of work.",
+        "vi": "Các phần cần đầu vào hoặc kiểu việc khác nhau.",
+        "why": "Đúng. Mỗi phần nên có bước riêng."
+      }
+    ],
+    "answer": [
+      "A",
+      "D"
+    ],
+    "keywords": [
+      {
+        "stem": "broken into separate steps",
+        "option": "Later parts depend on results"
+      },
+      {
+        "stem": "separate steps",
+        "option": "different inputs or different kinds of work"
+      }
+    ],
+    "tip": "Tách bước khi: phần sau phụ thuộc kết quả cần kiểm, hoặc các phần cần đầu vào hay kiểu việc khác nhau.",
+    "asks": "Nhận diện việc cần chia nhỏ.",
+    "lessonRef": "prompting/prompt-chaining",
+    "trapTags": [
+      "plausible-but-unrelated"
+    ],
+    "sources": [
+      {
+        "title": "CCAO-F Exam Guide v1.1",
+        "url": "https://cc.sj-cdn.net/instructor/6nizmqk8tpzpfjvt6qmmav7rh/public/1794946609/Claude_Certified_Associate_-_Foundations_Exam_Guide_Updated_Dec_7.pdf"
+      }
+    ],
+    "source": "ai"
+  },
+  {
+    "id": "ccao-f-ai-594",
+    "cert": "CCAO-F",
+    "domain": "task-prompting",
+    "skill": "task-decomposition",
+    "type": "single",
+    "stem": {
+      "en": "A trainer is building a new-hire course with Claude: learning objectives, module outline, slide content, and a quiz. In which order should the steps go?",
+      "vi": "Một người đào tạo soạn khoá cho nhân viên mới với Claude: mục tiêu học, dàn ý các module, nội dung slide và bài kiểm tra. Các bước nên theo thứ tự nào?"
+    },
+    "options": [
+      {
+        "key": "A",
+        "en": "Objectives, module outline, slide content, quiz.",
+        "vi": "Mục tiêu, dàn ý module, nội dung slide, bài kiểm tra.",
+        "why": "Đúng. Mục tiêu định hướng dàn ý; nội dung và bài kiểm tra bám theo mục tiêu."
+      },
+      {
+        "key": "B",
+        "en": "Quiz, objectives, slide content, module outline.",
+        "vi": "Bài kiểm tra, mục tiêu, nội dung slide, dàn ý module.",
+        "why": "Sai. Bài kiểm tra cần biết nội dung trước."
+      },
+      {
+        "key": "C",
+        "en": "Slide content, module outline, objectives, quiz.",
+        "vi": "Nội dung slide, dàn ý module, mục tiêu, bài kiểm tra.",
+        "why": "Sai. Viết nội dung trước khi có mục tiêu và dàn ý."
+      },
+      {
+        "key": "D",
+        "en": "All four at once in one prompt, so they stay consistent with each other.",
+        "vi": "Cả bốn cùng lúc trong một prompt, để chúng nhất quán với nhau.",
+        "why": "Sai. Không có điểm kiểm giữa các phần."
+      }
+    ],
+    "answer": [
+      "A"
+    ],
+    "keywords": [
+      {
+        "stem": "In which order",
+        "option": "Objectives, module outline"
+      }
+    ],
+    "tip": "Thứ tự: điều định hướng đi trước (mục tiêu), phần phụ thuộc đi sau.",
+    "asks": "Sắp thứ tự các bước.",
+    "lessonRef": "prompting/prompt-chaining",
+    "trapTags": [
+      "misread-constraint"
+    ],
+    "sources": [
+      {
+        "title": "CCAO-F Exam Guide v1.1",
+        "url": "https://cc.sj-cdn.net/instructor/6nizmqk8tpzpfjvt6qmmav7rh/public/1794946609/Claude_Certified_Associate_-_Foundations_Exam_Guide_Updated_Dec_7.pdf"
+      }
+    ],
+    "source": "ai"
+  },
+  {
+    "id": "ccao-f-ai-595",
+    "cert": "CCAO-F",
+    "domain": "task-prompting",
+    "skill": "task-decomposition",
+    "type": "single",
+    "stem": {
+      "en": "After decomposing a board report into six steps, a manager finds each Claude step looks fine alone, but the final report repeats points and contradicts itself. What should she add?",
+      "vi": "Sau khi tách báo cáo hội đồng thành sáu bước, một quản lý thấy từng bước của Claude đều ổn khi đứng riêng, nhưng báo cáo cuối lặp ý và tự mâu thuẫn. Cô nên thêm gì?"
+    },
+    "options": [
+      {
+        "key": "A",
+        "en": "More steps, so each part is smaller.",
+        "vi": "Thêm bước, để mỗi phần nhỏ hơn.",
+        "why": "Sai. Càng chia nhỏ càng dễ rời rạc."
+      },
+      {
+        "key": "B",
+        "en": "A stronger instruction in each step to avoid repetition.",
+        "vi": "Dặn mạnh hơn ở từng bước là đừng lặp.",
+        "why": "Sai. Từng bước không thấy các phần khác."
+      },
+      {
+        "key": "C",
+        "en": "A new chat for each step so earlier steps don't interfere with later ones.",
+        "vi": "Mở chat mới cho mỗi bước để bước trước không ảnh hưởng bước sau.",
+        "why": "Sai. Càng mất bối cảnh chung."
+      },
+      {
+        "key": "D",
+        "en": "A final integration step that reviews all parts together for overlap and consistency.",
+        "vi": "Một bước tổng hợp cuối xem tất cả phần cùng lúc để bỏ trùng và giữ nhất quán.",
+        "why": "Đúng. Chia việc cần bước ghép lại có kiểm tra."
+      }
+    ],
+    "answer": [
+      "D"
+    ],
+    "keywords": [
+      {
+        "stem": "repeats points and contradicts itself",
+        "option": "A final integration step"
+      }
+    ],
+    "tip": "Chia việc thì phải có bước ghép: xem các phần cùng nhau, bỏ trùng, sửa mâu thuẫn.",
+    "asks": "Ghép lại sau khi chia việc.",
+    "lessonRef": "prompting/prompt-chaining",
+    "trapTags": [
+      "partial-fix",
+      "overengineering"
+    ],
+    "sources": [
+      {
+        "title": "CCAO-F Exam Guide v1.1",
+        "url": "https://cc.sj-cdn.net/instructor/6nizmqk8tpzpfjvt6qmmav7rh/public/1794946609/Claude_Certified_Associate_-_Foundations_Exam_Guide_Updated_Dec_7.pdf"
+      }
+    ],
+    "source": "ai"
+  },
+  {
+    "id": "ccao-f-ai-596",
+    "cert": "CCAO-F",
+    "domain": "task-prompting",
+    "skill": "task-decomposition",
+    "type": "single",
+    "stem": {
+      "en": "A policy adviser needs a briefing on three countries' data-privacy rules, then a comparison, then recommendations for her company. Which approach to the research part fits best?",
+      "vi": "Một cố vấn chính sách cần bản tóm tắt quy định bảo vệ dữ liệu của ba nước, rồi bảng so sánh, rồi khuyến nghị cho công ty. Cách làm phần nghiên cứu nào phù hợp nhất?"
+    },
+    "options": [
+      {
+        "key": "A",
+        "en": "Ask for the recommendations first, then look for rules that support them.",
+        "vi": "Hỏi khuyến nghị trước, rồi tìm quy định ủng hộ chúng.",
+        "why": "Sai. Ngược thứ tự, dễ thiên lệch."
+      },
+      {
+        "key": "B",
+        "en": "Research each country separately with cited sources, check them, then compare.",
+        "vi": "Nghiên cứu từng nước riêng có nguồn trích dẫn, kiểm nguồn, rồi mới so sánh.",
+        "why": "Đúng. Phần nền có nguồn được kiểm trước khi so sánh, khuyến nghị."
+      },
+      {
+        "key": "C",
+        "en": "Ask Claude from memory for all three countries in one reply, since privacy rules don't change often.",
+        "vi": "Hỏi Claude theo kiến thức sẵn có về cả ba nước trong một câu trả lời, vì quy định bảo vệ dữ liệu ít khi đổi.",
+        "why": "Sai. Có thể cũ, không có nguồn."
+      },
+      {
+        "key": "D",
+        "en": "Skip research and go straight to the comparison table.",
+        "vi": "Bỏ nghiên cứu, làm thẳng bảng so sánh.",
+        "why": "Sai. So sánh thiếu nền."
+      }
+    ],
+    "answer": [
+      "B"
+    ],
+    "keywords": [
+      {
+        "stem": "then a comparison, then recommendations",
+        "option": "Research each country separately with cited sources"
+      }
+    ],
+    "tip": "Chuỗi nghiên cứu: nền có nguồn và được kiểm trước, rồi mới so sánh và khuyến nghị.",
+    "asks": "Thiết kế bước nghiên cứu trong chuỗi.",
+    "lessonRef": "prompting/prompt-chaining",
+    "trapTags": [
+      "outdated-practice",
+      "misread-constraint"
+    ],
+    "sources": [
+      {
+        "title": "CCAO-F Exam Guide v1.1",
+        "url": "https://cc.sj-cdn.net/instructor/6nizmqk8tpzpfjvt6qmmav7rh/public/1794946609/Claude_Certified_Associate_-_Foundations_Exam_Guide_Updated_Dec_7.pdf"
+      },
+      {
+        "title": "Use Research on Claude",
+        "url": "https://support.claude.com/en/articles/11088861-use-research-on-claude"
+      }
+    ],
+    "source": "ai"
   }
 ]
