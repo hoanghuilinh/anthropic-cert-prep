@@ -1,6 +1,6 @@
 "use client";
 
-import { ChevronDown } from "lucide-react";
+import { ChevronDown } from "kubai-icons-react";
 import { Button } from "@/components/ui/button.tsx";
 import { Collapsible, CollapsibleContent, CollapsibleTrigger } from "@/components/ui/collapsible.tsx";
 
@@ -10,7 +10,7 @@ export function HowItWorks({ title, children }: { title: string; children: React
     <Collapsible className="flex flex-col gap-2">
       <CollapsibleTrigger asChild>
         <Button variant="ghost" size="sm" className="group self-start">
-          <ChevronDown data-icon="inline-start" className="transition-transform group-data-[state=open]:rotate-180" aria-hidden />
+          <ChevronDown trigger="parent" data-icon="inline-start" className="transition-transform group-data-[state=open]:rotate-180" aria-hidden />
           {title}
         </Button>
       </CollapsibleTrigger>

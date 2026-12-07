@@ -5,20 +5,21 @@
   "type": "module",
   "scripts": {
     "dev": "next dev",
-    "build": "npm run validate && next build",
+    "build": "npm run validate && node scripts/check-icons.mjs && next build",
     "start": "next start",
     "typecheck": "tsc --noEmit",
-    "lint": "eslint .",
+    "lint": "node scripts/check-icons.mjs && eslint .",
     "validate": "node --experimental-strip-types --no-warnings scripts/validate-questions.ts",
     "enrich:prepare": "node --experimental-strip-types --no-warnings scripts/enrich/prepare-batch.ts",
     "enrich:progress": "node --experimental-strip-types --no-warnings scripts/enrich/progress.ts",
-    "audit:vi": "node scripts/audit-vi-length.mjs"
+    "audit:vi": "node scripts/audit-vi-length.mjs",
+    "check:icons": "node scripts/check-icons.mjs"
   },
   "dependencies": {
     "@supabase/supabase-js": "^2.120.0",
     "class-variance-authority": "^0.7.1",
     "cn": "^0.5.2",
-    "lucide-react": "^1.88.0",
+    "kubai-icons-react": "^0.21.1",
     "next": "16.5.0",
     "next-themes": "^0.4.6",
     "radix-ui": "^1.8.2",

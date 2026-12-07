@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { useMemo } from "react";
-import { BookOpen, ChevronRight } from "lucide-react";
+import { BookOpen, ChevronRight } from "kubai-icons-react";
 import { PREP_GROUPS, PREP_TASKS, SELF_LEVELS, prepKey, selfKey, type SelfLevel } from "@/data/prep.ts";
 import { lastResults } from "@/lib/practice.ts";
 import { skillStats } from "@/lib/stats.ts";
@@ -111,7 +111,7 @@ function SelfCheck({ cert, questions }: { cert: Cert; questions: QuestionMeta[] 
                         <Button variant="ghost" size="xs" className="ml-auto" asChild>
                           <Link href={`/practice/${slug}?skill=${k.id}`}>
                             Luyện kỹ năng này
-                            <ChevronRight data-icon="inline-end" aria-hidden />
+                            <ChevronRight trigger="parent" data-icon="inline-end" aria-hidden />
                           </Link>
                         </Button>
                       </div>
@@ -170,7 +170,7 @@ function HandsOn({ cert }: { cert: Cert }) {
                         <TooltipTrigger asChild>
                           <Button variant="ghost" size="icon-sm" asChild>
                             <Link href={`/lessons/${slug}/${t.lesson}`} aria-label="Đọc bài học liên quan">
-                              <BookOpen aria-hidden />
+                              <BookOpen trigger="parent" aria-hidden />
                             </Link>
                           </Button>
                         </TooltipTrigger>

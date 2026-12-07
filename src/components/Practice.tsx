@@ -3,7 +3,7 @@
 import Link from "next/link";
 import { useRouter, useSearchParams } from "next/navigation";
 import { useEffect, useMemo, useState } from "react";
-import { ChevronLeft, ChevronRight } from "lucide-react";
+import { ChevronLeft, ChevronRight } from "kubai-icons-react";
 import { certSlug } from "@/data/certs.ts";
 import { getLesson } from "@/data/lessons/index.ts";
 import { recordAttempt, useHydrated, useStoredState, useStoredValue, type Attempt, type LangMode } from "@/lib/storage.ts";
@@ -223,7 +223,7 @@ export function Practice({
 
           <nav aria-label="Chuyển câu" className="flex justify-between gap-2">
             <Button variant="outline" size="lg" disabled={index === 0} onClick={() => goTo(index - 1, false)}>
-              <ChevronLeft data-icon="inline-start" aria-hidden />
+              <ChevronLeft trigger="parent" data-icon="inline-start" aria-hidden />
               Câu trước
             </Button>
             <Button
@@ -232,7 +232,7 @@ export function Practice({
               onClick={() => goTo(index + 1)}
             >
               Câu tiếp
-              <ChevronRight data-icon="inline-end" aria-hidden />
+              <ChevronRight trigger="parent" data-icon="inline-end" aria-hidden />
             </Button>
           </nav>
         </>

@@ -2,19 +2,7 @@
 
 import Link from "next/link";
 import { useId, useRef, useState } from "react";
-import {
-  ArrowRight,
-  BookOpen,
-  Bug,
-  Check,
-  ChevronDown,
-  CircleCheck,
-  CircleX,
-  ExternalLink,
-  Highlighter,
-  Lightbulb,
-  X,
-} from "lucide-react";
+import { ArrowRight, BookOpen, Bug, CircleCheck, ChevronDown, CircleX, ExternalLink, Highlighter, Lightbulb } from "kubai-icons-react";
 import { TRAP_TAGS, type Domain, type OptionKey, type Question } from "@/lib/types.ts";
 import { GLOSSARY, termsInText } from "@/data/glossary.ts";
 import { getLesson } from "@/data/lessons/index.ts";
@@ -166,7 +154,7 @@ export function QuestionCard({
         </Badge>
         {last && !checked && now > 0 && (
           <Badge variant={last.correct ? "success" : "destructive"} className="sm:ml-auto">
-            {last.correct ? <Check aria-hidden /> : <X aria-hidden />}
+            {last.correct ? <CircleCheck aria-hidden /> : <CircleX aria-hidden />}
             Lần trước {last.correct ? "đúng" : "sai"}
             {last.picked.length > 0 && `, chọn ${[...last.picked].sort().join(", ")}`}, {daysAgo(last.at, now)}
           </Badge>
@@ -178,7 +166,7 @@ export function QuestionCard({
           <QuestionStem q={q} lang={lang} revealEn={checked || hint} marks={stemMarks} />
           {!checked && q.keywords.length > 0 && (
             <Button variant="ghost" size="sm" className="self-start" aria-pressed={hint} onClick={() => setHint((h) => !h)}>
-              <Highlighter data-icon="inline-start" aria-hidden />
+              <Highlighter trigger="parent" data-icon="inline-start" aria-hidden />
               {hint
                 ? "Ẩn gợi ý từ khoá"
                 : lang === "vietnamese"
@@ -246,7 +234,7 @@ export function QuestionCard({
                             {i + 1}
                           </span>
                           <em lang="en">{k.stem}</em>
-                          <ArrowRight className="size-4 text-muted-foreground" aria-label="dẫn tới" />
+                          <ArrowRight className="size-4 text-muted-foreground" aria-label="dẫn tới" aria-hidden={false} />
                           <em lang="en">{k.option}</em>
                         </li>
                       ))}
@@ -285,7 +273,7 @@ export function QuestionCard({
               <Collapsible className="flex flex-col gap-2">
                 <CollapsibleTrigger asChild>
                   <Button variant="ghost" size="sm" className="group self-start">
-                    <ChevronDown data-icon="inline-start" className="transition-transform group-data-[state=open]:rotate-180" aria-hidden />
+                    <ChevronDown trigger="parent" data-icon="inline-start" className="transition-transform group-data-[state=open]:rotate-180" aria-hidden />
                     Giải thích gốc (tiếng Anh)
                   </Button>
                 </CollapsibleTrigger>
@@ -321,7 +309,7 @@ export function QuestionCard({
                         className="inline-flex items-center gap-1.5 text-foreground underline underline-offset-4"
                       >
                         {s.title}
-                        <ExternalLink className="size-4 shrink-0 text-muted-foreground" aria-hidden />
+                        <ExternalLink trigger="parent" className="size-4 shrink-0 text-muted-foreground" aria-hidden />
                       </a>
                     </li>
                   ))}
@@ -332,13 +320,13 @@ export function QuestionCard({
             <div className="flex flex-wrap gap-2">
               <Button variant="outline" size="sm" asChild>
                 <Link href={`/lessons/${q.cert.toLowerCase()}/${q.lessonRef}`}>
-                  <BookOpen data-icon="inline-start" aria-hidden />
+                  <BookOpen trigger="parent" data-icon="inline-start" aria-hidden />
                   Học lại bài: {getLesson(q.lessonRef)?.title ?? q.lessonRef}
                 </Link>
               </Button>
               <Button variant="ghost" size="sm" asChild>
                 <a href={reportUrl(q)} target="_blank" rel="noreferrer">
-                  <Bug data-icon="inline-start" aria-hidden />
+                  <Bug trigger="parent" data-icon="inline-start" aria-hidden />
                   Báo lỗi câu này
                 </a>
               </Button>
@@ -522,8 +510,8 @@ export function OptionCard({
         {letter}
       </span>
       <span className="flex min-w-0 flex-1 flex-col gap-1">{children}</span>
-      {(state === "correct" || state === "missed") && <Check className="size-4 shrink-0 text-success" aria-hidden />}
-      {state === "wrong" && <X className="size-4 shrink-0 text-destructive" aria-hidden />}
+      {(state === "correct" || state === "missed") && <CircleCheck className="size-4 shrink-0 text-success" aria-hidden />}
+      {state === "wrong" && <CircleX className="size-4 shrink-0 text-destructive" aria-hidden />}
       {stateText && <span className="sr-only">{stateText}</span>}
     </label>
   );

@@ -1,12 +1,11 @@
-import type { LucideIcon } from "lucide-react";
-import { BookA, BookOpen, ChartColumn, FileText, House, Layers, ListChecks, RotateCcw, Route, Timer } from "lucide-react";
+import { type KubaiIconComponent, Book, BookOpen, ChartBar, FileText, Home, Layers, ListChecks, RotateCcw, Route, Timer } from "kubai-icons-react";
 import { CERTS, certSlug } from "@/data/certs.ts";
 
 /** Một mục điều hướng. `section` là phần đầu đường dẫn (`/practice/<cert>`); trang chủ để rỗng. */
 export interface NavItem {
   section: string;
   label: string;
-  icon: LucideIcon;
+  icon: KubaiIconComponent;
   /** Huy hiệu số câu Ôn câu sai đến hạn. */
   due?: "review";
 }
@@ -24,10 +23,10 @@ export const NAV: NavGroup[] = [
   {
     label: "Tổng quan",
     items: [
-      { section: "", label: "Trang chủ", icon: House },
+      { section: "", label: "Trang chủ", icon: Home },
       { section: "exam-info", label: "Về kỳ thi", icon: FileText },
       { section: "roadmap", label: "Lộ trình", icon: Route },
-      { section: "stats", label: "Thống kê", icon: ChartColumn },
+      { section: "stats", label: "Thống kê", icon: ChartBar },
     ],
   },
   {
@@ -43,7 +42,7 @@ export const NAV: NavGroup[] = [
     items: [
       { section: "lessons", label: "Bài học", icon: BookOpen },
       { section: "flashcards", label: "Flashcard", icon: Layers },
-      { section: "glossary", label: "Thuật ngữ", icon: BookA },
+      { section: "glossary", label: "Thuật ngữ", icon: Book },
     ],
   },
 ];

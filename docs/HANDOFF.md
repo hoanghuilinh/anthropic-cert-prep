@@ -25,7 +25,13 @@ Dành cho một phiên Claude Code mới (máy khác hoặc tài khoản khác),
 
 - Dữ liệu thô: `data/source/ccao-f-810.json` (810 câu team) và `data/source/ccao-f-extra-118.json` (118 câu sưu tầm).
 - Bốn chứng chỉ còn lại (CCAR-F, CCAR-P, CCDV-F, CCDV-P) đang để "Sắp có".
-- **Giao diện (2026-12-06):** toàn bộ trang đã làm lại bằng shadcn/ui + Tailwind (preset `b1HXwyDE8`, icon Lucide, chế độ tối). Quy tắc bắt buộc ở `docs/ui-rules.md`; không còn `legacy.css`. Đã gộp vào `main`.
+- **Giao diện (2026-12-06):** toàn bộ trang đã làm lại bằng shadcn/ui + Tailwind (preset `b1HXwyDE8`, chế độ tối; icon nay là Kubai Icons kiểu Layered, xem dưới). Quy tắc bắt buộc ở `docs/ui-rules.md`; không còn `legacy.css`. Đã gộp vào `main`.
+
+## 1. Phiên 2026-12-07: chuyển icon sang Kubai Icons (Layered)
+
+- Bỏ `lucide-react`, dùng `kubai-icons-react` (kiểu Layered, hover motion có sẵn, `trigger="parent"` cho icon trong nút, link, thẻ). Bảng ánh xạ và quy tắc ở mục 8 của `docs/ui-rules.md`.
+- Không có dấu tích và dấu X trơn ở kiểu Layered: đúng/sai và nút đóng dùng `CircleCheck` / `CircleX`; ô `Checkbox` không còn icon tích (chỉ tô nền `primary`).
+- Khoá cho về sau: ESLint `no-restricted-imports`, `scripts/check-icons.mjs` trong `lint` và `build`, mục "Icons" trong `CLAUDE.md` và `AGENTS.md`, `components.json` `"iconLibrary": "none"`.
 
 ## 1a. Phiên 2026-12-06 (cuối ngày): theo exam guide chính thức
 
