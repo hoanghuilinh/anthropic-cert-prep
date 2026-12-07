@@ -115,7 +115,7 @@ function NavLink({ item, cert, active, due }: { item: NavItem; cert: string; act
       <SidebarMenuButton asChild isActive={active} tooltip={due ? `${item.label} (${due} ${unit} đến hạn)` : item.label} className={activeItem}>
         <Link href={navHref(item, cert)} aria-current={active ? "page" : undefined} onClick={() => setOpenMobile(false)} className="no-underline">
           <span className="relative flex">
-            <item.icon aria-hidden />
+            <item.icon aria-hidden className={active ? "text-cert" : undefined} />
             {/* Thanh bên thu gọn: huy hiệu số bị ẩn, thay bằng chấm nhỏ trên icon. */}
             {!!due && (
               <span aria-hidden className="absolute -top-1 -right-1 hidden size-2 rounded-full bg-primary group-data-[collapsible=icon]:block" />
@@ -149,7 +149,7 @@ export function AppSidebar() {
         </SidebarMenu>
       </SidebarHeader>
       <SidebarContent>
-        <nav aria-label="Điều hướng chính" className="contents">
+        <nav aria-label="Điều hướng chính" className="contents" data-cert={cert}>
           {NAV.map((group) => (
             <SidebarGroup key={group.label}>
               <SidebarGroupLabel>{group.label}</SidebarGroupLabel>
