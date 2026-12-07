@@ -46,7 +46,7 @@ npm run audit:vi                  # đo bản tiếng Việt có làm lộ đáp
 - `src/data/questions/ccao-f/team/`: câu của team (giữ số gốc), theo lô `0001-0020.json`…, liệt kê trong `team/index.ts`.
 - `src/data/questions/ccao-f/ai/`: câu Claude tự viết, mỗi domain một file.
 - `src/data/questions/ccao-f/extra/`: bộ đề sưu tầm (118 câu, `ccao-f-x-001`…), đã làm giàu đủ (dịch, giải thích, domain, từ khoá, mẹo nhớ, "đề hỏi gì", bẫy).
-- `src/data/glossary.ts`: 64 thuật ngữ (3 thuật ngữ có cờ `extended`, nhãn "Ngoài trọng tâm thi"). `src/data/lessons/`: 34 bài học (+ `depth/`).
+- `src/data/glossary.ts`: 67 thuật ngữ (5 thuật ngữ có cờ `extended`, nhãn "Ngoài trọng tâm thi"). `src/data/lessons/`: 34 bài học (+ `depth/`).
 - `data/source/ccao-f-810.json`: 810 câu gốc của team (dữ liệu thô, xem `data/source/README.md`).
 - `data/source/ccao-f-extra-118.json`: 118 câu gốc của bộ sưu tầm (dữ liệu thô).
 - `data/drafts/`: nháp lô đang làm giàu (không vào app).

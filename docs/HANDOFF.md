@@ -11,7 +11,7 @@ Dành cho một phiên Claude Code mới (máy khác hoặc tài khoản khác),
   - **Ôn câu sai:** lặp lại ngắt quãng 1/3/7 ngày.
   - **Lộ trình** 4 giai đoạn (thiết lập 3 câu hỏi), thẻ **Hôm nay** ở Trang chủ. Dưới lộ trình: tự đánh giá theo 21 kỹ năng (`selfcheck:<MÃ>`) và việc thực hành trên Claude theo mục 6 exam guide (`prep:<MÃ>`, `src/data/prep.ts`).
   - **Thống kê** có tỷ lệ đúng theo 21 kỹ năng; Luyện tập lọc theo kỹ năng `?skill=`.
-  - **Flashcard** 64 thẻ thuật ngữ, vào là học ngay (không lịch ôn), lọc được thẻ "Chưa nắm"; **Bài học** (34 bài, 3–5 phút); **Thuật ngữ** (64, có "Đừng nhầm với" và đánh dấu "Chưa nắm").
+  - **Flashcard** 67 thẻ thuật ngữ, vào là học ngay (không lịch ôn), lọc được thẻ "Chưa nắm"; **Bài học** (34 bài, 3–5 phút); **Thuật ngữ** (67, có "Đừng nhầm với" và đánh dấu "Chưa nắm").
   - **Thống kê:** mức sẵn sàng, có công thức minh bạch.
   - Tiến độ học lưu ở localStorage.
 - Bộ lọc bộ đề (`SetPicker`) có ở Luyện tập, Thi thử, Ôn câu sai và Thống kê. Lựa chọn dùng chung giữa các trang; lịch sử thi ghi lại bộ đề.
@@ -164,6 +164,7 @@ Thêm: **lint sạch** (`c0da8ae`): đọc localStorage qua hook `useSyncExterna
 - [x] **Câu hỏi nhắc tới model mặc định** (`eb281a2`): sửa câu ai-054 (đáp án đúng không còn là "mặc định Sonnet" mà là chọn model theo việc), mẹo nhớ ai-030, ai-094; câu team 005, 133 giữ đáp án, mẹo nhớ thêm ghi chú "ứng dụng hiện để Opus mặc định, đề vẫn coi Sonnet là lựa chọn hằng ngày". Các câu team khác dùng "Sonnet default" là chữ gốc của đề, giữ nguyên.
 - [x] **Link nguồn trong câu hỏi** (`fa08b00`): thay 131 link bị chuyển hướng trong trường `sources`; 3 link `strengthen-guardrails` nay trỏ "Reduce hallucinations". Chưa kiểm tra được các link `privacy.claude.com` và `www-cdn.anthropic.com` (môi trường chưa cho phép hai host này).
 - [x] **Kiểm lại toàn bộ link nguồn (2026-12-07):** 100 link khác nhau trong trường `sources`; 95 link mở được và tiêu đề khớp. Hai PDF AI Fluency trên `www-cdn.anthropic.com` (trang khoá học không còn liên kết tới) đã thay bằng trang khoá học AI Fluency: Framework & Foundations trong 14 câu tự viết và 6 câu team. 5 link `privacy.claude.com` / `privacy.anthropic.com` vẫn chưa kiểm được (host bị chặn), giữ nguyên.
+- [x] **Thêm 3 thuật ngữ** (2026-12-07, nay 67): AI diligence statement (24 câu nhắc tới), Cowork và audit log (cờ `extended`, exam guide không nhắc), kèm 3 cặp "Đừng nhầm với"; định nghĩa theo bài chính thức Get started with Claude Cowork, Use Claude Cowork safely, Writing an AI diligence statement, Access audit logs.
 - [x] **Mọi câu đều có link tài liệu** (2026-12-07): thêm 2 link cho 183 câu chưa có (118 câu sưu tầm, 65 câu team), chọn theo bài học và nội dung câu, chỉ dùng link đã kiểm còn sống; câu team ghi vào `original.notes`.
 - [x] **Duyệt giao diện trên web thật** (`05ef0a5`).
 - [x] **eslint:** `npm run lint` với `eslint.config.mjs` (cấu hình Next.js core-web-vitals và TypeScript). Sạch, 0 cảnh báo: dữ liệu trên máy đọc qua `useStoredValue`, `useStoredState`, `useSrsItems` (dùng `useSyncExternalStore`, tự cập nhật khi khoá đổi, cả ở tab khác), thời gian qua `useNow`, đều trong `src/lib/storage.ts`. Code mới nên dùng các hook này thay vì đọc localStorage trong effect hay gọi `Date.now()` khi render.

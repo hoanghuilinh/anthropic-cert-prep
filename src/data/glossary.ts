@@ -66,6 +66,9 @@ const SRC = {
   guide: { title: "CCAO-F Exam Guide v1.1", url: "https://cc.sj-cdn.net/instructor/6nizmqk8tpzpfjvt6qmmav7rh/public/1794946609/Claude_Certified_Associate_-_Foundations_Exam_Guide_Updated_Dec_7.pdf" },
   useSkills: { title: "Use Skills in Claude", url: "https://support.claude.com/en/articles/12512180-use-skills-in-claude" },
   diligence: { title: "Writing an AI diligence statement", url: "https://academy.claude.com/tutorials/writing-an-ai-diligence-statement" },
+  cowork: { title: "Get started with Claude Cowork", url: "https://support.claude.com/en/articles/13345190-get-started-with-claude-cowork" },
+  coworkSafe: { title: "Use Claude Cowork safely", url: "https://support.claude.com/en/articles/13364135-use-claude-cowork-safely" },
+  auditLogs: { title: "Access audit logs", url: "https://support.claude.com/en/articles/9970975-access-audit-logs" },
 };
 
 export const GLOSSARY: GlossaryTerm[] = [
@@ -471,6 +474,28 @@ export const GLOSSARY: GlossaryTerm[] = [
     example: { en: "Review a third-party Skill's files before enabling it on client data.", vi: "Đọc các file của Skill bên thứ ba trước khi bật nó cho dữ liệu khách hàng." },
     sources: [SRC.useSkills, SRC.guide],
   },
+
+  // Thuật ngữ hay gặp trong đề, thêm 2026-12-07
+  {
+    id: "diligence-statement", term: "AI diligence statement", aliases: ["AI diligence statements", "diligence statement", "diligence statements"], domain: "responsible-governance",
+    vi: "Đoạn ghi rõ vai trò của AI trong một sản phẩm: AI giúp việc gì, dùng công cụ nào, bạn đã kiểm tra và sửa những gì, và ai chịu trách nhiệm kết quả cuối cùng. Cụ thể hơn một câu \"có dùng AI\".",
+    example: { en: "Claude drafted the summary; I checked every figure against the source report and remain responsible for the content.", vi: "Claude soạn bản tóm tắt; tôi đã đối chiếu mọi số liệu với báo cáo gốc và chịu trách nhiệm về nội dung." },
+    sources: [SRC.diligence, SRC.fourDs],
+  },
+  {
+    id: "cowork", term: "Cowork", aliases: ["Claude Cowork"], caseSensitive: true, domain: "capability-selection",
+    vi: "Chế độ của Claude (gói trả phí) nhận một việc nhiều bước rồi tự làm thay bạn: đọc file, duyệt web, chạy code, dùng ứng dụng đã kết nối và trả về tài liệu, file đã xong. Vì Claude làm thật chứ không chỉ trả lời, cần giới hạn những gì nó đọc được và được làm, và giữ người duyệt ở bước hệ trọng.",
+    example: { en: "Ask Cowork to sort the shared folder and draft a summary, then review its changes before anything is sent.", vi: "Nhờ Cowork sắp xếp thư mục chung và soạn bản tóm tắt, rồi xem lại các thay đổi trước khi gửi đi." },
+    sources: [SRC.cowork, SRC.coworkSafe],
+    extended: true,
+  },
+  {
+    id: "audit-log", term: "audit log", aliases: ["audit logs"], domain: "responsible-governance",
+    vi: "Nhật ký hoạt động của tổ chức trên gói Enterprise: ghi ai làm gì, lúc nào (thành viên, Project, file, thiết lập). Owner xuất được nhật ký 180 ngày gần nhất; nhật ký chỉ có mã định danh, không có tiêu đề và nội dung cuộc chat.",
+    example: { en: "Ask the Enterprise owner to export the audit logs to see who shared the Project.", vi: "Nhờ Owner gói Enterprise xuất audit log để xem ai đã chia sẻ Project." },
+    sources: [SRC.auditLogs],
+    extended: true,
+  },
 ];
 
 /** Tìm các thuật ngữ xuất hiện trong một đoạn văn (dùng chung cho tooltip và liên kết câu hỏi). */
@@ -541,6 +566,9 @@ export const CONFUSABLE_PAIRS: { a: string; b: string; vi: string }[] = [
   { a: "training-data", b: "web-search", vi: "Training data có mốc thời gian; thông tin mới hơn mốc đó cần web search hoặc Research." },
   { a: "evaluation", b: "human-review", vi: "Evaluation set kiểm tra prompt trên bộ ví dụ trước khi dùng rộng; human review là người xem lại đầu ra trước khi dùng." },
   { a: "guardrails", b: "verification", vi: "Guardrails giữ đầu ra trong giới hạn ngay từ prompt; verification là đối chiếu đầu ra với nguồn sau khi có kết quả." },
+  { a: "disclosure", b: "diligence-statement", vi: "Disclosure là cho người nhận biết có dùng AI; AI diligence statement ghi cụ thể AI làm gì, bạn kiểm tra và sửa gì, ai chịu trách nhiệm." },
+  { a: "research", b: "cowork", vi: "Research tìm nhiều lượt rồi trả về báo cáo có trích dẫn; Cowork nhận việc nhiều bước và tự làm thay bạn (sắp xếp file, soạn tài liệu, dùng ứng dụng đã kết nối)." },
+  { a: "governance", b: "audit-log", vi: "AI governance là quy trình duyệt cách dùng AI trong tổ chức; audit log là bản ghi hoạt động để kiểm tra lại việc đã xảy ra." },
   { a: "disclosure", b: "diligence", vi: "Disclosure là cho người nhận biết có dùng AI; Diligence rộng hơn: trách nhiệm khi tạo, công bố và triển khai kết quả." },
 ];
 
