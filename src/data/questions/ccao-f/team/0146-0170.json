@@ -148,7 +148,8 @@
       "n": 148,
       "explanationEn": "A connector is the right tool when the source of truth lives elsewhere and keeps changing.\n\nWhy not the others: C instructions are for guidance, not bulk content, and the copies go stale; D works, but is manual, weekly and easy to forget; A a one-time upload is a snapshot; it will not track weekly changes.",
       "notes": [
-        "Giải thích gốc gắn nhầm chữ cái ở phần \"Why not the others\" (A, B, D); đã sửa thành C (chép vào hướng dẫn), D (tải lại mỗi tuần), A (tải một lần). Đáp án đúng B giữ nguyên."
+        "Giải thích gốc gắn nhầm chữ cái ở phần \"Why not the others\" (A, B, D); đã sửa thành C (chép vào hướng dẫn), D (tải lại mỗi tuần), A (tải một lần). Đáp án đúng B giữ nguyên.",
+        "2026-12-07: thêm link tài liệu chính thức (trường sources); không đổi đề, đáp án."
       ]
     },
     "cert": "CCAO-F",
@@ -201,7 +202,16 @@
       "wrong-feature",
       "outdated-practice"
     ],
-    "sources": []
+    "sources": [
+      {
+        "title": "Use connectors to extend Claude's capabilities",
+        "url": "https://support.claude.com/en/articles/11176164-use-connectors-to-extend-claude-s-capabilities"
+      },
+      {
+        "title": "Use Google Workspace connectors",
+        "url": "https://support.claude.com/en/articles/10166901-use-google-workspace-connectors"
+      }
+    ]
   },
   {
     "id": "ccao-f-149",
@@ -1062,7 +1072,8 @@
       "n": 161,
       "explanationEn": "Requirements come first, then the priority among them, then the lightest candidate, then evidence, then the decision.\n\nWhy not the others: B chooses a model before knowing which requirement is the priority; C prioritises requirements before they have been defined; A tests before any model has been chosen to test.",
       "notes": [
-        "Giải thích gốc gắn nhầm chữ cái ở phần \"Why not the others\" (A, B, C bị lệch vòng); đã sửa thành B (chọn model trước khi biết ưu tiên), C (xếp ưu tiên trước khi xác định yêu cầu), A (kiểm thử trước khi chọn model). Đáp án đúng D giữ nguyên."
+        "Giải thích gốc gắn nhầm chữ cái ở phần \"Why not the others\" (A, B, C bị lệch vòng); đã sửa thành B (chọn model trước khi biết ưu tiên), C (xếp ưu tiên trước khi xác định yêu cầu), A (kiểm thử trước khi chọn model). Đáp án đúng D giữ nguyên.",
+        "2026-12-07: thêm link tài liệu chính thức (trường sources); không đổi đề, đáp án."
       ]
     },
     "cert": "CCAO-F",
@@ -1131,7 +1142,16 @@
     "trapTags": [
       "model-mismatch"
     ],
-    "sources": []
+    "sources": [
+      {
+        "title": "Claude Platform documentation: Choosing the right model",
+        "url": "https://platform.claude.com/docs/en/about-claude/models/choosing-a-model"
+      },
+      {
+        "title": "Claude Platform documentation: Models overview",
+        "url": "https://platform.claude.com/docs/en/models/overview"
+      }
+    ]
   },
   {
     "id": "ccao-f-162",
@@ -1282,7 +1302,8 @@
       "n": 164,
       "explanationEn": "A well-formed sub-task has one clear input, one clear output and a defined audience. Both correct options can be completed, checked and reused independently.\n\nWhy not the others: E has no defined output and no criteria for what matters; B is the undecomposed task; C is a decision for the board, not a drafting task.",
       "notes": [
-        "Giải thích gốc gắn nhầm chữ cái ở phần \"Why not the others\" (B, C, E bị lệch vòng); đã sửa thành E (không có đầu ra xác định), B (việc chưa chia nhỏ), C (quyết định của hội đồng). Đáp án đúng A, D giữ nguyên."
+        "Giải thích gốc gắn nhầm chữ cái ở phần \"Why not the others\" (B, C, E bị lệch vòng); đã sửa thành E (không có đầu ra xác định), B (việc chưa chia nhỏ), C (quyết định của hội đồng). Đáp án đúng A, D giữ nguyên.",
+        "2026-12-07: thêm link tài liệu chính thức (trường sources); không đổi đề, đáp án."
       ]
     },
     "cert": "CCAO-F",
@@ -1346,7 +1367,16 @@
       "overengineering",
       "remove-human-review"
     ],
-    "sources": []
+    "sources": [
+      {
+        "title": "Claude Platform documentation: Prompting best practices",
+        "url": "https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices"
+      },
+      {
+        "title": "My prompt isn't giving me a helpful answer",
+        "url": "https://support.claude.com/en/articles/7996857-my-prompt-isn-t-giving-me-a-helpful-answer"
+      }
+    ]
   },
   {
     "id": "ccao-f-165",

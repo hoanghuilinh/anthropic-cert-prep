@@ -221,7 +221,8 @@
       "n": 274,
       "explanationEn": "Attribution needs a controlled comparison: one variable, fixed inputs, fixed criteria.\n\nWhy not the others: B the model cannot observe its own improvement; C destroys attribution; D a preference without criteria is not measurement.",
       "notes": [
-        "Giải thích gốc gắn nhầm chữ cái ở phần \"Why not the others\" (lý do của B, C, D bị gắn nhãn sai); đã sửa thành B model không quan sát được sự cải thiện của chính mình, C mất khả năng quy kết, D sở thích không có tiêu chí. Đáp án đúng A, E giữ nguyên."
+        "Giải thích gốc gắn nhầm chữ cái ở phần \"Why not the others\" (lý do của B, C, D bị gắn nhãn sai); đã sửa thành B model không quan sát được sự cải thiện của chính mình, C mất khả năng quy kết, D sở thích không có tiêu chí. Đáp án đúng A, E giữ nguyên.",
+        "2026-12-07: thêm link tài liệu chính thức (trường sources); không đổi đề, đáp án."
       ]
     },
     "cert": "CCAO-F",
@@ -285,7 +286,16 @@
       "change-everything",
       "ai-self-check"
     ],
-    "sources": []
+    "sources": [
+      {
+        "title": "Claude Platform documentation: Define success criteria and build evaluations",
+        "url": "https://platform.claude.com/docs/en/test-and-evaluate/develop-tests"
+      },
+      {
+        "title": "My prompt isn't giving me a helpful answer",
+        "url": "https://support.claude.com/en/articles/7996857-my-prompt-isn-t-giving-me-a-helpful-answer"
+      }
+    ]
   },
   {
     "id": "ccao-f-275",
@@ -432,7 +442,8 @@
       "n": 277,
       "explanationEn": "Drafting from public material with human review is squarely appropriate. The others are consequential decisions about people that require human accountability.\n\nWhy not the others: B an administrative decision with legal effect; C a personnel decision with significant impact on individuals; D removes the professional review the output depends on.",
       "notes": [
-        "Giải thích gốc gắn nhầm chữ cái ở phần \"Why not the others\" (lý do bị lệch vòng giữa B, C, D); đã sửa thành B quyết định hành chính có hiệu lực pháp lý, C quyết định nhân sự, D bỏ khâu duyệt chuyên môn. Đáp án đúng A giữ nguyên."
+        "Giải thích gốc gắn nhầm chữ cái ở phần \"Why not the others\" (lý do bị lệch vòng giữa B, C, D); đã sửa thành B quyết định hành chính có hiệu lực pháp lý, C quyết định nhân sự, D bỏ khâu duyệt chuyên môn. Đáp án đúng A giữ nguyên.",
+        "2026-12-07: thêm link tài liệu chính thức (trường sources); không đổi đề, đáp án."
       ]
     },
     "cert": "CCAO-F",
@@ -484,7 +495,16 @@
     "trapTags": [
       "remove-human-review"
     ],
-    "sources": []
+    "sources": [
+      {
+        "title": "Usage Policy",
+        "url": "https://www.anthropic.com/legal/aup"
+      },
+      {
+        "title": "Claude Academy: The 4 Ds of AI Fluency, Behavioral Indicators",
+        "url": "https://academy.claude.com/tutorials/the-4-ds-of-ai-fluency-behavioral-indicators"
+      }
+    ]
   },
   {
     "id": "ccao-f-278",

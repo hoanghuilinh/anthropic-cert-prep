@@ -636,7 +636,8 @@
       "n": 304,
       "explanationEn": "Contain, record, report, support, then learn. Containment comes first because it limits further exposure; the record is what the report is based on.\n\nWhy not the others: B shares the lesson before the incident has been reported or assessed; C records before containing, allowing further exposure meanwhile; D reports before there is a record of what happened.",
       "notes": [
-        "Giải thích gốc gắn nhầm chữ cái ở phần \"Why not the others\" (gắn lý do cho A là đáp án đúng, và lệch nhãn B, C, D); đã sửa thành B chia sẻ bài học trước khi báo cáo, C ghi lại trước khi ngăn chặn, D báo cáo trước khi có bản ghi. Đáp án đúng A giữ nguyên."
+        "Giải thích gốc gắn nhầm chữ cái ở phần \"Why not the others\" (gắn lý do cho A là đáp án đúng, và lệch nhãn B, C, D); đã sửa thành B chia sẻ bài học trước khi báo cáo, C ghi lại trước khi ngăn chặn, D báo cáo trước khi có bản ghi. Đáp án đúng A giữ nguyên.",
+        "2026-12-07: thêm link tài liệu chính thức (trường sources); không đổi đề, đáp án."
       ]
     },
     "cert": "CCAO-F",
@@ -705,7 +706,16 @@
     "trapTags": [
       "skip-governance"
     ],
-    "sources": []
+    "sources": [
+      {
+        "title": "Claude Help Center: Who can view my conversations when I input sensitive data?",
+        "url": "https://support.claude.com/en/articles/8325621-i-would-like-to-input-sensitive-data-into-my-chats-with-claude-who-can-view-my-conversations"
+      },
+      {
+        "title": "Claude Help Center: Who owns and manages the data of my team?",
+        "url": "https://support.claude.com/en/articles/9265372-who-owns-and-manages-the-data-of-my-team"
+      }
+    ]
   },
   {
     "id": "ccao-f-305",

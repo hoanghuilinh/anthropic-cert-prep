@@ -954,7 +954,8 @@
       "n": 734,
       "explanationEn": "Targeted iteration preserves what has been approved, makes the change traceable and keeps the next review short.\n\nWhy not the others: A reopens content that was already accepted; C bundles unrequested changes with the requested ones, so the reviewer must re-read everything; D ships a known problem.",
       "notes": [
-        "Giải thích gốc gắn nhầm chữ cái ở phần \"Why not the others\" (ghi A, B, C trong khi đáp án đúng là B; nhận xét \"reopens content\" thuộc A, \"bundles unrequested changes\" thuộc C, \"ships a known problem\" thuộc D); đã sửa thành A, C, D. Đáp án đúng B giữ nguyên."
+        "Giải thích gốc gắn nhầm chữ cái ở phần \"Why not the others\" (ghi A, B, C trong khi đáp án đúng là B; nhận xét \"reopens content\" thuộc A, \"bundles unrequested changes\" thuộc C, \"ships a known problem\" thuộc D); đã sửa thành A, C, D. Đáp án đúng B giữ nguyên.",
+        "2026-12-07: thêm link tài liệu chính thức (trường sources); không đổi đề, đáp án."
       ]
     },
     "cert": "CCAO-F",
@@ -1007,7 +1008,16 @@
       "change-everything",
       "overengineering"
     ],
-    "sources": []
+    "sources": [
+      {
+        "title": "My prompt isn't giving me a helpful answer",
+        "url": "https://support.claude.com/en/articles/7996857-my-prompt-isn-t-giving-me-a-helpful-answer"
+      },
+      {
+        "title": "Claude Platform documentation: Prompting best practices",
+        "url": "https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices"
+      }
+    ]
   },
   {
     "id": "ccao-f-735",
@@ -1016,7 +1026,8 @@
       "n": 735,
       "explanationEn": "Clear guidance and a defined review path are what turn a policy into practice.\n\nWhy not the others: B informal agreement is not a control; C seniority is not a governance mechanism; E personal accounts sit outside the organisation's controls.",
       "notes": [
-        "Giải thích gốc gắn nhầm chữ cái ở phần \"Why not the others\" (ghi A, D, E trong khi đáp án đúng là A, D; nhận xét \"seniority\" thuộc C, \"personal accounts\" thuộc E, \"informal agreement\" thuộc B); đã sửa thành B, C, E. Đáp án đúng A, D giữ nguyên."
+        "Giải thích gốc gắn nhầm chữ cái ở phần \"Why not the others\" (ghi A, D, E trong khi đáp án đúng là A, D; nhận xét \"seniority\" thuộc C, \"personal accounts\" thuộc E, \"informal agreement\" thuộc B); đã sửa thành B, C, E. Đáp án đúng A, D giữ nguyên.",
+        "2026-12-07: thêm link tài liệu chính thức (trường sources); không đổi đề, đáp án."
       ]
     },
     "cert": "CCAO-F",
@@ -1080,7 +1091,16 @@
       "skip-governance",
       "plausible-but-unrelated"
     ],
-    "sources": []
+    "sources": [
+      {
+        "title": "Usage Policy",
+        "url": "https://www.anthropic.com/legal/aup"
+      },
+      {
+        "title": "Claude Help Center: Who owns and manages the data of my team?",
+        "url": "https://support.claude.com/en/articles/9265372-who-owns-and-manages-the-data-of-my-team"
+      }
+    ]
   },
   {
     "id": "ccao-f-736",

@@ -571,7 +571,8 @@
       "n": 29,
       "explanationEn": "Good first pilots are drafting and summarising tasks with a person in the loop and low consequences if a draft is wrong.\n\nWhy not the others: A removes the human role entirely; B exact calculation at scale belongs in the rating system, not a language model; E a regulated decision with legal consequences.",
       "notes": [
-        "Giải thích gốc gắn nhầm chữ cái ở phần \"Why not the others\" (B, D, E); đã sửa thành A (bỏ vai trò con người), B (tính toán chính xác ở quy mô lớn), E (quyết định có hệ quả pháp lý). Đáp án đúng C, D giữ nguyên."
+        "Giải thích gốc gắn nhầm chữ cái ở phần \"Why not the others\" (B, D, E); đã sửa thành A (bỏ vai trò con người), B (tính toán chính xác ở quy mô lớn), E (quyết định có hệ quả pháp lý). Đáp án đúng C, D giữ nguyên.",
+        "2026-12-07: thêm link tài liệu chính thức (trường sources); không đổi đề, đáp án."
       ]
     },
     "cert": "CCAO-F",
@@ -635,7 +636,16 @@
       "remove-human-review",
       "plausible-but-unrelated"
     ],
-    "sources": []
+    "sources": [
+      {
+        "title": "A closer look at Delegation",
+        "url": "https://academy.claude.com/courses/ai-fluency-framework-foundations/a-closer-look-at-delegation"
+      },
+      {
+        "title": "Claude Academy: AI Fluency, Framework and foundations",
+        "url": "https://academy.claude.com/courses/ai-fluency-framework-foundations"
+      }
+    ]
   },
   {
     "id": "ccao-f-030",
@@ -779,7 +789,8 @@
       "n": 32,
       "explanationEn": "Requirements analysis is extraction with traceability: every requirement tied to its source, and conflicts surfaced for people to resolve.\n\nWhy not the others: A invents requirements instead of deriving them from the stakeholders; B delegates a judgement that belongs to the project's governance; D skips analysis and jumps to design.",
       "notes": [
-        "Giải thích gốc gắn nhầm chữ cái ở phần \"Why not the others\" (A, C, D); đã sửa thành A (tự nghĩ ra yêu cầu), B (giao quyết định ưu tiên), D (nhảy sang thiết kế). Đáp án đúng C giữ nguyên."
+        "Giải thích gốc gắn nhầm chữ cái ở phần \"Why not the others\" (A, C, D); đã sửa thành A (tự nghĩ ra yêu cầu), B (giao quyết định ưu tiên), D (nhảy sang thiết kế). Đáp án đúng C giữ nguyên.",
+        "2026-12-07: thêm link tài liệu chính thức (trường sources); không đổi đề, đáp án."
       ]
     },
     "cert": "CCAO-F",
@@ -832,7 +843,16 @@
       "plausible-but-unrelated",
       "remove-human-review"
     ],
-    "sources": []
+    "sources": [
+      {
+        "title": "A closer look at Delegation",
+        "url": "https://academy.claude.com/courses/ai-fluency-framework-foundations/a-closer-look-at-delegation"
+      },
+      {
+        "title": "Claude Academy: AI Fluency, Framework and foundations",
+        "url": "https://academy.claude.com/courses/ai-fluency-framework-foundations"
+      }
+    ]
   },
   {
     "id": "ccao-f-033",
@@ -1139,7 +1159,9 @@
     "original": {
       "n": 37,
       "explanationEn": "Model selection balances cost, speed and quality against the task. Here quality dominates and cost is immaterial at ten documents a week.\n\nWhy not the others: B speed is not the binding requirement; C models differ materially in reasoning depth; D there is no fixed rule by content type.",
-      "notes": []
+      "notes": [
+        "2026-12-07: thêm link tài liệu chính thức (trường sources); không đổi đề, đáp án."
+      ]
     },
     "cert": "CCAO-F",
     "domain": "capability-selection",
@@ -1202,7 +1224,16 @@
       "absolute-wording",
       "model-mismatch"
     ],
-    "sources": []
+    "sources": [
+      {
+        "title": "Claude Platform documentation: Choosing the right model",
+        "url": "https://platform.claude.com/docs/en/about-claude/models/choosing-a-model"
+      },
+      {
+        "title": "Claude Platform documentation: Models overview",
+        "url": "https://platform.claude.com/docs/en/models/overview"
+      }
+    ]
   },
   {
     "id": "ccao-f-038",

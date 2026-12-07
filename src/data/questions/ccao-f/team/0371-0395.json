@@ -573,7 +573,8 @@
       "n": 379,
       "explanationEn": "A well-configured Project pairs concise instructions (role, style, structure) with a small set of authoritative knowledge files.\n\nWhy not the others: B the style guide belongs in the Project, not re-pasted; C volume without guidance; old releases will contain superseded style; D background without any instruction on what to produce.",
       "notes": [
-        "Giải thích gốc gắn nhầm chữ cái ở phần \"Why not the others\" (A được gán lý do của D, B lý do của C, D lý do của B, và C không được nhắc); đã sửa thành B: sổ tay văn phong nên nằm trong Project, C: nhiều dữ liệu không hướng dẫn, D: bối cảnh không nói phải tạo gì. Đáp án đúng A giữ nguyên."
+        "Giải thích gốc gắn nhầm chữ cái ở phần \"Why not the others\" (A được gán lý do của D, B lý do của C, D lý do của B, và C không được nhắc); đã sửa thành B: sổ tay văn phong nên nằm trong Project, C: nhiều dữ liệu không hướng dẫn, D: bối cảnh không nói phải tạo gì. Đáp án đúng A giữ nguyên.",
+        "2026-12-07: thêm link tài liệu chính thức (trường sources); không đổi đề, đáp án."
       ]
     },
     "cert": "CCAO-F",
@@ -626,7 +627,16 @@
       "wrong-layer",
       "overengineering"
     ],
-    "sources": []
+    "sources": [
+      {
+        "title": "How can I create and manage projects?",
+        "url": "https://support.claude.com/en/articles/9519177-how-can-i-create-and-manage-projects"
+      },
+      {
+        "title": "Understanding Claude's personalization features",
+        "url": "https://support.claude.com/en/articles/10185728-understanding-claude-s-personalization-features"
+      }
+    ]
   },
   {
     "id": "ccao-f-380",
@@ -635,7 +645,8 @@
       "n": 380,
       "explanationEn": "Governance processes exist to catch risks before they materialise. Following them is not optional because the tool is better.\n\nWhy not the others: A substitutes informal approval for the required process; B reinterprets the policy to avoid it; D inverts the order the policy requires.",
       "notes": [
-        "Giải thích gốc gắn nhầm chữ cái ở phần \"Why not the others\" (A được gán lý do của B, B lý do của D, D lý do của A); đã sửa thành A: thay bằng duyệt miệng, B: diễn giải lại chính sách, D: đảo ngược thứ tự. Đáp án đúng C giữ nguyên."
+        "Giải thích gốc gắn nhầm chữ cái ở phần \"Why not the others\" (A được gán lý do của B, B lý do của D, D lý do của A); đã sửa thành A: thay bằng duyệt miệng, B: diễn giải lại chính sách, D: đảo ngược thứ tự. Đáp án đúng C giữ nguyên.",
+        "2026-12-07: thêm link tài liệu chính thức (trường sources); không đổi đề, đáp án."
       ]
     },
     "cert": "CCAO-F",
@@ -688,7 +699,16 @@
       "skip-governance",
       "misread-constraint"
     ],
-    "sources": []
+    "sources": [
+      {
+        "title": "Usage Policy",
+        "url": "https://www.anthropic.com/legal/aup"
+      },
+      {
+        "title": "Claude Help Center: Who owns and manages the data of my team?",
+        "url": "https://support.claude.com/en/articles/9265372-who-owns-and-manages-the-data-of-my-team"
+      }
+    ]
   },
   {
     "id": "ccao-f-381",
@@ -923,7 +943,8 @@
       "n": 384,
       "explanationEn": "Adapting for an audience means changing what is included and what the reader is asked to do, not just the length or vocabulary.\n\nWhy not the others: A shortens without reconsidering what the audience needs; B changes words while keeping content written for a different audience; C pushes the adaptation work onto the reader.",
       "notes": [
-        "Giải thích gốc gắn nhầm chữ cái ở phần \"Why not the others\" (B được gán lý do của A, C giữ đúng, D (đáp án đúng) bị gán lý do của B, và A không được nhắc); đã sửa thành A: rút ngắn không xem lại nhu cầu, B: đổi chữ giữ nội dung, C: đẩy việc sang người đọc. Đáp án đúng D giữ nguyên."
+        "Giải thích gốc gắn nhầm chữ cái ở phần \"Why not the others\" (B được gán lý do của A, C giữ đúng, D (đáp án đúng) bị gán lý do của B, và A không được nhắc); đã sửa thành A: rút ngắn không xem lại nhu cầu, B: đổi chữ giữ nội dung, C: đẩy việc sang người đọc. Đáp án đúng D giữ nguyên.",
+        "2026-12-07: thêm link tài liệu chính thức (trường sources); không đổi đề, đáp án."
       ]
     },
     "cert": "CCAO-F",
@@ -975,7 +996,16 @@
     "trapTags": [
       "partial-fix"
     ],
-    "sources": []
+    "sources": [
+      {
+        "title": "Claude Platform documentation: Prompting best practices",
+        "url": "https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices"
+      },
+      {
+        "title": "Introduction to prompt design",
+        "url": "https://support.claude.com/en/articles/7996853-introduction-to-prompt-design"
+      }
+    ]
   },
   {
     "id": "ccao-f-385",

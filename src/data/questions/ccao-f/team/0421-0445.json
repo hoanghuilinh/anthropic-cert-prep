@@ -1436,7 +1436,8 @@
       "n": 440,
       "explanationEn": "High volume, light judgement and a fixed label set is the profile the fastest, lowest-cost tier is designed for. Check a sample, then run the batch.\n\nWhy not the others: A a reasonable fallback, but not the best fit when the task is simple; C mixes models without a reason and complicates checking; D pays for reasoning depth the task does not use.",
       "notes": [
-        "Giải thích gốc gắn nhầm chữ cái ở phần \"Why not the others\" (B (đáp án đúng) bị gán lý do của C, và C không được nhắc); đã sửa B thành C. Đáp án đúng B giữ nguyên."
+        "Giải thích gốc gắn nhầm chữ cái ở phần \"Why not the others\" (B (đáp án đúng) bị gán lý do của C, và C không được nhắc); đã sửa B thành C. Đáp án đúng B giữ nguyên.",
+        "2026-12-07: thêm link tài liệu chính thức (trường sources); không đổi đề, đáp án."
       ]
     },
     "cert": "CCAO-F",
@@ -1489,7 +1490,16 @@
       "model-mismatch",
       "overengineering"
     ],
-    "sources": []
+    "sources": [
+      {
+        "title": "Claude Platform documentation: Choosing the right model",
+        "url": "https://platform.claude.com/docs/en/about-claude/models/choosing-a-model"
+      },
+      {
+        "title": "Claude Platform documentation: Models overview",
+        "url": "https://platform.claude.com/docs/en/models/overview"
+      }
+    ]
   },
   {
     "id": "ccao-f-441",

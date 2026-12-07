@@ -747,7 +747,8 @@
       "n": 506,
       "explanationEn": "Current, multi-source, citable information is exactly the case for research mode.\n\nWhy not the others: B training knowledge may be out of date and gives no citations; C an artifact is an output surface, not a way of gathering information; D her notes are not the source of current regulation.",
       "notes": [
-        "Giải thích gốc gắn nhầm chữ cái ở phần \"Why not the others\" (A (đáp án đúng) bị gán lý do của C, C lý do của D, D lý do của B, và B không được nhắc); đã sửa thành B: kiến thức huấn luyện có thể cũ, C: artifact là nơi hiển thị, D: ghi chú không phải nguồn quy định. Đáp án đúng A giữ nguyên."
+        "Giải thích gốc gắn nhầm chữ cái ở phần \"Why not the others\" (A (đáp án đúng) bị gán lý do của C, C lý do của D, D lý do của B, và B không được nhắc); đã sửa thành B: kiến thức huấn luyện có thể cũ, C: artifact là nơi hiển thị, D: ghi chú không phải nguồn quy định. Đáp án đúng A giữ nguyên.",
+        "2026-12-07: thêm link tài liệu chính thức (trường sources); không đổi đề, đáp án."
       ]
     },
     "cert": "CCAO-F",
@@ -800,7 +801,16 @@
       "wrong-feature",
       "outdated-practice"
     ],
-    "sources": []
+    "sources": [
+      {
+        "title": "Use Research on Claude",
+        "url": "https://support.claude.com/en/articles/11088861-use-research-on-claude"
+      },
+      {
+        "title": "When should I use web search, extended thinking, and Research?",
+        "url": "https://support.claude.com/en/articles/11095361-when-should-i-use-web-search-extended-thinking-and-research"
+      }
+    ]
   },
   {
     "id": "ccao-f-507",

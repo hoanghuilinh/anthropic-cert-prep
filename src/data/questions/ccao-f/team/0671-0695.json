@@ -525,7 +525,8 @@
       "n": 678,
       "explanationEn": "Brainstorming rewards breadth and deferred judgement; summarising rewards compression. A template tuned for one task type will constrain the other, so the constraints need to change with the task.\n\nWhy not the others: A changes a label, not the constraints that are suppressing range; B narrows the output further when the problem is too little range; C produces longer explanations of the same few ideas.",
       "notes": [
-        "Giải thích gốc gắn nhầm chữ cái ở phần \"Why not the others\" (ghi A, C, D trong khi đáp án đúng là D; nhận xét \"longer explanations\" thuộc C, \"narrows the output\" thuộc B, \"changes a label\" thuộc A); đã sửa thành A, B, C. Đáp án đúng D giữ nguyên."
+        "Giải thích gốc gắn nhầm chữ cái ở phần \"Why not the others\" (ghi A, C, D trong khi đáp án đúng là D; nhận xét \"longer explanations\" thuộc C, \"narrows the output\" thuộc B, \"changes a label\" thuộc A); đã sửa thành A, B, C. Đáp án đúng D giữ nguyên.",
+        "2026-12-07: thêm link tài liệu chính thức (trường sources); không đổi đề, đáp án."
       ]
     },
     "cert": "CCAO-F",
@@ -578,7 +579,16 @@
       "partial-fix",
       "misread-constraint"
     ],
-    "sources": []
+    "sources": [
+      {
+        "title": "Claude Platform documentation: Prompting best practices",
+        "url": "https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices"
+      },
+      {
+        "title": "Claude: Prompt engineering best practices for 2026",
+        "url": "https://claude.com/resources/articles/best-practices-for-prompt-engineering"
+      }
+    ]
   },
   {
     "id": "ccao-f-679",
@@ -1173,7 +1183,8 @@
       "n": 687,
       "explanationEn": "Explicit constraints and a concrete example both give Claude a target it can hit. Each targets a diagnosed weakness: length and register.\n\nWhy not the others: A produces commentary, not a better draft; B changes nothing about the prompt; D removes the source that keeps the answers accurate.",
       "notes": [
-        "Giải thích gốc gắn nhầm chữ cái ở phần \"Why not the others\" (ghi A, C, E trong khi đáp án đúng là C, E; nhận xét \"changes nothing about the prompt\" thuộc B, \"produces commentary\" thuộc A, \"removes the source\" thuộc D); đã sửa thành A, B, D. Đáp án đúng C, E giữ nguyên."
+        "Giải thích gốc gắn nhầm chữ cái ở phần \"Why not the others\" (ghi A, C, E trong khi đáp án đúng là C, E; nhận xét \"changes nothing about the prompt\" thuộc B, \"produces commentary\" thuộc A, \"removes the source\" thuộc D); đã sửa thành A, B, D. Đáp án đúng C, E giữ nguyên.",
+        "2026-12-07: thêm link tài liệu chính thức (trường sources); không đổi đề, đáp án."
       ]
     },
     "cert": "CCAO-F",
@@ -1237,7 +1248,16 @@
       "partial-fix",
       "plausible-but-unrelated"
     ],
-    "sources": []
+    "sources": [
+      {
+        "title": "My prompt isn't giving me a helpful answer",
+        "url": "https://support.claude.com/en/articles/7996857-my-prompt-isn-t-giving-me-a-helpful-answer"
+      },
+      {
+        "title": "Claude Platform documentation: Prompting best practices",
+        "url": "https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices"
+      }
+    ]
   },
   {
     "id": "ccao-f-688",
@@ -1618,7 +1638,8 @@
       "n": 693,
       "explanationEn": "Validation runs from identifying claims, to checking them, to recording findings, to deciding, to documenting. Each step depends on the one before it.\n\nWhy not the others: A chooses a course of action before the findings have been weighed; B looks for claims in the paper before they have been identified in the summary; C notes missing claims before any have been looked for.",
       "notes": [
-        "Giải thích gốc gắn nhầm chữ cái ở phần \"Why not the others\" (ghi B, C, D trong khi đáp án đúng là D; nhận xét \"chooses a course of action before the findings have been weighed\" thuộc A, \"notes missing claims before any have been looked for\" thuộc C); đã sửa thành A, B, C. Đáp án đúng D giữ nguyên."
+        "Giải thích gốc gắn nhầm chữ cái ở phần \"Why not the others\" (ghi B, C, D trong khi đáp án đúng là D; nhận xét \"chooses a course of action before the findings have been weighed\" thuộc A, \"notes missing claims before any have been looked for\" thuộc C); đã sửa thành A, B, C. Đáp án đúng D giữ nguyên.",
+        "2026-12-07: thêm link tài liệu chính thức (trường sources); không đổi đề, đáp án."
       ]
     },
     "cert": "CCAO-F",
@@ -1688,7 +1709,16 @@
       "skip-governance",
       "partial-fix"
     ],
-    "sources": []
+    "sources": [
+      {
+        "title": "Claude is providing incorrect or misleading responses",
+        "url": "https://support.claude.com/en/articles/8525154-claude-is-providing-incorrect-or-misleading-responses-what-s-going-on"
+      },
+      {
+        "title": "Claude Platform documentation: Reduce hallucinations",
+        "url": "https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/reduce-hallucinations"
+      }
+    ]
   },
   {
     "id": "ccao-f-694",

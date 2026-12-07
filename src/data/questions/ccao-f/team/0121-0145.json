@@ -608,7 +608,8 @@
       "n": 129,
       "explanationEn": "Comparison should be against the purpose: required content and audience fit. Everything else is incidental.\n\nWhy not the others: D the model's preference is not the audience's; B length is not quality; E order of generation is irrelevant.",
       "notes": [
-        "Giải thích gốc gắn nhầm chữ cái ở phần \"Why not the others\" (A, D); đã sửa thành D (lựa chọn của model) và E (thứ tự tạo ra). B (độ dài) giữ nguyên. Đáp án đúng A, C giữ nguyên."
+        "Giải thích gốc gắn nhầm chữ cái ở phần \"Why not the others\" (A, D); đã sửa thành D (lựa chọn của model) và E (thứ tự tạo ra). B (độ dài) giữ nguyên. Đáp án đúng A, C giữ nguyên.",
+        "2026-12-07: thêm link tài liệu chính thức (trường sources); không đổi đề, đáp án."
       ]
     },
     "cert": "CCAO-F",
@@ -672,7 +673,16 @@
       "ai-self-check",
       "plausible-but-unrelated"
     ],
-    "sources": []
+    "sources": [
+      {
+        "title": "Claude Platform documentation: Define success criteria and build evaluations",
+        "url": "https://platform.claude.com/docs/en/test-and-evaluate/develop-tests"
+      },
+      {
+        "title": "My prompt isn't giving me a helpful answer",
+        "url": "https://support.claude.com/en/articles/7996857-my-prompt-isn-t-giving-me-a-helpful-answer"
+      }
+    ]
   },
   {
     "id": "ccao-f-130",
@@ -1111,7 +1121,8 @@
       "n": 136,
       "explanationEn": "Human review is required when an output commits the organisation to something with consequences: money, legal position or reputation. Authority to make the concession is the issue.\n\nWhy not the others: A the number of iterations says nothing about the stakes; B register is a style preference, not a reason for sign-off; C length is not a risk signal.",
       "notes": [
-        "Giải thích gốc gắn nhầm chữ cái ở phần \"Why not the others\" (C, D); đã sửa thành B (giọng văn) và C (độ dài). A (số lần lặp) giữ nguyên. Đáp án đúng D giữ nguyên."
+        "Giải thích gốc gắn nhầm chữ cái ở phần \"Why not the others\" (C, D); đã sửa thành B (giọng văn) và C (độ dài). A (số lần lặp) giữ nguyên. Đáp án đúng D giữ nguyên.",
+        "2026-12-07: thêm link tài liệu chính thức (trường sources); không đổi đề, đáp án."
       ]
     },
     "cert": "CCAO-F",
@@ -1163,7 +1174,16 @@
     "trapTags": [
       "plausible-but-unrelated"
     ],
-    "sources": []
+    "sources": [
+      {
+        "title": "Usage Policy",
+        "url": "https://www.anthropic.com/legal/aup"
+      },
+      {
+        "title": "Claude Academy: The 4 Ds of AI Fluency, Behavioral Indicators",
+        "url": "https://academy.claude.com/tutorials/the-4-ds-of-ai-fluency-behavioral-indicators"
+      }
+    ]
   },
   {
     "id": "ccao-f-137",
@@ -1552,7 +1572,8 @@
       "n": 142,
       "explanationEn": "Skipping items on a large multi-part request is a sign of a decomposition problem. Sequenced sub-tasks give each step a focused context and an output that can be checked before the next step depends on it.\n\nWhy not the others: B restates the demand without changing the structure that caused the gaps; C treats capability as the limit when the request's structure is; A changes the order but not the size of the task in one context.",
       "notes": [
-        "Giải thích gốc gắn nhầm chữ cái ở phần \"Why not the others\" (A, B, D); đã sửa thành B (nhắc lại yêu cầu), C (đổi model), A (đổi thứ tự). Đáp án đúng D giữ nguyên."
+        "Giải thích gốc gắn nhầm chữ cái ở phần \"Why not the others\" (A, B, D); đã sửa thành B (nhắc lại yêu cầu), C (đổi model), A (đổi thứ tự). Đáp án đúng D giữ nguyên.",
+        "2026-12-07: thêm link tài liệu chính thức (trường sources); không đổi đề, đáp án."
       ]
     },
     "cert": "CCAO-F",
@@ -1605,7 +1626,16 @@
       "model-mismatch",
       "partial-fix"
     ],
-    "sources": []
+    "sources": [
+      {
+        "title": "Claude Platform documentation: Prompting best practices",
+        "url": "https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices"
+      },
+      {
+        "title": "My prompt isn't giving me a helpful answer",
+        "url": "https://support.claude.com/en/articles/7996857-my-prompt-isn-t-giving-me-a-helpful-answer"
+      }
+    ]
   },
   {
     "id": "ccao-f-143",

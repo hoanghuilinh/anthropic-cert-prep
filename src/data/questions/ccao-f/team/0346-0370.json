@@ -232,7 +232,8 @@
       "n": 349,
       "explanationEn": "Research-style prompts work best when the question and audience are fixed first, the sources are in hand before the prompt is written, and iteration follows a review against those sources.\n\nWhy not the others: A writes the prompt before the question is defined; C writes the prompt before the sources are available to reference; D refines before reviewing, so there is nothing to refine against.",
       "notes": [
-        "Giải thích gốc gắn nhầm chữ cái ở phần \"Why not the others\" (B là đáp án đúng nhưng bị gắn lý do của A, còn lý do của C bị gắn cho A); đã sửa thành A viết prompt trước khi xác định câu hỏi, C viết prompt trước khi có nguồn, D sửa trước khi rà. Đáp án đúng B giữ nguyên."
+        "Giải thích gốc gắn nhầm chữ cái ở phần \"Why not the others\" (B là đáp án đúng nhưng bị gắn lý do của A, còn lý do của C bị gắn cho A); đã sửa thành A viết prompt trước khi xác định câu hỏi, C viết prompt trước khi có nguồn, D sửa trước khi rà. Đáp án đúng B giữ nguyên.",
+        "2026-12-07: thêm link tài liệu chính thức (trường sources); không đổi đề, đáp án."
       ]
     },
     "cert": "CCAO-F",
@@ -301,7 +302,16 @@
     "trapTags": [
       "change-everything"
     ],
-    "sources": []
+    "sources": [
+      {
+        "title": "Claude Platform documentation: Prompting best practices",
+        "url": "https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices"
+      },
+      {
+        "title": "Introduction to prompt design",
+        "url": "https://support.claude.com/en/articles/7996853-introduction-to-prompt-design"
+      }
+    ]
   },
   {
     "id": "ccao-f-350",
@@ -605,7 +615,8 @@
       "n": 354,
       "explanationEn": "An effective business prompt states the sender, audience, length, the specific facts to convey, the tone and the closing action. Claude can only be specific when the prompt is.\n\nWhy not the others: A adds tone but still omits the facts, sender and call to action; B assigns a role without saying what the email must contain; C multiplies a vague request rather than improving it.",
       "notes": [
-        "Giải thích gốc gắn nhầm chữ cái ở phần \"Why not the others\" (D là đáp án đúng nhưng bị gắn lý do của B, và lý do của A bị gắn cho B); đã sửa thành A thêm giọng văn nhưng thiếu dữ kiện, B giao vai trò mà không nói nội dung, C nhân yêu cầu mơ hồ. Đáp án đúng D giữ nguyên."
+        "Giải thích gốc gắn nhầm chữ cái ở phần \"Why not the others\" (D là đáp án đúng nhưng bị gắn lý do của B, và lý do của A bị gắn cho B); đã sửa thành A thêm giọng văn nhưng thiếu dữ kiện, B giao vai trò mà không nói nội dung, C nhân yêu cầu mơ hồ. Đáp án đúng D giữ nguyên.",
+        "2026-12-07: thêm link tài liệu chính thức (trường sources); không đổi đề, đáp án."
       ]
     },
     "cert": "CCAO-F",
@@ -658,7 +669,16 @@
       "partial-fix",
       "plausible-but-unrelated"
     ],
-    "sources": []
+    "sources": [
+      {
+        "title": "Claude Platform documentation: Prompting best practices",
+        "url": "https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices"
+      },
+      {
+        "title": "Introduction to prompt design",
+        "url": "https://support.claude.com/en/articles/7996853-introduction-to-prompt-design"
+      }
+    ]
   },
   {
     "id": "ccao-f-355",
@@ -1372,7 +1392,8 @@
       "explanationEn": "Legal statements to customers and commitments outside policy both carry consequences if wrong. These are the outputs a person must own before they leave the organisation.\n\nWhy not the others: A is internal and low stakes; D is routine and templated; E is grounded in approved content and easily checked.",
       "notes": [
         "Giải thích gốc gắn nhầm chữ cái ở phần \"Why not the others\" (C là đáp án đúng nhưng bị gắn lý do của D, và lý do của E bị gắn cho D); đã sửa thành A nội bộ rủi ro thấp, D thường lệ theo mẫu, E dựa trên nội dung đã duyệt. Đáp án đúng B, C giữ nguyên.",
-        "2026-12-07: đổi phân loại từ Responsible Use and Governance / use-case-appropriateness sang Output Quality / review-depth (chọn output nào phải có người duyệt trước khi gửi); không đổi đề, đáp án."
+        "2026-12-07: đổi phân loại từ Responsible Use and Governance / use-case-appropriateness sang Output Quality / review-depth (chọn output nào phải có người duyệt trước khi gửi); không đổi đề, đáp án.",
+        "2026-12-07: thêm link tài liệu chính thức (trường sources); không đổi đề, đáp án."
       ]
     },
     "cert": "CCAO-F",
@@ -1436,7 +1457,16 @@
       "excessive-review",
       "remove-human-review"
     ],
-    "sources": []
+    "sources": [
+      {
+        "title": "Usage Policy",
+        "url": "https://www.anthropic.com/legal/aup"
+      },
+      {
+        "title": "Claude Academy: The 4 Ds of AI Fluency, Behavioral Indicators",
+        "url": "https://academy.claude.com/tutorials/the-4-ds-of-ai-fluency-behavioral-indicators"
+      }
+    ]
   },
   {
     "id": "ccao-f-366",

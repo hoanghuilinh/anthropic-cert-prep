@@ -288,7 +288,8 @@
       "n": 800,
       "explanationEn": "Design follows outcomes and sources; drafting follows design; content follows an approved outline.\n\nWhy not the others: B drafts the outline before the source documents are gathered; C drafts full content before the outline has been reviewed; D drafts before the outcomes have been agreed.",
       "notes": [
-        "Giải thích gốc gắn nhầm chữ cái ở phần \"Why not the others\" (ghi A, C, D trong khi đáp án đúng là A; nhận xét \"drafts the outline before the source documents are gathered\" thuộc B, \"drafts full content before the outline has been reviewed\" thuộc C, \"drafts before the outcomes have been agreed\" thuộc D); đã sửa thành B, C, D. Đáp án đúng A giữ nguyên."
+        "Giải thích gốc gắn nhầm chữ cái ở phần \"Why not the others\" (ghi A, C, D trong khi đáp án đúng là A; nhận xét \"drafts the outline before the source documents are gathered\" thuộc B, \"drafts full content before the outline has been reviewed\" thuộc C, \"drafts before the outcomes have been agreed\" thuộc D); đã sửa thành B, C, D. Đáp án đúng A giữ nguyên.",
+        "2026-12-07: thêm link tài liệu chính thức (trường sources); không đổi đề, đáp án."
       ]
     },
     "cert": "CCAO-F",
@@ -358,7 +359,16 @@
       "skip-governance",
       "partial-fix"
     ],
-    "sources": []
+    "sources": [
+      {
+        "title": "A closer look at Delegation",
+        "url": "https://academy.claude.com/courses/ai-fluency-framework-foundations/a-closer-look-at-delegation"
+      },
+      {
+        "title": "Claude Academy: AI Fluency, Framework and foundations",
+        "url": "https://academy.claude.com/courses/ai-fluency-framework-foundations"
+      }
+    ]
   },
   {
     "id": "ccao-f-801",
@@ -513,7 +523,8 @@
       "n": 803,
       "explanationEn": "A group-level generalisation applied to individuals is a bias in the output. The fix is to replace it with evidence specific to each applicant, not to caveat it or hide it.\n\nWhy not the others: A an informal impression does not make a generalisation fair or evidence-based; C conceals the reasoning instead of correcting it, and the rankings may still rest on it; D leaves the biased reasoning in place with a disclaimer.",
       "notes": [
-        "Giải thích gốc gắn nhầm chữ cái ở phần \"Why not the others\" (ghi A, B, C trong khi đáp án đúng là B; nhận xét \"conceals the reasoning\" thuộc C, \"leaves the biased reasoning in place with a disclaimer\" thuộc D); đã sửa thành A, C, D. Đáp án đúng B giữ nguyên."
+        "Giải thích gốc gắn nhầm chữ cái ở phần \"Why not the others\" (ghi A, B, C trong khi đáp án đúng là B; nhận xét \"conceals the reasoning\" thuộc C, \"leaves the biased reasoning in place with a disclaimer\" thuộc D); đã sửa thành A, C, D. Đáp án đúng B giữ nguyên.",
+        "2026-12-07: thêm link tài liệu chính thức (trường sources); không đổi đề, đáp án."
       ]
     },
     "cert": "CCAO-F",
@@ -566,7 +577,16 @@
       "partial-fix",
       "plausible-but-unrelated"
     ],
-    "sources": []
+    "sources": [
+      {
+        "title": "Anthropic research: Evaluating and mitigating discrimination in language model decisions",
+        "url": "https://www.anthropic.com/research/evaluating-and-mitigating-discrimination-in-language-model-decisions"
+      },
+      {
+        "title": "Usage Policy",
+        "url": "https://www.anthropic.com/legal/aup"
+      }
+    ]
   },
   {
     "id": "ccao-f-804",

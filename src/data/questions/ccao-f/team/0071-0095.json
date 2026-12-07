@@ -532,7 +532,8 @@
       "n": 78,
       "explanationEn": "When the next step is sorting and filtering, structured data is the right format. Prose and bullets have to be re-keyed before they can be used that way.\n\nWhy not the others: A bullets are readable but not structured; B slides suit presenting, not comparing on criteria; C prose cannot be sorted or filtered.",
       "notes": [
-        "Giải thích gốc gắn nhầm chữ cái ở phần \"Why not the others\" (B, C, D); đã sửa thành A (gạch đầu dòng), B (slide), C (văn xuôi). Đáp án đúng D giữ nguyên."
+        "Giải thích gốc gắn nhầm chữ cái ở phần \"Why not the others\" (B, C, D); đã sửa thành A (gạch đầu dòng), B (slide), C (văn xuôi). Đáp án đúng D giữ nguyên.",
+        "2026-12-07: thêm link tài liệu chính thức (trường sources); không đổi đề, đáp án."
       ]
     },
     "cert": "CCAO-F",
@@ -584,7 +585,16 @@
     "trapTags": [
       "plausible-but-unrelated"
     ],
-    "sources": []
+    "sources": [
+      {
+        "title": "Claude Platform documentation: Prompting best practices",
+        "url": "https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices"
+      },
+      {
+        "title": "Introduction to prompt design",
+        "url": "https://support.claude.com/en/articles/7996853-introduction-to-prompt-design"
+      }
+    ]
   },
   {
     "id": "ccao-f-079",
@@ -1579,7 +1589,8 @@
       "n": 92,
       "explanationEn": "Feedback becomes improvement when it is translated into specific instructions and the next result is checked against the original complaint.\n\nWhy not the others: A length and hedging are controlled by the prompt, not the tier; B picks between two unguided outputs instead of fixing the guidance; D removes the levers that control length and tone.",
       "notes": [
-        "Giải thích gốc gắn nhầm chữ cái ở phần \"Why not the others\": đổi chỗ A và B (A là đổi model, B là chọn giữa hai bản). Đáp án đúng C giữ nguyên."
+        "Giải thích gốc gắn nhầm chữ cái ở phần \"Why not the others\": đổi chỗ A và B (A là đổi model, B là chọn giữa hai bản). Đáp án đúng C giữ nguyên.",
+        "2026-12-07: thêm link tài liệu chính thức (trường sources); không đổi đề, đáp án."
       ]
     },
     "cert": "CCAO-F",
@@ -1632,7 +1643,16 @@
       "wrong-layer",
       "plausible-but-unrelated"
     ],
-    "sources": []
+    "sources": [
+      {
+        "title": "My prompt isn't giving me a helpful answer",
+        "url": "https://support.claude.com/en/articles/7996857-my-prompt-isn-t-giving-me-a-helpful-answer"
+      },
+      {
+        "title": "Claude Platform documentation: Prompting best practices",
+        "url": "https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices"
+      }
+    ]
   },
   {
     "id": "ccao-f-093",
@@ -1732,7 +1752,8 @@
       "n": 94,
       "explanationEn": "Summarise-and-restart and keeping stable material in a Project are the two standard ways of keeping context focused over a long piece of work.\n\nWhy not the others: C mixes unrelated work and degrades quality; D fills the context with mostly irrelevant material; E follow-ups are how outputs improve; avoiding them defeats the purpose.",
       "notes": [
-        "Giải thích gốc gắn nhầm chữ cái ở phần \"Why not the others\" (A, B, C); đã sửa thành C (trộn việc không liên quan), D (nội dung thừa), E (tránh hỏi tiếp). Đáp án đúng A, B giữ nguyên."
+        "Giải thích gốc gắn nhầm chữ cái ở phần \"Why not the others\" (A, B, C); đã sửa thành C (trộn việc không liên quan), D (nội dung thừa), E (tránh hỏi tiếp). Đáp án đúng A, B giữ nguyên.",
+        "2026-12-07: thêm link tài liệu chính thức (trường sources); không đổi đề, đáp án."
       ]
     },
     "cert": "CCAO-F",
@@ -1796,7 +1817,16 @@
       "plausible-but-unrelated",
       "overengineering"
     ],
-    "sources": []
+    "sources": [
+      {
+        "title": "Usage limit best practices",
+        "url": "https://support.claude.com/en/articles/9797557-usage-limit-best-practices"
+      },
+      {
+        "title": "Claude Platform documentation: Context windows",
+        "url": "https://platform.claude.com/docs/en/build-with-claude/context-windows"
+      }
+    ]
   },
   {
     "id": "ccao-f-095",

@@ -448,7 +448,8 @@
       "n": 327,
       "explanationEn": "Unlocatable citations and internal inconsistency are two of the most reliable indicators of fabricated content.\n\nWhy not the others: C confident tone is normal for the model and not a sign either way; D spelling convention is a style matter; E length is not an accuracy signal.",
       "notes": [
-        "Giải thích gốc gắn nhầm chữ cái ở phần \"Why not the others\" (B là đáp án đúng nhưng bị gắn lý do của C, và lệch nhãn C, D); đã sửa thành C giọng tự tin, D quy ước chính tả, E độ dài. Đáp án đúng A, B giữ nguyên."
+        "Giải thích gốc gắn nhầm chữ cái ở phần \"Why not the others\" (B là đáp án đúng nhưng bị gắn lý do của C, và lệch nhãn C, D); đã sửa thành C giọng tự tin, D quy ước chính tả, E độ dài. Đáp án đúng A, B giữ nguyên.",
+        "2026-12-07: thêm link tài liệu chính thức (trường sources); không đổi đề, đáp án."
       ]
     },
     "cert": "CCAO-F",
@@ -511,7 +512,16 @@
     "trapTags": [
       "plausible-but-unrelated"
     ],
-    "sources": []
+    "sources": [
+      {
+        "title": "Claude is providing incorrect or misleading responses",
+        "url": "https://support.claude.com/en/articles/8525154-claude-is-providing-incorrect-or-misleading-responses-what-s-going-on"
+      },
+      {
+        "title": "Claude Platform documentation: Reduce hallucinations",
+        "url": "https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/reduce-hallucinations"
+      }
+    ]
   },
   {
     "id": "ccao-f-328",

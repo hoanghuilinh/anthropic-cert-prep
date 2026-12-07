@@ -228,7 +228,8 @@
       "explanationEn": "A drafting prompt needs the purpose and audience, and it needs the source material presented so that Claude can tell instructions from content.\n\nWhy not the others: A a self-reported confidence rating is not a reliable accuracy signal; D one or two example emails would help, but a year of them bloats the context; E a follow-up email should be short; length should be constrained, not opened up.",
       "notes": [
         "Câu gốc trên trang nguồn chỉ có bản tiếng Việt (đề và đáp án), không có bản tiếng Anh. stem.en và options[].en là bản tiếng Anh do Claude dịch từ bản Việt gốc để dùng được ở chế độ chỉ tiếng Anh; chữ Việt gốc nằm trong data/source/ccao-f-810.json. Validator bỏ qua việc so chữ tiếng Anh với bản gốc cho riêng câu này.",
-        "Giải thích gốc gắn nhầm chữ cái ở phần \"Why not the others\" (A bị gán lý do của E, B (đáp án đúng) lý do của D, D lý do của A, và E không được nhắc); đã sửa thành A: mức tự tin tự báo, D: cả năm email làm phình ngữ cảnh, E: email nên ngắn. Đáp án đúng B, C giữ nguyên."
+        "Giải thích gốc gắn nhầm chữ cái ở phần \"Why not the others\" (A bị gán lý do của E, B (đáp án đúng) lý do của D, D lý do của A, và E không được nhắc); đã sửa thành A: mức tự tin tự báo, D: cả năm email làm phình ngữ cảnh, E: email nên ngắn. Đáp án đúng B, C giữ nguyên.",
+        "2026-12-07: thêm link tài liệu chính thức (trường sources); không đổi đề, đáp án."
       ]
     },
     "cert": "CCAO-F",
@@ -292,7 +293,16 @@
       "ai-self-check",
       "overengineering"
     ],
-    "sources": []
+    "sources": [
+      {
+        "title": "Claude Platform documentation: Prompting best practices",
+        "url": "https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices"
+      },
+      {
+        "title": "Introduction to prompt design",
+        "url": "https://support.claude.com/en/articles/7996853-introduction-to-prompt-design"
+      }
+    ]
   },
   {
     "id": "ccao-f-575",
@@ -1576,7 +1586,8 @@
       "n": 592,
       "explanationEn": "Long, mixed conversations degrade. The remedy is a fresh context per task, seeded with a concise summary of what still matters.\n\nWhy not the others: B a bigger model inherits the same tangled context; C the earlier context is still present and still interfering; D recreates the problem in a new chat.",
       "notes": [
-        "Giải thích gốc gắn nhầm chữ cái ở phần \"Why not the others\" (B bị gán lý do của D, C lý do của B, D lý do của C); đã sửa thành B: model lớn hơn vẫn thừa hưởng ngữ cảnh rối, C: ngữ cảnh cũ vẫn còn, D: tái tạo vấn đề trong chat mới. Đáp án đúng A giữ nguyên."
+        "Giải thích gốc gắn nhầm chữ cái ở phần \"Why not the others\" (B bị gán lý do của D, C lý do của B, D lý do của C); đã sửa thành B: model lớn hơn vẫn thừa hưởng ngữ cảnh rối, C: ngữ cảnh cũ vẫn còn, D: tái tạo vấn đề trong chat mới. Đáp án đúng A giữ nguyên.",
+        "2026-12-07: thêm link tài liệu chính thức (trường sources); không đổi đề, đáp án."
       ]
     },
     "cert": "CCAO-F",
@@ -1629,7 +1640,16 @@
       "model-mismatch",
       "partial-fix"
     ],
-    "sources": []
+    "sources": [
+      {
+        "title": "Usage limit best practices",
+        "url": "https://support.claude.com/en/articles/9797557-usage-limit-best-practices"
+      },
+      {
+        "title": "Claude Platform documentation: Context windows",
+        "url": "https://platform.claude.com/docs/en/build-with-claude/context-windows"
+      }
+    ]
   },
   {
     "id": "ccao-f-593",

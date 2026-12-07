@@ -922,7 +922,8 @@
       "n": 58,
       "explanationEn": "Honest stakeholder communication describes where Claude assists, where people decide, and what can go wrong.\n\nWhy not the others: B removes the human review the process depends on; D irrelevant detail that does not build warranted trust; E an impossible promise.",
       "notes": [
-        "Giải thích gốc gắn nhầm chữ cái ở phần \"Why not the others\": đổi chỗ D và E (D là chi tiết không liên quan, E là lời hứa không thể giữ). Đáp án đúng A, C giữ nguyên."
+        "Giải thích gốc gắn nhầm chữ cái ở phần \"Why not the others\": đổi chỗ D và E (D là chi tiết không liên quan, E là lời hứa không thể giữ). Đáp án đúng A, C giữ nguyên.",
+        "2026-12-07: thêm link tài liệu chính thức (trường sources); không đổi đề, đáp án."
       ]
     },
     "cert": "CCAO-F",
@@ -987,7 +988,16 @@
       "absolute-wording",
       "plausible-but-unrelated"
     ],
-    "sources": []
+    "sources": [
+      {
+        "title": "Usage Policy",
+        "url": "https://www.anthropic.com/legal/aup"
+      },
+      {
+        "title": "Writing an AI diligence statement",
+        "url": "https://academy.claude.com/tutorials/writing-an-ai-diligence-statement"
+      }
+    ]
   },
   {
     "id": "ccao-f-059",
@@ -1784,7 +1794,8 @@
       "n": 69,
       "explanationEn": "Multi-part requests buried in one sentence get partial answers. Enumerating the parts or supplying a template makes each one explicit.\n\nWhy not the others: A a vocabulary change that does not expose the three parts; B adds a turn without clarifying the structure; E duplicates the input and changes nothing about the output.",
       "notes": [
-        "Giải thích gốc gắn nhầm chữ cái ở phần \"Why not the others\": đổi chỗ A và B (A là đổi từ ngữ, B là thêm một lượt xác nhận). Đáp án đúng C, D giữ nguyên."
+        "Giải thích gốc gắn nhầm chữ cái ở phần \"Why not the others\": đổi chỗ A và B (A là đổi từ ngữ, B là thêm một lượt xác nhận). Đáp án đúng C, D giữ nguyên.",
+        "2026-12-07: thêm link tài liệu chính thức (trường sources); không đổi đề, đáp án."
       ]
     },
     "cert": "CCAO-F",
@@ -1848,7 +1859,16 @@
       "plausible-but-unrelated",
       "partial-fix"
     ],
-    "sources": []
+    "sources": [
+      {
+        "title": "Claude Platform documentation: Prompting best practices",
+        "url": "https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices"
+      },
+      {
+        "title": "Introduction to prompt design",
+        "url": "https://support.claude.com/en/articles/7996853-introduction-to-prompt-design"
+      }
+    ]
   },
   {
     "id": "ccao-f-070",
