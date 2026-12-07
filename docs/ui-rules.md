@@ -8,7 +8,7 @@ Nền tảng: **shadcn/ui + Tailwind CSS v4**, preset `b1HXwyDE8` ([xem preset](
 |---|---|
 | Style | Rhea (`radix-rhea` trong `components.json`) |
 | Base color | Neutral |
-| Theme, chart | Amber |
+| Theme, chart | Màu thương hiệu theo chứng chỉ (màu Tailwind, xem mục 2), thay cho Amber của preset |
 | Font | Inter (heading và body), subset `latin` + `vietnamese` |
 | Icon | Lucide (`lucide-react`) |
 | Radius | Default (`--radius: 0.625rem`) |
@@ -32,27 +32,36 @@ Chỉ dùng biến của shadcn qua class Tailwind: `bg-background`, `bg-card`, 
 |---|---|---|
 | Nền trang | `background` | |
 | Khối nội dung | `card` | Card, ô đáp án |
-| Nền phụ, hover, chip | `muted`, `accent` | `accent` là xám nhạt (menu accent Subtle), không phải amber |
+| Nền phụ, hover, chip | `muted`, `accent` | `accent` là xám nhạt (menu accent Subtle), không phải màu thương hiệu |
 | Chữ chính / chữ phụ | `foreground` / `muted-foreground` | |
-| **Nhấn amber** | `primary`, `primary-foreground` | Chỉ cho hành động chính và trạng thái active (xem dưới) |
+| **Màu thương hiệu** | `primary`, `primary-foreground` | Theo chứng chỉ đang học. Chỉ cho hành động chính và nhận diện (xem dưới) |
 | Đúng | `success`, `success-foreground` | Token thêm ngoài preset (xem dưới) |
 | Sai, xoá, lỗi | `destructive` | |
 | Viền, ô nhập | `border`, `input` | |
 | Focus | `ring` | |
-| Biểu đồ | `chart-1` … `chart-5` | Thang amber từ sáng (1) tới đậm (5) |
-| Màu chứng chỉ | `cert` | Chỉ cho icon của mục nav đang mở (xem mục 6). Lấy từ màu huy hiệu, đặt theo `data-cert` |
+| Biểu đồ | `chart-1` … `chart-5` | Thang màu thương hiệu, bậc 300 tới 700 (tối đảo lại) |
+| Màu chứng chỉ | `cert` | Chỉ cho icon của mục nav đang mở (xem mục 6): bậc 600 (đúng màu huy hiệu), tối bậc 400 |
 
-**Amber (`primary`) chỉ dùng cho:**
+**Màu thương hiệu theo chứng chỉ.** Mỗi chứng chỉ một họ màu Tailwind, trùng màu huy hiệu (`public/certs/<mã>.svg`, bậc 600): CCAO-F `emerald`, CCDV-F `sky`, CCDV-P `indigo`, CCAR-F `purple`, CCAR-P `rose`. Đổi chứng chỉ thì nút chính, Checkbox, Radio, `Progress`, biểu đồ, icon nav đổi màu theo.
+
+- Cách làm: `data-cert="<mã>"` trên `<html>` (script `certThemeScript` trong `layout.tsx` chạy trước khi trang hiện, `AppShell` cập nhật khi chuyển trang), nên cả phần hiện ngoài khung trang (Dialog, Select, Popover, Sheet) cũng đổi màu. `globals.css` khai báo mỗi chứng chỉ một khối `--brand-300` … `--brand-950` trỏ tới biến màu Tailwind (`var(--color-emerald-700)`); `primary`, `chart-*`, `sidebar-primary`, `cert` lấy từ các bậc đó. Không có mã màu tự đặt.
+- Bậc màu (đã đo tương phản cho cả 5 màu): sáng `primary` bậc 700 chữ trắng (từ 5.3:1); tối `primary` bậc 400 chữ bậc 950 (từ 5.1:1). `chart-4` sáng bậc 600, tối bậc 400 (từ 3:1 trên nền card). Bậc 600 không dùng làm nền nút vì `emerald-600`, `sky-600` với chữ trắng dưới 4.5:1.
+- `ring` (focus) giữ màu xám trung tính của preset: viền focus không được giống màu Đúng ở CCAO-F.
+- Thêm chứng chỉ: thêm một khối `[data-cert="<mã>"]` trong `globals.css`, đo lại tương phản. **Tránh họ xanh lá và đỏ** (`green`, `emerald`, `lime`, `red`, `rose`) cho chứng chỉ mới vì trùng màu Đúng / Sai.
+
+**Màu thương hiệu (`primary`) chỉ dùng cho:**
 
 - Nền nhạt `bg-primary/20` đánh dấu chữ khớp khi tìm kiếm (trang Thuật ngữ).
 - Một nút hành động chính mỗi khu vực: "Kiểm tra", "Câu tiếp", "Nộp bài", "Bắt đầu".
-- Trạng thái active: vạch dưới mục nav đang mở, ô đáp án đang chọn (trước khi kiểm tra), câu hiện tại trong bảng câu thi thử.
+- Checkbox, Radio đang chọn; thẻ lựa chọn đề thi thử đang chọn; câu hiện tại trong bảng câu thi thử (lúc làm bài chưa có màu Đúng / Sai).
 - Thanh `Progress`, huy hiệu số câu đến hạn ôn.
 - Biểu đồ (qua `chart-*`).
 
-**Không dùng amber làm màu chữ.** Ở dark mode, `primary` là amber đậm nên chữ amber trên nền tối không đạt WCAG AA. Link dùng `text-foreground underline underline-offset-4`; nút phụ dạng chữ dùng `Button variant="ghost"`, không dùng `variant="link"`.
+**Trạng thái "đang chọn" và "đang xem" ở nơi có màu Đúng / Sai dùng màu trung tính, không dùng `primary`:** ô đáp án đang chọn trước khi kiểm tra (mục 7) và ô câu đang xem trong danh sách câu Luyện tập (mục 6). Lý do: CCAO-F màu `emerald` gần như trùng `success`, CCAR-P màu `rose` gần `destructive`; tách ra thì ở chứng chỉ nào "đang chọn" cũng không bị nhầm với "đúng" hay "sai".
 
-**Token `success`** (đúng): thêm vào `globals.css` vì bảng Amber không có màu xanh lá. Sáng `oklch(0.527 0.154 150.069)` (green-700), tối `oklch(0.723 0.219 149.579)`. Đã khai báo trong `@theme inline` nên dùng được `bg-success`, `text-success`, `border-success`, `bg-success/10`.
+**Không dùng `primary` làm màu chữ** (chữ thường dùng `foreground`, giữ đọc tốt ở mọi màu chứng chỉ). Link dùng `text-foreground underline underline-offset-4`; nút phụ dạng chữ dùng `Button variant="ghost"`, không dùng `variant="link"`.
+
+**Token `success`** (đúng): thêm vào `globals.css` vì preset không có màu xanh lá; cố định, không đổi theo chứng chỉ. Sáng `oklch(0.527 0.154 150.069)` (green-700), tối `oklch(0.723 0.219 149.579)`. Đã khai báo trong `@theme inline` nên dùng được `bg-success`, `text-success`, `border-success`, `bg-success/10`.
 
 ## 3. Typography
 
@@ -87,7 +96,7 @@ Không tự viết lại thứ shadcn đã có. Chưa có thì `shadcn add` trư
 
 | Việc | Component | Quy tắc |
 |---|---|---|
-| Nút | `Button` | `default` (amber) cho hành động chính, `outline` cho hành động phụ, `ghost` cho nút chữ hay nút icon, `destructive` cho xoá. Không quá một nút `default` trong một nhóm. |
+| Nút | `Button` | `default` (màu thương hiệu) cho hành động chính, `outline` cho hành động phụ, `ghost` cho nút chữ hay nút icon, `destructive` cho xoá. Không quá một nút `default` trong một nhóm. |
 | Ô chọn (bộ đề, domain, chứng chỉ) | `Select` | Không dùng `<select>` native. Trigger đặt `w-full` (hoặc độ rộng cố định); chevron do `SelectTrigger` tự đặt ở padding phải. Danh sách luôn bung xuống dưới ô chọn (`position="popper"`, `align="start"`, mặc định trong `ui/select.tsx`), rộng ít nhất bằng ô chọn; không dùng kiểu `item-aligned` đè lên ô. Nhãn đang chọn dài hơn ô thì rút gọn một dòng bằng dấu "…" (`truncate`, `min-w-0`, `flex-[1_1_auto]` trên `SelectValue`), chevron `flex-none` luôn hiện đủ bên phải, ô có `title` là nhãn đầy đủ; đã đặt sẵn trong `ui/select.tsx`, không tự thêm ở từng chỗ dùng. Trong menu xổ xuống vẫn hiện nhãn đầy đủ. Luôn bọc các `SelectItem` trong `<SelectGroup>`: ở style Rhea, khoảng đệm quanh option (`p-1`, đồng tâm với bo góc popup) nằm ở `SelectGroup`, thiếu nó thì option dính sát mép. Cần tìm kiếm thì dùng Combobox (`Popover` + `Command`). |
 | Ngôn ngữ hiển thị (Song ngữ / Tiếng Anh / Tiếng Việt) | `ToggleGroup type="single" variant="outline"` (`LangToggle`) | Luôn có một mục được chọn (bỏ qua giá trị rỗng). Nhãn ngắn, mỗi mục có Tooltip giải thích. Cùng nhãn ở mọi trang. |
 | Chuyển tab nội dung (ví dụ trong Thống kê) | `Tabs` | |
@@ -143,14 +152,14 @@ Khung do `src/components/AppShell.tsx` dựng (shadcn `Sidebar`, `collapsible="i
 - **Thanh bên** (`AppSidebar`), rộng 16rem, thu gọn còn 3rem (chỉ icon, rê chuột hiện Tooltip). Thu / mở bằng nút ở thanh trên hoặc Ctrl/Cmd + B; không có `SidebarRail` (mép phải không bấm, không kéo, không đổi con trỏ chuột); lựa chọn được nhớ qua cookie `sidebar_state`.
   - Đầu: **ô chọn chứng chỉ** (`DropdownMenu`, huy hiệu chứng chỉ, mã, cấp bậc). Không đặt logo CertPrep ở thanh bên: trùng vị trí và vai trò với ô chọn chứng chỉ; Trang chủ đã có mục riêng trong nav. Đổi chứng chỉ thì ở lại cùng mục. Chứng chỉ chưa có nội dung: mờ, Badge `outline` "Sắp có", không chọn được.
   - Giữa: nav chia nhóm có `SidebarGroupLabel`: **Tổng quan** (Trang chủ, Về kỳ thi, Lộ trình, Thống kê), **Luyện thi** (Luyện tập, Thi thử, Ôn câu sai), **Học** (Bài học, Flashcard, Thuật ngữ). Thêm tính năng: thêm một mục vào `NAV` đúng nhóm, kèm icon trong bảng mục 8.
-  - Mục đang mở: `aria-current="page"`, nổi lên như thẻ (sáng: `bg-background` + `ring-1 ring-sidebar-border` + `shadow-xs`; tối: `bg-sidebar-accent`), chữ `font-medium`. Không dùng chữ amber. Icon của mục đang mở tô **màu chứng chỉ** (`text-cert`): token `--cert` trong `globals.css` lấy từ màu huy hiệu (`public/certs/<mã>.svg`), đặt theo `data-cert` trên `nav` của thanh bên; chế độ tối pha 25% trắng để đạt 3:1. Chữ vẫn màu thường. Thêm chứng chỉ mới thì thêm một dòng `[data-cert="<mã>"]`.
+  - Mục đang mở: `aria-current="page"`, nổi lên như thẻ (sáng: `bg-background` + `ring-1 ring-sidebar-border` + `shadow-xs`; tối: `bg-sidebar-accent`), chữ `font-medium`. Không dùng chữ màu thương hiệu. Icon của mục đang mở tô **màu chứng chỉ** (`text-cert`, token `--cert`: bậc 600 trùng màu huy hiệu, tối bậc 400, xem mục 2). Chữ vẫn màu thường.
   - Số câu đến hạn (Ôn câu sai): `SidebarMenuBadge` nền `primary`; khi thu gọn thay bằng chấm `size-2 bg-primary` trên icon, số vẫn có trong Tooltip.
   - Hover: mục chưa mở nền `sidebar-accent` (xám, mặc định của preset). Mục đang mở giữ nền trắng, bóng đậm lên `shadow-md` (sáng); tối giữ nền `sidebar-accent`, không bóng.
   - Chân: dải chọn **Giao diện** (`ThemeToggle`): `ToggleGroup` kiểu tab, nền `bg-muted`, mục đang chọn là viên `bg-background shadow-sm`; hai mục Sáng (`Sun`, mặc định) và Tối (`Moon`), nhớ lựa chọn gần nhất. Thanh bên thu gọn thì thay bằng một nút icon đổi sáng / tối. Dưới là tài khoản: thẻ `bg-background ring-1 ring-sidebar-border shadow-xs`, rê chuột hoặc mở menu thì `shadow-md` như mục đang mở (tối: `bg-sidebar-accent`), avatar chữ cái đầu, tên, email; menu mở sang phải, trên mobile mở lên trên.
 - **Dưới `lg` (1024px)** thanh bên thành `Sheet` trượt từ trái (`useIsMobile` trong `src/hooks/use-mobile.ts`), mở bằng nút ở thanh trên; bấm một mục thì Sheet tự đóng.
 - **Thanh trên** của vùng nội dung: `sticky top-0 z-30 h-14 border-b bg-background/80 backdrop-blur`; nút thu / mở (icon `PanelLeft`, Tooltip "Thanh bên (Ctrl + B)"), dưới `lg` thêm logo CertPrep (`size-6`, chữ "CertPrep" từ `sm`, dẫn về Trang chủ) vì thanh bên đang ẩn, `Separator` dọc, rồi `Breadcrumb` "CCAO-F > Luyện tập" (mã chứng chỉ ẩn dưới `sm`; trang con như một bài học thì tên mục là link). Thanh dính riêng của trang (đồng hồ thi thử) đặt `top-14 z-20`.
 - **Chế độ tập trung:** trang gọi `useFocusMode(true)` (`src/components/FocusMode.tsx`) thì thanh bên thu về icon, người dùng vẫn mở lại được; rời trang thì trở lại lựa chọn cũ. Đang dùng cho lúc làm bài Thi thử (bài làm tự lưu nên không cần hỏi khi rời trang).
-- **Nút sang trang liên quan** (ví dụ Thuật ngữ và Flashcard): luôn đặt ở khối tiêu đề (`PageHeader` children), dạng `outline`, kèm icon của trang đích. Không dùng `default` (amber) vì đây là điều hướng phụ, không phải hành động chính. Thanh công cụ chỉ chứa control lọc hoặc đổi cách hiển thị.
+- **Nút sang trang liên quan** (ví dụ Thuật ngữ và Flashcard): luôn đặt ở khối tiêu đề (`PageHeader` children), dạng `outline`, kèm icon của trang đích. Không dùng `default` (màu thương hiệu) vì đây là điều hướng phụ, không phải hành động chính. Thanh công cụ chỉ chứa control lọc hoặc đổi cách hiển thị.
 - Mỗi trang mở đầu bằng khối tiêu đề: h1 theo thang chữ, dưới là caption mô tả ngắn (`text-sm text-muted-foreground`).
   - Trang công cụ (Luyện tập, Thi thử, Ôn câu sai, Bài học, Flashcard, Thuật ngữ, Thống kê) thêm một dòng "Khi nào dùng: …" (`PageHeader when`, `text-xs text-muted-foreground`, nhãn `font-medium text-foreground`) để người mới biết trang nằm ở đâu trong lộ trình. Không làm tour hướng dẫn bật popup từng bước.
   - Trang trống (chưa có dữ liệu) nói bước tiếp theo và có nút dẫn tới đó.
@@ -159,7 +168,7 @@ Khung do `src/components/AppShell.tsx` dựng (shadcn `Sidebar`, `collapsible="i
   - Nhận bộ lọc qua URL: `?domain=`, `?lesson=` (bài học), `?skill=` (kỹ năng, từ Thống kê và Lộ trình). Đang lọc theo bài học hoặc kỹ năng thì có dải `rounded-2xl bg-muted/50` nói đang luyện bao nhiêu câu của bài hay kỹ năng nào, kèm nút `ghost` "Luyện tất cả câu".
   - Dòng trên thanh tiến độ: nút `outline` `size="sm"` "Câu 200/810" (icon `Grid3x3`) mở **danh sách câu** (`Sheet`, `QuestionList`); bên phải là tiến độ thật của bộ lọc "Đã làm 200/810 · Đúng 80%" (tính từ các lần trả lời đã lưu, không về 0 khi tải lại trang). `Progress` thể hiện số câu đã làm, không phải vị trí câu đang xem.
   - Danh sách câu: chú thích màu kèm số câu (Chưa làm, Đúng, Sai, Đang xem), `ToggleGroup` lọc Tất cả / Chưa làm / Sai / Đúng, ô `Input` "Tới câu số", lưới ô số chia nhóm 50 câu, nút chính "Tới câu chưa làm tiếp theo". Bấm một ô thì nhảy tới câu đó và đóng Sheet; mở Sheet thì cuộn và focus ô đang xem.
-  - Ô số: chưa làm `border`; đúng `border-success bg-success/10 text-success`; sai `border-destructive bg-destructive/10 text-destructive`; đang xem thêm `ring-2 ring-primary ring-offset-2`, `aria-current`. Mỗi ô có `aria-label` nói rõ trạng thái ("Câu 12, sai"), không chỉ dựa vào màu. Trạng thái lấy theo lần trả lời gần nhất của câu (mọi chế độ).
+  - Ô số: chưa làm `border`; đúng `border-success bg-success/10 text-success`; sai `border-destructive bg-destructive/10 text-destructive`; đang xem thêm `ring-2 ring-foreground ring-offset-2` (trung tính, không dùng `primary`: xem mục 2), `aria-current`. Mỗi ô có `aria-label` nói rõ trạng thái ("Câu 12, sai"), không chỉ dựa vào màu. Trạng thái lấy theo lần trả lời gần nhất của câu (mọi chế độ).
   - Vị trí câu đang xem được nhớ theo từng bộ lọc (chứng chỉ, bộ đề, domain hoặc bài học), lưu bằng mã câu ở khoá `practice:pos`, đồng bộ qua tài khoản như tiến độ khác. Mở lại ở giữa danh sách thì hiện dòng "Tiếp tục từ câu N" kèm nút `ghost` "Làm lại từ câu 1".
   - Câu đã làm có Badge "Lần trước: đúng / sai" ở đầu thẻ (variant `success` / `destructive`, kèm đáp án đã chọn và thời điểm), ẩn sau khi kiểm tra lần này.
 - **Lộ trình** (`Roadmap`, `src/lib/plan.ts`): lộ trình ôn theo 4 giai đoạn, tự đánh dấu hoàn thành từ dữ liệu đã có (bài đã đọc, câu đã làm, điểm thi thử), người học không tự tick.
@@ -186,7 +195,7 @@ Khung do `src/components/AppShell.tsx` dựng (shadcn `Sidebar`, `collapsible="i
   - Chỉ mục A–Z (`nav`, `sticky top-14 z-20 bg-background`) khi danh sách từ 10 thẻ: mỗi chữ cái một `Button ghost size="icon-sm"`, chữ không có thẻ thì `disabled`; bấm thì cuộn tới thẻ đầu tiên của chữ đó (thẻ có `scroll-mt-28` để không bị thanh trên và chỉ mục che).
   - Thẻ: tên tiếng Anh, Badge domain, nút `ghost` `size="sm"` "Chưa nắm" (icon `Bookmark`, đã đánh dấu thì `BookmarkCheck` và `aria-pressed` nền `muted`) ở góc phải; định nghĩa; dòng "Đừng nhầm với <thuật ngữ>: <điểm khác>" (dữ liệu `CONFUSABLE_PAIRS` trong `src/data/glossary.ts`, hiện ở cả hai thẻ của cặp, tên thuật ngữ là link tới thẻ đó, thẻ vừa tới có `ring-2 ring-primary/40`).
   - Ví dụ song ngữ và link tài liệu chính thức (trên một dòng, tự xuống dòng khi hẹp): chế độ Chi tiết hiện sẵn; chế độ Gọn thu trong `Collapsible` với nút `ghost` `size="xs"` "Ví dụ và nguồn" (icon `ChevronDown`, xoay khi mở); đang tìm mà chữ khớp nằm trong ví dụ thì mở sẵn.
-  - Tìm kiếm không phân biệt dấu (`fold` trong `src/lib/terms.ts`), phần chữ khớp tô bằng `<mark>` `rounded-sm bg-primary/20 text-foreground` (một ngoại lệ của amber: nền nhạt, chữ vẫn màu chữ thường).
+  - Tìm kiếm không phân biệt dấu (`fold` trong `src/lib/terms.ts`), phần chữ khớp tô bằng `<mark>` `rounded-sm bg-primary/20 text-foreground` (nền nhạt màu thương hiệu, chữ vẫn màu chữ thường).
   - Đánh dấu "Chưa nắm" lưu ở khoá `terms:weak` (đồng bộ qua tài khoản), dùng chung với Flashcard: ô lọc domain của Flashcard có mục "Chưa nắm (N)", hàng "Thẻ N/M" có cùng nút "Chưa nắm". Không có nút "Lật thẻ này" và không liệt kê câu hỏi có dùng thuật ngữ.
   - Nút "Chưa nắm" và dòng "Đừng nhầm với" là component dùng chung trong `src/components/WeakTerm.tsx` (`WeakToggle`, `Confusables`, hook `useWeakTerms`). Mục "Thuật ngữ liên quan" cuối bài học (`LessonTerms`) dùng lại: danh sách `rounded-2xl border divide-y`, mỗi dòng tên thuật ngữ (link tới thẻ ở trang Thuật ngữ), nút "Chưa nắm", định nghĩa và "Đừng nhầm với" (tên thuật ngữ là link tới trang Thuật ngữ).
 - **Thi thử** (`Exam`): cấu hình đề ở `src/lib/exam.ts` theo exam guide (không tự đặt số).
@@ -217,14 +226,14 @@ Bàn phím:
 | Mặc định | `rounded-2xl border bg-card p-4`, `cursor-pointer` |
 | Hover | `hover:bg-muted/50` |
 | Focus bàn phím | `has-[:focus-visible]:border-ring has-[:focus-visible]:ring-3 has-[:focus-visible]:ring-ring/30` |
-| Đang chọn (chưa kiểm tra) | `border-primary bg-primary/5` |
+| Đang chọn (chưa kiểm tra) | `border-foreground bg-muted` (trung tính, xem mục 2) |
 | Đúng (sau kiểm tra) | `border-success bg-success/10`, icon `Check` `text-success`, chữ ẩn "Đáp án đúng" |
 | Chọn sai | `border-destructive bg-destructive/10`, icon `X` `text-destructive`, chữ ẩn "Bạn chọn, sai" |
 | Đáp án đúng bị bỏ sót | `border-success border-dashed` |
 | Khoá (đã kiểm tra, thi đã nộp) | không hover, `cursor-default`; đáp án không liên quan `opacity-70` |
 | Disabled | `opacity-50 cursor-not-allowed` |
 
-Ký hiệu A/B/C/D: ô tròn `size-6 rounded-full border text-xs font-medium`, đổi màu theo trạng thái của card.
+Ký hiệu A/B/C/D: ô tròn `size-6 rounded-full border text-xs font-medium`, đổi màu theo trạng thái của card (đang chọn: `border-foreground bg-foreground text-background`).
 
 ## 8. Icon
 
@@ -272,8 +281,8 @@ Ký hiệu A/B/C/D: ô tròn `size-6 rounded-full border text-xs font-medium`, �
 ## 9. Biểu đồ
 
 - Dùng shadcn Charts (Recharts): `ChartContainer`, `ChartTooltip` + `ChartTooltipContent`, `ChartLegend` + `ChartLegendContent`. Màu khai báo trong `ChartConfig` bằng `var(--chart-N)`, không đặt màu khác. Dark mode tự theo biến.
-- Thang Amber đi từ sáng (`chart-1`) tới đậm (`chart-5`). Đã chạy validator bảng màu (skill dataviz): các bậc liền nhau quá giống nhau (ΔE 8.5 giữa `chart-4` và `chart-5`, dưới ngưỡng 15 ngay cả với mắt thường), và `chart-1`, `chart-2` dưới 3:1 trên nền trắng. Vì vậy:
-  - **Mọi biểu đồ chỉ một chuỗi số liệu, màu `chart-4`** (đạt 3:1 trên nền card sáng và tối). Không dùng cột chồng hay nhiều đường phân biệt bằng các bậc amber.
+- Thang màu thương hiệu: sáng `chart-1` … `chart-5` là bậc 300 … 700, tối đảo lại (700 … 300) để `chart-4` luôn là bậc đạt 3:1. Với thang Amber cũ đã chạy validator bảng màu (skill dataviz): các bậc liền nhau quá giống nhau (ΔE 8.5 giữa `chart-4` và `chart-5`, dưới ngưỡng 15 ngay cả với mắt thường), và `chart-1`, `chart-2` dưới 3:1 trên nền trắng. Vì vậy:
+  - **Mọi biểu đồ chỉ một chuỗi số liệu, màu `chart-4`** (đạt 3:1 trên nền card sáng và tối). Không dùng cột chồng hay nhiều đường phân biệt bằng các bậc của cùng một màu.
   - Cần so nhiều nhóm thì đặt nhóm trên trục (mỗi cột một nhóm) hoặc tách thành nhiều biểu đồ nhỏ.
   - Không tô màu theo đạt/chưa đạt trên biểu đồ (màu trạng thái để dành cho Badge kèm chữ); mốc 70% thể hiện bằng đường tham chiếu.
   - Biểu đồ một chuỗi không cần chú giải: tiêu đề mục nói nó là gì. Luôn có tooltip khi rê chuột/chạm và bảng hoặc danh sách số liệu đi kèm.
@@ -293,7 +302,7 @@ Ký hiệu A/B/C/D: ô tròn `size-6 rounded-full border text-xs font-medium`, �
 
 ## 10. Accessibility
 
-- Tương phản đạt WCAG AA ở cả sáng và tối (xem lưu ý amber ở mục 2).
+- Tương phản đạt WCAG AA ở cả sáng và tối (xem bậc màu thương hiệu ở mục 2).
 - Mọi phần tử tương tác dùng được bằng bàn phím, có focus ring của preset (`ring-3 ring-ring/30`); không xoá `outline` mà không thay bằng ring.
 - Nút chỉ có icon phải có `aria-label`. Trạng thái bật/tắt dùng thuộc tính của Radix (`data-state`, `aria-pressed`), không tự đặt.
 - Ngôn ngữ: đoạn tiếng Anh có `lang="en"`.

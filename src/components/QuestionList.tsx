@@ -115,7 +115,7 @@ export function QuestionList({
             <Legend className={CELL.todo}>Chưa làm {counts.todo}</Legend>
             <Legend className={CELL.correct}>Đúng {counts.correct}</Legend>
             <Legend className={CELL.wrong}>Sai {counts.wrong}</Legend>
-            <Legend className="border-border ring-2 ring-primary">Đang xem</Legend>
+            <Legend className="border-border ring-2 ring-foreground">Đang xem</Legend>
           </ul>
           <ToggleGroup
             type="single"
@@ -182,7 +182,7 @@ export function QuestionList({
                         "flex h-8 items-center justify-center rounded-lg border text-xs font-medium tabular-nums transition-colors outline-none",
                         "focus-visible:border-ring focus-visible:ring-3 focus-visible:ring-ring/30",
                         CELL[s],
-                        current && "ring-2 ring-primary ring-offset-2 ring-offset-popover focus-visible:ring-primary",
+                        current && "ring-2 ring-foreground ring-offset-2 ring-offset-popover focus-visible:ring-foreground",
                       )}
                     >
                       {i + 1}
