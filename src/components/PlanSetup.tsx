@@ -1,7 +1,7 @@
 "use client";
 
 import { useId, useState } from "react";
-import { Route } from "kubai-icons-react";
+import { Route } from "lucide-react";
 import { writeJSON } from "@/lib/kv.ts";
 import { useNow } from "@/lib/storage.ts";
 import { DAILY_QUESTIONS, planKey, startOfDay, type PlanLevel, type PlanMinutes, type PlanSettings } from "@/lib/plan.ts";

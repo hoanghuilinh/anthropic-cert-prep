@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { useMemo } from "react";
-import { Bookmark } from "kubai-icons-react";
+import { Bookmark, BookmarkCheck } from "lucide-react";
 import { GLOSSARY, confusablesOf, type GlossaryTerm } from "@/data/glossary.ts";
 import { useStoredState } from "@/lib/storage.ts";
 import { WEAK_KEY, asTermIds, toggleId } from "@/lib/terms.ts";
@@ -32,7 +32,7 @@ export function WeakToggle({ active, onToggle, className }: { active: boolean; o
           aria-pressed={active}
           onClick={onToggle}
         >
-          <Bookmark trigger="parent" active={active} data-icon="inline-start" aria-hidden />
+          {active ? <BookmarkCheck data-icon="inline-start" aria-hidden /> : <Bookmark data-icon="inline-start" aria-hidden />}
           Chưa nắm
         </Button>
       </TooltipTrigger>

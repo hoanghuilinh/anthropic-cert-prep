@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { useEffect, useMemo, useState } from "react";
-import { ChevronDown, ExternalLink, Layers, Search } from "kubai-icons-react";
+import { ChevronDown, ExternalLink, Layers, Search } from "lucide-react";
 import { EXTENDED_LABEL, GLOSSARY, type GlossaryTerm } from "@/data/glossary.ts";
 import { useStoredState } from "@/lib/storage.ts";
 import { SORTED_TERMS, WEAK_FILTER, fold } from "@/lib/terms.ts";
@@ -124,7 +124,7 @@ export function Glossary({ cert }: { cert: Cert }) {
       >
         <Button variant="outline" asChild>
           <Link href={`/flashcards/${slug}`}>
-            <Layers trigger="parent" data-icon="inline-start" aria-hidden />
+            <Layers data-icon="inline-start" aria-hidden />
             Học bằng flashcard
           </Link>
         </Button>
@@ -285,7 +285,7 @@ function TermCard({
           {t.sources.map((s) => (
             <a key={s.url} href={s.url} target="_blank" rel="noreferrer" className={`inline-flex items-center gap-1 ${link}`}>
               {s.title}
-              <ExternalLink trigger="parent" className="size-3 shrink-0" aria-hidden />
+              <ExternalLink className="size-3 shrink-0" aria-hidden />
             </a>
           ))}
         </div>
@@ -318,7 +318,7 @@ function TermCard({
               <CollapsibleTrigger asChild>
                 <Button variant="ghost" size="xs" className="-ml-2 self-start text-muted-foreground">
                   Ví dụ và nguồn
-                  <ChevronDown trigger="parent"
+                  <ChevronDown
                     data-icon="inline-end"
                     className="transition-transform in-data-[state=open]:rotate-180"
                     aria-hidden

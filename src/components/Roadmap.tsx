@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { CalendarDays, ChevronDown, ChevronRight, CircleCheck, Sliders } from "kubai-icons-react";
+import { CalendarDays, ChevronDown, ChevronRight, CircleCheck, Settings2 } from "lucide-react";
 import { DAILY_QUESTIONS, formatDate, type Plan, type PlanStep } from "@/lib/plan.ts";
 import type { Cert, QuestionMeta } from "@/lib/types.ts";
 import { setPlanTrail } from "@/lib/planTrail.ts";
@@ -128,7 +128,7 @@ function Summary({ plan, settings, code }: { plan: Plan; settings: NonNullable<R
           initial={settings}
           trigger={
             <Button variant="outline" size="sm">
-              <Sliders trigger="parent" data-icon="inline-start" aria-hidden />
+              <Settings2 data-icon="inline-start" aria-hidden />
               Đổi thiết lập
             </Button>
           }
@@ -154,7 +154,7 @@ function Summary({ plan, settings, code }: { plan: Plan; settings: NonNullable<R
                 onClick={() => setPlanTrail({ cert: code.toLowerCase(), step: plan.current!.title, task: plan.nextTask!.label })}
               >
                 Tiếp tục
-                <ChevronRight trigger="parent" data-icon="inline-end" aria-hidden />
+                <ChevronRight data-icon="inline-end" aria-hidden />
               </Link>
             </Button>
           </div>
@@ -199,7 +199,7 @@ function StepRow({ cert, step, number, current, last }: { cert: string; step: Pl
               {step.due !== undefined && !step.done && ` · dự kiến xong ${formatDate(step.due)}`}
             </span>
           </span>
-          <ChevronDown trigger="parent" className="mt-0.5 size-4 shrink-0 text-muted-foreground transition-transform group-data-[state=open]:rotate-180" aria-hidden />
+          <ChevronDown className="mt-0.5 size-4 shrink-0 text-muted-foreground transition-transform group-data-[state=open]:rotate-180" aria-hidden />
         </CollapsibleTrigger>
         <CollapsibleContent>
           <ul className="m-0 flex list-none flex-col gap-2 p-0">
@@ -209,7 +209,7 @@ function StepRow({ cert, step, number, current, last }: { cert: string; step: Pl
                 <li key={t.key} className="flex flex-wrap items-center justify-between gap-2 rounded-xl border p-3">
                   <span className="flex min-w-0 items-start gap-2 text-sm">
                     {t.done ? (
-                      <CircleCheck className="mt-0.5 size-4 shrink-0 text-success" aria-label="Xong" aria-hidden={false} />
+                      <CircleCheck className="mt-0.5 size-4 shrink-0 text-success" aria-label="Xong" />
                     ) : (
                       <span aria-hidden className="mt-0.5 size-4 shrink-0 rounded-full border" />
                     )}

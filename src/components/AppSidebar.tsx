@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
-import { CircleCheck, ArrowUpDown } from "kubai-icons-react";
+import { Check, ChevronsUpDown } from "lucide-react";
 import { CERTS, certSlug } from "@/data/certs.ts";
 import { NAV, navHref, parsePath, type NavItem } from "@/lib/nav.ts";
 import { Badge } from "@/components/ui/badge.tsx";
@@ -55,7 +55,7 @@ function CertSwitcher({ section, cert }: { section: string; cert: string }) {
                     {current.level} · {current.tier}
                   </span>
                 </span>
-                <ArrowUpDown trigger="parent" className="ml-auto text-muted-foreground" aria-hidden />
+                <ChevronsUpDown className="ml-auto text-muted-foreground" aria-hidden />
               </SidebarMenuButton>
             </DropdownMenuTrigger>
           </TooltipTrigger>
@@ -88,7 +88,7 @@ function CertSwitcher({ section, cert }: { section: string; cert: string }) {
                   {soon ? (
                     <Badge variant="outline">Sắp có</Badge>
                   ) : slug === cert ? (
-                    <CircleCheck trigger="parent" className="text-foreground" aria-label="Đang chọn" aria-hidden={false} />
+                    <Check className="text-foreground" aria-label="Đang chọn" />
                   ) : null}
                 </DropdownMenuItem>
               );
@@ -113,9 +113,9 @@ function NavLink({ item, cert, active, due }: { item: NavItem; cert: string; act
   return (
     <SidebarMenuItem>
       <SidebarMenuButton asChild isActive={active} tooltip={due ? `${item.label} (${due} ${unit} đến hạn)` : item.label} className={activeItem}>
-        <Link href={navHref(item, cert)} aria-current={active ? "page" : undefined} onClick={() => setOpenMobile(false)} className="no-underline" data-kubai-trigger>
+        <Link href={navHref(item, cert)} aria-current={active ? "page" : undefined} onClick={() => setOpenMobile(false)} className="no-underline">
           <span className="relative flex">
-            <item.icon trigger="parent" aria-hidden />
+            <item.icon aria-hidden />
             {/* Thanh bên thu gọn: huy hiệu số bị ẩn, thay bằng chấm nhỏ trên icon. */}
             {!!due && (
               <span aria-hidden className="absolute -top-1 -right-1 hidden size-2 rounded-full bg-primary group-data-[collapsible=icon]:block" />
