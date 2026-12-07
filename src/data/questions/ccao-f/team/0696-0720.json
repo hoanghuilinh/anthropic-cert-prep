@@ -651,11 +651,13 @@
     "original": {
       "n": 705,
       "explanationEn": "How deeply you review work depends on what the work will be used for, not on whether someone has already read it. One quick read was enough when the note was only a starting point for a team discussion. The audience was internal, mistakes could be corrected during the meeting, and nothing depended on any single date. Sending the same note to a supplier as the basis for a penalty claim changes three things. The reader is outside the cooperative, the note cannot be taken back after it is sent, and a wrong count or date could weaken the claim and harm the relationship with the supplier. Any one of these changes is enough to require a full check.\n\nA full check means comparing each specific item with the source. Claude writes in the same confident tone whether a detail is right or wrong, and with counts and dates, an error is hard to see by reading alone. Anthropic's guidance says not to treat Claude as a single source of truth: Claude is providing incorrect or misleading responses. The analyst has the delivery records, so she can confirm each of the 11 late deliveries and correct anything that does not match before the director sends the note.\n\nThe other approaches leave the figures unverified. The Monday meeting used the note to start a conversation, and nobody compared it with the records, so that meeting is not a review for the new purpose. A formal rewrite helps an external reader, but it changes only tone and layout. A line that discloses AI use can be appropriate, but asking the supplier to find the errors gives the checking to the other party in a dispute. A good statement about AI use says what the human reviewed and who is responsible for the result, as described in Writing an AI diligence statement. The cooperative remains accountable for every figure in a claim it sends.",
-      "notes": []
+      "notes": [
+        "2026-12-07: đổi phân loại từ Output Quality / fitness-for-purpose sang Output Quality / review-depth (mục đích dùng đổi thì phải rà lại kỹ hơn); không đổi đề, đáp án."
+      ]
     },
     "cert": "CCAO-F",
     "domain": "output-quality",
-    "skill": "fitness-for-purpose",
+    "skill": "review-depth",
     "type": "single",
     "stem": {
       "en": "A category analyst at a grocery cooperative asked Claude to summarize three months of uploaded delivery records into a note on late deliveries. The note lists 11 late deliveries, with dates, for one supplier. She read it once, and her team used it to start Monday's discussion. The purchasing director now wants to send the same note to that supplier to support a penalty claim under the supply contract. Which action should the analyst take before the note goes to the supplier?",
@@ -698,7 +700,7 @@
     ],
     "tip": "Đề có \"đầu ra đọc qua cho nội bộ, giờ dùng cho mục đích hệ quả lớn\" thì chọn \"rà soát lại đầy đủ theo nguồn\".",
     "asks": "Mức rà soát theo mục đích sử dụng.",
-    "lessonRef": "ai-fluency/four-ds",
+    "lessonRef": "responsible-use/human-oversight",
     "trapTags": [
       "partial-fix",
       "remove-human-review"

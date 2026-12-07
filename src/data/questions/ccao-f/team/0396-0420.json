@@ -591,11 +591,13 @@
     "original": {
       "n": 404,
       "explanationEn": "Correct options:\n\nClaude can organize interview records and flag inconsistencies in them, while qualified investigators interpret the facts\n\nThe slow part of the process is organizing interview records, which Claude can speed up considerably. Flagging inconsistencies between accounts also helps investigators see where to focus.\n\nInterpreting disputed and incomplete evidence requires professional judgment, context, and an understanding of the people involved. Qualified investigators keep that role.\n\nThis integrates Claude into the existing workflow where it adds value, without changing who is responsible for findings. Investigators should still check Claude's summaries against the original records.\n\nAuthorized decision-makers keep final responsibility and apply policy, fairness, and due-process safeguards\n\nDisciplinary decisions affect people's employment and reputations, so authorized decision-makers must keep final responsibility. That accountability cannot move to an AI system.\n\nPolicy, fairness, and due-process safeguards protect employees during investigations. They apply regardless of how evidence was organized, and a faster process must not weaken them.\n\nTogether with Claude's support on organizing records, this gives a faster investigation that remains fair and accountable. Each decision can then be explained and, where needed, appealed.\n\nIncorrect options:\n\nClaude should make the final disciplinary decision, since a consistent automated process removes subjective judgment - Consistency does not make an automated decision fair or accurate, especially with incomplete and disputed evidence. Disciplinary outcomes need accountable human judgment.\n\nUse Claude to prepare and organize, and keep decisions with authorized people. Disputed evidence makes automated outcomes especially risky for the employees involved. People must own these outcomes.\n\nThe workflow is acceptable if employees are told in advance that an AI system will decide each outcome - Telling employees that AI decides their outcome does not make the design appropriate. Transparency about a flawed process does not fix the process.\n\nKeep decisions with accountable people, and be transparent about how Claude assists them. Disclosure does not make an inappropriate delegation acceptable or remove the need for accountable judgment.\n\nInvestigators should upload every available record about the employees, since more sensitive data always improves decisions - More sensitive data does not improve decisions and increases privacy risk. Records unrelated to the investigation should not be uploaded at all.\n\nUse only the records the investigation needs, handled under the organization's data rules. Data minimization also limits the harm if the investigation file is later shared or disclosed.\n\nReferences:\n\nAnthropic: Usage Policy\n\nClaude Academy: The 4 Ds of AI Fluency, Behavioral Indicators\n\nClaude Help Center: Who can view my conversations when I input sensitive data?",
-      "notes": []
+      "notes": [
+        "2026-12-07: đổi phân loại từ Responsible Use and Governance / data-protection sang Responsible Use and Governance / use-case-appropriateness (việc giao AI phần nào trong điều tra kỷ luật, không phải xử lý dữ liệu); không đổi đề, đáp án."
+      ]
     },
     "cert": "CCAO-F",
     "domain": "responsible-governance",
-    "skill": "data-protection",
+    "skill": "use-case-appropriateness",
     "type": "multi",
     "stem": {
       "en": "An organization wants to use Claude in workplace investigations that may lead to disciplinary action. The evidence is often incomplete, disputed, and highly sensitive, and the current process is slow because investigators spend days organizing interview records.\n\nWhich two design conclusions are MOST appropriate? (Select two)",
@@ -972,11 +974,13 @@
     "original": {
       "n": 409,
       "explanationEn": "Escalating to a person (passing the problem to someone with more knowledge or authority) is useful only if that person can act on what they receive. A good handoff has five parts: the goal in one sentence, what was already tried and what the result was, the material (the prompts, the output, and the source document), the constraint that matters (in this case the Thursday print date), and the request, which is a decision, a correction, or a second opinion. People most often leave out the request. It is the part that tells the reviewer what to do and when the review is finished.\n\nThe manager can send the draft together with the financing agreement and the prompts, name the late-fee paragraph, give the print date, and ask for approval or corrections. This covers all five parts. It also matches what review means in professional work: a named person who has the source checks specific statements against it. The finance director negotiated the agreement, so the director can answer a clear question about one paragraph quickly and correctly. The manager still owns the leaflet. The handoff is how she gets the judgment that she cannot supply herself.\n\nEach of the other handoffs leaves out something the director needs. Asking the director to read the leaflet as a patient would is a real technique for testing clarity. However, the open question is whether the leaflet is accurate against a contract, and a reader without the source or the specific doubt is likely to approve text that reads well. Asking Claude which statements it is least sure about does not help. Claude writes with the same confident tone whether a statement is right or wrong, and its description of its own certainty is not a reliable signal. Anthropic advises users not to treat Claude as a single source of truth. Sending every draft version adds reading time and gives some history. However, a request for general comments does not tell the director which paragraph matters or what decision is needed before Thursday.\n\nFurther reading: Claude is providing incorrect or misleading responses. What's going on? and Writing an AI diligence statement, which describes recording what a person reviewed, what they changed, and who is responsible for the final output.",
-      "notes": []
+      "notes": [
+        "2026-12-07: đổi phân loại từ Workflow Design / repeatable-workflows sang Output Quality / review-depth (chuyển bản nháp cho người có chuyên môn duyệt); không đổi đề, đáp án."
+      ]
     },
     "cert": "CCAO-F",
-    "domain": "workflow-design",
-    "skill": "repeatable-workflows",
+    "domain": "output-quality",
+    "skill": "review-depth",
     "type": "single",
     "stem": {
       "en": "An office manager at a dental practice group used Claude to draft a patient leaflet about a new payment plan, working from the lender's financing agreement. After four rounds of revision, she still cannot tell whether the late-fee paragraph matches the agreement. The leaflet goes to the printer on Thursday. She has decided to ask the group's finance director, who negotiated the agreement, to review it. Which handoff is most likely to get her a clear answer before Thursday?",
@@ -1019,7 +1023,7 @@
     ],
     "tip": "Đề có \"chuyển cho chuyên gia xem\" thì chọn \"gửi đủ tài liệu, chỉ rõ điểm nghi ngờ, hạn chót và việc cần làm\".",
     "asks": "Bàn giao vấn đề cho người có chuyên môn một cách hiệu quả.",
-    "lessonRef": "ai-fluency/delegation",
+    "lessonRef": "responsible-use/human-oversight",
     "trapTags": [
       "ai-self-check",
       "partial-fix"

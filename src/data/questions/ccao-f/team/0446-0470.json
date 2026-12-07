@@ -1687,11 +1687,13 @@
     "original": {
       "n": 469,
       "explanationEn": "Correct options:\n\nConfirm the effective date and the new requirements in the institution's current official policy materials\n\nTwo secondary articles disagree on the effective date, so neither can settle the question. The institution's current official policy materials are the authoritative source for both the date and the requirements.\n\nStudents will act on this guidance, for example by deciding when to apply or what to submit. A wrong date could cause real harm, so confirming it against the official source is essential.\n\nResearch helped gather the material quickly, but the final check for a consequential fact should be against the primary source.\n\nCheck the other consequential claims against an authoritative source, and note any uncertainty that remains\n\nThe date conflict shows that the secondary sources are not fully reliable, so other consequential claims may also be wrong. Checking them against an authoritative source catches errors that have not yet surfaced as conflicts.\n\nNoting any remaining uncertainty tells students which points are confirmed and which they should check with the admissions office. That is more useful than guidance that appears certain but is not.\n\nTogether with confirming the date in official materials, this makes the guidance reliable enough to share.\n\nIncorrect options:\n\nRely on the most detailed secondary article, since a longer and more thorough explanation is more likely to describe the new requirements accurately - Length and detail do not make an article accurate. The most detailed article may be one of the two with the wrong date, and secondary sources can repeat each other's errors.\n\nUse the institution's official materials as the authority. Secondary articles can help explain the policy but should not decide the facts.\n\nShare the draft as written, since Research has already supplied citations and a well-organized synthesis of the policy changes - Citations show where claims came from, not whether those sources are right. Here, two cited sources disagree, which shows the synthesis needs checking.\n\nA polished draft can still contain a wrong date. Validate consequential claims against official materials before students rely on the guidance. Conflicting sources are a signal to check, not to publish.\n\nAsk Claude to state the uncertain claims more definitively, so that students get clearer guidance - Stating uncertain claims more definitively makes the guidance sound clearer while hiding the risk that it is wrong. Students would have no reason to double-check.\n\nResolve uncertainty by checking authoritative sources, and state what remains uncertain plainly. Clarity should come from accuracy, not wording. Students deserve to know what is confirmed.\n\nReferences:\n\nClaude Help Center: Use research on Claude\n\nClaude Platform documentation: Citations\n\nClaude Help Center: Claude is providing incorrect or misleading responses. What's going on?",
-      "notes": []
+      "notes": [
+        "2026-12-07: đổi phân loại từ Capability Selection / capability-selection sang Output Quality / hallucination-verification (kiểm chứng kết quả Research khi nguồn mâu thuẫn); không đổi đề, đáp án."
+      ]
     },
     "cert": "CCAO-F",
-    "domain": "capability-selection",
-    "skill": "capability-selection",
+    "domain": "output-quality",
+    "skill": "hallucination-verification",
     "type": "multi",
     "stem": {
       "en": "An educator uses Claude Research to prepare guidance for students on an admissions policy that changed this month. The draft cites several secondary articles, and two of them give different effective dates for the new requirements.\n\nWhich two validation actions are MOST appropriate before sharing the guidance? (Select two)",
@@ -1745,7 +1747,7 @@
     ],
     "tip": "Đề có \"nguồn thứ cấp mâu thuẫn trong kết quả Research\" thì chọn \"xác nhận ở nguồn chính thức\" và \"kiểm các nhận định khác, ghi điểm chưa chắc\".",
     "asks": "Kiểm chứng kết quả Research khi nguồn mâu thuẫn.",
-    "lessonRef": "features/research-vs-web-search",
+    "lessonRef": "reliability/verify-against-source",
     "trapTags": [
       "ai-self-check",
       "plausible-but-unrelated"

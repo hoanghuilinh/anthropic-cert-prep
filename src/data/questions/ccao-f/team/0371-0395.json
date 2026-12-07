@@ -1125,11 +1125,13 @@
     "original": {
       "n": 387,
       "explanationEn": "A deliverable built with Claude passes through several stages: requirements, research, data analysis, and then the written plan. Each stage adds material, and the plan is usually drafted from the most recent material, which is the research and the computed figures. The requirements were written at the start, so they are the easiest part to lose. A plan can be accurate in every figure and still fail because it does not answer one of the things the requester asked for.\n\nA finished draft should be checked against more than one reference. The analyst has already checked it against the source material: she confirmed each figure against the code-executed analysis and opened each source that Research cited. She has not yet checked it against the requirements. The table of seven requirements from the finance director's memo is the right tool for that check. When Claude lists the plan section that answers each requirement, the result is a short table that she can read row by row. A row with no section, or with a section that answers the requirement only in part, shows her where to add content. She still reads the sections herself, because she is the person responsible for the plan.\n\nAsking Claude a general question such as \"is this plan complete?\" is different. The answer is a single judgment, and there is nothing behind it that she can inspect. Claude can also give a confident \"yes\" about its own draft. The list organized by requirement is useful because it turns the same question into seven small claims that a person can confirm or reject.\n\nSending the plan because the figures and citations were verified mixes up accuracy with completeness. Code execution makes the numbers computed and traceable, and cited sources make the research possible to check, but neither one shows that the plan covers every requirement. Changing to a more capable model or a higher effort level also does not help, because the possible problem is a missing requirement, not weak reasoning. Regenerating the plan would also mean checking the new draft's figures and sources again, with one day left.",
-      "notes": []
+      "notes": [
+        "2026-12-07: đổi phân loại từ Workflow Design / end-to-end-workflows sang Output Quality / fitness-for-purpose (đối chiếu bản cuối với yêu cầu trước khi gửi); không đổi đề, đáp án."
+      ]
     },
     "cert": "CCAO-F",
-    "domain": "workflow-design",
-    "skill": "end-to-end-workflows",
+    "domain": "output-quality",
+    "skill": "fitness-for-purpose",
     "type": "single",
     "stem": {
       "en": "A procurement analyst at a hotel group is finishing a plan to move four hotels to one linen supplier. Three weeks ago, Claude turned the finance director's memo into a table of seven requirements. Claude then drafted the plan from Research results and code-executed analysis of 12 months of invoices. She has confirmed each figure and opened each cited source. The plan is due tomorrow. Which action should the analyst take before sending the plan?",
@@ -1172,7 +1174,7 @@
     ],
     "tip": "Đề có \"số liệu và nguồn đã kiểm, sắp nộp\" thì chọn \"đối chiếu với từng yêu cầu ban đầu\".",
     "asks": "Kiểm bản cuối với yêu cầu, không chỉ với nguồn.",
-    "lessonRef": "ai-fluency/four-ds",
+    "lessonRef": "reliability/fitness-for-purpose",
     "trapTags": [
       "ai-self-check",
       "partial-fix"

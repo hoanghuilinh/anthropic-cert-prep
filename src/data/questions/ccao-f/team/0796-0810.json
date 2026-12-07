@@ -840,11 +840,13 @@
     "original": {
       "n": 807,
       "explanationEn": "Correct option:\n\nA quick, proportionate check of the actions, owners, and dates against the notes before relying on the list\n\nThis is a low-risk task: the associate's own notes, used personally, with no external or high-impact decision involved. Heavy review would cost more than the task is worth.\n\nSome review is still needed, because reformatting can drop an action, assign the wrong owner, or change a date. A quick check against the notes catches those errors in a minute or two.\n\nMatching the depth of review to the risk is the core principle. Here, a proportionate check before relying on the list is enough.\n\nIncorrect options:\n\nSend the action list to every attendee as soon as Claude produces it, so that follow-up starts before the associate has reviewed it - Sending the list to every attendee before review turns a personal task into a shared one and spreads any errors to everyone. Attendees may act on a wrong owner or date.\n\nCheck the list first. If the associate later decides to share it, it should be a reviewed version.\n\nNo review, since reformatting notes cannot drop actions, change owners, or alter dates that were already in the source notes - Reformatting can drop actions, swap owners, or misread dates, especially when notes are informal. A low-risk task still benefits from a quick check.\n\nProportionate review is light, not absent. A short comparison with the notes catches the most likely errors. Light review is still review. Small errors still mislead follow-up.\n\nFormal sign-off from legal, security, and senior leadership before the associate reads or uses the action list - Formal sign-off from legal, security, and leadership is far beyond what a personal action list needs. It would waste senior time and delay simple follow-up.\n\nMatch review to risk. A quick check by the associate is the right level for this task. Overreview has real costs too.\n\nReferences:\n\nClaude Academy: The 4 Ds of AI Fluency, Behavioral Indicators\n\nClaude Help Center: Claude is providing incorrect or misleading responses. What's going on?\n\nClaude Platform documentation: Prompting best practices",
-      "notes": []
+      "notes": [
+        "2026-12-07: đổi phân loại từ Output Quality / fitness-for-purpose sang Output Quality / review-depth (chọn mức rà soát tương xứng); không đổi đề, đáp án."
+      ]
     },
     "cert": "CCAO-F",
     "domain": "output-quality",
-    "skill": "fitness-for-purpose",
+    "skill": "review-depth",
     "type": "single",
     "stem": {
       "en": "An associate asks Claude to turn their own meeting notes into an action list of tasks, owners, and due dates. The associate will use the list personally to follow up, and nothing in it involves an external or high-impact decision.\n\nWhat level of human review is appropriate?",
@@ -887,7 +889,7 @@
     ],
     "tip": "Đề có \"việc cá nhân, rủi ro thấp\" thì chọn \"kiểm nhanh, tương xứng\".",
     "asks": "Mức rà soát tương xứng với rủi ro.",
-    "lessonRef": "ai-fluency/four-ds",
+    "lessonRef": "responsible-use/human-oversight",
     "trapTags": [
       "excessive-review",
       "remove-human-review"
