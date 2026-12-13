@@ -13,7 +13,7 @@ Website miễn phí giúp người Việt luyện thi các chứng chỉ Claude 
 
 Người dùng là người Việt (Linh). **Luôn trả lời bằng tiếng Việt**, giọng tự nhiên, giữ thuật ngữ tiếng Anh (Project, Skill, prompt, connector...). Tóm tắt ngắn sau mỗi lượt: đã làm gì, commit nào, đã push chưa, có gì cần người dùng quyết định.
 
-Linh làm ở **hai máy** (máy công ty, máy nhà): luôn `git pull` trước khi làm, commit và push khi xong từng phần.
+Linh làm chính trên **phiên Claude Code cloud** (từ 2026-12-13, để mọi máy thấy cùng một hội thoại); việc đi theo nhánh `claude/...` và PR vào `main` như mục "Commit và push". Khi sửa trực tiếp trên máy (máy công ty, máy nhà): `git pull` trước khi làm, commit và push khi xong từng phần.
 
 ## Stack
 
@@ -76,7 +76,7 @@ npm run audit:vi                  # đo bản tiếng Việt có làm lộ đáp
 ## Commit và push
 
 - Làm trên `main`, commit nhỏ theo từng phần (mỗi lô câu hỏi một commit), push ngay sau khi build sạch.
-- Phiên cloud làm trên nhánh `claude/...` rồi mở PR: **Linh đã cho phép tự merge PR, không cần hỏi.** Khi lint, validate, build sạch và kiểm tra trên PR qua thì tự merge (squash), rồi báo lại. Linh chỉ cần duyệt nội dung, không cần duyệt việc merge.
+- Phiên cloud làm trên nhánh `claude/...` rồi mở PR: **Linh đã cho phép tự merge PR, không cần hỏi.** Khi lint, validate, build sạch và kiểm tra trên PR qua thì tự merge (squash), rồi báo lại. Repo đã bật "Automatically delete head branches" nên nhánh tự xoá sau khi merge; phiên cloud không xoá được nhánh trên GitHub (proxy chặn), không cần thử. Linh chỉ cần duyệt nội dung, không cần duyệt việc merge.
   - Mỗi lệnh `gh api` chạy riêng một lần gọi, không ghép bằng `&&` với lệnh khác: quy tắc quyền chỉ khớp lệnh đơn, lệnh ghép bị hệ thống tự kiểm duyệt chặn.
   - Chuyển PR nháp sang sẵn sàng: `gh api -X POST repos/hoanghuilinh/anthropic-cert-prep/pulls/<số>/ccr/ready_for_review --jq .draft`. Merge: `gh api -X PUT repos/hoanghuilinh/anthropic-cert-prep/pulls/<số>/merge -f merge_method=squash ...`. Cả hai đã được cho phép trong `.claude/settings.json`.
   - Không push thẳng vào `main` khi có quy tắc nhánh của phiên; đi qua PR rồi merge như trên. Thiếu quyền cho một lệnh cần thiết thì thêm quy tắc hẹp vào `.claude/settings.json` (đúng repo, đúng lệnh) trong cùng PR.
