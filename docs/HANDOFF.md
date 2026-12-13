@@ -1,6 +1,6 @@
-# Bàn giao (cập nhật 2026-12-07)
+# Bàn giao (cập nhật 2026-12-13)
 
-Dành cho một phiên Claude Code mới (máy khác hoặc tài khoản khác), không có bộ nhớ hay hội thoại trước. Đọc `CLAUDE.md` trước, rồi file này. Mọi thứ cần biết đều nằm trong repo; không phụ thuộc vào bộ nhớ (memory) của phiên cũ.
+Dành cho một phiên Claude Code mới (máy khác hoặc tài khoản khác), không có bộ nhớ hay hội thoại trước. Đọc `CLAUDE.md` trước, rồi file này. Mọi thứ cần biết đều nằm trong repo; không phụ thuộc vào bộ nhớ (memory) của phiên cũ. Từ 2026-12-13 Linh đã xoá các hội thoại cũ và dọn các nhánh `claude/...` đã gộp; mọi PR từ #1 tới #46 đã gộp vào `main` (trừ #43, bản thử Kubai Icons, đóng không gộp).
 
 ## 1. Trạng thái hiện tại
 
@@ -26,6 +26,13 @@ Dành cho một phiên Claude Code mới (máy khác hoặc tài khoản khác),
 - Dữ liệu thô: `data/source/ccao-f-810.json` (810 câu team) và `data/source/ccao-f-extra-118.json` (118 câu sưu tầm).
 - Bốn chứng chỉ còn lại (CCAR-F, CCAR-P, CCDV-F, CCDV-P) đang để "Sắp có".
 - **Giao diện (2026-12-06):** toàn bộ trang đã làm lại bằng shadcn/ui + Tailwind (preset `b1HXwyDE8`, icon Lucide, chế độ tối). Quy tắc bắt buộc ở `docs/ui-rules.md`; không còn `legacy.css`. Đã gộp vào `main`.
+
+## 1a00. Phiên 2026-12-07 (tiếp): màu thương hiệu theo chứng chỉ (PR #46)
+
+- Bỏ màu Amber của preset. `primary`, `chart-*`, `sidebar-primary`, `cert` lấy từ họ màu Tailwind của chứng chỉ đang học, trùng màu huy hiệu: CCAO-F `emerald`, CCDV-F `sky`, CCDV-P `indigo`, CCAR-F `purple`, CCAR-P `rose`. Sáng: `primary` bậc 700 chữ trắng; tối: bậc 400 chữ bậc 950.
+- Cách làm: `data-cert` trên `<html>` (script `certThemeScript` trong `layout.tsx` chạy trước khi trang hiện, `AppShell` cập nhật khi chuyển trang), mỗi chứng chỉ một khối `--brand-*` trong `globals.css`.
+- Ô đáp án đang chọn và ô câu đang xem trong danh sách câu dùng màu trung tính, để "đang chọn" không bị nhầm với Đúng / Sai (emerald gần `success`, rose gần `destructive`).
+- Quy tắc đầy đủ: `docs/ui-rules.md` mục 2. Thêm chứng chỉ mới thì tránh họ xanh lá và đỏ.
 
 ## 1a0. Phiên 2026-12-07: đã thử Kubai Icons, không dùng
 
