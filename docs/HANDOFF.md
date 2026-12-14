@@ -1,6 +1,6 @@
-# Bàn giao (cập nhật 2026-12-13)
+# Bàn giao (cập nhật 2026-12-14)
 
-Dành cho một phiên Claude Code mới (máy khác hoặc tài khoản khác), không có bộ nhớ hay hội thoại trước. Đọc `CLAUDE.md` trước, rồi file này. Mọi thứ cần biết đều nằm trong repo; không phụ thuộc vào bộ nhớ (memory) của phiên cũ. Từ 2026-12-13 Linh đã xoá các hội thoại cũ và dọn các nhánh `claude/...` đã gộp; mọi PR từ #1 tới #46 đã gộp vào `main` (trừ #43, bản thử Kubai Icons, đóng không gộp).
+Dành cho một phiên Claude Code mới (máy khác hoặc tài khoản khác), không có bộ nhớ hay hội thoại trước. Đọc `CLAUDE.md` trước, rồi file này. Mọi thứ cần biết đều nằm trong repo; không phụ thuộc vào bộ nhớ (memory) của phiên cũ. Từ 2026-12-13 Linh đã xoá các hội thoại cũ và dọn các nhánh `claude/...` đã gộp; mọi PR từ #1 tới #49 đã gộp vào `main` (trừ #43, bản thử Kubai Icons, đóng không gộp). Ngày 2026-12-14: không còn PR mở, không còn nhánh nào ngoài `main`, không có việc dở dang; Linh chuyển sang tài khoản Claude khác để làm tiếp.
 
 ## 1. Trạng thái hiện tại
 
@@ -229,11 +229,11 @@ npx next start -p 3100            # chạy bản build để thử trên trình 
 ## 8. PROMPT để dán vào phiên Claude Code mới
 
 ```
-Đây là dự án anthropic-cert-prep: web miễn phí luyện thi chứng chỉ Claude cho người Việt (Next.js 16 + TypeScript, deploy Vercel tự động khi push main). Repo: https://github.com/hoanghuilinh/anthropic-cert-prep. Hãy luôn trả lời bằng tiếng Việt, giữ thuật ngữ tiếng Anh.
+Đây là dự án anthropic-cert-prep: web miễn phí luyện thi chứng chỉ Claude cho người Việt (Next.js 16 + TypeScript + shadcn/ui, đồng bộ tiến độ qua Supabase, deploy Vercel tự động khi có commit vào main). Repo: https://github.com/hoanghuilinh/anthropic-cert-prep. Hãy luôn trả lời bằng tiếng Việt, giữ thuật ngữ tiếng Anh. Tôi vừa chuyển sang tài khoản Claude mới; phiên trước không còn, mọi thông tin nằm trong repo.
 
-Bắt đầu bằng: git pull. Sau đó đọc CLAUDE.md và docs/HANDOFF.md (đặc biệt mục 3 "Quyết định đã chốt", mục 4 "Việc chưa làm, cần kiểm tra" và mục 5 "Đề xuất").
+Bắt đầu: đọc CLAUDE.md, docs/HANDOFF.md (mục 3 "Quyết định đã chốt", mục 4 "Việc chưa làm, cần kiểm tra", mục 5 "Đề xuất") và docs/ui-rules.md nếu đụng tới giao diện. Chạy git pull nếu làm trên máy. Sau đó tóm tắt cho tôi trạng thái hiện tại và đề xuất 3 việc nên làm tiếp, rồi chờ tôi chọn.
 
-Việc hôm nay: <ghi việc cần làm, ví dụ "làm mục 4: kiểm tra web thật sau deploy, rồi làm đề xuất 1: duyệt 29 bài học và 52 thuật ngữ">.
+Việc hôm nay (nếu tôi đã ghi): <ghi việc cần làm>.
 
-Quy tắc: mọi thay đổi dữ liệu phải qua npm run validate và npm run build trước khi commit; commit nhỏ theo từng phần và push ngay sau khi build sạch; không tự bắt đầu chứng chỉ khác. Sau mỗi phần, báo ngắn: đã làm gì, commit nào, đã push chưa, có gì cần tôi quyết định. Khi xong việc, cập nhật docs/HANDOFF.md.
+Quy tắc: làm theo mục "Commit và push" trong CLAUDE.md (phiên cloud: nhánh claude/..., PR, lint + validate + build sạch thì tự merge squash). Mọi thay đổi dữ liệu phải qua npm run validate và npm run build; npm run lint phải sạch; dịch câu mới thì npm run audit:vi không được có câu vi phạm. Không tự bắt đầu chứng chỉ khác. Sau mỗi phần, báo ngắn: đã làm gì, commit hoặc PR nào, đã merge chưa, có gì cần tôi quyết định. Khi xong việc, cập nhật docs/HANDOFF.md.
 ```
