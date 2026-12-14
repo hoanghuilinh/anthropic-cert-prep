@@ -447,38 +447,38 @@
     "options": [
       {
         "key": "A",
-        "en": "Have Claude write a recap of agreed points, review it, and open a new conversation seeded with it.",
-        "vi": "Nhờ Claude viết bản tóm tắt các điểm đã thống nhất, xem lại rồi mở cuộc trò chuyện mới bắt đầu từ bản đó.",
-        "why": "Đúng. Bản tổng kết đã kiểm tra giữ lại điều quan trọng trong một context gọn hơn."
-      },
-      {
-        "key": "B",
-        "en": "Store fixed reference material, such as the venue contract and run-of-show, in a Project.",
-        "vi": "Lưu tài liệu tham chiếu cố định, như hợp đồng địa điểm và kịch bản chương trình, trong một Project.",
-        "why": "Đúng. Project giữ tài liệu dùng chung ổn định cho mọi cuộc chat liên quan."
-      },
-      {
-        "key": "C",
         "en": "Keep working in the same chat, since it already holds every decision made so far.",
         "vi": "Tiếp tục làm trong cùng chat đó, vì nó đã chứa mọi quyết định đã đưa ra cho đến nay.",
         "why": "Sai. Chat càng dài càng chậm và dễ mâu thuẫn với quyết định cũ."
       },
       {
-        "key": "D",
+        "key": "B",
         "en": "Copy the full conversation into every new message so that no earlier decision is ever lost or forgotten.",
         "vi": "Chép toàn bộ cuộc hội thoại vào mỗi tin nhắn mới để không quyết định nào trước đó bị mất hay bị quên.",
         "why": "Sai. Làm ngữ cảnh càng dài hơn, khiến vấn đề tệ thêm."
       },
       {
-        "key": "E",
+        "key": "C",
+        "en": "Have Claude write a recap of agreed points, review it, and open a new conversation seeded with it.",
+        "vi": "Nhờ Claude viết bản tóm tắt các điểm đã thống nhất, xem lại rồi mở cuộc trò chuyện mới bắt đầu từ bản đó.",
+        "why": "Đúng. Bản tổng kết đã kiểm tra giữ lại điều quan trọng trong một context gọn hơn."
+      },
+      {
+        "key": "D",
         "en": "Change to the smallest model so replies come back faster in the long chat.",
         "vi": "Đổi sang model nhỏ nhất để câu trả lời quay lại nhanh hơn trong chat dài.",
         "why": "Sai. Nhanh hơn nhưng không giải quyết mâu thuẫn do ngữ cảnh quá dài."
+      },
+      {
+        "key": "E",
+        "en": "Store fixed reference material, such as the venue contract and run-of-show, in a Project.",
+        "vi": "Lưu tài liệu tham chiếu cố định, như hợp đồng địa điểm và kịch bản chương trình, trong một Project.",
+        "why": "Đúng. Project giữ tài liệu dùng chung ổn định cho mọi cuộc chat liên quan."
       }
     ],
     "answer": [
-      "A",
-      "B"
+      "C",
+      "E"
     ],
     "keywords": [
       {
@@ -642,15 +642,15 @@
     "options": [
       {
         "key": "A",
-        "en": "Rewrite a paragraph I wrote so that it is easier to read.",
-        "vi": "Viết lại một đoạn văn tôi đã viết sao cho dễ đọc hơn.",
-        "why": "Sai. Chỉ dùng văn bản đã có, không cần thông tin mới."
-      },
-      {
-        "key": "B",
         "en": "Check whether a supplier announced a price change this week.",
         "vi": "Kiểm tra xem tuần này nhà cung cấp có thông báo đổi giá không.",
         "why": "Đúng. Thông tin mới tuần này nằm ngoài dữ liệu huấn luyện."
+      },
+      {
+        "key": "B",
+        "en": "Rewrite a paragraph I wrote so that it is easier to read.",
+        "vi": "Viết lại một đoạn văn tôi đã viết sao cho dễ đọc hơn.",
+        "why": "Sai. Chỉ dùng văn bản đã có, không cần thông tin mới."
       },
       {
         "key": "C",
@@ -660,20 +660,20 @@
       },
       {
         "key": "D",
-        "en": "Brainstorm names for our internal newsletter that launches next month.",
-        "vi": "Brainstorm tên cho bản tin nội bộ của chúng tôi, sẽ ra mắt vào tháng sau.",
-        "why": "Sai. \"Tháng sau\" không có nghĩa cần tin mới; brainstorm không cần web search."
-      },
-      {
-        "key": "E",
         "en": "Find the confirmed dates of a trade fair that was announced yesterday.",
         "vi": "Tìm ngày tổ chức đã xác nhận của một hội chợ vừa được công bố hôm qua.",
         "why": "Đúng. Sự kiện mới công bố chỉ có trên web."
+      },
+      {
+        "key": "E",
+        "en": "Brainstorm names for our internal newsletter that launches next month.",
+        "vi": "Brainstorm tên cho bản tin nội bộ của chúng tôi, sẽ ra mắt vào tháng sau.",
+        "why": "Sai. \"Tháng sau\" không có nghĩa cần tin mới; brainstorm không cần web search."
       }
     ],
     "answer": [
-      "B",
-      "E"
+      "A",
+      "D"
     ],
     "keywords": [
       {
@@ -959,38 +959,38 @@
     "options": [
       {
         "key": "A",
-        "en": "A cited comparison of how ten cities changed parking rules this year: Research.",
-        "vi": "So sánh có trích dẫn về việc mười thành phố đổi quy định đỗ xe trong năm nay: Research.",
-        "why": "Đúng. Nhiều nguồn, thông tin mới, cần trích dẫn: thế mạnh của Research."
-      },
-      {
-        "key": "B",
         "en": "Checking the grammar and tone of a short paragraph you wrote yourself: Research.",
         "vi": "Kiểm tra ngữ pháp và giọng văn của một đoạn ngắn bạn tự viết: Research.",
         "why": "Sai. Không cần nguồn ngoài; chat thường là đủ."
       },
       {
-        "key": "C",
-        "en": "Checking today's exchange rate for one currency: web search.",
-        "vi": "Kiểm tra tỷ giá hôm nay của một loại tiền: web search.",
-        "why": "Đúng. Một dữ kiện hiện tại, tra nhanh: web search là vừa đủ."
-      },
-      {
-        "key": "D",
+        "key": "B",
         "en": "Summarizing a PDF you just uploaded to the chat: web search.",
         "vi": "Tóm tắt một tệp PDF bạn vừa tải lên chat: web search.",
         "why": "Sai. Nội dung đã có trong tệp; không cần web search."
       },
       {
-        "key": "E",
+        "key": "C",
+        "en": "A cited comparison of how ten cities changed parking rules this year: Research.",
+        "vi": "So sánh có trích dẫn về việc mười thành phố đổi quy định đỗ xe trong năm nay: Research.",
+        "why": "Đúng. Nhiều nguồn, thông tin mới, cần trích dẫn: thế mạnh của Research."
+      },
+      {
+        "key": "D",
         "en": "Recalling your own writing preferences across chats: Research.",
         "vi": "Ghi nhớ sở thích viết của bạn qua các chat: Research.",
         "why": "Sai. Đó là việc của memory, không phải Research."
+      },
+      {
+        "key": "E",
+        "en": "Checking today's exchange rate for one currency: web search.",
+        "vi": "Kiểm tra tỷ giá hôm nay của một loại tiền: web search.",
+        "why": "Đúng. Một dữ kiện hiện tại, tra nhanh: web search là vừa đủ."
       }
     ],
     "answer": [
-      "A",
-      "C"
+      "C",
+      "E"
     ],
     "keywords": [
       {
@@ -1090,15 +1090,15 @@
     "options": [
       {
         "key": "A",
-        "en": "Find the median delivery time across a 7,000-row shipment export.",
-        "vi": "Tìm thời gian giao hàng trung vị trên file xuất 7.000 dòng.",
-        "why": "Đúng. Phép tính trên nhiều dòng cần chạy bằng code để chính xác."
-      },
-      {
-        "key": "B",
         "en": "Suggest a friendlier subject line for a customer email.",
         "vi": "Gợi ý dòng tiêu đề thân thiện hơn cho email khách hàng.",
         "why": "Sai. Việc viết, không cần tính toán."
+      },
+      {
+        "key": "B",
+        "en": "Find the median delivery time across a 7,000-row shipment export.",
+        "vi": "Tìm thời gian giao hàng trung vị trên file xuất 7.000 dòng.",
+        "why": "Đúng. Phép tính trên nhiều dòng cần chạy bằng code để chính xác."
       },
       {
         "key": "C",
@@ -1120,7 +1120,7 @@
       }
     ],
     "answer": [
-      "A",
+      "B",
       "C"
     ],
     "keywords": [
@@ -1466,27 +1466,27 @@
     "options": [
       {
         "key": "A",
-        "en": "Have Claude recap the current draft and open decisions, review it, then start a fresh conversation from it.",
-        "vi": "Nhờ Claude tóm tắt bản nháp hiện tại và các quyết định còn bỏ ngỏ, xem lại bản tóm tắt, rồi bắt đầu một cuộc trò chuyện mới từ đó.",
-        "why": "Đúng. Mang theo phần quan trọng, bỏ phần cũ, giữ context gọn."
-      },
-      {
-        "key": "B",
         "en": "Re-upload every old draft in the new chat so Claude can see how the text evolved.",
         "vi": "Tải lại mọi bản nháp cũ trong chat mới để Claude thấy văn bản đã thay đổi như thế nào.",
         "why": "Sai. Lại làm đầy ngữ cảnh bằng nội dung không còn cần."
       },
       {
-        "key": "C",
-        "en": "Keep going in the same chat and ask Claude to pay closer attention to recent messages.",
-        "vi": "Tiếp tục trong cùng chat và bảo Claude chú ý hơn đến các tin nhắn gần đây.",
-        "why": "Sai. Lời nhắc không giải quyết việc ngữ cảnh sắp đầy."
+        "key": "B",
+        "en": "Have Claude recap the current draft and open decisions, review it, then start a fresh conversation from it.",
+        "vi": "Nhờ Claude tóm tắt bản nháp hiện tại và các quyết định còn bỏ ngỏ, xem lại bản tóm tắt, rồi bắt đầu một cuộc trò chuyện mới từ đó.",
+        "why": "Đúng. Mang theo phần quan trọng, bỏ phần cũ, giữ context gọn."
       },
       {
-        "key": "D",
+        "key": "C",
         "en": "In the new chat, attach only the latest draft and the funder's guidelines.",
         "vi": "Trong chat mới, chỉ đính kèm bản nháp mới nhất và hướng dẫn của bên tài trợ.",
         "why": "Đúng. Chỉ đưa tài liệu còn cần thiết."
+      },
+      {
+        "key": "D",
+        "en": "Keep going in the same chat and ask Claude to pay closer attention to recent messages.",
+        "vi": "Tiếp tục trong cùng chat và bảo Claude chú ý hơn đến các tin nhắn gần đây.",
+        "why": "Sai. Lời nhắc không giải quyết việc ngữ cảnh sắp đầy."
       },
       {
         "key": "E",
@@ -1496,8 +1496,8 @@
       }
     ],
     "answer": [
-      "A",
-      "D"
+      "B",
+      "C"
     ],
     "keywords": [
       {
@@ -1600,38 +1600,38 @@
     "options": [
       {
         "key": "A",
-        "en": "Each Project keeps its own separate memory, so details from one client's Project do not carry into the other.",
-        "vi": "Mỗi Project có memory riêng, nên chi tiết từ Project của khách hàng này không sang Project kia.",
-        "why": "Đúng. Memory và tìm kiếm chat được tách theo từng Project."
-      },
-      {
-        "key": "B",
         "en": "Memory stores a full copy of every uploaded file so Claude can quote them later in any chat.",
         "vi": "Memory lưu nguyên bản mọi tệp đã tải lên để Claude trích dẫn lại trong bất kỳ chat nào.",
         "why": "Sai. Memory tóm tắt bối cảnh hữu ích, không lưu nguyên văn mọi tệp."
       },
       {
-        "key": "C",
-        "en": "She can view and edit what Claude remembers, and can ask Claude to forget specific details.",
-        "vi": "Cô có thể xem và sửa những gì Claude ghi nhớ, và có thể yêu cầu Claude quên chi tiết cụ thể.",
-        "why": "Đúng. Người dùng xem, chỉnh sửa memory trong cài đặt và có thể bảo Claude quên thông tin."
-      },
-      {
-        "key": "D",
+        "key": "B",
         "en": "Incognito chats are added to memory, but they are hidden from the chat list.",
         "vi": "Incognito chat vẫn được đưa vào memory, chỉ bị ẩn khỏi danh sách chat.",
         "why": "Sai. Incognito chat không được lưu vào lịch sử và không dùng cho memory."
       },
       {
-        "key": "E",
+        "key": "C",
+        "en": "Each Project keeps its own separate memory, so details from one client's Project do not carry into the other.",
+        "vi": "Mỗi Project có memory riêng, nên chi tiết từ Project của khách hàng này không sang Project kia.",
+        "why": "Đúng. Memory và tìm kiếm chat được tách theo từng Project."
+      },
+      {
+        "key": "D",
         "en": "Once Memory is turned on, it applies to every chat and can never be paused.",
         "vi": "Một khi bật Memory, nó áp dụng cho mọi chat và không bao giờ tạm dừng được.",
         "why": "Sai. Có thể tắt hoặc tạm dừng memory; từ tuyệt đối \"never\" là dấu hiệu bẫy."
+      },
+      {
+        "key": "E",
+        "en": "She can view and edit what Claude remembers, and can ask Claude to forget specific details.",
+        "vi": "Cô có thể xem và sửa những gì Claude ghi nhớ, và có thể yêu cầu Claude quên chi tiết cụ thể.",
+        "why": "Đúng. Người dùng xem, chỉnh sửa memory trong cài đặt và có thể bảo Claude quên thông tin."
       }
     ],
     "answer": [
-      "A",
-      "C"
+      "C",
+      "E"
     ],
     "keywords": [
       {
@@ -2050,27 +2050,27 @@
     "options": [
       {
         "key": "A",
-        "en": "Explain the difference between gross margin and net margin for a new team member.",
-        "vi": "Giải thích khác biệt giữa biên lợi nhuận gộp và biên lợi nhuận ròng cho nhân viên mới.",
-        "why": "Đúng. Kiến thức nền ổn định, không cần thông tin mới."
-      },
-      {
-        "key": "B",
         "en": "Report this morning's share price of a listed competitor.",
         "vi": "Cho biết giá cổ phiếu sáng nay của một đối thủ niêm yết.",
         "why": "Sai. Dữ liệu trong ngày cần web search."
       },
       {
-        "key": "C",
-        "en": "List the speakers confirmed this week for an upcoming industry conference.",
-        "vi": "Liệt kê diễn giả được xác nhận tuần này cho một hội nghị ngành sắp tới.",
-        "why": "Sai. Danh sách diễn giả mới xác nhận trong tuần là thông tin mới, không có sẵn trong dữ liệu huấn luyện của Claude và không tra cứu được khi web search đang tắt."
+        "key": "B",
+        "en": "Explain the difference between gross margin and net margin for a new team member.",
+        "vi": "Giải thích khác biệt giữa biên lợi nhuận gộp và biên lợi nhuận ròng cho nhân viên mới.",
+        "why": "Đúng. Kiến thức nền ổn định, không cần thông tin mới."
       },
       {
-        "key": "D",
+        "key": "C",
         "en": "Turn a pasted list of rough bullet points into a polished paragraph.",
         "vi": "Biến một danh sách gạch đầu dòng thô được dán vào thành đoạn văn hoàn chỉnh.",
         "why": "Đúng. Chỉ dùng nội dung người dùng đưa vào."
+      },
+      {
+        "key": "D",
+        "en": "List the speakers confirmed this week for an upcoming industry conference.",
+        "vi": "Liệt kê diễn giả được xác nhận tuần này cho một hội nghị ngành sắp tới.",
+        "why": "Sai. Danh sách diễn giả mới xác nhận trong tuần là thông tin mới, không có sẵn trong dữ liệu huấn luyện của Claude và không tra cứu được khi web search đang tắt."
       },
       {
         "key": "E",
@@ -2080,8 +2080,8 @@
       }
     ],
     "answer": [
-      "A",
-      "D"
+      "B",
+      "C"
     ],
     "keywords": [
       {
@@ -2256,26 +2256,26 @@
       },
       {
         "key": "C",
-        "en": "Claude warns that the conversation is approaching its length limit.",
-        "vi": "Claude cảnh báo cuộc trò chuyện sắp chạm giới hạn độ dài.",
-        "why": "Đúng. Dấu hiệu trực tiếp rằng nên tóm tắt và bắt đầu chat mới."
-      },
-      {
-        "key": "D",
         "en": "One recent reply contained a small typo.",
         "vi": "Một câu trả lời gần đây có lỗi chính tả nhỏ.",
         "why": "Sai. Lỗi lẻ tẻ không cho thấy vấn đề về độ dài ngữ cảnh."
       },
       {
-        "key": "E",
+        "key": "D",
         "en": "It is a new working day.",
         "vi": "Đã sang một ngày làm việc mới.",
         "why": "Sai. Thời gian trôi qua không phải lý do; độ dài và chất lượng mới là."
+      },
+      {
+        "key": "E",
+        "en": "Claude warns that the conversation is approaching its length limit.",
+        "vi": "Claude cảnh báo cuộc trò chuyện sắp chạm giới hạn độ dài.",
+        "why": "Đúng. Dấu hiệu trực tiếp rằng nên tóm tắt và bắt đầu chat mới."
       }
     ],
     "answer": [
       "A",
-      "C"
+      "E"
     ],
     "keywords": [
       {
@@ -3146,32 +3146,32 @@
       },
       {
         "key": "B",
-        "en": "\"Be very thorough and detailed in every section.\"",
-        "vi": "\"Hãy thật kỹ lưỡng và chi tiết ở mọi phần.\"",
-        "why": "Sai. Chung chung, không nói cần gì."
-      },
-      {
-        "key": "C",
         "en": "The decision the report supports and the factors that matter most, such as regulation and competitors.",
         "vi": "Quyết định mà báo cáo phục vụ và các yếu tố quan trọng nhất, chẳng hạn quy định pháp lý và đối thủ cạnh tranh.",
         "why": "Đúng. Mục đích và yếu tố cần xét giúp Research tập trung."
       },
       {
-        "key": "D",
-        "en": "\"Skip the citations so the report is shorter and easier to read.\"",
-        "vi": "\"Bỏ phần trích dẫn để báo cáo ngắn hơn và dễ đọc hơn.\"",
-        "why": "Sai. Bỏ trích dẫn làm báo cáo không còn kiểm chứng được nguồn, trong khi một báo cáo hỗ trợ quyết định gia nhập thị trường cần nguồn rõ ràng; ngắn hơn không đáng đánh đổi."
-      },
-      {
-        "key": "E",
+        "key": "C",
         "en": "The time frame to cover and the kinds of sources she trusts, such as government statistics.",
         "vi": "Khung thời gian cần xét và loại nguồn mà cô tin cậy, chẳng hạn số liệu thống kê của chính phủ.",
         "why": "Đúng. Giới hạn thời gian và loại nguồn giúp báo cáo phù hợp và đáng tin hơn."
+      },
+      {
+        "key": "D",
+        "en": "\"Be very thorough and detailed in every section.\"",
+        "vi": "\"Hãy thật kỹ lưỡng và chi tiết ở mọi phần.\"",
+        "why": "Sai. Chung chung, không nói cần gì."
+      },
+      {
+        "key": "E",
+        "en": "\"Skip the citations so the report is shorter and easier to read.\"",
+        "vi": "\"Bỏ phần trích dẫn để báo cáo ngắn hơn và dễ đọc hơn.\"",
+        "why": "Sai. Bỏ trích dẫn làm báo cáo không còn kiểm chứng được nguồn, trong khi một báo cáo hỗ trợ quyết định gia nhập thị trường cần nguồn rõ ràng; ngắn hơn không đáng đánh đổi."
       }
     ],
     "answer": [
-      "C",
-      "E"
+      "B",
+      "C"
     ],
     "keywords": [
       {
@@ -3330,27 +3330,27 @@
     "options": [
       {
         "key": "A",
-        "en": "The newest model is updated with market data every day, so its rates can be used as they are.",
-        "vi": "Model mới nhất được cập nhật dữ liệu thị trường mỗi ngày, nên dùng tỷ giá của nó được ngay.",
-        "why": "Sai. Model không tự cập nhật dữ liệu thị trường hằng ngày."
+        "en": "The newest model is refreshed with market data every day, so its exchange rates can be used for the payment run as they are.",
+        "vi": "Model mới nhất được làm mới bằng dữ liệu thị trường mỗi ngày, nên tỷ giá của nó dùng được ngay cho đợt thanh toán.",
+        "why": "Sai. Model không được nạp dữ liệu thị trường hằng ngày; kiến thức của nó dừng ở thời điểm huấn luyện nên không có tỷ giá hôm nay."
       },
       {
         "key": "B",
-        "en": "Any model can give today's rates if she raises the effort level first.",
-        "vi": "Model nào cũng đưa được tỷ giá hôm nay nếu tăng mức effort trước.",
-        "why": "Sai. Effort cao không lấy được thông tin mới."
+        "en": "Any model can give today's rates if she raises the effort level first, since higher effort makes Claude reason more carefully.",
+        "vi": "Model nào cũng đưa được tỷ giá hôm nay nếu cô tăng mức effort trước, vì effort cao giúp Claude suy luận kỹ hơn.",
+        "why": "Sai. Effort cao chỉ giúp Claude suy luận kỹ hơn trên thông tin sẵn có, không đem lại dữ liệu mới như tỷ giá hôm nay."
       },
       {
         "key": "C",
-        "en": "A newer model may have more recent training data, but today's rates need a live source such as web search or her bank.",
-        "vi": "Model mới có thể có dữ liệu huấn luyện gần hơn, nhưng tỷ giá hôm nay cần nguồn trực tiếp như web search hoặc ngân hàng.",
-        "why": "Đúng. Dữ liệu huấn luyện có điểm dừng; số liệu thay đổi từng ngày cần nguồn hiện tại."
+        "en": "Newer models may have more recent training data, but today's rates need a live source like web search.",
+        "vi": "Model mới hơn có thể có dữ liệu huấn luyện gần hơn, nhưng tỷ giá hôm nay cần nguồn trực tiếp như web search.",
+        "why": "Đúng. Dữ liệu huấn luyện luôn có điểm dừng, nên số liệu thay đổi từng ngày như tỷ giá phải lấy từ nguồn hiện tại như web search hoặc ngân hàng."
       },
       {
         "key": "D",
-        "en": "Only the lightest model is connected to live financial data, so she should switch to it.",
-        "vi": "Chỉ model nhẹ nhất được kết nối dữ liệu tài chính trực tiếp, nên cô nên đổi sang nó.",
-        "why": "Sai. Không có model nào tự có tỷ giá hôm nay; việc chuyển sang model nhẹ không giải quyết được, tỷ giá vẫn cần một nguồn trực tiếp như web search hoặc ngân hàng."
+        "en": "Only the lightest model is connected to live financial feeds for speed, so she should switch to it for the payment run.",
+        "vi": "Chỉ model nhẹ nhất được kết nối nguồn dữ liệu tài chính trực tiếp để chạy nhanh, nên cô nên đổi sang nó cho đợt thanh toán.",
+        "why": "Sai. Không model nào tự kết nối dữ liệu tài chính trực tiếp; đổi sang model nhẹ không giúp gì, tỷ giá vẫn cần nguồn hiện tại."
       }
     ],
     "answer": [
@@ -3458,38 +3458,38 @@
     "options": [
       {
         "key": "A",
-        "en": "\"I am a nurse, so explain clinical terms at a professional level.\"",
-        "vi": "\"Tôi là điều dưỡng, nên hãy giải thích các thuật ngữ lâm sàng ở mức chuyên môn.\"",
-        "why": "Đúng. Thông tin về bản thân, áp dụng cho mọi chat của cô."
-      },
-      {
-        "key": "B",
         "en": "The ward's escalation policy for patient falls.",
         "vi": "Quy trình báo cáo khi bệnh nhân té ngã của khoa.",
         "why": "Sai. Quy định của nhóm thuộc Project."
       },
       {
-        "key": "C",
+        "key": "B",
         "en": "The team's template for shift handover notes.",
         "vi": "Mẫu ghi chú bàn giao ca của nhóm.",
         "why": "Sai. Tài liệu dùng chung thuộc Project."
       },
       {
-        "key": "D",
-        "en": "\"I prefer short answers with the key point first.\"",
-        "vi": "\"Tôi thích câu trả lời ngắn, nêu ý chính trước.\"",
-        "why": "Đúng. Sở thích cá nhân áp dụng ở mọi nơi cô dùng Claude."
-      },
-      {
-        "key": "E",
+        "key": "C",
         "en": "The list of medicines approved for use on the ward.",
         "vi": "Danh sách các loại thuốc được phê duyệt sử dụng ở khoa.",
         "why": "Sai. Tài liệu tham khảo của nhóm thuộc Project."
+      },
+      {
+        "key": "D",
+        "en": "\"I am a nurse, so explain clinical terms at a professional level.\"",
+        "vi": "\"Tôi là điều dưỡng, nên hãy giải thích các thuật ngữ lâm sàng ở mức chuyên môn.\"",
+        "why": "Đúng. Thông tin về bản thân, áp dụng cho mọi chat của cô."
+      },
+      {
+        "key": "E",
+        "en": "\"I prefer short answers with the key point first.\"",
+        "vi": "\"Tôi thích câu trả lời ngắn, nêu ý chính trước.\"",
+        "why": "Đúng. Sở thích cá nhân áp dụng ở mọi nơi cô dùng Claude."
       }
     ],
     "answer": [
-      "A",
-      "D"
+      "D",
+      "E"
     ],
     "keywords": [
       {
@@ -3592,21 +3592,21 @@
     "options": [
       {
         "key": "A",
+        "en": "Calculating monthly profit margins from 18 months of sales and cost data.",
+        "vi": "Tính biên lợi nhuận hằng tháng từ dữ liệu doanh thu và chi phí 18 tháng.",
+        "why": "Đúng. Tính toán trên nhiều dữ liệu cần chính xác."
+      },
+      {
+        "key": "B",
         "en": "Brainstorming names for a new café.",
         "vi": "Nghĩ tên cho một quán cà phê mới.",
         "why": "Sai. Việc sáng tạo, không cần tính toán."
       },
       {
-        "key": "B",
+        "key": "C",
         "en": "Drafting a polite reply to a customer complaint.",
         "vi": "Soạn phản hồi lịch sự cho một khiếu nại.",
         "why": "Sai. Soạn thư trả lời khiếu nại lịch sự là việc viết, Claude làm trực tiếp bằng ngôn ngữ, không cần tính toán hay xử lý tệp bằng code execution."
-      },
-      {
-        "key": "C",
-        "en": "Calculating monthly profit margins from 18 months of sales and cost data.",
-        "vi": "Tính biên lợi nhuận hằng tháng từ dữ liệu doanh thu và chi phí 18 tháng.",
-        "why": "Đúng. Tính toán trên nhiều dữ liệu cần chính xác."
       },
       {
         "key": "D",
@@ -3622,7 +3622,7 @@
       }
     ],
     "answer": [
-      "C",
+      "A",
       "E"
     ],
     "keywords": [
@@ -4164,21 +4164,21 @@
       },
       {
         "key": "B",
+        "en": "An analysis that combines the team's strategy documents with recent public news about competitors.",
+        "vi": "Một bản phân tích kết hợp các tài liệu chiến lược của nhóm với tin tức công khai gần đây về các đối thủ.",
+        "why": "Đúng. Research tổng hợp được cả nguồn nội bộ đã kết nối và nguồn web."
+      },
+      {
+        "key": "C",
         "en": "Today's exchange rate between the dollar and the dong.",
         "vi": "Tỷ giá hôm nay giữa đô la và đồng.",
         "why": "Sai. Tra nhanh một dữ kiện → web search."
       },
       {
-        "key": "C",
+        "key": "D",
         "en": "Rewriting a paragraph so it sounds more polite.",
         "vi": "Viết lại một đoạn văn để nghe lịch sự hơn.",
         "why": "Sai. Viết lại một đoạn cho lịch sự là việc đơn giản, Claude làm trực tiếp trong chat, không cần công cụ tổng hợp nhiều nguồn như Research."
-      },
-      {
-        "key": "D",
-        "en": "An analysis that combines the team's strategy documents with recent public news about competitors.",
-        "vi": "Một bản phân tích kết hợp các tài liệu chiến lược của nhóm với tin tức công khai gần đây về các đối thủ.",
-        "why": "Đúng. Research tổng hợp được cả nguồn nội bộ đã kết nối và nguồn web."
       },
       {
         "key": "E",
@@ -4189,7 +4189,7 @@
     ],
     "answer": [
       "A",
-      "D"
+      "B"
     ],
     "keywords": [
       {
@@ -4443,15 +4443,15 @@
       },
       {
         "key": "B",
-        "en": "How complex the task is and how much reasoning it needs.",
-        "vi": "Việc phức tạp đến đâu và cần suy luận nhiều đến mức nào.",
-        "why": "Đúng. Độ phức tạp và lượng suy luận của việc quyết định cần model mạnh hay nhẹ, nên đây là yếu tố chính khi lập hướng dẫn chọn model."
-      },
-      {
-        "key": "C",
         "en": "Which model agreed with the team's ideas most often.",
         "vi": "Model nào hay đồng ý với ý tưởng của nhóm nhất.",
         "why": "Sai. Chiều theo không phải chất lượng."
+      },
+      {
+        "key": "C",
+        "en": "How complex the task is and how much reasoning it needs.",
+        "vi": "Việc phức tạp đến đâu và cần suy luận nhiều đến mức nào.",
+        "why": "Đúng. Độ phức tạp và lượng suy luận của việc quyết định cần model mạnh hay nhẹ, nên đây là yếu tố chính khi lập hướng dẫn chọn model."
       },
       {
         "key": "D",
@@ -4467,7 +4467,7 @@
       }
     ],
     "answer": [
-      "B",
+      "C",
       "D"
     ],
     "keywords": [
