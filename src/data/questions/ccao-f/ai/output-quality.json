@@ -509,14 +509,14 @@
     "options": [
       {
         "key": "A",
-        "en": "Ask for the list in fewer words, so it is quicker to read through and compare with the lease.",
-        "vi": "Yêu cầu danh sách viết bằng ít từ hơn, để đọc lướt và so với hợp đồng thuê nhanh hơn.",
+        "en": "Ask for the list in fewer words, so it is quicker to read and compare with the lease.",
+        "vi": "Yêu cầu danh sách viết bằng ít từ hơn, để đọc và so với hợp đồng thuê nhanh hơn.",
         "why": "Sai. Ngắn hơn không giúp truy lại điều khoản trong hợp đồng."
       },
       {
         "key": "B",
-        "en": "Ask Claude to give the clause number and a short quote for each obligation, then check them.",
-        "vi": "Yêu cầu Claude ghi số điều khoản và một đoạn trích ngắn cho từng nghĩa vụ, rồi kiểm tra chúng.",
+        "en": "Ask Claude to give the clause number and a short quote for each obligation, then verify them.",
+        "vi": "Yêu cầu Claude ghi số điều khoản và một đoạn trích ngắn cho từng nghĩa vụ, rồi kiểm chứng chúng.",
         "why": "Đúng. Trích dẫn kèm vị trí cho phép đối chiếu nhanh từng mục với văn bản gốc."
       },
       {
@@ -647,8 +647,8 @@
       },
       {
         "key": "B",
-        "en": "Try it once more on another easy ticket, and roll it out if that summary also looks right to her.",
-        "vi": "Thử thêm một lần nữa trên một ticket dễ khác, và triển khai nếu bản tóm tắt đó cũng có vẻ đúng với cô ấy.",
+        "en": "Try it once more on another easy ticket, and roll it out if that summary also looks right.",
+        "vi": "Thử thêm một lần trên một ticket dễ khác, và triển khai nếu bản tóm tắt đó cũng có vẻ đúng.",
         "why": "Sai. Ticket dễ không cho biết prompt xử lý ca khó thế nào."
       },
       {
@@ -660,7 +660,7 @@
       {
         "key": "D",
         "en": "Run it on a set of real, varied tickets including tricky ones, judged against a clear standard.",
-        "vi": "Chạy prompt trên một bộ ticket thật, đa dạng, gồm cả các ca khó, và đánh giá theo một tiêu chuẩn rõ ràng.",
+        "vi": "Chạy prompt trên một bộ ticket thật, đa dạng, gồm cả ca khó, và đánh giá theo tiêu chuẩn rõ ràng.",
         "why": "Đúng. Bộ kiểm thử đại diện cùng tiêu chí rõ ràng cho thấy prompt có đủ tốt để cả nhóm dùng không."
       }
     ],
@@ -891,8 +891,8 @@
     "options": [
       {
         "key": "A",
-        "en": "Publish, since the figures are specific and look like the kind of results these surveys usually report.",
-        "vi": "Đăng bài, vì các con số rất cụ thể và giống loại kết quả mà các khảo sát này thường đưa ra.",
+        "en": "Publish, since the figures are specific and look like the results these surveys usually report.",
+        "vi": "Đăng bài, vì các con số rất cụ thể và giống kết quả mà các khảo sát này thường đưa ra.",
         "why": "Sai. Trông hợp lý không có nghĩa là có trong báo cáo."
       },
       {
@@ -2210,8 +2210,8 @@
       },
       {
         "key": "B",
-        "en": "Take screenshots of the artifact and post them in a large public channel where the colleague is a member.",
-        "vi": "Chụp màn hình artifact và đăng vào một kênh công khai đông người mà đồng nghiệp là thành viên.",
+        "en": "Take screenshots of the artifact and post them in a large public channel the colleague is in.",
+        "vi": "Chụp màn hình artifact và đăng vào một kênh công khai đông người có đồng nghiệp đó.",
         "why": "Sai. Đưa dữ liệu nội bộ vào nơi nhiều người không liên quan thấy được."
       },
       {
@@ -2736,8 +2736,8 @@
       },
       {
         "key": "C",
-        "en": "Ask Claude whether the client really agreed to the increase, and keep the summary as it is if Claude says yes.",
-        "vi": "Hỏi Claude xem khách hàng có thật sự đồng ý tăng giá không, và giữ nguyên bản tóm tắt nếu Claude nói có.",
+        "en": "Ask Claude whether the client really agreed to the increase, and keep the summary if Claude says yes.",
+        "vi": "Hỏi Claude xem khách có thật sự đồng ý tăng giá không, và giữ nguyên bản tóm tắt nếu Claude nói có.",
         "why": "Sai. Để Claude tự kiểm chính bản tóm tắt của nó không đáng tin; phải đọc đoạn transcript gốc để xác nhận."
       },
       {
@@ -3469,8 +3469,8 @@
       },
       {
         "key": "B",
-        "en": "Product discernment: checking whether the final list of ideas is accurate, complete, and useful.",
-        "vi": "Product discernment: kiểm tra danh sách ý tưởng cuối cùng có chính xác, đầy đủ và hữu ích không.",
+        "en": "Product discernment: checking if the final list of ideas is accurate, complete, and useful.",
+        "vi": "Product discernment: kiểm tra danh sách ý tưởng cuối có chính xác, đầy đủ và hữu ích không.",
         "why": "Sai. Cô đánh giá hành vi trong lúc làm việc, không phải output cuối."
       },
       {
@@ -3904,8 +3904,8 @@
     "options": [
       {
         "key": "A",
-        "en": "Send Claude's answers directly, since it can read the policy wording more precisely than staff.",
-        "vi": "Gửi thẳng các câu trả lời của Claude, vì nó đọc nội dung điều khoản chính xác hơn nhân viên.",
+        "en": "Send Claude's answers directly, since it reads policy wording more precisely than staff.",
+        "vi": "Gửi thẳng các câu trả lời của Claude, vì nó đọc điều khoản chính xác hơn nhân viên.",
         "why": "Sai. Quyết định về quyền lợi tài chính cần người có chuyên môn."
       },
       {
@@ -3976,7 +3976,7 @@
       },
       {
         "key": "C",
-        "en": "Test the edited prompt on a handful of brand-new tickets that the team has not seen before.",
+        "en": "Test the edited prompt on a handful of brand-new tickets the team has not seen before.",
         "vi": "Thử prompt đã sửa với vài ticket hoàn toàn mới mà nhóm chưa từng thấy.",
         "why": "Sai. Có ích nhưng thiếu: chưa biết các trường hợp cũ có còn đạt không."
       },
@@ -4030,7 +4030,7 @@
       },
       {
         "key": "B",
-        "en": "Continue without checks, since three months of accurate summaries show the process is reliable.",
+        "en": "Continue without checks, since three months of accurate summaries show the process is sound.",
         "vi": "Tiếp tục không kiểm tra, vì ba tháng tóm tắt chính xác cho thấy quy trình đáng tin cậy.",
         "why": "Sai. Thành tích cũ không bao trùm loại hợp đồng mới."
       },
@@ -4167,7 +4167,7 @@
       },
       {
         "key": "C",
-        "en": "Accept it, since Claude has already read the invoice and worked out the correct reading of the date.",
+        "en": "Accept it, since Claude already read the invoice and worked out the correct reading of the date.",
         "vi": "Chấp nhận, vì Claude đã đọc hoá đơn và xác định được cách đọc đúng của ngày.",
         "why": "Sai. Lần này có thể đúng nhưng chỉ là đoán; không xác nhận quy ước thì các hoá đơn khác vẫn có nguy cơ đọc nhầm ngày."
       },
@@ -4674,7 +4674,7 @@
     "options": [
       {
         "key": "A",
-        "en": "Product discernment: checking whether the final forecast numbers look reasonable.",
+        "en": "Product discernment: checking if the final forecast numbers look reasonable.",
         "vi": "Product discernment: kiểm tra số dự báo cuối có hợp lý không.",
         "why": "Sai. Cô xét lập luận, không chỉ con số cuối."
       },
@@ -5437,7 +5437,7 @@
       },
       {
         "key": "C",
-        "en": "Write the two sentences per item herself from scratch and discard Claude's work to save checking time.",
+        "en": "Write two sentences per item herself from scratch and discard Claude's work to save checking time.",
         "vi": "Tự viết hai câu mỗi mục từ đầu và bỏ bài của Claude để đỡ mất thời gian kiểm tra.",
         "why": "Sai. Bỏ đi bản phân tích đã có là lãng phí khi đang thiếu thời gian; chỉ cần yêu cầu Claude rút gọn đúng định dạng."
       },
@@ -5738,8 +5738,8 @@
       },
       {
         "key": "B",
-        "en": "Have Claude check the batch numbers against its own earlier draft and fix any that differ before release.",
-        "vi": "Nhờ Claude đối chiếu số lô với bản nháp trước của chính nó và sửa số nào lệch trước khi phát hành.",
+        "en": "Have Claude check batch numbers against its own earlier draft and fix mismatches before release.",
+        "vi": "Nhờ Claude đối chiếu số lô với bản nháp trước của chính nó, sửa chỗ lệch trước khi phát hành.",
         "why": "Sai. So với bản nháp của chính Claude là để AI tự kiểm, không đối chiếu với hồ sơ chất lượng gốc nên lỗi vẫn lọt qua."
       },
       {
@@ -7136,8 +7136,8 @@
     "options": [
       {
         "key": "A",
-        "en": "The same light spot-check for both types of draft, to keep the process simple for clinic staff.",
-        "vi": "Cùng một mức kiểm tra ngẫu nhiên nhẹ cho cả hai loại bản nháp, để quy trình đơn giản cho nhân viên phòng khám.",
+        "en": "The same light spot-check for both types of draft, to keep things simple for clinic staff.",
+        "vi": "Kiểm tra ngẫu nhiên nhẹ như nhau cho cả hai loại bản nháp, để đơn giản cho nhân viên phòng khám.",
         "why": "Sai. Tóm tắt kết quả xét nghiệm rủi ro cao hơn nhiều so với lời nhắc lịch hẹn; mức rà soát phải tương xứng với rủi ro."
       },
       {
@@ -7214,8 +7214,8 @@
       },
       {
         "key": "D",
-        "en": "\"Translate the technical terms into simpler words and keep everything else as it is, including the logs.\"",
-        "vi": "\"Chuyển các thuật ngữ kỹ thuật thành từ ngữ đơn giản hơn và giữ nguyên mọi thứ khác, kể cả log máy chủ.\"",
+        "en": "\"Translate the technical terms into simpler words and keep everything else, including the logs.\"",
+        "vi": "\"Chuyển các thuật ngữ kỹ thuật thành từ ngữ đơn giản hơn và giữ mọi thứ khác, kể cả log máy chủ.\"",
         "why": "Sai. Đổi từ ngữ nhưng vẫn giữ độ dài và log máy chủ, nên vẫn quá dài và quá chi tiết cho hai phút đọc của CEO."
       }
     ],

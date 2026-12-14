@@ -150,8 +150,8 @@
       },
       {
         "key": "D",
-        "en": "Have Claude decide which communities' needs matter most, so the manager can simply follow its ranking list.",
-        "vi": "Để Claude quyết định nhu cầu cộng đồng nào quan trọng nhất, để người quản lý chỉ việc theo danh sách xếp hạng.",
+        "en": "Have Claude decide which communities' needs matter most, so the manager can simply follow its ranking.",
+        "vi": "Để Claude quyết định nhu cầu cộng đồng nào quan trọng nhất, người quản lý chỉ việc theo bảng xếp hạng.",
         "why": "Sai. Cân nhắc giá trị và tác động lên con người là việc của con người."
       }
     ],
@@ -193,13 +193,13 @@
       {
         "key": "A",
         "en": "Keep one Project with the current files and instructions, shared with all four managers.",
-        "vi": "Giữ một Project duy nhất với các file và instructions hiện hành, chia sẻ cho cả bốn quản lý.",
+        "vi": "Giữ một Project với các file và instructions hiện hành, chia sẻ cho cả bốn quản lý.",
         "why": "Đúng. Một Project dùng chung là một nguồn duy nhất cho instructions và tài liệu, nên không còn bản sao lệch nhau."
       },
       {
         "key": "B",
-        "en": "Ask each manager to compare their files with the others every Friday and fix differences.",
-        "vi": "Nhờ mỗi quản lý so sánh file của mình với những người khác vào mỗi thứ Sáu và sửa các chỗ khác biệt.",
+        "en": "Ask each manager to compare their files with the others weekly and fix differences.",
+        "vi": "Nhờ mỗi quản lý so file của mình với người khác hằng tuần và sửa chỗ khác biệt.",
         "why": "Sai. Thủ công, dễ sót, vẫn giữ bốn bản sao."
       },
       {
@@ -928,8 +928,8 @@
       },
       {
         "key": "C",
-        "en": "Ask employees to describe the section order they want at the start of every report request.",
-        "vi": "Yêu cầu nhân viên mô tả thứ tự các phần mà họ muốn ngay ở đầu mỗi yêu cầu viết báo cáo.",
+        "en": "Ask employees to state the section order they want at the start of every report request.",
+        "vi": "Yêu cầu nhân viên nêu thứ tự các phần mà họ muốn ngay ở đầu mỗi yêu cầu viết báo cáo.",
         "why": "Sai. Mỗi người một kiểu, mất lợi ích của Skill."
       },
       {
@@ -1639,8 +1639,8 @@
       },
       {
         "key": "D",
-        "en": "Keep the single prompt but ask Claude to add a disclaimer saying some figures may be estimates and could contain errors.",
-        "vi": "Giữ nguyên một prompt nhưng nhờ Claude thêm lời lưu ý ở cuối rằng một số số liệu trong kế hoạch có thể là ước tính và có thể có sai sót.",
+        "en": "Keep the single prompt but ask Claude to add a disclaimer that some figures may be estimates and contain errors.",
+        "vi": "Giữ nguyên một prompt nhưng nhờ Claude thêm lời lưu ý rằng một số số liệu có thể là ước tính và có sai sót.",
         "why": "Sai. Lời lưu ý chung chung không cho biết số nào là ước tính, nên người đọc vẫn không kiểm được nguồn gốc từng con số."
       }
     ],
@@ -1764,8 +1764,8 @@
     "options": [
       {
         "key": "A",
-        "en": "Code execution, so Claude can compute a comparison score for each competitor.",
-        "vi": "Code execution, để Claude tính điểm so sánh cho từng đối thủ.",
+        "en": "Code execution, so Claude can compute a comparison score per competitor.",
+        "vi": "Code execution, để Claude tính điểm so sánh mỗi đối thủ.",
         "why": "Sai. Code execution tính toán trên dữ liệu đã có; chặng này cần tìm thông tin mới từ nhiều nguồn."
       },
       {
@@ -2089,7 +2089,7 @@
     "options": [
       {
         "key": "A",
-        "en": "Keeping each stage's confirmed output and having the plan note which stage each key figure came from.",
+        "en": "Keeping each stage's confirmed output, and having the plan note which stage each key figure came from.",
         "vi": "Lưu kết quả đã xác nhận của từng giai đoạn, ghi trong kế hoạch mỗi số chính lấy từ giai đoạn nào.",
         "why": "Đúng. Giữ kết quả từng giai đoạn và ghi nguồn cho từng con số chính giúp truy ngược ngay con số 12% đến từ Research, phân tích hay phỏng vấn."
       },
@@ -2101,8 +2101,8 @@
       },
       {
         "key": "C",
-        "en": "Writing the whole plan in a single long chat so the conversation history shows where everything came from.",
-        "vi": "Viết toàn bộ kế hoạch trong một chat dài duy nhất để lịch sử hội thoại cho thấy mọi thứ đến từ đâu.",
+        "en": "Writing the plan in one long chat so the conversation history shows where everything came from.",
+        "vi": "Viết kế hoạch trong một chat dài duy nhất để lịch sử hội thoại cho thấy mọi thứ đến từ đâu.",
         "why": "Sai. Lịch sử chat dài rất khó tra lại và không ghi rõ con số nào lấy từ nguồn nào; cần ghi nguồn ngay trong kế hoạch."
       },
       {
@@ -2169,8 +2169,8 @@
       },
       {
         "key": "C",
-        "en": "Leave the timeline out of the plan entirely because the sources conflict and neither can be trusted.",
-        "vi": "Bỏ hẳn mốc thời gian khỏi kế hoạch vì các nguồn mâu thuẫn và không nguồn nào đáng tin.",
+        "en": "Leave the timeline out of the plan because the sources conflict and neither can be trusted.",
+        "vi": "Bỏ mốc thời gian khỏi kế hoạch vì các nguồn mâu thuẫn và không nguồn nào đáng tin.",
         "why": "Sai. Bỏ thông tin không giúp người ra quyết định; kế hoạch vẫn cần mốc thời gian, chỉ cần nói rõ mức độ chắc chắn."
       },
       {
@@ -2984,7 +2984,7 @@
     "options": [
       {
         "key": "A",
-        "en": "Claude can write complete proposals, including pricing and legal terms, that are ready to send to each client.",
+        "en": "Claude can write complete proposals, including pricing and legal terms, ready to send to each client.",
         "vi": "Claude có thể viết trọn đề xuất, kể cả giá và điều khoản pháp lý, sẵn sàng gửi cho từng khách hàng.",
         "why": "Sai. Giá và điều khoản pháp lý là cam kết ràng buộc; gửi đi mà không có người phụ trách duyệt là bỏ bước kiểm soát cần thiết."
       },
@@ -6008,8 +6008,8 @@
       },
       {
         "key": "D",
-        "en": "The officer should have used a different model with a more recent training date that knows this year's grants.",
-        "vi": "Lẽ ra nên dùng một model khác có mốc dữ liệu huấn luyện mới hơn, biết về các khoản tài trợ năm nay.",
+        "en": "The officer should have used a different model with a newer training date that knows this year's grants.",
+        "vi": "Lẽ ra nên dùng model khác có mốc dữ liệu huấn luyện mới hơn, biết về các khoản tài trợ năm nay.",
         "why": "Sai. Đổi model không giải quyết gốc rễ; kể cả với dữ liệu mới hơn, vẫn cần một bước kiểm hạn nộp trước khi xếp hạng."
       }
     ],
@@ -7886,8 +7886,8 @@
     "options": [
       {
         "key": "A",
-        "en": "Share it unchanged, since it already works and teammates can figure out which details to swap.",
-        "vi": "Chia sẻ nguyên văn, vì nó đã chạy tốt và đồng nghiệp tự biết đổi chi tiết nào.",
+        "en": "Share it as is, since it already works and teammates can figure out which details to swap.",
+        "vi": "Chia sẻ nguyên trạng, vì nó đã chạy tốt và đồng nghiệp tự biết đổi chi tiết nào.",
         "why": "Sai. Prompt còn chi tiết của một nhà cung cấp dễ bị dùng nhầm; đồng đội phải tự đoán chỗ cần thay và dễ bỏ sót."
       },
       {
@@ -9816,7 +9816,7 @@
     "options": [
       {
         "key": "A",
-        "en": "\"Claude is probably overloaded or broken today; try the same request again tomorrow morning instead.\"",
+        "en": "\"Claude is probably overloaded or broken today; try the same request again tomorrow morning.\"",
         "vi": "\"Chắc hôm nay Claude bị quá tải hoặc lỗi; sáng mai hãy thử lại đúng yêu cầu đó xem sao.\"",
         "why": "Sai. Việc từ chối là có chủ đích theo Usage Policy, không phải lỗi kỹ thuật; thử lại hôm khác không thay đổi kết quả."
       },

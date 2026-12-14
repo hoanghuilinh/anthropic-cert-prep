@@ -1,6 +1,6 @@
 # Bàn giao (cập nhật 2026-12-14)
 
-Dành cho một phiên Claude Code mới (máy khác hoặc tài khoản khác), không có bộ nhớ hay hội thoại trước. Đọc `CLAUDE.md` trước, rồi file này. Mọi thứ cần biết đều nằm trong repo; không phụ thuộc vào bộ nhớ (memory) của phiên cũ. Từ 2026-12-13 Linh đã xoá các hội thoại cũ và dọn các nhánh `claude/...` đã gộp; mọi PR từ #1 tới #49 đã gộp vào `main` (trừ #43, bản thử Kubai Icons, đóng không gộp). Ngày 2026-12-14: không còn PR mở, không còn nhánh nào ngoài `main`, không có việc dở dang; Linh chuyển sang tài khoản Claude khác để làm tiếp.
+Dành cho một phiên Claude Code mới (máy khác hoặc tài khoản khác), không có bộ nhớ hay hội thoại trước. Đọc `CLAUDE.md` trước, rồi file này. Mọi thứ cần biết đều nằm trong repo; không phụ thuộc vào bộ nhớ (memory) của phiên cũ. Từ 2026-12-13 Linh đã xoá các hội thoại cũ và dọn các nhánh `claude/...` đã gộp; mọi PR từ #1 tới #49 đã gộp vào `main` (trừ #43, bản thử Kubai Icons, đóng không gộp). Ngày 2026-12-14: Linh chuyển sang tài khoản Claude khác và làm tiếp ở đó (xem mục 1a000).
 
 ## 1. Trạng thái hiện tại
 
@@ -26,6 +26,12 @@ Dành cho một phiên Claude Code mới (máy khác hoặc tài khoản khác),
 - Dữ liệu thô: `data/source/ccao-f-810.json` (810 câu team) và `data/source/ccao-f-extra-118.json` (118 câu sưu tầm).
 - Bốn chứng chỉ còn lại (CCAR-F, CCAR-P, CCDV-F, CCDV-P) đang để "Sắp có".
 - **Giao diện (2026-12-06):** toàn bộ trang đã làm lại bằng shadcn/ui + Tailwind (preset `b1HXwyDE8`, icon Lucide, chế độ tối). Quy tắc bắt buộc ở `docs/ui-rules.md`; không còn `legacy.css`. Đã gộp vào `main`.
+
+## 1a000. Phiên 2026-12-14 (tài khoản mới): rà bộ Claude biên soạn, sửa tương phản (PR #50)
+
+- **Bộ Claude biên soạn:** sửa hình thức đáp án để người học không đoán được nhờ độ dài hay vị trí: cân độ dài 101 câu chọn 1, thêm lựa chọn thứ 5 cho 38 câu chọn 2, chia đều cặp đáp án đúng của 99 câu chọn 2, cân lại 55 câu để đáp án đúng dài nhất ở 17,5% (chuẩn 15–20%). Số liệu trước / sau và chỉ số cần đo khi viết câu mới: cuối `docs/ccao-f-analysis.md`. Đổi thứ tự đáp án làm dòng "Lần trước: chọn A, C" của câu chọn 2 đã làm trước đó có thể chỉ sai chữ cái (đúng / sai vẫn đúng).
+- **Kiểm tra web thật** (10 trang, 375px và 1280px, sáng và tối, axe-core): không lỗi console, không tràn ngang. Lỗi duy nhất là tương phản chữ phụ trên nền `muted` (4.34:1): đổi `--muted-foreground` sáng sang `oklch(0.53 0 0)`, ghi ở `docs/ui-rules.md` mục 10.
+- Đã đối chiếu câu ai-400 với bài memory hiện hành: xoá chat không xoá các mục memory tạo từ chat đó, đáp án giữ nguyên.
 
 ## 1a00. Phiên 2026-12-07 (tiếp): màu thương hiệu theo chứng chỉ (PR #46)
 

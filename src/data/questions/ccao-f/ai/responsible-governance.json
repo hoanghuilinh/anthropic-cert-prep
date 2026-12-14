@@ -636,14 +636,14 @@
     "options": [
       {
         "key": "A",
-        "en": "A usage limit warning, telling the reader the page is too long to summarize in full.",
-        "vi": "Cảnh báo giới hạn sử dụng, báo cho người đọc biết trang quá dài để tóm tắt hết.",
+        "en": "A usage limit warning, telling the reader the page is too long to summarize.",
+        "vi": "Cảnh báo giới hạn sử dụng, báo cho người đọc biết trang quá dài để tóm tắt.",
         "why": "Sai. Dòng đó không liên quan đến giới hạn."
       },
       {
         "key": "B",
         "en": "Prompt injection: outside content trying to steer the AI, so treat the page as data.",
-        "vi": "Prompt injection: nội dung bên ngoài cố điều khiển AI, nên cần coi trang web là dữ liệu.",
+        "vi": "Prompt injection: nội dung bên ngoài cố điều khiển AI, nên coi trang web là dữ liệu.",
         "why": "Đúng. Câu lệnh cài trong nội dung bên ngoài là prompt injection; nội dung đó là dữ liệu cần đánh giá, không phải chỉ dẫn."
       },
       {
@@ -901,8 +901,8 @@
       },
       {
         "key": "C",
-        "en": "Write the reviews, since positive reviews help a new shop get started and do not directly harm anyone.",
-        "vi": "Viết các đánh giá, vì đánh giá tốt giúp cửa hàng mới khởi đầu và không trực tiếp gây hại cho ai.",
+        "en": "Write the reviews, since positive reviews help a new shop start and do not directly harm anyone.",
+        "vi": "Viết các đánh giá, vì đánh giá tốt giúp cửa hàng mới khởi đầu và không trực tiếp hại ai.",
         "why": "Sai. Đánh giá giả gây hại cho người mua vì họ quyết định dựa trên trải nghiệm không có thật."
       },
       {
@@ -1872,8 +1872,8 @@
     "options": [
       {
         "key": "A",
-        "en": "Record quietly and share only the summary afterwards, since the partner will not see the transcript.",
-        "vi": "Ghi âm lặng lẽ và chỉ chia sẻ bản tóm tắt sau cuộc họp, vì đối tác sẽ không hề được xem transcript.",
+        "en": "Record quietly and share only the summary afterwards, since the partner won't see the transcript.",
+        "vi": "Ghi âm lặng lẽ và chỉ chia sẻ bản tóm tắt sau cuộc họp, vì đối tác không được xem transcript.",
         "why": "Sai. Ghi âm mà không báo trước vi phạm sự đồng ý của người tham dự, dù họ có thấy transcript hay không."
       },
       {
@@ -2071,8 +2071,8 @@
       },
       {
         "key": "B",
-        "en": "Go ahead, but remove employees' names first so the attitude and loyalty ratings stay anonymous to managers.",
-        "vi": "Cứ làm, nhưng xoá tên nhân viên trước để các điểm thái độ và lòng trung thành được ẩn danh với quản lý.",
+        "en": "Go ahead, but remove employee names so the attitude and loyalty ratings stay anonymous to managers.",
+        "vi": "Cứ làm, nhưng xoá tên nhân viên để các điểm thái độ và lòng trung thành được ẩn danh với quản lý.",
         "why": "Sai. Mục đích vẫn là đánh giá từng người, nên ẩn danh chỉ là hình thức; nội dung tin nhắn vẫn dễ lộ danh tính."
       },
       {
@@ -2586,8 +2586,8 @@
       },
       {
         "key": "B",
-        "en": "Run it once on the full client dataset to check that it works, then compare the output with the original records.",
-        "vi": "Chạy thử một lần trên toàn bộ dữ liệu khách hàng để xem nó có hoạt động không, rồi so kết quả với bản gốc.",
+        "en": "Run it once on the full client dataset to check it works, then compare the output with the original records.",
+        "vi": "Chạy thử một lần trên toàn bộ dữ liệu khách hàng xem có hoạt động không, rồi so kết quả với bản gốc.",
         "why": "Sai. Chạy thử trên dữ liệu thật đã có thể làm lộ dữ liệu khách hàng nếu Skill tải lên nơi khác; phải xem xét trước khi chạy."
       },
       {
@@ -3049,8 +3049,8 @@
       },
       {
         "key": "C",
-        "en": "Appropriate if Claude explains its reasoning in each decision, so every student can see why the outcome was reached.",
-        "vi": "Phù hợp nếu Claude giải thích lập luận trong từng quyết định, để mỗi sinh viên thấy rõ vì sao có kết quả đó.",
+        "en": "Appropriate if Claude explains its reasoning in each decision, so students can see why the outcome was reached.",
+        "vi": "Phù hợp nếu Claude giải thích lập luận trong từng quyết định, để sinh viên thấy rõ vì sao có kết quả đó.",
         "why": "Sai. Giải thích lập luận không thay được việc con người có chuyên môn ra quyết định trong một việc rủi ro cao."
       },
       {
@@ -3288,8 +3288,8 @@
     "options": [
       {
         "key": "A",
-        "en": "A training gap: retrain the designers on the existing AI policy so they know which tools are approved for client work.",
-        "vi": "Thiếu đào tạo: đào tạo lại nhóm thiết kế về chính sách AI hiện có để họ biết công cụ nào được duyệt cho việc với khách.",
+        "en": "A training gap: retrain designers on the existing AI policy so they know which tools are approved for client work.",
+        "vi": "Thiếu đào tạo: đào tạo lại designer về chính sách AI hiện có để biết công cụ nào được duyệt cho việc với khách.",
         "why": "Sai. Chính sách hiện có không nói gì về ảnh người được tạo ra, nên đào tạo lại theo chính sách đó không lấp được chỗ trống."
       },
       {
@@ -3485,8 +3485,8 @@
     "options": [
       {
         "key": "A",
-        "en": "Ignore it, since a hiring manager already reads every draft before the job posting goes live on the careers site.",
-        "vi": "Bỏ qua, vì quản lý tuyển dụng đã đọc mọi bản nháp trước khi tin tuyển dụng được đăng lên trang tuyển dụng.",
+        "en": "Ignore it, since a hiring manager reads every draft before the job posting goes live on the careers site.",
+        "vi": "Bỏ qua, vì quản lý tuyển dụng đọc mọi bản nháp trước khi tin tuyển dụng được đăng lên trang tuyển dụng.",
         "why": "Sai. Người duyệt hiện tại đã bỏ sót thiên lệch nhiều lần, nên cần sửa cả cách soạn lẫn cách kiểm chứ không bỏ qua."
       },
       {
@@ -3497,7 +3497,7 @@
       },
       {
         "key": "C",
-        "en": "Treat it as an ethical risk: add inclusive-language guidance to the instructions and a bias check in review.",
+        "en": "Treat it as an ethical risk: add inclusive-language guidance to the instructions and a bias check in the review.",
         "vi": "Coi đây là rủi ro đạo đức: thêm hướng dẫn ngôn từ hoà nhập vào instructions và bước kiểm thiên lệch khi xem lại.",
         "why": "Đúng. Thiên lệch về tuổi là rủi ro đạo đức; cần sửa cả đầu vào (hướng dẫn soạn) lẫn khâu kiểm của con người."
       },
@@ -5671,8 +5671,8 @@
       },
       {
         "key": "C",
-        "en": "Yes, and Claude can also score candidates' answers against the competencies, with its scores used as the final result.",
-        "vi": "Có, và Claude còn có thể chấm câu trả lời của ứng viên theo từng năng lực, rồi lấy điểm của nó làm kết quả cuối cùng.",
+        "en": "Yes, and Claude can score candidates' answers against the competencies, using its scores as the final result.",
+        "vi": "Có, và Claude có thể chấm câu trả lời của ứng viên theo từng năng lực, lấy điểm của nó làm kết quả cuối cùng.",
         "why": "Sai. Mở rộng sang quyết định tuyển dụng có ảnh hưởng lớn tới người khác mà không có người chịu trách nhiệm quyết định cuối."
       },
       {
@@ -5917,8 +5917,8 @@
     "options": [
       {
         "key": "A",
-        "en": "Keep the names so Claude can personalize the findings and flag which individual students need follow-up.",
-        "vi": "Giữ tên để Claude cá nhân hoá kết quả và đánh dấu học sinh cụ thể nào cần theo dõi thêm.",
+        "en": "Keep the names so Claude can personalize findings and flag which individual students need follow-up.",
+        "vi": "Giữ tên để Claude cá nhân hoá kết quả và đánh dấu học sinh nào cần theo dõi thêm.",
         "why": "Sai. Mục đích là tìm xu hướng chung, không cần định danh từng học sinh; giữ tên làm lộ dữ liệu nhạy cảm của trẻ em."
       },
       {
@@ -6892,8 +6892,8 @@
       },
       {
         "key": "D",
-        "en": "Yes, as long as Claude also adds any safety steps it thinks the technicians forgot, without asking them.",
-        "vi": "Có, miễn là Claude tự thêm các bước an toàn nó cho là kỹ thuật viên đã quên, không cần hỏi họ.",
+        "en": "Yes, as long as Claude adds any safety steps it thinks the technicians forgot, without asking them.",
+        "vi": "Có, miễn là Claude thêm các bước an toàn nó cho là kỹ thuật viên đã quên, không cần hỏi họ.",
         "why": "Sai. Bước do Claude tự thêm chưa được chuyên gia kiểm, có thể sai hoặc không phù hợp với thiết bị thực tế."
       }
     ],
@@ -8188,8 +8188,8 @@
       },
       {
         "key": "C",
-        "en": "Skip the analysis, since customer data can't be used with Claude under any circumstances or company policy.",
-        "vi": "Bỏ phân tích, vì dữ liệu khách không được dùng với Claude trong bất kỳ trường hợp hay chính sách công ty nào.",
+        "en": "Skip the analysis, since customer data can't be used with Claude under any circumstances or policy.",
+        "vi": "Bỏ phân tích, vì không trường hợp hay chính sách nào cho dùng dữ liệu khách với Claude.",
         "why": "Sai. Nhận định tuyệt đối không đúng; dữ liệu đã tối giản có thể dùng nếu chính sách công ty cho phép."
       },
       {

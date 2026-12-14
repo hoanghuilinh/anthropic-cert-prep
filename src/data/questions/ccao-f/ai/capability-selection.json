@@ -259,8 +259,8 @@
     "options": [
       {
         "key": "A",
-        "en": "Publish, since four of the five statistics she checked were correct and the error was minor.",
-        "vi": "Đăng bài, vì bốn trong năm số liệu cô đã kiểm tra đều đúng, còn lỗi kia chỉ là lỗi nhỏ.",
+        "en": "Publish, since four of five statistics she checked were right and the error was minor.",
+        "vi": "Đăng bài, vì bốn trong năm số liệu cô đã kiểm đều đúng, còn lỗi kia chỉ là lỗi nhỏ.",
         "why": "Sai. Một lỗi đã thấy cho thấy các số chưa kiểm cũng có thể sai."
       },
       {
@@ -528,8 +528,8 @@
       },
       {
         "key": "B",
-        "en": "Use only incognito chats from now on, so Claude stops applying any remembered preference.",
-        "vi": "Từ nay chỉ dùng incognito chat, để Claude ngừng áp dụng bất kỳ sở thích nào đã được ghi nhớ.",
+        "en": "Use incognito chats from now on, so Claude stops applying any remembered preference.",
+        "vi": "Từ nay dùng incognito chat, để Claude ngừng áp dụng mọi sở thích đã ghi nhớ.",
         "why": "Sai. Mất luôn lợi ích của memory chỉ vì một sở thích cũ."
       },
       {
@@ -600,7 +600,7 @@
       },
       {
         "key": "D",
-        "en": "Ask Claude to calculate every total in the chat and paste the final numbers into a sheet.",
+        "en": "Ask Claude to calculate each total in chat and paste the final numbers into a sheet.",
         "vi": "Yêu cầu Claude tính mọi số tổng trong chat rồi dán kết quả cuối vào bảng tính.",
         "why": "Sai. Chỉ có số tĩnh, không có công thức để đồng nghiệp điều chỉnh."
       }
@@ -724,8 +724,8 @@
       },
       {
         "key": "C",
-        "en": "Keep the highest effort for everything and switch models only when the limit is close.",
-        "vi": "Giữ effort cao nhất cho mọi việc và chỉ đổi model khi sắp chạm giới hạn.",
+        "en": "Keep the highest effort for everything and switch models only near the limit.",
+        "vi": "Giữ effort cao nhất cho mọi việc và chỉ đổi model khi gần chạm giới hạn.",
         "why": "Sai. Vẫn lãng phí effort cho việc đơn giản suốt phần lớn thời gian."
       },
       {
@@ -2136,8 +2136,8 @@
       },
       {
         "key": "C",
-        "en": "Let Cowork run unattended overnight with full access, since renaming and sorting files is a low-risk task.",
-        "vi": "Để Cowork chạy không cần giám sát qua đêm với toàn quyền truy cập, vì đổi tên và sắp xếp tệp là việc rủi ro thấp.",
+        "en": "Let Cowork run unattended overnight with full access, since renaming and sorting files is low-risk.",
+        "vi": "Để Cowork chạy không giám sát qua đêm với toàn quyền truy cập, vì đổi tên và sắp xếp tệp ít rủi ro.",
         "why": "Sai. Đổi tên, di chuyển hàng loạt có thể khó hoàn tác; không nên cấp toàn quyền rồi bỏ mặc."
       },
       {
@@ -3790,7 +3790,7 @@
     "options": [
       {
         "key": "A",
-        "en": "Run Research in a normal chat each week, retyping the layout and the list of competitors every single time.",
+        "en": "Run Research in a normal chat each week, retyping the layout and the list of competitors each time.",
         "vi": "Mỗi tuần chạy Research trong một chat thường, gõ lại bố cục và danh sách đối thủ vào mỗi lần.",
         "why": "Sai. Làm được nhưng lặp lại thủ công, dễ lệch bố cục."
       },
@@ -3860,8 +3860,8 @@
       },
       {
         "key": "B",
-        "en": "Describe the error in her own words, leaving out the codes she does not understand.",
-        "vi": "Mô tả lỗi bằng lời của riêng mình, không nhắc đến những mã mà cô không hiểu rõ.",
+        "en": "Describe the error in her own words, skipping codes she does not understand.",
+        "vi": "Mô tả lỗi bằng lời của riêng mình, bỏ qua những mã mà cô không hiểu rõ.",
         "why": "Sai. Mất thông tin quan trọng để chẩn đoán."
       },
       {

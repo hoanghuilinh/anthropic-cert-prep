@@ -144,8 +144,8 @@
       },
       {
         "key": "C",
-        "en": "Ask for a longer, more detailed explanation so that every difficult idea is fully covered.",
-        "vi": "Yêu cầu một lời giải thích dài hơn, chi tiết hơn để mọi ý khó đều được trình bày đầy đủ.",
+        "en": "Ask for a longer, more detailed explanation so every difficult idea is fully covered.",
+        "vi": "Yêu cầu giải thích dài hơn, chi tiết hơn để mọi ý khó đều được trình bày đầy đủ.",
         "why": "Sai. Dài hơn càng khó với trẻ 10 tuổi."
       },
       {
@@ -763,7 +763,7 @@
     "options": [
       {
         "key": "A",
-        "en": "Paste the documents in a different order, putting the contract last so that it gets the most attention.",
+        "en": "Paste the documents in a different order, putting the contract last so it gets the most attention.",
         "vi": "Dán các tài liệu theo thứ tự khác, đặt hợp đồng ở cuối để nó được chú ý nhiều nhất.",
         "why": "Sai. Thứ tự không giải quyết việc ranh giới giữa các tài liệu không rõ."
       },
@@ -2955,8 +2955,8 @@
       },
       {
         "key": "B",
-        "en": "\"Summarize it again, but this time as bullet points grouped by each topic that came up in today's meeting.\"",
-        "vi": "\"Tóm tắt lại, nhưng lần này bằng gạch đầu dòng, nhóm theo từng chủ đề đã được nêu ra trong buổi họp hôm nay.\"",
+        "en": "\"Summarize it again, but this time as bullet points grouped by each topic raised in today's meeting.\"",
+        "vi": "\"Tóm tắt lại, nhưng lần này bằng gạch đầu dòng, nhóm theo từng chủ đề nêu ra trong buổi họp hôm nay.\"",
         "why": "Sai. Chỉ đổi hình thức trình bày mà chưa nói cần trích thông tin gì: người phụ trách, việc và hạn chót."
       },
       {
@@ -3009,8 +3009,8 @@
     "options": [
       {
         "key": "A",
-        "en": "Ask Claude to double-check its specs from memory and correct anything it doubts.",
-        "vi": "Nhờ Claude tự kiểm tra lại các thông số theo trí nhớ và sửa bất cứ chỗ nào nó nghi ngờ.",
+        "en": "Ask Claude to double-check its specs from memory and fix anything it doubts.",
+        "vi": "Nhờ Claude tự kiểm tra lại thông số theo trí nhớ và sửa chỗ nào nó nghi ngờ.",
         "why": "Sai. Trí nhớ của Claude chính là nguồn gây sai."
       },
       {
@@ -3962,8 +3962,8 @@
       },
       {
         "key": "B",
-        "en": "A stronger instruction in each step telling Claude not to repeat points made elsewhere.",
-        "vi": "Dặn mạnh hơn ở từng bước rằng Claude không được lặp lại ý đã nêu ở phần khác.",
+        "en": "A stronger instruction per step telling Claude not to repeat points made elsewhere.",
+        "vi": "Dặn mạnh hơn ở mỗi bước rằng Claude không lặp lại ý đã nêu ở phần khác.",
         "why": "Sai. Mỗi bước chỉ thấy phần việc của mình nên không biết phần khác đã nói gì; lời dặn mạnh hơn không thay được một bước xem tổng thể."
       },
       {

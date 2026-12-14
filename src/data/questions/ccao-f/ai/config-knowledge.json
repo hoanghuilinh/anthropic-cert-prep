@@ -12,8 +12,8 @@
     "options": [
       {
         "key": "A",
-        "en": "Correct each new evaluation by hand after Claude produces it, adding the two missing criteria.",
-        "vi": "Sửa tay từng bản đánh giá mới sau khi Claude tạo ra, thêm hai tiêu chí còn thiếu.",
+        "en": "Fix each new evaluation by hand after Claude writes it, adding the two missing criteria.",
+        "vi": "Sửa tay từng bản đánh giá mới sau khi Claude viết, thêm hai tiêu chí còn thiếu.",
         "why": "Sai. Chữa triệu chứng, tốn công mãi mà không sửa nguyên nhân trong Project."
       },
       {
@@ -416,7 +416,7 @@
     "options": [
       {
         "key": "A",
-        "en": "Claude reads every file in full for every single question, however many files the Project knowledge holds.",
+        "en": "Claude reads every file in full for every question, however many files the Project knowledge holds.",
         "vi": "Claude đọc toàn bộ mọi tệp cho từng câu hỏi, dù tài liệu Project có bao nhiêu tệp.",
         "why": "Sai. Khi tài liệu lớn, Project chuyển sang truy xuất phần liên quan thay vì đọc hết."
       },
@@ -1456,7 +1456,7 @@
     "options": [
       {
         "key": "A",
-        "en": "A Skill, because Skills are the right place for any material that is used more than once.",
+        "en": "A Skill, because Skills are the right place for any material used more than once.",
         "vi": "Một Skill, vì Skill là nơi thích hợp cho mọi tài liệu được dùng nhiều hơn một lần.",
         "why": "Sai. Skill dành cho quy trình hay cách làm lặp lại, không phải kho tài liệu riêng của một khách hàng."
       },
@@ -5069,8 +5069,8 @@
       },
       {
         "key": "B",
-        "en": "Users must uninstall and reinstall the Skill every time it is updated by the owner.",
-        "vi": "Người dùng phải gỡ rồi cài lại Skill mỗi lần người phụ trách cập nhật.",
+        "en": "Users must uninstall and reinstall the Skill each time the owner updates it.",
+        "vi": "Người dùng phải gỡ và cài lại Skill mỗi lần chủ sở hữu cập nhật.",
         "why": "Sai. Không phải cách cập nhật Skill."
       },
       {
@@ -6578,8 +6578,8 @@
       },
       {
         "key": "D",
-        "en": "Tell the team to ask Claude for help if anything goes wrong with the Projects or Skills after she moves on.",
-        "vi": "Dặn nhóm hỏi Claude để được giúp nếu có gì trục trặc với các Project hoặc Skill sau khi cô chuyển đi.",
+        "en": "Tell the team to ask Claude if anything goes wrong with the Projects or Skills after she leaves.",
+        "vi": "Dặn nhóm hỏi Claude nếu có gì trục trặc với các Project hoặc Skill sau khi cô rời đi.",
         "why": "Sai. Claude không thay được người sở hữu: nó không biết mục đích, nguồn hay thay đổi đang dở, cũng không chịu trách nhiệm cập nhật."
       }
     ],
