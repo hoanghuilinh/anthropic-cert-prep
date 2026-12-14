@@ -1,6 +1,6 @@
 # Bàn giao (cập nhật 2026-12-14)
 
-Dành cho một phiên Claude Code mới (máy khác hoặc tài khoản khác), không có bộ nhớ hay hội thoại trước. Đọc `CLAUDE.md` trước, rồi file này. Mọi thứ cần biết đều nằm trong repo; không phụ thuộc vào bộ nhớ (memory) của phiên cũ. Từ 2026-12-13 Linh đã xoá các hội thoại cũ và dọn các nhánh `claude/...` đã gộp; mọi PR từ #1 tới #49 đã gộp vào `main` (trừ #43, bản thử Kubai Icons, đóng không gộp). Ngày 2026-12-14: Linh chuyển sang tài khoản Claude khác và làm tiếp ở đó (xem mục 1a000).
+Dành cho một phiên Claude Code mới (máy khác hoặc tài khoản khác), không có bộ nhớ hay hội thoại trước. Đọc `CLAUDE.md` trước, rồi file này. Mọi thứ cần biết đều nằm trong repo; không phụ thuộc vào bộ nhớ (memory) của phiên cũ. Từ 2026-12-13 Linh đã xoá các hội thoại cũ và dọn các nhánh `claude/...` đã gộp; mọi PR từ #1 tới #50 đã gộp vào `main` (trừ #43, bản thử Kubai Icons, đóng không gộp). Ngày 2026-12-14: Linh chuyển sang tài khoản Claude khác và làm tiếp ở đó (xem mục 1a000); cuối ngày không còn PR mở, không còn nhánh nào ngoài `main`, không có việc dở dang.
 
 ## 1. Trạng thái hiện tại
 
@@ -194,7 +194,7 @@ Thêm: **lint sạch** (`c0da8ae`): đọc localStorage qua hook `useSyncExterna
 ## 5. Đề xuất (theo thứ tự ưu tiên)
 
 1. **Khi team gửi câu mới (811+):** thêm file nguồn trong `data/source/`, mở rộng `enrich:prepare` để đọc file đó.
-2. **Chứng chỉ tiếp theo:** chỉ khi người dùng bảo bắt đầu. Hỏi link nxskillup, rồi làm theo quyết định 5.
+2. **Chứng chỉ tiếp theo:** chỉ khi người dùng bảo bắt đầu. Cần Linh đưa đủ ba thứ: chọn chứng chỉ (CCAR-F, CCAR-P, CCDV-F hay CCDV-P), link nxskillup của bộ chính, file `Claude Cert Practice.html` (bộ sưu tầm; phiên cloud không đọc được máy Linh nên cần tải file lên). Rồi làm theo quyết định 5; câu Claude biên soạn đạt chuẩn đo ở cuối `docs/ccao-f-analysis.md` ngay từ đầu.
 3. ~~**Đăng nhập để đồng bộ tiến độ**~~: đã làm (xem mục 2d).
 4. ~~**Ôn câu sai, Luyện tập:** xáo đáp án~~: đã làm cho Ôn câu sai (mỗi vòng ôn xáo lại). Luyện tập cố ý giữ thứ tự gốc để khớp với đề gốc của team khi đối chiếu.
 
