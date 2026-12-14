@@ -69,7 +69,7 @@ npm run audit:vi                  # đo bản tiếng Việt có làm lộ đáp
 - **Thông tin về kỳ thi phải đúng thực tế.** Số câu, thời gian, điểm đạt, domain, chính sách thi chỉ lấy từ exam guide chính thức (tóm tắt và link ở `docs/exam-guide-ccao-f.md`). Không tự đặt số; chưa có nguồn chính thức thì ghi rõ trên giao diện là giả định. Exam guide đổi thì cập nhật `docs/exam-guide-ccao-f.md`, `src/data/certs.ts`, `src/data/examInfo.ts`, `src/lib/exam.ts` cùng lúc.
 
 - Câu team: giữ nguyên nghĩa, đáp án và chữ tiếng Anh gốc; chỉ sửa lỗi hiển thị rõ ràng và ghi vào `original.notes`. Quy trình và chuẩn từng trường: `docs/ENRICHMENT.md`.
-- Câu tự viết: viết mới hoàn toàn, có bản dịch, từ khoá tín hiệu, giải thích cho mọi đáp án, mẹo nhớ, link tài liệu chính thức; chia đều đáp án đúng A/B/C/D; ưu tiên domain còn ít câu so với tỷ lệ chính thức trong `docs/exam-guide-ccao-f.md`.
+- Câu tự viết: viết mới hoàn toàn, có bản dịch, từ khoá tín hiệu, giải thích cho mọi đáp án, mẹo nhớ, link tài liệu chính thức; chia đều đáp án đúng A/B/C/D; đáp án đúng chỉ dài nhất ở 15–20% câu chọn 1 và không dài hơn 1,1 lần trung bình đáp án sai; câu chọn 2 có 5 lựa chọn, cặp đáp án đúng chia đều (đo lại theo cuối `docs/ccao-f-analysis.md`); ưu tiên domain còn ít câu so với tỷ lệ chính thức trong `docs/exam-guide-ccao-f.md`.
 - Bài học: đọc 3–5 phút, có đủ các phần đào sâu (validator kiểm tra).
 - Mọi thay đổi dữ liệu phải qua `npm run validate` và `npm run build` trước khi commit.
 

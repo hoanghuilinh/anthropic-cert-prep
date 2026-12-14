@@ -303,6 +303,8 @@ Ký hiệu A/B/C/D: ô tròn `size-6 rounded-full border text-xs font-medium`, �
 ## 10. Accessibility
 
 - Tương phản đạt WCAG AA ở cả sáng và tối (xem bậc màu thương hiệu ở mục 2).
+- `muted-foreground` sáng là `oklch(0.53 0 0)`, tối hơn preset (`0.556`, neutral-500) một chút: bản của preset trên nền `muted` chỉ 4.34:1, nên chữ phụ trên nền xám (dải Sáng / Tối, phím `kbd`, ô đang chọn, thẻ tô nhạt `bg-primary/5`) không đạt AA. Bản mới đạt 4.8:1 trên `muted`. Không đổi lại về giá trị preset.
+- Kiểm tương phản tự động bằng axe-core (`wcag2a`, `wcag2aa`) trên các trang chính, cả sáng và tối, khi đổi token màu.
 - Mọi phần tử tương tác dùng được bằng bàn phím, có focus ring của preset (`ring-3 ring-ring/30`); không xoá `outline` mà không thay bằng ring.
 - Nút chỉ có icon phải có `aria-label`. Trạng thái bật/tắt dùng thuộc tính của Radix (`data-state`, `aria-pressed`), không tự đặt.
 - Ngôn ngữ: đoạn tiếng Anh có `lang="en"`.
