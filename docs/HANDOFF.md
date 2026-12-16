@@ -27,6 +27,15 @@ Dành cho một phiên Claude Code mới (máy khác hoặc tài khoản khác),
 - Bốn chứng chỉ còn lại (CCAR-F, CCAR-P, CCDV-F, CCDV-P) đang để "Sắp có".
 - **Giao diện (2026-12-06):** toàn bộ trang đã làm lại bằng shadcn/ui + Tailwind (preset `b1HXwyDE8`, icon Lucide, chế độ tối). Quy tắc bắt buộc ở `docs/ui-rules.md`; không còn `legacy.css`. Đã gộp vào `main`.
 
+## 1a00000. Phiên 2026-12-16 (cloud): bắt đầu 4 chứng chỉ còn lại
+
+- **Thông tin kỳ thi** (PR #55): domain, tỷ lệ và kỹ năng chính thức của CCDV-F (v1.1, 8 domain), CCDV-P (v1.0, 8), CCAR-F (v1.2, 5), CCAR-P (v1.1, 7) trong `src/data/certs.ts`, thông tin kỳ thi trong `src/data/examInfo.ts`, tóm tắt ở `docs/exam-guide-<mã>.md`. Vẫn để "Sắp có". **CCAR-F khác định dạng:** 60 câu, không có câu không tính điểm, đề chia theo 4 trên 6 tình huống; `src/lib/exam.ts` đang cứng theo CCAO-F (70 câu, 10 không tính điểm), phải cấu hình theo chứng chỉ trước khi mở CCAR-F.
+- **Lấy câu từ NxSkillUp qua MCP** (`https://nxskillup.ntq.solutions/api/v1/mcp`, token lưu bằng network secret của môi trường cloud, host `nxskillup.ntq.solutions`):
+  - Lượt thi (EXAM) **không** trả đáp án qua MCP, kể cả sau khi nộp (đã thử Kane 4: nộp trống, 0%; Kane 5: trả lời 1 câu). Trên tài khoản Linh còn 7 lượt thi CCAO-F dở (Maarek 1–6, Kane 6) và Kane 5 dở 1 câu.
+  - Lượt luyện tập (STUDY, `start_study_session` nguồn `REAL_EXAM`, tối đa 50 câu) trả `correctOptionIds`, giải thích từng đáp án và link tài liệu sau mỗi câu, kể cả khi trả lời sai; NxSkillUp ưu tiên câu chưa gặp. Không có bản tiếng Việt.
+  - Linh đồng ý để Claude trả lời hàng nghìn câu trên tài khoản của Linh (điểm luyện tập thấp, nhiều thẻ FSRS đến hạn). Script (ở scratchpad của phiên, chưa đưa vào repo): mở lượt 50 câu, trả lời đáp án cố định, lưu đề, lựa chọn, đáp án, giải thích; dừng khi 3 lượt liền không có câu mới hoặc 60 lượt. Chạy lần lượt CCDV-F, CCDV-P, CCAR-F, CCAR-P.
+- **Việc tiếp:** đưa dữ liệu thô vào `data/source/<mã>-nxskillup.json`, cấu hình Thi thử theo chứng chỉ, rồi làm giàu theo lô như CCAO-F (domain theo exam guide của chứng chỉ, dịch, giải thích tiếng Việt, từ khoá), mở chứng chỉ khi đủ câu. Bài học, thuật ngữ cho từng chứng chỉ chưa có.
+
 ## 1a0000. Phiên 2026-12-16 (trên máy): chia Bộ đề chính theo đề gốc NxSkillUp
 
 - **Lấy đề:** dùng Claude in Chrome trên Brave của Linh (đã đăng nhập NxSkillUp; computer use chỉ được xem trình duyệt). Trang Thi thử → CCAO-F → "Đề luyện thi biên soạn" có 13 đề. Câu hỏi lấy từ phản hồi `GET /api/v1/sessions/<id>/questions` khi bấm "Bắt đầu thi" (API cần token của trang nên không gọi thẳng; đề giữ thứ tự câu gốc). Script dùng lại: `scripts/nxskillup/capture-console.js` (dán vào Console). Mỗi đề đã tạo một lượt thi dở trong Lịch sử NxSkillUp của Linh. Dữ liệu: `data/source/nxskillup-exams.json` (870 câu).
@@ -179,8 +188,8 @@ Thêm: **lint sạch** (`c0da8ae`): đọc localStorage qua hook `useSyncExterna
    - Kiểm chứng sự thật theo tài liệu chính thức của Anthropic.
    - Được đề xuất thêm câu (vượt 300) hoặc tính năng giống đề thật nếu có lý do.
 5. **Làm xong CCAO-F rồi mới sang chứng chỉ khác.** Không tự bắt đầu chứng chỉ khác. Mỗi chứng chỉ sau có cùng cấu trúc:
-   - **Bộ chính:** Claude lấy bằng trình duyệt từ trang nxskillup.ntq.solutions (người dùng sẽ đưa link khi tới lúc), giống bộ 810 câu CCAO-F.
-   - **Bộ Claude biên soạn:** khoảng 300 câu.
+   - **Bộ chính:** lấy từ NxSkillUp, chỉ nguồn "Đề luyện thi biên soạn" (`REAL_EXAM`), **không lấy câu do AI tạo** (`AI_GENERATED`) (Linh, 2026-12-16). Cách lấy: mục 1a00000.
+   - ~~Bộ Claude biên soạn khoảng 300 câu~~: **bỏ** cho 4 chứng chỉ mới (Linh, 2026-12-16). Chỉ CCAO-F có bộ này.
    - **Bộ sưu tầm:** từ file HTML người dùng có (`Downloads/Claude Cert Practice.html` trên máy người dùng: CCAR-F 182, CCAR-P 119, Developer Foundation 85, Developer Professional 208 câu). Nếu không thấy file thì hỏi người dùng.
 6. **Câu gốc chỉ có tiếng Việt:** viết bản tiếng Anh, ghi vào `original.notes`, và thêm số câu vào `EN_TRANSLATED_FROM_VI` (đã làm với câu 574).
 
@@ -202,7 +211,7 @@ Thêm: **lint sạch** (`c0da8ae`): đọc localStorage qua hook `useSyncExterna
 ## 5. Đề xuất (theo thứ tự ưu tiên)
 
 1. **Khi team gửi câu mới (811+):** thêm file nguồn trong `data/source/`, mở rộng `enrich:prepare` để đọc file đó.
-2. **Chứng chỉ tiếp theo:** chỉ khi người dùng bảo bắt đầu. Cần Linh đưa đủ ba thứ: chọn chứng chỉ (CCAR-F, CCAR-P, CCDV-F hay CCDV-P), link nxskillup của bộ chính, file `Claude Cert Practice.html` (bộ sưu tầm; phiên cloud không đọc được máy Linh nên cần tải file lên). Rồi làm theo quyết định 5; câu Claude biên soạn đạt chuẩn đo ở cuối `docs/ccao-f-analysis.md` ngay từ đầu.
+2. **4 chứng chỉ còn lại (đang làm, Linh bảo làm cả 4 ngày 2026-12-16):** xem mục 1a00000. Bộ sưu tầm vẫn cần file `Claude Cert Practice.html` (phiên cloud không đọc được máy Linh nên cần tải file lên).
 3. ~~**Đăng nhập để đồng bộ tiến độ**~~: đã làm (xem mục 2d).
 4. ~~**Ôn câu sai, Luyện tập:** xáo đáp án~~: đã làm cho Ôn câu sai (mỗi vòng ôn xáo lại). Luyện tập cố ý giữ thứ tự gốc để khớp với đề gốc của team khi đối chiếu.
 
