@@ -3016,7 +3016,8 @@
     "trapTags": [
       "assumed-shared-state",
       "api-misconception",
-      "partial-fix"
+      "partial-fix",
+      "non-idempotent-retry"
     ],
     "sources": [
       {
