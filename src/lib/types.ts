@@ -165,6 +165,8 @@ export const TRAP_TAGS = {
   "floating-version": "Dùng alias hay bản mới nhất ở chỗ cần ghim phiên bản (model, agent, schema, judge)",
   "aggregate-hides-cohort": "Nhìn chỉ số gộp (tổng, trung bình, số đếm) nên không thấy nhóm nhỏ hay nhóm hiếm đang lỗi; cần tỷ lệ theo từng nhóm",
   "summary-loses-state": "Dựa vào compaction hay bản tóm tắt để giữ dữ kiện quan trọng thay vì lưu ra bản ghi lâu dài",
+  "non-idempotent-retry": "Thử lại hay chạy lại thao tác có tác dụng phụ (gửi thư, ghi có, tạo bản ghi) mà không có idempotency key, nên tác dụng phụ bị lặp",
+  "shared-writer": "Để nhiều agent hay tiến trình song song cùng ghi một file, một bản ghi hay cùng làm một hành động ra ngoài mà không có khoá hay người ghi duy nhất",
 } as const;
 
 export type TrapTag = keyof typeof TRAP_TAGS;
