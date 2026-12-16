@@ -1,0 +1,1846 @@
+[
+  {
+    "id": "ccdv-f-0001",
+    "source": "team",
+    "original": {
+      "n": 1,
+      "explanationEn": "By default, providing tools to the Messages API uses `tool_choice: {\"type\": \"auto\"}`, meaning Claude decides on each turn whether the request maps to a tool's described capability or can be answered directly. That judgment is exactly what makes an \"always call this tool\" requirement unreliable under default settings: no matter how emphatic the prompt, the decision remains probabilistic. The API therefore exposes **tool_choice** as a hard control: `{\"type\": \"tool\", \"name\": \"...\"}` forces a call to a specific named tool, and `{\"type\": \"any\"}` requires that some tool be called. This moves the guarantee out of the model's discretion and into the request contract, which is the right design whenever a step must happen every time.\n\nThe distinction between the two enforcement mechanisms is worth internalizing. *Whether* a tool is called is governed by `tool_choice`; *what shape* the tool input takes is governed by `strict: true`, which uses constrained sampling to guarantee schema conformance of the input JSON. The two are complementary: combining a forced `tool_choice` with strict tool definitions guarantees both that your tool is called and that its arguments validate. Prompt instructions and `input_examples` sit at a different layer entirely; they improve the likelihood of good triggering and well-formed inputs but provide no guarantee, so they suit cases where occasional direct responses are acceptable.\n\nOne boundary to remember: forced tool use (`any` or a named `tool`) is not compatible with manual extended thinking, so architectures using that mode must fall back to prompting-based steering. See [Forcing tool use](https://platform.claude.com/docs/en/agents-and-tools/tool-use/define-tools#forcing-tool-use) and the [Tool use overview](https://platform.claude.com/docs/en/agents-and-tools/tool-use/overview) for details.",
+      "notes": []
+    },
+    "cert": "CCDV-F",
+    "domain": "apps-integration",
+    "skill": "messages-api",
+    "type": "single",
+    "stem": {
+      "en": "An application must extract structured fields from every user message by calling an extract_fields tool before any other processing. With default settings, Claude sometimes replies in plain text without calling it. Which change guarantees the tool is called?",
+      "vi": "Một ứng dụng phải trích xuất các trường có cấu trúc từ mọi tin nhắn của người dùng bằng cách gọi tool extract_fields trước mọi bước xử lý khác. Với thiết lập mặc định, đôi khi Claude trả lời bằng văn bản thường mà không gọi tool này. Thay đổi nào đảm bảo tool luôn được gọi?"
+    },
+    "options": [
+      {
+        "key": "A",
+        "en": "Set tool_choice to {\"type\": \"tool\", \"name\": \"extract_fields\"} so the API requires that specific tool call.",
+        "vi": "Đặt tool_choice thành {\"type\": \"tool\", \"name\": \"extract_fields\"} để API bắt buộc phải gọi đúng tool đó.",
+        "why": "Đúng. tool_choice dạng tool kèm tên buộc Claude gọi đúng tool đó, nên việc gọi tool nằm trong hợp đồng của request chứ không còn do model tự quyết ở từng lượt."
+      },
+      {
+        "key": "B",
+        "en": "Add a firm system prompt instruction directing Claude to always call extract_fields before it responds.",
+        "vi": "Thêm một chỉ dẫn dứt khoát trong system prompt yêu cầu Claude luôn gọi extract_fields trước khi trả lời.",
+        "why": "Sai. Chỉ dẫn trong prompt, dù viết cứng đến đâu, chỉ làm tăng khả năng gọi tool; với tool_choice mặc định là auto, model vẫn tự quyết nên không có gì đảm bảo."
+      },
+      {
+        "key": "C",
+        "en": "Set strict: true on the tool definition so the API enforces that Claude invokes the tool every turn.",
+        "vi": "Đặt strict: true trong định nghĩa tool để API buộc Claude gọi tool ở mọi lượt.",
+        "why": "Sai. strict: true chỉ bảo đảm input của tool khớp schema khi tool được gọi; nó không quyết định tool có được gọi hay không, việc đó do tool_choice điều khiển."
+      },
+      {
+        "key": "D",
+        "en": "Provide input_examples in the tool definition so Claude triggers extract_fields far more consistently.",
+        "vi": "Cung cấp input_examples trong định nghĩa tool để Claude kích hoạt extract_fields ổn định hơn nhiều.",
+        "why": "Sai. input_examples giúp Claude gọi tool đúng lúc và điền input đúng dạng hơn, nhưng chỉ cải thiện xác suất, không bảo đảm tool được gọi ở mọi request."
+      }
+    ],
+    "answer": [
+      "A"
+    ],
+    "keywords": [
+      {
+        "stem": "guarantees the tool is called",
+        "option": "tool_choice"
+      }
+    ],
+    "tip": "Đề có \"bắt buộc, đảm bảo luôn gọi một tool\" thì chọn \"tool_choice dạng tool (hoặc any)\", không chọn chỉ dẫn prompt, strict hay input_examples.",
+    "asks": "Cơ chế nào trong Messages API đảm bảo Claude luôn gọi một tool cụ thể.",
+    "lessonRef": "",
+    "trapTags": [
+      "wrong-layer",
+      "wrong-feature"
+    ],
+    "sources": [
+      {
+        "title": "Forcing tool use",
+        "url": "https://platform.claude.com/docs/en/agents-and-tools/tool-use/define-tools#forcing-tool-use"
+      },
+      {
+        "title": "Tool use overview",
+        "url": "https://platform.claude.com/docs/en/agents-and-tools/tool-use/overview"
+      }
+    ]
+  },
+  {
+    "id": "ccdv-f-0002",
+    "source": "team",
+    "original": {
+      "n": 2,
+      "explanationEn": "Correct option:\n\n**Give the agent lightweight references such as file paths and stored queries, and let it load the content it needs through tools as the task progresses**\n\nAnthropic's context engineering guidance describes a shift from preloading everything to \"just in time\" context strategies. Agents keep lightweight identifiers, such as file paths, stored queries, and web links, and use tools to load data into context at runtime.\n\nThis keeps the context focused on what the current step needs and lets the agent discover new or changed files as it works, which fixes both the waste and the missed files.\n\nThe guidance also notes that hybrid designs can preload a small amount of high-value context and explore the rest on demand. Claude Code itself works this way, using search tools to load files on demand.\n\nIncorrect options:\n\n**Preload a larger set of search results at the start, so that any document the agent might need later is already somewhere in its context window** - Preloading more results makes the waste and latency worse, and it still captures only what the search returned before the task began.\n\nLarger contexts also dilute the model's attention across mostly irrelevant material. The goal is context gathered as the task unfolds, which preloading cannot provide. Retrieval quality would not improve either.\n\n**Summarize each retrieved document into a short abstract before the first request, and send only the abstracts with no way to open the originals** - Abstracts shrink the request but remove the agent's ability to read the details it actually needs at a later step.\n\nFiles added during the task would still be missed. The just-in-time approach keeps references so the agent can open full content when a step requires it. Summaries also lose exact details the agent may need.\n\n**Move all documents into the system prompt with prompt caching, so repeated requests reuse the preloaded context at a lower token price** - Caching lowers the cost of resending the same prefix, but every document still occupies the context window on every request.\n\nIt also freezes the set of documents at the start of the task. The problem is what enters context and when, not only its token price. Cheaper tokens do not make the context smaller.\n\nReferences:\n\n[Anthropic Engineering: Effective context engineering for AI agents – Context retrieval and agentic search](https://www.anthropic.com/engineering/effective-context-engineering-for-ai-agents#context-retrieval-and-agentic-search)\n\n[Anthropic Engineering: Effective context engineering for AI agents – Why context engineering is important to building capable agents](https://www.anthropic.com/engineering/effective-context-engineering-for-ai-agents#why-context-engineering-is-important-to-building-capable-agents)\n\n[Anthropic Engineering: Effective context engineering for AI agents – Context engineering for long-horizon tasks](https://www.anthropic.com/engineering/effective-context-engineering-for-ai-agents#context-engineering-for-long-horizon-tasks)",
+      "notes": []
+    },
+    "cert": "CCDV-F",
+    "domain": "prompt-context",
+    "skill": "grounding-citation",
+    "type": "single",
+    "stem": {
+      "en": "A research agent preloads every document that an embedding search returns for a question into its first request, often 150,000 tokens. Many documents go unused, latency is high, and relevant files added during the task are missed. The team wants the agent to gather context as the task unfolds.\n\nWhich design fits this goal?",
+      "vi": "Một research agent nạp sẵn vào request đầu tiên mọi tài liệu mà embedding search trả về cho câu hỏi, thường tới 150.000 token. Nhiều tài liệu không được dùng, độ trễ cao, và các file liên quan được thêm vào trong lúc làm việc thì bị bỏ sót. Nhóm muốn agent thu thập context dần dần theo tiến trình công việc.\n\nThiết kế nào phù hợp với mục tiêu này?"
+    },
+    "options": [
+      {
+        "key": "A",
+        "en": "Preload a larger set of search results at the start, so that any document the agent might need later is already somewhere in its context window",
+        "vi": "Nạp sẵn một tập kết quả tìm kiếm lớn hơn ngay từ đầu, để tài liệu nào agent có thể cần về sau cũng đã nằm đâu đó trong context window",
+        "why": "Sai. Nạp thêm chỉ làm lãng phí và độ trễ tệ hơn, mà vẫn chỉ có những gì tìm được trước khi bắt đầu, nên file thêm vào giữa chừng vẫn bị bỏ sót."
+      },
+      {
+        "key": "B",
+        "en": "Summarize each retrieved document into a short abstract before the first request, and send only the abstracts with no way to open the originals",
+        "vi": "Tóm tắt mỗi tài liệu tìm được thành một đoạn ngắn trước request đầu tiên, và chỉ gửi các đoạn tóm tắt, không có cách nào mở bản gốc",
+        "why": "Sai. Bản tóm tắt làm request nhỏ đi nhưng mất chi tiết mà agent cần ở bước sau, và file mới thêm trong lúc làm việc vẫn không được phát hiện."
+      },
+      {
+        "key": "C",
+        "en": "Give the agent lightweight references such as file paths and stored queries, and let it load the content it needs through tools as the task progresses",
+        "vi": "Cho agent các tham chiếu nhẹ như đường dẫn file và truy vấn đã lưu, để agent tự nạp nội dung cần thiết qua tool khi công việc tiến triển",
+        "why": "Đúng. Đây là chiến lược context \"just in time\": agent giữ tham chiếu nhẹ và nạp dữ liệu qua tool khi cần, nên context gọn và thấy được cả file mới thêm vào."
+      },
+      {
+        "key": "D",
+        "en": "Move all documents into the system prompt with prompt caching, so repeated requests reuse the preloaded context at a lower token price",
+        "vi": "Chuyển toàn bộ tài liệu vào system prompt kèm prompt caching, để các request lặp lại dùng lại context đã nạp với giá token thấp hơn",
+        "why": "Sai. Caching chỉ giảm giá khi gửi lại cùng prefix; mọi tài liệu vẫn chiếm context window ở mỗi request, và tập tài liệu bị cố định từ lúc bắt đầu."
+      }
+    ],
+    "answer": [
+      "C"
+    ],
+    "keywords": [
+      {
+        "stem": "gather context as the task unfolds",
+        "option": "load the content it needs through tools"
+      }
+    ],
+    "tip": "Đề có \"thu thập context dần theo tiến trình\" thì chọn \"giữ tham chiếu nhẹ (đường dẫn, truy vấn) và nạp qua tool khi cần\" (just in time).",
+    "asks": "Cách để agent lấy context đúng lúc cần thay vì nạp sẵn mọi tài liệu ngay từ đầu.",
+    "lessonRef": "",
+    "trapTags": [
+      "partial-fix",
+      "wrong-feature"
+    ],
+    "sources": [
+      {
+        "title": "Anthropic Engineering: Effective context engineering for AI agents – Context retrieval and agentic search",
+        "url": "https://www.anthropic.com/engineering/effective-context-engineering-for-ai-agents#context-retrieval-and-agentic-search"
+      },
+      {
+        "title": "Anthropic Engineering: Effective context engineering for AI agents – Why context engineering is important to building capable agents",
+        "url": "https://www.anthropic.com/engineering/effective-context-engineering-for-ai-agents#why-context-engineering-is-important-to-building-capable-agents"
+      },
+      {
+        "title": "Anthropic Engineering: Effective context engineering for AI agents – Context engineering for long-horizon tasks",
+        "url": "https://www.anthropic.com/engineering/effective-context-engineering-for-ai-agents#context-engineering-for-long-horizon-tasks"
+      }
+    ]
+  },
+  {
+    "id": "ccdv-f-0003",
+    "source": "team",
+    "original": {
+      "n": 3,
+      "explanationEn": "The account ID is a value that the application knows and that the model should not choose. As long as the model writes the `account_id` argument, any text in the conversation can influence it, including an ID that a tenant types. The fix is to set the value in code that runs on every call. This is **deterministic enforcement through a hook**: the result does not depend on a choice by the model.\n\nIn the Agent SDK, hooks are callbacks registered under the `hooks` option. The SDK runs them when an event occurs, and the model does not decide whether they run. A `PreToolUse` hook runs after the model requests a tool call and before the tool executes. Its matcher is compared with the tool name, and an MCP tool is matched by its full name, such as `mcp__billing__get_invoices`. The callback receives `tool_input` and returns a `hookSpecificOutput` object. That object can carry a `permissionDecision` and an `updatedInput`. The `updatedInput` should be a new object, not a changed copy of the original. When it is paired with `\"allow\"`, the SDK approves the call with the modified input. The callback can therefore copy the model's arguments, overwrite `account_id` with the session's value, and return the result. The MCP server then receives the session's ID on every call. See [Intercept and control agent behavior with hooks](https://code.claude.com/docs/en/agent-sdk/hooks) for the output fields and the matcher rules.\n\nOne limit matters for a guard like this. If a hook callback throws an error, the action usually continues by default. Set `onFailure: \"block\"` (`on_failure=\"block\"` in Python) on the matcher when the call must not run without the rewrite. The page [Configure permissions](https://code.claude.com/docs/en/agent-sdk/permissions) explains that hooks are evaluated first in the permission flow. This is why a `PreToolUse` hook receives calls that allow rules would otherwise approve automatically.\n\nThe other approaches either leave the choice of argument with the model or act too late. A stronger system prompt instruction is guidance, and the prompt already states the correct ID. A `UserPromptSubmit` hook that adds the ID as `additionalContext` does run on every prompt. However, it only puts the ID in context a second time, and the model still writes the argument. A `PostToolUse` hook runs after the tool has returned, so it can report a wrong lookup but cannot change the ID that the lookup used.",
+      "notes": []
+    },
+    "cert": "CCDV-F",
+    "domain": "agents-workflows",
+    "skill": "agent-sdk-hooks",
+    "type": "single",
+    "stem": {
+      "en": "A tenant-support agent for a property-management business is built on the Agent SDK. It calls a tool on a shared MCP server, \"mcp__billing__get_invoices\", which takes an \"account_id\" argument. Each session belongs to one signed-in tenant, and the system prompt states that tenant's account ID. Traces show that the model sometimes passes an account ID that the tenant typed in a message, and another tenant's invoices are returned. Which change most reliably makes every call use the session's account ID?",
+      "vi": "Một agent hỗ trợ người thuê nhà của một công ty quản lý bất động sản được xây bằng Agent SDK. Agent gọi một tool trên MCP server dùng chung, \"mcp__billing__get_invoices\", nhận tham số \"account_id\". Mỗi session thuộc về một người thuê đã đăng nhập, và system prompt ghi account ID của người đó. Trace cho thấy đôi khi model truyền account ID mà người thuê gõ trong tin nhắn, và hoá đơn của người thuê khác bị trả về. Thay đổi nào đáng tin cậy nhất để mọi lần gọi đều dùng account ID của session?"
+    },
+    "options": [
+      {
+        "key": "A",
+        "en": "Register a \"PostToolUse\" hook on the tool that compares \"account_id\" with the session's value and sends an alert on a mismatch, so that each wrong lookup is reported to the team.",
+        "vi": "Đăng ký hook \"PostToolUse\" cho tool để so \"account_id\" với giá trị của session và gửi cảnh báo khi không khớp, để mỗi lần tra cứu sai đều được báo cho nhóm.",
+        "why": "Sai. PostToolUse chạy sau khi tool đã trả kết quả, nên chỉ báo được lần tra cứu sai chứ không đổi được ID mà lần tra cứu đó đã dùng; dữ liệu vẫn bị lộ."
+      },
+      {
+        "key": "B",
+        "en": "Register a \"PreToolUse\" hook on the tool that returns \"allow\" with an \"updatedInput\" whose \"account_id\" is the session's value, so that the model's argument is replaced before the call.",
+        "vi": "Đăng ký hook \"PreToolUse\" cho tool trả về \"allow\" kèm \"updatedInput\" có \"account_id\" là giá trị của session, để tham số của model bị thay trước khi gọi.",
+        "why": "Đúng. PreToolUse chạy trước khi tool thực thi; trả allow kèm updatedInput ghi đè account_id bằng giá trị của session ở mọi lần gọi, không phụ thuộc lựa chọn của model."
+      },
+      {
+        "key": "C",
+        "en": "Rewrite the system prompt to say that \"account_id\" must be the signed-in tenant's ID and that IDs typed in messages must be ignored, so that the model stops passing them.",
+        "vi": "Viết lại system prompt nói rằng \"account_id\" phải là ID của người thuê đã đăng nhập và phải bỏ qua ID gõ trong tin nhắn, để model thôi truyền các ID đó.",
+        "why": "Sai. System prompt chỉ là hướng dẫn và vốn đã ghi đúng ID; model vẫn là bên viết tham số nên văn bản trong hội thoại vẫn có thể kéo nó đi."
+      },
+      {
+        "key": "D",
+        "en": "Register a \"UserPromptSubmit\" hook that returns the session's account ID as \"additionalContext\", so that the correct ID is added to the context on every turn before the tool is called.",
+        "vi": "Đăng ký hook \"UserPromptSubmit\" trả account ID của session dưới dạng \"additionalContext\", để ID đúng được thêm vào context ở mọi lượt trước khi gọi tool.",
+        "why": "Sai. Hook này chỉ đưa ID vào context thêm một lần nữa; model vẫn tự viết account_id nên vẫn có thể dùng ID mà người thuê gõ vào."
+      }
+    ],
+    "answer": [
+      "B"
+    ],
+    "keywords": [
+      {
+        "stem": "most reliably makes every call use the session's account ID",
+        "option": "\"updatedInput\" whose \"account_id\" is the session's value"
+      }
+    ],
+    "tip": "Đề có \"giá trị ứng dụng đã biết, model không được tự chọn\" thì chọn \"hook PreToolUse ghi đè input bằng updatedInput\".",
+    "asks": "Cách ép tham số của tool luôn là giá trị của session một cách tất định trong Agent SDK.",
+    "lessonRef": "",
+    "trapTags": [
+      "wrong-layer",
+      "partial-fix"
+    ],
+    "sources": [
+      {
+        "title": "Intercept and control agent behavior with hooks",
+        "url": "https://code.claude.com/docs/en/agent-sdk/hooks"
+      },
+      {
+        "title": "Configure permissions",
+        "url": "https://code.claude.com/docs/en/agent-sdk/permissions"
+      }
+    ]
+  },
+  {
+    "id": "ccdv-f-0004",
+    "source": "team",
+    "original": {
+      "n": 4,
+      "explanationEn": "Choosing a model tier means matching the task to capability, speed and cost, and then checking the choice with a test on real data. The task is a single label from six choices for each email. That is a simple, high-volume routing task. The requirement that cannot be relaxed is the time limit, because help-desk staff wait for the label. Anthropic's guidance for this kind of work is the **efficiency-first** approach: start with the fastest, lowest-priced tier, test it thoroughly on the real task, and move up a tier only if the test shows that the lower tier lacks a specific capability. See [Choosing the right model](https://platform.claude.com/docs/en/about-claude/models/choosing-a-model).\n\nThe Haiku tier is described as the tier for classification, extraction and routing, and it has the lowest latency and the lowest token prices. The `output_config.effort` setting controls how many tokens the model spends inside a tier, including thinking. For speed-critical applications the latency guidance names the Haiku tier at `low` effort. See [Reducing latency](https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/reduce-latency) and [Effort](https://platform.claude.com/docs/en/build-with-claude/effort). The labeled set of past emails matters because a tier change is a behavior change. Running the same emails on the new tier and comparing accuracy with the current results shows whether quality holds before production moves. See [Define success criteria and build evaluations](https://platform.claude.com/docs/en/test-and-evaluate/develop-tests).\n\nLowering effort on the Opus tier is a valid control, and effort is often useful to adjust before switching models. But the router would keep paying the highest token prices of the tiers discussed for a task that does not need that capability, so it does not give the lowest cost per email. The Message Batches API gives a discount, but it is asynchronous and results can take up to 24 hours, so it cannot serve a queue where staff wait for each label. Streaming changes when the first tokens are delivered, not how long generation takes. A program that needs the full label gains almost nothing from it, and the bill does not change. The cost guidance in [Optimizing for cost and intelligence](https://platform.claude.com/docs/en/about-claude/models/optimizing-for-cost-and-intelligence) separates these options: batch processing is for work that can wait, and model choice and effort are the settings that change speed and price for live requests.",
+      "notes": []
+    },
+    "cert": "CCDV-F",
+    "domain": "model-optimization",
+    "skill": "model-tier-release",
+    "type": "single",
+    "stem": {
+      "en": "A university help desk routes each student email to one of six departments with one Messages API call on an Opus-tier model at the default effort. Help-desk staff see an email only after its label returns. The labels are nearly always correct, but they often arrive later than the queue's time limit allows. The team has a labeled set of past emails. Which change most directly meets the time limit at the lowest cost per email?",
+      "vi": "Bộ phận hỗ trợ của một trường đại học chuyển mỗi email của sinh viên tới một trong sáu phòng ban bằng một lần gọi Messages API trên model tầng Opus ở effort mặc định. Nhân viên chỉ thấy email sau khi nhãn được trả về. Nhãn gần như luôn đúng, nhưng thường đến muộn hơn giới hạn thời gian của hàng đợi. Nhóm có một tập email cũ đã gán nhãn. Thay đổi nào đáp ứng giới hạn thời gian trực tiếp nhất với chi phí mỗi email thấp nhất?"
+    },
+    "options": [
+      {
+        "key": "A",
+        "en": "Set effort to \"low\" on the Opus-tier model and rerun the labeled emails to confirm accuracy, so that each label needs less thinking before it returns.",
+        "vi": "Đặt effort \"low\" trên model tầng Opus và chạy lại các email đã gán nhãn để xác nhận độ chính xác, để mỗi nhãn cần ít suy nghĩ hơn trước khi trả về.",
+        "why": "Sai. Giảm effort giúp nhanh hơn, nhưng router vẫn trả giá token cao nhất cho một việc phân loại đơn giản, nên không phải chi phí mỗi email thấp nhất."
+      },
+      {
+        "key": "B",
+        "en": "Move the router to the Haiku tier and send its calls through the Message Batches API, so that each email is labeled at the discounted batch price.",
+        "vi": "Chuyển router sang tầng Haiku và gửi các lần gọi qua Message Batches API, để mỗi email được gán nhãn với giá batch đã giảm.",
+        "why": "Sai. Message Batches API xử lý bất đồng bộ, kết quả có thể mất tới 24 giờ, nên không dùng được cho hàng đợi mà nhân viên phải chờ từng nhãn."
+      },
+      {
+        "key": "C",
+        "en": "Stream the Opus-tier response and read the label from the first text deltas, so that the router receives the department sooner on each call.",
+        "vi": "Stream response của tầng Opus và đọc nhãn từ các text delta đầu tiên, để router nhận được phòng ban sớm hơn ở mỗi lần gọi.",
+        "why": "Sai. Streaming chỉ đổi thời điểm token đầu tiên tới, không rút ngắn thời gian sinh; chương trình cần cả nhãn nên gần như không lợi gì, hoá đơn cũng không đổi."
+      },
+      {
+        "key": "D",
+        "en": "Run the labeled emails on the Haiku tier at \"low\" effort and move the router there if accuracy holds, so that labels return faster at lower prices.",
+        "vi": "Chạy thử các email đã gán nhãn trên tầng Haiku effort \"low\", chuyển router sang đó nếu độ chính xác giữ được, để nhãn về nhanh hơn và rẻ hơn.",
+        "why": "Đúng. Phân loại đơn giản, số lượng lớn hợp với tầng Haiku effort low (độ trễ và giá thấp nhất); chạy lại tập đã gán nhãn để xác nhận chất lượng trước khi đổi."
+      }
+    ],
+    "answer": [
+      "D"
+    ],
+    "keywords": [
+      {
+        "stem": "at the lowest cost per email",
+        "option": "Haiku tier at \"low\" effort"
+      }
+    ],
+    "tip": "Đề có \"phân loại, định tuyến đơn giản, cần nhanh và rẻ, có tập đã gán nhãn\" thì chọn \"thử tầng Haiku effort low trên tập đó rồi mới chuyển\".",
+    "asks": "Chọn tầng model và effort cho việc phân loại cần nhanh và rẻ, có kiểm chứng bằng dữ liệu đã gán nhãn.",
+    "lessonRef": "",
+    "trapTags": [
+      "model-mismatch",
+      "misread-constraint"
+    ],
+    "sources": [
+      {
+        "title": "Choosing the right model",
+        "url": "https://platform.claude.com/docs/en/about-claude/models/choosing-a-model"
+      },
+      {
+        "title": "Reducing latency",
+        "url": "https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/reduce-latency"
+      },
+      {
+        "title": "Effort",
+        "url": "https://platform.claude.com/docs/en/build-with-claude/effort"
+      },
+      {
+        "title": "Define success criteria and build evaluations",
+        "url": "https://platform.claude.com/docs/en/test-and-evaluate/develop-tests"
+      },
+      {
+        "title": "Optimizing for cost and intelligence",
+        "url": "https://platform.claude.com/docs/en/about-claude/models/optimizing-for-cost-and-intelligence"
+      }
+    ]
+  },
+  {
+    "id": "ccdv-f-0005",
+    "source": "team",
+    "original": {
+      "n": 5,
+      "explanationEn": "Correct option:\n\n**Return each article from `search_kb` as a `search_result` block with its URL as source, a title, and text content, with citations enabled for those results**\n\nCustom tools can return `search_result` blocks, which give retrieval-augmented applications the same kind of citations that web search provides. Each block has a source, such as the article URL, a title, and an array of text content.\n\nCitations are disabled by default for search results, so the tool enables them on each result. Claude then attaches `search_result_location` citations to the text that draws on an article, including the source and the cited text.\n\nEvery statement in the answer becomes traceable to a specific article. Reviewers can open the cited URL and check the passage themselves.\n\nIncorrect options:\n\n**Ask Claude in the system prompt to append a list of article titles, section names, and URLs at the end of each answer, based on the articles it remembers reading in the conversation** - A list of titles, sections and URLs at the end of the answer does not tie each statement to the article it came from. Claude's recollection of what it read is also not verifiable attribution.\n\nAuditors need per-claim links. Returning `search_result` blocks with citations enabled gives structured citations that are generated alongside the answer text itself.\n\n**Paste all knowledge-base articles into the system prompt at the start of each conversation, so that Claude can quote any article directly without calling the tool** - Loading the whole knowledge base into each conversation wastes context and cost, and it still provides no structured attribution per claim.\n\nThe tool-based approach already retrieves the relevant articles; the gap is how they are returned, not how many articles Claude can see. A large prompt can also crowd out room for the conversation itself.\n\n**Keep the plain-text results and have a separate service add links later by searching the answer for phrases that seem to come from articles** - Matching phrases after the fact is unreliable: paraphrased statements will not match, and common phrases can match the wrong article.\n\nCitations generated alongside the answer are more accurate than guesses reconstructed later, and they come directly from the content Claude used. Post-processing adds a second system that can silently get links wrong.\n\nReferences:\n\n[Claude Platform documentation: Search results – Method 1: Search results from tool calls](https://platform.claude.com/docs/en/build-with-claude/search-results#method-1-search-results-from-tool-calls)\n\n[Claude Platform documentation: Search results – Citation control](https://platform.claude.com/docs/en/build-with-claude/search-results#citation-control)\n\n[Claude Platform documentation: Search results – Claude's response with citations](https://platform.claude.com/docs/en/build-with-claude/search-results#claudes-response-with-citations)",
+      "notes": []
+    },
+    "cert": "CCDV-F",
+    "domain": "prompt-context",
+    "skill": "grounding-citation",
+    "type": "single",
+    "stem": {
+      "en": "A support assistant has a `search_kb` tool that returns knowledge-base articles to Claude as plain text inside tool results. Answers are accurate, but the support team cannot see which article supports each statement, and auditors want every claim linked to the article URL it came from.\n\nWhich change best meets this requirement?",
+      "vi": "Một trợ lý hỗ trợ khách hàng có tool `search_kb` trả về các bài trong kho kiến thức cho Claude dưới dạng văn bản thường trong tool result. Câu trả lời chính xác, nhưng nhóm hỗ trợ không thấy bài nào là căn cứ cho từng nhận định, và kiểm toán viên muốn mọi nhận định được liên kết tới URL của bài làm nguồn.\n\nThay đổi nào đáp ứng tốt nhất yêu cầu này?"
+    },
+    "options": [
+      {
+        "key": "A",
+        "en": "Return each article from `search_kb` as a `search_result` block with its URL as source, a title, and text content, with citations enabled for those results",
+        "vi": "Trả mỗi bài từ `search_kb` dưới dạng block `search_result` có URL làm source, có tiêu đề và nội dung văn bản, đồng thời bật citations cho các kết quả đó",
+        "why": "Đúng. Tool tự viết có thể trả block search_result; khi bật citations, Claude gắn trích dẫn search_result_location vào từng đoạn dùng bài đó, nên mỗi nhận định truy được tới URL."
+      },
+      {
+        "key": "B",
+        "en": "Paste all knowledge-base articles into the system prompt at the start of each conversation, so that Claude can quote any article directly without calling the tool",
+        "vi": "Dán toàn bộ bài trong kho kiến thức vào system prompt ở đầu mỗi cuộc hội thoại, để Claude trích dẫn trực tiếp bất kỳ bài nào mà không cần gọi tool",
+        "why": "Sai. Nạp cả kho vào mỗi hội thoại tốn context và chi phí, mà vẫn không tạo được trích dẫn có cấu trúc cho từng nhận định."
+      },
+      {
+        "key": "C",
+        "en": "Keep the plain-text results and have a separate service add links later by searching the answer for phrases that seem to come from articles",
+        "vi": "Giữ kết quả dạng văn bản thường và cho một dịch vụ riêng thêm link sau đó bằng cách dò trong câu trả lời các cụm từ có vẻ lấy từ các bài",
+        "why": "Sai. Dò cụm từ sau khi trả lời không đáng tin: câu diễn đạt lại sẽ không khớp, cụm từ phổ biến lại khớp nhầm bài, và link sai thì không ai hay."
+      },
+      {
+        "key": "D",
+        "en": "Ask Claude in the system prompt to append a list of article titles, section names, and URLs at the end of each answer, based on the articles it remembers reading in the conversation",
+        "vi": "Yêu cầu Claude trong system prompt thêm vào cuối mỗi câu trả lời một danh sách tiêu đề bài, tên mục và URL, dựa trên các bài mà nó nhớ là đã đọc trong hội thoại",
+        "why": "Sai. Danh sách ở cuối không gắn từng nhận định với nguồn của nó, và việc Claude tự nhớ đã đọc gì không phải trích dẫn kiểm chứng được."
+      }
+    ],
+    "answer": [
+      "A"
+    ],
+    "keywords": [
+      {
+        "stem": "every claim linked to the article URL it came from",
+        "option": "citations enabled"
+      }
+    ],
+    "tip": "Đề có \"mỗi nhận định phải gắn với nguồn\" và tool truy xuất thì chọn \"trả block search_result và bật citations\".",
+    "asks": "Cách để câu trả lời dựa trên tool truy xuất có trích dẫn nguồn cho từng nhận định.",
+    "lessonRef": "",
+    "trapTags": [
+      "ai-self-check",
+      "plausible-but-unrelated"
+    ],
+    "sources": [
+      {
+        "title": "Claude Platform documentation: Search results – Method 1: Search results from tool calls",
+        "url": "https://platform.claude.com/docs/en/build-with-claude/search-results#method-1-search-results-from-tool-calls"
+      },
+      {
+        "title": "Claude Platform documentation: Search results – Citation control",
+        "url": "https://platform.claude.com/docs/en/build-with-claude/search-results#citation-control"
+      },
+      {
+        "title": "Claude Platform documentation: Search results – Claude's response with citations",
+        "url": "https://platform.claude.com/docs/en/build-with-claude/search-results#claudes-response-with-citations"
+      }
+    ]
+  },
+  {
+    "id": "ccdv-f-0006",
+    "source": "team",
+    "original": {
+      "n": 6,
+      "explanationEn": "Correct options:\n\n**Implement the mandatory checks and the approval step as deterministic workflow stages in code, so that each case passes through them in the same order and leaves an audit record**\n\nThe checks and the approval are fixed requirements, so they belong in code as deterministic stages.\n\nEvery case passes through them in order, and the workflow writes the audit record itself.\n\nAnthropic recommends workflows for well-defined steps that need predictability. Approval stays a human decision at a fixed point in every case.\n\n**Inside the investigation stage, let a bounded agent choose which evidence tools to call for each case, limited to approved read-only tools and a turn budget**\n\nThe investigation is open-ended: which evidence matters depends on the case.\n\nThat is where an agent adds value, because it can decide which tools to call based on what it finds.\n\nBounding it to approved read-only tools and a turn budget keeps its autonomy inside the stage, while the workflow still controls what happens before and after.\n\nIncorrect options:\n\n**Give one autonomous agent control over the checks, the investigation, and the approval, with a system prompt listing the required order of the checks and the approval rule it must apply to each case** - A fully autonomous agent decides its own process, so the fixed order and the approval become instructions it may not follow. Auditors need guarantees, not likely behavior.\n\nLetting the agent control approval also removes the human decision point. Auditors would have to trust the agent's account of what it did.\n\n**Replace the investigation with a fixed script that queries each evidence source in the same order for each case, so the whole process stays deterministic** - A fixed script makes the investigation predictable, but it queries every source for every case, which is slow and costly when relevant evidence differs by case.\n\nIt loses the flexibility the investigation stage actually needs. It is deterministic in the wrong place. Cost and time grow with every source added. The flexible stage should stay flexible, within bounds.\n\n**Run the checks, investigation, and approval as parallel agents that each work on the case independently, then combine their results at the end of the run** - The stages depend on each other: the checks must finish before investigation, and approval comes last. Running them in parallel breaks that order.\n\nApproval in particular cannot happen before the evidence it approves exists. Parallelism only helps when the parts are independent, which these are not. The order of stages is part of the compliance requirement.\n\nReferences:\n\n[Anthropic Engineering: Building Effective AI Agents – When (and when not) to use agents](https://www.anthropic.com/engineering/building-effective-agents#when-and-when-not-to-use-agents)\n\n[Anthropic Engineering: Building Effective AI Agents – Combining and customizing these patterns](https://www.anthropic.com/engineering/building-effective-agents#combining-and-customizing-these-patterns)\n\n[Claude Code documentation: How the agent loop works – Turns and budget](https://code.claude.com/docs/en/agent-sdk/agent-loop#turns-and-budget)",
+      "notes": []
+    },
+    "cert": "CCDV-F",
+    "domain": "agents-workflows",
+    "skill": "architecture-runtime",
+    "type": "multi",
+    "stem": {
+      "en": "A compliance system must run three mandatory checks on each case in a fixed order, then carry out an investigation whose evidence sources differ from case to case. The final decision must pass a human approval step, and auditors must see that no case skipped the checks.\n\nWhich two architecture choices best fit? (Select two)",
+      "vi": "Một hệ thống tuân thủ phải chạy ba bước kiểm tra bắt buộc cho mỗi hồ sơ theo thứ tự cố định, rồi tiến hành một cuộc điều tra mà nguồn bằng chứng khác nhau theo từng hồ sơ. Quyết định cuối cùng phải qua bước phê duyệt của con người, và kiểm toán viên phải thấy được không hồ sơ nào bỏ qua các bước kiểm tra.\n\nHai lựa chọn kiến trúc nào phù hợp nhất? (Chọn hai)"
+    },
+    "options": [
+      {
+        "key": "A",
+        "en": "Run the checks, investigation, and approval as parallel agents that each work on the case independently, then combine their results at the end of the run",
+        "vi": "Chạy các bước kiểm tra, điều tra và phê duyệt thành các agent song song, mỗi agent xử lý hồ sơ độc lập, rồi gộp kết quả ở cuối lượt chạy",
+        "why": "Sai. Các giai đoạn phụ thuộc nhau: kiểm tra phải xong trước điều tra, phê duyệt đến sau cùng. Chạy song song phá thứ tự mà yêu cầu tuân thủ đòi hỏi."
+      },
+      {
+        "key": "B",
+        "en": "Implement the mandatory checks and the approval step as deterministic workflow stages in code, so that each case passes through them in the same order and leaves an audit record",
+        "vi": "Hiện thực các bước kiểm tra bắt buộc và bước phê duyệt thành các giai đoạn workflow tất định trong code, để mỗi hồ sơ đi qua chúng theo cùng thứ tự và để lại bản ghi audit",
+        "why": "Đúng. Kiểm tra và phê duyệt là yêu cầu cố định nên đặt trong code: hồ sơ nào cũng qua đúng thứ tự, workflow tự ghi audit, con người duyệt ở một điểm cố định."
+      },
+      {
+        "key": "C",
+        "en": "Inside the investigation stage, let a bounded agent choose which evidence tools to call for each case, limited to approved read-only tools and a turn budget",
+        "vi": "Trong giai đoạn điều tra, để một agent có giới hạn tự chọn tool bằng chứng cần gọi cho từng hồ sơ, chỉ trong các tool chỉ đọc đã duyệt và một ngân sách số lượt",
+        "why": "Đúng. Điều tra là phần mở, bằng chứng tuỳ từng hồ sơ, nên agent có ích ở đây; giới hạn tool chỉ đọc và số lượt giữ quyền tự chủ trong phạm vi giai đoạn đó."
+      },
+      {
+        "key": "D",
+        "en": "Replace the investigation with a fixed script that queries each evidence source in the same order for each case, so the whole process stays deterministic",
+        "vi": "Thay phần điều tra bằng một script cố định truy vấn mọi nguồn bằng chứng theo cùng thứ tự cho mỗi hồ sơ, để toàn bộ quy trình giữ được tính tất định",
+        "why": "Sai. Script cố định truy vấn mọi nguồn cho mọi hồ sơ, chậm và tốn khi bằng chứng cần thiết khác nhau; nó tất định sai chỗ và mất sự linh hoạt mà điều tra cần."
+      },
+      {
+        "key": "E",
+        "en": "Give one autonomous agent control over the checks, the investigation, and the approval, with a system prompt listing the required order of the checks and the approval rule it must apply to each case",
+        "vi": "Giao cho một agent tự chủ quyền điều khiển cả kiểm tra, điều tra và phê duyệt, với system prompt liệt kê thứ tự kiểm tra bắt buộc và quy tắc phê duyệt phải áp dụng cho mỗi hồ sơ",
+        "why": "Sai. Agent tự chủ tự quyết quy trình nên thứ tự và phê duyệt chỉ còn là chỉ dẫn có thể không được làm theo; nó còn bỏ mất điểm quyết định của con người."
+      }
+    ],
+    "answer": [
+      "B",
+      "C"
+    ],
+    "keywords": [
+      {
+        "stem": "three mandatory checks on each case in a fixed order",
+        "option": "deterministic workflow stages in code"
+      },
+      {
+        "stem": "evidence sources differ from case to case",
+        "option": "bounded agent choose which evidence tools to call"
+      }
+    ],
+    "tip": "Đề có \"bước bắt buộc theo thứ tự, cần audit\" thì chọn \"workflow tất định trong code\"; phần \"khác nhau theo từng trường hợp\" thì chọn \"agent có giới hạn\".",
+    "asks": "Phần nào của hệ thống nên là workflow tất định, phần nào nên giao cho agent có giới hạn.",
+    "lessonRef": "",
+    "trapTags": [
+      "remove-human-review",
+      "misread-constraint",
+      "overengineering"
+    ],
+    "sources": [
+      {
+        "title": "Anthropic Engineering: Building Effective AI Agents – When (and when not) to use agents",
+        "url": "https://www.anthropic.com/engineering/building-effective-agents#when-and-when-not-to-use-agents"
+      },
+      {
+        "title": "Anthropic Engineering: Building Effective AI Agents – Combining and customizing these patterns",
+        "url": "https://www.anthropic.com/engineering/building-effective-agents#combining-and-customizing-these-patterns"
+      },
+      {
+        "title": "Claude Code documentation: How the agent loop works – Turns and budget",
+        "url": "https://code.claude.com/docs/en/agent-sdk/agent-loop#turns-and-budget"
+      }
+    ]
+  },
+  {
+    "id": "ccdv-f-0007",
+    "source": "team",
+    "original": {
+      "n": 7,
+      "explanationEn": "The **memory tool** is a client-side tool: Claude only requests file operations, and your application executes each one against storage you control. That design gives you full control over where data lives, but it also means every safeguard is your responsibility; nothing in the API validates the paths or content Claude sends.\n\nThe most important control is **path traversal protection**. A malicious or injected path such as `/memories/../../secrets.env` can escape the memory directory and read or overwrite arbitrary files. The correct defense is deterministic: resolve each path to its canonical form (for example with Python's `pathlib.Path.resolve()` and `relative_to()`), verify it remains under the memory directory, and reject sequences like `../` including URL-encoded variants such as `%2e%2e%2f`. The second layer concerns the data itself: Claude usually declines to write sensitive information to memory, but for stronger guarantees the documentation recommends stripping sensitive data in your handler before writing, capping file sizes, limiting how much a `view` command returns, and expiring stale files.\n\nThe underlying principle is the same one that governs all guardrail design: instructions to the model shape behavior probabilistically, while code in the execution path enforces it. Relying on refusal training or a system-prompt line about safe paths leaves enforcement to model discretion, which is exactly the gap an attacker exploits. See the [Memory tool documentation](https://platform.claude.com/docs/en/agents-and-tools/tool-use/memory-tool) for the full list of security considerations.",
+      "notes": []
+    },
+    "cert": "CCDV-F",
+    "domain": "security-safety",
+    "skill": "deterministic-guardrails",
+    "type": "multi",
+    "stem": {
+      "en": "An application implements the memory tool client-side, executing every file operation Claude requests against its own storage. Which TWO safeguards should the implementation enforce?",
+      "vi": "Một ứng dụng hiện thực memory tool ở phía client, tự thực thi mọi thao tác file mà Claude yêu cầu trên bộ lưu trữ của chính nó. HAI biện pháp bảo vệ nào mà phần hiện thực nên ép buộc?"
+    },
+    "options": [
+      {
+        "key": "A",
+        "en": "Resolve every requested path to its canonical form and reject any path that escapes the memory directory.",
+        "vi": "Chuẩn hoá mọi đường dẫn được yêu cầu về dạng canonical và từ chối mọi đường dẫn thoát ra ngoài thư mục memory.",
+        "why": "Đúng. Đường dẫn như /memories/../../secrets.env có thể thoát khỏi thư mục; chuẩn hoá rồi kiểm tra vẫn nằm trong thư mục memory là cách chặn path traversal tất định."
+      },
+      {
+        "key": "B",
+        "en": "Rely on the model's tendency to refuse writing sensitive information, since training already handles this reliably.",
+        "vi": "Dựa vào xu hướng từ chối ghi thông tin nhạy cảm của model, vì quá trình huấn luyện đã xử lý việc này một cách đáng tin cậy.",
+        "why": "Sai. Claude thường từ chối ghi dữ liệu nhạy cảm, nhưng đó chỉ là xu hướng; tài liệu khuyên lọc dữ liệu nhạy cảm trong handler để có bảo đảm mạnh hơn."
+      },
+      {
+        "key": "C",
+        "en": "Add a system-prompt instruction telling Claude to only ever request safe paths inside the memory directory.",
+        "vi": "Thêm chỉ dẫn trong system prompt bảo Claude chỉ được yêu cầu các đường dẫn an toàn nằm trong thư mục memory.",
+        "why": "Sai. Chỉ dẫn cho model chỉ định hướng theo xác suất; một đường dẫn bị chèn qua prompt injection vẫn có thể lọt qua nếu code không kiểm tra."
+      },
+      {
+        "key": "D",
+        "en": "Validate content to strip sensitive data before writing files, and cap how large memory files can grow.",
+        "vi": "Kiểm tra nội dung để loại dữ liệu nhạy cảm trước khi ghi file, và giới hạn dung lượng tối đa của file memory.",
+        "why": "Đúng. API không kiểm tra nội dung Claude gửi; handler phải tự lọc dữ liệu nhạy cảm, giới hạn kích thước file và lượng dữ liệu một lệnh view trả về."
+      }
+    ],
+    "answer": [
+      "A",
+      "D"
+    ],
+    "keywords": [
+      {
+        "stem": "executing every file operation Claude requests",
+        "option": "reject any path that escapes the memory directory"
+      },
+      {
+        "stem": "against its own storage",
+        "option": "strip sensitive data before writing files"
+      }
+    ],
+    "tip": "Đề có \"memory tool phía client\" thì chọn \"code tự chặn path traversal và tự lọc, giới hạn nội dung\", không dựa vào prompt hay huấn luyện của model.",
+    "asks": "Biện pháp bảo vệ mà ứng dụng phải tự ép buộc khi hiện thực memory tool phía client.",
+    "lessonRef": "",
+    "trapTags": [
+      "wrong-layer",
+      "ai-self-check"
+    ],
+    "sources": [
+      {
+        "title": "Memory tool documentation",
+        "url": "https://platform.claude.com/docs/en/agents-and-tools/tool-use/memory-tool"
+      }
+    ]
+  },
+  {
+    "id": "ccdv-f-0008",
+    "source": "team",
+    "original": {
+      "n": 8,
+      "explanationEn": "Correct option:\n\n**Record token usage by feature so engineers can identify the main cost drivers and evaluate targeted changes using actual workload evidence**\n\nThe team lacks the attribution needed to explain the increase. Recording usage by feature connects the bill to actual workloads and shows which behavior changed.\n\nEach response reports input, output, and cache read and write tokens, which the application can log per feature. Separately, the Usage and Cost API can break usage down by API key and workspace, so giving each feature its own key makes attribution available at the organization level as well.\n\nTargeted changes can then be tested for their effect on quality, latency, and cost.\n\nIncorrect options:\n\n**Track only the total number of API requests and treat each call as costing the same, without measuring or monitoring how prompt size or generated output differs between features** - Request counts ignore differences in input length, output length, model, and caching. Two calls can differ in cost by orders of magnitude.\n\nThe application needs token-level attribution by feature, and request volume can supplement that view but never replace it. Long summaries and short tags cost very different amounts. Counts hide cost.\n\n**Move each of the features to the smallest available model immediately and treat the application-wide change as sufficient cost analysis** - A smaller model may reduce some charges, but switching each feature before understanding usage can cut quality for no reason and still leave the cause unknown.\n\nThe team asked for evidence before changing models, which feature-level measurement provides and a blanket switch does not. Quality would drop without any evidence that it needed to.\n\n**Cut each feature's input and output budgets by one third, applying the same reduction whatever its workload or quality requirements** - Equal cuts assume each feature has the same waste and the same tolerance for shorter output. Nothing in the aggregate log supports that assumption.\n\nUniform limits can truncate useful results while missing the actual cost driver entirely. A blanket cut is a guess, not an analysis, and it could hurt the features that are already efficient.\n\nReferences:\n\n[Claude Platform documentation: Usage and Cost API – Filter usage by API keys and workspaces](https://platform.claude.com/docs/en/build-with-claude/usage-cost-api#filter-usage-by-api-keys-and-workspaces)\n\n[Claude Platform documentation: Usage and Cost API – Usage API](https://platform.claude.com/docs/en/build-with-claude/usage-cost-api#usage-api)\n\n[Claude Platform documentation: Prompt caching – Tracking cache performance](https://platform.claude.com/docs/en/build-with-claude/prompt-caching#tracking-cache-performance)",
+      "notes": []
+    },
+    "cert": "CCDV-F",
+    "domain": "model-optimization",
+    "skill": "cost-optimization",
+    "type": "single",
+    "stem": {
+      "en": "A Claude publishing application's token bill is growing faster than its traffic. Its tagging, summarization, and translation features all use one API key and log only aggregate usage, so engineers cannot tell which feature is driving the increase. The team wants evidence before changing models or quality settings.\n\nWhat should it do first?",
+      "vi": "Hoá đơn token của một ứng dụng xuất bản dùng Claude tăng nhanh hơn lưu lượng truy cập. Các tính năng gắn thẻ, tóm tắt và dịch đều dùng chung một API key và chỉ ghi usage tổng, nên kỹ sư không biết tính năng nào gây ra mức tăng. Nhóm muốn có bằng chứng trước khi đổi model hay thiết lập chất lượng.\n\nNhóm nên làm gì trước tiên?"
+    },
+    "options": [
+      {
+        "key": "A",
+        "en": "Track only the total number of API requests and treat each call as costing the same, without measuring or monitoring how prompt size or generated output differs between features",
+        "vi": "Chỉ theo dõi tổng số request API và coi mỗi lần gọi có chi phí như nhau, không đo hay giám sát kích thước prompt hoặc output sinh ra khác nhau thế nào giữa các tính năng",
+        "why": "Sai. Số request bỏ qua độ dài input, output, model và caching; hai lần gọi có thể chênh chi phí rất nhiều lần, nên đếm request che mất nguyên nhân."
+      },
+      {
+        "key": "B",
+        "en": "Cut each feature's input and output budgets by one third, applying the same reduction whatever its workload or quality requirements",
+        "vi": "Cắt một phần ba ngân sách input và output của mỗi tính năng, áp cùng một mức giảm bất kể khối lượng công việc hay yêu cầu chất lượng",
+        "why": "Sai. Cắt đều giả định mọi tính năng lãng phí như nhau, điều mà usage tổng không chứng minh được; có thể cắt cụt kết quả hữu ích mà bỏ sót khoản tốn thật."
+      },
+      {
+        "key": "C",
+        "en": "Move each of the features to the smallest available model immediately and treat the application-wide change as sufficient cost analysis",
+        "vi": "Chuyển ngay mọi tính năng sang model nhỏ nhất hiện có và coi thay đổi trên toàn ứng dụng là đủ cho việc phân tích chi phí",
+        "why": "Sai. Nhóm muốn có bằng chứng trước khi đổi model; đổi đồng loạt có thể làm giảm chất lượng vô cớ mà vẫn không biết nguyên nhân chi phí tăng."
+      },
+      {
+        "key": "D",
+        "en": "Record token usage by feature so engineers can identify the main cost drivers and evaluate targeted changes using actual workload evidence",
+        "vi": "Ghi token usage theo từng tính năng để kỹ sư tìm ra nguồn chi phí chính và đánh giá các thay đổi có mục tiêu bằng bằng chứng từ khối lượng công việc thực tế",
+        "why": "Đúng. Mỗi response trả về token input, output và cache; ghi theo tính năng (hoặc mỗi tính năng một key cho Usage and Cost API) cho thấy tính năng nào làm hoá đơn tăng."
+      }
+    ],
+    "answer": [
+      "D"
+    ],
+    "keywords": [
+      {
+        "stem": "cannot tell which feature is driving the increase",
+        "option": "Record token usage by feature"
+      }
+    ],
+    "tip": "Đề có \"không biết tính năng nào làm chi phí tăng\" và \"cần bằng chứng trước\" thì chọn \"ghi token usage theo từng tính năng\".",
+    "asks": "Bước đầu tiên khi chi phí token tăng mà chưa biết phần nào của ứng dụng gây ra.",
+    "lessonRef": "",
+    "trapTags": [
+      "change-everything",
+      "misread-constraint"
+    ],
+    "sources": [
+      {
+        "title": "Claude Platform documentation: Usage and Cost API – Filter usage by API keys and workspaces",
+        "url": "https://platform.claude.com/docs/en/build-with-claude/usage-cost-api#filter-usage-by-api-keys-and-workspaces"
+      },
+      {
+        "title": "Claude Platform documentation: Usage and Cost API – Usage API",
+        "url": "https://platform.claude.com/docs/en/build-with-claude/usage-cost-api#usage-api"
+      },
+      {
+        "title": "Claude Platform documentation: Prompt caching – Tracking cache performance",
+        "url": "https://platform.claude.com/docs/en/build-with-claude/prompt-caching#tracking-cache-performance"
+      }
+    ]
+  },
+  {
+    "id": "ccdv-f-0009",
+    "source": "team",
+    "original": {
+      "n": 9,
+      "explanationEn": "A model ID points to one fixed snapshot. Anthropic does not update the weights or configuration behind an existing model ID, and updated versions ship under new IDs. A pinned ID therefore protects the team from an unplanned move to a different model. A new release is a different snapshot, and the same prompt can produce different output on it. For this reason a release change needs a **regression evaluation**: run a fixed set of real inputs with known correct answers through the current model and the candidate, then compare the results.\n\nThe payroll team already has what a regression evaluation needs: several hundred past forms with verified field values. Running them through both releases gives a measured field accuracy for each, and the current release is the baseline. Latency and cost belong in the same comparison, because a new release can change token usage and response time as well as accuracy. Production moves when the candidate meets the baseline on the measures the team cares about. A hand check of a few forms cannot show a failure that affects a small share of forms, so it is not enough evidence for a production change.\n\nSwitching production first and relying on alerts finds problems *after* customers have received the output. Downstream validation finds malformed values, but a wrong amount in a valid format passes it. The rollback path also stops working when the deprecated model is retired, because requests to a retired model fail. Copying the prompt, effort level and output limit keeps the request the same, but it does not keep the behavior the same. Anthropic's guidance is to run a new effort sweep on your own evals when you change models, not to reuse earlier settings. Moving to the Opus tier is still a move to a different model. It raises the price per token, and its extraction behavior on these forms is unknown until the same evaluation is run.\n\nDeprecated models keep working until the retirement date, and Anthropic recommends testing the replacement well before that date. See [Model deprecations](https://platform.claude.com/docs/en/about-claude/model-deprecations), [Model IDs and versions](https://platform.claude.com/docs/en/about-claude/models/model-ids-and-versions), [Define success criteria and build evaluations](https://platform.claude.com/docs/en/test-and-evaluate/develop-tests), and [Effort](https://platform.claude.com/docs/en/build-with-claude/effort).",
+      "notes": []
+    },
+    "cert": "CCDV-F",
+    "domain": "model-optimization",
+    "skill": "model-tier-release",
+    "type": "single",
+    "stem": {
+      "en": "A payroll service extracts fields from uploaded tax forms with a pinned Sonnet model ID. That model is now deprecated and has a published retirement date. A developer switched staging to the replacement Sonnet release, checked a few forms by hand, and found the results acceptable. The team keeps several hundred past forms with verified field values. Which plan most reliably protects production from a behavior change in the new release?",
+      "vi": "Một dịch vụ tính lương trích xuất các trường từ biểu mẫu thuế được tải lên, dùng một model ID Sonnet được ghim. Model đó nay đã bị deprecate và có ngày ngừng hoạt động được công bố. Một lập trình viên chuyển môi trường staging sang bản Sonnet thay thế, kiểm tra tay vài biểu mẫu và thấy kết quả chấp nhận được. Nhóm còn giữ vài trăm biểu mẫu cũ có giá trị các trường đã được xác minh. Kế hoạch nào bảo vệ production đáng tin cậy nhất trước thay đổi hành vi của bản mới?"
+    },
+    "options": [
+      {
+        "key": "A",
+        "en": "Run the verified forms through both releases and compare field accuracy, latency and cost, so that production moves only when the new release meets the baseline.",
+        "vi": "Chạy các biểu mẫu đã xác minh qua cả hai bản và so độ chính xác của các trường, độ trễ và chi phí, để production chỉ chuyển khi bản mới đạt baseline.",
+        "why": "Đúng. Đây là regression evaluation: chạy cùng dữ liệu có đáp án qua bản cũ (baseline) và bản mới, đo độ chính xác, độ trễ, chi phí rồi mới chuyển production."
+      },
+      {
+        "key": "B",
+        "en": "Move production to the Opus tier instead of the replacement Sonnet release, so that the more capable model handles any forms that the new release would extract differently.",
+        "vi": "Chuyển production sang tầng Opus thay vì bản Sonnet thay thế, để model mạnh hơn xử lý những biểu mẫu mà bản mới có thể trích xuất khác đi.",
+        "why": "Sai. Opus vẫn là một model khác, giá mỗi token cao hơn, và hành vi trích xuất trên các biểu mẫu này vẫn chưa biết khi chưa chạy cùng bài đánh giá."
+      },
+      {
+        "key": "C",
+        "en": "Move production to the new release now and add alerts on downstream validation failures, so that a drop in extraction quality triggers a rollback to the old model ID.",
+        "vi": "Chuyển production sang bản mới ngay và thêm cảnh báo khi kiểm tra ở hạ nguồn thất bại, để chất lượng trích xuất giảm thì kích hoạt rollback về model ID cũ.",
+        "why": "Sai. Lỗi chỉ lộ ra sau khi khách đã nhận output; số tiền sai nhưng đúng định dạng vẫn qua kiểm tra, và rollback mất tác dụng khi model cũ ngừng hoạt động."
+      },
+      {
+        "key": "D",
+        "en": "Copy the current prompt, effort level and output limit to the new release without edits, so that each request matches the configuration that production has validated.",
+        "vi": "Chép nguyên prompt, effort level và giới hạn output hiện tại sang bản mới, để mỗi request khớp với cấu hình mà production đã kiểm chứng.",
+        "why": "Sai. Giữ nguyên request không giữ nguyên hành vi: bản mới là một snapshot khác, và Anthropic khuyên quét lại effort trên eval của mình khi đổi model."
+      }
+    ],
+    "answer": [
+      "A"
+    ],
+    "keywords": [
+      {
+        "stem": "several hundred past forms with verified field values",
+        "option": "Run the verified forms through both releases"
+      }
+    ],
+    "tip": "Đề có \"đổi bản model\" và \"có tập dữ liệu đã xác minh\" thì chọn \"regression evaluation so với baseline trước khi chuyển production\".",
+    "asks": "Cách chuyển sang bản model mới mà không để thay đổi hành vi lọt vào production.",
+    "lessonRef": "",
+    "trapTags": [
+      "partial-fix",
+      "model-mismatch"
+    ],
+    "sources": [
+      {
+        "title": "Model deprecations",
+        "url": "https://platform.claude.com/docs/en/about-claude/model-deprecations"
+      },
+      {
+        "title": "Model IDs and versions",
+        "url": "https://platform.claude.com/docs/en/about-claude/models/model-ids-and-versions"
+      },
+      {
+        "title": "Define success criteria and build evaluations",
+        "url": "https://platform.claude.com/docs/en/test-and-evaluate/develop-tests"
+      },
+      {
+        "title": "Effort",
+        "url": "https://platform.claude.com/docs/en/build-with-claude/effort"
+      }
+    ]
+  },
+  {
+    "id": "ccdv-f-0010",
+    "source": "team",
+    "original": {
+      "n": 10,
+      "explanationEn": "Citation and accountability requirements decide whether this is a retrieval-grounded system with verifiable output or a general assistant. That decision drives architecture, evals and guardrails.\n\nWhy not the others: A affects ingestion effort but not the fundamental design. B is a presentation detail that can be settled last. C is an administrative dependency, not a functional requirement.",
+      "notes": [
+        "2026-12-16: phần \"Why not the others\" trong giải thích gốc gọi sai chữ cái đáp án (nội dung ghi cho A thuộc đáp án B, cho B thuộc C, cho C thuộc A); giữ nguyên giải thích gốc, phần why viết theo đúng nội dung từng đáp án. Bản gốc không có link, thêm 2 nguồn chính thức."
+      ]
+    },
+    "cert": "CCDV-F",
+    "domain": "agents-workflows",
+    "skill": "architecture-runtime",
+    "type": "single",
+    "stem": {
+      "en": "A product manager at Tarrant & Byrne asks you for 'a chatbot for our policy documents'. Before you estimate the work, you need to understand the requirement.\n\nWhich question most changes the shape of the solution?",
+      "vi": "Một product manager ở Tarrant & Byrne nhờ bạn làm 'một chatbot cho các tài liệu chính sách của công ty'. Trước khi ước lượng công việc, bạn cần hiểu rõ yêu cầu.\n\nCâu hỏi nào làm thay đổi hình dạng của giải pháp nhiều nhất?"
+    },
+    "options": [
+      {
+        "key": "A",
+        "en": "Whether the team already has a Claude API key and a billing account, or whether procurement needs to be involved first.",
+        "vi": "Nhóm đã có sẵn Claude API key và tài khoản thanh toán hay chưa, hay phải để bộ phận mua sắm tham gia trước đã.",
+        "why": "Sai. Có key hay tài khoản thanh toán là phụ thuộc hành chính, cần giải quyết nhưng không làm thay đổi yêu cầu chức năng hay kiến trúc của hệ thống."
+      },
+      {
+        "key": "B",
+        "en": "How many policy documents exist today, and in which file formats they are stored across the organisation.",
+        "vi": "Hiện có bao nhiêu tài liệu chính sách, và chúng được lưu ở những định dạng file nào trong toàn tổ chức.",
+        "why": "Sai. Số lượng và định dạng tài liệu ảnh hưởng tới công sức nạp dữ liệu, nhưng không đổi thiết kế cơ bản của hệ thống."
+      },
+      {
+        "key": "C",
+        "en": "Which front-end framework the intranet uses, so that the chat widget can match its existing styling.",
+        "vi": "Intranet đang dùng front-end framework nào, để widget chat có thể khớp với kiểu giao diện hiện có.",
+        "why": "Sai. Giao diện của widget là chi tiết trình bày, có thể chốt sau cùng, không ảnh hưởng tới kiến trúc hay cách đánh giá câu trả lời."
+      },
+      {
+        "key": "D",
+        "en": "Whether answers must cite the specific policy clause they rely on, and who is accountable when an answer is wrong.",
+        "vi": "Câu trả lời có phải trích đúng điều khoản chính sách làm căn cứ không, và ai chịu trách nhiệm khi trả lời sai.",
+        "why": "Đúng. Yêu cầu trích dẫn và trách nhiệm quyết định đây là hệ thống bám tài liệu có output kiểm chứng được hay một trợ lý chung, từ đó định kiến trúc, eval và guardrail."
+      }
+    ],
+    "answer": [
+      "D"
+    ],
+    "keywords": [
+      {
+        "stem": "most changes the shape of the solution",
+        "option": "cite the specific policy clause"
+      }
+    ],
+    "tip": "Đề có \"câu hỏi nào làm thay đổi giải pháp nhiều nhất\" thì chọn \"yêu cầu trích dẫn và trách nhiệm khi sai\", không chọn chi tiết hành chính, dữ liệu hay giao diện.",
+    "asks": "Câu hỏi làm rõ yêu cầu nào ảnh hưởng mạnh nhất tới kiến trúc của một chatbot tài liệu.",
+    "lessonRef": "",
+    "trapTags": [
+      "plausible-but-unrelated"
+    ],
+    "sources": [
+      {
+        "title": "Claude Platform documentation: Citations",
+        "url": "https://platform.claude.com/docs/en/build-with-claude/citations"
+      },
+      {
+        "title": "Claude Platform documentation: Define success criteria and build evaluations",
+        "url": "https://platform.claude.com/docs/en/test-and-evaluate/develop-tests"
+      }
+    ]
+  },
+  {
+    "id": "ccdv-f-0011",
+    "source": "team",
+    "original": {
+      "n": 11,
+      "explanationEn": "Correct option:\n\n**Version shared `CLAUDE.md` and project settings with application source, and review configuration updates through the same pull request process as code changes**\n\nThe shared configuration changes how Claude Code behaves in this project. Claude Code's documentation describes `.claude/settings.json` as the file for settings shared with the team through source control, and a project `CLAUDE.md` as the shared instructions checked in with the code.\n\nVersioning both with the application lets pull requests show each configuration change next to the release that needs it, which supports review, reproducibility, and diagnosis.\n\nPersonal preferences belong in `.claude/settings.local.json`, which stays out of the repository.\n\nIncorrect options:\n\n**Track `CLAUDE.md` with the application source but maintain the project's `settings.json` in an unrelated repository with a separate review history** - Tracking only one of the two shared files with the application leaves the other's history elsewhere. Reviewers would have to reconstruct how separate changes relate.\n\nNothing in the scenario justifies splitting the files, and both shape behavior for each release, so both belong in the project history. Splitting them makes reviews harder.\n\n**Exclude prompt and settings files from version control on the grounds that they are configuration, and rely on release notes to reconstruct each application version's instructions and operational settings** - Configuration can change behavior as much as code does, such as a new permission rule or model. Excluding it hides the exact changes that shipped with a release.\n\nRelease notes summarize changes but cannot replace the versioned files, and they are often incomplete when someone later needs to diagnose a regression.\n\n**Keep instruction and project-settings files in a separate repository so configuration changes follow an independent release history rather than the changes that depend on them** - A separate configuration repository can work when a system deliberately manages that link. Here it would make the configuration's history independent of the application changes that depend on it.\n\nThe goal is alignment with application releases, which keeping the files in the same repository provides directly. Coupled changes should be reviewed together.\n\nReferences:\n\n[Claude Code documentation: Settings files and precedence – Share settings with your team](https://code.claude.com/docs/en/settings#share-settings-with-your-team)\n\n[Claude Code documentation: Settings files and precedence – Keep personal settings out of a repository](https://code.claude.com/docs/en/settings#keep-personal-settings-out-of-a-repository)\n\n[Claude Code documentation: How Claude remembers your project – Set up a project CLAUDE.md](https://code.claude.com/docs/en/memory#set-up-a-project-claude-md)",
+      "notes": []
+    },
+    "cert": "CCDV-F",
+    "domain": "apps-integration",
+    "skill": "config-sdlc",
+    "type": "single",
+    "stem": {
+      "en": "A team is starting a Claude Code project with a shared `CLAUDE.md` and project settings in `.claude/settings.json`, including permission rules and the approved model. These files contain no secrets. The team wants configuration changes to stay traceable, reviewable, and aligned with application releases.\n\nWhich configuration-management approach should it adopt?",
+      "vi": "Một nhóm bắt đầu dự án Claude Code với `CLAUDE.md` dùng chung và cấu hình dự án trong `.claude/settings.json`, gồm các quy tắc permission và model đã duyệt. Các file này không chứa bí mật. Nhóm muốn các thay đổi cấu hình truy vết được, review được và đi cùng các bản phát hành của ứng dụng.\n\nNhóm nên áp dụng cách quản lý cấu hình nào?"
+    },
+    "options": [
+      {
+        "key": "A",
+        "en": "Version shared `CLAUDE.md` and project settings with application source, and review configuration updates through the same pull request process as code changes",
+        "vi": "Quản lý phiên bản `CLAUDE.md` dùng chung và cấu hình dự án cùng mã nguồn ứng dụng, và review thay đổi cấu hình qua cùng quy trình pull request như thay đổi code",
+        "why": "Đúng. settings.json và CLAUDE.md của dự án được thiết kế để chia sẻ qua source control; để cùng mã nguồn thì mỗi thay đổi cấu hình được review cạnh bản phát hành cần nó."
+      },
+      {
+        "key": "B",
+        "en": "Track `CLAUDE.md` with the application source but maintain the project's `settings.json` in an unrelated repository with a separate review history",
+        "vi": "Theo dõi `CLAUDE.md` cùng mã nguồn ứng dụng nhưng duy trì `settings.json` của dự án trong một repository không liên quan, có lịch sử review riêng",
+        "why": "Sai. Tách một trong hai file ra chỗ khác khiến người review phải tự ghép các thay đổi liên quan; cả hai file đều định hình hành vi của mỗi bản phát hành."
+      },
+      {
+        "key": "C",
+        "en": "Exclude prompt and settings files from version control on the grounds that they are configuration, and rely on release notes to reconstruct each application version's instructions and operational settings",
+        "vi": "Loại các file prompt và cấu hình khỏi version control vì chúng chỉ là cấu hình, và dựa vào release note để tái dựng chỉ dẫn và thiết lập vận hành của từng phiên bản ứng dụng",
+        "why": "Sai. Cấu hình có thể đổi hành vi không kém code, như một quy tắc permission hay model mới; release note thường thiếu và không thay được file có phiên bản."
+      },
+      {
+        "key": "D",
+        "en": "Keep instruction and project-settings files in a separate repository so configuration changes follow an independent release history rather than the changes that depend on them",
+        "vi": "Giữ các file chỉ dẫn và cấu hình dự án trong một repository riêng, để thay đổi cấu hình theo một lịch sử phát hành độc lập thay vì theo các thay đổi phụ thuộc vào chúng",
+        "why": "Sai. Repository riêng làm lịch sử cấu hình tách khỏi các thay đổi ứng dụng phụ thuộc vào nó, trái với mục tiêu đi cùng bản phát hành."
+      }
+    ],
+    "answer": [
+      "A"
+    ],
+    "keywords": [
+      {
+        "stem": "aligned with application releases",
+        "option": "Version shared `CLAUDE.md` and project settings with application source"
+      }
+    ],
+    "tip": "Đề có \"cấu hình phải truy vết, review được và đi cùng bản phát hành\" thì chọn \"version CLAUDE.md và settings.json cùng mã nguồn, review qua pull request\".",
+    "asks": "Cách quản lý CLAUDE.md và settings.json dùng chung của một dự án Claude Code.",
+    "lessonRef": "",
+    "trapTags": [
+      "partial-fix",
+      "plausible-but-unrelated"
+    ],
+    "sources": [
+      {
+        "title": "Claude Code documentation: Settings files and precedence – Share settings with your team",
+        "url": "https://code.claude.com/docs/en/settings#share-settings-with-your-team"
+      },
+      {
+        "title": "Claude Code documentation: Settings files and precedence – Keep personal settings out of a repository",
+        "url": "https://code.claude.com/docs/en/settings#keep-personal-settings-out-of-a-repository"
+      },
+      {
+        "title": "Claude Code documentation: How Claude remembers your project – Set up a project CLAUDE.md",
+        "url": "https://code.claude.com/docs/en/memory#set-up-a-project-claude-md"
+      }
+    ]
+  },
+  {
+    "id": "ccdv-f-0012",
+    "source": "team",
+    "original": {
+      "n": 12,
+      "explanationEn": "Correct option:\n\n**Ship the single-call design with retrieval and examples, and add agentic components only if later evaluations show a need that the simple design cannot meet**\n\nAnthropic recommends finding the simplest solution possible and increasing complexity only when needed, which may mean not building an agentic system at all. Agentic systems trade latency and cost for task performance, and for many applications a single call with retrieval and in-context examples is enough.\n\nThe prototype already meets the accuracy target, the latency, and the budget. The team should ship it, keep evaluating, and add agents only if a measured need appears.\n\nThe prototype's evaluation set then becomes the baseline for judging any future added complexity.\n\nIncorrect options:\n\n**Build the multi-agent system anyway, as future questions may become more complex and an orchestrator with specialist subagents will be needed eventually** - Building for hypothetical complexity adds cost, latency, and maintenance now for a need that may never arrive. The simple design already meets every current requirement.\n\nIf questions do become harder, the evaluation results will show it, and the design can grow then. Speculative complexity is a cost the team would pay every day.\n\n**Replace the prototype with an autonomous agent that decides which policy documents to read, so that the system can handle any question without retrieval** - An autonomous agent adds unpredictability and more model calls to a task the simple design handles well. Retrieval is part of why the prototype is accurate.\n\nReplacing it removes a working component and gains nothing the team has asked for. Autonomy would make answers less predictable and harder to audit.\n\n**Wrap the single call in the Agent SDK with a subagent for each policy area, so the design already matches the plan once it is validated** - Wrapping the same prompts in subagents adds orchestration overhead without improving answers. Matching an earlier plan is not a reason to add complexity.\n\nThe decision should follow the evidence from the prototype, which favors the simpler design. More layers would only add latency and more places for failures to hide.\n\nReferences:\n\n[Anthropic Engineering: Building effective agents – When (and when not) to use agents](https://www.anthropic.com/engineering/building-effective-agents#when-and-when-not-to-use-agents)\n\n[Anthropic Engineering: Building effective agents – Building block: The augmented LLM](https://www.anthropic.com/engineering/building-effective-agents#building-block-the-augmented-llm)\n\n[Anthropic Engineering: Building effective agents – Summary](https://www.anthropic.com/engineering/building-effective-agents#summary)",
+      "notes": []
+    },
+    "cert": "CCDV-F",
+    "domain": "agents-workflows",
+    "skill": "architecture-runtime",
+    "type": "single",
+    "stem": {
+      "en": "A team plans a multi-agent system to answer employee questions about HR policies. In a two-week prototype, a single Claude call with retrieved policy passages and three worked examples already meets the accuracy target, answers in under three seconds, and costs a fraction of the proposed design.\n\nWhat should the team do?",
+      "vi": "Một nhóm định xây hệ thống nhiều agent để trả lời câu hỏi của nhân viên về chính sách nhân sự. Trong bản prototype làm trong hai tuần, một lần gọi Claude duy nhất kèm các đoạn chính sách truy xuất được và ba ví dụ mẫu đã đạt mục tiêu độ chính xác, trả lời dưới ba giây và chỉ tốn một phần nhỏ chi phí của thiết kế đề xuất.\n\nNhóm nên làm gì?"
+    },
+    "options": [
+      {
+        "key": "A",
+        "en": "Build the multi-agent system anyway, as future questions may become more complex and an orchestrator with specialist subagents will be needed eventually",
+        "vi": "Vẫn xây hệ thống nhiều agent, vì câu hỏi sau này có thể phức tạp hơn và đến lúc nào đó sẽ cần một orchestrator cùng các subagent chuyên trách",
+        "why": "Sai. Xây cho độ phức tạp giả định làm tăng chi phí, độ trễ và công bảo trì ngay bây giờ, trong khi thiết kế đơn giản đã đạt mọi yêu cầu hiện tại."
+      },
+      {
+        "key": "B",
+        "en": "Wrap the single call in the Agent SDK with a subagent for each policy area, so the design already matches the plan once it is validated",
+        "vi": "Bọc lần gọi đó trong Agent SDK với mỗi lĩnh vực chính sách một subagent, để thiết kế đã khớp sẵn với kế hoạch khi được kiểm chứng",
+        "why": "Sai. Bọc cùng prompt vào subagent chỉ thêm chi phí điều phối mà không làm câu trả lời tốt hơn; khớp với kế hoạch cũ không phải lý do để thêm phức tạp."
+      },
+      {
+        "key": "C",
+        "en": "Ship the single-call design with retrieval and examples, and add agentic components only if later evaluations show a need that the simple design cannot meet",
+        "vi": "Triển khai thiết kế một lần gọi kèm truy xuất và ví dụ, chỉ thêm thành phần agentic nếu đánh giá sau này cho thấy nhu cầu mà thiết kế đơn giản không đáp ứng",
+        "why": "Đúng. Anthropic khuyên dùng giải pháp đơn giản nhất và chỉ tăng độ phức tạp khi cần; prototype đã đạt độ chính xác, độ trễ và ngân sách nên cứ đưa vào dùng và tiếp tục đánh giá."
+      },
+      {
+        "key": "D",
+        "en": "Replace the prototype with an autonomous agent that decides which policy documents to read, so that the system can handle any question without retrieval",
+        "vi": "Thay prototype bằng một agent tự chủ tự quyết định đọc tài liệu chính sách nào, để hệ thống xử lý được mọi câu hỏi mà không cần bước truy xuất",
+        "why": "Sai. Agent tự chủ thêm tính khó đoán và nhiều lần gọi model cho việc mà thiết kế đơn giản đã làm tốt, lại bỏ phần truy xuất vốn giúp prototype chính xác."
+      }
+    ],
+    "answer": [
+      "C"
+    ],
+    "keywords": [
+      {
+        "stem": "already meets the accuracy target",
+        "option": "add agentic components only if later evaluations show a need"
+      }
+    ],
+    "tip": "Đề có \"thiết kế đơn giản đã đạt mọi yêu cầu\" thì chọn \"giữ thiết kế đơn giản, chỉ thêm agent khi eval cho thấy cần\".",
+    "asks": "Có nên xây hệ nhiều agent khi một lần gọi đơn giản đã đạt mọi mục tiêu hay không.",
+    "lessonRef": "",
+    "trapTags": [
+      "overengineering"
+    ],
+    "sources": [
+      {
+        "title": "Anthropic Engineering: Building effective agents – When (and when not) to use agents",
+        "url": "https://www.anthropic.com/engineering/building-effective-agents#when-and-when-not-to-use-agents"
+      },
+      {
+        "title": "Anthropic Engineering: Building effective agents – Building block: The augmented LLM",
+        "url": "https://www.anthropic.com/engineering/building-effective-agents#building-block-the-augmented-llm"
+      },
+      {
+        "title": "Anthropic Engineering: Building effective agents – Summary",
+        "url": "https://www.anthropic.com/engineering/building-effective-agents#summary"
+      }
+    ]
+  },
+  {
+    "id": "ccdv-f-0013",
+    "source": "team",
+    "original": {
+      "n": 13,
+      "explanationEn": "This kind of failure is called **under-acting**: the agent describes work that the team wanted it to do. The first step in diagnosis is to decide whether the fault is in the integration layer (the code that calls the API and runs the tools) or in the model output. The trace answers that question. The model called `read_file` and received the result, so the tool loop works. The final response has `stop_reason` set to `end_turn`, which means the model finished its turn normally. It was not cut off by the output limit, and no tool call was lost by the handler.\n\nThe fault is therefore in what the model was asked to do. The system prompt says to *suggest* fixes. Current Claude models are trained to follow instructions closely. Anthropic's prompting guidance gives this same case as an example: if a prompt asks Claude to suggest changes, Claude may provide suggestions and not implement them, even when the author wanted the changes made. To get action, the prompt must ask for action. Rewriting the instruction to say that the model should apply each fix with `write_file` removes the cause. See [Prompting best practices](https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices).\n\nThe other changes act on the result, not on the cause. Forcing `write_file` through `tool_choice` on every request makes the model write before it has read a file and stops the loop from ending with a text reply, while the prompt still asks for suggestions. Parsing the text reply in the handler adds code that breaks easily to do a job that the model can do with the tool it already has. Raising `max_tokens` helps only when the stop reason is `max_tokens`; with `end_turn`, the model had room and chose to stop. The stop reason values and what each one means are described in [Handling stop reasons](https://platform.claude.com/docs/en/build-with-claude/handling-stop-reasons).\n\nWhen an agent does less than expected, read the stop reason and the tool calls in the trace first. If the loop is correct and the turn ended normally, compare the wording of the instruction with the behavior. Often the model did what the words said.",
+      "notes": []
+    },
+    "cert": "CCDV-F",
+    "domain": "eval-debugging",
+    "skill": "failure-mode-diagnosis",
+    "type": "single",
+    "stem": {
+      "en": "A localization agent runs a tool loop on the Messages API with two client tools, \"read_file\" and \"write_file\". The team expects it to repair broken placeholders in translation files. The system prompt reads \"Review each file and suggest fixes for broken placeholders.\" Traces show that the model calls \"read_file\", then returns a text list of fixes with \"stop_reason\" set to \"end_turn\", and never calls \"write_file\". Which change most directly fixes the cause of the unchanged files?",
+      "vi": "Một agent bản địa hoá chạy vòng lặp tool trên Messages API với hai client tool là \"read_file\" và \"write_file\". Nhóm mong agent sửa các placeholder bị hỏng trong các file dịch. System prompt ghi \"Review each file and suggest fixes for broken placeholders.\" Trace cho thấy model gọi \"read_file\", rồi trả về một danh sách cách sửa dạng văn bản với \"stop_reason\" là \"end_turn\", và không bao giờ gọi \"write_file\". Thay đổi nào sửa trực tiếp nhất nguyên nhân khiến các file không thay đổi?"
+    },
+    "options": [
+      {
+        "key": "A",
+        "en": "Raise the \"max_tokens\" value on each request, so that the model has enough output room to call \"write_file\" after it finishes the list of fixes.",
+        "vi": "Tăng giá trị \"max_tokens\" ở mỗi request, để model có đủ chỗ output để gọi \"write_file\" sau khi viết xong danh sách cách sửa.",
+        "why": "Sai. Tăng max_tokens chỉ có ích khi stop reason là max_tokens; ở đây là end_turn, nghĩa là model vẫn còn chỗ nhưng chủ động dừng."
+      },
+      {
+        "key": "B",
+        "en": "Add handler code that parses the fixes from the model's text reply and writes them to the translation files, so that the listed fixes are applied.",
+        "vi": "Thêm code vào handler để parse các cách sửa từ văn bản trả lời của model rồi ghi chúng vào file dịch, để những cách sửa đã liệt kê được áp dụng.",
+        "why": "Sai. Parse văn bản là thêm code dễ vỡ để làm việc mà model làm được bằng tool sẵn có; nó xử lý kết quả, không sửa nguyên nhân nằm ở chỉ dẫn."
+      },
+      {
+        "key": "C",
+        "en": "Set \"tool_choice\" to force a \"write_file\" call on every request in the loop, so that the model cannot end a turn with a text list of fixes.",
+        "vi": "Đặt \"tool_choice\" để ép gọi \"write_file\" ở mọi request trong vòng lặp, để model không thể kết thúc lượt bằng danh sách cách sửa dạng văn bản.",
+        "why": "Sai. Ép write_file ở mọi request khiến model ghi trước khi đọc file và vòng lặp không thể kết thúc bằng văn bản, trong khi prompt vẫn chỉ yêu cầu gợi ý."
+      },
+      {
+        "key": "D",
+        "en": "Rewrite the system prompt to tell the model to apply each fix with \"write_file\", so that the instruction asks for edits to the files.",
+        "vi": "Viết lại system prompt bảo model áp dụng từng cách sửa bằng \"write_file\", để chỉ dẫn yêu cầu sửa trực tiếp các file.",
+        "why": "Đúng. Vòng lặp tool chạy đúng và lượt kết thúc bình thường; model chỉ làm đúng chữ \"suggest\". Yêu cầu hành động rõ ràng trong prompt là sửa đúng nguyên nhân."
+      }
+    ],
+    "answer": [
+      "D"
+    ],
+    "keywords": [
+      {
+        "stem": "suggest fixes for broken placeholders",
+        "option": "apply each fix with \"write_file\""
+      }
+    ],
+    "tip": "Đề có \"stop_reason end_turn\" và prompt chỉ bảo \"suggest\" thì chọn \"sửa prompt để yêu cầu hành động\", không tăng max_tokens hay ép tool_choice.",
+    "asks": "Agent chỉ liệt kê cách sửa mà không ghi file: nguyên nhân nằm ở tầng nào và sửa thế nào.",
+    "lessonRef": "",
+    "trapTags": [
+      "wrong-layer",
+      "partial-fix"
+    ],
+    "sources": [
+      {
+        "title": "Prompting best practices",
+        "url": "https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices"
+      },
+      {
+        "title": "Handling stop reasons",
+        "url": "https://platform.claude.com/docs/en/build-with-claude/handling-stop-reasons"
+      }
+    ]
+  },
+  {
+    "id": "ccdv-f-0014",
+    "source": "team",
+    "original": {
+      "n": 14,
+      "explanationEn": "Subagent delegation in Claude Code and the Agent SDK works through lightweight metadata rather than full inspection of each agent. Every subagent definition carries a **description** field, and the orchestrating Claude instance compares an incoming task against those descriptions to decide whether to delegate and to which specialist. The subagent's *system prompt* plays a different role: it shapes the subagent's behavior once it is spawned, inside the subagent's own context window, but it is not part of the delegation decision. This separation is deliberate: keeping the routing signal small means the main conversation is not burdened with every specialist's full instructions, which preserves context and keeps orchestration cheap.\n\nThe practical consequence is that a subagent with a vague description will simply not get used, no matter how well its prompt or tool set is designed. Effective descriptions state both what the subagent does and when it should be used, for example \"Expert code review specialist. Use immediately after writing or modifying code.\" When the developer wants a specific subagent to handle a task, naming it in the prompt typically leads Claude to delegate to it, and in Claude Code an @-mention of the subagent directs the invocation to that subagent rather than leaving the selection to description matching.\n\nThe other mechanisms in the options do not drive routing. Definition order carries no priority, and the tools list is an enforcement boundary, not a routing hint: it limits what the subagent can do, such as making a reviewer read-only, but does not make Claude more or less likely to pick it. See [Create custom subagents](https://code.claude.com/docs/en/sub-agents) and [Subagents in the SDK](https://code.claude.com/docs/en/agent-sdk/subagents) for how descriptions, prompts, and tool restrictions each function.",
+      "notes": []
+    },
+    "cert": "CCDV-F",
+    "domain": "claude-code",
+    "skill": "claude-code-extension",
+    "type": "single",
+    "stem": {
+      "en": "A developer defines several custom subagents for a coding assistant. When a new request arrives, what does Claude primarily do to decide which subagent, if any, should handle the task?",
+      "vi": "Một lập trình viên định nghĩa vài subagent tuỳ chỉnh cho một trợ lý lập trình. Khi có request mới, Claude chủ yếu làm gì để quyết định subagent nào, nếu có, sẽ xử lý việc đó?"
+    },
+    "options": [
+      {
+        "key": "A",
+        "en": "Match the incoming task against each subagent's description.",
+        "vi": "So khớp việc mới với description của từng subagent.",
+        "why": "Đúng. Mỗi subagent có trường description; Claude so việc mới với các mô tả này để quyết định có giao việc không và giao cho ai, nên mô tả phải nói rõ làm gì và khi nào dùng."
+      },
+      {
+        "key": "B",
+        "en": "Compare each subagent's tools list and delegate to whichever tool set best covers the request.",
+        "vi": "So danh sách tool của từng subagent và giao việc cho subagent có bộ tool bao quát request tốt nhất.",
+        "why": "Sai. Danh sách tool là ranh giới giới hạn việc subagent được làm (ví dụ chỉ đọc), không phải tín hiệu định tuyến khiến Claude chọn hay không chọn nó."
+      },
+      {
+        "key": "C",
+        "en": "Read each subagent's full system prompt and evaluate it before choosing where to delegate.",
+        "vi": "Đọc toàn bộ system prompt của từng subagent và đánh giá trước khi chọn nơi giao việc.",
+        "why": "Sai. System prompt chỉ định hình hành vi sau khi subagent được tạo, trong context riêng của nó; việc chọn subagent dựa vào mô tả gọn để tiết kiệm context."
+      },
+      {
+        "key": "D",
+        "en": "Prioritize subagents by registration order, giving earlier definitions precedence for delegation.",
+        "vi": "Ưu tiên subagent theo thứ tự đăng ký, định nghĩa trước được ưu tiên khi giao việc.",
+        "why": "Sai. Thứ tự định nghĩa không mang độ ưu tiên nào; Claude chọn subagent theo mức khớp giữa việc cần làm và mô tả của subagent."
+      }
+    ],
+    "answer": [
+      "A"
+    ],
+    "keywords": [
+      {
+        "stem": "decide which subagent, if any, should handle the task",
+        "option": "each subagent's description"
+      }
+    ],
+    "tip": "Đề có \"Claude chọn subagent nào để giao việc\" thì chọn \"so khớp với description của subagent\".",
+    "asks": "Claude dựa vào trường nào để quyết định giao việc cho subagent.",
+    "lessonRef": "",
+    "trapTags": [
+      "plausible-but-unrelated",
+      "wrong-feature"
+    ],
+    "sources": [
+      {
+        "title": "Create custom subagents",
+        "url": "https://code.claude.com/docs/en/sub-agents"
+      },
+      {
+        "title": "Subagents in the SDK",
+        "url": "https://code.claude.com/docs/en/agent-sdk/subagents"
+      }
+    ]
+  },
+  {
+    "id": "ccdv-f-0015",
+    "source": "team",
+    "original": {
+      "n": 15,
+      "explanationEn": "Prompt caching reuses an exact prefix of the request, up to a block marked with `cache_control`. A cache entry is written only at a marked block. With one breakpoint on the system prompt, the only entry that exists covers the system prompt, so all conversation history after it is billed as normal input on every turn. The usage data shows this pattern: `cache_read_input_tokens` stays at the size of the system prompt, and `input_tokens`, which counts only the tokens after the last breakpoint, grows as the history grows.\n\nThe fix is a **rolling breakpoint**: mark the last block of the newest message on each request. Turn N writes an entry that covers everything up to that block. Turn N+1 sends the same content plus one new exchange, so the API finds the earlier entry, reads the old turns at the cache read price (a small fraction of the base input price), and writes only the new exchange. The API looks back a limited number of blocks (20) for an earlier entry, and one exchange per turn stays well inside that range. **Automatic caching**, a single top-level `cache_control` field, gives the same result because the API moves the breakpoint forward as the conversation grows. Cache writes cost a little more than normal input, but each exchange is written once and then read at the low price on every later turn, so long sessions save the most. Caching does not change the prompt or the output, so the model receives the same content as before. See [Prompt caching](https://platform.claude.com/docs/en/build-with-claude/prompt-caching).\n\nA 1-hour lifetime helps only when entries expire before the next request. The system prompt is already read from the cache on every turn, so expiry is not the problem, and the history would still be uncached. Summarizing old turns lowers the token count, but it changes what the model receives, which the question does not allow. The Message Batches API gives a 50 percent discount for asynchronous work that can wait up to 24 hours, and it does not support streaming, so it does not fit a live chat. See [Batch processing](https://platform.claude.com/docs/en/build-with-claude/batch-processing).",
+      "notes": []
+    },
+    "cert": "CCDV-F",
+    "domain": "model-optimization",
+    "skill": "cost-optimization",
+    "type": "single",
+    "stem": {
+      "en": "A language-tutoring chat application streams replies to learners in practice sessions of many turns. Each request sends a long system prompt, marked with one cache breakpoint, followed by the full conversation history. Usage data shows cache reads match the size of the system prompt on every turn, while uncached input tokens grow with each turn and dominate the cost of long sessions. Which change produces the largest cost reduction without changing the content the model receives?",
+      "vi": "Một ứng dụng chat dạy ngoại ngữ stream câu trả lời cho người học trong các buổi luyện tập nhiều lượt. Mỗi request gửi một system prompt dài có đánh dấu một cache breakpoint, tiếp theo là toàn bộ lịch sử hội thoại. Dữ liệu usage cho thấy cache read luôn bằng kích thước system prompt ở mọi lượt, còn input token không được cache tăng theo từng lượt và chiếm phần lớn chi phí của các buổi dài. Thay đổi nào giảm chi phí nhiều nhất mà không đổi nội dung model nhận được?"
+    },
+    "options": [
+      {
+        "key": "A",
+        "en": "Add a second breakpoint on the last block of the newest message in each request, so that earlier turns are read from the cache at the reduced rate.",
+        "vi": "Thêm breakpoint thứ hai ở block cuối của tin nhắn mới nhất trong mỗi request, để các lượt trước được đọc từ cache với giá đã giảm.",
+        "why": "Đúng. Breakpoint cuộn theo tin nhắn mới nhất ghi cache cho cả lịch sử; lượt sau đọc các lượt cũ với giá cache read, chỉ ghi phần trao đổi mới, nội dung không đổi."
+      },
+      {
+        "key": "B",
+        "en": "Replace the oldest turns with a short summary once a session grows long, so that fewer history tokens are sent and billed on each later request.",
+        "vi": "Thay các lượt cũ nhất bằng một đoạn tóm tắt ngắn khi buổi học dài ra, để mỗi request sau gửi và bị tính tiền ít token lịch sử hơn.",
+        "why": "Sai. Tóm tắt giảm số token nhưng làm thay đổi nội dung mà model nhận được, điều đề bài không cho phép."
+      },
+      {
+        "key": "C",
+        "en": "Send each session's requests through the Message Batches API, so that all input and output tokens are billed at the discounted batch rate instead of the standard rate.",
+        "vi": "Gửi request của mỗi buổi học qua Message Batches API, để mọi input và output token được tính theo giá batch đã giảm thay vì giá chuẩn.",
+        "why": "Sai. Message Batches API dành cho việc bất đồng bộ có thể chờ tới 24 giờ và không hỗ trợ streaming, nên không hợp với chat trực tiếp."
+      },
+      {
+        "key": "D",
+        "en": "Change the existing breakpoint to the 1-hour cache lifetime, so that the cached system prompt survives longer pauses between one learner turn and the next.",
+        "vi": "Đổi breakpoint hiện có sang thời gian sống cache 1 giờ, để system prompt đã cache tồn tại qua những khoảng nghỉ dài hơn giữa các lượt của người học.",
+        "why": "Sai. System prompt vốn đã được đọc từ cache ở mọi lượt nên việc hết hạn không phải vấn đề; lịch sử hội thoại vẫn không được cache."
+      }
+    ],
+    "answer": [
+      "A"
+    ],
+    "keywords": [
+      {
+        "stem": "uncached input tokens grow with each turn",
+        "option": "second breakpoint on the last block of the newest message"
+      }
+    ],
+    "tip": "Đề có \"input không được cache tăng theo từng lượt\" thì chọn \"breakpoint cuộn ở tin nhắn mới nhất\" (hoặc automatic caching).",
+    "asks": "Cách đặt cache breakpoint để lịch sử của hội thoại nhiều lượt cũng được cache.",
+    "lessonRef": "",
+    "trapTags": [
+      "misread-constraint",
+      "plausible-but-unrelated"
+    ],
+    "sources": [
+      {
+        "title": "Prompt caching",
+        "url": "https://platform.claude.com/docs/en/build-with-claude/prompt-caching"
+      },
+      {
+        "title": "Batch processing",
+        "url": "https://platform.claude.com/docs/en/build-with-claude/batch-processing"
+      }
+    ]
+  },
+  {
+    "id": "ccdv-f-0016",
+    "source": "team",
+    "original": {
+      "n": 16,
+      "explanationEn": "Correct option:\n\n**A Stop hook of type prompt, which sends the hook input and the team's prompt to a Claude model that returns a decision on whether to continue**\n\nBesides command hooks, Claude Code supports prompt-based hooks (type: \"prompt\") that use an LLM to evaluate whether to allow or block an action. The Stop event supports this hook type.\n\nA prompt-based hook sends the hook input and your prompt to a Claude model, which responds with structured JSON containing a decision that Claude Code processes.\n\nThat fits a judgment about whether the conversation's request is complete, which a shell script cannot make reliably, and it needs only configuration. Agent hooks are an option when the check needs tool access.\n\nIncorrect options:\n\n**A SessionStart hook of type prompt that reviews the user's request at the beginning of each session and blocks the session from ending before the work is done** - SessionStart supports command and MCP tool hooks, not prompt-based hooks, and it runs at the start rather than when Claude stops.\n\nThe decision the team needs belongs at the Stop event. A hook at session start has nothing yet to evaluate. SessionStart cannot run prompt hooks. The check belongs at the stop.\n\n**A Stop hook of type command that runs a shell script searching the transcript for the words done or finished before letting Claude stop working** - Searching for keywords is a brittle stand-in for judging completeness, and it requires the custom script the team wants to avoid.\n\nWords such as done can appear before all items are finished. A prompt-based hook evaluates the actual state of the request. Configuration alone covers this need. Keyword checks miss nuance.\n\n**Create an output style instructing Claude to continue until each item in the request is complete, and make it the team's default** - An output style changes how Claude responds and is an instruction rather than a check. Nothing evaluates completion before Claude stops.\n\nThe team needs a decision at the moment Claude stops, which is what a Stop hook provides. Styles cannot block or continue a stop. Only a hook can act at that point.\n\nReferences:\n\n[Claude Code documentation: Hooks reference – Prompt-based hooks](https://code.claude.com/docs/en/hooks#prompt-based-hooks)\n\n[Claude Code documentation: Hooks reference – How prompt-based hooks work](https://code.claude.com/docs/en/hooks#how-prompt-based-hooks-work)\n\n[Claude Code documentation: Hooks reference – Hook events](https://code.claude.com/docs/en/hooks#hook-events)",
+      "notes": []
+    },
+    "cert": "CCDV-F",
+    "domain": "claude-code",
+    "skill": "claude-code-extension",
+    "type": "single",
+    "stem": {
+      "en": "A team wants Claude Code to keep working when it stops before finishing each item in a multi-part request. Whether the work is complete depends on reading the conversation, not on any file or exit code a shell script could check. The team prefers configuration over custom code.\n\nWhich hook setup fits best?",
+      "vi": "Một nhóm muốn Claude Code tiếp tục làm khi nó dừng trước khi xong từng mục trong một yêu cầu nhiều phần. Việc đã xong hay chưa phải đọc hội thoại mới biết, không dựa vào file hay exit code nào mà một shell script có thể kiểm tra. Nhóm ưu tiên cấu hình hơn viết code riêng.\n\nCách thiết lập hook nào phù hợp nhất?"
+    },
+    "options": [
+      {
+        "key": "A",
+        "en": "Create an output style instructing Claude to continue until each item in the request is complete, and make it the team's default",
+        "vi": "Tạo một output style yêu cầu Claude tiếp tục cho tới khi mọi mục trong yêu cầu hoàn tất, và đặt nó làm mặc định của nhóm",
+        "why": "Sai. Output style chỉ đổi cách Claude trả lời, là chỉ dẫn chứ không phải phép kiểm tra; không có gì đánh giá việc đã xong trước khi Claude dừng."
+      },
+      {
+        "key": "B",
+        "en": "A SessionStart hook of type prompt that reviews the user's request at the beginning of each session and blocks the session from ending before the work is done",
+        "vi": "Một hook SessionStart loại prompt xem xét yêu cầu của người dùng ở đầu mỗi session và chặn không cho session kết thúc trước khi công việc được hoàn tất",
+        "why": "Sai. SessionStart không hỗ trợ hook loại prompt, và nó chạy lúc bắt đầu, khi chưa có gì để đánh giá; quyết định cần đặt ở sự kiện Stop."
+      },
+      {
+        "key": "C",
+        "en": "A Stop hook of type command that runs a shell script searching the transcript for the words done or finished before letting Claude stop working",
+        "vi": "Một hook Stop loại command chạy shell script tìm các từ done hoặc finished trong transcript trước khi cho Claude dừng làm việc",
+        "why": "Sai. Dò từ khoá là cách đo hoàn thành rất dễ sai (chữ done có thể xuất hiện sớm), lại cần script riêng mà nhóm muốn tránh."
+      },
+      {
+        "key": "D",
+        "en": "A Stop hook of type prompt, which sends the hook input and the team's prompt to a Claude model that returns a decision on whether to continue",
+        "vi": "Một hook Stop loại prompt, gửi input của hook và prompt của nhóm tới một model Claude để trả về quyết định có tiếp tục hay không",
+        "why": "Đúng. Hook loại prompt dùng LLM đánh giá rồi trả JSON quyết định; đặt ở Stop thì phán đoán được yêu cầu đã xong chưa mà chỉ cần cấu hình."
+      }
+    ],
+    "answer": [
+      "D"
+    ],
+    "keywords": [
+      {
+        "stem": "depends on reading the conversation",
+        "option": "Stop hook of type prompt"
+      }
+    ],
+    "tip": "Đề có \"cần phán đoán theo hội thoại lúc Claude dừng\" và \"chỉ cấu hình\" thì chọn \"hook Stop loại prompt\".",
+    "asks": "Loại hook và sự kiện nào để Claude Code tự đánh giá đã làm xong việc chưa trước khi dừng.",
+    "lessonRef": "",
+    "trapTags": [
+      "wrong-feature",
+      "wrong-layer"
+    ],
+    "sources": [
+      {
+        "title": "Claude Code documentation: Hooks reference – Prompt-based hooks",
+        "url": "https://code.claude.com/docs/en/hooks#prompt-based-hooks"
+      },
+      {
+        "title": "Claude Code documentation: Hooks reference – How prompt-based hooks work",
+        "url": "https://code.claude.com/docs/en/hooks#how-prompt-based-hooks-work"
+      },
+      {
+        "title": "Claude Code documentation: Hooks reference – Hook events",
+        "url": "https://code.claude.com/docs/en/hooks#hook-events"
+      }
+    ]
+  },
+  {
+    "id": "ccdv-f-0017",
+    "source": "team",
+    "original": {
+      "n": 17,
+      "explanationEn": "Correct option:\n\n**Enable the memory tool and map its memory directory to per-user storage in the handler, so Claude saves and reads only that user's preferences**\n\nThe memory tool lets Claude store what it learns in files and read them back in later conversations. Because it is a client-side tool, the application executes each memory operation against storage it controls.\n\nThe memory path is a prefix that the handler maps onto real storage, such as a per-user directory. Mapping it per user means each conversation can reach only that user's files.\n\nClaude saves concise preferences rather than full transcripts, so later requests stay small while the preferences carry over. The handler can also validate or strip sensitive data before anything is written.\n\nIncorrect options:\n\n**Append all of the user's previous conversations and tool results to each new request, so that Claude can find the preferences somewhere in the complete history** - Reloading full history is exactly what the requirement rules out. It grows every request over time and pushes useful context toward the limits of the window.\n\nIt also resends conversation details that have nothing to do with the preferences. Request size and cost would keep rising with every conversation. It is the opposite of the concise memory the team wants.\n\n**Ask Claude at the start of each conversation to recall the user's preferences from earlier sessions, which the model retains between API calls for each user** - The Messages API is stateless, and Claude does not retain anything between API calls. Each request contains only what the application sends.\n\nWithout stored memory, the model has no way to recall a user's preferences. Any continuity has to be built by the application. Memory has to be stored and supplied explicitly.\n\n**Store all users' preferences in one shared memory file that the handler serves to each conversation, and instruct Claude to read only the section for the current user** - A shared file exposes every user's preferences to every conversation, and an instruction to read one section is not an access control.\n\nIsolation has to be enforced by the handler's storage mapping, not by asking the model to look away. One handler bug or confused read would leak data across users.\n\nReferences:\n\n[Claude Platform documentation: Memory tool – How it works](https://platform.claude.com/docs/en/agents-and-tools/tool-use/memory-tool#how-it-works)\n\n[Claude Platform documentation: Memory tool – Security considerations](https://platform.claude.com/docs/en/agents-and-tools/tool-use/memory-tool#security-considerations)\n\n[Claude Platform documentation: Using the Messages API – Multiple conversational turns](https://platform.claude.com/docs/en/build-with-claude/working-with-messages#multiple-conversational-turns)",
+      "notes": []
+    },
+    "cert": "CCDV-F",
+    "domain": "apps-integration",
+    "skill": "app-boundary",
+    "type": "single",
+    "stem": {
+      "en": "A customer-service application on the Messages API must remember each user's approved preferences, such as language and contact channel, across separate conversations. It must not reload full past conversations into each request, and one user's stored data must never be visible in another user's session.\n\nWhich memory pattern best fits?",
+      "vi": "Một ứng dụng chăm sóc khách hàng trên Messages API phải nhớ các tuỳ chọn đã duyệt của từng người dùng, như ngôn ngữ và kênh liên hệ, qua các cuộc hội thoại riêng biệt. Ứng dụng không được nạp lại toàn bộ hội thoại cũ vào mỗi request, và dữ liệu đã lưu của một người dùng tuyệt đối không được hiện trong session của người dùng khác.\n\nMẫu memory nào phù hợp nhất?"
+    },
+    "options": [
+      {
+        "key": "A",
+        "en": "Ask Claude at the start of each conversation to recall the user's preferences from earlier sessions, which the model retains between API calls for each user",
+        "vi": "Yêu cầu Claude ở đầu mỗi hội thoại nhớ lại tuỳ chọn của người dùng từ các session trước, vì model giữ thông tin giữa các lần gọi API cho từng người dùng",
+        "why": "Sai. Messages API là stateless, Claude không giữ gì giữa các lần gọi; mỗi request chỉ có những gì ứng dụng gửi lên."
+      },
+      {
+        "key": "B",
+        "en": "Store all users' preferences in one shared memory file that the handler serves to each conversation, and instruct Claude to read only the section for the current user",
+        "vi": "Lưu tuỳ chọn của mọi người dùng trong một file memory dùng chung mà handler cấp cho mọi hội thoại, và bảo Claude chỉ đọc phần của người dùng hiện tại",
+        "why": "Sai. File chung để lộ tuỳ chọn của mọi người dùng cho mọi hội thoại; bảo model chỉ đọc một phần không phải là kiểm soát truy cập."
+      },
+      {
+        "key": "C",
+        "en": "Append all of the user's previous conversations and tool results to each new request, so that Claude can find the preferences somewhere in the complete history",
+        "vi": "Nối mọi hội thoại trước đó và tool result của người dùng vào mỗi request mới, để Claude tìm thấy tuỳ chọn ở đâu đó trong toàn bộ lịch sử",
+        "why": "Sai. Nạp lại toàn bộ lịch sử chính là điều yêu cầu cấm; request phình dần theo thời gian và mang theo nhiều chi tiết không liên quan."
+      },
+      {
+        "key": "D",
+        "en": "Enable the memory tool and map its memory directory to per-user storage in the handler, so Claude saves and reads only that user's preferences",
+        "vi": "Bật memory tool và ánh xạ thư mục memory của nó vào bộ lưu trữ riêng của từng người dùng trong handler, để Claude chỉ lưu và đọc tuỳ chọn của người đó",
+        "why": "Đúng. Memory tool chạy phía client; handler ánh xạ đường dẫn memory vào thư mục riêng của từng người, nên mỗi hội thoại chỉ chạm tới file của người đó, request vẫn gọn."
+      }
+    ],
+    "answer": [
+      "D"
+    ],
+    "keywords": [
+      {
+        "stem": "must never be visible in another user's session",
+        "option": "per-user storage in the handler"
+      }
+    ],
+    "tip": "Đề có \"nhớ qua nhiều hội thoại\" và \"không lộ dữ liệu giữa người dùng\" thì chọn \"memory tool ánh xạ vào lưu trữ riêng của từng người dùng\".",
+    "asks": "Mẫu memory nào giữ tuỳ chọn qua các hội thoại mà vẫn cô lập dữ liệu giữa người dùng.",
+    "lessonRef": "",
+    "trapTags": [
+      "misread-constraint",
+      "wrong-layer"
+    ],
+    "sources": [
+      {
+        "title": "Claude Platform documentation: Memory tool – How it works",
+        "url": "https://platform.claude.com/docs/en/agents-and-tools/tool-use/memory-tool#how-it-works"
+      },
+      {
+        "title": "Claude Platform documentation: Memory tool – Security considerations",
+        "url": "https://platform.claude.com/docs/en/agents-and-tools/tool-use/memory-tool#security-considerations"
+      },
+      {
+        "title": "Claude Platform documentation: Using the Messages API – Multiple conversational turns",
+        "url": "https://platform.claude.com/docs/en/build-with-claude/working-with-messages#multiple-conversational-turns"
+      }
+    ]
+  },
+  {
+    "id": "ccdv-f-0018",
+    "source": "team",
+    "original": {
+      "n": 18,
+      "explanationEn": "Correct options:\n\n**The Python service can use the official SDK, which sends the authentication, version, and content-type headers itself and returns typed response models instead of raw JSON dictionaries to the caller**\n\nThe official SDKs wrap the same REST API in idiomatic, typed code.\n\nAnthropic's API overview notes that when you use a client SDK, it sends the authentication, version, and content-type headers automatically.\n\nThe Python SDK returns response models rather than raw dictionaries, which gives the backend type checking, editor support, and helpers such as streaming accumulation and automatic retries. That lets the backend team work with typed objects rather than parsing JSON by hand.\n\n**The device must send its API key, an anthropic-version header, and content-type application/json with a JSON body to the Messages endpoint, as the SDKs do**\n\nWithout an SDK, the device calls the REST endpoint directly.\n\nEvery request must carry an API key, the anthropic-version header, and content-type application/json, with the request as a JSON body.\n\nThat is exactly what the SDKs do under the hood, so a minimal HTTPS client can use the full Messages API as long as it sends those headers and parses the JSON response itself. The response is the same JSON that the SDKs deserialize into their typed models.\n\nIncorrect options:\n\n**The device can leave out the anthropic-version header and let the API infer the version from the structure of the JSON body and the model named in each request it sends** - The anthropic-version header is required on direct API requests. The API does not infer a version from the body or the model, and omitting the header causes the request to be rejected.\n\nPinning the version explicitly is also what keeps the device's integration stable when newer API versions are released.\n\n**The device has to serialize each request through one of the official SDK's request classes, as the Messages endpoint accepts only payloads produced by an SDK serializer** - The Messages endpoint accepts any well-formed JSON request with the documented headers. The SDK classes are a convenience for building that JSON, not a requirement of the API.\n\nA device that cannot run an SDK can still produce the same payload by hand, which is why the REST interface is documented alongside the SDKs.\n\n**Both services receive identical response objects, including SDK helper methods such as get_final_message, so the parsing code written against the Python SDK can be reused unchanged on the embedded device** - The REST API returns JSON. Helper methods such as get_final_message exist only in the SDKs, which build them on top of the raw responses.\n\nParsing code written against SDK objects would not run on the device. The device needs its own handling of the JSON fields, such as content blocks and stop_reason.\n\nReferences:\n\n[Claude Platform documentation: API overview – Authentication](https://platform.claude.com/docs/en/api/overview#authentication)\n\n[Claude Platform documentation: SDKs, CLI, and libraries – Client SDKs](https://platform.claude.com/docs/en/cli-sdks-libraries/overview#client-sdks)\n\n[Claude Platform documentation: Python SDK – Type system](https://platform.claude.com/docs/en/cli-sdks-libraries/sdks/python#type-system)",
+      "notes": []
+    },
+    "cert": "CCDV-F",
+    "domain": "apps-integration",
+    "skill": "messages-api",
+    "type": "multi",
+    "stem": {
+      "en": "Two services will call the Claude API. One is a Python backend where developers want typed requests and responses. The other is an embedded device that can only make plain HTTPS calls with a minimal JSON library. The team is deciding how each should integrate with the Messages API.\n\nWhich two statements are correct? (Select two)",
+      "vi": "Hai dịch vụ sẽ gọi Claude API. Một là backend Python mà lập trình viên muốn có request và response có kiểu. Dịch vụ còn lại là một thiết bị nhúng chỉ gửi được lệnh gọi HTTPS thuần với một thư viện JSON tối giản. Nhóm đang quyết định mỗi dịch vụ nên tích hợp với Messages API thế nào.\n\nHai phát biểu nào đúng? (Chọn hai)"
+    },
+    "options": [
+      {
+        "key": "A",
+        "en": "Both services receive identical response objects, including SDK helper methods such as get_final_message, so the parsing code written against the Python SDK can be reused unchanged on the embedded device",
+        "vi": "Cả hai dịch vụ nhận cùng một đối tượng response, kể cả các helper method của SDK như get_final_message, nên code parse viết cho Python SDK dùng lại nguyên vẹn được trên thiết bị nhúng",
+        "why": "Sai. REST API trả về JSON; helper như get_final_message chỉ có trong SDK, nên code viết cho đối tượng của SDK không chạy được trên thiết bị."
+      },
+      {
+        "key": "B",
+        "en": "The device can leave out the anthropic-version header and let the API infer the version from the structure of the JSON body and the model named in each request it sends",
+        "vi": "Thiết bị có thể bỏ header anthropic-version và để API tự suy ra phiên bản từ cấu trúc JSON body và model ghi trong mỗi request nó gửi",
+        "why": "Sai. Header anthropic-version là bắt buộc khi gọi API trực tiếp; API không suy phiên bản từ body hay model, thiếu header thì request bị từ chối."
+      },
+      {
+        "key": "C",
+        "en": "The device has to serialize each request through one of the official SDK's request classes, as the Messages endpoint accepts only payloads produced by an SDK serializer",
+        "vi": "Thiết bị phải tuần tự hoá mỗi request qua một request class của SDK chính thức, vì endpoint Messages chỉ nhận payload do serializer của SDK tạo ra",
+        "why": "Sai. Endpoint Messages nhận mọi JSON đúng định dạng kèm các header đã mô tả; class của SDK chỉ là tiện ích để dựng JSON, không phải yêu cầu của API."
+      },
+      {
+        "key": "D",
+        "en": "The device must send its API key, an anthropic-version header, and content-type application/json with a JSON body to the Messages endpoint, as the SDKs do",
+        "vi": "Thiết bị phải gửi API key, header anthropic-version và content-type application/json kèm JSON body tới endpoint Messages, như các SDK vẫn làm",
+        "why": "Đúng. Không có SDK thì gọi thẳng REST endpoint với API key, anthropic-version và content-type JSON; đó chính là việc SDK làm bên dưới, rồi tự parse JSON trả về."
+      },
+      {
+        "key": "E",
+        "en": "The Python service can use the official SDK, which sends the authentication, version, and content-type headers itself and returns typed response models instead of raw JSON dictionaries to the caller",
+        "vi": "Dịch vụ Python có thể dùng SDK chính thức, vốn tự gửi các header xác thực, phiên bản và content-type, và trả về response model có kiểu cho bên gọi thay vì dictionary JSON thô",
+        "why": "Đúng. SDK chính thức bọc cùng REST API, tự gửi header và trả response model có kiểu, kèm helper như gom streaming và tự retry, hợp với backend muốn kiểu dữ liệu."
+      }
+    ],
+    "answer": [
+      "D",
+      "E"
+    ],
+    "keywords": [
+      {
+        "stem": "can only make plain HTTPS calls",
+        "option": "an anthropic-version header, and content-type application/json"
+      },
+      {
+        "stem": "developers want typed requests and responses",
+        "option": "returns typed response models"
+      }
+    ],
+    "tip": "Đề có \"không dùng được SDK\" thì chọn \"tự gửi API key, anthropic-version, content-type JSON\"; có \"muốn request, response có kiểu\" thì chọn \"SDK chính thức\".",
+    "asks": "Tích hợp Messages API qua SDK và qua HTTPS thuần khác nhau ở đâu, phần nào là bắt buộc.",
+    "lessonRef": "",
+    "trapTags": [
+      "absolute-wording",
+      "plausible-but-unrelated"
+    ],
+    "sources": [
+      {
+        "title": "Claude Platform documentation: API overview – Authentication",
+        "url": "https://platform.claude.com/docs/en/api/overview#authentication"
+      },
+      {
+        "title": "Claude Platform documentation: SDKs, CLI, and libraries – Client SDKs",
+        "url": "https://platform.claude.com/docs/en/cli-sdks-libraries/overview#client-sdks"
+      },
+      {
+        "title": "Claude Platform documentation: Python SDK – Type system",
+        "url": "https://platform.claude.com/docs/en/cli-sdks-libraries/sdks/python#type-system"
+      }
+    ]
+  },
+  {
+    "id": "ccdv-f-0019",
+    "source": "team",
+    "original": {
+      "n": 19,
+      "explanationEn": "Correct option:\n\n**Use a 1-hour TTL on the case-file cache_control for the conversations, and keep the 5-minute cache for the classifier, which refreshes at no extra cost**\n\nAnthropic recommends the 1-hour cache for prompts used less often than every five minutes but more often than every hour, such as a chat where the user may not reply within five minutes.\n\nSetting ttl to 1h in the case file's cache_control keeps the entry alive between lawyers' replies, which restores cache hits and faster time to first token.\n\nPrompts reused more often than every five minutes should stay on the 5-minute cache, which is refreshed at no additional charge, so the classifier gains nothing from the costlier 1-hour writes. The response's cache_creation details show the 1-hour writes, so the team can confirm the change.\n\nIncorrect options:\n\n**Switch both workloads to the 1-hour TTL, as a longer cache lifetime lowers the price of cache writes and reads for both of them** - The 1-hour cache costs more to write, not less, and the classifier already refreshes its 5-minute entry several times a minute.\n\nMoving it to 1-hour writes would raise its cost without any gain. The TTL should match each workload's reuse interval. Frequent reuse already keeps that entry warm. Match TTL to reuse.\n\n**Keep the 5-minute TTL and send a pre-warming request at four-minute intervals for each idle conversation while lawyers review** - Pinging every conversation every four minutes adds requests and load for each idle chat, and many chats would still lapse when a ping is missed.\n\nThe 1-hour TTL exists for this gap between uses. It keeps the entry alive without a background job per conversation. The longer TTL is the documented tool.\n\n**Place a 5-minute breakpoint before the 1-hour breakpoint in each request, so the shorter entry protects the longer one from expiring early** - When TTLs are mixed, longer-TTL entries must appear before shorter ones in the prompt. This proposal reverses the required order.\n\nA 5-minute entry does not protect a later 1-hour entry from expiring. The fix is a 1-hour TTL on the content that waits between replies. The ordering rule runs the other way.\n\nReferences:\n\n[Claude Platform documentation: Prompt caching – When to use the 1-hour cache](https://platform.claude.com/docs/en/build-with-claude/prompt-caching#when-to-use-the-1-hour-cache)\n\n[Claude Platform documentation: Prompt caching – 1-hour cache duration](https://platform.claude.com/docs/en/build-with-claude/prompt-caching#1-hour-cache-duration)\n\n[Claude Platform documentation: Prompt caching – Mixing different TTLs](https://platform.claude.com/docs/en/build-with-claude/prompt-caching#mixing-different-ttls)",
+      "notes": []
+    },
+    "cert": "CCDV-F",
+    "domain": "model-optimization",
+    "skill": "cost-optimization",
+    "type": "single",
+    "stem": {
+      "en": "A legal assistant caches a 60,000-token case file in each conversation. Lawyers usually reply every 10 to 30 minutes after reviewing drafts, and most follow-ups show cache misses and slow first tokens. A separate classifier reuses its short system prompt several times a minute.\n\nWhich caching change fits these workloads?",
+      "vi": "Một trợ lý pháp lý cache một hồ sơ vụ việc 60.000 token trong mỗi hội thoại. Luật sư thường trả lời sau 10 đến 30 phút xem bản nháp, và phần lớn câu hỏi tiếp theo bị cache miss, token đầu tiên đến chậm. Một bộ phân loại riêng dùng lại system prompt ngắn của nó vài lần mỗi phút.\n\nThay đổi caching nào phù hợp với các khối lượng công việc này?"
+    },
+    "options": [
+      {
+        "key": "A",
+        "en": "Place a 5-minute breakpoint before the 1-hour breakpoint in each request, so the shorter entry protects the longer one from expiring early",
+        "vi": "Đặt một breakpoint 5 phút đứng trước breakpoint 1 giờ trong mỗi request, để mục cache ngắn hơn bảo vệ mục dài hơn không bị hết hạn sớm",
+        "why": "Sai. Khi trộn TTL, mục có TTL dài phải đứng trước mục ngắn trong prompt; phương án này đảo thứ tự, và mục 5 phút không giữ được mục 1 giờ."
+      },
+      {
+        "key": "B",
+        "en": "Keep the 5-minute TTL and send a pre-warming request at four-minute intervals for each idle conversation while lawyers review",
+        "vi": "Giữ TTL 5 phút và gửi request làm ấm cache bốn phút một lần cho từng hội thoại đang chờ trong lúc luật sư xem bản nháp",
+        "why": "Sai. Ping từng hội thoại bốn phút một lần thêm request và tải cho mỗi phiên đang chờ, lỡ một lần là hết hạn; TTL 1 giờ sinh ra cho đúng khoảng chờ này."
+      },
+      {
+        "key": "C",
+        "en": "Switch both workloads to the 1-hour TTL, as a longer cache lifetime lowers the price of cache writes and reads for both of them",
+        "vi": "Chuyển cả hai khối lượng công việc sang TTL 1 giờ, vì thời gian sống cache dài hơn làm giảm giá ghi và đọc cache cho cả hai",
+        "why": "Sai. Ghi cache 1 giờ đắt hơn chứ không rẻ hơn; bộ phân loại vốn làm mới mục 5 phút nhiều lần mỗi phút nên chỉ tốn thêm mà không được gì."
+      },
+      {
+        "key": "D",
+        "en": "Use a 1-hour TTL on the case-file cache_control for the conversations, and keep the 5-minute cache for the classifier, which refreshes at no extra cost",
+        "vi": "Dùng TTL 1 giờ trong cache_control của hồ sơ vụ việc cho các hội thoại, giữ cache 5 phút cho bộ phân loại, vốn được làm mới miễn phí",
+        "why": "Đúng. TTL 1 giờ hợp với prompt dùng lại thưa hơn 5 phút nhưng dưới một giờ như hội thoại của luật sư; bộ phân loại dùng dày nên giữ 5 phút, làm mới miễn phí."
+      }
+    ],
+    "answer": [
+      "D"
+    ],
+    "keywords": [
+      {
+        "stem": "reply every 10 to 30 minutes",
+        "option": "Use a 1-hour TTL on the case-file cache_control"
+      }
+    ],
+    "tip": "Đề có \"dùng lại thưa hơn 5 phút nhưng dưới 1 giờ\" thì chọn \"TTL 1 giờ\"; dùng lại vài lần mỗi phút thì giữ TTL 5 phút.",
+    "asks": "Chọn TTL cache phù hợp với khoảng thời gian dùng lại của từng khối lượng công việc.",
+    "lessonRef": "",
+    "trapTags": [
+      "overengineering",
+      "change-everything"
+    ],
+    "sources": [
+      {
+        "title": "Claude Platform documentation: Prompt caching – When to use the 1-hour cache",
+        "url": "https://platform.claude.com/docs/en/build-with-claude/prompt-caching#when-to-use-the-1-hour-cache"
+      },
+      {
+        "title": "Claude Platform documentation: Prompt caching – 1-hour cache duration",
+        "url": "https://platform.claude.com/docs/en/build-with-claude/prompt-caching#1-hour-cache-duration"
+      },
+      {
+        "title": "Claude Platform documentation: Prompt caching – Mixing different TTLs",
+        "url": "https://platform.claude.com/docs/en/build-with-claude/prompt-caching#mixing-different-ttls"
+      }
+    ]
+  },
+  {
+    "id": "ccdv-f-0020",
+    "source": "team",
+    "original": {
+      "n": 20,
+      "explanationEn": "Correct option:\n\n**Use low effort for lint explanations and keep a higher effort for debugging, then compare quality, latency, and cost for each workload on the current model**\n\nThe effort parameter trades capability for speed and cost within a single model. It affects all output tokens, including text, tool calls, and thinking, and Anthropic notes that tuning effort is often a better lever than switching models.\n\nAnthropic recommends low effort for simple, speed-sensitive tasks and higher effort for complex reasoning, adjusted by task complexity. Evaluating each workload at its effort level shows whether the savings come without unacceptable quality loss.\n\nEffort should stay constant within a conversation that relies on cache hits. Per-message effort changes are available on some models for mixed conversations.\n\nIncorrect options:\n\n**Move all requests to the smallest available model and accept lower debugging quality, as cost reduction is the team's main goal for both kinds of request** - Moving everything to the smallest model sacrifices debugging quality, which the team did not agree to give up. Cost is the goal for routine work only.\n\nIt also skips the evaluation step the team required before changing models, so the trade-off would be made without any evidence about either workload.\n\n**Set max_tokens very low on each request so responses stay short, as output length is the only factor that affects the cost of each request to the model** - A very low max_tokens truncates responses, including the long debugging analyses that need room. Output length is also not the only factor in cost or latency.\n\nEffort adjusts how much Claude spends on each response without cutting answers off partway, which is the safer lever to test first. Long debugging answers would be cut off before they reach a conclusion.\n\n**Add a second, smaller model for lint explanations right away and route requests by keyword, without measuring how the current model performs at different settings** - Adding a second model immediately contradicts the team's condition that evaluations must show it is needed. Keyword routing can also misclassify requests.\n\nTesting effort levels on the current model first may achieve the savings without the cost of maintaining a second model and a router. Evidence should come before new architecture.\n\nReferences:\n\n[Claude Platform documentation: Effort – How effort works](https://platform.claude.com/docs/en/build-with-claude/effort#how-effort-works)\n\n[Claude Platform documentation: Effort – Best practices](https://platform.claude.com/docs/en/build-with-claude/effort#best-practices)\n\n[Claude Platform documentation: Choosing the right model – Establish key criteria](https://platform.claude.com/docs/en/about-claude/models/choosing-a-model#establish-key-criteria)",
+      "notes": []
+    },
+    "cert": "CCDV-F",
+    "domain": "model-optimization",
+    "skill": "generation-mechanics",
+    "type": "single",
+    "stem": {
+      "en": "A coding service runs all requests on one capable model: short explanations of lint warnings, which are simple and frequent, and repository-wide debugging sessions, which are complex and rare. The team wants to reduce routine cost and latency without adding a second model unless evaluations show it is necessary.\n\nWhat should the team test first?",
+      "vi": "Một dịch vụ lập trình chạy mọi request trên một model mạnh: giải thích ngắn các cảnh báo lint, vốn đơn giản và thường xuyên, và các phiên debug trên toàn repository, vốn phức tạp và hiếm. Nhóm muốn giảm chi phí và độ trễ của việc thường ngày mà không thêm model thứ hai, trừ khi kết quả đánh giá cho thấy cần thiết.\n\nNhóm nên thử điều gì trước tiên?"
+    },
+    "options": [
+      {
+        "key": "A",
+        "en": "Use low effort for lint explanations and keep a higher effort for debugging, then compare quality, latency, and cost for each workload on the current model",
+        "vi": "Dùng effort thấp cho giải thích lint và giữ effort cao hơn cho debug, rồi so chất lượng, độ trễ và chi phí của từng khối lượng công việc trên model hiện tại",
+        "why": "Đúng. Effort đổi năng lực lấy tốc độ và chi phí ngay trong một model, ảnh hưởng mọi output token; Anthropic nói chỉnh effort thường hiệu quả hơn đổi model, rồi đo từng loại việc."
+      },
+      {
+        "key": "B",
+        "en": "Move all requests to the smallest available model and accept lower debugging quality, as cost reduction is the team's main goal for both kinds of request",
+        "vi": "Chuyển mọi request sang model nhỏ nhất hiện có và chấp nhận chất lượng debug thấp hơn, vì giảm chi phí là mục tiêu chính của nhóm cho cả hai loại request",
+        "why": "Sai. Nhóm không chấp nhận hy sinh chất lượng debug; mục tiêu chi phí chỉ áp cho việc thường ngày, và phương án này còn bỏ qua bước đánh giá."
+      },
+      {
+        "key": "C",
+        "en": "Set max_tokens very low on each request so responses stay short, as output length is the only factor that affects the cost of each request to the model",
+        "vi": "Đặt max_tokens rất thấp cho mỗi request để câu trả lời ngắn, vì độ dài output là yếu tố duy nhất ảnh hưởng tới chi phí của mỗi request gửi tới model",
+        "why": "Sai. max_tokens thấp cắt cụt câu trả lời, nhất là phân tích debug dài; độ dài output cũng không phải yếu tố duy nhất quyết định chi phí."
+      },
+      {
+        "key": "D",
+        "en": "Add a second, smaller model for lint explanations right away and route requests by keyword, without measuring how the current model performs at different settings",
+        "vi": "Thêm ngay một model nhỏ hơn thứ hai cho giải thích lint và định tuyến request theo từ khoá, không đo xem model hiện tại hoạt động thế nào ở các mức thiết lập khác nhau",
+        "why": "Sai. Thêm model ngay trái với điều kiện phải có kết quả đánh giá trước; định tuyến theo từ khoá còn dễ phân loại nhầm request."
+      }
+    ],
+    "answer": [
+      "A"
+    ],
+    "keywords": [
+      {
+        "stem": "without adding a second model",
+        "option": "Use low effort for lint explanations"
+      }
+    ],
+    "tip": "Đề có \"giảm chi phí, độ trễ nhưng chưa muốn thêm model\" thì chọn \"chỉnh effort theo loại việc trên model hiện tại rồi đánh giá\".",
+    "asks": "Đòn bẩy nào nên thử trước để giảm chi phí cho việc đơn giản mà không thêm model.",
+    "lessonRef": "",
+    "trapTags": [
+      "model-mismatch",
+      "absolute-wording",
+      "overengineering"
+    ],
+    "sources": [
+      {
+        "title": "Claude Platform documentation: Effort – How effort works",
+        "url": "https://platform.claude.com/docs/en/build-with-claude/effort#how-effort-works"
+      },
+      {
+        "title": "Claude Platform documentation: Effort – Best practices",
+        "url": "https://platform.claude.com/docs/en/build-with-claude/effort#best-practices"
+      },
+      {
+        "title": "Claude Platform documentation: Choosing the right model – Establish key criteria",
+        "url": "https://platform.claude.com/docs/en/about-claude/models/choosing-a-model#establish-key-criteria"
+      }
+    ]
+  },
+  {
+    "id": "ccdv-f-0021",
+    "source": "team",
+    "original": {
+      "n": 21,
+      "explanationEn": "Correct option:\n\n**Wrap the Claude call in a circuit breaker that opens after repeated overload errors, lower max_retries on this interactive path, and show a fallback while the breaker is open**\n\nA 529 overloaded_error means the API is temporarily overloaded, which can happen during high traffic across all users. The SDKs retry such errors twice by default with exponential backoff, and max_retries configures that behavior.\n\nOn an interactive path, long retry chains hold a worker for each waiting shopper, so a few minutes of overload can exhaust the service.\n\nA circuit breaker stops calling Claude after repeated overload errors, fails fast with a fallback such as a \"help is busy\" message, and probes again after a pause. Fewer retries keep each failure short while the breaker is closed.\n\nIncorrect options:\n\n**Raise max_retries to ten with longer backoff, so each shopper's request keeps waiting until the API recovers and eventually returns a complete answer to the shopper** - More retries with longer backoff make each request wait even longer, which is exactly what filled the worker threads during the surge.\n\nShoppers would see a slower page for the whole episode, and the answers would arrive too late to help at checkout. Retry depth suits background work, not a responsive interactive path.\n\n**Add more worker threads to the checkout service, so that requests waiting on retries no longer block the other shoppers while the overload continues on the API** - Extra threads delay exhaustion but do not change the cause: each request still waits through retries against an overloaded API.\n\nDuring a longer episode the new threads fill up as well, and the added load on the service can slow other parts of checkout. Failing fast addresses the waiting itself.\n\n**Move checkout questions to the Message Batches API, so the requests queue on Anthropic's side and complete once capacity becomes available again** - Message Batches process requests asynchronously and suit bulk work that does not need immediate results. Shoppers at checkout need answers in seconds.\n\nMoving interactive questions to a batch queue would make every answer slow, not only those during overload. The page needs a fast failure path, not deferred processing. Batching fits nightly jobs, not live checkout.\n\nReferences:\n\n[Claude Platform documentation: Errors – HTTP errors](https://platform.claude.com/docs/en/api/errors#http-errors)\n\n[Claude Platform documentation: Batch processing – How the Message Batches API works](https://platform.claude.com/docs/en/build-with-claude/batch-processing#how-the-message-batches-api-works)\n\n[Claude Platform documentation: TypeScript SDK – Retries](https://platform.claude.com/docs/en/cli-sdks-libraries/sdks/typescript#retries)",
+      "notes": []
+    },
+    "cert": "CCDV-F",
+    "domain": "apps-integration",
+    "skill": "integration-resilience",
+    "type": "single",
+    "stem": {
+      "en": "A Claude-powered checkout assistant answers shoppers' questions. During a traffic surge, the API returned 529 overloaded errors for several minutes, and each request waited through SDK retries before failing. Worker threads filled up, and the checkout page slowed. The team wants the page to stay responsive during such episodes.\n\nWhich change meets this goal?",
+      "vi": "Một trợ lý thanh toán chạy bằng Claude trả lời câu hỏi của người mua. Trong một đợt tăng tải, API trả lỗi 529 overloaded trong vài phút, và mỗi request phải chờ qua các lần retry của SDK rồi mới thất bại. Các worker thread bị lấp đầy và trang thanh toán chậm đi. Nhóm muốn trang vẫn phản hồi nhanh trong những đợt như vậy.\n\nThay đổi nào đạt mục tiêu này?"
+    },
+    "options": [
+      {
+        "key": "A",
+        "en": "Wrap the Claude call in a circuit breaker that opens after repeated overload errors, lower max_retries on this interactive path, and show a fallback while the breaker is open",
+        "vi": "Bọc lệnh gọi Claude trong một circuit breaker mở sau nhiều lỗi overloaded liên tiếp, giảm max_retries trên luồng tương tác này, và hiện phương án dự phòng khi breaker đang mở",
+        "why": "Đúng. Circuit breaker ngừng gọi Claude sau nhiều lỗi 529, trả ngay thông báo dự phòng rồi thử lại sau; ít retry hơn giữ mỗi lần lỗi ngắn, worker không bị giữ lâu."
+      },
+      {
+        "key": "B",
+        "en": "Move checkout questions to the Message Batches API, so the requests queue on Anthropic's side and complete once capacity becomes available again",
+        "vi": "Chuyển câu hỏi thanh toán sang Message Batches API, để request xếp hàng phía Anthropic và hoàn tất khi năng lực xử lý có lại",
+        "why": "Sai. Message Batches xử lý bất đồng bộ cho việc không cần kết quả ngay; người mua ở trang thanh toán cần câu trả lời trong vài giây."
+      },
+      {
+        "key": "C",
+        "en": "Raise max_retries to ten with longer backoff, so each shopper's request keeps waiting until the API recovers and eventually returns a complete answer to the shopper",
+        "vi": "Tăng max_retries lên mười với backoff dài hơn, để request của mỗi người mua tiếp tục chờ tới khi API phục hồi và cuối cùng trả về câu trả lời đầy đủ cho người mua",
+        "why": "Sai. Retry nhiều hơn với backoff dài hơn làm mỗi request chờ lâu hơn, chính là điều đã lấp đầy worker thread trong đợt tăng tải."
+      },
+      {
+        "key": "D",
+        "en": "Add more worker threads to the checkout service, so that requests waiting on retries no longer block the other shoppers while the overload continues on the API",
+        "vi": "Thêm worker thread cho dịch vụ thanh toán, để các request đang chờ retry không còn chặn những người mua khác trong lúc API vẫn đang quá tải",
+        "why": "Sai. Thêm thread chỉ làm chậm lúc cạn tài nguyên chứ không đổi nguyên nhân: mỗi request vẫn chờ qua các lần retry vào một API đang quá tải."
+      }
+    ],
+    "answer": [
+      "A"
+    ],
+    "keywords": [
+      {
+        "stem": "stay responsive during such episodes",
+        "option": "circuit breaker"
+      }
+    ],
+    "tip": "Đề có \"lỗi 529 overloaded trên luồng tương tác, cần phản hồi nhanh\" thì chọn \"circuit breaker, giảm retry, có fallback\".",
+    "asks": "Cách giữ luồng tương tác phản hồi nhanh khi API trả lỗi overloaded kéo dài.",
+    "lessonRef": "",
+    "trapTags": [
+      "partial-fix",
+      "misread-constraint"
+    ],
+    "sources": [
+      {
+        "title": "Claude Platform documentation: Errors – HTTP errors",
+        "url": "https://platform.claude.com/docs/en/api/errors#http-errors"
+      },
+      {
+        "title": "Claude Platform documentation: Batch processing – How the Message Batches API works",
+        "url": "https://platform.claude.com/docs/en/build-with-claude/batch-processing#how-the-message-batches-api-works"
+      },
+      {
+        "title": "Claude Platform documentation: TypeScript SDK – Retries",
+        "url": "https://platform.claude.com/docs/en/cli-sdks-libraries/sdks/typescript#retries"
+      }
+    ]
+  },
+  {
+    "id": "ccdv-f-0022",
+    "source": "team",
+    "original": {
+      "n": 22,
+      "explanationEn": "Correct options:\n\n**Package the review procedure as a Skill and install it on each surface that needs it, as custom Skills do not sync between Claude Code and the API on their own**\n\nSkills package instructions and reference material that Claude loads when a task calls for them, which suits a stable review procedure.\n\nCustom Skills do not sync across surfaces: Claude Code skills are filesystem-based, and API skills are uploaded separately. Installing the same Skill on each surface keeps the guidance identical in both places.\n\nClaude loads the Skill's full instructions only when a review task calls for them.\n\n**Expose the issue tracker's read and update operations through one MCP server that each Claude application connects to for live data**\n\nAn MCP server exposes tools that many Claude applications can share, and it is maintained in one place.\n\nThat fits live access to an internal system that several applications need.\n\nRead and update operations become tools with defined inputs, so each application gets the same contract without duplicating integration code. Access control for the tracker can also be enforced once, inside the server.\n\nIncorrect options:\n\n**Implement both capabilities as custom tools inside each application, copying the review procedure into each tool's description and calling the issue tracker's API directly from each application's own code** - Copying the procedure into tool descriptions in every application duplicates it, so the copies drift. Each application also maintains its own tracker integration.\n\nNeither capability becomes reusable; both are repeated in every codebase. Every application would carry its own copy of the same logic. Updates would have to be repeated many times.\n\n**Store the review procedure in a shared database table, and have each application query the table and paste the latest procedure text into its prompts** - A database can store text, but each application would need its own code to fetch it and insert it into prompts, recreating what Skills already provide.\n\nThe procedure would also load into every prompt rather than only when a review is needed. Skills already solve storage, distribution, and on-demand loading. A custom table recreates that with more work and fewer features.\n\n**Place the review procedure and a nightly export of open issues in one large system prompt that each application loads at the start of its sessions** - A nightly export goes stale within hours, so the issue data is not live. Large system prompts also add tokens to every request.\n\nThere is also no way to update issues from a static prompt, which the second capability requires. Static exports cannot support updates at all. The design fails the live-access requirement in two ways.\n\nReferences:\n\n[Claude Platform documentation: Agent Skills – Cross-surface availability](https://platform.claude.com/docs/en/agents-and-tools/agent-skills/overview#cross-surface-availability)\n\n[Claude Platform documentation: Agent Skills – How Skills work](https://platform.claude.com/docs/en/agents-and-tools/agent-skills/overview#how-skills-work)\n\n[Model Context Protocol: Understanding MCP servers – Core server features](https://modelcontextprotocol.io/docs/learn/server-concepts#core-server-features)",
+      "notes": []
+    },
+    "cert": "CCDV-F",
+    "domain": "tools-mcp",
+    "skill": "capability-mechanism",
+    "type": "multi",
+    "stem": {
+      "en": "A development organization wants two reusable capabilities. One is a documented code-review procedure that should guide Claude the same way in Claude Code and in an API-based review bot. The other is live access to an internal issue tracker that several Claude applications need to query and update.\n\nWhich two approaches should the organization use? (Select two)",
+      "vi": "Một tổ chức phát triển phần mềm muốn có hai năng lực dùng lại được. Một là quy trình review code đã viết thành tài liệu, cần hướng dẫn Claude giống nhau trong Claude Code và trong một bot review chạy bằng API. Hai là quyền truy cập trực tiếp vào issue tracker nội bộ mà nhiều ứng dụng Claude cần truy vấn và cập nhật.\n\nTổ chức nên dùng hai cách nào? (Chọn hai)"
+    },
+    "options": [
+      {
+        "key": "A",
+        "en": "Package the review procedure as a Skill and install it on each surface that needs it, as custom Skills do not sync between Claude Code and the API on their own",
+        "vi": "Đóng gói quy trình review thành một Skill và cài nó trên từng nền tảng cần dùng, vì custom Skill không tự đồng bộ giữa Claude Code và API",
+        "why": "Đúng. Skill đóng gói chỉ dẫn mà Claude chỉ nạp khi việc cần; Skill của Claude Code nằm trên filesystem, Skill API tải lên riêng, nên cài cùng Skill ở mỗi nơi."
+      },
+      {
+        "key": "B",
+        "en": "Place the review procedure and a nightly export of open issues in one large system prompt that each application loads at the start of its sessions",
+        "vi": "Đặt quy trình review và bản xuất các issue đang mở mỗi đêm vào một system prompt lớn mà mỗi ứng dụng nạp lúc bắt đầu session",
+        "why": "Sai. Bản xuất mỗi đêm cũ đi sau vài giờ nên không phải dữ liệu trực tiếp, prompt tĩnh cũng không cập nhật issue được, lại thêm token cho mọi request."
+      },
+      {
+        "key": "C",
+        "en": "Expose the issue tracker's read and update operations through one MCP server that each Claude application connects to for live data",
+        "vi": "Đưa các thao tác đọc và cập nhật của issue tracker ra qua một MCP server duy nhất mà mỗi ứng dụng Claude kết nối tới để lấy dữ liệu trực tiếp",
+        "why": "Đúng. MCP server cung cấp tool dùng chung cho nhiều ứng dụng và bảo trì ở một chỗ; mọi ứng dụng có cùng hợp đồng đọc, cập nhật, kiểm soát truy cập đặt một lần trong server."
+      },
+      {
+        "key": "D",
+        "en": "Store the review procedure in a shared database table, and have each application query the table and paste the latest procedure text into its prompts",
+        "vi": "Lưu quy trình review trong một bảng cơ sở dữ liệu dùng chung, và cho mỗi ứng dụng truy vấn bảng rồi dán nội dung quy trình mới nhất vào prompt",
+        "why": "Sai. Mỗi ứng dụng phải tự viết code lấy và chèn văn bản, dựng lại thứ Skill đã có, và quy trình bị nạp vào mọi prompt thay vì chỉ khi cần review."
+      },
+      {
+        "key": "E",
+        "en": "Implement both capabilities as custom tools inside each application, copying the review procedure into each tool's description and calling the issue tracker's API directly from each application's own code",
+        "vi": "Hiện thực cả hai năng lực thành custom tool trong từng ứng dụng, chép quy trình review vào phần mô tả của mỗi tool và gọi API của issue tracker trực tiếp từ code riêng của mỗi ứng dụng",
+        "why": "Sai. Chép quy trình vào mô tả tool ở mọi ứng dụng làm các bản sao lệch nhau, mỗi ứng dụng lại tự giữ tích hợp tracker riêng; không năng lực nào dùng lại được."
+      }
+    ],
+    "answer": [
+      "A",
+      "C"
+    ],
+    "keywords": [
+      {
+        "stem": "documented code-review procedure",
+        "option": "Package the review procedure as a Skill"
+      },
+      {
+        "stem": "live access to an internal issue tracker",
+        "option": "one MCP server"
+      }
+    ],
+    "tip": "Đề có \"quy trình, hướng dẫn dùng lại ở nhiều nơi\" thì chọn \"Skill\"; có \"truy cập trực tiếp hệ thống nội bộ cho nhiều ứng dụng\" thì chọn \"MCP server\".",
+    "asks": "Chọn Skill hay MCP server cho từng loại năng lực cần dùng lại.",
+    "lessonRef": "",
+    "trapTags": [
+      "wrong-feature",
+      "partial-fix"
+    ],
+    "sources": [
+      {
+        "title": "Claude Platform documentation: Agent Skills – Cross-surface availability",
+        "url": "https://platform.claude.com/docs/en/agents-and-tools/agent-skills/overview#cross-surface-availability"
+      },
+      {
+        "title": "Claude Platform documentation: Agent Skills – How Skills work",
+        "url": "https://platform.claude.com/docs/en/agents-and-tools/agent-skills/overview#how-skills-work"
+      },
+      {
+        "title": "Model Context Protocol: Understanding MCP servers – Core server features",
+        "url": "https://modelcontextprotocol.io/docs/learn/server-concepts#core-server-features"
+      }
+    ]
+  },
+  {
+    "id": "ccdv-f-0023",
+    "source": "team",
+    "original": {
+      "n": 23,
+      "explanationEn": "Agentic workflows accumulate context differently from chat: every tool call adds a `tool_use` block and a `tool_result` block to the message history, and verbose results (API payloads, file contents, test output) quickly dominate the window. Since older results are usually spent, the useful information has already shaped the agent's decisions, keeping them verbatim buys little while degrading attention and eventually exhausting the window.\n\n**Context editing** addresses this on the server. The `clear_tool_uses_20250919` strategy, passed in the request's `context_management` parameter, clears the oldest tool results in chronological order when a configured token trigger is reached, replacing each with placeholder text so Claude can tell content was removed. A `keep` setting preserves the most recent tool uses, and `clear_tool_inputs` optionally clears the tool call parameters as well. Because the edit is applied server-side before the prompt reaches Claude, the client keeps its full, unmodified history; nothing needs to be synced back.\n\nThe distractors fail for distinct reasons. *Prompt caching* changes what you pay and how fast prefixes are processed, but `cache_read_input_tokens` still count toward the context window, so nothing is freed. *max_tokens* bounds output generation only. The *memory tool* is genuinely useful here, but as a companion: paired with context editing, Claude receives a warning before clearing and can write essential facts to memory files first; on its own it removes nothing from context.\n\nSee [Context editing](https://platform.claude.com/docs/en/build-with-claude/context-editing) and [Context windows](https://platform.claude.com/docs/en/build-with-claude/context-windows) for details.",
+      "notes": []
+    },
+    "cert": "CCDV-F",
+    "domain": "prompt-context",
+    "skill": "long-session-context",
+    "type": "single",
+    "stem": {
+      "en": "An agentic workflow makes dozens of tool calls per session, and older tool results now consume most of the context window. The team wants stale results removed automatically on the server while recent ones stay available. Which approach achieves this?",
+      "vi": "Một workflow agentic gọi hàng chục tool trong mỗi session, và các tool result cũ giờ chiếm phần lớn context window. Nhóm muốn các kết quả đã cũ được tự động xoá phía server trong khi kết quả gần đây vẫn dùng được. Cách nào làm được điều này?"
+    },
+    "options": [
+      {
+        "key": "A",
+        "en": "Enable the context editing tool result clearing strategy so the API removes the oldest tool results server-side.",
+        "vi": "Bật chiến lược xoá tool result của context editing để API xoá các tool result cũ nhất phía server.",
+        "why": "Đúng. Context editing với chiến lược clear_tool_uses xoá tool result cũ nhất khi chạm ngưỡng token, giữ các lần gọi gần nhất, làm phía server nên client không phải sửa lịch sử."
+      },
+      {
+        "key": "B",
+        "en": "Enable prompt caching on the tool results so previously cached tokens no longer count toward the context window.",
+        "vi": "Bật prompt caching cho các tool result để những token đã được cache không còn bị tính vào context window.",
+        "why": "Sai. Caching chỉ đổi giá và tốc độ xử lý prefix; token đọc từ cache vẫn tính vào context window nên không giải phóng được chỗ nào."
+      },
+      {
+        "key": "C",
+        "en": "Add the memory tool so tool results are automatically relocated out of the conversation into memory files.",
+        "vi": "Thêm memory tool để các tool result được tự động chuyển ra khỏi hội thoại và lưu vào các file memory.",
+        "why": "Sai. Memory tool hữu ích khi đi kèm context editing để lưu điều quan trọng trước khi xoá, nhưng tự nó không xoá gì khỏi context."
+      },
+      {
+        "key": "D",
+        "en": "Raise max_tokens so the request has additional headroom to accommodate the accumulated tool results.",
+        "vi": "Tăng max_tokens để request có thêm chỗ chứa các tool result đã tích luỹ.",
+        "why": "Sai. max_tokens chỉ giới hạn phần output được sinh ra, không mở rộng hay dọn context window đang bị các tool result cũ chiếm."
+      }
+    ],
+    "answer": [
+      "A"
+    ],
+    "keywords": [
+      {
+        "stem": "stale results removed automatically on the server",
+        "option": "context editing tool result clearing strategy"
+      }
+    ],
+    "tip": "Đề có \"tự xoá tool result cũ phía server, giữ kết quả gần đây\" thì chọn \"context editing (xoá tool result)\".",
+    "asks": "Tính năng nào tự dọn tool result cũ khỏi context window ở phía server.",
+    "lessonRef": "",
+    "trapTags": [
+      "wrong-feature",
+      "plausible-but-unrelated"
+    ],
+    "sources": [
+      {
+        "title": "Context editing",
+        "url": "https://platform.claude.com/docs/en/build-with-claude/context-editing"
+      },
+      {
+        "title": "Context windows",
+        "url": "https://platform.claude.com/docs/en/build-with-claude/context-windows"
+      }
+    ]
+  },
+  {
+    "id": "ccdv-f-0024",
+    "source": "team",
+    "original": {
+      "n": 24,
+      "explanationEn": "The first question in failure diagnosis is where the wrong value first appears. A classification pipeline has at least two places where a label can go wrong: the **model output** (the text in the API response) and the **integration layer** (the code that parses, checks, and stores that text). Comparing the raw response with the stored result for the same ticket separates the two. In these traces the raw response names the correct new category and agrees with the senior staff label, and the stored value is `\"General\"`. The model output was correct; the code after it changed the answer.\n\nThe defect is the post-processing step's own hard-coded list of categories. It was not updated when the category list changed, so it treats a valid new label as unknown and replaces it. The fix is to keep one copy of the category list and have both the prompt and the post-processing check read from it. Brightmere's list changes about twice a year, so two separate copies will differ again at the next change unless they come from one source. A further improvement is to stop replacing unknown labels without telling anyone. Report them as errors and hold the ticket, because a default that is applied without notice can send a high-priority ticket to the wrong team with no warning.\n\nPrompt changes do not help when the model output is already correct. More examples for the new categories, or a JSON schema with an `enum` of valid labels, both act on what the model returns. An enum is a good control when the model returns labels outside the list (the [prompting best practices](https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices) recommend structured outputs or a tool with an enum field for classification tasks). It usually constrains the category to the allowed values, but there are documented exceptions. A refusal or a response cut off at the output limit can fail to match the schema, as described in [Handling stop reasons](https://platform.claude.com/docs/en/build-with-claude/handling-stop-reasons). The capitalization of an enum value is also not fully guaranteed, so code that reads the label should still check it. Out-of-list labels are not the failure in these traces, and the outdated list in the code would still overwrite the new labels.\n\nScoring the raw responses instead of the stored results would make the reported accuracy rise while production still misroutes the same tickets. An evaluation should measure the result that the real system produces, as described in [Define success criteria and build evaluations](https://platform.claude.com/docs/en/test-and-evaluate/develop-tests). The support director needs a number that predicts routing in production, so the score must be taken after post-processing, and the code must be fixed.",
+      "notes": []
+    },
+    "cert": "CCDV-F",
+    "domain": "eval-debugging",
+    "skill": "failure-mode-diagnosis",
+    "type": "single",
+    "stem": {
+      "en": "SCENARIO: Brightmere Software classifies 25,000 support tickets a day into 18 categories and three priority levels so they reach the right team. Classification runs in batches every hour, and results do not need to be immediate. Misrouting a high-priority ticket is the most expensive error. The category list changes about twice a year. A set of 2,000 tickets labeled by senior support staff is used to measure accuracy, and the support director wants a number she can trust before any change ships.\n\nQUESTION: After the latest category list change, accuracy on the labeled set fell. In every failing trace, the model's response names one of the two new categories and agrees with the senior staff label. The post-processing step does not find that label in its own hard-coded list, so it stores \"General\" instead. Which change most directly fixes the cause of the drop?",
+      "vi": "TÌNH HUỐNG: Brightmere Software phân loại 25.000 ticket hỗ trợ mỗi ngày vào 18 danh mục và ba mức ưu tiên để chuyển tới đúng nhóm. Việc phân loại chạy theo lô mỗi giờ, kết quả không cần có ngay. Chuyển nhầm một ticket ưu tiên cao là lỗi tốn kém nhất. Danh sách danh mục thay đổi khoảng hai lần mỗi năm. Một tập 2.000 ticket do nhân viên hỗ trợ cấp cao gán nhãn được dùng để đo độ chính xác, và giám đốc hỗ trợ muốn có một con số đáng tin trước khi bất kỳ thay đổi nào được phát hành.\n\nCÂU HỎI: Sau lần đổi danh sách danh mục gần nhất, độ chính xác trên tập gán nhãn giảm. Trong mọi trace lỗi, response của model nêu một trong hai danh mục mới và khớp với nhãn của nhân viên cấp cao. Bước hậu xử lý không tìm thấy nhãn đó trong danh sách hard-code của riêng nó, nên lưu \"General\" thay vào. Thay đổi nào sửa trực tiếp nhất nguyên nhân khiến độ chính xác giảm?"
+    },
+    "options": [
+      {
+        "key": "A",
+        "en": "Add several labeled example tickets for each of the two new categories to the prompt, so that the model chooses those categories more reliably when similar tickets arrive.",
+        "vi": "Thêm vài ticket mẫu đã gán nhãn cho mỗi danh mục trong hai danh mục mới vào prompt, để model chọn các danh mục đó ổn định hơn khi có ticket tương tự.",
+        "why": "Sai. Output của model vốn đã đúng; thêm ví dụ chỉ tác động vào thứ model trả về, còn danh sách cũ trong code vẫn ghi đè nhãn mới."
+      },
+      {
+        "key": "B",
+        "en": "Constrain the response with a JSON schema whose category field is an enum of the current list, so that the model's label is limited to the categories on that list.",
+        "vi": "Ràng buộc response bằng JSON schema có trường category là enum của danh sách hiện tại, để nhãn của model chỉ nằm trong các danh mục của danh sách đó.",
+        "why": "Sai. Enum hữu ích khi model trả nhãn ngoài danh sách, nhưng ở đây model trả đúng; lỗi nằm ở danh sách hard-code lỗi thời trong bước hậu xử lý."
+      },
+      {
+        "key": "C",
+        "en": "Score the labeled set against the model's raw responses instead of the post-processed results, so that the accuracy number reflects the categories the model actually chose for each ticket.",
+        "vi": "Chấm điểm tập gán nhãn trên response thô của model thay vì kết quả sau hậu xử lý, để con số độ chính xác phản ánh danh mục mà model thực sự chọn cho mỗi ticket.",
+        "why": "Sai. Điểm sẽ tăng trong khi production vẫn chuyển nhầm đúng những ticket đó; bài đánh giá phải đo kết quả mà hệ thống thật tạo ra."
+      },
+      {
+        "key": "D",
+        "en": "Load the post-processing step's allowed labels from the same category list the prompt uses, so that new categories pass through and both lists match after later changes.",
+        "vi": "Nạp danh sách nhãn hợp lệ của bước hậu xử lý từ chính danh sách danh mục mà prompt dùng, để danh mục mới đi qua và hai danh sách vẫn khớp sau các lần đổi sau.",
+        "why": "Đúng. Trace cho thấy model đúng, code hậu xử lý đổi nhãn; dùng một nguồn danh sách duy nhất cho cả prompt và bước kiểm tra là sửa đúng chỗ và tránh lệch ở lần đổi sau."
+      }
+    ],
+    "answer": [
+      "D"
+    ],
+    "keywords": [
+      {
+        "stem": "hard-coded list",
+        "option": "same category list the prompt uses"
+      }
+    ],
+    "tip": "Đề có \"response của model đúng nhưng kết quả lưu lại sai\" thì chọn \"sửa tầng tích hợp (bước hậu xử lý)\", không sửa prompt hay schema.",
+    "asks": "Lỗi nằm ở output của model hay ở tầng tích hợp, và nên sửa ở đâu.",
+    "lessonRef": "",
+    "trapTags": [
+      "wrong-layer",
+      "plausible-but-unrelated"
+    ],
+    "sources": [
+      {
+        "title": "prompting best practices",
+        "url": "https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices"
+      },
+      {
+        "title": "Handling stop reasons",
+        "url": "https://platform.claude.com/docs/en/build-with-claude/handling-stop-reasons"
+      },
+      {
+        "title": "Define success criteria and build evaluations",
+        "url": "https://platform.claude.com/docs/en/test-and-evaluate/develop-tests"
+      }
+    ]
+  },
+  {
+    "id": "ccdv-f-0025",
+    "source": "team",
+    "original": {
+      "n": 25,
+      "explanationEn": "A `CLAUDE.md` file can import another file with a line of the form `@path/to/file`. Claude Code then loads the imported text into the session together with the file that imports it. This lets one team keep a single rules file while several directories load it, which matches the inventory team's wish to maintain one version.\n\nTwo parsing rules explain the failures. First, **imports inside code spans and fenced code blocks are ignored**. Claude Code treats that text as an example, so it never follows the line `@../inventory/RULES.md` in `sales/CLAUDE.md`. Moving the line into ordinary text makes it an import. Second, **a relative import path resolves from the directory of the file that contains it**, not from the working directory or the repository root. The line `@inventory/RULES.md` in `warehouse/CLAUDE.md` therefore points to `warehouse/inventory/RULES.md`, and that file does not exist. The line should be `@../inventory/RULES.md`.\n\nThe other changes do not fix these causes. Starting warehouse sessions from the repository root does not change how the path resolves. Also, in a session started from the root, a `CLAUDE.md` in a subdirectory loads only when Claude works with files in that subdirectory. Copying the rules text into both files does load the rules. But it creates extra copies that can become different from the original after the next edit, so the inventory team no longer maintains one version. A `Read` rule in `permissions.allow` controls whether Claude may open a file without asking. It does not add the file's content to the session.\n\nNote that loaded `CLAUDE.md` content is guidance for Claude, not enforcement. A rule as important as the 24-hour release should also be checked by a test. See [How Claude remembers your project](https://code.claude.com/docs/en/memory.md) for the import and loading rules.",
+      "notes": []
+    },
+    "cert": "CCDV-F",
+    "domain": "claude-code",
+    "skill": "claude-code-operation",
+    "type": "multi",
+    "stem": {
+      "en": "SCENARIO: Dalby Wholesale has three Claude applications: a sales assistant, a warehouse assistant and a buyer assistant. All three need to look up stock, reserve stock and check delivery dates in the same inventory system. The inventory team owns that system and wants one shared implementation of the inventory tools that it maintains. Reservations must be released if an order is not confirmed within 24 hours. Each application has its own users and permissions. The warehouse assistant runs on handheld scanners, so its replies must be short.\n\nQUESTION: The developers of Dalby Wholesale's sales assistant and warehouse assistant use Claude Code in one shared repository. The inventory team keeps the reservation rules in \"inventory/RULES.md\" (the path starts at the repository root). In \"sales/CLAUDE.md\", the line \"@../inventory/RULES.md\" is inside a fenced code block. In \"warehouse/CLAUDE.md\", the import line is \"@inventory/RULES.md\". Sessions started in \"sales/\" and in \"warehouse/\" write reservation code with no release step. Which two changes most directly load the rules in those sessions and still meet the inventory team's requirement?",
+      "vi": "TÌNH HUỐNG: Dalby Wholesale có ba ứng dụng Claude: trợ lý bán hàng, trợ lý kho và trợ lý mua hàng. Cả ba cần tra tồn kho, giữ hàng và kiểm tra ngày giao trong cùng một hệ thống tồn kho. Nhóm tồn kho sở hữu hệ thống đó và muốn có một bản hiện thực dùng chung duy nhất cho các tool tồn kho, do nhóm tự bảo trì. Hàng đã giữ phải được nhả ra nếu đơn không được xác nhận trong 24 giờ. Mỗi ứng dụng có người dùng và quyền riêng. Trợ lý kho chạy trên máy quét cầm tay, nên câu trả lời phải ngắn.\n\nCÂU HỎI: Lập trình viên của trợ lý bán hàng và trợ lý kho của Dalby Wholesale dùng Claude Code trong một repository chung. Nhóm tồn kho giữ quy tắc giữ hàng trong \"inventory/RULES.md\" (đường dẫn tính từ gốc repository). Trong \"sales/CLAUDE.md\", dòng \"@../inventory/RULES.md\" nằm trong một fenced code block. Trong \"warehouse/CLAUDE.md\", dòng import là \"@inventory/RULES.md\". Các session mở trong \"sales/\" và \"warehouse/\" viết code giữ hàng mà không có bước nhả hàng. Hai thay đổi nào nạp quy tắc vào các session đó trực tiếp nhất mà vẫn đáp ứng yêu cầu của nhóm tồn kho?"
+    },
+    "options": [
+      {
+        "key": "A",
+        "en": "Move the import line in \"sales/CLAUDE.md\" out of the fenced code block into ordinary text, so that Claude Code reads the line as an import.",
+        "vi": "Chuyển dòng import trong \"sales/CLAUDE.md\" ra khỏi fenced code block thành văn bản thường, để Claude Code đọc dòng đó như một import.",
+        "why": "Đúng. Claude Code bỏ qua import nằm trong code span và fenced code block vì coi đó là ví dụ; đưa dòng ra văn bản thường thì quy tắc được nạp."
+      },
+      {
+        "key": "B",
+        "en": "Copy the text of \"inventory/RULES.md\" into \"sales/CLAUDE.md\" and \"warehouse/CLAUDE.md\", so that sessions in both directories load the rules without an import.",
+        "vi": "Chép nội dung \"inventory/RULES.md\" vào \"sales/CLAUDE.md\" và \"warehouse/CLAUDE.md\", để session ở cả hai thư mục nạp quy tắc mà không cần import.",
+        "why": "Sai. Cách này nạp được quy tắc nhưng tạo bản sao sẽ lệch khỏi bản gốc sau lần sửa tới, trái với yêu cầu nhóm tồn kho chỉ duy trì một bản."
+      },
+      {
+        "key": "C",
+        "en": "Add a \"Read\" rule for \"inventory/RULES.md\" to \"permissions.allow\" in the committed \".claude/settings.json\", so that both sessions may open the rules file without asking for approval.",
+        "vi": "Thêm quy tắc \"Read\" cho \"inventory/RULES.md\" vào \"permissions.allow\" trong \".claude/settings.json\" đã commit, để cả hai session được mở file quy tắc mà không cần xin phép.",
+        "why": "Sai. Quy tắc Read trong permissions.allow chỉ cho Claude mở file mà không phải hỏi; nó không đưa nội dung file vào session."
+      },
+      {
+        "key": "D",
+        "en": "Start the warehouse sessions from the repository root, so that \"@inventory/RULES.md\" resolves against the working directory and finds the inventory team's file.",
+        "vi": "Mở các session của kho từ gốc repository, để \"@inventory/RULES.md\" được phân giải theo thư mục làm việc và tìm thấy file của nhóm tồn kho.",
+        "why": "Sai. Đường dẫn import tương đối phân giải theo thư mục của file chứa nó, không theo thư mục làm việc, nên mở session từ gốc không sửa được đường dẫn."
+      },
+      {
+        "key": "E",
+        "en": "Change the line in \"warehouse/CLAUDE.md\" to \"@../inventory/RULES.md\", so that the path resolves from that file's own directory to the inventory team's file.",
+        "vi": "Đổi dòng trong \"warehouse/CLAUDE.md\" thành \"@../inventory/RULES.md\", để đường dẫn phân giải từ thư mục của chính file đó tới file của nhóm tồn kho.",
+        "why": "Đúng. Import tương đối tính từ thư mục của file chứa nó; @inventory/RULES.md trong warehouse/ trỏ tới warehouse/inventory/RULES.md vốn không tồn tại, thêm ../ là đúng."
+      }
+    ],
+    "answer": [
+      "A",
+      "E"
+    ],
+    "keywords": [
+      {
+        "stem": "is inside a fenced code block",
+        "option": "out of the fenced code block"
+      },
+      {
+        "stem": "the import line is",
+        "option": "resolves from that file's own directory"
+      }
+    ],
+    "tip": "Đề có \"import trong CLAUDE.md không được nạp\" thì kiểm tra \"dòng có nằm trong code block không\" và \"đường dẫn tương đối tính từ file chứa nó\".",
+    "asks": "Vì sao import trong CLAUDE.md không được nạp và sửa thế nào mà vẫn giữ một bản quy tắc duy nhất.",
+    "lessonRef": "",
+    "trapTags": [
+      "plausible-but-unrelated",
+      "misread-constraint"
+    ],
+    "sources": [
+      {
+        "title": "How Claude remembers your project",
+        "url": "https://code.claude.com/docs/en/memory.md"
+      }
+    ]
+  }
+]
