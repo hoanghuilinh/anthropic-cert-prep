@@ -72,3 +72,8 @@ Cấu trúc mỗi câu:
 | `links` | `[{ text, href }]` tách từ "References" hoặc từ link trong giải thích (53 câu không có link). |
 
 NxSkillUp không gắn câu vào domain hay đề (mọi câu ở chủ đề "General"); domain gán khi làm giàu, theo exam guide của chứng chỉ (`docs/exam-guide-<mã>.md`). Không có bản tiếng Việt.
+
+## `ccdv-p-nxskillup.json`
+
+Bộ câu chính của CCDV-P, lấy cùng cách như CCDV-F (mục trên) ngày 2026-12-16: 840 câu sau 12 lượt (600 câu trả lời). Kho CCDV-P trên NxSkillUp có đúng 840 câu; chủ đề "AI Generated" có 0 câu nên không có câu do AI tạo. Gồm 741 câu chọn 1 (4 đáp án) và 99 câu chọn 2 (5 đáp án); câu nào cũng có link.
+
