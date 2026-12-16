@@ -61,6 +61,7 @@ const EN_TRANSLATED_FROM_VI = new Set([574]);
 
 type FileInfo = { file: string; certSlug: string; kind: "plain" | "ai" | "team" | "extra"; domain?: string; range?: [number, number] };
 const files: FileInfo[] = [];
+const allIds = new Set<string>();
 for (const entry of readdirSync(dir, { withFileTypes: true })) {
   if (entry.isFile() && entry.name.endsWith(".json")) {
     files.push({ file: entry.name, certSlug: entry.name.replace(/\.json$/, ""), kind: "plain" });
@@ -118,6 +119,7 @@ for (const { file, certSlug, kind, domain: fileDomain, range } of files) {
 
   for (const q of list) {
     total++;
+    allIds.add(q.id);
     const at = `${file} › ${q.id ?? "(thiếu id)"}`;
     const err = (m: string) => errors.push(`${at}: ${m}`);
 
@@ -234,6 +236,17 @@ for (const { file, certSlug, kind, domain: fileDomain, range } of files) {
       if (vi > LENGTH_MARGIN && en <= LENGTH_MARGIN)
         warnings.push(`${q.id}: bản tiếng Việt lộ đáp án qua độ dài (vi ${vi.toFixed(2)}, en ${en.toFixed(2)}); dịch đáp án sai đầy đủ hơn hoặc rút gọn đáp án đúng`);
     }
+  }
+}
+
+// Bộ đề con theo đề gốc NxSkillUp (scripts/nxskillup/match-exams.mjs): câu phải có thật, không trùng trong một đề.
+{
+  const examSets = JSON.parse(readFileSync(join(dir, "..", "examSets.json"), "utf8")) as Record<string, { questions: number[]; total: number }>;
+  for (const [id, e] of Object.entries(examSets)) {
+    const ids = e.questions.map((n) => `ccao-f-${String(n).padStart(3, "0")}`);
+    if (new Set(ids).size !== ids.length) errors.push(`src/data/examSets.json › ${id}: có câu bị trùng`);
+    if (ids.length > e.total) errors.push(`src/data/examSets.json › ${id}: nhiều câu hơn đề gốc (${e.total})`);
+    for (const q of ids) if (!allIds.has(q)) errors.push(`src/data/examSets.json › ${id}: không có câu ${q}`);
   }
 }
 

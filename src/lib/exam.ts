@@ -1,4 +1,4 @@
-import type { Cert, Domain, OptionKey, Question, QuestionSetId, TrapTag } from "./types.ts";
+import type { Cert, Domain, OptionKey, Question, QuestionSetFilter, TrapTag } from "./types.ts";
 
 /** Trường cần để chấm điểm (đủ với cả Question lẫn QuestionMeta). */
 export type Scorable = Pick<Question, "id" | "domain" | "answer" | "trapTags">;
@@ -53,7 +53,7 @@ export interface ExamSession {
   cert: string;
   preset: ExamPresetId;
   /** Bộ đề dùng để chọn câu ("all" hoặc mã bộ đề). Bản ghi cũ không có trường này = tất cả. */
-  set?: QuestionSetId | "all";
+  set?: QuestionSetFilter;
   ids: string[];
   /**
    * Thứ tự hiển thị đáp án của từng câu (xáo khi bắt đầu, để không nhớ vị trí).
@@ -79,7 +79,7 @@ export interface ExamRecord {
   cert: string;
   preset: ExamPresetId;
   /** Bộ đề của lần thi. Bản ghi cũ không có trường này = tất cả. */
-  set?: QuestionSetId | "all";
+  set?: QuestionSetFilter;
   at: number;
   correct: number;
   total: number;
