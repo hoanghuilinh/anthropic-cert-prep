@@ -31,10 +31,10 @@
 
 Nháp: `npm run enrich:prepare -- --cert ccdv-f <từ> <đến>`.
 
-- Đã xong: **375/1128** câu (33%).
-- Các khoảng đã xong: 1–325, 376–425.
-- Câu tiếp theo cần làm: **326**.
-- Theo domain: apps-integration 76, model-optimization 54, prompt-context 50, security-safety 46, agents-workflows 43, claude-code 41, tools-mcp 40, eval-debugging 25.
+- Đã xong: **425/1128** câu (38%).
+- Các khoảng đã xong: 1–425.
+- Câu tiếp theo cần làm: **426**.
+- Theo domain: apps-integration 82, prompt-context 60, model-optimization 60, security-safety 52, agents-workflows 49, claude-code 48, tools-mcp 47, eval-debugging 27.
 
 | Khoảng | Đã xong | Trạng thái |
 |---|---|---|
@@ -44,8 +44,8 @@ Nháp: `npm run enrich:prepare -- --cert ccdv-f <từ> <đến>`.
 | 151–200 | 50/50 | xong |
 | 201–250 | 50/50 | xong |
 | 251–300 | 50/50 | xong |
-| 301–350 | 25/50 | đang làm |
-| 351–400 | 25/50 | đang làm |
+| 301–350 | 50/50 | xong |
+| 351–400 | 50/50 | xong |
 | 401–450 | 25/50 | đang làm |
 | 451–500 | 0/50 |  |
 | 501–550 | 0/50 |  |
@@ -61,3 +61,32 @@ Nháp: `npm run enrich:prepare -- --cert ccdv-f <từ> <đến>`.
 | 1001–1050 | 0/50 |  |
 | 1051–1100 | 0/50 |  |
 | 1101–1128 | 0/28 |  |
+
+## CCDV-P: Bộ đề chính (840 câu, `data/source/ccdv-p-nxskillup.json`)
+
+Nháp: `npm run enrich:prepare -- --cert ccdv-p <từ> <đến>`.
+
+- Đã xong: **0/840** câu (0%).
+- Các khoảng đã xong: chưa có.
+- Câu tiếp theo cần làm: **1**.
+- Theo domain: chưa có.
+
+| Khoảng | Đã xong | Trạng thái |
+|---|---|---|
+| 1–50 | 0/50 |  |
+| 51–100 | 0/50 |  |
+| 101–150 | 0/50 |  |
+| 151–200 | 0/50 |  |
+| 201–250 | 0/50 |  |
+| 251–300 | 0/50 |  |
+| 301–350 | 0/50 |  |
+| 351–400 | 0/50 |  |
+| 401–450 | 0/50 |  |
+| 451–500 | 0/50 |  |
+| 501–550 | 0/50 |  |
+| 551–600 | 0/50 |  |
+| 601–650 | 0/50 |  |
+| 651–700 | 0/50 |  |
+| 701–750 | 0/50 |  |
+| 751–800 | 0/50 |  |
+| 801–840 | 0/40 |  |
