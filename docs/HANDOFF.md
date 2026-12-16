@@ -4,7 +4,7 @@ Dành cho một phiên Claude Code mới (máy khác hoặc tài khoản khác),
 
 ## 1. Trạng thái hiện tại
 
-- Web: https://anthropic-cert-prep.vercel.app/ (tự deploy khi push `main`; biến môi trường Supabase công khai, xem `.env.example`). Repo public: https://github.com/hoanghuilinh/anthropic-cert-prep.
+- Web: https://anthropic-cert-prep.vercel.app/ (tự deploy khi push `main`; biến môi trường Supabase công khai, xem `.env.example`). Repo private (từ 2026-12-16): https://github.com/hoanghuilinh/anthropic-cert-prep. Web vẫn công khai, không bắt đăng nhập.
 - CCAO-F có đủ tính năng:
   - **Luyện tập:** lọc theo domain `?domain=`, theo bài `?lesson=`, nhảy tới câu `?q=`.
   - **Thi thử:** Đề đầy đủ theo đề thật CCAO-F (exam guide v1.1, từ 7/12/2026): 70 câu / 120 phút, 10 câu thử nghiệm không tính điểm chọn ngẫu nhiên, chỉ lộ ra sau khi nộp (`unscored` trong `ExamSession`). Đề ngắn 20 câu / 35 phút. Đề thật đạt từ 720/1000 (điểm quy đổi); app dùng mốc tham khảo 70% số câu tính điểm. Trước 2026-12-06 app để 40 câu / 50 phút do tự đặt, không theo exam guide: đổi định dạng đề phải đối chiếu exam guide chính thức và ghi nguồn. Chia câu theo tỷ lệ domain đích (`weight` trong `src/data/certs.ts`), xáo thứ tự đáp án từng câu.
@@ -158,7 +158,7 @@ Thêm: **lint sạch** (`c0da8ae`): đọc localStorage qua hook `useSyncExterna
 
 ## 3. Quyết định đã chốt
 
-1. Bộ 810 câu là của team người dùng; nhãn "Đề thi thực" chỉ là nhãn nội bộ. Công ty cho phép công bố miễn phí, nên được đưa nguyên văn vào repo.
+1. Bộ 810 câu lấy từ đề luyện thi CCAO-F trên Udemy (các bộ Practice Exam của Stephane Maarek và Frank Kane), công ty đã mua bản quyền, phát hành nội bộ trên NxSkillUp (NTQ); bộ phận pháp lý đã cho phép phát hành trên web này (2026-12-16). Trước 2026-12-16 tài liệu ghi nhầm là "do team tự viết". Repo chuyển sang private theo yêu cầu của Linh; web vẫn công khai, không cần đăng nhập bằng email công ty.
 2. **Đánh số** (chi tiết: `docs/NUMBERING.md`). Không đánh số lại, không dùng lại số.
    - Câu team giữ số gốc (`ccao-f-001…810`); câu team thêm sau bắt đầu từ 811.
    - Câu Claude viết dùng `ccao-f-ai-…`; câu viết thêm sau bắt đầu từ 301.

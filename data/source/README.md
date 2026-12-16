@@ -2,7 +2,7 @@
 
 ## `ccao-f-810.json`
 
-Bộ 810 câu CCAO-F do team tác giả tự viết. Bản gốc dùng nội bộ (nhãn "Đề thi thực" trên bản gốc là nhãn team tự gắn để thành viên học nghiêm túc, **không phải** đề thi thật). Công ty đã cho phép công bố miễn phí cho cộng đồng, nên dữ liệu này được đưa vào repo công khai.
+Bộ 810 câu CCAO-F lấy từ đề luyện thi CCAO-F trên Udemy (các bộ Practice Exam của Stephane Maarek và Frank Kane), công ty đã mua bản quyền, phát hành nội bộ trên NxSkillUp (NTQ); bộ phận pháp lý đã cho phép phát hành trên web này (2026-12-16). Nhãn "Đề thi thực" trên bản gốc là nhãn nội bộ, **không phải** đề thi thật. (Trước 2026-12-16 file này ghi nhầm là "do team tác giả tự viết".) Công ty đã cho phép công bố miễn phí cho cộng đồng, nên dữ liệu này được đưa vào repo công khai.
 
 Đây là **dữ liệu thô** cào từ giao diện web. App không đọc trực tiếp file này: mỗi câu được chuyển sang schema của app và làm giàu (bản dịch, giải thích tiếng Việt...) theo quy trình trong `docs/ENRICHMENT.md`, rồi lưu ở `src/data/questions/ccao-f/team/`.
 

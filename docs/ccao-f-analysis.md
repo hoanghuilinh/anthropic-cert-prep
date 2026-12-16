@@ -2,7 +2,7 @@
 
 > **Lưu ý (2026-12-06):** 7 domain trong file này là cách phân loại tự đặt của app trước khi có exam guide chính thức. App nay dùng 6 domain chính thức của exam guide v1.1; xem `docs/exam-guide-ccao-f.md`. Các con số dưới đây giữ lại làm lịch sử.
 
-Bản phân tích trên bộ 810 câu của team, ngày 2026-12-04. Cập nhật cùng ngày: bộ câu này là của team tác giả và đã được phép công bố, nay nằm trong repo tại `data/source/ccao-f-810.json` và đang được đưa vào app với đúng số gốc (xem `docs/NUMBERING.md`).
+Bản phân tích trên bộ 810 câu của team, ngày 2026-12-04. Cập nhật cùng ngày: bộ câu này (đề luyện thi Udemy của Stephane Maarek và Frank Kane, công ty mua bản quyền, pháp lý cho phép phát hành; xem `data/source/README.md`) đã được phép công bố, nay nằm trong repo tại `data/source/ccao-f-810.json` và đang được đưa vào app với đúng số gốc (xem `docs/NUMBERING.md`).
 
 ## Cách phân loại
 
