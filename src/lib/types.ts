@@ -150,6 +150,9 @@ export const TRAP_TAGS = {
   "blocklist-filter": "Chặn bằng danh sách mẫu hay tên lệnh (dễ lách) thay vì cách ly ở tầng thực thi (sandbox, quyền)",
   "wrong-runtime": "Nhầm nơi chạy hay transport (stdio với máy chủ từ xa, phiên local với cloud, hệ cũ chạy song song mãi)",
   "network-not-identity": "Dùng tường lửa hay danh sách IP thay cho xác thực; credential gắn với một người thay vì service account",
+  "cache-prefix-break": "Đổi phần đầu prompt hay tham số (system, tools, tool_choice) làm mất cache của toàn bộ phần sau",
+  "context-not-supplied": "Dùng chỉ dẫn trong prompt để bù cho dữ liệu mà ứng dụng chưa đưa vào request",
+  "fabricate-on-failure": "Khi tool hay bước trước lỗi thì trả rỗng hay dữ liệu đoán thay vì báo lỗi rõ ràng",
 } as const;
 
 export type TrapTag = keyof typeof TRAP_TAGS;
