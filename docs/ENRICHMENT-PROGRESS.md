@@ -66,10 +66,10 @@ Nháp: `npm run enrich:prepare -- --cert ccdv-f <từ> <đến>`.
 
 Nháp: `npm run enrich:prepare -- --cert ccdv-p <từ> <đến>`.
 
-- Đã xong: **400/840** câu (48%).
-- Các khoảng đã xong: 1–400.
-- Câu tiếp theo cần làm: **401**.
-- Theo domain: production-integration 70, guardrails-security 59, agent-fleet 56, agent-architecture 51, evaluation-engineering 50, observability 46, cost-latency 39, debugging-incidents 29.
+- Đã xong: **450/840** câu (54%).
+- Các khoảng đã xong: 1–450.
+- Câu tiếp theo cần làm: **451**.
+- Theo domain: production-integration 79, guardrails-security 64, agent-fleet 63, agent-architecture 61, evaluation-engineering 57, observability 51, cost-latency 43, debugging-incidents 32.
 
 | Khoảng | Đã xong | Trạng thái |
 |---|---|---|
@@ -81,7 +81,7 @@ Nháp: `npm run enrich:prepare -- --cert ccdv-p <từ> <đến>`.
 | 251–300 | 50/50 | xong |
 | 301–350 | 50/50 | xong |
 | 351–400 | 50/50 | xong |
-| 401–450 | 0/50 |  |
+| 401–450 | 50/50 | xong |
 | 451–500 | 0/50 |  |
 | 501–550 | 0/50 |  |
 | 551–600 | 0/50 |  |
@@ -121,3 +121,47 @@ Nháp: `npm run enrich:prepare -- --cert ccar-f <từ> <đến>`.
 | 801–850 | 0/50 |  |
 | 851–900 | 0/50 |  |
 | 901–907 | 0/7 |  |
+
+## CCAR-P: Bộ đề chính (1556 câu, `data/source/ccar-p-nxskillup.json`)
+
+Nháp: `npm run enrich:prepare -- --cert ccar-p <từ> <đến>`.
+
+- Đã xong: **0/1556** câu (0%).
+- Các khoảng đã xong: chưa có.
+- Câu tiếp theo cần làm: **1**.
+- Theo domain: chưa có.
+
+| Khoảng | Đã xong | Trạng thái |
+|---|---|---|
+| 1–50 | 0/50 |  |
+| 51–100 | 0/50 |  |
+| 101–150 | 0/50 |  |
+| 151–200 | 0/50 |  |
+| 201–250 | 0/50 |  |
+| 251–300 | 0/50 |  |
+| 301–350 | 0/50 |  |
+| 351–400 | 0/50 |  |
+| 401–450 | 0/50 |  |
+| 451–500 | 0/50 |  |
+| 501–550 | 0/50 |  |
+| 551–600 | 0/50 |  |
+| 601–650 | 0/50 |  |
+| 651–700 | 0/50 |  |
+| 701–750 | 0/50 |  |
+| 751–800 | 0/50 |  |
+| 801–850 | 0/50 |  |
+| 851–900 | 0/50 |  |
+| 901–950 | 0/50 |  |
+| 951–1000 | 0/50 |  |
+| 1001–1050 | 0/50 |  |
+| 1051–1100 | 0/50 |  |
+| 1101–1150 | 0/50 |  |
+| 1151–1200 | 0/50 |  |
+| 1201–1250 | 0/50 |  |
+| 1251–1300 | 0/50 |  |
+| 1301–1350 | 0/50 |  |
+| 1351–1400 | 0/50 |  |
+| 1401–1450 | 0/50 |  |
+| 1451–1500 | 0/50 |  |
+| 1501–1550 | 0/50 |  |
+| 1551–1556 | 0/6 |  |
