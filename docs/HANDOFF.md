@@ -1,4 +1,4 @@
-# Bàn giao (cập nhật 2026-12-14)
+# Bàn giao (cập nhật 2026-12-16)
 
 Dành cho một phiên Claude Code mới (máy khác hoặc tài khoản khác), không có bộ nhớ hay hội thoại trước. Đọc `CLAUDE.md` trước, rồi file này. Mọi thứ cần biết đều nằm trong repo; không phụ thuộc vào bộ nhớ (memory) của phiên cũ. Từ 2026-12-13 Linh đã xoá các hội thoại cũ và dọn các nhánh `claude/...` đã gộp; mọi PR từ #1 tới #50 đã gộp vào `main` (trừ #43, bản thử Kubai Icons, đóng không gộp). Ngày 2026-12-14: Linh chuyển sang tài khoản Claude khác và làm tiếp ở đó (xem mục 1a000); cuối ngày không còn PR mở, không còn nhánh nào ngoài `main`, không có việc dở dang.
 
@@ -26,6 +26,13 @@ Dành cho một phiên Claude Code mới (máy khác hoặc tài khoản khác),
 - Dữ liệu thô: `data/source/ccao-f-810.json` (810 câu team) và `data/source/ccao-f-extra-118.json` (118 câu sưu tầm).
 - Bốn chứng chỉ còn lại (CCAR-F, CCAR-P, CCDV-F, CCDV-P) đang để "Sắp có".
 - **Giao diện (2026-12-06):** toàn bộ trang đã làm lại bằng shadcn/ui + Tailwind (preset `b1HXwyDE8`, icon Lucide, chế độ tối). Quy tắc bắt buộc ở `docs/ui-rules.md`; không còn `legacy.css`. Đã gộp vào `main`.
+
+## 1a0000. Phiên 2026-12-16 (trên máy): chia Bộ đề chính theo đề gốc NxSkillUp
+
+- **Lấy đề:** dùng Claude in Chrome trên Brave của Linh (đã đăng nhập NxSkillUp; computer use chỉ được xem trình duyệt). Trang Thi thử → CCAO-F → "Đề luyện thi biên soạn" có 13 đề. Câu hỏi lấy từ phản hồi `GET /api/v1/sessions/<id>/questions` khi bấm "Bắt đầu thi" (API cần token của trang nên không gọi thẳng; đề giữ thứ tự câu gốc). Script dùng lại: `scripts/nxskillup/capture-console.js` (dán vào Console). Mỗi đề đã tạo một lượt thi dở trong Lịch sử NxSkillUp của Linh. Dữ liệu: `data/source/nxskillup-exams.json` (870 câu).
+- **So khớp:** `node scripts/nxskillup/match-exams.mjs` → `src/data/examSets.json` và `docs/nxskillup-match.md`. 599/810 câu thuộc một đề: Maarek 1, 2, 3, 5, 6 mỗi đề 60/70, Maarek 4 59/70 (câu 41 và 61–70 không có), Kane 1–3 và Purcell 1 đủ 60/60, **Kane 4–6 (210 câu dạng SCENARIO) không có câu nào trong bộ 810**. 4 câu khớp gần đúng vì NxSkillUp đã sửa chữ (ví dụ câu 710). **211 câu của bộ 810 không thuộc đề nào** hiện có trên NxSkillUp.
+- **App:** bộ lọc bộ đề (`SetPicker`) có nhóm "Bộ đề chính theo đề gốc" với Maarek 1 … Purcell 1 (Kane 4–6 hiện mờ, "chưa có trong bộ"), dùng ở Luyện tập, Thi thử, Ôn câu sai, Thống kê; bộ con giữ thứ tự câu đề gốc. Kiểu `ExamSetId`, `QuestionSetFilter` ở `src/lib/types.ts`; `EXAM_SETS`, `filterBySet` ở `src/data/questionSets.ts`. Validator kiểm tra `examSets.json` (câu có thật, không trùng).
+- **Có thể làm tiếp:** thêm 270 câu NxSkillUp chưa có (Maarek 61–70, Maarek 4 câu 41, Kane 4–6) vào Bộ đề chính từ `ccao-f-811` (cần lấy thêm đáp án đúng và giải thích, ở trang kết quả sau khi nộp bài); tìm nguồn của 211 câu không thuộc đề nào.
 
 ## 1a000. Phiên 2026-12-14 (tài khoản mới): rà bộ Claude biên soạn, sửa tương phản (PR #50)
 
@@ -158,7 +165,7 @@ Thêm: **lint sạch** (`c0da8ae`): đọc localStorage qua hook `useSyncExterna
 
 ## 3. Quyết định đã chốt
 
-1. Bộ 810 câu lấy từ đề luyện thi CCAO-F trên Udemy (các bộ Practice Exam của Stephane Maarek và Frank Kane), công ty đã mua bản quyền, phát hành nội bộ trên NxSkillUp (NTQ); bộ phận pháp lý đã cho phép phát hành trên web này (2026-12-16). Trước 2026-12-16 tài liệu ghi nhầm là "do team tự viết". Repo chuyển sang private theo yêu cầu của Linh; web vẫn công khai, không cần đăng nhập bằng email công ty.
+1. Bộ 810 câu lấy từ đề luyện thi CCAO-F trên Udemy (các bộ Practice Exam của Stephane Maarek và Frank Kane) và đề Practice Exam 01 của Matthew Purcell (LinkedIn), chia theo đề ở `src/data/examSets.json`, công ty đã mua bản quyền, phát hành nội bộ trên NxSkillUp (NTQ); bộ phận pháp lý đã cho phép phát hành trên web này (2026-12-16). Trước 2026-12-16 tài liệu ghi nhầm là "do team tự viết". Repo chuyển sang private theo yêu cầu của Linh; web vẫn công khai, không cần đăng nhập bằng email công ty.
 2. **Đánh số** (chi tiết: `docs/NUMBERING.md`). Không đánh số lại, không dùng lại số.
    - Câu team giữ số gốc (`ccao-f-001…810`); câu team thêm sau bắt đầu từ 811.
    - Câu Claude viết dùng `ccao-f-ai-…`; câu viết thêm sau bắt đầu từ 301.
