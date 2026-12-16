@@ -242,8 +242,8 @@ npx next start -p 3100            # chạy bản build để thử trên trình 
 
 1. Cài Node.js LTS (22.6 trở lên) và Git.
 2. ```bash
-   git clone https://github.com/hoanghuilinh/anthropic-cert-prep.git
-   cd anthropic-cert-prep
+   git clone https://github.com/hoanghuilinh/healing-anthropic.git
+   cd healing-anthropic
    npm install
    npm run dev
    ```
@@ -253,7 +253,7 @@ npx next start -p 3100            # chạy bản build để thử trên trình 
 ## 8. PROMPT để dán vào phiên Claude Code mới
 
 ```
-Đây là dự án anthropic-cert-prep: web miễn phí luyện thi chứng chỉ Claude cho người Việt (Next.js 16 + TypeScript + shadcn/ui, đồng bộ tiến độ qua Supabase, deploy Vercel tự động khi có commit vào main). Repo: https://github.com/hoanghuilinh/anthropic-cert-prep. Hãy luôn trả lời bằng tiếng Việt, giữ thuật ngữ tiếng Anh. Tôi vừa chuyển sang tài khoản Claude mới; phiên trước không còn, mọi thông tin nằm trong repo.
+Đây là dự án anthropic-cert-prep: web miễn phí luyện thi chứng chỉ Claude cho người Việt (Next.js 16 + TypeScript + shadcn/ui, đồng bộ tiến độ qua Supabase, deploy Vercel tự động khi có commit vào main). Repo: https://github.com/hoanghuilinh/healing-anthropic. Hãy luôn trả lời bằng tiếng Việt, giữ thuật ngữ tiếng Anh. Tôi vừa chuyển sang tài khoản Claude mới; phiên trước không còn, mọi thông tin nằm trong repo.
 
 Bắt đầu: đọc CLAUDE.md, docs/HANDOFF.md (mục 3 "Quyết định đã chốt", mục 4 "Việc chưa làm, cần kiểm tra", mục 5 "Đề xuất") và docs/ui-rules.md nếu đụng tới giao diện. Chạy git pull nếu làm trên máy. Sau đó tóm tắt cho tôi trạng thái hiện tại và đề xuất 3 việc nên làm tiếp, rồi chờ tôi chọn.
 
