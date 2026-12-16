@@ -106,7 +106,6 @@ for (const meta of EXAMS) {
   report.push({ meta, exam, nums, misses, fuzzy });
 }
 
-writeFileSync("src/data/examSets.json", JSON.stringify(result, null, 2) + "\n");
 
 // Báo cáo
 const ranges = (ns) => {
@@ -121,6 +120,9 @@ const ranges = (ns) => {
   return out.join(", ");
 };
 const notInAny = bankRows.map((r) => r.n).filter((n) => !usedBy.has(n));
+// Câu của Bộ đề chính không thuộc đề nào hiện có trên NxSkillUp: gom vào bộ đề con "Đề cũ".
+result.old = { code: "", name: "Đề cũ", title: "Câu không thuộc đề nào hiện có trên NxSkillUp", total: notInAny.length, questions: notInAny };
+writeFileSync("src/data/examSets.json", JSON.stringify(result, null, 2) + "\n");
 const dup = [...usedBy].filter(([, v]) => v.length > 1).sort((a, b) => a[0] - b[0]);
 const short = (t) => t.replace(/\s+/g, " ").slice(0, 110) + (t.length > 110 ? "…" : "");
 
