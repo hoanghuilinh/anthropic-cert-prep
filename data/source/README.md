@@ -50,3 +50,25 @@ Danh sách câu của 13 đề CCAO-F trên NxSkillUp (trang Thi thử, nguồn 
 | Practice Exam 01, Matthew Purcell (LinkedIn) | `claude-ccao-f-practice-01` | 60 |
 
 So khớp với `ccao-f-810.json` bằng `node scripts/nxskillup/match-exams.mjs`: ghi `src/data/examSets.json` (các bộ đề con Maarek 1 … Purcell 1 trong app) và báo cáo `docs/nxskillup-match.md`. Kết quả 2026-12-16: 599/810 câu thuộc một đề (không câu nào ở hai đề); câu 61–70 của các đề Maarek và cả ba đề Kane 4–6 không có trong bộ 810; 211 câu của bộ 810 không thuộc đề nào hiện có trên NxSkillUp. 60 câu Purcell cũng nằm trong bộ 810 (trước đây ghi là bộ 810 chỉ gồm đề Maarek và Kane).
+
+## `ccdv-f-nxskillup.json` (và các chứng chỉ khác sau này)
+
+Bộ câu chính của CCDV-F, lấy ngày 2026-12-16 từ NxSkillUp (nguồn "Đề luyện thi biên soạn", `REAL_EXAM`; không lấy câu do AI tạo) qua MCP server của NxSkillUp, bằng lượt luyện tập: mỗi câu trả lời xong NxSkillUp trả đáp án đúng và giải thích (lượt thi thì không). Công ty đã mua bản quyền, phát hành nội bộ trên NxSkillUp; xem mục `ccao-f-810.json` về phép phát hành.
+
+- Lấy: `python3 scripts/nxskillup/study-harvest.py <MÃ> <certificationId> [số lượt tối đa]` (chạy trong thư mục có `mcp.sh` gọi MCP với token của người dùng; token không nằm trong repo). Mỗi lượt 50 câu; dừng khi 3 lượt liền không có câu mới. CCDV-F: 1128 câu sau 38 lượt (1900 câu trả lời trên tài khoản NxSkillUp của Linh, Linh đồng ý). Kho CCDV-F trên NxSkillUp có 1130 câu.
+- Chuyển: `python3 scripts/nxskillup/harvest-to-source.py <harvest_MÃ.json> data/source/<mã>-nxskillup.json`. Chạy lại với dữ liệu lấy thêm thì câu cũ giữ số, câu mới nối sau.
+
+Cấu trúc mỗi câu:
+
+| Trường | Ý nghĩa |
+|---|---|
+| `n` | Số thứ tự theo lúc lấy, 1..N. Giữ làm số câu trong app. |
+| `nxId` | Id câu trên NxSkillUp. |
+| `type` | `SINGLE_CHOICE` hoặc `MULTIPLE_CHOICE`. CCDV-F: 947 câu chọn 1 (4 đáp án); 177 câu chọn 2 (145 câu 5 đáp án, 32 câu 4 đáp án); 4 câu 6 đáp án (3 câu chọn 3, 1 câu chọn 4). |
+| `question` | Đề tiếng Anh. |
+| `options` | `[{ key, text }]`, key A, B, C... theo thứ tự NxSkillUp trả về. |
+| `correct` | Các key đúng. |
+| `explanation` | Giải thích gốc tiếng Anh, dạng Markdown (in đậm, link), thường có phần "Correct options", "Incorrect options", "References". |
+| `links` | `[{ text, href }]` tách từ "References" hoặc từ link trong giải thích (53 câu không có link). |
+
+NxSkillUp không gắn câu vào domain hay đề (mọi câu ở chủ đề "General"); domain gán khi làm giàu, theo exam guide của chứng chỉ (`docs/exam-guide-<mã>.md`). Không có bản tiếng Việt.
