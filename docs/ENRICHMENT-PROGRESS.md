@@ -31,10 +31,10 @@
 
 Nháp: `npm run enrich:prepare -- --cert ccdv-f <từ> <đến>`.
 
-- Đã xong: **725/1128** câu (64%).
-- Các khoảng đã xong: 1–725.
-- Câu tiếp theo cần làm: **726**.
-- Theo domain: apps-integration 134, prompt-context 111, model-optimization 100, claude-code 86, agents-workflows 84, tools-mcp 83, security-safety 80, eval-debugging 47.
+- Đã xong: **775/1128** câu (69%).
+- Các khoảng đã xong: 1–775.
+- Câu tiếp theo cần làm: **776**.
+- Theo domain: apps-integration 146, prompt-context 120, model-optimization 108, agents-workflows 91, tools-mcp 88, claude-code 87, security-safety 84, eval-debugging 51.
 
 | Khoảng | Đã xong | Trạng thái |
 |---|---|---|
@@ -52,8 +52,8 @@ Nháp: `npm run enrich:prepare -- --cert ccdv-f <từ> <đến>`.
 | 551–600 | 50/50 | xong |
 | 601–650 | 50/50 | xong |
 | 651–700 | 50/50 | xong |
-| 701–750 | 25/50 | đang làm |
-| 751–800 | 0/50 |  |
+| 701–750 | 50/50 | xong |
+| 751–800 | 25/50 | đang làm |
 | 801–850 | 0/50 |  |
 | 851–900 | 0/50 |  |
 | 901–950 | 0/50 |  |

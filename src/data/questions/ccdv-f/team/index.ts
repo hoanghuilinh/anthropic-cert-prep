@@ -14,10 +14,11 @@ import batch0526 from "./0526-0575.json";
 import batch0576 from "./0576-0625.json";
 import batch0626 from "./0626-0675.json";
 import batch0676 from "./0676-0725.json";
+import batch0726 from "./0726-0775.json";
 // Bộ đề chính CCDV-F (nguồn NxSkillUp, data/source/ccdv-f-nxskillup.json): các lô câu team đã làm giàu, id ccdv-f-0001… giữ số gốc.
 // Thêm một dòng import cho mỗi lô mới rồi thêm vào mảng BATCHES (npm run enrich:prepare -- --cert ccdv-f <từ> <đến> in sẵn dòng cần thêm).
 // Chưa có lô nào thì mảng rỗng, chứng chỉ có 0 câu.
 
-const BATCHES: unknown[][] = [batch0001, batch0026, batch0076, batch0126, batch0176, batch0226, batch0276, batch0326, batch0376, batch0426, batch0476, batch0526, batch0576, batch0626, batch0676];
+const BATCHES: unknown[][] = [batch0001, batch0026, batch0076, batch0126, batch0176, batch0226, batch0276, batch0326, batch0376, batch0426, batch0476, batch0526, batch0576, batch0626, batch0676, batch0726];
 
 export const CCDV_F_TEAM = BATCHES.flat() as Question[];
