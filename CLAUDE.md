@@ -7,7 +7,7 @@
 Website miễn phí giúp người Việt luyện thi các chứng chỉ Claude của Anthropic (không chính thức, không liên kết với Anthropic). Đang làm **CCAO-F** (Claude Certified Associate – Foundations); 4 chứng chỉ khác (CCDV-F, CCDV-P, CCAR-F, CCAR-P) để "Sắp có".
 
 - Web: https://anthropic-cert-prep.vercel.app/ (Vercel tự deploy mỗi khi push lên `main`). Biến môi trường trên Vercel: `NEXT_PUBLIC_SUPABASE_URL`, `NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY` (công khai, xem `.env.example`).
-- Repo: https://github.com/hoanghuilinh/anthropic-cert-prep (public).
+- Repo: https://github.com/hoanghuilinh/anthropic-cert-prep (private từ 2026-12-16; web vẫn mở cho mọi người, không cần đăng nhập).
 
 ## Người dùng
 
@@ -80,5 +80,5 @@ npm run audit:vi                  # đo bản tiếng Việt có làm lộ đáp
   - Mỗi lệnh `gh api` chạy riêng một lần gọi, không ghép bằng `&&` với lệnh khác: quy tắc quyền chỉ khớp lệnh đơn, lệnh ghép bị hệ thống tự kiểm duyệt chặn.
   - Chuyển PR nháp sang sẵn sàng: `gh api -X POST repos/hoanghuilinh/anthropic-cert-prep/pulls/<số>/ccr/ready_for_review --jq .draft`. Merge: `gh api -X PUT repos/hoanghuilinh/anthropic-cert-prep/pulls/<số>/merge -f merge_method=squash ...`. Cả hai đã được cho phép trong `.claude/settings.json`.
   - Không push thẳng vào `main` khi có quy tắc nhánh của phiên; đi qua PR rồi merge như trên. Thiếu quyền cho một lệnh cần thiết thì thêm quy tắc hẹp vào `.claude/settings.json` (đúng repo, đúng lệnh) trong cùng PR.
-- Không commit file bí mật; repo là public.
+- Không commit file bí mật; repo private nhưng vẫn coi như có thể bị đọc (Vercel, cộng tác viên).
 - Sau khi push, Vercel tự deploy; kiểm tra nhanh trên https://anthropic-cert-prep.vercel.app/ nếu thay đổi giao diện.

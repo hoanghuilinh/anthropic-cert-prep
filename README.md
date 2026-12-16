@@ -39,7 +39,7 @@ Cần Node 22.6 trở lên (script kiểm tra dữ liệu chạy thẳng file `.
 
 ## Quy tắc nội dung
 
-- **Câu của team** (`data/source/ccao-f-810.json`, 810 câu): bộ câu do team tác giả viết, đã được phép công bố miễn phí. Đưa vào app với **đúng số gốc** sau khi làm giàu (bản dịch, giải thích tiếng Việt...); giữ nguyên nghĩa và đáp án. Quy trình: `docs/ENRICHMENT.md`, tiến độ: `docs/ENRICHMENT-PROGRESS.md`.
+- **Câu của team** (`data/source/ccao-f-810.json`, 810 câu): đề luyện thi Udemy (Stephane Maarek, Frank Kane) công ty đã mua bản quyền, bộ phận pháp lý cho phép phát hành. Đưa vào app với **đúng số gốc** sau khi làm giàu (bản dịch, giải thích tiếng Việt...); giữ nguyên nghĩa và đáp án. Quy trình: `docs/ENRICHMENT.md`, tiến độ: `docs/ENRICHMENT-PROGRESS.md`.
 - **Câu Claude tự viết** (`ccao-f-ai-…`): viết mới hoàn toàn.
 - Cách đánh số: `docs/NUMBERING.md`. Hướng dẫn cho Claude Code: `CLAUDE.md`, bàn giao: `docs/HANDOFF.md`.
 
