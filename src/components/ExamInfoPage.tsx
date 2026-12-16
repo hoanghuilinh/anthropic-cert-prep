@@ -74,7 +74,7 @@ export function ExamInfoPage({ cert, info }: { cert: Cert; info: ExamInfo }) {
       </section>
 
       <section className="flex flex-col gap-3">
-        <SectionTitle>6 domain và kỹ năng</SectionTitle>
+        <SectionTitle>{cert.domains.length} domain và kỹ năng</SectionTitle>
         <p className="m-0 text-sm text-muted-foreground">
           Tỷ lệ là phần câu tính điểm lấy từ mỗi domain (xấp xỉ). Tên domain và kỹ năng giữ tiếng Anh như trong exam
           guide, kèm diễn giải tiếng Việt.
