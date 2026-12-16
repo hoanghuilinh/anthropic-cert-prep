@@ -66,10 +66,10 @@ Nháp: `npm run enrich:prepare -- --cert ccdv-f <từ> <đến>`.
 
 Nháp: `npm run enrich:prepare -- --cert ccdv-p <từ> <đến>`.
 
-- Đã xong: **750/840** câu (89%).
-- Các khoảng đã xong: 1–750.
-- Câu tiếp theo cần làm: **751**.
-- Theo domain: production-integration 137, agent-fleet 106, agent-architecture 105, guardrails-security 97, evaluation-engineering 88, observability 84, cost-latency 80, debugging-incidents 53.
+- Đã xong: **800/840** câu (95%).
+- Các khoảng đã xong: 1–800.
+- Câu tiếp theo cần làm: **801**.
+- Theo domain: production-integration 144, agent-fleet 115, agent-architecture 112, guardrails-security 102, evaluation-engineering 92, observability 90, cost-latency 86, debugging-incidents 59.
 
 | Khoảng | Đã xong | Trạng thái |
 |---|---|---|
@@ -88,7 +88,7 @@ Nháp: `npm run enrich:prepare -- --cert ccdv-p <từ> <đến>`.
 | 601–650 | 50/50 | xong |
 | 651–700 | 50/50 | xong |
 | 701–750 | 50/50 | xong |
-| 751–800 | 0/50 |  |
+| 751–800 | 50/50 | xong |
 | 801–840 | 0/40 |  |
 
 ## CCAR-F: Bộ đề chính (907 câu, `data/source/ccar-f-nxskillup.json`)
