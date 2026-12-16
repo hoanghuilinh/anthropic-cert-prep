@@ -161,6 +161,8 @@ export const TRAP_TAGS = {
   "non-effective-field": "Tưởng một trường hay thiết lập có tác dụng mà thật ra không (ghi chú không được đọc, settings đổi giữa phiên, description mới là tín hiệu định tuyến, tầng ưu tiên thấp không ghi đè tầng cao)",
   "simulated-mechanism": "Mô phỏng một cơ chế thay vì dùng cơ chế thật (chia nhỏ văn bản đã xong để giả streaming, chờ client tự làm việc mà API không hỗ trợ)",
   "self-selected-sample": "Đo chất lượng trên mẫu tự chọn (phản hồi người dùng tự gửi, ca nổi bật) thay vì mẫu ngẫu nhiên hay theo nhóm",
+  "harness-truncation": "Đổ lỗi cho model hay tool trong khi chính harness đã cắt, đổi hay tính sai những gì model nhận được",
+  "floating-version": "Dùng alias hay bản mới nhất ở chỗ cần ghim phiên bản (model, agent, schema, judge)",
 } as const;
 
 export type TrapTag = keyof typeof TRAP_TAGS;
