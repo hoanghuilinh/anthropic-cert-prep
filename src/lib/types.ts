@@ -134,6 +134,10 @@ export const TRAP_TAGS = {
   "api-misconception": "Hiểu sai cơ chế của API hay tham số (strict, cache, max_tokens, header...)",
   "batch-for-realtime": "Dùng xử lý theo lô hoặc bất đồng bộ cho luồng cần phản hồi ngay",
   "duplicate-source": "Chép cấu hình hoặc quy tắc thành nhiều bản thay vì giữ một nguồn",
+  "retry-permanent-error": "Coi lỗi cố định (400, sai tham số, sai schema) là lỗi tạm thời rồi gửi lại với backoff",
+  "wrong-scope": "Đặt cấu hình sai phạm vi (file cá nhân, ~/.claude) thay vì file dùng chung của dự án, hoặc ngược lại",
+  "scope-leak": "Chia sẻ tài nguyên vượt phạm vi khách hàng hay người dùng (workspace, file, cache dùng chung)",
+  "unverified-judge": "Tin tín hiệu chưa kiểm chứng: LLM judge chưa hiệu chỉnh theo nhãn người, điểm tự chấm hay độ dài văn bản",
 } as const;
 
 export type TrapTag = keyof typeof TRAP_TAGS;
