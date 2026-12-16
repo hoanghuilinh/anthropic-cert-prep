@@ -158,6 +158,8 @@ export const TRAP_TAGS = {
   "limit-scope-misread": "Hiểu sai phạm vi của giới hạn: rate limit, mức trần chi tiêu tính cho cả tổ chức chứ không riêng workspace hay key",
   "hook-misfit": "Chọn sai sự kiện hay matcher của hook (PostToolUse khi cần chặn trước, Stop với SubagentStop, matcher không khớp tên tool, hook async tưởng chặn được)",
   "permission-mode-misread": "Hiểu sai cơ chế quyền: allowedTools, disallowedTools, allowed-tools, chế độ dontAsk hay acceptEdits làm gì và không làm gì",
+  "non-effective-field": "Tưởng một trường hay thiết lập có tác dụng mà thật ra không (ghi chú không được đọc, settings đổi giữa phiên, description mới là tín hiệu định tuyến, tầng ưu tiên thấp không ghi đè tầng cao)",
+  "simulated-mechanism": "Mô phỏng một cơ chế thay vì dùng cơ chế thật (chia nhỏ văn bản đã xong để giả streaming, chờ client tự làm việc mà API không hỗ trợ)",
 } as const;
 
 export type TrapTag = keyof typeof TRAP_TAGS;
