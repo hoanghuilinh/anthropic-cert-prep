@@ -6,6 +6,9 @@
  * ở lần xuất hiện đầu tiên trong một đoạn. caseSensitive = chỉ nhận đúng cách viết
  * hoa (tránh gắn nhầm vào từ thường như "research", "memory", "description").
  */
+import type { CertCode } from "@/lib/types.ts";
+import { CERTS } from "./certs.ts";
+
 export interface GlossaryTerm {
   /** Mã duy nhất, dùng trong URL (#id) và lịch flashcard. */
   id: string;
@@ -25,6 +28,20 @@ export interface GlossaryTerm {
    * trong công việc, không dành cho người làm API. Hiện nhãn "Ngoài trọng tâm thi".
    */
   extended?: true;
+}
+
+/**
+ * Thuật ngữ của một chứng chỉ, xét theo domain (domain id duy nhất giữa các chứng chỉ). Hiện mọi thuật ngữ là của CCAO-F;
+ * chứng chỉ chưa có thuật ngữ trả mảng rỗng: trang Thuật ngữ, Flashcard hiện "Sắp có", câu hỏi không gắn popup thuật ngữ.
+ */
+export function termsFor(code: CertCode): GlossaryTerm[] {
+  const domains = new Set(CERTS.find((c) => c.code === code)?.domains.map((d) => d.id));
+  return GLOSSARY.filter((t) => domains.has(t.domain));
+}
+
+/** Chứng chỉ đã có bảng thuật ngữ chưa. */
+export function hasGlossary(code: CertCode): boolean {
+  return termsFor(code).length > 0;
 }
 
 /** Nhãn cho thuật ngữ extended, dùng chung ở Thuật ngữ, Flashcard và popup thuật ngữ. */

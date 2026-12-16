@@ -72,7 +72,7 @@ export function Dashboard({
   const now = useNow();
   const { state: planState, settings, plan, activity } = usePlan(cert, questions);
   // Vị trí Luyện tập của bộ đề đang chọn (không lọc domain): gợi ý "Luyện tiếp từ câu N".
-  const [qset] = useQuestionSet();
+  const [qset] = useQuestionSet(cert.code);
   const positions = useStoredValue<PracticePositions>(POS_KEY, NO_POSITIONS);
   const setQuestions = useMemo(() => filterBySet(questions, qset), [questions, qset]);
   const savedId = positions[positionKey(cert.code, qset, {})]?.id;

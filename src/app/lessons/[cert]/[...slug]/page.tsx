@@ -9,11 +9,12 @@ import { Button } from "@/components/ui/button.tsx";
 import { Card, CardContent } from "@/components/ui/card.tsx";
 import { CERTS, certSlug, getCert } from "@/data/certs.ts";
 import { GLOSSARY } from "@/data/glossary.ts";
-import { LESSONS, getLesson, readingMinutes } from "@/data/lessons/index.ts";
+import { getLesson, lessonsFor, readingMinutes } from "@/data/lessons/index.ts";
 import { QUESTIONS } from "@/data/questions/index.ts";
 
 export function generateStaticParams() {
-  return CERTS.filter((c) => c.status === "active").flatMap((c) => LESSONS.map((l) => ({ cert: certSlug(c.code), slug: l.slug.split("/") })));
+  // Chỉ bài học của chính chứng chỉ (xét theo domain); chứng chỉ chưa có bài học thì không tạo trang nào.
+  return CERTS.filter((c) => c.status === "active").flatMap((c) => lessonsFor(c.code).map((l) => ({ cert: certSlug(c.code), slug: l.slug.split("/") })));
 }
 
 type Params = Promise<{ cert: string; slug: string[] }>;
@@ -28,16 +29,18 @@ export default async function LessonPage({ params }: { params: Params }) {
   const cert = getCert(p.cert);
   const lesson = getLesson(p.slug.join("/"));
   if (!cert || !lesson || cert.status === "soon") notFound();
+  const certLessons = lessonsFor(cert.code);
+  if (!certLessons.includes(lesson)) notFound();
 
   const slug = certSlug(cert.code);
   const d = lesson.depth;
   const domain = cert.domains.find((d) => d.id === lesson.domain);
   const questions = QUESTIONS[cert.code].filter((q) => q.lessonRef === lesson.slug);
   const terms = GLOSSARY.filter((t) => lesson.terms.includes(t.id));
-  const inDomain = LESSONS.filter((l) => l.domain === lesson.domain);
-  const i = LESSONS.indexOf(lesson);
-  const prev = LESSONS[i - 1];
-  const next = LESSONS[i + 1];
+  const inDomain = certLessons.filter((l) => l.domain === lesson.domain);
+  const i = certLessons.indexOf(lesson);
+  const prev = certLessons[i - 1];
+  const next = certLessons[i + 1];
 
   const list = "m-0 flex list-disc flex-col gap-2 pl-5";
   const link = "text-foreground underline underline-offset-4";

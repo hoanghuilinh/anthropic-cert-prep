@@ -1,12 +1,14 @@
 // Kiểm tra dữ liệu câu hỏi: chạy `npm run validate` (cũng chạy tự động trước `npm run build`).
 // Chạy bằng node --experimental-strip-types (Node 22.6+), không cần cài thêm gì.
 // Cấu trúc: questions/<cert>.json, questions/<cert>/ai/<domain>.json, questions/<cert>/team/<từ>-<đến>.json.
-import { readdirSync, readFileSync } from "node:fs";
+// Mỗi chứng chỉ kiểm theo domain, kỹ năng, bài học và dữ liệu gốc của chính nó (CCAO-F: ccao-f-810.json;
+// chứng chỉ khác: data/source/<mã>-nxskillup.json nếu có).
+import { existsSync, readdirSync, readFileSync } from "node:fs";
 import { join } from "node:path";
 import { CERTS } from "../src/data/certs.ts";
 import { TRAP_TAGS, type Question } from "../src/lib/types.ts";
 import { CONFUSABLE_PAIRS, GLOSSARY } from "../src/data/glossary.ts";
-import { LESSONS, readingMinutes } from "../src/data/lessons/index.ts";
+import { LESSONS, lessonsFor, readingMinutes } from "../src/data/lessons/index.ts";
 import { PREP_TASKS } from "../src/data/prep.ts";
 
 const dir = join(import.meta.dirname, "..", "src", "data", "questions");
@@ -20,16 +22,21 @@ const LENGTH_MARGIN = 1.1;
 const lessonSlugs = new Set(LESSONS.map((l) => l.slug));
 if (lessonSlugs.size !== LESSONS.length) errors.push("bài học: có slug bị trùng");
 const termIds = new Set(GLOSSARY.map((t) => t.id));
-const ccaoDomains = new Set(CERTS[0].domains.map((d) => d.id));
-const ccaoSkills = new Set(CERTS[0].domains.flatMap((d) => (d.skills ?? []).map((s) => s.id)));
+// Domain id là duy nhất giữa các chứng chỉ, nên bài học thuộc chứng chỉ có domain của bài (bài học không có trường cert).
+const certOfDomain = new Map(CERTS.flatMap((c) => c.domains.map((d) => [d.id, c] as const)));
+if (certOfDomain.size !== CERTS.reduce((n, c) => n + c.domains.length, 0)) errors.push("certs.ts: có domain id trùng giữa các chứng chỉ");
+/** Slug bài học của từng chứng chỉ (rỗng: chứng chỉ chưa có bài học, câu không cần lessonRef). */
+const lessonsOf = new Map(CERTS.map((c) => [c.code, new Set(lessonsFor(c.code).map((l) => l.slug))]));
 for (const p of CONFUSABLE_PAIRS) {
   for (const id of [p.a, p.b]) if (!termIds.has(id)) errors.push(`thuật ngữ dễ nhầm: "${id}" không có trong bảng thuật ngữ`);
   if (p.a === p.b) errors.push(`thuật ngữ dễ nhầm: cặp "${p.a}" trùng chính nó`);
 }
 for (const l of LESSONS) {
-  if (!ccaoDomains.has(l.domain)) errors.push(`bài ${l.slug}: domain "${l.domain}" không có trong CCAO-F`);
+  const lc = certOfDomain.get(l.domain);
+  const lcSkills = new Set((lc?.domains ?? []).flatMap((d) => (d.skills ?? []).map((s) => s.id)));
+  if (!lc) errors.push(`bài ${l.slug}: domain "${l.domain}" không thuộc chứng chỉ nào trong certs.ts`);
   if (!l.skills?.length) errors.push(`bài ${l.slug}: thiếu skills (kỹ năng chính thức)`);
-  for (const s of l.skills ?? []) if (!ccaoSkills.has(s)) errors.push(`bài ${l.slug}: kỹ năng "${s}" không có trong CCAO-F`);
+  for (const s of l.skills ?? []) if (lc && !lcSkills.has(s)) errors.push(`bài ${l.slug}: kỹ năng "${s}" không có trong ${lc.code}`);
   for (const t of l.terms) if (!termIds.has(t)) errors.push(`bài ${l.slug}: thuật ngữ "${t}" không có trong bảng thuật ngữ`);
   if (!l.sources.length) errors.push(`bài ${l.slug}: thiếu tài liệu chính thức`);
   const d = l.depth;
@@ -56,8 +63,8 @@ for (const [code, tasks] of Object.entries(PREP_TASKS)) {
 const ids = new Set<string>();
 let total = 0;
 
-/** Câu team mà bản gốc chỉ có tiếng Việt; stem.en và options[].en là bản dịch sang tiếng Anh. */
-const EN_TRANSLATED_FROM_VI = new Set([574]);
+/** Câu team mà bản gốc chỉ có tiếng Việt (theo chứng chỉ); stem.en và options[].en là bản dịch sang tiếng Anh. */
+const EN_TRANSLATED_FROM_VI: Record<string, Set<number>> = { "ccao-f": new Set([574]) };
 
 type FileInfo = { file: string; certSlug: string; kind: "plain" | "ai" | "team" | "extra"; domain?: string; range?: [number, number] };
 const files: FileInfo[] = [];
@@ -90,14 +97,30 @@ for (const entry of readdirSync(dir, { withFileTypes: true })) {
   }
 }
 
-// Dữ liệu gốc của câu team, để kiểm tra đáp án và nội dung không bị đổi.
+// Dữ liệu gốc của câu team (theo chứng chỉ), để kiểm tra đáp án và nội dung không bị đổi.
+// CCAO-F: data/source/ccao-f-810.json (câu 1–810; câu từ 811 chưa có nguồn). Chứng chỉ khác: data/source/<mã>-nxskillup.json
+// (mảng câu cùng cấu trúc n, question, options, correct, explanation, links), có thể chưa có.
 const norm = (s: string) => s.replace(/\s+/g, " ").trim().toLowerCase();
-const sourceBank = new Map<number, { question: string; options: { key: string; text: string }[]; correct: string[] }>();
-try {
-  const raw = JSON.parse(readFileSync(join(import.meta.dirname, "..", "data", "source", "ccao-f-810.json"), "utf8"));
-  for (const q of raw.questions) sourceBank.set(q.n, q);
-} catch {
-  errors.push("không đọc được data/source/ccao-f-810.json");
+type SourceQ = { question: string; options: { key: string; text: string }[]; correct: string[] };
+const TEAM_SOURCE_FILE: Record<string, string> = { "ccao-f": "ccao-f-810.json" };
+const teamBanks = new Map<string, { file: string; max: number; byN: Map<number, SourceQ> } | null>();
+function teamBank(slug: string) {
+  if (teamBanks.has(slug)) return teamBanks.get(slug)!;
+  const file = TEAM_SOURCE_FILE[slug] ?? `${slug}-nxskillup.json`;
+  const path = join(import.meta.dirname, "..", "data", "source", file);
+  let bank: { file: string; max: number; byN: Map<number, SourceQ> } | null = null;
+  if (existsSync(path) || TEAM_SOURCE_FILE[slug]) {
+    try {
+      const raw = JSON.parse(readFileSync(path, "utf8"));
+      const list = (Array.isArray(raw) ? raw : raw.questions) as (SourceQ & { n: number })[];
+      const byN = new Map(list.map((q) => [q.n, q]));
+      bank = { file, max: Math.max(0, ...byN.keys()), byN };
+    } catch {
+      errors.push(`không đọc được data/source/${file}`);
+    }
+  }
+  teamBanks.set(slug, bank);
+  return bank;
 }
 
 // Dữ liệu gốc của bộ đề sưu tầm CCAO-F, để kiểm tra đáp án và chữ tiếng Anh không bị đổi.
@@ -129,17 +152,21 @@ for (const { file, certSlug, kind, domain: fileDomain, range } of files) {
       if (q.source !== "ai") err(`source phải là "ai"`);
     }
     if (kind === "team") {
-      const m = /^[a-z]+-[a-z]-(\d{3,4})$/.exec(q.id);
+      // CCAO-F giữ 3 chữ số (ccao-f-001, sang 4 chữ số từ 1000); chứng chỉ khác luôn 4 chữ số (ccdv-f-0001).
+      const ccao = certSlug === "ccao-f";
+      const m = new RegExp(`^${certSlug}-(\\d{${ccao ? "3,4" : "4"}})$`).exec(q.id);
       const n = m ? Number(m[1]) : NaN;
-      if (!m) err("id câu team phải dạng ccao-f-001 (số gốc)");
+      if (!m) err(`id câu team phải dạng ${certSlug}-${ccao ? "001" : "0001"} (số gốc)`);
       if (q.source !== "team") err(`source phải là "team"`);
       if (!q.original || q.original.n !== n) err("original.n phải bằng số trong id");
       if (!q.original?.explanationEn) err("thiếu original.explanationEn");
       if (range && (n < range[0] || n > range[1])) err(`số ${n} nằm ngoài khoảng của file`);
-      const src = sourceBank.get(n);
+      const bank = teamBank(certSlug);
+      const src = bank?.byN.get(n);
       // Câu gốc chỉ có tiếng Việt: chữ tiếng Anh là bản dịch (ghi trong original.notes), không so với bản gốc.
-      const enFromVi = EN_TRANSLATED_FROM_VI.has(n);
-      if (n <= 810 && src) {
+      const enFromVi = EN_TRANSLATED_FROM_VI[certSlug]?.has(n) ?? false;
+      if (!bank) warnings.push(`${at}: chưa có dữ liệu gốc data/source/${certSlug}-nxskillup.json, không so được với bản gốc`);
+      if (bank && n <= bank.max && src) {
         const keysSrc = src.options.map((o) => o.key).join(",");
         if (keysSrc !== (q.options ?? []).map((o) => o.key).join(",")) err("danh sách đáp án khác bản gốc");
         if ([...src.correct].sort().join(",") !== [...(q.answer ?? [])].sort().join(",")) err(`đáp án đúng khác bản gốc (gốc: ${src.correct.join(",")})`);
@@ -148,7 +175,7 @@ for (const { file, certSlug, kind, domain: fileDomain, range } of files) {
           if (so && !enFromVi && norm(so.text) !== norm(o.en)) err(`đáp án ${o.key}: chữ tiếng Anh khác bản gốc`);
         }
         if (!enFromVi && !norm(src.question).startsWith(norm(q.stem.en).slice(0, 60))) err("stem.en không khớp phần đầu đề gốc");
-      } else if (n <= 810) err(`không tìm thấy câu ${n} trong dữ liệu gốc`);
+      } else if (bank && n <= bank.max) err(`không tìm thấy câu ${n} trong dữ liệu gốc (${bank.file})`);
     }
     if (kind === "extra") {
       const m = /^[a-z]+-[a-z]-x-(\d{3})$/.exec(q.id);
@@ -198,6 +225,9 @@ for (const { file, certSlug, kind, domain: fileDomain, range } of files) {
       if (!o.why) err(`đáp án ${o.key} thiếu giải thích (why)`);
     }
     if ((q.options?.length ?? 0) < 2) err("cần ít nhất 2 đáp án");
+    // Tối đa 6 đáp án A–F (một số câu NxSkillUp có 6 đáp án, chọn 3 hoặc 4).
+    if ((q.options?.length ?? 0) > 6) err("tối đa 6 đáp án (A–F)");
+    for (const o of q.options ?? []) if (!/^[A-F]$/.test(o.key)) err(`key đáp án "${o.key}" không hợp lệ (A–F)`);
 
     const answer = q.answer ?? [];
     for (const a of answer) if (!keys.has(a)) err(`answer ${a} không có trong options`);
@@ -223,8 +253,12 @@ for (const { file, certSlug, kind, domain: fileDomain, range } of files) {
       if (!correctText.some((t) => t.includes(k.option.toLowerCase()))) err(`từ khoá "${k.option}" không có trong đáp án đúng`);
     }
     for (const t of q.trapTags ?? []) if (!(t in TRAP_TAGS)) err(`trapTag "${t}" không hợp lệ`);
-    for (const f of ["tip", "asks", "lessonRef"] as const) if (!q[f]) err(`thiếu ${f}`);
-    if (cert?.status === "active" && q.lessonRef && !lessonSlugs.has(q.lessonRef)) err(`lessonRef "${q.lessonRef}" chưa có bài học`);
+    // lessonRef chỉ bắt buộc khi chứng chỉ đã có bài học; chưa có bài học thì để "" (không hiện nút "Học lại bài").
+    const certLessons = lessonsOf.get(expectedCert as Question["cert"]) ?? new Set<string>();
+    for (const f of ["tip", "asks"] as const) if (!q[f]) err(`thiếu ${f}`);
+    if (certLessons.size && !q.lessonRef) err("thiếu lessonRef");
+    if ((cert?.status === "active" || !certLessons.size) && q.lessonRef && !certLessons.has(q.lessonRef))
+      err(`lessonRef "${q.lessonRef}" chưa có bài học của ${expectedCert}`);
     // Bản tiếng Việt không được làm lộ đáp án qua độ dài khi bản tiếng Anh không lộ:
     // đáp án đúng ngắn nhất dài hơn mọi đáp án sai trên 10% ở tiếng Việt nhưng không ở tiếng Anh.
     if (!q.steps && q.options.length && answer.length < q.options.length) {

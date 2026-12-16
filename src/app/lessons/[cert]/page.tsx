@@ -4,7 +4,7 @@ import { PageHeader } from "@/components/PageHeader.tsx";
 import { notFound } from "next/navigation";
 import { LessonIndex } from "@/components/LessonRead.tsx";
 import { CERTS, certSlug, getCert } from "@/data/certs.ts";
-import { LESSONS, readingMinutes } from "@/data/lessons/index.ts";
+import { lessonsFor, readingMinutes } from "@/data/lessons/index.ts";
 import { QUESTIONS } from "@/data/questions/index.ts";
 
 export function generateStaticParams() {
@@ -22,12 +22,17 @@ export default async function LessonsIndexPage({ params }: { params: Promise<{ c
   if (cert.status === "soon") {
     return <ComingSoon code={cert.code} text="Hiện có bài học của CCAO-F." href="/lessons/ccao-f" />;
   }
+  // Chứng chỉ đã mở nhưng chưa có bài học: báo "Sắp có" thay vì danh sách trống.
+  const lessons = lessonsFor(cert.code);
+  if (!lessons.length) {
+    return <ComingSoon code={cert.code} text={`Chưa có bài học cho ${cert.code}. Hiện có bài học của CCAO-F.`} href="/lessons/ccao-f" />;
+  }
   const qs = QUESTIONS[cert.code];
   const groups = cert.domains
     .map((d) => ({
       id: d.id,
       name: d.name.vi,
-      lessons: LESSONS.filter((l) => l.domain === d.id).map((l) => ({
+      lessons: lessons.filter((l) => l.domain === d.id).map((l) => ({
         slug: l.slug,
         title: l.title,
         summary: l.summary,

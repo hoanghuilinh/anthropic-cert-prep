@@ -35,7 +35,7 @@ export function Practice({
   const router = useRouter();
   const [lang, setLang] = useStoredState<LangMode>("lang", "bilingual");
   // Lọc theo bộ đề (lưu trên máy, dùng chung với Thi thử).
-  const [qset, setQset] = useQuestionSet();
+  const [qset, setQset] = useQuestionSet(cert.code);
   const allQuestions = useMemo(() => filterBySet(certQuestions, qset), [certQuestions, qset]);
   // Lọc theo domain qua ?domain=<id> (trang Thống kê dẫn sang đây).
   const params = useSearchParams();
@@ -127,6 +127,7 @@ export function Practice({
       <div className="flex flex-col gap-3">
         <div className="grid gap-2 *:min-w-0 sm:grid-cols-3">
           <SetPicker
+            cert={cert.code}
             questions={certQuestions}
             value={qset}
             onChange={setQset}

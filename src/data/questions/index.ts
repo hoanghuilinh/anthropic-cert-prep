@@ -10,10 +10,11 @@ import aiResponsible from "./ccao-f/ai/responsible-governance.json";
 import { CCAO_F_TEAM } from "./ccao-f/team/index.ts";
 // CCAO-F, bộ đề sưu tầm (giữ số gốc trong bộ): xem data/source/README.md
 import ccaoExtra from "./ccao-f/extra/0001-0118.json";
-import ccdvF from "./ccdv-f.json";
-import ccdvP from "./ccdv-p.json";
-import ccarF from "./ccar-f.json";
-import ccarP from "./ccar-p.json";
+// 4 chứng chỉ còn lại: chỉ có Bộ đề chính (nguồn NxSkillUp), id <mã>-0001… giữ số gốc; xem <mã>/team/index.ts
+import { CCDV_F_TEAM } from "./ccdv-f/team/index.ts";
+import { CCDV_P_TEAM } from "./ccdv-p/team/index.ts";
+import { CCAR_F_TEAM } from "./ccar-f/team/index.ts";
+import { CCAR_P_TEAM } from "./ccar-p/team/index.ts";
 
 /** Thứ tự hiển thị: câu team theo số gốc, rồi câu sưu tầm theo số gốc, rồi câu tự viết theo id. */
 const SOURCE_ORDER: Record<Question["source"], number> = { team: 0, extra: 1, ai: 2 };
@@ -27,10 +28,10 @@ const CCAO_F_AI = [aiTaskPrompting, aiOutputQuality, aiCapability, aiWorkflow, a
 
 export const QUESTIONS: Record<CertCode, Question[]> = {
   "CCAO-F": [...CCAO_F_TEAM, ...(ccaoExtra as Question[]), ...CCAO_F_AI.flat()].sort(order),
-  "CCDV-F": ccdvF as Question[],
-  "CCDV-P": ccdvP as Question[],
-  "CCAR-F": ccarF as Question[],
-  "CCAR-P": ccarP as Question[],
+  "CCDV-F": [...CCDV_F_TEAM].sort(order),
+  "CCDV-P": [...CCDV_P_TEAM].sort(order),
+  "CCAR-F": [...CCAR_F_TEAM].sort(order),
+  "CCAR-P": [...CCAR_P_TEAM].sort(order),
 };
 
 /** Mọi câu của mọi chứng chỉ theo id (id duy nhất toàn bộ dữ liệu). Dùng cho tệp tĩnh /data/q/<id>. */

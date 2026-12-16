@@ -1,5 +1,6 @@
 "use client";
 
+import type { CertCode } from "@/lib/types.ts";
 import {
   EXAM_SETS,
   QUESTION_SETS,
@@ -24,11 +25,14 @@ import {
   SelectValue,
 } from "@/components/ui/select.tsx";
 
-/** Bộ đề đang chọn, lưu trên máy và dùng chung cho Luyện tập, Thi thử, Ôn câu sai và Thống kê. */
-export function useQuestionSet() {
+/**
+ * Bộ đề đang chọn, lưu trên máy và dùng chung cho Luyện tập, Thi thử, Ôn câu sai và Thống kê.
+ * Có `cert` thì bộ đề con của chứng chỉ khác (ví dụ Maarek 1 của CCAO-F khi đang ở CCDV-F) coi như tất cả bộ đề.
+ */
+export function useQuestionSet(cert?: CertCode) {
   const [value, set] = useStoredState<QuestionSetFilter>("questionSet", "all");
   // Giá trị lạ (bộ đề đã bỏ, dữ liệu hỏng) thì coi như tất cả bộ đề.
-  return [isValidSetFilter(value) ? value : "all", set] as const;
+  return [isValidSetFilter(value, cert) ? value : "all", set] as const;
 }
 
 /**
@@ -37,6 +41,7 @@ export function useQuestionSet() {
  * `questions` là tập để đếm: ngân hàng câu (Luyện tập, Thi thử, Thống kê) hoặc các câu trong hàng ôn (Ôn câu sai).
  */
 export function SetPicker({
+  cert,
   questions,
   value,
   onChange,
@@ -44,6 +49,8 @@ export function SetPicker({
   showTarget = true,
   className,
 }: {
+  /** Chứng chỉ đang xem: chỉ hiện bộ đề con của chứng chỉ này. Bỏ trống thì hiện mọi bộ đề con. */
+  cert?: CertCode;
   questions: SetFields[];
   value: QuestionSetFilter;
   onChange: (next: QuestionSetFilter) => void;
@@ -52,7 +59,7 @@ export function SetPicker({
   className?: string;
 }) {
   const count = (id: string) => questions.filter((q) => setOf(q) === id).length;
-  const examSets = EXAM_SETS.filter((s) => QUESTION_SETS.some((p) => p.id === s.parent));
+  const examSets = EXAM_SETS.filter((s) => (!cert || s.cert === cert) && QUESTION_SETS.some((p) => p.id === s.parent));
   return (
     <Select value={value} onValueChange={(v) => onChange(v as QuestionSetFilter)}>
       <SelectTrigger className={cn("w-full min-w-0", className)} aria-label="Chọn bộ đề">
