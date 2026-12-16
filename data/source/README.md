@@ -37,3 +37,16 @@ Cấu trúc mỗi câu: `n` (số gốc 1–118, giữ làm id `ccao-f-x-001`…
 Khi chuyển sang app (`src/data/questions/ccao-f/extra/0001-0118.json`): giữ nguyên đề, đáp án và chữ tiếng Anh; `ex.vi` thành `stem.vi`; với đáp án sai, phần trước dấu ":" thành `vi`, phần sau thành `why`; đáp án đúng dùng chung `ex.why` (đáp án đúng chưa có bản dịch riêng); `note` vào `original.notes`. Domain và `lessonRef` do Claude gán. Từ khoá, mẹo nhớ, "đề hỏi gì" và bẫy được bổ sung khi làm giàu theo lô 25 câu (cùng lúc dịch đáp án đúng và tách các bước của câu sắp xếp ra `steps`). Đã làm giàu đủ 118 câu.
 
 So khớp tự động với 810 câu team: không có câu trùng (cao nhất 79% từ chung, ở câu 91 so với câu team 769, cùng chủ đề nhưng khác tình huống).
+
+## `nxskillup-exams.json`
+
+Danh sách câu của 13 đề CCAO-F trên NxSkillUp (trang Thi thử, nguồn "Đề luyện thi biên soạn"), lấy ngày 2026-12-16 bằng `scripts/nxskillup/capture-console.js` (dán vào Console của Brave khi đã đăng nhập; cách dùng ghi ở đầu file). Mỗi đề: `{ code, title, capturedAt, questions: [đề bài tiếng Anh], options: [[đáp án, ...], ...] }`, đúng thứ tự câu trong đề.
+
+| Đề | Mã | Số câu |
+|---|---|---|
+| Practice Exam 1–6, Stephane Maarek (Udemy) | `ccao-f-udemy-stephane-maarek-01` … `-06` | 70 mỗi đề |
+| Practice Exam 1–3, Frank Kane (Udemy) | `ccao-f-udemy-frank-kane-01` … `-03` | 60 mỗi đề |
+| Practice Exam 4–6, Frank Kane (Udemy) | `ccao-f-udemy-frank-kane-04` … `-06` | 70 mỗi đề |
+| Practice Exam 01, Matthew Purcell (LinkedIn) | `claude-ccao-f-practice-01` | 60 |
+
+So khớp với `ccao-f-810.json` bằng `node scripts/nxskillup/match-exams.mjs`: ghi `src/data/examSets.json` (các bộ đề con Maarek 1 … Purcell 1 trong app) và báo cáo `docs/nxskillup-match.md`. Kết quả 2026-12-16: 599/810 câu thuộc một đề (không câu nào ở hai đề); câu 61–70 của các đề Maarek và cả ba đề Kane 4–6 không có trong bộ 810; 211 câu của bộ 810 không thuộc đề nào hiện có trên NxSkillUp. 60 câu Purcell cũng nằm trong bộ 810 (trước đây ghi là bộ 810 chỉ gồm đề Maarek và Kane).
