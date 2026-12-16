@@ -146,6 +146,10 @@ export const TRAP_TAGS = {
   "identity-from-model": "Lấy danh tính hay quyền từ giá trị model điền vào thay vì từ lớp xác thực",
   "secret-in-context": "Đưa credential vào prompt, context hay chỗ model đọc được",
   "untrusted-in-instructions": "Đặt nội dung không tin cậy vào chỗ dành cho chỉ dẫn (system prompt) thay vì tách thành dữ liệu",
+  "overfit-eval": "Đánh giá trên chính dữ liệu đã dùng để chỉnh, chỉ chạy một lần, hoặc code viết cứng để qua test",
+  "blocklist-filter": "Chặn bằng danh sách mẫu hay tên lệnh (dễ lách) thay vì cách ly ở tầng thực thi (sandbox, quyền)",
+  "wrong-runtime": "Nhầm nơi chạy hay transport (stdio với máy chủ từ xa, phiên local với cloud, hệ cũ chạy song song mãi)",
+  "network-not-identity": "Dùng tường lửa hay danh sách IP thay cho xác thực; credential gắn với một người thay vì service account",
 } as const;
 
 export type TrapTag = keyof typeof TRAP_TAGS;
