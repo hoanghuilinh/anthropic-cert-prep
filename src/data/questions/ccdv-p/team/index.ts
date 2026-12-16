@@ -2,9 +2,10 @@ import type { Question } from "@/lib/types.ts";
 import batch0001 from "./0001-0050.json";
 import batch0051 from "./0051-0100.json";
 import batch0101 from "./0101-0150.json";
+import batch0151 from "./0151-0200.json";
 // Bộ đề chính CCDV-P (nguồn NxSkillUp, data/source/ccdv-p-nxskillup.json): các lô câu team đã làm giàu, id ccdv-p-0001… giữ số gốc.
 // Thêm một dòng import cho mỗi lô mới rồi thêm vào mảng BATCHES (npm run enrich:prepare -- --cert ccdv-p <từ> <đến> in sẵn dòng cần thêm).
 
-const BATCHES: unknown[][] = [batch0001, batch0051, batch0101];
+const BATCHES: unknown[][] = [batch0001, batch0051, batch0101, batch0151];
 
 export const CCDV_P_TEAM = BATCHES.flat() as Question[];
