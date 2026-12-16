@@ -163,6 +163,8 @@ export const TRAP_TAGS = {
   "self-selected-sample": "Đo chất lượng trên mẫu tự chọn (phản hồi người dùng tự gửi, ca nổi bật) thay vì mẫu ngẫu nhiên hay theo nhóm",
   "harness-truncation": "Đổ lỗi cho model hay tool trong khi chính harness đã cắt, đổi hay tính sai những gì model nhận được",
   "floating-version": "Dùng alias hay bản mới nhất ở chỗ cần ghim phiên bản (model, agent, schema, judge)",
+  "aggregate-hides-cohort": "Nhìn chỉ số gộp (tổng, trung bình, số đếm) nên không thấy nhóm nhỏ hay nhóm hiếm đang lỗi; cần tỷ lệ theo từng nhóm",
+  "summary-loses-state": "Dựa vào compaction hay bản tóm tắt để giữ dữ kiện quan trọng thay vì lưu ra bản ghi lâu dài",
 } as const;
 
 export type TrapTag = keyof typeof TRAP_TAGS;
