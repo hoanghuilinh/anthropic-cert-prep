@@ -66,16 +66,16 @@ Nháp: `npm run enrich:prepare -- --cert ccdv-f <từ> <đến>`.
 
 Nháp: `npm run enrich:prepare -- --cert ccdv-p <từ> <đến>`.
 
-- Đã xong: **100/840** câu (12%).
-- Các khoảng đã xong: 1–100.
-- Câu tiếp theo cần làm: **101**.
-- Theo domain: guardrails-security 20, production-integration 19, observability 13, agent-fleet 12, evaluation-engineering 12, agent-architecture 9, cost-latency 8, debugging-incidents 7.
+- Đã xong: **150/840** câu (18%).
+- Các khoảng đã xong: 1–150.
+- Câu tiếp theo cần làm: **151**.
+- Theo domain: production-integration 28, guardrails-security 24, evaluation-engineering 21, agent-fleet 20, observability 17, agent-architecture 15, cost-latency 15, debugging-incidents 10.
 
 | Khoảng | Đã xong | Trạng thái |
 |---|---|---|
 | 1–50 | 50/50 | xong |
 | 51–100 | 50/50 | xong |
-| 101–150 | 0/50 |  |
+| 101–150 | 50/50 | xong |
 | 151–200 | 0/50 |  |
 | 201–250 | 0/50 |  |
 | 251–300 | 0/50 |  |
