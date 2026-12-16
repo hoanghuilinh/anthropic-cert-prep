@@ -81,3 +81,7 @@ Bộ câu chính của CCDV-P, lấy cùng cách như CCDV-F (mục trên) ngày
 ## `ccar-f-nxskillup.json`
 
 Bộ câu chính của CCAR-F, lấy cùng cách như CCDV-F ngày 2026-12-16: 907 câu sau 22 lượt (1100 câu trả lời; 9 lượt cuối không có câu mới). Kho CCAR-F trên NxSkillUp có đúng 907 câu và không có domain hay chủ đề "AI Generated", nên không có câu do AI tạo. Gồm 776 câu chọn 1 (4 đáp án), 54 câu chọn 2 với 5 đáp án và 77 câu chọn 2 với chỉ 4 đáp án (schema của app cần kiểm lại khi làm giàu). 847 câu có link, 60 câu không có link. 360 câu mở đầu bằng "SCENARIO: ... QUESTION: ..." theo các tình huống của đề thi kiến trúc.
+
+## `ccar-p-nxskillup.json`
+
+Bộ câu chính của CCAR-P, lấy cùng cách như CCDV-F ngày 2026-12-16: 1556 câu sau khoảng 39 lượt (lượt chạy bị ngắt một lần do lỗi phía NxSkillUp, chạy lại thì tiếp từ chỗ dừng). Kho CCAR-P trên NxSkillUp có 1581 câu, 7 domain đều chỉ có chủ đề "General" (không có chủ đề "AI Generated", nên không có câu do AI tạo). Còn thiếu 25 câu: các lượt cuối không ra câu mới nên dừng lại; cần thì chạy thêm sau. Gồm 1338 câu chọn 1 (4 đáp án), 172 câu chọn 2 (79 câu 4 đáp án, 93 câu 5 đáp án) và 46 câu chọn 3 (36 câu 6 đáp án, 10 câu 5 đáp án; giao diện cần nhãn "Chọn 3 đáp án" khi làm giàu tới). 1013 câu có link, 543 câu không có link. 205 câu mở đầu bằng "SCENARIO: ...".
