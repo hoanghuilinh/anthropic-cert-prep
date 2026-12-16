@@ -18,7 +18,8 @@ export type QuestionSetId = "core" | "claude" | "extra";
 export type ExamSetId =
   | "maarek-1" | "maarek-2" | "maarek-3" | "maarek-4" | "maarek-5" | "maarek-6"
   | "kane-1" | "kane-2" | "kane-3" | "kane-4" | "kane-5" | "kane-6"
-  | "purcell-1";
+  | "purcell-1"
+  | "old";
 
 /** Giá trị bộ lọc bộ đề: một bộ đề, một bộ đề con hoặc tất cả. */
 export type QuestionSetFilter = QuestionSetId | ExamSetId | "all";

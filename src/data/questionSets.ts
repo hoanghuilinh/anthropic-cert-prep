@@ -68,6 +68,17 @@ export const EXAM_SETS: ExamSet[] = Object.entries(examSetsJson as ExamSetJson)
     const ids = e.questions.map((n) => `ccao-f-${String(n).padStart(3, "0")}`);
     const [author, num] = id.split("-");
     const missing = e.total - ids.length;
+    if (id === "old") {
+      return {
+        id: "old" as const,
+        parent: "core" as const,
+        name: e.name,
+        code: e.code,
+        total: e.total,
+        ids,
+        description: `${ids.length} câu của Bộ đề chính không thuộc đề nào hiện có trên NxSkillUp (có thể là bản cũ của các đề đã được thay).`,
+      };
+    }
     return {
       id: id as ExamSetId,
       parent: "core" as const,
