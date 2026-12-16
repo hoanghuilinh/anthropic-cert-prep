@@ -138,6 +138,14 @@ export const TRAP_TAGS = {
   "wrong-scope": "Đặt cấu hình sai phạm vi (file cá nhân, ~/.claude) thay vì file dùng chung của dự án, hoặc ngược lại",
   "scope-leak": "Chia sẻ tài nguyên vượt phạm vi khách hàng hay người dùng (workspace, file, cache dùng chung)",
   "unverified-judge": "Tin tín hiệu chưa kiểm chứng: LLM judge chưa hiệu chỉnh theo nhãn người, điểm tự chấm hay độ dài văn bản",
+  "ignore-stop-reason": "Bỏ qua stop reason hay sự kiện kết thúc (coi max_tokens, pause_turn là đã xong; vỡ khi gặp sự kiện stream lạ)",
+  "fail-open": "Lớp kiểm tra cho đi tiếp khi chính nó lỗi hay hết giờ thay vì chặn lại",
+  "positional-match": "Ghép kết quả theo vị trí hay thứ tự (content[0], dòng thứ n) thay vì theo ID",
+  "assumed-shared-state": "Tưởng trạng thái tự được giữ hay chia sẻ (API nhớ lượt trước, subagent tự nhận context của agent cha)",
+  "wrong-cost-metric": "Đo chi phí theo token hay theo request thay vì theo chi phí để hoàn tất việc",
+  "identity-from-model": "Lấy danh tính hay quyền từ giá trị model điền vào thay vì từ lớp xác thực",
+  "secret-in-context": "Đưa credential vào prompt, context hay chỗ model đọc được",
+  "untrusted-in-instructions": "Đặt nội dung không tin cậy vào chỗ dành cho chỉ dẫn (system prompt) thay vì tách thành dữ liệu",
 } as const;
 
 export type TrapTag = keyof typeof TRAP_TAGS;
