@@ -58,7 +58,7 @@ export interface SkillStat extends Omit<DomainStat, "name"> {
   vi: string;
 }
 
-/** Tỷ lệ đúng theo kỹ năng (21 kỹ năng của exam guide), cùng quy ước "lần trả lời gần nhất" như domain. */
+/** Tỷ lệ đúng theo kỹ năng (các kỹ năng của exam guide), cùng quy ước "lần trả lời gần nhất" như domain. */
 export function skillStats(cert: Cert, questions: Pick<Question, "id" | "skill">[], latest: Map<string, { correct: boolean }>): SkillStat[] {
   return cert.domains.flatMap((d) =>
     (d.skills ?? []).map((k) => {

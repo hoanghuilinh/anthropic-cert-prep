@@ -269,7 +269,7 @@ export function Exam({ cert, questions }: { cert: Cert; questions: QuestionMeta[
             tính điểm. Bạn không biết câu nào không tính cho tới khi nộp bài, nên hãy làm hết mọi câu. Đề đầy đủ không
             có câu sắp xếp thứ tự (đề thật chỉ có trắc nghiệm theo tình huống).
           </li>
-          <li>Câu hỏi chọn ngẫu nhiên, chia theo tỷ lệ 6 domain trong exam guide chính thức; thứ tự đáp án cũng được xáo.</li>
+          <li>Câu hỏi chọn ngẫu nhiên, chia theo tỷ lệ {cert.domains.length} domain trong exam guide chính thức; thứ tự đáp án cũng được xáo.</li>
           <li>
             Đề điểm yếu dồn câu vào domain bạn đang đúng ít và câu lần trước làm sai; không theo tỷ lệ domain của đề thật.
           </li>

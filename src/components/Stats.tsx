@@ -474,14 +474,14 @@ function Suggestions({ s, slug }: { s: StatsData; slug: string }) {
   );
 }
 
-/** Tỷ lệ đúng theo 21 kỹ năng của exam guide, nhóm theo domain; mỗi kỹ năng có nút luyện riêng. */
+/** Tỷ lệ đúng theo các kỹ năng của exam guide, nhóm theo domain; mỗi kỹ năng có nút luyện riêng. */
 function SkillSection({ s, cert, slug }: { s: StatsData; cert: Cert; slug: string }) {
   if (!s.skills.length) return null;
   return (
     <section className="flex flex-col gap-3">
       <SectionTitle>Tỷ lệ đúng theo kỹ năng</SectionTitle>
       <p className="m-0 text-xs text-muted-foreground">
-        Exam guide chia 6 domain thành {s.skills.length} kỹ năng. Kỹ năng dưới 70% là chỗ nên luyện thêm, kể cả khi cả domain đã đạt.
+        Exam guide chia {cert.domains.length} domain thành {s.skills.length} kỹ năng. Kỹ năng dưới 70% là chỗ nên luyện thêm, kể cả khi cả domain đã đạt.
       </p>
       {cert.domains.map((d, i) => {
         const rows = s.skills.filter((k) => k.domain === d.id);
