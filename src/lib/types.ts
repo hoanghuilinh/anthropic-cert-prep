@@ -156,6 +156,8 @@ export const TRAP_TAGS = {
   "oversized-tool-result": "Trả nguyên khối dữ liệu lớn từ tool vào context thay vì lọc, tóm tắt hay phân trang",
   "wrong-eval-metric": "Chọn chỉ số đánh giá không khớp mục tiêu (pass@k khi cần pass^k, chấm theo lời agent tự báo thay vì trạng thái cuối)",
   "limit-scope-misread": "Hiểu sai phạm vi của giới hạn: rate limit, mức trần chi tiêu tính cho cả tổ chức chứ không riêng workspace hay key",
+  "hook-misfit": "Chọn sai sự kiện hay matcher của hook (PostToolUse khi cần chặn trước, Stop với SubagentStop, matcher không khớp tên tool, hook async tưởng chặn được)",
+  "permission-mode-misread": "Hiểu sai cơ chế quyền: allowedTools, disallowedTools, allowed-tools, chế độ dontAsk hay acceptEdits làm gì và không làm gì",
 } as const;
 
 export type TrapTag = keyof typeof TRAP_TAGS;
