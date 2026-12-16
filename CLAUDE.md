@@ -13,6 +13,8 @@ Website miễn phí giúp người Việt luyện thi các chứng chỉ Claude 
 
 Người dùng là người Việt (Linh). **Luôn trả lời bằng tiếng Việt**, giọng tự nhiên, giữ thuật ngữ tiếng Anh (Project, Skill, prompt, connector...). Tóm tắt ngắn sau mỗi lượt: đã làm gì, commit nào, đã push chưa, có gì cần người dùng quyết định.
 
+Linh dùng trình duyệt **Brave**, không dùng Google Chrome: hướng dẫn thao tác trên trình duyệt (DevTools, Console, lưu trang, tiện ích) viết cho Brave; không giả định có Claude in Chrome.
+
 Linh làm chính trên **phiên Claude Code cloud** (từ 2026-12-13, để mọi máy thấy cùng một hội thoại); việc đi theo nhánh `claude/...` và PR vào `main` như mục "Commit và push". Khi sửa trực tiếp trên máy (máy công ty, máy nhà): `git pull` trước khi làm, commit và push khi xong từng phần.
 
 ## Stack
