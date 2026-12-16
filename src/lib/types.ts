@@ -153,6 +153,9 @@ export const TRAP_TAGS = {
   "cache-prefix-break": "Đổi phần đầu prompt hay tham số (system, tools, tool_choice) làm mất cache của toàn bộ phần sau",
   "context-not-supplied": "Dùng chỉ dẫn trong prompt để bù cho dữ liệu mà ứng dụng chưa đưa vào request",
   "fabricate-on-failure": "Khi tool hay bước trước lỗi thì trả rỗng hay dữ liệu đoán thay vì báo lỗi rõ ràng",
+  "oversized-tool-result": "Trả nguyên khối dữ liệu lớn từ tool vào context thay vì lọc, tóm tắt hay phân trang",
+  "wrong-eval-metric": "Chọn chỉ số đánh giá không khớp mục tiêu (pass@k khi cần pass^k, chấm theo lời agent tự báo thay vì trạng thái cuối)",
+  "limit-scope-misread": "Hiểu sai phạm vi của giới hạn: rate limit, mức trần chi tiêu tính cho cả tổ chức chứ không riêng workspace hay key",
 } as const;
 
 export type TrapTag = keyof typeof TRAP_TAGS;
