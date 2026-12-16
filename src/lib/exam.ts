@@ -1,24 +1,57 @@
-import type { Cert, Domain, OptionKey, Question, QuestionSetFilter, TrapTag } from "./types.ts";
+import type { Cert, CertCode, Domain, OptionKey, Question, QuestionSetFilter, TrapTag } from "./types.ts";
 
 /** Trường cần để chấm điểm (đủ với cả Question lẫn QuestionMeta). */
 export type Scorable = Pick<Question, "id" | "domain" | "answer" | "trapTags">;
 
+/** Định dạng đề thật của một chứng chỉ: số câu, thời gian, số câu thử nghiệm không tính điểm. */
+export interface ExamFormat {
+  count: number;
+  minutes: number;
+  unscored: number;
+}
+
 /**
- * Cấu hình Thi thử theo đề thật CCAO-F (exam guide v1.1, áp dụng từ 7/12/2026):
- * 70 câu trong 120 phút, 60 câu tính điểm và 10 câu thử nghiệm không tính điểm,
- * thí sinh không biết câu nào không tính. Đề đầy đủ mô phỏng đúng như vậy.
- * Đề ngắn giữ cùng nhịp (khoảng 1,7 phút mỗi câu), không có câu thử nghiệm.
- * Đổi định dạng đề thì sửa ở đây và ghi nguồn vào docs/HANDOFF.md.
+ * Định dạng đề thật theo exam guide của từng chứng chỉ (tóm tắt ở docs/exam-guide-<mã>.md, src/data/examInfo.ts).
+ * - CCAO-F v1.1 (từ 7/12/2026), CCDV-F v1.1, CCDV-P v1.0, CCAR-P v1.1: 70 câu trong 120 phút, 60 câu tính điểm
+ *   và 10 câu thử nghiệm không tính điểm, thí sinh không biết câu nào không tính.
+ * - CCAR-F v1.2: 60 câu trong 120 phút, exam guide không nhắc câu không tính điểm; đề thật gom câu theo
+ *   4 trên 6 tình huống (app chưa mô phỏng, chia theo tỷ lệ domain).
+ * Đề đầy đủ mô phỏng đúng định dạng này. Đổi định dạng đề thì sửa ở đây và ghi nguồn vào docs/HANDOFF.md.
  */
-export const EXAM_PRESETS = [
-  { id: "short", label: "Đề ngắn", count: 20, minutes: 35, unscored: 0 },
-  { id: "full", label: "Đề đầy đủ", count: 70, minutes: 120, unscored: 10 },
-  /** Dồn câu vào domain đang yếu và câu từng sai (không phải định dạng đề thật). */
-  { id: "weak", label: "Đề điểm yếu", count: 20, minutes: 35, unscored: 0 },
-] as const;
+export const EXAM_FORMATS: Record<CertCode, ExamFormat> = {
+  "CCAO-F": { count: 70, minutes: 120, unscored: 10 },
+  "CCDV-F": { count: 70, minutes: 120, unscored: 10 },
+  "CCDV-P": { count: 70, minutes: 120, unscored: 10 },
+  "CCAR-F": { count: 60, minutes: 120, unscored: 0 },
+  "CCAR-P": { count: 70, minutes: 120, unscored: 10 },
+};
+
+export type ExamPresetId = "short" | "full" | "weak";
+export interface ExamPreset extends ExamFormat {
+  id: ExamPresetId;
+  label: string;
+}
+
+export const PRESET_LABELS: Record<ExamPresetId, string> = { short: "Đề ngắn", full: "Đề đầy đủ", weak: "Đề điểm yếu" };
+/** Số câu của Đề ngắn và Đề điểm yếu. */
+const SHORT_COUNT = 20;
+
+/**
+ * Ba đề của Thi thử cho một chứng chỉ. Đề đầy đủ theo EXAM_FORMATS. Đề ngắn và Đề điểm yếu 20 câu, không có
+ * câu thử nghiệm, giữ cùng nhịp với đề thật, làm tròn lên bội 5 phút (CCAO-F 1,7 phút mỗi câu: 35 phút;
+ * CCAR-F 2 phút mỗi câu: 40 phút). Đề điểm yếu dồn câu vào domain đang yếu và câu từng sai (không phải định dạng đề thật).
+ */
+export function examPresets(code: CertCode): ExamPreset[] {
+  const full = EXAM_FORMATS[code];
+  const shortMinutes = Math.ceil((SHORT_COUNT * full.minutes) / full.count / 5) * 5;
+  return [
+    { id: "short", label: PRESET_LABELS.short, count: SHORT_COUNT, minutes: shortMinutes, unscored: 0 },
+    { id: "full", label: PRESET_LABELS.full, ...full },
+    { id: "weak", label: PRESET_LABELS.weak, count: SHORT_COUNT, minutes: shortMinutes, unscored: 0 },
+  ];
+}
 /** Số câu đã làm tối thiểu để chọn Đề điểm yếu. */
 export const WEAK_MIN_ANSWERED = 20;
-export type ExamPresetId = (typeof EXAM_PRESETS)[number]["id"];
 export const DEFAULT_PRESET: ExamPresetId = "full";
 /**
  * Mốc đạt tham khảo. Đề thật chấm theo thang 100–1000, đạt từ 720 điểm (điểm quy đổi,

@@ -84,9 +84,9 @@ So với v1.0 (7/2026): v1.0 cũng có 60 câu, 4 trên 6 tình huống, 120 ph�
 
 ## Trong app
 
-Định dạng CCAR-F **khác CCAO-F**, preset trong `src/lib/exam.ts` (đang cố định 70 câu, 120 phút, 10 câu không tính điểm) không dùng thẳng được:
+Định dạng CCAR-F **khác CCAO-F**:
 
-- Đề đầy đủ phải là 60 câu, 120 phút, không có câu không tính điểm (`unscored: 0`). Nhịp khoảng 2 phút mỗi câu (khác 1,7 phút của CCAO-F), nên Đề ngắn cũng cần tính lại thời gian.
+- Đã cấu hình (`EXAM_FORMATS` trong `src/lib/exam.ts`): Đề đầy đủ 60 câu, 120 phút, không có câu không tính điểm (`unscored: 0`). Đề ngắn và Đề điểm yếu 20 câu giữ nhịp 2 phút mỗi câu, làm tròn lên 40 phút (CCAO-F 35 phút).
 - Đề thật gom câu theo tình huống (4 trên 6). Muốn mô phỏng sát thì câu cần thêm trường tình huống (ví dụ `scenario`) và Thi thử chọn 4 tình huống rồi lấy câu trong đó; chia câu theo tỷ lệ domain chỉ là xấp xỉ. Guide không nói mỗi tình huống bao nhiêu câu.
 - Đơn vị kỹ năng là task statement (30), nhiều hơn CCAO-F (21).
 - Chưa có ngân hàng câu. Exam guide không gắn câu nào vào domain hay task statement, nên phân loại vẫn là của app.

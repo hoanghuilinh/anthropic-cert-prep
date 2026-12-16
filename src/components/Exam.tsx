@@ -5,11 +5,12 @@ import { useCallback, useEffect, useId, useMemo, useRef, useState } from "react"
 import { Check, ChevronDown, ChevronLeft, ChevronRight, FileText, Flag, Timer, X } from "lucide-react";
 import {
   DEFAULT_PRESET,
-  EXAM_PRESETS,
+  EXAM_FORMATS,
   PASS_PERCENT,
   SCALE_PASS,
   WEAK_MIN_ANSWERED,
   estimateScaled,
+  examPresets,
   formatClock,
   isCorrect,
   pickQuestions,
@@ -17,6 +18,7 @@ import {
   scoreExam,
   shuffle,
   weakPlan,
+  type ExamPreset,
   type ExamPresetId,
   type ExamRecord,
   type ExamSession,
@@ -27,6 +29,8 @@ import { loadQuestions, useQuestions } from "@/lib/questionLoader.ts";
 import { TRAP_TAGS, type Cert, type OptionKey, type Question, type QuestionMeta } from "@/lib/types.ts";
 import { cn } from "@/lib/utils.ts";
 import { certSlug } from "@/data/certs.ts";
+import { EXAM_INFO } from "@/data/examInfo.ts";
+import { hasGlossary } from "@/data/glossary.ts";
 import { filterBySet } from "@/data/questionSets.ts";
 import {
   AlertDialog,
@@ -63,6 +67,10 @@ export function Exam({ cert, questions }: { cert: Cert; questions: QuestionMeta[
   const [phase, setPhase] = useState<Phase>("loading");
   const [session, setSession] = useState<ExamSession | null>(null);
   const [preset, setPreset] = useState<ExamPresetId>(DEFAULT_PRESET);
+  // Định dạng đề theo chứng chỉ (src/lib/exam.ts): CCAO-F 70 câu, 10 không tính điểm; CCAR-F 60 câu, không có câu thử nghiệm.
+  const presets = useMemo(() => examPresets(cert.code), [cert.code]);
+  const format = EXAM_FORMATS[cert.code];
+  const guideEffective = EXAM_INFO[cert.code]?.guide.effective;
   const allHistory = useStoredValue<ExamRecord[]>("exam:history", NO_HISTORY);
   const history = useMemo(() => allHistory.filter((r) => r.cert === cert.code), [allHistory, cert.code]);
   const [lang, setLang] = useStoredState<LangMode>("lang", "bilingual");
@@ -72,7 +80,7 @@ export function Exam({ cert, questions }: { cert: Cert; questions: QuestionMeta[
 
   const byId = useMemo(() => new Map(questions.map((q) => [q.id, q])), [questions]);
   // Bộ đề chỉ quyết định nguồn chọn câu; chấm điểm và bài làm dở dùng toàn bộ câu của chứng chỉ.
-  const [qset, setQset] = useQuestionSet();
+  const [qset, setQset] = useQuestionSet(cert.code);
   const pool = useMemo(() => filterBySet(questions, qset), [questions, qset]);
   // Lần trả lời gần nhất của từng câu (cho Đề điểm yếu).
   const attempts = useStoredValue<Attempt[]>("attempts", NO_ATTEMPTS);
@@ -111,7 +119,7 @@ export function Exam({ cert, questions }: { cert: Cert; questions: QuestionMeta[
   );
 
   const start = async () => {
-    const p = EXAM_PRESETS.find((x) => x.id === preset)!;
+    const p = presets.find((x) => x.id === preset)!;
     // Đề thật chỉ có trắc nghiệm theo tình huống: Đề đầy đủ và chế độ Như thi thật bỏ câu sắp xếp thứ tự.
     const base = strict || p.id === "full" ? pool.filter((q) => !q.ordering) : pool;
     let picked: QuestionMeta[];
@@ -253,7 +261,7 @@ export function Exam({ cert, questions }: { cert: Cert; questions: QuestionMeta[
       <section className="flex flex-col gap-3">
         <SectionTitle>Bộ đề và ngôn ngữ</SectionTitle>
         <div className="grid gap-2 *:min-w-0 sm:grid-cols-2">
-          <SetPicker questions={questions} value={qset} onChange={setQset} />
+          <SetPicker cert={cert.code} questions={questions} value={qset} onChange={setQset} />
           <LangToggle value={lang} onChange={setLang} className="sm:w-full" />
         </div>
         <SetNote value={qset} />
@@ -261,13 +269,16 @@ export function Exam({ cert, questions }: { cert: Cert; questions: QuestionMeta[
 
       <section className="flex flex-col gap-3">
         <SectionTitle>Chọn đề</SectionTitle>
-        <PresetPicker value={preset} onChange={setPreset} poolSize={pool.length} weakReady={weakReady} />
+        <PresetPicker presets={presets} value={preset} onChange={setPreset} poolSize={pool.length} weakReady={weakReady} />
         <StrictToggle value={strict} onChange={setStrict} />
         <ul className="m-0 flex list-disc flex-col gap-1 pl-5 text-sm text-muted-foreground">
           <li>
-            Đề đầy đủ giống đề thật CCAO-F (từ 7/12/2026): 70 câu trong 120 phút, trong đó 10 câu thử nghiệm không
-            tính điểm. Bạn không biết câu nào không tính cho tới khi nộp bài, nên hãy làm hết mọi câu. Đề đầy đủ không
-            có câu sắp xếp thứ tự (đề thật chỉ có trắc nghiệm theo tình huống).
+            Đề đầy đủ giống đề thật {cert.code}
+            {guideEffective ? ` (từ ${guideEffective})` : ""}: {format.count} câu trong {format.minutes} phút
+            {format.unscored > 0
+              ? `, trong đó ${format.unscored} câu thử nghiệm không tính điểm. Bạn không biết câu nào không tính cho tới khi nộp bài, nên hãy làm hết mọi câu.`
+              : "."}{" "}
+            Đề đầy đủ không có câu sắp xếp thứ tự (đề thật chỉ có trắc nghiệm theo tình huống).
           </li>
           <li>Câu hỏi chọn ngẫu nhiên, chia theo tỷ lệ {cert.domains.length} domain trong exam guide chính thức; thứ tự đáp án cũng được xáo.</li>
           <li>
@@ -332,11 +343,13 @@ export function Exam({ cert, questions }: { cert: Cert; questions: QuestionMeta[
 
 /** Chọn đề ngắn / đầy đủ / điểm yếu: RadioGroup dạng card. */
 function PresetPicker({
+  presets,
   value,
   onChange,
   poolSize,
   weakReady,
 }: {
+  presets: ExamPreset[];
   value: ExamPresetId;
   onChange: (id: ExamPresetId) => void;
   poolSize: number;
@@ -350,7 +363,7 @@ function PresetPicker({
       onValueChange={(v) => onChange(v as ExamPresetId)}
       className="grid gap-3 sm:grid-cols-3"
     >
-      {EXAM_PRESETS.map((p) => {
+      {presets.map((p) => {
         const on = value === p.id;
         const disabled = p.id === "weak" && !weakReady;
         return (
@@ -525,7 +538,7 @@ function Running({
           )
         }
       >
-        <OptionText option={o} lang={lang} glossary={!strict} />
+        <OptionText option={o} lang={lang} glossary={!strict && hasGlossary(q.cert)} />
       </OptionCard>
     );
   });

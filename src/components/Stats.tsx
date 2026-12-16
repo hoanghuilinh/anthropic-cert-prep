@@ -5,7 +5,7 @@ import { useEffect, useMemo, useState } from "react";
 import { Bar, BarChart, CartesianGrid, LabelList, Line, LineChart, ReferenceLine, XAxis, YAxis } from "recharts";
 import { ChevronRight } from "lucide-react";
 import type { ExamRecord } from "@/lib/exam.ts";
-import { EXAM_PRESETS } from "@/lib/exam.ts";
+import { PRESET_LABELS } from "@/lib/exam.ts";
 import { readJSON } from "@/lib/kv.ts";
 import { useNow } from "@/lib/storage.ts";
 import { STAGES, backfillFromAttempts, getItems, onReviewChange, type ReviewItem } from "@/lib/review.ts";
@@ -76,7 +76,7 @@ export function Stats({ cert, questions }: { cert: Cert; questions: QuestionMeta
   }, [slug]);
 
   // Bộ đề (dùng chung với Luyện tập, Thi thử, Ôn câu sai): thống kê chỉ tính các câu và lần thi của bộ đang chọn.
-  const [qset, setQset] = useQuestionSet();
+  const [qset, setQset] = useQuestionSet(cert.code);
   const pool = useMemo(() => filterBySet(questions, qset), [questions, qset]);
   const s = useMemo(() => {
     if (!data) return null;
@@ -95,7 +95,7 @@ export function Stats({ cert, questions }: { cert: Cert; questions: QuestionMeta
   const setBar = (
     <div className="flex flex-col gap-2">
       <div className="grid gap-2 *:min-w-0 sm:grid-cols-2">
-        <SetPicker questions={questions} value={qset} onChange={setQset} />
+        <SetPicker cert={cert.code} questions={questions} value={qset} onChange={setQset} />
       </div>
       <SetNote value={qset} />
     </div>
@@ -322,7 +322,7 @@ export function Stats({ cert, questions }: { cert: Cert; questions: QuestionMeta
                         {new Date(e.at).toLocaleString("vi-VN", { dateStyle: "short", timeStyle: "short" })}
                       </td>
                       <td className="px-4 py-2">
-                        {EXAM_PRESETS.find((p) => p.id === e.preset)?.label ?? e.preset}
+                        {PRESET_LABELS[e.preset] ?? e.preset}
                         {qset === "all" && <span className="text-xs text-muted-foreground"> · {setName(e.set)}</span>}
                       </td>
                       <td className="px-4 py-2 text-right">

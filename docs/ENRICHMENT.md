@@ -34,6 +34,17 @@ Nếu một lô dở dang cuối buổi: có thể commit file nháp trong `data
 
 Lô mẫu chuẩn: `src/data/questions/ccao-f/team/0001-0020.json`.
 
+## 4 chứng chỉ còn lại (CCDV-F, CCDV-P, CCAR-F, CCAR-P)
+
+Cùng quy trình và chuẩn như trên, khác ở các điểm sau:
+
+- **Nháp:** `npm run enrich:prepare -- --cert ccdv-f 1 25` đọc `data/source/ccdv-f-nxskillup.json` và tạo `data/drafts/ccdv-f/0001-0025.json` (id `ccdv-f-0001`…, xem `docs/NUMBERING.md`). Xong thì chuyển sang `src/data/questions/ccdv-f/team/0001-0025.json`, thêm dòng import vào `ccdv-f/team/index.ts` và thêm vào mảng `BATCHES`. Tiến độ: mục của chứng chỉ trong `docs/ENRICHMENT-PROGRESS.md` (`npm run enrich:progress` tự thêm mục cho mỗi chứng chỉ có file nguồn).
+- **Giải thích gốc là Markdown** (in đậm, link, `code`): giữ nguyên trong `original.explanationEn`, chỉ sửa lỗi hiển thị rõ ràng và ghi vào `original.notes`. `sources` điền sẵn từ `links`.
+- **`domain` và `skill`:** nháp ghi `TODO (?; chọn một trong: ...)` vì NxSkillUp không gắn domain. Chọn domain và kỹ năng của chính chứng chỉ trong `src/data/certs.ts` (tên, tỷ lệ, mô tả kỹ năng ở `docs/exam-guide-<mã>.md`). Validator chặn domain, kỹ năng không thuộc chứng chỉ.
+- **`lessonRef`:** chứng chỉ chưa có bài học thì để `""` (nháp đã để sẵn); validator chỉ bắt buộc khi chứng chỉ đã có bài học, và chặn lessonRef trỏ tới bài của chứng chỉ khác. Câu không có lessonRef thì app ẩn nút "Học lại bài".
+- **Câu 6 đáp án, chọn 3 hoặc 4:** giữ đủ đáp án A–F và đáp án đúng như bản gốc (CCDV-F có 4 câu: 161, 267, 408, 672). `why` cho mọi đáp án như thường. `keywords`: câu chọn 1 có 1 cặp, câu chọn từ 2 đáp án trở lên có 2 cặp trỏ tới hai đáp án đúng khác nhau (không cần đủ mọi đáp án đúng); nháp đã tạo sẵn số cặp.
+- `trapTags` vẫn lấy từ `TRAP_TAGS` (danh sách hiện viết theo CCAO-F; thiếu kiểu bẫy hợp với câu lập trình viên thì đề xuất thêm vào `src/lib/types.ts`).
+
 ## Lưu ý kích thước
 
 Mỗi câu đã làm giàu khoảng 6 KB (có cả giải thích gốc). Vì vậy các trang Luyện tập, Thi thử, Ôn câu sai và Thống kê không nhận nội dung câu qua props: trang chỉ nhận danh mục nhẹ `QUESTION_META` (id, bộ đề, domain, đáp án, bài học, kiểu bẫy, đầu đề rút gọn), còn nội dung đầy đủ được tạo sẵn lúc build thành tệp tĩnh `/data/q/<id>` (`src/app/data/q/[id]/route.ts`) và tải khi cần qua `src/lib/questionLoader.ts` (tải trước 2 câu kế tiếp; Thi thử tải đủ đề trước khi bắt đầu tính giờ). Mỗi trang khoảng 420 KB HTML với 1228 câu (trước đây 5,7 MB). Thêm câu mới không cần sửa gì thêm; nếu thêm trường vào `QuestionMeta` thì trang sẽ nặng thêm theo số câu.

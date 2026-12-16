@@ -50,7 +50,8 @@ export interface KeywordPair {
 export interface Question {
   /**
    * Duy nhất trong toàn bộ dữ liệu (xem docs/NUMBERING.md):
-   * - Câu của team: "<cert>-<số gốc 3–4 chữ số>", ví dụ "ccao-f-001" … "ccao-f-810", câu thêm sau từ "ccao-f-811".
+   * - Câu của team: "<cert>-<số gốc>", CCAO-F 3 chữ số ("ccao-f-001" … "ccao-f-810", câu thêm sau từ "ccao-f-811"),
+   *   chứng chỉ khác 4 chữ số ("ccdv-f-0001" … "ccdv-f-1128").
    * - Câu Claude tự viết: "<cert>-ai-<3 chữ số>", ví dụ "ccao-f-ai-001".
    */
   id: string;
@@ -63,9 +64,9 @@ export interface Question {
   set?: QuestionSetId;
   /** Câu team và câu sưu tầm: thông tin bản gốc. */
   original?: {
-    /** Số thứ tự gốc (1–810, câu thêm sau từ 811). */
+    /** Số thứ tự gốc (CCAO-F 1–810, câu thêm sau từ 811; chứng chỉ khác: n trong data/source/<mã>-nxskillup.json). */
     n: number;
-    /** Giải thích gốc tiếng Anh (chữ thuần, đã sửa lỗi hiển thị nếu có). Bắt buộc với câu team. */
+    /** Giải thích gốc tiếng Anh (CCAO-F chữ thuần; nguồn NxSkillUp dạng Markdown), đã sửa lỗi hiển thị nếu có. Bắt buộc với câu team. */
     explanationEn?: string;
     /** Ghi chú các chỗ đã sửa so với dữ liệu thô. */
     notes?: string[];
@@ -93,7 +94,7 @@ export interface Question {
   tip: string;
   /** Đề hỏi gì: diễn giải ngắn yêu cầu của câu hỏi. */
   asks: string;
-  /** Slug bài học để ôn lại, ví dụ "prompt-engineering/few-shot". */
+  /** Slug bài học để ôn lại, ví dụ "prompt-engineering/few-shot". Rỗng khi chứng chỉ chưa có bài học. */
   lessonRef: string;
   /** Kiểu bẫy của các đáp án sai, khớp với TRAP_TAGS. */
   trapTags: TrapTag[];

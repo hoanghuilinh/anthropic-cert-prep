@@ -1,7 +1,7 @@
 "use client";
 
 import { useMemo } from "react";
-import { LESSONS } from "@/data/lessons/index.ts";
+import { lessonsFor } from "@/data/lessons/index.ts";
 import type { ExamRecord } from "@/lib/exam.ts";
 import { buildPlan, dailyActivity, isPlan, planKey, type PlanState } from "@/lib/plan.ts";
 import { lastResults } from "@/lib/practice.ts";
@@ -31,7 +31,7 @@ export function usePlan(cert: Cert, questions: QuestionMeta[]) {
       cert,
       slug: cert.code.toLowerCase(),
       questions,
-      lessons: LESSONS.filter((l) => cert.domains.some((d) => d.id === l.domain)),
+      lessons: lessonsFor(cert.code),
       readLessons: new Set(read),
       last: lastResults(attempts.filter((a) => ids.has(a.qid))),
       exams,

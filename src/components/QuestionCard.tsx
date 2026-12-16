@@ -16,7 +16,7 @@ import {
   X,
 } from "lucide-react";
 import { TRAP_TAGS, type Domain, type OptionKey, type Question } from "@/lib/types.ts";
-import { GLOSSARY, termsInText } from "@/data/glossary.ts";
+import { GLOSSARY, hasGlossary, termsInText } from "@/data/glossary.ts";
 import { getLesson } from "@/data/lessons/index.ts";
 import { daysAgo, type LastResult } from "@/lib/practice.ts";
 import { useNow, type LangMode } from "@/lib/storage.ts";
@@ -145,7 +145,7 @@ export function QuestionCard({
           )
         }
       >
-        <OptionText option={o} lang={lang} revealEn={checked} marks={isAnswer ? optionMarks : []} />
+        <OptionText option={o} lang={lang} revealEn={checked} marks={isAnswer ? optionMarks : []} glossary={hasGlossary(q.cert)} />
         {checked && (
           <span className="mt-1 text-sm text-muted-foreground">
             <strong className="font-medium text-foreground">{isAnswer ? "Vì sao đúng: " : "Vì sao sai: "}</strong>
@@ -330,12 +330,15 @@ export function QuestionCard({
             )}
 
             <div className="flex flex-wrap gap-2">
-              <Button variant="outline" size="sm" asChild>
-                <Link href={`/lessons/${q.cert.toLowerCase()}/${q.lessonRef}`}>
-                  <BookOpen data-icon="inline-start" aria-hidden />
-                  Học lại bài: {getLesson(q.lessonRef)?.title ?? q.lessonRef}
-                </Link>
-              </Button>
+              {/* Chứng chỉ chưa có bài học thì câu để lessonRef rỗng: không có nút học lại. */}
+              {q.lessonRef && (
+                <Button variant="outline" size="sm" asChild>
+                  <Link href={`/lessons/${q.cert.toLowerCase()}/${q.lessonRef}`}>
+                    <BookOpen data-icon="inline-start" aria-hidden />
+                    Học lại bài: {getLesson(q.lessonRef)?.title ?? q.lessonRef}
+                  </Link>
+                </Button>
+              )}
               <Button variant="ghost" size="sm" asChild>
                 <a href={reportUrl(q)} target="_blank" rel="noreferrer">
                   <Bug data-icon="inline-start" aria-hidden />
@@ -410,6 +413,8 @@ export function QuestionStem({
   glossary?: boolean;
 }) {
   const { viFirst, showEn, showVi } = langLayout(lang, revealEn);
+  // Chứng chỉ chưa có bảng thuật ngữ thì không gắn popup (thuật ngữ hiện chỉ có của CCAO-F).
+  glossary = glossary && hasGlossary(q.cert);
   const en = (
     <p className={viFirst ? STEM_TEXT.secondary : STEM_TEXT.primary} lang="en">
       <RichText text={q.stem.en} marks={marks} glossary={glossary} />
@@ -532,7 +537,7 @@ export function OptionCard({
 /** Các thuật ngữ trong bảng thuật ngữ xuất hiện ở đề và đáp án, kèm link sang trang Thuật ngữ. */
 function QuestionTerms({ q }: { q: Question }) {
   const ids = termsInText([q.stem.en, ...(q.steps ?? []).map((s) => s.en), ...q.options.map((o) => o.en)].join("\n"));
-  const terms = GLOSSARY.filter((t) => ids.has(t.id));
+  const terms = hasGlossary(q.cert) ? GLOSSARY.filter((t) => ids.has(t.id)) : [];
   if (!terms.length) return null;
   return (
     <div className="flex flex-col gap-2">

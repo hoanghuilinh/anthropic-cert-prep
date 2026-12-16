@@ -34,6 +34,7 @@ npm run validate         # kiểm tra câu hỏi, bài học (chạy tự độn
 npm run build
 npm run lint             # eslint, phải sạch; đọc localStorage qua hook trong src/lib/storage.ts
 npm run enrich:prepare -- 21 45   # tạo nháp một lô câu team
+npm run enrich:prepare -- --cert ccdv-f 1 25   # nháp lô Bộ đề chính của chứng chỉ khác
 npm run enrich:progress           # cập nhật docs/ENRICHMENT-PROGRESS.md
 npm run audit:vi                  # đo bản tiếng Việt có làm lộ đáp án qua độ dài không
 ```
@@ -58,11 +59,12 @@ npm run audit:vi                  # đo bản tiếng Việt có làm lộ đáp
 
 ## Schema câu hỏi (rút gọn, xem `src/lib/types.ts`)
 
-`id`, `source` ("team" | "ai"), `original` (chỉ câu team: `n`, `explanationEn`, `notes`), `cert`, `domain`, `type` ("single" | "multi"), `stem {en, vi}`, `steps?` (câu sắp xếp thứ tự), `options [{key, en, vi, why}]` (4–5 đáp án), `answer`, `keywords [{stem, option}]`, `tip`, `asks`, `lessonRef`, `trapTags`, `sources?`.
+`id`, `source` ("team" | "ai"), `original` (chỉ câu team: `n`, `explanationEn`, `notes`), `cert`, `domain`, `type` ("single" | "multi"), `stem {en, vi}`, `steps?` (câu sắp xếp thứ tự), `options [{key, en, vi, why}]` (4–6 đáp án), `answer`, `keywords [{stem, option}]`, `tip`, `asks`, `lessonRef`, `trapTags`, `sources?`.
 
 ## Đánh số (chi tiết: `docs/NUMBERING.md`)
 
 - Câu team: `ccao-f-001` … `ccao-f-810` đúng số gốc; câu team thêm sau từ `ccao-f-811`.
+- 4 chứng chỉ còn lại: Bộ đề chính (NxSkillUp, `source: "team"`) id 4 chữ số đúng số gốc, ví dụ `ccdv-f-0001` … `ccdv-f-1128`, ở `src/data/questions/<mã>/team/`.
 - Câu tự viết: `ccao-f-ai-001` … `ccao-f-ai-654` (300 câu ban đầu, 354 câu viết thêm theo exam guide v1.1); câu mới tiếp từ `ccao-f-ai-655`.
 - Câu sưu tầm: `ccao-f-x-001` … `ccao-f-x-118`, giữ số gốc trong bộ.
 - Không đánh số lại, không dùng lại số.

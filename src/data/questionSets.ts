@@ -1,4 +1,4 @@
-import type { ExamSetId, Question, QuestionSetFilter, QuestionSetId } from "@/lib/types.ts";
+import type { CertCode, ExamSetId, Question, QuestionSetFilter, QuestionSetId } from "@/lib/types.ts";
 import examSetsJson from "./examSets.json";
 
 export type { QuestionSetFilter };
@@ -42,6 +42,8 @@ export const QUESTION_SETS: QuestionSet[] = [
  */
 export interface ExamSet {
   id: ExamSetId;
+  /** Chứng chỉ của bộ đề con (hiện mọi bộ đề con trong examSets.json là của CCAO-F). */
+  cert: CertCode;
   /** Bộ đề chứa các câu của bộ đề con. */
   parent: QuestionSetId;
   /** Tên ngắn, ví dụ "Maarek 1". */
@@ -71,6 +73,7 @@ export const EXAM_SETS: ExamSet[] = Object.entries(examSetsJson as ExamSetJson)
     if (id === "old") {
       return {
         id: "old" as const,
+        cert: "CCAO-F" as const,
         parent: "core" as const,
         name: e.name,
         code: e.code,
@@ -81,6 +84,7 @@ export const EXAM_SETS: ExamSet[] = Object.entries(examSetsJson as ExamSetJson)
     }
     return {
       id: id as ExamSetId,
+      cert: "CCAO-F" as const,
       parent: "core" as const,
       name: e.name,
       code: e.code,
@@ -99,9 +103,14 @@ export function examSetOf(id: string): ExamSet | undefined {
   return EXAM_SET_IDS.get(id as ExamSetId);
 }
 
-/** Giá trị bộ lọc còn dùng được (bộ đề hoặc bộ đề con đang có). */
-export function isValidSetFilter(value: unknown): value is QuestionSetFilter {
-  return value === "all" || QUESTION_SETS.some((s) => s.id === value) || EXAM_SET_IDS.has(value as ExamSetId);
+/**
+ * Giá trị bộ lọc còn dùng được (bộ đề hoặc bộ đề con đang có). Có `cert` thì bộ đề con của chứng chỉ khác
+ * không hợp lệ (lựa chọn bộ đề dùng chung giữa các chứng chỉ).
+ */
+export function isValidSetFilter(value: unknown, cert?: CertCode): value is QuestionSetFilter {
+  if (value === "all" || QUESTION_SETS.some((s) => s.id === value)) return true;
+  const exam = EXAM_SET_IDS.get(value as ExamSetId);
+  return !!exam && (!cert || exam.cert === cert);
 }
 
 /** Trường cần để xếp câu vào bộ đề (đủ với cả Question lẫn QuestionMeta). */

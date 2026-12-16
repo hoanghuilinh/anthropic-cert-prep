@@ -33,7 +33,7 @@ type Outcome = { qid: string; correct: boolean; after: ReviewItem };
 export function Review({ cert, questions }: { cert: Cert; questions: QuestionMeta[] }) {
   const prefix = cert.code.toLowerCase() + "-";
   // Bộ đề (dùng chung với Luyện tập, Thi thử, Thống kê): chỉ ôn các câu thuộc bộ đang chọn.
-  const [qset, setQset] = useQuestionSet();
+  const [qset, setQset] = useQuestionSet(cert.code);
   const allById = useMemo(() => new Map(questions.map((q) => [q.id, q])), [questions]);
   const byId = useMemo(() => new Map(filterBySet(questions, qset).map((q) => [q.id, q])), [questions, qset]);
   // Toàn bộ hàng ôn của chứng chỉ; null = chưa đọc localStorage xong.
@@ -192,6 +192,7 @@ export function Review({ cert, questions }: { cert: Cert; questions: QuestionMet
       <div className="flex flex-col gap-2">
         <div className="grid gap-2 *:min-w-0 sm:grid-cols-2">
           <SetPicker
+            cert={cert.code}
             questions={(allItems ?? []).filter((x) => !x.mastered).map((x) => allById.get(x.qid)!)}
             value={qset}
             onChange={setQset}

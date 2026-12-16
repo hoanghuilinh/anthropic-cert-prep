@@ -1,12 +1,12 @@
 import type { ExamRecord } from "./exam.ts";
-import { EXAM_PRESETS, PASS_PERCENT } from "./exam.ts";
-
-/** Số câu tính điểm của Đề đầy đủ hiện tại (70 câu, 60 tính điểm). Bản ghi đề đầy đủ cũ (40 câu) không tính. */
-const FULL_SCORED = (() => {
-  const p = EXAM_PRESETS.find((x) => x.id === "full")!;
-  return p.count - p.unscored;
-})();
+import { EXAM_FORMATS, PASS_PERCENT } from "./exam.ts";
 import type { Cert } from "./types.ts";
+
+/**
+ * Số câu tính điểm của Đề đầy đủ hiện tại của chứng chỉ (CCAO-F: 70 câu, 60 tính điểm; CCAR-F: 60 câu, cả 60 tính điểm).
+ * Bản ghi đề đầy đủ cũ của CCAO-F (40 câu) không tính.
+ */
+const fullScored = (code: Cert["code"]) => EXAM_FORMATS[code].count - EXAM_FORMATS[code].unscored;
 
 /**
  * Lộ trình ôn: 4 giai đoạn, tự đánh dấu hoàn thành từ dữ liệu đã có (bài đã đọc, câu đã làm, điểm thi thử).
@@ -197,8 +197,8 @@ export function buildPlan(input: PlanInput) {
     tasks: deepTasks,
   };
 
-  // Giai đoạn 3: hai đề đầy đủ liên tiếp đạt mốc. Chỉ tính đề theo định dạng v1.1 (đủ 60 câu tính điểm).
-  const full = exams.filter((e) => e.cert === cert.code && e.preset === "full" && e.total >= FULL_SCORED).sort((a, b) => a.at - b.at);
+  // Giai đoạn 3: hai đề đầy đủ liên tiếp đạt mốc. Chỉ tính đề theo định dạng hiện tại (đủ số câu tính điểm của đề thật).
+  const full = exams.filter((e) => e.cert === cert.code && e.preset === "full" && e.total >= fullScored(cert.code)).sort((a, b) => a.at - b.at);
   const pct = (e: ExamRecord) => Math.round((e.correct / e.total) * 100);
   let streak = 0;
   for (let i = full.length - 1; i >= 0 && pct(full[i]) >= PASS_PERCENT; i--) streak++;
@@ -215,7 +215,7 @@ export function buildPlan(input: PlanInput) {
         label: "Làm một đề thi thử đầy đủ",
         detail: lastFull
           ? `Đạt liên tiếp ${Math.min(streak, EXAMS_IN_A_ROW)}/${EXAMS_IN_A_ROW} đề; xem lại câu sai sau mỗi đề`
-          : "70 câu, 120 phút như đề thật; xem lại câu sai sau khi nộp",
+          : `${EXAM_FORMATS[cert.code].count} câu, ${EXAM_FORMATS[cert.code].minutes} phút như đề thật; xem lại câu sai sau khi nộp`,
         href: `/exam/${slug}`,
         done: streak >= EXAMS_IN_A_ROW,
       },
