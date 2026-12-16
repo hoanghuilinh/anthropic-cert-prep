@@ -128,6 +128,12 @@ export const TRAP_TAGS = {
   "model-mismatch": "Model quá mạnh hoặc quá yếu so với công việc",
   "change-everything": "Sửa nhiều thứ cùng lúc thay vì một thay đổi có mục tiêu",
   "skip-governance": "Bỏ qua chính sách hoặc quy trình phê duyệt của tổ chức",
+  // Thêm 2026-12-16 cho câu lập trình viên (CCDV, CCAR).
+  "prompt-not-enforcement": "Dựa vào chỉ dẫn trong prompt ở chỗ cần cơ chế tất định (tool_choice, hook, kiểm tra trong code)",
+  "after-the-fact": "Phát hiện hoặc báo lỗi sau khi sự việc đã xảy ra thay vì chặn trước",
+  "api-misconception": "Hiểu sai cơ chế của API hay tham số (strict, cache, max_tokens, header...)",
+  "batch-for-realtime": "Dùng xử lý theo lô hoặc bất đồng bộ cho luồng cần phản hồi ngay",
+  "duplicate-source": "Chép cấu hình hoặc quy tắc thành nhiều bản thay vì giữ một nguồn",
 } as const;
 
 export type TrapTag = keyof typeof TRAP_TAGS;
