@@ -96,7 +96,8 @@ export function QuestionCard({
 
   const toggle = (key: OptionKey) => {
     if (checked) return;
-    setPicked((p) => (p.includes(key) ? p.filter((k) => k !== key) : [...p, key]));
+    // Câu chọn N (N = số đáp án đúng): chọn thêm khi đã đủ N thì bỏ lựa chọn cũ nhất, giống Thi thử.
+    setPicked((p) => (p.includes(key) ? p.filter((k) => k !== key) : [...p, key].slice(-q.answer.length)));
   };
 
   const stateOf = (key: OptionKey): OptionState => {
