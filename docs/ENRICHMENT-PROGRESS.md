@@ -95,10 +95,10 @@ Nháp: `npm run enrich:prepare -- --cert ccdv-p <từ> <đến>`.
 
 Nháp: `npm run enrich:prepare -- --cert ccar-f <từ> <đến>`.
 
-- Đã xong: **500/907** câu (55%).
-- Các khoảng đã xong: 1–500.
-- Câu tiếp theo cần làm: **501**.
-- Theo domain: agentic-architecture 133, tool-design-mcp 102, prompt-structured-output 98, claude-code-config 86, context-reliability 81.
+- Đã xong: **550/907** câu (61%).
+- Các khoảng đã xong: 1–550.
+- Câu tiếp theo cần làm: **551**.
+- Theo domain: agentic-architecture 146, tool-design-mcp 117, prompt-structured-output 105, claude-code-config 97, context-reliability 85.
 
 | Khoảng | Đã xong | Trạng thái |
 |---|---|---|
@@ -112,7 +112,7 @@ Nháp: `npm run enrich:prepare -- --cert ccar-f <từ> <đến>`.
 | 351–400 | 50/50 | xong |
 | 401–450 | 50/50 | xong |
 | 451–500 | 50/50 | xong |
-| 501–550 | 0/50 |  |
+| 501–550 | 50/50 | xong |
 | 551–600 | 0/50 |  |
 | 601–650 | 0/50 |  |
 | 651–700 | 0/50 |  |
