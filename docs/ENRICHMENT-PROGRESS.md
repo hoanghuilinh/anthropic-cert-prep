@@ -126,10 +126,10 @@ Nháp: `npm run enrich:prepare -- --cert ccar-f <từ> <đến>`.
 
 Nháp: `npm run enrich:prepare -- --cert ccar-p <từ> <đến>`.
 
-- Đã xong: **550/1556** câu (35%).
-- Các khoảng đã xong: 1–550.
-- Câu tiếp theo cần làm: **551**.
-- Theo domain: integration 128, solution-design 93, governance-risk 90, evaluation-optimization 78, models-prompting-context 78, stakeholder-lifecycle 45, developer-productivity 38.
+- Đã xong: **600/1556** câu (39%).
+- Các khoảng đã xong: 1–600.
+- Câu tiếp theo cần làm: **601**.
+- Theo domain: integration 137, solution-design 103, governance-risk 94, evaluation-optimization 87, models-prompting-context 86, stakeholder-lifecycle 53, developer-productivity 40.
 
 | Khoảng | Đã xong | Trạng thái |
 |---|---|---|
@@ -144,7 +144,7 @@ Nháp: `npm run enrich:prepare -- --cert ccar-p <từ> <đến>`.
 | 401–450 | 50/50 | xong |
 | 451–500 | 50/50 | xong |
 | 501–550 | 50/50 | xong |
-| 551–600 | 0/50 |  |
+| 551–600 | 50/50 | xong |
 | 601–650 | 0/50 |  |
 | 651–700 | 0/50 |  |
 | 701–750 | 0/50 |  |
