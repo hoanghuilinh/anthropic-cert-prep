@@ -978,7 +978,7 @@
     "trapTags": [
       "overengineering",
       "absolute-wording",
-      "plausible-but-unrelated"
+      "emotion-as-signal"
     ],
     "sources": [
       {
@@ -2484,7 +2484,7 @@
     "lessonRef": "",
     "trapTags": [
       "api-misconception",
-      "assumed-shared-state"
+      "name-shadowing"
     ],
     "sources": [
       {
@@ -3138,7 +3138,7 @@
     "trapTags": [
       "summary-loses-state",
       "prompt-not-enforcement",
-      "assumed-shared-state"
+      "stale-resumed-context"
     ],
     "sources": [
       {
@@ -3504,7 +3504,7 @@
     "trapTags": [
       "scope-leak",
       "non-effective-field",
-      "wrong-scope"
+      "name-shadowing"
     ],
     "sources": [
       {
@@ -3585,7 +3585,7 @@
     "trapTags": [
       "after-the-fact",
       "misread-constraint",
-      "partial-fix"
+      "sequential-independent-work"
     ],
     "sources": [
       {
@@ -4083,7 +4083,7 @@
     "trapTags": [
       "wrong-scope",
       "wrong-feature",
-      "partial-fix"
+      "name-shadowing"
     ],
     "sources": [
       {

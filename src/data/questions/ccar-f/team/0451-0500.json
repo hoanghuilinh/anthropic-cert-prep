@@ -205,7 +205,7 @@
     "trapTags": [
       "ai-self-check",
       "excessive-review",
-      "partial-fix"
+      "conflict-suppressed"
     ],
     "sources": [
       {
@@ -1436,7 +1436,7 @@
     "lessonRef": "",
     "trapTags": [
       "misread-constraint",
-      "partial-fix",
+      "rigid-workflow",
       "change-everything"
     ],
     "sources": [
@@ -1651,7 +1651,7 @@
     "trapTags": [
       "ai-self-check",
       "partial-fix",
-      "plausible-but-unrelated"
+      "conflict-suppressed"
     ],
     "sources": [
       {
@@ -2020,7 +2020,7 @@
     "trapTags": [
       "unverified-judge",
       "overengineering",
-      "plausible-but-unrelated"
+      "emotion-as-signal"
     ],
     "sources": [
       {
@@ -2089,7 +2089,7 @@
     "lessonRef": "",
     "trapTags": [
       "remove-human-review",
-      "after-the-fact",
+      "conflict-suppressed",
       "unverified-judge"
     ],
     "sources": [
@@ -2666,7 +2666,7 @@
     "lessonRef": "",
     "trapTags": [
       "misread-constraint",
-      "overengineering",
+      "rigid-workflow",
       "hook-misfit"
     ],
     "sources": [
@@ -2741,7 +2741,7 @@
     "trapTags": [
       "overengineering",
       "hook-misfit",
-      "plausible-but-unrelated"
+      "rigid-workflow"
     ],
     "sources": [
       {
@@ -3446,7 +3446,7 @@
     "asks": "Cách sửa mang tính cấu trúc để mỗi kết luận trong bản bàn giao có căn cứ đi kèm.",
     "lessonRef": "",
     "trapTags": [
-      "partial-fix",
+      "detached-provenance",
       "ai-self-check",
       "unverified-judge"
     ],

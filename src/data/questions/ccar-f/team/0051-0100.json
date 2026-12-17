@@ -2290,7 +2290,7 @@
     "trapTags": [
       "unverified-judge",
       "prompt-not-enforcement",
-      "partial-fix"
+      "empty-as-error"
     ],
     "sources": [
       {
@@ -2644,7 +2644,8 @@
     "lessonRef": "",
     "trapTags": [
       "partial-fix",
-      "overengineering"
+      "overengineering",
+      "rigid-workflow"
     ],
     "sources": [
       {
@@ -2856,7 +2857,8 @@
     "lessonRef": "",
     "trapTags": [
       "partial-fix",
-      "overengineering"
+      "overengineering",
+      "rigid-workflow"
     ],
     "sources": [
       {
@@ -3507,7 +3509,8 @@
     "lessonRef": "",
     "trapTags": [
       "unverified-judge",
-      "partial-fix"
+      "partial-fix",
+      "emotion-as-signal"
     ],
     "sources": [
       {

@@ -866,7 +866,7 @@
     "trapTags": [
       "summary-loses-state",
       "change-everything",
-      "assumed-shared-state"
+      "stale-resumed-context"
     ],
     "sources": [
       {
@@ -1499,7 +1499,7 @@
     "trapTags": [
       "api-misconception",
       "prompt-not-enforcement",
-      "retry-permanent-error"
+      "required-field-forces-fabrication"
     ],
     "sources": [
       {
@@ -1710,7 +1710,7 @@
     "trapTags": [
       "unverified-judge",
       "excessive-review",
-      "plausible-but-unrelated"
+      "emotion-as-signal"
     ],
     "sources": [
       {
@@ -2302,7 +2302,8 @@
     "lessonRef": "",
     "trapTags": [
       "misread-constraint",
-      "unverified-judge"
+      "unverified-judge",
+      "rigid-workflow"
     ],
     "sources": [
       {
@@ -2376,7 +2377,7 @@
     "trapTags": [
       "summary-loses-state",
       "aggregate-hides-cohort",
-      "plausible-but-unrelated"
+      "conflict-suppressed"
     ],
     "sources": [
       {
@@ -3017,7 +3018,7 @@
     "asks": "Cách giữ vị trí nguồn của từng nhận định từ bước phân tích tới báo cáo cuối.",
     "lessonRef": "",
     "trapTags": [
-      "fabricate-on-failure",
+      "detached-provenance",
       "oversized-tool-result",
       "after-the-fact"
     ],

@@ -169,6 +169,14 @@ export const TRAP_TAGS = {
   "shared-writer": "Để nhiều agent hay tiến trình song song cùng ghi một file, một bản ghi hay cùng làm một hành động ra ngoài mà không có khoá hay người ghi duy nhất",
   "rigid-workflow": "Ép chuỗi bước hay kịch bản cố định ở chỗ việc mở, cần để model tự chọn bước tiếp theo theo những gì vừa phát hiện",
   "emotion-as-signal": "Định tuyến, chuyển cấp hay phân loại theo cảm xúc, giọng điệu hay từ khoá bề mặt thay vì ý định và yêu cầu thật của người dùng",
+  // Thêm 2026-12-17 khi dọn trap tag CCAR-F.
+  "conflict-suppressed": "Gộp, lấy trung bình hay tự chọn một giá trị khi các nguồn mâu thuẫn, làm mất chỗ bất đồng thay vì giữ cả hai kèm nguồn và đánh dấu",
+  "empty-as-error": "Coi kết quả rỗng hợp lệ (không có bản ghi khớp) là lỗi: gắn isError, thử lại hay nới truy vấn thay vì trả rỗng kèm báo thành công",
+  "required-field-forces-fabrication": "Schema bắt buộc trường hay enum đóng không có lối thoát (null, other) nên ép model bịa giá trị hay chọn nhãn gần nhất khi nguồn không có",
+  "stale-resumed-context": "Tin kết quả tool cũ trong phiên resume, fork hay bản compact như thể còn đúng, trong khi file hay dữ liệu đã đổi từ lúc đọc",
+  "detached-provenance": "Tách nguồn khỏi khẳng định (danh mục cuối bài, tên nguồn trong văn tự do) hay gắn nguồn ngược sau khi viết thay vì giữ ánh xạ khẳng định với nguồn",
+  "sequential-independent-work": "Chạy tuần tự hay nối chuỗi các việc độc lập (subagent gọi nhau, xong việc này mới tới việc kia) thay vì giao song song",
+  "name-shadowing": "Không lường mục trùng tên ở phạm vi ưu tiên cao hơn (skill cá nhân, server local) che hẳn mục của nhóm thay vì chạy song song hay gộp",
 } as const;
 
 export type TrapTag = keyof typeof TRAP_TAGS;

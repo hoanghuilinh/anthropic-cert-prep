@@ -498,7 +498,7 @@
     "asks": "Hai cách xử lý đúng khi các nguồn báo số liệu mâu thuẫn.",
     "lessonRef": "",
     "trapTags": [
-      "fabricate-on-failure",
+      "conflict-suppressed",
       "absolute-wording",
       "unverified-judge"
     ],
@@ -708,7 +708,7 @@
     "lessonRef": "",
     "trapTags": [
       "excessive-review",
-      "plausible-but-unrelated",
+      "required-field-forces-fabrication",
       "fabricate-on-failure"
     ],
     "sources": [
@@ -918,7 +918,7 @@
     "trapTags": [
       "retry-permanent-error",
       "api-misconception",
-      "wrong-layer"
+      "empty-as-error"
     ],
     "sources": [
       {
@@ -1135,7 +1135,7 @@
     "trapTags": [
       "fabricate-on-failure",
       "retry-permanent-error",
-      "partial-fix"
+      "conflict-suppressed"
     ],
     "sources": [
       {
@@ -1277,7 +1277,7 @@
     "trapTags": [
       "unverified-judge",
       "non-effective-field",
-      "fabricate-on-failure"
+      "conflict-suppressed"
     ],
     "sources": [
       {
@@ -2875,7 +2875,7 @@
     "lessonRef": "",
     "trapTags": [
       "api-misconception",
-      "assumed-shared-state"
+      "name-shadowing"
     ],
     "sources": [
       {
@@ -2945,7 +2945,7 @@
     "trapTags": [
       "unverified-judge",
       "oversized-tool-result",
-      "summary-loses-state"
+      "detached-provenance"
     ],
     "sources": [
       {
@@ -3018,7 +3018,7 @@
     "asks": "Hai cách tiếp tục công việc khi file đã đổi từ session trước.",
     "lessonRef": "",
     "trapTags": [
-      "assumed-shared-state",
+      "stale-resumed-context",
       "change-everything"
     ],
     "sources": [
@@ -3091,7 +3091,7 @@
     "asks": "Cách resume session khi file đã phân tích bị thay đổi.",
     "lessonRef": "",
     "trapTags": [
-      "assumed-shared-state",
+      "stale-resumed-context",
       "summary-loses-state",
       "api-misconception"
     ],
@@ -3453,7 +3453,7 @@
     "trapTags": [
       "api-misconception",
       "prompt-not-enforcement",
-      "overengineering"
+      "stale-resumed-context"
     ],
     "sources": [
       {

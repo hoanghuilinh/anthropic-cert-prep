@@ -1611,7 +1611,7 @@
     "asks": "Thay đổi schema để Claude không bịa mã số thuế khi hoá đơn không có.",
     "lessonRef": "",
     "trapTags": [
-      "fabricate-on-failure",
+      "required-field-forces-fabrication",
       "retry-permanent-error"
     ],
     "sources": [
@@ -1966,7 +1966,7 @@
     "lessonRef": "",
     "trapTags": [
       "misread-constraint",
-      "plausible-but-unrelated"
+      "rigid-workflow"
     ],
     "sources": [
       {
@@ -2538,7 +2538,8 @@
     "lessonRef": "",
     "trapTags": [
       "api-misconception",
-      "partial-fix"
+      "partial-fix",
+      "empty-as-error"
     ],
     "sources": [
       {
@@ -2611,7 +2612,8 @@
     "lessonRef": "",
     "trapTags": [
       "prompt-not-enforcement",
-      "oversized-tool-result"
+      "oversized-tool-result",
+      "detached-provenance"
     ],
     "sources": [
       {
@@ -2679,7 +2681,7 @@
     "asks": "Cách giảm thời gian chạy khi coordinator giao các việc độc lập tuần tự.",
     "lessonRef": "",
     "trapTags": [
-      "plausible-but-unrelated",
+      "sequential-independent-work",
       "overengineering"
     ],
     "sources": [
@@ -3169,7 +3171,7 @@
     "asks": "Thay đổi giúp trích xuất được thông tin nằm ngoài mục Methods.",
     "lessonRef": "",
     "trapTags": [
-      "fabricate-on-failure",
+      "required-field-forces-fabrication",
       "retry-permanent-error"
     ],
     "sources": [

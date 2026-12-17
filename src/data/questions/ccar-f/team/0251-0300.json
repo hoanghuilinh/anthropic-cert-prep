@@ -271,7 +271,7 @@
     "asks": "Cách xử lý khi kết quả trung gian chỉ ra nguyên nhân mà kế hoạch ban đầu không xét.",
     "lessonRef": "",
     "trapTags": [
-      "misread-constraint",
+      "rigid-workflow",
       "change-everything",
       "excessive-review"
     ],
@@ -343,7 +343,7 @@
     "trapTags": [
       "non-effective-field",
       "prompt-not-enforcement",
-      "overengineering"
+      "rigid-workflow"
     ],
     "sources": [
       {
@@ -416,7 +416,7 @@
     "asks": "Hai thay đổi ở đầu vào và đầu ra của subagent để giữ nguồn cho từng nhận định.",
     "lessonRef": "",
     "trapTags": [
-      "summary-loses-state",
+      "detached-provenance",
       "prompt-not-enforcement",
       "unverified-judge"
     ],
@@ -1062,7 +1062,7 @@
     "lessonRef": "",
     "trapTags": [
       "summary-loses-state",
-      "assumed-shared-state",
+      "stale-resumed-context",
       "wrong-scope"
     ],
     "sources": [
@@ -1206,7 +1206,7 @@
     "lessonRef": "",
     "trapTags": [
       "non-effective-field",
-      "unverified-judge",
+      "emotion-as-signal",
       "wrong-layer"
     ],
     "sources": [
@@ -1568,7 +1568,7 @@
     "asks": "Cách sửa schema để model không bịa giá trị cho trường có thể vắng mặt.",
     "lessonRef": "",
     "trapTags": [
-      "fabricate-on-failure",
+      "required-field-forces-fabrication",
       "prompt-not-enforcement",
       "wrong-layer"
     ],
@@ -1641,7 +1641,7 @@
     "asks": "Thay đổi schema để Claude không bịa mã số thuế khi hoá đơn không có.",
     "lessonRef": "",
     "trapTags": [
-      "fabricate-on-failure",
+      "required-field-forces-fabrication",
       "retry-permanent-error"
     ],
     "sources": [
@@ -2685,7 +2685,7 @@
     "lessonRef": "",
     "trapTags": [
       "unverified-judge",
-      "plausible-but-unrelated",
+      "emotion-as-signal",
       "fabricate-on-failure"
     ],
     "sources": [
@@ -2970,7 +2970,7 @@
     "lessonRef": "",
     "trapTags": [
       "fabricate-on-failure",
-      "unverified-judge",
+      "empty-as-error",
       "prompt-not-enforcement"
     ],
     "sources": [
@@ -3041,7 +3041,7 @@
     "asks": "Thay đổi schema để không bịa ngày chấm dứt khi hợp đồng không có điều khoản đó.",
     "lessonRef": "",
     "trapTags": [
-      "fabricate-on-failure",
+      "required-field-forces-fabrication",
       "unverified-judge",
       "retry-permanent-error"
     ],
@@ -3347,7 +3347,7 @@
     "trapTags": [
       "summary-loses-state",
       "partial-fix",
-      "plausible-but-unrelated"
+      "conflict-suppressed"
     ],
     "sources": [
       {

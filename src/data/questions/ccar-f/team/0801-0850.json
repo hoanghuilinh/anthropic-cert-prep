@@ -348,7 +348,8 @@
     "lessonRef": "",
     "trapTags": [
       "partial-fix",
-      "excessive-review"
+      "excessive-review",
+      "sequential-independent-work"
     ],
     "sources": [
       {
@@ -852,7 +853,7 @@
     "lessonRef": "",
     "trapTags": [
       "prompt-not-enforcement",
-      "context-not-supplied",
+      "emotion-as-signal",
       "oversized-tool-result"
     ],
     "sources": [

@@ -903,7 +903,8 @@
     "lessonRef": "",
     "trapTags": [
       "partial-fix",
-      "after-the-fact"
+      "after-the-fact",
+      "detached-provenance"
     ],
     "sources": [
       {
@@ -977,7 +978,7 @@
     "trapTags": [
       "prompt-not-enforcement",
       "partial-fix",
-      "plausible-but-unrelated"
+      "empty-as-error"
     ],
     "sources": [
       {
@@ -1680,7 +1681,8 @@
     "lessonRef": "",
     "trapTags": [
       "non-effective-field",
-      "wrong-scope"
+      "wrong-scope",
+      "name-shadowing"
     ],
     "sources": [
       {

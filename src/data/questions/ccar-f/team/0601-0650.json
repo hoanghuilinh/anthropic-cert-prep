@@ -491,7 +491,7 @@
     "asks": "Cách tổng hợp các ước tính mâu thuẫn mà vẫn giữ độ bất định.",
     "lessonRef": "",
     "trapTags": [
-      "partial-fix",
+      "conflict-suppressed",
       "overengineering",
       "fabricate-on-failure"
     ],
@@ -1218,7 +1218,7 @@
     "trapTags": [
       "unverified-judge",
       "prompt-not-enforcement",
-      "after-the-fact"
+      "required-field-forces-fabrication"
     ],
     "sources": [
       {
@@ -1523,7 +1523,8 @@
     "lessonRef": "",
     "trapTags": [
       "partial-fix",
-      "oversized-tool-result"
+      "oversized-tool-result",
+      "sequential-independent-work"
     ],
     "sources": [
       {
@@ -2024,7 +2025,8 @@
     "lessonRef": "",
     "trapTags": [
       "retry-permanent-error",
-      "context-not-supplied"
+      "context-not-supplied",
+      "empty-as-error"
     ],
     "sources": [
       {
@@ -2167,7 +2169,7 @@
     "asks": "Thay đổi đầu tiên giúp Claude chọn đúng giữa hai tool search trùng tên trên hai MCP server.",
     "lessonRef": "",
     "trapTags": [
-      "overengineering",
+      "emotion-as-signal",
       "prompt-not-enforcement",
       "non-effective-field"
     ],
@@ -3409,7 +3411,7 @@
     "lessonRef": "",
     "trapTags": [
       "plausible-but-unrelated",
-      "rigid-workflow",
+      "sequential-independent-work",
       "model-mismatch"
     ],
     "sources": [
