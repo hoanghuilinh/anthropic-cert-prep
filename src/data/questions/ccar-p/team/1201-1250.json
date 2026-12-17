@@ -1669,7 +1669,7 @@
     "trapTags": [
       "identity-from-model",
       "prompt-not-enforcement",
-      "partial-fix"
+      "shared-credential"
     ],
     "sources": [
       {
@@ -1956,7 +1956,7 @@
     "trapTags": [
       "aggregate-hides-cohort",
       "remove-human-review",
-      "self-selected-sample"
+      "post-hoc-selection"
     ],
     "sources": [
       {
@@ -2889,7 +2889,7 @@
     "trapTags": [
       "after-the-fact",
       "excessive-review",
-      "partial-fix"
+      "unguarded-path"
     ],
     "sources": [
       {

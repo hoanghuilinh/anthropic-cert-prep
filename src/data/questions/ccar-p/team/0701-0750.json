@@ -366,7 +366,8 @@
     "lessonRef": "",
     "trapTags": [
       "aggregate-hides-cohort",
-      "misread-constraint"
+      "misread-constraint",
+      "raw-sensitive-logs"
     ],
     "sources": [
       {
@@ -442,7 +443,8 @@
     "lessonRef": "",
     "trapTags": [
       "misread-constraint",
-      "oversized-tool-result"
+      "oversized-tool-result",
+      "blunt-removal"
     ],
     "sources": [
       {
@@ -719,7 +721,8 @@
     "lessonRef": "",
     "trapTags": [
       "partial-fix",
-      "change-everything"
+      "change-everything",
+      "blunt-removal"
     ],
     "sources": [
       {
@@ -865,7 +868,7 @@
     "asks": "Điều chỉnh nào giảm độ trễ mỗi lượt mà vẫn giữ độ phủ bằng chứng đã được đánh giá.",
     "lessonRef": "",
     "trapTags": [
-      "partial-fix",
+      "streaming-as-speedup",
       "model-mismatch",
       "api-misconception"
     ],
@@ -1148,7 +1151,8 @@
     "lessonRef": "",
     "trapTags": [
       "misread-constraint",
-      "aggregate-hides-cohort"
+      "aggregate-hides-cohort",
+      "raw-sensitive-logs"
     ],
     "sources": [
       {

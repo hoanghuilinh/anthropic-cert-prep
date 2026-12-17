@@ -422,7 +422,7 @@
     "trapTags": [
       "overengineering",
       "partial-fix",
-      "plausible-but-unrelated"
+      "burden-on-user"
     ],
     "sources": [
       {
@@ -1737,8 +1737,8 @@
     "lessonRef": "",
     "trapTags": [
       "prompt-not-enforcement",
-      "excessive-review",
-      "skip-governance"
+      "blunt-removal",
+      "paper-control"
     ],
     "sources": [
       {
@@ -2104,7 +2104,7 @@
     "lessonRef": "",
     "trapTags": [
       "wrong-layer",
-      "plausible-but-unrelated",
+      "emphasis-over-clarity",
       "partial-fix"
     ],
     "sources": [
@@ -3606,7 +3606,7 @@
     "asks": "Chọn cách khám phá tool giảm nhiễu context khi ứng dụng có rất nhiều tool.",
     "lessonRef": "",
     "trapTags": [
-      "oversized-tool-result",
+      "tool-overload",
       "prompt-not-enforcement",
       "plausible-but-unrelated"
     ],
@@ -3679,7 +3679,7 @@
     "asks": "Ghi lại gì để tái hiện được lỗi do người dùng báo.",
     "lessonRef": "",
     "trapTags": [
-      "secret-in-context",
+      "raw-sensitive-logs",
       "aggregate-hides-cohort",
       "after-the-fact"
     ],

@@ -1471,7 +1471,7 @@
     "trapTags": [
       "prompt-not-enforcement",
       "after-the-fact",
-      "ai-self-check"
+      "unguarded-path"
     ],
     "sources": [
       {
@@ -1850,7 +1850,8 @@
     "lessonRef": "",
     "trapTags": [
       "api-misconception",
-      "misread-constraint"
+      "misread-constraint",
+      "compliance-mismatch"
     ],
     "sources": [
       {
@@ -2816,7 +2817,8 @@
     "lessonRef": "",
     "trapTags": [
       "summary-loses-state",
-      "partial-fix"
+      "partial-fix",
+      "burden-on-user"
     ],
     "sources": [
       {
@@ -3097,7 +3099,7 @@
     "lessonRef": "",
     "trapTags": [
       "prompt-not-enforcement",
-      "plausible-but-unrelated",
+      "shared-credential",
       "scope-leak"
     ],
     "sources": [

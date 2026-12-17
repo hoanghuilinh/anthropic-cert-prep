@@ -59,7 +59,7 @@
     "trapTags": [
       "partial-fix",
       "scope-leak",
-      "change-everything"
+      "blunt-removal"
     ],
     "sources": [
       {
@@ -581,7 +581,7 @@
     "trapTags": [
       "after-the-fact",
       "ai-self-check",
-      "fail-open"
+      "silence-as-consent"
     ],
     "sources": [
       {
@@ -647,7 +647,7 @@
     "trapTags": [
       "misread-constraint",
       "partial-fix",
-      "plausible-but-unrelated"
+      "burden-on-user"
     ],
     "sources": [
       {
@@ -1360,7 +1360,7 @@
     "trapTags": [
       "wrong-layer",
       "api-misconception",
-      "plausible-but-unrelated"
+      "tool-overload"
     ],
     "sources": [
       {
@@ -2478,7 +2478,7 @@
     "lessonRef": "",
     "trapTags": [
       "partial-fix",
-      "plausible-but-unrelated",
+      "unguarded-path",
       "floating-version"
     ],
     "sources": [
@@ -2695,7 +2695,7 @@
     "lessonRef": "",
     "trapTags": [
       "api-misconception",
-      "plausible-but-unrelated"
+      "compliance-mismatch"
     ],
     "sources": [
       {
@@ -2987,7 +2987,7 @@
     "asks": "Đặt guardrail ở đâu để chặn chỉ dẫn cài trong hồ sơ ứng viên.",
     "lessonRef": "",
     "trapTags": [
-      "plausible-but-unrelated",
+      "unguarded-path",
       "excessive-review",
       "partial-fix"
     ],
@@ -3207,7 +3207,8 @@
     "lessonRef": "",
     "trapTags": [
       "overengineering",
-      "outdated-practice"
+      "outdated-practice",
+      "burden-on-user"
     ],
     "sources": [
       {

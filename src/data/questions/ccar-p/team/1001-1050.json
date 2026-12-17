@@ -55,7 +55,7 @@
     "lessonRef": "",
     "trapTags": [
       "model-mismatch",
-      "partial-fix",
+      "streaming-as-speedup",
       "misread-constraint"
     ],
     "sources": [
@@ -879,7 +879,7 @@
     "trapTags": [
       "overfit-eval",
       "wrong-eval-metric",
-      "partial-fix"
+      "post-hoc-selection"
     ],
     "sources": [
       {
@@ -1020,7 +1020,7 @@
     "lessonRef": "",
     "trapTags": [
       "misread-constraint",
-      "plausible-but-unrelated",
+      "compliance-mismatch",
       "partial-fix"
     ],
     "sources": [
@@ -1520,7 +1520,7 @@
     "trapTags": [
       "fabricate-on-failure",
       "prompt-not-enforcement",
-      "scope-leak"
+      "unguarded-path"
     ],
     "sources": [
       {
@@ -2370,7 +2370,7 @@
     "trapTags": [
       "identity-from-model",
       "prompt-not-enforcement",
-      "scope-leak"
+      "shared-credential"
     ],
     "sources": [
       {
@@ -3322,7 +3322,8 @@
     "lessonRef": "",
     "trapTags": [
       "partial-fix",
-      "misread-constraint"
+      "misread-constraint",
+      "blunt-removal"
     ],
     "sources": [
       {
@@ -3526,8 +3527,8 @@
     "asks": "Cấu hình extended thinking nào giữ chất lượng cho câu hỏi khó mà vẫn đạt mục tiêu độ trễ.",
     "lessonRef": "",
     "trapTags": [
-      "partial-fix",
-      "misread-constraint",
+      "blunt-removal",
+      "streaming-as-speedup",
       "simulated-mechanism"
     ],
     "sources": [

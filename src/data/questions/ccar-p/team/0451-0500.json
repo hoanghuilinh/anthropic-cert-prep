@@ -644,7 +644,7 @@
     "trapTags": [
       "skip-governance",
       "after-the-fact",
-      "partial-fix"
+      "compliance-mismatch"
     ],
     "sources": [
       {
@@ -927,7 +927,7 @@
     "asks": "Thay đổi nào rút thời gian chờ báo cáo kiểm định về gần 25 giây mà ít rủi ro cho độ chính xác nhất.",
     "lessonRef": "",
     "trapTags": [
-      "plausible-but-unrelated",
+      "streaming-as-speedup",
       "model-mismatch",
       "partial-fix"
     ],
@@ -1374,7 +1374,7 @@
     "lessonRef": "",
     "trapTags": [
       "excessive-review",
-      "after-the-fact",
+      "silence-as-consent",
       "ai-self-check"
     ],
     "sources": [
@@ -1754,7 +1754,7 @@
     "lessonRef": "",
     "trapTags": [
       "wrong-runtime",
-      "network-not-identity",
+      "shared-credential",
       "overengineering"
     ],
     "sources": [
@@ -2652,7 +2652,7 @@
     "trapTags": [
       "partial-fix",
       "overengineering",
-      "plausible-but-unrelated"
+      "tool-overload"
     ],
     "sources": [
       {
@@ -3465,7 +3465,7 @@
     "trapTags": [
       "non-idempotent-retry",
       "prompt-not-enforcement",
-      "partial-fix"
+      "blunt-removal"
     ],
     "sources": [
       {

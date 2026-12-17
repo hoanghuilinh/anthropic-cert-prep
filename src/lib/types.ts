@@ -177,6 +177,20 @@ export const TRAP_TAGS = {
   "detached-provenance": "Tách nguồn khỏi khẳng định (danh mục cuối bài, tên nguồn trong văn tự do) hay gắn nguồn ngược sau khi viết thay vì giữ ánh xạ khẳng định với nguồn",
   "sequential-independent-work": "Chạy tuần tự hay nối chuỗi các việc độc lập (subagent gọi nhau, xong việc này mới tới việc kia) thay vì giao song song",
   "name-shadowing": "Không lường mục trùng tên ở phạm vi ưu tiên cao hơn (skill cá nhân, server local) che hẳn mục của nhóm thay vì chạy song song hay gộp",
+  // Thêm 2026-12-17 khi dọn trap tag CCAR-P.
+  "blunt-removal": "Tắt hẳn, gỡ bỏ hay xoá sạch cả một tính năng, tool, quyền hay dữ liệu để tránh rủi ro hay đạt ràng buộc, làm mất luôn khả năng mà việc cần thay vì giới hạn có mục tiêu",
+  "silence-as-consent": "Coi im lặng, không phản hồi hay hết hạn chờ là đồng ý (người duyệt không phản đối trong N ngày, người dùng không phàn nàn, không có đánh giá xấu)",
+  "unguarded-path": "Đặt kiểm soát ở chỗ việc gây hại không đi qua: sàng lọc sai nguồn input, duyệt bản nháp hay kế hoạch thay vì hành động thật, để ngỏ đường dự phòng hay credential thứ hai, hạn mức tính theo từng lần nên bị chia nhỏ",
+  "shared-credential": "Dùng một credential, token hay service account chung có quyền rộng cho mọi người dùng hay agent (kể cả khi đã cất vào vault và xoay vòng) thay vì danh tính ủy quyền theo người dùng và quyền tối thiểu",
+  "raw-sensitive-logs": "Ghi hay giữ log, trace, telemetry nguyên văn (prompt, payload, định danh, secret) chưa che, vô thời hạn hay rộng hơn nhu cầu, làm dữ liệu nhạy cảm lan sang tầng log",
+  "paper-control": "Dựa vào đào tạo, lời nhắc, điều khoản, thông báo quyền riêng tư hay xác nhận của nhà cung cấp thay cho biện pháp kiểm soát kỹ thuật có thực thi",
+  "unfounded-commitment": "Hứa mốc thời gian, SLA, con số hay tính năng với các bên liên quan khi chưa có số đo hay căn cứ (ước tính ban đầu, case study nơi khác, SLA chép từ bên khác)",
+  "emphasis-over-clarity": "Nhấn mạnh bằng chữ in hoa, CRITICAL, IMPORTANT hay lời lẽ mạnh hơn thay vì làm rõ chỉ dẫn, nêu lý do hay cách xử lý ca biên; model hiện tại còn dễ áp quá tay",
+  "streaming-as-speedup": "Dùng streaming để giảm thời gian chờ khi nút thắt nằm ở chỗ khác (thinking, tra cứu tuần tự, cần kết quả hoàn chỉnh) hay khi chỉ số phải đạt là tổng thời gian",
+  "burden-on-user": "Dồn việc kiểm chứng, sửa lỗi hay nhắc lại sang người dùng hay người bị ảnh hưởng (lời miễn trừ, bắt lặp lại, tự kiểm tra nội dung) thay vì xử lý trong hệ thống",
+  "post-hoc-selection": "Chọn chỉ số chính sau khi đã thấy kết quả, hay chỉ công bố kết quả tốt và giấu ca thất bại, làm phương án được ưa thích trông tốt hơn thực tế",
+  "tool-overload": "Nạp cả danh mục tool vào mọi request hay giao một agent mọi tool, rồi bù bằng cache, model lớn hơn hay mô tả ngắn hơn thay vì chỉ đưa tool mà việc cần",
+  "compliance-mismatch": "Dùng biện pháp trả lời một câu hỏi tuân thủ khác: ZDR (lưu bao lâu), workspace hay mã hoá (ai truy cập), nơi lưu trữ cho yêu cầu về nơi xử lý, BAA hay phạm vi tính năng",
 } as const;
 
 export type TrapTag = keyof typeof TRAP_TAGS;

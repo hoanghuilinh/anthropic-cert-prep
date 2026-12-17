@@ -67,7 +67,7 @@
     "trapTags": [
       "after-the-fact",
       "remove-human-review",
-      "partial-fix"
+      "unguarded-path"
     ],
     "sources": [
       {
@@ -141,7 +141,7 @@
     "trapTags": [
       "aggregate-hides-cohort",
       "after-the-fact",
-      "partial-fix"
+      "unfounded-commitment"
     ],
     "sources": [
       {
@@ -879,7 +879,7 @@
     "trapTags": [
       "after-the-fact",
       "self-selected-sample",
-      "misread-constraint"
+      "unfounded-commitment"
     ],
     "sources": [
       {
@@ -1540,7 +1540,7 @@
     "trapTags": [
       "summary-loses-state",
       "prompt-not-enforcement",
-      "partial-fix"
+      "blunt-removal"
     ],
     "sources": [
       {
@@ -2333,9 +2333,9 @@
     "asks": "Giữ lợi ích của thinking cho xử lý sự cố mà FAQ vẫn đạt mục tiêu độ trễ.",
     "lessonRef": "",
     "trapTags": [
-      "partial-fix",
+      "streaming-as-speedup",
       "misread-constraint",
-      "plausible-but-unrelated"
+      "blunt-removal"
     ],
     "sources": [
       {

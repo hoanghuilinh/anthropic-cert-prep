@@ -730,7 +730,7 @@
     "lessonRef": "",
     "trapTags": [
       "api-misconception",
-      "misread-constraint",
+      "compliance-mismatch",
       "wrong-runtime"
     ],
     "sources": [
@@ -960,7 +960,7 @@
     "lessonRef": "",
     "trapTags": [
       "api-misconception",
-      "misread-constraint",
+      "compliance-mismatch",
       "skip-governance"
     ],
     "sources": [
@@ -1103,7 +1103,7 @@
     "asks": "Ràng buộc nào quyết định thiết kế agent tính thuế và đánh đổi nào công ty phải chấp nhận.",
     "lessonRef": "",
     "trapTags": [
-      "misread-constraint",
+      "compliance-mismatch",
       "api-misconception",
       "wrong-runtime"
     ],
@@ -2488,7 +2488,7 @@
     "asks": "Cách điều chỉnh kỳ vọng gần như hoàn hảo của lãnh đạo sau một prototype thành công.",
     "lessonRef": "",
     "trapTags": [
-      "plausible-but-unrelated",
+      "unfounded-commitment",
       "misread-constraint"
     ],
     "sources": [
@@ -2630,7 +2630,7 @@
     "trapTags": [
       "misread-constraint",
       "after-the-fact",
-      "plausible-but-unrelated"
+      "unfounded-commitment"
     ],
     "sources": [
       {

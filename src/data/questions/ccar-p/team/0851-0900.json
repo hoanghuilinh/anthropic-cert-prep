@@ -267,7 +267,8 @@
     "lessonRef": "",
     "trapTags": [
       "misread-constraint",
-      "excessive-review"
+      "excessive-review",
+      "blunt-removal"
     ],
     "sources": [
       {
@@ -988,7 +989,7 @@
     "trapTags": [
       "identity-from-model",
       "prompt-not-enforcement",
-      "network-not-identity"
+      "shared-credential"
     ],
     "sources": [
       {
@@ -1203,7 +1204,8 @@
     "lessonRef": "",
     "trapTags": [
       "wrong-layer",
-      "model-mismatch"
+      "model-mismatch",
+      "emphasis-over-clarity"
     ],
     "sources": [
       {
@@ -1643,7 +1645,8 @@
     "lessonRef": "",
     "trapTags": [
       "prompt-not-enforcement",
-      "plausible-but-unrelated"
+      "unguarded-path",
+      "blunt-removal"
     ],
     "sources": [
       {
@@ -2001,7 +2004,7 @@
     "trapTags": [
       "prompt-not-enforcement",
       "partial-fix",
-      "plausible-but-unrelated"
+      "paper-control"
     ],
     "sources": [
       {
@@ -3030,7 +3033,8 @@
     "lessonRef": "",
     "trapTags": [
       "overengineering",
-      "after-the-fact"
+      "after-the-fact",
+      "tool-overload"
     ],
     "sources": [
       {

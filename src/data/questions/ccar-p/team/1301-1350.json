@@ -55,7 +55,8 @@
     "lessonRef": "",
     "trapTags": [
       "partial-fix",
-      "change-everything"
+      "change-everything",
+      "blunt-removal"
     ],
     "sources": [
       {
@@ -202,7 +203,7 @@
     "trapTags": [
       "untrusted-in-instructions",
       "prompt-not-enforcement",
-      "plausible-but-unrelated"
+      "burden-on-user"
     ],
     "sources": [
       {
@@ -283,7 +284,7 @@
     "trapTags": [
       "self-selected-sample",
       "wrong-eval-metric",
-      "partial-fix"
+      "silence-as-consent"
     ],
     "sources": [
       {
@@ -432,7 +433,8 @@
     "lessonRef": "",
     "trapTags": [
       "wrong-layer",
-      "context-not-supplied"
+      "context-not-supplied",
+      "burden-on-user"
     ],
     "sources": [
       {
@@ -644,7 +646,7 @@
     "asks": "Đặt điểm duyệt của người ở đâu để hết chờ 40 phút mà vẫn chặn được việc huỷ nhầm lịch chuyên khoa.",
     "lessonRef": "",
     "trapTags": [
-      "excessive-review",
+      "unverified-judge",
       "prompt-not-enforcement",
       "after-the-fact"
     ],
@@ -1129,7 +1131,7 @@
       "explanationEn": "Correct: 4 – Use a workflow pattern with ordered validations, rule gates, human approvals, and recorded transitions. Option 1 permits unauthorized changes to eligibility logic and process stages. Option 2 retrieves policies without coordinating state changes. Option 3 explains requirements but does not execute checks, approvals, or audit tracking.",
       "notes": [
         "Giải thích gốc ghi \"Correct: N\" và \"Option k\" theo số thứ tự đáp án trong đề gốc trước khi xáo, không theo chữ cái A–D trong app. Đáp án đúng đã đối chiếu theo nội dung; why viết theo nội dung từng đáp án.",
-        "Trap tag rigid-workflow gắn theo nghĩa ngược ở đây: đáp án sai B trao quyền tự quyết cho agent ở đúng chỗ việc có bước cố định. Không có tag riêng cho kiểu bẫy \"dùng agent cho việc có bước cố định\"; đã đề xuất trong báo cáo.",
+        "Đáp án sai B trao quyền tự quyết cho agent ở đúng chỗ việc có bước cố định; gắn overengineering (2026-12-17, trước đó tạm gắn rigid-workflow theo nghĩa ngược).",
         "Đề gốc không có link tài liệu; đã thêm link tài liệu chính thức: https://www.anthropic.com/engineering/building-effective-agents, https://claude.com/resources/articles/deploying-ai-from-pilot-to-production."
       ]
     },
@@ -1180,7 +1182,7 @@
     "asks": "Mẫu kiến trúc nào hợp với quy trình vay có thứ tự cố định, cổng quy tắc và audit.",
     "lessonRef": "",
     "trapTags": [
-      "rigid-workflow",
+      "overengineering",
       "remove-human-review",
       "partial-fix"
     ],
@@ -1275,7 +1277,7 @@
       "n": 1318,
       "explanationEn": "The stem describes a catalogue that is large but legitimate: every tool earns its place, yet any single request touches only a few. That rules out the usual first remedy for capability bloat, pruning dead tools, and shifts the question to **reducing the per-request tool surface** without shrinking the catalogue or weakening its interfaces. Tool definitions are input tokens like anything else: every schema and description in the request counts against the context window and the bill, and a crowded catalogue also degrades selection accuracy because the model must discriminate among many similar options on every turn.\n\nTwo mechanisms directly attack this while keeping every tool's typed contract intact. **Subagent delegation with tool restrictions** partitions the catalogue by role: each subagent runs in its own fresh context with only the tools its workflow needs, and intermediate work stays isolated from the parent conversation. **On-demand tool discovery** (the tool search capability) defers full definitions until they are needed, loading only names or lightweight references up front and expanding the relevant subset per request. Both change what the model sees per invocation rather than what the system can do overall, which is exactly the architect's lever when the catalogue itself is sound.\n\nThe distractors fail on different grounds. A larger context window absorbs the definitions but changes nothing about cost, latency, or the discrimination burden; capacity is not the problem, curation is. A single free-text *execute* tool does shrink the surface to one definition, but only by trading typed, validatable interfaces for an unstructured channel where malformed calls are harder to catch and audit, violating the requirement to preserve typed boundaries. See the [tool use overview](https://docs.anthropic.com/en/docs/agents-and-tools/tool-use/overview) for how tool definitions enter the request and drive selection, and the [tool search tool](https://docs.anthropic.com/en/docs/agents-and-tools/tool-use/tool-search-tool) documentation for on-demand tool loading.",
       "notes": [
-        "Trap tag oversized-tool-result không khớp hẳn: ở đây phần phình to là định nghĩa tool chứ không phải tool result. Không có tag riêng cho \"nạp cả danh mục tool vào mọi request\"; đã đề xuất trong báo cáo."
+        "Phần phình to là định nghĩa tool chứ không phải tool result; gắn tool-overload (thêm 2026-12-17) thay cho oversized-tool-result."
       ]
     },
     "cert": "CCAR-P",
@@ -1331,7 +1333,7 @@
     "lessonRef": "",
     "trapTags": [
       "wrong-layer",
-      "oversized-tool-result",
+      "tool-overload",
       "plausible-but-unrelated"
     ],
     "sources": [
@@ -2193,7 +2195,7 @@
     "trapTags": [
       "summary-loses-state",
       "overengineering",
-      "partial-fix"
+      "burden-on-user"
     ],
     "sources": [
       {
@@ -2704,7 +2706,7 @@
     "trapTags": [
       "identity-from-model",
       "after-the-fact",
-      "plausible-but-unrelated"
+      "shared-credential"
     ],
     "sources": [
       {
@@ -2900,7 +2902,7 @@
       "n": 1340,
       "explanationEn": "The phrase `show your work` has more than one reasonable meaning. A sentence that describes the calculation is one way to show work, and the SQL text is another. The prompt does not say which one Mirefield needs, so the model chooses differently from answer to answer. The word \"margin\" has the same problem: gross margin and net margin are both valid meanings, and the prompt names neither. This is **underspecification** (the prompt leaves out details that the task needs). The model is not ignoring an instruction. It has to guess what the prompt did not state.\n\nAnthropic's prompting guidance gives a test for this. Show the prompt to a colleague who knows little about the task. If the colleague would have to guess, Claude will also have to guess. The fix is to state the required output directly: each answer ends with the exact SQL that ran, and margin means the measure that finance chooses, unless the executive asks for another one. The reason (finance must be able to check any figure) also helps, because Claude can apply the reason to cases that the rule does not list, such as an answer that needed two queries.\n\nA good revision also does not restrict what should vary. Executives ask for single figures, trends and comparisons, and these need different lengths and layouts. A template with a three-row table and two sentences of comment makes the SQL and the margin measure consistent, but it forces an eight-quarter trend and a one-number answer into the same layout. That replaces one quality problem with another.\n\nTwo other common changes do not remove the ambiguity. Stronger wording such as CRITICAL makes the model apply an instruction more forcefully, but the instruction is still unclear. Newer models also respond strongly to the system prompt, so aggressive wording can cause the model to apply an instruction too broadly. Examples are a reliable way to set format, but they should be *diverse*. Five examples from one kind of sales question teach the model the layout of that one kind of answer, and they show nothing about margin.\n\nAfter the revision, the team should run the same sample of questions again and count how many answers include the SQL and use the chosen margin measure. Prompt changes should be measured against defined success criteria, not judged by reading a few outputs. If application code must extract the query from each answer, structured outputs on the Messages API can constrain the response to a JSON schema as an additional control. See [Prompting best practices](https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices), [Prompt engineering overview](https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/overview), and [Structured outputs](https://platform.claude.com/docs/en/build-with-claude/structured-outputs).",
       "notes": [
-        "Trap tag prompt-not-enforcement gắn cho đáp án B (nhấn mạnh bằng CRITICAL thay vì làm rõ chỉ dẫn); đây là bẫy \"nhấn mạnh thay vì làm rõ\", gần nhất với tag hiện có."
+        "Đáp án B (nhấn mạnh bằng CRITICAL thay vì làm rõ chỉ dẫn) gắn emphasis-over-clarity (thêm 2026-12-17) thay cho prompt-not-enforcement."
       ]
     },
     "cert": "CCAR-P",
@@ -2951,7 +2953,7 @@
     "lessonRef": "",
     "trapTags": [
       "rigid-workflow",
-      "prompt-not-enforcement",
+      "emphasis-over-clarity",
       "partial-fix"
     ],
     "sources": [
@@ -3321,7 +3323,7 @@
     "lessonRef": "",
     "trapTags": [
       "remove-human-review",
-      "partial-fix",
+      "overengineering",
       "prompt-not-enforcement"
     ],
     "sources": [
