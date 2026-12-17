@@ -54,7 +54,7 @@
     "asks": "Cách đúng để hệ nghiên cứu nhiều agent lấp một khoảng trống bằng chứng mà khâu phân tích vừa phát hiện.",
     "lessonRef": "",
     "trapTags": [
-      "partial-fix",
+      "rigid-workflow",
       "wrong-eval-metric",
       "absolute-wording"
     ],
@@ -927,7 +927,7 @@
     "asks": "Thông tin cần có trong kết quả bàn giao để agent tổng hợp phân biệt thay đổi theo thời gian với mâu thuẫn thật.",
     "lessonRef": "",
     "trapTags": [
-      "plausible-but-unrelated",
+      "conflict-suppressed",
       "absolute-wording",
       "partial-fix"
     ],
@@ -997,7 +997,7 @@
     "asks": "Cách tiếp tục một phiên Agent SDK khi một số ít file đã đọc trong phiên vừa bị thay đổi.",
     "lessonRef": "",
     "trapTags": [
-      "assumed-shared-state",
+      "stale-resumed-context",
       "overengineering",
       "change-everything"
     ],
@@ -1285,7 +1285,7 @@
     "asks": "Thay đổi ở output của subagent giúp khâu tổng hợp trình bày đúng số liệu từ các năm khác nhau.",
     "lessonRef": "",
     "trapTags": [
-      "plausible-but-unrelated",
+      "conflict-suppressed",
       "misread-constraint",
       "partial-fix"
     ],
@@ -1570,7 +1570,7 @@
     "asks": "Cách coordinator xử lý khi một phát hiện giữa chừng làm thay đổi phạm vi của các subagent đang chạy.",
     "lessonRef": "",
     "trapTags": [
-      "plausible-but-unrelated",
+      "rigid-workflow",
       "after-the-fact",
       "change-everything"
     ],
@@ -2153,7 +2153,7 @@
     "asks": "Cách tiếp tục công việc khi phần lớn kết quả tool trong phiên đã lưu không còn đúng với codebase.",
     "lessonRef": "",
     "trapTags": [
-      "assumed-shared-state",
+      "stale-resumed-context",
       "summary-loses-state",
       "plausible-but-unrelated"
     ],
@@ -2223,7 +2223,7 @@
     "asks": "Thay đổi prompt giúp Claude ngừng bịa số gram cho lượng nguyên liệu không chuẩn.",
     "lessonRef": "",
     "trapTags": [
-      "fabricate-on-failure",
+      "required-field-forces-fabrication",
       "ai-self-check",
       "plausible-but-unrelated"
     ],
@@ -2297,7 +2297,7 @@
     "trapTags": [
       "ai-self-check",
       "misread-constraint",
-      "plausible-but-unrelated"
+      "rigid-workflow"
     ],
     "sources": [
       {
@@ -2678,7 +2678,7 @@
     "trapTags": [
       "misread-constraint",
       "excessive-review",
-      "plausible-but-unrelated"
+      "emotion-as-signal"
     ],
     "sources": [
       {
@@ -3047,7 +3047,7 @@
     "asks": "Thay đổi đầu tiên giúp Claude chọn đúng giữa hai tool search trùng tên trên hai MCP server.",
     "lessonRef": "",
     "trapTags": [
-      "overengineering",
+      "emotion-as-signal",
       "prompt-not-enforcement",
       "non-effective-field"
     ],

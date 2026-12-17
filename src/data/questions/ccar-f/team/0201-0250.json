@@ -345,7 +345,7 @@
     "lessonRef": "",
     "trapTags": [
       "overengineering",
-      "assumed-shared-state"
+      "stale-resumed-context"
     ],
     "sources": [
       {
@@ -712,7 +712,7 @@
     "asks": "Cách sửa trích xuất rỗng khi lỗi tập trung ở một bố cục tài liệu.",
     "lessonRef": "",
     "trapTags": [
-      "fabricate-on-failure",
+      "required-field-forces-fabrication",
       "prompt-not-enforcement"
     ],
     "sources": [
@@ -1008,7 +1008,7 @@
     "asks": "Hai cách tránh dựa vào phân tích lỗi thời khi tiếp tục phiên sau refactor.",
     "lessonRef": "",
     "trapTags": [
-      "assumed-shared-state",
+      "stale-resumed-context",
       "ai-self-check"
     ],
     "sources": [
@@ -1737,7 +1737,8 @@
     "lessonRef": "",
     "trapTags": [
       "prompt-not-enforcement",
-      "partial-fix"
+      "partial-fix",
+      "stale-resumed-context"
     ],
     "sources": [
       {
@@ -2770,7 +2771,8 @@
     "lessonRef": "",
     "trapTags": [
       "overengineering",
-      "partial-fix"
+      "partial-fix",
+      "sequential-independent-work"
     ],
     "sources": [
       {
@@ -3266,7 +3268,8 @@
     "lessonRef": "",
     "trapTags": [
       "overengineering",
-      "misread-constraint"
+      "misread-constraint",
+      "rigid-workflow"
     ],
     "sources": [
       {

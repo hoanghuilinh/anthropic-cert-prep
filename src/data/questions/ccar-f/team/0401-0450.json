@@ -431,7 +431,6 @@
     "trapTags": [
       "wrong-scope",
       "secret-in-context",
-      "duplicate-source",
       "wrong-feature"
     ],
     "sources": [
@@ -1065,7 +1064,7 @@
     "asks": "Cách coordinator điều chỉnh kế hoạch khi phát hiện mới đổi hướng điều tra.",
     "lessonRef": "",
     "trapTags": [
-      "partial-fix",
+      "rigid-workflow",
       "excessive-review",
       "change-everything"
     ],
@@ -2166,7 +2165,7 @@
     "lessonRef": "",
     "trapTags": [
       "retry-permanent-error",
-      "fabricate-on-failure",
+      "required-field-forces-fabrication",
       "unverified-judge"
     ],
     "sources": [
@@ -2236,7 +2235,7 @@
     "lessonRef": "",
     "trapTags": [
       "after-the-fact",
-      "summary-loses-state",
+      "detached-provenance",
       "unverified-judge"
     ],
     "sources": [
@@ -2959,7 +2958,7 @@
     "lessonRef": "",
     "trapTags": [
       "retry-permanent-error",
-      "prompt-not-enforcement",
+      "empty-as-error",
       "after-the-fact"
     ],
     "sources": [
@@ -3405,7 +3404,7 @@
     "lessonRef": "",
     "trapTags": [
       "unverified-judge",
-      "fabricate-on-failure",
+      "conflict-suppressed",
       "ai-self-check"
     ],
     "sources": [
@@ -3547,7 +3546,7 @@
     "lessonRef": "",
     "trapTags": [
       "prompt-not-enforcement",
-      "overengineering",
+      "rigid-workflow",
       "non-effective-field"
     ],
     "sources": [
@@ -3621,7 +3620,7 @@
     "lessonRef": "",
     "trapTags": [
       "partial-fix",
-      "fabricate-on-failure",
+      "required-field-forces-fabrication",
       "plausible-but-unrelated"
     ],
     "sources": [

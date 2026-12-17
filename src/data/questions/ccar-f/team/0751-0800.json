@@ -128,7 +128,6 @@
     "trapTags": [
       "context-not-supplied",
       "assumed-shared-state",
-      "partial-fix",
       "unverified-judge"
     ],
     "sources": [
@@ -277,7 +276,7 @@
     "trapTags": [
       "wrong-scope",
       "wrong-feature",
-      "partial-fix"
+      "name-shadowing"
     ],
     "sources": [
       {
@@ -775,7 +774,7 @@
     "asks": "Thiết kế enum có lối thoát cho trường hợp mới và mơ hồ.",
     "lessonRef": "",
     "trapTags": [
-      "fabricate-on-failure",
+      "required-field-forces-fabrication",
       "change-everything",
       "unverified-judge"
     ],
@@ -1272,7 +1271,6 @@
     "lessonRef": "",
     "trapTags": [
       "wrong-feature",
-      "partial-fix",
       "wrong-scope",
       "duplicate-source"
     ],
@@ -1857,7 +1855,7 @@
     "trapTags": [
       "unverified-judge",
       "prompt-not-enforcement",
-      "retry-permanent-error"
+      "required-field-forces-fabrication"
     ],
     "sources": [
       {
@@ -1930,7 +1928,7 @@
     "lessonRef": "",
     "trapTags": [
       "partial-fix",
-      "fabricate-on-failure",
+      "required-field-forces-fabrication",
       "change-everything"
     ],
     "sources": [
@@ -3531,7 +3529,6 @@
     "trapTags": [
       "hook-misfit",
       "prompt-not-enforcement",
-      "after-the-fact",
       "secret-in-context"
     ],
     "sources": [

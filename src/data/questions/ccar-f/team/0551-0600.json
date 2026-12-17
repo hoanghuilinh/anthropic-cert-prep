@@ -1070,7 +1070,7 @@
     "trapTags": [
       "api-misconception",
       "prompt-not-enforcement",
-      "overengineering"
+      "stale-resumed-context"
     ],
     "sources": [
       {
@@ -1790,7 +1790,7 @@
     "lessonRef": "",
     "trapTags": [
       "summary-loses-state",
-      "assumed-shared-state",
+      "stale-resumed-context",
       "partial-fix"
     ],
     "sources": [
@@ -2666,7 +2666,7 @@
     "trapTags": [
       "wrong-scope",
       "wrong-feature",
-      "misread-constraint"
+      "name-shadowing"
     ],
     "sources": [
       {
@@ -2734,7 +2734,7 @@
     "asks": "Cách sửa schema để Claude không bịa đường dẫn file test không tồn tại.",
     "lessonRef": "",
     "trapTags": [
-      "fabricate-on-failure",
+      "required-field-forces-fabrication",
       "prompt-not-enforcement",
       "retry-permanent-error"
     ],
@@ -2806,7 +2806,7 @@
     "trapTags": [
       "summary-loses-state",
       "overengineering",
-      "assumed-shared-state"
+      "stale-resumed-context"
     ],
     "sources": [
       {

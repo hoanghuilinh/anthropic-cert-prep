@@ -1815,7 +1815,7 @@
     "lessonRef": "",
     "trapTags": [
       "unverified-judge",
-      "plausible-but-unrelated",
+      "emotion-as-signal",
       "fabricate-on-failure"
     ],
     "sources": [
@@ -2037,7 +2037,7 @@
     "trapTags": [
       "overengineering",
       "absolute-wording",
-      "plausible-but-unrelated"
+      "emotion-as-signal"
     ],
     "sources": [
       {
@@ -3208,7 +3208,7 @@
     "asks": "Cách coordinator chia việc để các subagent tìm kiếm không trùng nhau.",
     "lessonRef": "",
     "trapTags": [
-      "plausible-but-unrelated",
+      "sequential-independent-work",
       "after-the-fact",
       "misread-constraint"
     ],
@@ -3510,7 +3510,7 @@
     "trapTags": [
       "overengineering",
       "absolute-wording",
-      "misread-constraint"
+      "rigid-workflow"
     ],
     "sources": [
       {

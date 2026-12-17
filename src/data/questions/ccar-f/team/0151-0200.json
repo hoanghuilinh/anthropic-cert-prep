@@ -199,7 +199,7 @@
     "asks": "Bước chọn tool tiếp theo trong vòng lặp agent nên dựa vào đâu khi nó phụ thuộc kết quả vừa trả về.",
     "lessonRef": "",
     "trapTags": [
-      "plausible-but-unrelated",
+      "rigid-workflow",
       "overengineering"
     ],
     "sources": [
@@ -718,7 +718,7 @@
     "lessonRef": "",
     "trapTags": [
       "unverified-judge",
-      "plausible-but-unrelated"
+      "emotion-as-signal"
     ],
     "sources": [
       {
@@ -1369,7 +1369,7 @@
     "lessonRef": "",
     "trapTags": [
       "summary-loses-state",
-      "assumed-shared-state",
+      "stale-resumed-context",
       "partial-fix"
     ],
     "sources": [
@@ -1792,7 +1792,7 @@
     "asks": "Prompt đầu tiên sau khi resume phiên mà vài file đã đổi.",
     "lessonRef": "",
     "trapTags": [
-      "assumed-shared-state",
+      "stale-resumed-context",
       "summary-loses-state",
       "overengineering"
     ],
@@ -2299,7 +2299,7 @@
     "trapTags": [
       "after-the-fact",
       "unverified-judge",
-      "overengineering"
+      "required-field-forces-fabrication"
     ],
     "sources": [
       {
@@ -2879,7 +2879,7 @@
     "trapTags": [
       "unverified-judge",
       "excessive-review",
-      "plausible-but-unrelated"
+      "emotion-as-signal"
     ],
     "sources": [
       {
@@ -3368,7 +3368,7 @@
     "asks": "Cách thiết kế schema cho trường có thể không có trong dữ liệu nguồn.",
     "lessonRef": "",
     "trapTags": [
-      "fabricate-on-failure",
+      "required-field-forces-fabrication",
       "after-the-fact",
       "prompt-not-enforcement"
     ],

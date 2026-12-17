@@ -405,7 +405,7 @@
     "lessonRef": "",
     "trapTags": [
       "fabricate-on-failure",
-      "partial-fix",
+      "detached-provenance",
       "summary-loses-state"
     ],
     "sources": [
@@ -1622,7 +1622,7 @@
     "asks": "Cách sửa lỗi trích xuất khi trường có trong nguồn nhưng bố cục khác.",
     "lessonRef": "",
     "trapTags": [
-      "fabricate-on-failure",
+      "required-field-forces-fabrication",
       "prompt-not-enforcement",
       "wrong-layer"
     ],
@@ -1697,7 +1697,7 @@
     "lessonRef": "",
     "trapTags": [
       "after-the-fact",
-      "summary-loses-state",
+      "detached-provenance",
       "partial-fix"
     ],
     "sources": [
@@ -1987,7 +1987,7 @@
     "trapTags": [
       "after-the-fact",
       "partial-fix",
-      "summary-loses-state"
+      "detached-provenance"
     ],
     "sources": [
       {
@@ -3368,7 +3368,7 @@
     "asks": "Cách gộp khẳng định mà vẫn giữ đủ nguồn.",
     "lessonRef": "",
     "trapTags": [
-      "summary-loses-state",
+      "detached-provenance",
       "partial-fix"
     ],
     "sources": [
