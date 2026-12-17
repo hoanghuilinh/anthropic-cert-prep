@@ -167,6 +167,8 @@ export const TRAP_TAGS = {
   "summary-loses-state": "Dựa vào compaction hay bản tóm tắt để giữ dữ kiện quan trọng thay vì lưu ra bản ghi lâu dài",
   "non-idempotent-retry": "Thử lại hay chạy lại thao tác có tác dụng phụ (gửi thư, ghi có, tạo bản ghi) mà không có idempotency key, nên tác dụng phụ bị lặp",
   "shared-writer": "Để nhiều agent hay tiến trình song song cùng ghi một file, một bản ghi hay cùng làm một hành động ra ngoài mà không có khoá hay người ghi duy nhất",
+  "rigid-workflow": "Ép chuỗi bước hay kịch bản cố định ở chỗ việc mở, cần để model tự chọn bước tiếp theo theo những gì vừa phát hiện",
+  "emotion-as-signal": "Định tuyến, chuyển cấp hay phân loại theo cảm xúc, giọng điệu hay từ khoá bề mặt thay vì ý định và yêu cầu thật của người dùng",
 } as const;
 
 export type TrapTag = keyof typeof TRAP_TAGS;
