@@ -8,10 +8,11 @@ import batch0251 from "./0251-0300.json";
 import batch0301 from "./0301-0350.json";
 import batch0351 from "./0351-0400.json";
 import batch0401 from "./0401-0450.json";
+import batch0451 from "./0451-0500.json";
 // Bộ đề chính CCAR-F (nguồn NxSkillUp, data/source/ccar-f-nxskillup.json): các lô câu team đã làm giàu, id ccar-f-0001… giữ số gốc.
 // Thêm một dòng import cho mỗi lô mới rồi thêm vào mảng BATCHES (npm run enrich:prepare -- --cert ccar-f <từ> <đến> in sẵn dòng cần thêm).
 // Chưa có lô nào thì mảng rỗng, chứng chỉ có 0 câu.
 
-const BATCHES: unknown[][] = [batch0001, batch0051, batch0101, batch0151, batch0201, batch0251, batch0301, batch0351, batch0401];
+const BATCHES: unknown[][] = [batch0001, batch0051, batch0101, batch0151, batch0201, batch0251, batch0301, batch0351, batch0401, batch0451];
 
 export const CCAR_F_TEAM = BATCHES.flat() as Question[];
