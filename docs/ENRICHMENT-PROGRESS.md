@@ -95,10 +95,10 @@ Nháp: `npm run enrich:prepare -- --cert ccdv-p <từ> <đến>`.
 
 Nháp: `npm run enrich:prepare -- --cert ccar-f <từ> <đến>`.
 
-- Đã xong: **850/907** câu (94%).
-- Các khoảng đã xong: 1–850.
-- Câu tiếp theo cần làm: **851**.
-- Theo domain: agentic-architecture 206, tool-design-mcp 182, claude-code-config 168, prompt-structured-output 161, context-reliability 133.
+- Đã xong: **907/907** câu (100%).
+- Các khoảng đã xong: 1–907.
+- Câu tiếp theo cần làm: **hết**.
+- Theo domain: agentic-architecture 220, tool-design-mcp 194, claude-code-config 179, prompt-structured-output 176, context-reliability 138.
 
 | Khoảng | Đã xong | Trạng thái |
 |---|---|---|
@@ -119,8 +119,8 @@ Nháp: `npm run enrich:prepare -- --cert ccar-f <từ> <đến>`.
 | 701–750 | 50/50 | xong |
 | 751–800 | 50/50 | xong |
 | 801–850 | 50/50 | xong |
-| 851–900 | 0/50 |  |
-| 901–907 | 0/7 |  |
+| 851–900 | 50/50 | xong |
+| 901–907 | 7/7 | xong |
 
 ## CCAR-P: Bộ đề chính (1556 câu, `data/source/ccar-p-nxskillup.json`)
 
