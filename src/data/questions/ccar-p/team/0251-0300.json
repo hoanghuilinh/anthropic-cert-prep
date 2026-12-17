@@ -126,7 +126,7 @@
     "trapTags": [
       "partial-fix",
       "ai-self-check",
-      "plausible-but-unrelated"
+      "burden-on-user"
     ],
     "sources": [
       {

@@ -836,8 +836,9 @@
     "asks": "Cách ghi log bảo mật đủ cho điều tra mà hạn chế lộ dữ liệu bệnh nhân.",
     "lessonRef": "",
     "trapTags": [
-      "misread-constraint",
-      "skip-governance"
+      "raw-sensitive-logs",
+      "blunt-removal",
+      "paper-control"
     ],
     "sources": [
       {
@@ -1480,7 +1481,8 @@
     "lessonRef": "",
     "trapTags": [
       "prompt-not-enforcement",
-      "secret-in-context"
+      "secret-in-context",
+      "shared-credential"
     ],
     "sources": [
       {
@@ -2091,7 +2093,7 @@
     "lessonRef": "",
     "trapTags": [
       "non-idempotent-retry",
-      "partial-fix",
+      "blunt-removal",
       "absolute-wording"
     ],
     "sources": [
@@ -2809,7 +2811,7 @@
     "lessonRef": "",
     "trapTags": [
       "identity-from-model",
-      "prompt-not-enforcement",
+      "shared-credential",
       "after-the-fact"
     ],
     "sources": [

@@ -1278,7 +1278,7 @@
     "lessonRef": "",
     "trapTags": [
       "partial-fix",
-      "plausible-but-unrelated"
+      "paper-control"
     ],
     "sources": [
       {
@@ -1949,7 +1949,7 @@
     "trapTags": [
       "batch-for-realtime",
       "misread-constraint",
-      "partial-fix"
+      "unfounded-commitment"
     ],
     "sources": [
       {
@@ -3311,7 +3311,8 @@
     "lessonRef": "",
     "trapTags": [
       "partial-fix",
-      "misread-constraint"
+      "misread-constraint",
+      "compliance-mismatch"
     ],
     "sources": [
       {
@@ -3640,7 +3641,7 @@
     "asks": "Cách viết lại điều khoản SLA để thiết kế thật sự đáp ứng được hạn của cơ quan quản lý.",
     "lessonRef": "",
     "trapTags": [
-      "misread-constraint",
+      "unfounded-commitment",
       "after-the-fact",
       "limit-scope-misread"
     ],

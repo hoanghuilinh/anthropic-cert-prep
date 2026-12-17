@@ -999,7 +999,7 @@
     "asks": "Thay đổi giám sát nào bắt sớm lời giải thích sai do injection mà không đưa dữ liệu nhạy cảm ra ngoài.",
     "lessonRef": "",
     "trapTags": [
-      "plausible-but-unrelated",
+      "raw-sensitive-logs",
       "scope-leak"
     ],
     "sources": [
@@ -2839,7 +2839,8 @@
     "lessonRef": "",
     "trapTags": [
       "wrong-layer",
-      "partial-fix"
+      "partial-fix",
+      "blunt-removal"
     ],
     "sources": [
       {

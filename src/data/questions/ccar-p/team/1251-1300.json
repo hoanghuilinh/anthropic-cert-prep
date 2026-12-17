@@ -203,7 +203,7 @@
     "trapTags": [
       "remove-human-review",
       "ai-self-check",
-      "after-the-fact"
+      "silence-as-consent"
     ],
     "sources": [
       {
@@ -1583,7 +1583,7 @@
     "lessonRef": "",
     "trapTags": [
       "blocklist-filter",
-      "plausible-but-unrelated"
+      "unguarded-path"
     ],
     "sources": [
       {
@@ -3380,7 +3380,7 @@
     "asks": "Chọn thay đổi giảm độ trễ xuống dưới 6 giây mà vẫn giữ chất lượng.",
     "lessonRef": "",
     "trapTags": [
-      "plausible-but-unrelated",
+      "streaming-as-speedup",
       "model-mismatch"
     ],
     "sources": [

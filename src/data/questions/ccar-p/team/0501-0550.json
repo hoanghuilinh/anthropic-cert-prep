@@ -448,7 +448,7 @@
       "n": 507,
       "explanationEn": "An approval gate has two parts: the pause, and the rule that decides when the pause applies. In this design, the pause is enforced, but the rule depends on a risk tag that the agent writes for its own call. The trace shows the result: the agent judged a permanent deletion to be low risk, so no person was asked. A gate for an action that cannot be undone must be **deterministic**. Its trigger should be a fact about the call that code can read, such as the requested action, and not the model's opinion about the call.\n\nThe firm's workload has two clear classes. Archive moves can be restored, so a mistake can be undone, and review before each one is not needed. Permanent deletion cannot be undone, so each one needs a person's decision before it runs. Triggering the pause from the deletion request itself puts the checkpoint on the few calls that cannot be undone, and it leaves the roughly 600 restorable calls unaffected.\n\nIn the Claude Agent SDK, a rule like this is usually written as a `PreToolUse` hook. The hook runs before the tool runs, receives the tool's input, and can return a decision that asks a person, denies the call, or defers it until a decision is available. Hooks are evaluated before permission rules and permission modes, so the check still applies when a later step would have allowed the call. When a call does need a person, execution pauses until the approval callback returns. See [Intercept and control agent behavior with hooks](https://code.claude.com/docs/en/agent-sdk/hooks), [Agent SDK permissions](https://code.claude.com/docs/en/agent-sdk/permissions), and [Handle approvals and user input](https://code.claude.com/docs/en/agent-sdk/user-input).\n\nEach of the other approaches fails one stated need. Better prompt definitions may reduce wrong tags, but the model still decides whether the gate applies, and a single wrong tag destroys data. Pausing every storage call does prevent unreviewed deletion, but it sends hundreds of low-risk requests to one records manager each night. That delays the run and makes careful review of the few important requests less likely. Removing permanent deletion from the tool is a valid least-privilege step in many systems. However, this firm's retention policy requires some client files to be destroyed, so the agent could no longer do part of its job.",
       "notes": [
-        "B là kiểu bẫy chưa có tag: bỏ hẳn một năng lực cho an toàn nên mất luôn khả năng làm việc bắt buộc (ở đây là huỷ file theo chính sách lưu giữ)."
+        "B thuộc kiểu bẫy blunt-removal (thêm 2026-12-17): bỏ hẳn một năng lực cho an toàn nên mất luôn khả năng làm việc bắt buộc (ở đây là huỷ file theo chính sách lưu giữ)."
       ]
     },
     "cert": "CCAR-P",
@@ -499,7 +499,7 @@
     "lessonRef": "",
     "trapTags": [
       "identity-from-model",
-      "prompt-not-enforcement",
+      "blunt-removal",
       "excessive-review"
     ],
     "sources": [
@@ -1425,7 +1425,8 @@
     "lessonRef": "",
     "trapTags": [
       "outdated-practice",
-      "simulated-mechanism"
+      "simulated-mechanism",
+      "blunt-removal"
     ],
     "sources": [
       {
@@ -2103,7 +2104,7 @@
       "n": 530,
       "explanationEn": "Two properties decide whether a human approval step works: what happens when no person answers, and how much other work stops while the step waits. The run log shows a fault in both. The whole queue stopped for 20 minutes, and then the timeout approved a shutoff that no supervisor had seen. A timeout that approves the action is said to *fail open*. For an action that cannot be withdrawn, the approval step must **fail closed**: if there is no decision, the action does not run.\n\nThe fix is to make each wait apply to one item and not to the whole run. Each shutoff request is saved with the state needed to continue it later. The agent then moves on to the reminder notices and payment plans. Staff can cancel these, and they need no approval. When supervisors start at 07:00, they approve or reject each pending request, and an order is sent only after an approval. The cost of this design is that shutoff orders wait until the morning. That delay is acceptable, because policy already requires a supervisor decision for each one.\n\nThe Claude Agent SDK supports this design. When a tool call needs permission, the SDK calls the application's `canUseTool` callback. Execution pauses until the callback returns an allow or a deny decision (see [Handle approvals and user input](https://code.claude.com/docs/en/agent-sdk/user-input)). The SDK does not approve the call by itself while the callback is pending, so the application decides what happens when no supervisor answers. For a shutoff, the application should record the request for the supervisor and should not return an allow decision on a timeout. Hooks that return asynchronously cannot block an operation. They are suitable for logging and notifications, but not for an approval step (see [Intercept and control agent behavior with hooks](https://code.claude.com/docs/en/agent-sdk/hooks)).\n\nEach of the other revisions fails one stated requirement. Removing the automatic approval but keeping the queue stopped makes the approval step fail closed, which is correct for shutoffs. But the first request of the night would then hold every later account until 07:00. Saving every proposed action for a supervisor decision also prevents unapproved shutoffs. But it adds an approval step to reminder notices and payment plans that staff can cancel, so most of the night's work would wait for approvals that policy does not require. An audit log with a review in the morning is a good control for the reminder notices and payment plans, because those can be cancelled. But it cannot prevent a shutoff order that the contractor already has.",
       "notes": [
-        "Kiểu bẫy của timeout tự duyệt gần với đề xuất chưa có tag \"coi im lặng hay quá hạn là đồng ý\"; hiện gắn fail-open."
+        "Timeout tự duyệt nằm ở tình huống của đề chứ không ở đáp án sai, nên vẫn gắn fail-open; kiểu bẫy coi im lặng hay quá hạn là đồng ý nay có tag silence-as-consent (thêm 2026-12-17)."
       ]
     },
     "cert": "CCAR-P",
@@ -2176,7 +2177,7 @@
       "explanationEn": "Correct: 2 – Maintain a decision log, requirement traceability, versioned sign-off, and a process for controlled changes. Option 1 treats nonresponse as explicit approval without evidence. Option 3 replaces governed requirements through informal senior requests. Option 4 blocks valid regulatory or operational changes after discovery rather than controlling and documenting them.",
       "notes": [
         "Giải thích gốc ghi \"Correct: N\" và \"Option k\" theo số thứ tự đáp án trong đề gốc (thứ tự đáp án đã bị xáo), không khớp chữ cái A–D trong app. Đáp án đúng đã đối chiếu theo nội dung; why viết theo nội dung từng đáp án.",
-        "D là kiểu bẫy chưa có tag: coi im lặng là đồng ý (đã đề xuất từ lô trước).",
+        "D thuộc kiểu bẫy silence-as-consent (thêm 2026-12-17): coi im lặng là đồng ý.",
         "Đề gốc không có link tài liệu; đã thêm link tài liệu chính thức: https://claude.com/resources/articles/deploying-ai-from-pilot-to-production, https://claude.com/resources/guides/the-enterprise-ai-transformation-guide/lay-the-foundation."
       ]
     },
@@ -2228,7 +2229,7 @@
     "lessonRef": "",
     "trapTags": [
       "skip-governance",
-      "misread-constraint"
+      "silence-as-consent"
     ],
     "sources": [
       {
@@ -2511,7 +2512,7 @@
     "asks": "Thiết kế nào cho lượt chạy không giám sát nêu đúng ràng buộc quyết định và đánh đổi phải chấp nhận.",
     "lessonRef": "",
     "trapTags": [
-      "misread-constraint",
+      "compliance-mismatch",
       "blocklist-filter",
       "wrong-runtime"
     ],
@@ -2871,7 +2872,8 @@
     "lessonRef": "",
     "trapTags": [
       "wrong-scope",
-      "excessive-review"
+      "excessive-review",
+      "blunt-removal"
     ],
     "sources": [
       {
@@ -3182,7 +3184,8 @@
     "lessonRef": "",
     "trapTags": [
       "api-misconception",
-      "misread-constraint"
+      "misread-constraint",
+      "tool-overload"
     ],
     "sources": [
       {

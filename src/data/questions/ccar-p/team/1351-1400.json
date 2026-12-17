@@ -578,7 +578,8 @@
     "lessonRef": "",
     "trapTags": [
       "model-mismatch",
-      "overengineering"
+      "overengineering",
+      "burden-on-user"
     ],
     "sources": [
       {
@@ -1163,7 +1164,7 @@
     "lessonRef": "",
     "trapTags": [
       "wrong-layer",
-      "plausible-but-unrelated"
+      "tool-overload"
     ],
     "sources": [
       {
@@ -1740,7 +1741,8 @@
     "lessonRef": "",
     "trapTags": [
       "partial-fix",
-      "wrong-layer"
+      "wrong-layer",
+      "burden-on-user"
     ],
     "sources": [
       {
@@ -1808,7 +1810,7 @@
     "asks": "Chọn cách khắc phục khi CLAUDE.md quá dài làm Claude bỏ qua chuẩn code.",
     "lessonRef": "",
     "trapTags": [
-      "plausible-but-unrelated",
+      "emphasis-over-clarity",
       "non-effective-field"
     ],
     "sources": [
@@ -2458,7 +2460,8 @@
     "asks": "Chọn thiết kế sửa lỗi ứng dụng coi đã đăng nhập là có mọi quyền.",
     "lessonRef": "",
     "trapTags": [
-      "prompt-not-enforcement"
+      "prompt-not-enforcement",
+      "identity-from-model"
     ],
     "sources": [
       {
@@ -2690,7 +2693,8 @@
     "lessonRef": "",
     "trapTags": [
       "summary-loses-state",
-      "wrong-feature"
+      "wrong-feature",
+      "burden-on-user"
     ],
     "sources": [
       {
@@ -2972,7 +2976,8 @@
     "lessonRef": "",
     "trapTags": [
       "secret-in-context",
-      "scope-leak"
+      "scope-leak",
+      "raw-sensitive-logs"
     ],
     "sources": [
       {
@@ -3406,7 +3411,9 @@
     "asks": "Chọn thiết kế kiểm soát quyền riêng tư cho trace có dữ liệu cá nhân.",
     "lessonRef": "",
     "trapTags": [
-      "partial-fix"
+      "partial-fix",
+      "raw-sensitive-logs",
+      "paper-control"
     ],
     "sources": [
       {
@@ -3488,7 +3495,9 @@
     "asks": "Nhận định nào về thiết kế nền tảng phản ánh cách làm kiến trúc đúng.",
     "lessonRef": "",
     "trapTags": [
-      "scope-leak"
+      "scope-leak",
+      "shared-credential",
+      "raw-sensitive-logs"
     ],
     "sources": [
       {
@@ -3556,7 +3565,7 @@
     "asks": "Chọn thay đổi giúp quỹ chứng minh dữ liệu chỉ được xử lý trong nước.",
     "lessonRef": "",
     "trapTags": [
-      "misread-constraint",
+      "compliance-mismatch",
       "partial-fix"
     ],
     "sources": [

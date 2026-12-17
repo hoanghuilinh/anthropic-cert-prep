@@ -57,7 +57,8 @@
     "lessonRef": "",
     "trapTags": [
       "required-field-forces-fabrication",
-      "partial-fix"
+      "partial-fix",
+      "emphasis-over-clarity"
     ],
     "sources": [
       {
@@ -126,7 +127,8 @@
     "lessonRef": "",
     "trapTags": [
       "wrong-layer",
-      "partial-fix"
+      "partial-fix",
+      "tool-overload"
     ],
     "sources": [
       {
@@ -417,7 +419,7 @@
     "trapTags": [
       "model-mismatch",
       "simulated-mechanism",
-      "misread-constraint"
+      "streaming-as-speedup"
     ],
     "sources": [
       {
@@ -563,7 +565,8 @@
     "lessonRef": "",
     "trapTags": [
       "misread-constraint",
-      "partial-fix"
+      "partial-fix",
+      "raw-sensitive-logs"
     ],
     "sources": [
       {
@@ -2255,7 +2258,8 @@
     "lessonRef": "",
     "trapTags": [
       "untrusted-in-instructions",
-      "wrong-layer"
+      "wrong-layer",
+      "burden-on-user"
     ],
     "sources": [
       {
@@ -3578,7 +3582,8 @@
     "lessonRef": "",
     "trapTags": [
       "wrong-eval-metric",
-      "overengineering"
+      "overengineering",
+      "tool-overload"
     ],
     "sources": [
       {

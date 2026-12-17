@@ -582,7 +582,8 @@
     "lessonRef": "",
     "trapTags": [
       "partial-fix",
-      "overengineering"
+      "overengineering",
+      "blunt-removal"
     ],
     "sources": [
       {
@@ -1460,7 +1461,7 @@
     "lessonRef": "",
     "trapTags": [
       "model-mismatch",
-      "plausible-but-unrelated",
+      "streaming-as-speedup",
       "partial-fix"
     ],
     "sources": [
@@ -1758,7 +1759,8 @@
     "lessonRef": "",
     "trapTags": [
       "partial-fix",
-      "plausible-but-unrelated"
+      "plausible-but-unrelated",
+      "blunt-removal"
     ],
     "sources": [
       {
@@ -1975,7 +1977,7 @@
     "lessonRef": "",
     "trapTags": [
       "aggregate-hides-cohort",
-      "partial-fix",
+      "raw-sensitive-logs",
       "overengineering"
     ],
     "sources": [
@@ -2425,7 +2427,7 @@
     "trapTags": [
       "overengineering",
       "partial-fix",
-      "plausible-but-unrelated"
+      "blunt-removal"
     ],
     "sources": [
       {
@@ -2848,7 +2850,7 @@
     "lessonRef": "",
     "trapTags": [
       "partial-fix",
-      "plausible-but-unrelated",
+      "blunt-removal",
       "misread-constraint"
     ],
     "sources": [

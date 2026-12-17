@@ -201,7 +201,8 @@
     "lessonRef": "",
     "trapTags": [
       "misread-constraint",
-      "model-mismatch"
+      "model-mismatch",
+      "streaming-as-speedup"
     ],
     "sources": [
       {
@@ -958,7 +959,8 @@
     "lessonRef": "",
     "trapTags": [
       "misread-constraint",
-      "skip-governance"
+      "raw-sensitive-logs",
+      "compliance-mismatch"
     ],
     "sources": [
       {
@@ -1108,7 +1110,8 @@
     "lessonRef": "",
     "trapTags": [
       "wrong-layer",
-      "partial-fix"
+      "partial-fix",
+      "blunt-removal"
     ],
     "sources": [
       {
@@ -1318,7 +1321,7 @@
     "lessonRef": "",
     "trapTags": [
       "after-the-fact",
-      "plausible-but-unrelated"
+      "paper-control"
     ],
     "sources": [
       {
@@ -1394,7 +1397,8 @@
     "lessonRef": "",
     "trapTags": [
       "absolute-wording",
-      "skip-governance"
+      "blunt-removal",
+      "raw-sensitive-logs"
     ],
     "sources": [
       {
@@ -2842,7 +2846,8 @@
     "lessonRef": "",
     "trapTags": [
       "scope-leak",
-      "partial-fix"
+      "partial-fix",
+      "compliance-mismatch"
     ],
     "sources": [
       {

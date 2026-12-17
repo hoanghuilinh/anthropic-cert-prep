@@ -933,7 +933,7 @@
     "lessonRef": "",
     "trapTags": [
       "partial-fix",
-      "plausible-but-unrelated",
+      "tool-overload",
       "api-misconception"
     ],
     "sources": [
@@ -1096,7 +1096,7 @@
     "trapTags": [
       "identity-from-model",
       "after-the-fact",
-      "wrong-scope"
+      "shared-credential"
     ],
     "sources": [
       {
@@ -2476,7 +2476,8 @@
     "lessonRef": "",
     "trapTags": [
       "self-selected-sample",
-      "partial-fix"
+      "partial-fix",
+      "silence-as-consent"
     ],
     "sources": [
       {

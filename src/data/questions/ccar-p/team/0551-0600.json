@@ -1613,7 +1613,7 @@
     "trapTags": [
       "self-selected-sample",
       "after-the-fact",
-      "partial-fix"
+      "blunt-removal"
     ],
     "sources": [
       {
@@ -3181,7 +3181,7 @@
     "lessonRef": "",
     "trapTags": [
       "ignore-stop-reason",
-      "plausible-but-unrelated",
+      "blunt-removal",
       "misread-constraint"
     ],
     "sources": [

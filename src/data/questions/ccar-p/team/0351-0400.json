@@ -726,7 +726,7 @@
     "lessonRef": "",
     "trapTags": [
       "wrong-layer",
-      "plausible-but-unrelated"
+      "emphasis-over-clarity"
     ],
     "sources": [
       {
@@ -2000,7 +2000,7 @@
     "trapTags": [
       "ai-self-check",
       "misread-constraint",
-      "partial-fix"
+      "raw-sensitive-logs"
     ],
     "sources": [
       {
@@ -2148,7 +2148,7 @@
     "trapTags": [
       "misread-constraint",
       "after-the-fact",
-      "partial-fix"
+      "raw-sensitive-logs"
     ],
     "sources": [
       {
@@ -2725,7 +2725,7 @@
     "trapTags": [
       "batch-for-realtime",
       "simulated-mechanism",
-      "misread-constraint"
+      "unfounded-commitment"
     ],
     "sources": [
       {
@@ -3025,7 +3025,7 @@
     "asks": "Chiến lược nạp tool nào cân bằng độ trễ và hiệu quả context.",
     "lessonRef": "",
     "trapTags": [
-      "change-everything",
+      "tool-overload",
       "overengineering",
       "api-misconception"
     ],
@@ -3096,7 +3096,7 @@
     "lessonRef": "",
     "trapTags": [
       "aggregate-hides-cohort",
-      "partial-fix",
+      "raw-sensitive-logs",
       "secret-in-context"
     ],
     "sources": [
@@ -3683,7 +3683,7 @@
     "trapTags": [
       "prompt-not-enforcement",
       "after-the-fact",
-      "excessive-review"
+      "blunt-removal"
     ],
     "sources": [
       {

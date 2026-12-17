@@ -418,7 +418,8 @@
     "lessonRef": "",
     "trapTags": [
       "partial-fix",
-      "misread-constraint"
+      "misread-constraint",
+      "compliance-mismatch"
     ],
     "sources": [
       {
@@ -633,7 +634,8 @@
     "lessonRef": "",
     "trapTags": [
       "scope-leak",
-      "oversized-tool-result"
+      "oversized-tool-result",
+      "shared-credential"
     ],
     "sources": [
       {
@@ -1801,7 +1803,7 @@
     "trapTags": [
       "network-not-identity",
       "after-the-fact",
-      "partial-fix"
+      "shared-credential"
     ],
     "sources": [
       {

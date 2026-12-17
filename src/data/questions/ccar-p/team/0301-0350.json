@@ -73,7 +73,8 @@
     "lessonRef": "",
     "trapTags": [
       "limit-scope-misread",
-      "plausible-but-unrelated"
+      "plausible-but-unrelated",
+      "blunt-removal"
     ],
     "sources": [
       {
@@ -441,7 +442,7 @@
     "asks": "Cấu hình effort nào giữ chất lượng cho câu hỏi khó mà vẫn đạt mục tiêu độ trễ.",
     "lessonRef": "",
     "trapTags": [
-      "partial-fix",
+      "streaming-as-speedup",
       "model-mismatch",
       "misread-constraint"
     ],
@@ -813,7 +814,8 @@
     "lessonRef": "",
     "trapTags": [
       "prompt-not-enforcement",
-      "skip-governance"
+      "skip-governance",
+      "shared-credential"
     ],
     "sources": [
       {
@@ -2173,7 +2175,7 @@
     "trapTags": [
       "fail-open",
       "prompt-not-enforcement",
-      "partial-fix"
+      "unguarded-path"
     ],
     "sources": [
       {
@@ -3611,7 +3613,7 @@
     "lessonRef": "",
     "trapTags": [
       "outdated-practice",
-      "plausible-but-unrelated",
+      "emphasis-over-clarity",
       "api-misconception"
     ],
     "sources": [

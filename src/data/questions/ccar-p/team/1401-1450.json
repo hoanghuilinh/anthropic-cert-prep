@@ -870,7 +870,7 @@
     "trapTags": [
       "ai-self-check",
       "identity-from-model",
-      "scope-leak"
+      "shared-credential"
     ],
     "sources": [
       {
@@ -1220,7 +1220,7 @@
     "lessonRef": "",
     "trapTags": [
       "skip-governance",
-      "partial-fix",
+      "unfounded-commitment",
       "after-the-fact"
     ],
     "sources": [
@@ -1509,7 +1509,7 @@
     "trapTags": [
       "prompt-not-enforcement",
       "excessive-review",
-      "partial-fix"
+      "unguarded-path"
     ],
     "sources": [
       {
@@ -1871,9 +1871,9 @@
     "asks": "Việc đầu tiên để đảm bảo xử lý và lưu trữ ở EU khi dùng nhiều tính năng của nền tảng.",
     "lessonRef": "",
     "trapTags": [
-      "misread-constraint",
+      "compliance-mismatch",
       "partial-fix",
-      "non-effective-field"
+      "paper-control"
     ],
     "sources": [
       {
@@ -1947,7 +1947,7 @@
     "trapTags": [
       "wrong-eval-metric",
       "misread-constraint",
-      "plausible-but-unrelated"
+      "streaming-as-speedup"
     ],
     "sources": [
       {
@@ -2246,7 +2246,7 @@
     "trapTags": [
       "after-the-fact",
       "self-selected-sample",
-      "skip-governance"
+      "shared-credential"
     ],
     "sources": [
       {
@@ -2941,7 +2941,7 @@
     "lessonRef": "",
     "trapTags": [
       "model-mismatch",
-      "wrong-eval-metric",
+      "unfounded-commitment",
       "scope-leak"
     ],
     "sources": [
@@ -3015,7 +3015,7 @@
     "lessonRef": "",
     "trapTags": [
       "wrong-eval-metric",
-      "misread-constraint",
+      "streaming-as-speedup",
       "partial-fix"
     ],
     "sources": [
@@ -3096,7 +3096,7 @@
     "lessonRef": "",
     "trapTags": [
       "remove-human-review",
-      "scope-leak",
+      "shared-credential",
       "shared-writer"
     ],
     "sources": [
@@ -3241,7 +3241,7 @@
     "trapTags": [
       "identity-from-model",
       "scope-leak",
-      "partial-fix"
+      "shared-credential"
     ],
     "sources": [
       {
@@ -3390,7 +3390,7 @@
     "trapTags": [
       "prompt-not-enforcement",
       "after-the-fact",
-      "secret-in-context"
+      "blunt-removal"
     ],
     "sources": [
       {

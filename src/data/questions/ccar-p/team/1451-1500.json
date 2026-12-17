@@ -124,7 +124,7 @@
     "lessonRef": "",
     "trapTags": [
       "prompt-not-enforcement",
-      "misread-constraint"
+      "tool-overload"
     ],
     "sources": [
       {
@@ -1058,8 +1058,8 @@
     "asks": "Chọn cách thay token dùng chung để có danh tính, đồng ý và thu hồi theo từng nhân viên.",
     "lessonRef": "",
     "trapTags": [
-      "partial-fix",
-      "plausible-but-unrelated"
+      "identity-from-model",
+      "shared-credential"
     ],
     "sources": [
       {
@@ -1420,7 +1420,7 @@
     "lessonRef": "",
     "trapTags": [
       "prompt-not-enforcement",
-      "misread-constraint"
+      "blunt-removal"
     ],
     "sources": [
       {
@@ -2164,7 +2164,7 @@
     "trapTags": [
       "skip-governance",
       "after-the-fact",
-      "partial-fix"
+      "paper-control"
     ],
     "sources": [
       {
@@ -2525,7 +2525,8 @@
     "lessonRef": "",
     "trapTags": [
       "aggregate-hides-cohort",
-      "self-selected-sample"
+      "post-hoc-selection",
+      "burden-on-user"
     ],
     "sources": [
       {
@@ -2671,7 +2672,7 @@
     "asks": "Chọn quy tắc hết giờ cho cổng phê duyệt huỷ lịch chuyên khoa mà không chặn việc đặt lịch thường.",
     "lessonRef": "",
     "trapTags": [
-      "remove-human-review",
+      "silence-as-consent",
       "after-the-fact",
       "ai-self-check"
     ],

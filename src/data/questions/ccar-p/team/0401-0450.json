@@ -1718,7 +1718,8 @@
     "lessonRef": "",
     "trapTags": [
       "aggregate-hides-cohort",
-      "secret-in-context"
+      "secret-in-context",
+      "raw-sensitive-logs"
     ],
     "sources": [
       {
@@ -1860,7 +1861,8 @@
     "lessonRef": "",
     "trapTags": [
       "after-the-fact",
-      "wrong-feature"
+      "wrong-feature",
+      "compliance-mismatch"
     ],
     "sources": [
       {
@@ -3034,7 +3036,7 @@
     "asks": "Chiến lược context nào hợp nền tảng có hàng trăm tool mà mỗi request cần ít.",
     "lessonRef": "",
     "trapTags": [
-      "oversized-tool-result",
+      "tool-overload",
       "rigid-workflow"
     ],
     "sources": [

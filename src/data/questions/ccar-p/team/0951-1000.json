@@ -195,7 +195,7 @@
     "trapTags": [
       "identity-from-model",
       "prompt-not-enforcement",
-      "misread-constraint"
+      "blunt-removal"
     ],
     "sources": [
       {
@@ -422,7 +422,8 @@
     "lessonRef": "",
     "trapTags": [
       "overfit-eval",
-      "change-everything"
+      "change-everything",
+      "post-hoc-selection"
     ],
     "sources": [
       {
@@ -1443,7 +1444,8 @@
     "lessonRef": "",
     "trapTags": [
       "overengineering",
-      "after-the-fact"
+      "after-the-fact",
+      "tool-overload"
     ],
     "sources": [
       {
@@ -1804,7 +1806,7 @@
     "asks": "Bản sửa system prompt nào xử lý đúng trường hợp không có điều khoản phù hợp mà không tạo vấn đề mới.",
     "lessonRef": "",
     "trapTags": [
-      "partial-fix",
+      "emphasis-over-clarity",
       "overfit-eval",
       "scope-leak"
     ],
@@ -1876,7 +1878,7 @@
     "trapTags": [
       "identity-from-model",
       "network-not-identity",
-      "partial-fix"
+      "shared-credential"
     ],
     "sources": [
       {
@@ -2882,7 +2884,7 @@
     "trapTags": [
       "secret-in-context",
       "network-not-identity",
-      "partial-fix"
+      "shared-credential"
     ],
     "sources": [
       {
